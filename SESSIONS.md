@@ -249,6 +249,7 @@
 | T1067 | fs24h | gusta-session-start-fs24h-dbfd0a77 | 446c52baab93 | 2026-11-24T17:10Z |
 
 ## log
+- 261129 gusta-update-ssot MATCH@71 PLAYER@21 HIST@31 SAVE@77 WEB@233: settle ratings and use fully covered samples for the award
 - 261129 gusta-update-ssot MATCH PLAYER HIST SAVE WEB start
 - 261129 ideation historical-era-rules kick-off-fresh-seed other-clubs-match-maps dropped by the owner (archived as converted)
 - 261124 T1067 done
@@ -268,4 +269,3 @@
 - 261124 fix next-event test: freeze the heartbeat clock so batch load cannot add a progress reply (fs24 phase gate 1, T1060)
 - 261124 T1060 done
 - 261124 T1058 done
-- 261124 T1057 done
