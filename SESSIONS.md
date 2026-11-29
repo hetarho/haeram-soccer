@@ -249,6 +249,7 @@
 | T1067 | fs24h | gusta-session-start-fs24h-dbfd0a77 | 446c52baab93 | 2026-11-24T17:10Z |
 
 ## log
+- 261129 ideation historical-era-rules kick-off-fresh-seed other-clubs-match-maps dropped by the owner (archived as converted)
 - 261124 T1067 done
 - 261124 fix client: one 120 s engine silence limit; season-close next-event and the settings command after it failed the worker on a busy 2-core runner (main 45417944693)
 - 261124 T1066 done
@@ -268,4 +269,3 @@
 - 261124 T1058 done
 - 261124 T1057 done
 - 261124 T1056 done
-- 261124 T1059 done
