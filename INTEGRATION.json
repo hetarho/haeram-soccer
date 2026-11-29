@@ -2471,6 +2471,22 @@
         "verified": false
       },
       "reason": "session-ended"
+    },
+    "2b5da33895e04a910703597e": {
+      "id": "2b5da33895e04a910703597e",
+      "owner": "f6b8b523-2bfb-456e-8327-c100ccba8731",
+      "tag": "rate30",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-rate30-0a1dbf4e",
+      "head": "0154bc3f1d17d2b0291fb1534bac4a35401445a2",
+      "land": "main",
+      "status": "working",
+      "at": "2026-11-29T23:47:11.253Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
