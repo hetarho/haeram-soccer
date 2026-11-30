@@ -27,7 +27,7 @@
 | HIST | 31 | 31 | - | 0 |
 | SAVE | 77 | 77 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 21 | 21 | - | 0 |
+| PLAYER | 22 | 22 | - | 0 |
 
 ## review
 | id | st |
@@ -61,6 +61,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1090 | Measure the position distribution of rated Ballon d'Or winners | ARCH PLAYER MATCH | T1075 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
