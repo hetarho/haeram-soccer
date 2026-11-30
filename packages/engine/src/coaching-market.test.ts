@@ -12,6 +12,7 @@ import { initializeCoaching } from './coaching-entry';
 import { coachWage } from './staff';
 import { currency } from '../../catalogs/src/index';
 import { ratio } from './primitives';
+import { staffRetirementAge } from './coaching';
 import { clubStaffMember, openStaffMarket } from './club-staff';
 import type { PersonCareer } from '../../contracts/src/types';
 import { careerWorld } from './career.testkit';
@@ -195,6 +196,25 @@ describe('retained NPC coaching market', () => {
     refreshCoachingMarket(w, () => 0);
     expect(person.employment.filter((job) => job.role === 'assistant')).toHaveLength(2);
     expect(person.coaching).toEqual(learned);
+  });
+  it('retires a placed coach from his post at the close at or after the age drawn for him (→STAFF-16)', () => {
+    const { w } = world(),
+      person = candidate(w);
+    refreshCoachingMarket(w, () => 0);
+    const job = person.employment.find((job) => !job.to)!;
+    expect(job.role).toBe('assistant');
+    // A season short of his age he keeps the post through the close.
+    person.born = w.year + 1 - staffRetirementAge(w.seed, person.id);
+    settleNpcCoaching(w, true);
+    expect(job.to).toBeUndefined();
+    w.year++;
+    settleNpcCoaching(w, true);
+    expect(job.to).toBeDefined();
+    // His coaching career is closed: no market places him again and no candidate list shows him.
+    w.calendar = { day: 1 };
+    refreshCoachingMarket(w, () => 0);
+    expect(person.employment.filter((job) => !job.to)).toHaveLength(0);
+    expect(staffCandidates(w, 'assistant').some((c) => c.id === person.id)).toBe(false);
   });
   it('keeps active NPC salary units valid through currency transitions and never quotes a negative elderly-coach wage', () => {
     const { w } = world(),

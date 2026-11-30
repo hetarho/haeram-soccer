@@ -22,7 +22,7 @@ import {
   staffQuote,
   withTerm,
 } from './staff';
-import { coachSeason, MANAGER_CAREER } from './coaching';
+import { coachSeason, MANAGER_CAREER, retiredFromFootball } from './coaching';
 import { pushInbox, readRelated } from './inbox';
 import { FIREFIGHTER_ARRIVAL_MORALE, managerTerm, STYLE_INFO } from './styles';
 import {
@@ -57,7 +57,7 @@ export function contractSeason(until: number) {
  */
 export function managerTermLimit(m: Pick<Manager, 'style' | 'born'>, start: number) {
   const most = managerTerm(m) === 1 ? 1 : 5;
-  return m.born === undefined ? most : Math.min(most, m.born + MANAGER_CAREER.retire - start);
+  return m.born === undefined ? most : Math.min(most, m.born + MANAGER_CAREER.termAge - start);
 }
 /** The term a manager signs for when the owner names none: his school's length, within the limit. */
 export function defaultManagerTerm(m: Pick<Manager, 'style' | 'born'>, start: number) {
@@ -78,11 +78,15 @@ function termRefusal(m: Pick<Manager, 'style'>) {
 /**
  * Terms for keeping the manager `term` more seasons (one when absent): the going wage, quote(120 +
  * ability) on the football index and fixed for the term, and a 10% signing fee. Only a contract
- * that ends at this season's close can be renewed, never an interim's or past his 70th year.
+ * that ends at this season's close can be renewed, never an interim's, one who retires at it or
+ * past his 70th year.
  */
 export function managerRenewal(w: World, term?: ContractTerm) {
   const m = w.manager;
   if (m.interim || m.until > w.year + 1) return undefined;
+  // One who retires at this close (→STAFF-16) has nothing to renew.
+  if (retiredFromFootball({ seed: w.seed, year: w.year + 1 }, m.person ?? m.id, m.born))
+    return undefined;
   const start = Math.max(m.until, w.year + 1),
     limit = managerTermLimit(m, start);
   if (limit < 1) return undefined;
@@ -371,7 +375,7 @@ export function yearlyStaff(w: World) {
   if (!m.interim && m.trust === 0) resign(w, TRUST_COLLAPSE, 'resigned');
   else if (
     !m.interim &&
-    (age !== undefined ? age >= MANAGER_CAREER.retire : m.since + 25 <= w.year)
+    (age !== undefined ? retiredFromFootball(w, m.person ?? m.id, m.born) : m.since + 25 <= w.year)
   )
     resign(w, sourceMessage('copy.ops_staff.91648c3b7d'), 'retired');
   // No manager renews himself (→STAFF-14): an unrenewed contract ends at the close.

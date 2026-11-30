@@ -11,6 +11,7 @@ import type {
   World,
 } from '../../contracts/src/types';
 import { currentDay } from './calendar';
+import { retiredFromFootball } from './coaching';
 import { recordStoreOf } from '../../contracts/src/record-store';
 import { forgetColdPerson, personOf } from './person-reads';
 export { forgetColdPerson, hasPerson, personIdsWithPrefix, personOf } from './person-reads';
@@ -57,9 +58,10 @@ export function referencedPeople(w: World): Set<string> {
 /**
  * Whether `person` holds a current role, so the engine may still change him and memory keeps him
  * (→SAVE-32): he plays or is free to; he holds a job or a manager beside him; he has a coaching
- * profile, or a manager's profile below 70; a loan is recorded on him; or a current post or offer
- * names him (`referencedPeople`, read once per walk by passing `referenced`). Every scan of
- * `peopleOf` reads only people this holds for, so moving the others out changes no outcome.
+ * or manager's profile and has not reached the age he retires at (→STAFF-16); a loan is recorded
+ * on him; or a current post or offer names him (`referencedPeople`, read once per walk by passing
+ * `referenced`). Every scan of `peopleOf` reads only people this holds for, so moving the others
+ * out changes no outcome.
  */
 export function hasCurrentRole(
   w: World,
@@ -70,8 +72,8 @@ export function hasCurrentRole(
     person.playing !== 'retired' ||
     person.employment.some((job) => !job.to) ||
     person.mentors.some((mentor) => !mentor.to) ||
-    !!person.coaching ||
-    (!!person.management && w.year - person.born < 70) ||
+    ((!!person.coaching || !!person.management) &&
+      !retiredFromFootball(w, person.id, person.born)) ||
     !!person.loan ||
     referenced.has(person.id)
   );

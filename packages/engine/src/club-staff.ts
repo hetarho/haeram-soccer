@@ -13,7 +13,7 @@ import { TAKEOVER_DECADES } from '../../contracts/src/owner';
 import { clamp, compareIds, integer, random, ratio } from './primitives';
 import { DELEGATED_TERM, STAFF_INFO, STAFF_ROLES } from './staff-info';
 import { coachWage, moneyCountry } from './staff';
-import { COACH_CAREER, coachProspect } from './coaching';
+import { COACH_CAREER, coachProspect, retiredFromFootball, staffRetirementAge } from './coaching';
 import { hasOwner } from './owner';
 import { networkCandidates, networkedCandidate } from './owner-traits';
 import { clubOf } from './player-state';
@@ -34,7 +34,7 @@ import { coachingEntryReady } from './coaching-entry';
  * the division above, who cost one annual wage of compensation. New free agents are drawn at
  * levels 45–85; a club's holder stands within 8 of its strength inside the same levels. Like the
  * manager market, a refresh's pool may grow past its floor by `growth` a draw, and a coach retires
- * at `retireAge` as a manager does.
+ * at the age drawn for him as a manager does (→STAFF-16).
  */
 export const STAFF_MARKET_CONFIG = {
   poolMin: 3,
@@ -45,13 +45,13 @@ export const STAFF_MARKET_CONFIG = {
   levels: [45, 85] as const,
   spread: 8,
   growth: 0.3,
-  retireAge: 70,
 } as const;
 /** Where a club and post missing from the market started counting, as the manager market's. */
 const MARKET_START = TAKEOVER_DECADES[0];
 
-const age = (w: World, member: Pick<Staff, 'born'>) =>
-  member.born === undefined ? 0 : w.year - member.born;
+/** Whether a coach has reached the age drawn for him (→STAFF-16); one without an age never has. */
+const retired = (w: World, member: Pick<Staff, 'id' | 'person' | 'born'>) =>
+  retiredFromFootball(w, member.person ?? member.id, member.born);
 /** The free agents each pool holds: 3–6, and 마당발's more (→OWNER-5). */
 function poolRange(w: World) {
   const more = networkCandidates(w);
@@ -62,7 +62,7 @@ function retainedCount(w: World, role: StaffRole) {
   let count = 0;
   const at = careerDate(w);
   for (const person of profiledCoaches(w))
-    if (person.coaching?.role === role && coachingEntryReady(person, at)) count++;
+    if (person.coaching?.role === role && coachingEntryReady(person, at, w)) count++;
   return count;
 }
 /** The newest `room` of a pool; the oldest leave first. */
@@ -141,11 +141,16 @@ export function openStaffMarket(w: World) {
   w.staffMarket = seeded(w, w.staffMarket?.clubs);
 }
 
-/** A club's post as its holder count stands, after holders who reached `retireAge` moved on. */
+/** A club's post as its holder count stands, after holders who reached their retirement moved on. */
 type Holder = { count: number; since: number; born: number };
 const holders = new Map<string, Holder>();
 const identityKey = (w: World, club: Club, role: StaffRole, count: number) =>
   `${w.seed}:club-staff:${club.id}:${role}:${count}`;
+const holderId = (club: Club, role: StaffRole, count: number) =>
+  `club-staff:${club.id}:${role}:${count}`;
+/** The year the club's `count`th holder of the post, born `born`, retires (→STAFF-16). */
+const holderRetires = (w: World, club: Club, role: StaffRole, count: number, born: number) =>
+  born + staffRetirementAge(w.seed, holderId(club, role, count));
 function holderOf(w: World, club: Club, role: StaffRole): Holder {
   const [stored, from] = w.staffMarket?.clubs[club.id]?.[role] ?? [0, MARKET_START];
   const cached = `${w.seed}:${club.id}:${role}:${stored}:${from}:${w.year}`;
@@ -155,9 +160,9 @@ function holderOf(w: World, club: Club, role: StaffRole): Holder {
     since = from,
     born =
       since - integer(random(`${identityKey(w, club, role, count)}:age`), ...COACH_CAREER.ages);
-  // A holder retires at `retireAge` and his club names the next (bounded for a far-future year).
-  for (let step = 0; born + STAFF_MARKET_CONFIG.retireAge <= w.year && step < 40; step++) {
-    since = born + STAFF_MARKET_CONFIG.retireAge;
+  // A holder retires at his drawn age and his club names the next (bounded for a far-future year).
+  for (let step = 0; holderRetires(w, club, role, count, born) <= w.year && step < 40; step++) {
+    since = holderRetires(w, club, role, count, born);
     count++;
     born =
       since - integer(random(`${identityKey(w, club, role, count)}:age`), ...COACH_CAREER.ages);
@@ -227,7 +232,7 @@ export function clubStaffMember(w: World, club: Club, role: StaffRole): Staff {
     room = Math.max(0, COACH_CAREER.prime - (w.year - born)),
     potential = clamp(Math.round(ability + room * (0.9 + r() * 0.9)), ability, 95);
   const member: Staff = {
-    id: `club-staff:${club.id}:${role}:${count}`,
+    id: holderId(club, role, count),
     role,
     name,
     ability,
@@ -247,7 +252,7 @@ const fee = (wage: string) => ratio(wage, 1n, 4n);
 /** The post's free agents we may sign now, at the going signing fee of a quarter of his wage. */
 export function freeStaff(w: World, role: StaffRole): StaffCandidate[] {
   return (staffMarketOf(w).free[role] ?? [])
-    .filter((member) => age(w, member) < STAFF_MARKET_CONFIG.retireAge)
+    .filter((member) => !retired(w, member))
     .map((member) => ({
       ...member,
       since: w.year,
@@ -329,14 +334,14 @@ const formerPlayerCoach = (w: World, member: Pick<Staff, 'person'>) =>
  * A paid coach who leaves our club, replaced, released or unrenewed, joins his post's free agents
  * at the going wage for his ability (→STAFF-49), with his record (→STAFF-50) once he has one.
  * Volunteers and former players, who wait as the people they are (→STAFF-27), do not; nor does
- * anyone past `retireAge`. His job with us is closed by whoever lets him go.
+ * anyone who has retired (→STAFF-16). His job with us is closed by whoever lets him go.
  */
 export function joinStaffPool(w: World, member: Staff) {
   if (
     !hasOwner(w) ||
     formerPlayerCoach(w, member) ||
     BigInt(member.wage) === 0n ||
-    age(w, member) >= STAFF_MARKET_CONFIG.retireAge
+    retired(w, member)
   )
     return;
   const m = market(w),
@@ -352,7 +357,7 @@ export function joinStaffPool(w: World, member: Staff) {
 /**
  * The markets move (→STAFF-49) every four league rounds and at the season close, once per date:
  * each free agent signs elsewhere with 25% from a stream of his own, so matches and other draws
- * stay put, or retires at `retireAge`; new free agents fill each pool. Before anyone owns a club
+ * stay put, or retires at the age drawn for him; new free agents fill each pool. Before anyone owns a club
  * nobody hires from them.
  */
 export function refreshStaffMarket(w: World) {
@@ -362,7 +367,7 @@ export function refreshStaffMarket(w: World) {
   for (const role of STAFF_ROLES) {
     const kept = (m.free[role] ?? []).filter(
       (member) =>
-        age(w, member) < STAFF_MARKET_CONFIG.retireAge &&
+        !retired(w, member) &&
         random(`${w.seed}:staff-market:${role}:${member.id}:${w.year}:${w.round}`)() >=
           STAFF_MARKET_CONFIG.signElsewhere,
     );

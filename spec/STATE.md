@@ -66,7 +66,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1077 | Save automatic progression every 120 s | SAVE | - | todo |
-| T1092 | Retire managers and coaches at an age drawn for each | STAFF HIST | - | todo |
 | T1078 | Store a never-clearing historic mark with every person | HIST SAVE ARCH | - | todo |
 | T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | todo |
 | T1079 | Delete people who leave football without the historic mark | ARCH HIST SAVE STAFF | T1092 T1093 | todo |
@@ -89,7 +88,6 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
