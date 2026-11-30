@@ -289,6 +289,7 @@
 - 261130 decided WEB-18 T1114: MAX pace design → one day per 0.01 s, run-ahead depth 7 as at x10, every day still shown; no per-frame coalescing (alt: deeper run-ahead | coalesce shown days per animation frame)
 - 261130 decided review/agent-read-cost-261201 T1115 T1116 T1117 T1118: si01 self-improve: read-cost splits of signings, schema parser, world and npc-market approved as export-preserving moves; world validation split waits for mn30 (alt: split all now | defer all)
 - 261130 decided review/progression-speed-261201 T1119 T1120 T1121 T1122: si01 self-improve: result-identical progression speed-ups approved (view identity, request before render, last-day progress post, fitPlaceWeights shared rows) (alt: measure in a browser first | skip)
+- 261130 parked review/agent-read-cost-261201: F5 engine MODULES.md map with an architecture test adds a maintenance duty and a failing check to every task that adds an engine module; needs the owner to accept that verification scope
 
 ## unlanded
 | id | tag | branch | commit | at |
