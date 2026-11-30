@@ -1,5 +1,5 @@
 # WEB Browser game delivery
-> r232 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r233 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
 - WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Supabase and Flutter are deferred.
@@ -105,7 +105,8 @@
   - Own players' minutes (with substitutions), goals, assists, xG, xA, key passes, final-third accuracy, progressive passes, xT added, box entries and cards.
   - The post-match material (→WEB-84) opens from it when the owner watched the match.
   - Matches before the advanced counters say so instead of showing zeros.
-  - Metric names open their glossary entry (→WEB-53); no synthetic player ratings.
+  - Each own participant shows the settled match rating to one decimal next to his name in the player contributions, with the credited own-box tackles and interceptions beside his defensive counts (→=MATCH-41/42/43). Order by rating, using the existing contribution order for ties and matches with no ratings. The report briefly explains the position weighting and estimated off-ball contribution. An earlier record without ratings shows a localized unavailable state.
+  - Metric names open their glossary entry (→WEB-53).
   - Final analysis stays hidden until live playback reaches the end or the user explicitly selects the result; absent samples display an unavailable value.
 
 - WEB-23 [o] After a live result has been revealed, or while viewing an archived match, explicit detail offers touchable kickoff, halftime, final-whistle, recorded-goal, red-card and substitution navigation, with added time shown as 45+n and 90+n. Seeking pauses presentation and preserves settled results and the game date. Goal buttons show recorded running scores in chronological order; historical playback never fabricates minute-level action statistics.
@@ -468,6 +469,7 @@
   - A historical or already settled match offers no kit-changing action. Skipping preparation keeps automatic selection and the existing watch/play-through paths.
 
 - WEB-89 [o] Existing league, player-comparison and scouting statistics display the complete settled records available under →MATCH-26/27 and →HIST-17, using the same metric definitions and denominators for own and other clubs.
+  - Player ratings are an evaluation shown in the own-match contributions and award podium (→=WEB-22/111). League, comparison and scouting statistics keep the settled basic and advanced counters and their sample sizes.
   - probability-generated game facts are not shown as missing or estimates solely because of their engine path. Missing historical periods remain unavailable; partial tracking names its starting point and sample size, never a fabricated full season or zero.
   - retain existing navigation and load detail on request; no engine-selection control or new world-simulation settings are introduced.
 
@@ -607,6 +609,7 @@
 
 - WEB-111 [o] 클럽 기록실's 발롱도르 view shows the award season by season (→!PLAYER-27). ← fans follow who was the world's best each year, and whether one of ours ever was
   - a season stepper as →WEB-40's, over the closed seasons with an award, opens on the latest: its podium — place, player, club, position, goals, assists, appearances, team honours counted and points — with our club's players marked.
+  - Beside the podium's total points, show the archived one-decimal average match rating, rated minutes and points earned from that rating (→=HIST-13). Explain that the selected rated season used an average weighted by minutes played. For a podium scored without ratings, mark the rating as unavailable and identify the award as decided without match ratings. Keep the stored places and points on both paths.
   - below it every winner newest first, then most wins by player and by club, our club's row kept in view; every player opens his sheet (→WEB-59), a club its team sheet (→WEB-58).
   - before the first award the view says when the award begins or that no closed season was tracked whole; it never shows an empty podium.
   - player sheets show a player's Ballon d'Or wins and podium places with their seasons, derived from the archived podiums (→HIST-13).
@@ -638,6 +641,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r233 261129 WEB-22✎ report excludes synthetic ratings→shows settled ratings and defensive context in final and archived own-match contributions · WEB-89✎ complete settled comparison statistics→complete counters with ratings on their dedicated surfaces · WEB-111✎ podium with production, honours and points→also shows the rating sample and points used, or their absence
 - r232 261124 WEB-119✎ recompute stopped reads for the current day→allow reuse of unchanged discipline and office inputs across days with fresh-read reply parity
 - r231 261124 WEB-14✎ fixed top-preset summary→localized gate-forecast summary with a factual applied-price event · WEB-72✎ art stage naming implicit and period kit generic→alt text follows the completed-stage counter and Sticker Club heritage/terraces stage-10 locker rooms depict association-football kit
 - r230 261120 WEB-72✎ distinct artwork for nine stadium stages→distinct artwork for every completed ECON-32 stadium stage, including 105,000 and 120,000

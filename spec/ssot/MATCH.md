@@ -1,5 +1,5 @@
 # MATCH Observable match simulation
-> r70 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
+> r71 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
 
 ## decisions
 - MATCH-1 [o] Every match is settled once, as one joint probabilistic draw of its whole record (→!MATCH-22/26/27): two halves of 45 minutes plus added time, and extra time and a shoot-out where →MATCH-6 calls for them. The record is the only source of match facts; an own match's script and picture (→!MATCH-38/39) are made from it and never change it. ← one way of settling a match for every club, and a picture that cannot disagree with the record
@@ -207,6 +207,7 @@
   - no heat map is drawn or kept — per match, per player or per season. ← material exists only for watched matches, so a season map would describe part of a season
 - MATCH-26 [o] Every match's record is the complete numerical result contract, with one meaning and unit for each value (→MATCH-3/4/13/27).
   - every new result supplies scores, basic team/player metrics, team xG, all advanced team/player counters, actual participation minutes, incidents and period/knockout outcomes. A supported counter cannot be omitted, filled with a placeholder zero or labelled unavailable solely because the match used probability.
+  - the full aggregate path also settles the player evaluations under →=MATCH-41/42/43.
   - values are generated together as one simulated match, conditioned on the clubs, starting players, roles, tactics, strength, home advantage, fatigue and era. The numbers are settled game facts used by records and later progression; they are not independent decorative draws.
   - a record needs no ball/player frame trace, and no per-action archive is kept for a fixture without the own club. Map and archive lifetimes remain →MATCH-5/25 and →HIST-2/16/17; named participants follow →WORLD-6/11.
 - MATCH-27 [o] A settled result is internally consistent.
@@ -349,6 +350,27 @@
   - Export provenance includes engine SHA, seed, fixture and record digest; mismatched match inputs or settled records fail the comparison build. Scripts, staged positions and picture metrics may differ.
   - Controls, errors, accessibility text, captions and Canvas labels follow →=ARCH-32. The HTML embeds its data and required resources, opens without an application server and exposes no game mutation path.
 
+- MATCH-41 [o] Every post-takeover fixture on the full aggregate path settles one match rating from 1.0 to 10.0 in tenths for each player with positive recorded minutes, on both sides (→!MATCH-22/26/27). ← one scale covers starters, substitutes and opposing players
+  - Use the match's credited minutes, including extra time under the same convention as the other player counters. An unused substitute has no rating. Shootout kicks contribute neither minutes nor actions to the rating.
+  - Position weights follow the actual GK, DF, MF and FW slots occupied in the participation plan (→!PLAYER-3). Average each coefficient by the minutes in those slots if a player changes lines during the match.
+  - The rating is a deterministic evaluation of settled facts. It consumes no fixture random draws and plays no part in producing the score, counters, lineup, development or strength. Watched matches, unwatched matches and helper-worker settlements use the same inputs and calculation. Pre-takeover results-only fixtures carry no rating.
+
+- MATCH-42 [o] The decisive-defending input is the count of a player's credited tackles and interceptions that win the ball inside his own penalty box (→!MATCH-13/14/16). ← the report can point to an observed defensive contribution even when the player neither scores nor assists
+  - For a carry or take-on stopped by a tackle use its start cell. For a pass intercepted use its destination cell. Read both in the attacker's frame. Count only the wins attributed by the match ledger. The box wins are a subset of the player's tackles plus interceptions. Saves use the separate recorded save count.
+
+- MATCH-43 [o] A match rating rewards chance creation, finishing, ball wins and saves in proportion to the position played, with a bounded off-ball allowance (→!MATCH-41/42 →=PLAYER-26).
+  - Ball use = min(1.60, 0.11 × successful take-ons + 0.09 × key passes + 0.40 × xA in goals + 0.04 × line-breaking passes). Read the settled xA hundredths in goal units.
+  - Defence = min(2.00, 0.12 × tackles + 0.14 × interceptions + 0.25 × own-box wins + 0.24 × saves). Box wins receive a contextual bonus on top of the ordinary credit.
+  - Finishing = min(2.40, 0.80 × goals + 0.45 × assists + 0.06 × non-goal shots on target).
+  - Errors = min(0.40, 0.025 × failed take-ons + 0.035 × fouls) plus 0.75 when dismissed, otherwise 0.15 per yellow. A second-yellow dismissal uses the dismissal charge.
+  | line | ball use weight | defence weight | routine activity allowance |
+  |---|---:|---:|---:|
+  | GK | 0.40 | 1.15 | 0.50 |
+  | DF | 0.75 | 1.10 | 0.65 |
+  | MF | 1.00 | 0.80 | 0.70 |
+  | FW | 1.00 | 0.60 | 0.45 |
+  - Start at 6.0 and add the weighted ball use, weighted defence, finishing and off-ball allowance. Subtract errors and the routine activity allowance × min(1, minutes / 90). Use action totals as recorded in the player's stint so a late decisive contribution counts without extrapolating cameo statistics to 90 minutes. Clamp once to 1.0–10.0 and round to the nearest tenth, halves upward.
+
 ## flow
 - Fixture: prepared squads and fixture conditions → aggregate joint match facts (→ extra time and shootout in a cup tie) → complete record → invariant validation → ordinary world settlement and bounded aggregates.
 - Own match: record → script (every recorded action once) → post-match material; when watched: script → staging → playback (pass | loss | out | foul | offside | shot → restart or play on → half-time → full time) → visible feedback.
@@ -357,6 +379,7 @@
 - A career on an earlier match model moves to this one prospectively at its next safe boundary (→SAVE-23); its settled matches keep their records.
 
 ## chg
+- r71 261129 MATCH-26✎ complete numerical result→also carries post-takeover match ratings · MATCH-41+ eligible appearances, actual slot weights and settlement parity · MATCH-42+ attributed own-box defensive wins · MATCH-43+ capped action scoring, position coefficients and off-ball allowance
 - r70 261119 MATCH-16✎ the place fit within 0.1% in other fixtures→exact in every fixture (measured 261119 after T983: the tolerance saved 1.2% of a non-match day and moved NPC per-90 role averages by up to 0.8%)
 - r69 261119 MATCH-5✎ each own player keeps a season heat map at the close→no season map; only watched matches keep material · MATCH-7✎ script and material written watched or not→only for a watched own match · MATCH-16✎ +the place fit is exact in the own match, within 0.1% in other fixtures · MATCH-25✎ heat maps, material for every own match→no heat maps, material only for a watched own match · MATCH-38✎ written at settlement watched or not→only for a watched match
 - r68 261114 MATCH-39✎ pressed pass may exhaust receiver allowance before pressure arrives→separately capped visible-pressure preparation reusing the same release watch and existing 5 s allowance

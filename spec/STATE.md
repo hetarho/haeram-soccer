@@ -21,20 +21,20 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 54 | 54 | - | 2 |
-| WEB | 232 | 232 | - | 0 |
+| WEB | 233 | 233 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 70 | 70 | - | 0 |
+| MATCH | 71 | 71 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 44 | 44 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
 | EURO | 4 | 4 | - | 0 |
-| HIST | 30 | 30 | - | 0 |
-| SAVE | 76 | 76 | - | 0 |
+| HIST | 31 | 31 | - | 0 |
+| SAVE | 77 | 77 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 20 | 20 | - | 0 |
+| PLAYER | 21 | 21 | - | 0 |
 
 ## review
 | id | st |
@@ -68,6 +68,13 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1068 | Define compatible match rating records | ARCH SAVE HIST MATCH | - | todo |
+| T1069 | Calculate position-weighted match ratings | ARCH MATCH PLAYER | T1068 | todo |
+| T1070 | Settle ratings with the full match record | ARCH MATCH PLAYER SAVE | T1069 | todo |
+| T1071 | Accumulate rated minutes in season records | ARCH MATCH HIST SAVE | T1070 | todo |
+| T1072 | Use season ratings in the Ballon d'Or award | ARCH PLAYER HIST CLUB SAVE | T1071 | todo |
+| T1073 | Show ratings in the own-match report | ARCH WEB MATCH HIST SAVE | T1071 | todo |
+| T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -81,6 +88,7 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 
 ## next
+- `gusta-implement-task T1068`
 - fs24/fs24c (261124): 0.8.24 fixed main CI (T1039 and three journey test budgets/waits; first green run since 0.8.19 at 0211dd2a0), stad20 follow-ups T1053-T1057 and T1059, speed-up T1058 (다음 이벤트 x0.30-0.75, decisions x0.23-0.37). 0.8.25 adds T1062 (open/import x0.68-0.81). T1061 was reverted after an independent review found stale-row saves; T1065 re-lands it. reports/261124-fs24, reports/261124-fs24c. 0.8.26 (fs24f): T1066 unlocks management after a stop (catch-up in flight; a reopened match view), T1065 adds stale-row regression tests and keeps the full-diff save; reports/261124-fs24f.
 - ovr20 (261120): season-close Club OVR landed as 0.8.20 (T1040 archive, T1041 past tables, 구단 성장 and generation champions); reports/261120-ovr20.
 - Save storage redesign (261119, owner): SQLite game database shared by web and app (ARCH r51, SAVE r72, WEB r224, KIT r11). Interim save fix T999–T1002 (no Brotli/CJK/per-save validation/packing, 256 MiB/1 GiB) lands first as its own patch; then T1003–T1018 and T1022 (record store, changed-row saves, slots, .haeram-save export/import, season backup, one playing tab, records out of memory, measurements). Start with `gusta-implement-task T999`.
