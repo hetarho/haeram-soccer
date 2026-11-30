@@ -48,9 +48,9 @@ export function personReader(w: World, ids: () => Iterable<string>) {
   return (id: string) => w.people?.[id] ?? coldPerson(w, id, read);
 }
 /** Whether the world keeps a person `id`, in memory or as a cold row of its store. */
-export function hasPerson(w: World, id: string): boolean {
+export function hasPerson(w: World, id: string, read?: RecordReader): boolean {
   if (w.people?.[id]) return true;
-  return !!recordStoreOf(w)?.get('person', id)?.cold;
+  return !!(read ? read(id) : recordStoreOf(w)?.get('person', id))?.cold;
 }
 /**
  * The IDs of every person the world keeps starting with `prefix`, in memory or as cold rows:

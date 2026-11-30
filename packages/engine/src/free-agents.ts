@@ -1,5 +1,5 @@
 import { distressFreeNeed, distressSigningReason, forcedSales } from './distress';
-import { personOf } from './person-reads';
+import { personOf, personReader } from './person-reads';
 import { lastPlayerMove, retirePlayerRecord } from './player-records';
 import { recordRetirementNews } from './news';
 import { message as sourceMessage } from '../../contracts/src/messages';
@@ -172,9 +172,13 @@ export function capFreeAgents(w: World) {
 
 /** A whole season unsigned ends a career; the remaining pool ages without training. */
 export function closeFreeAgents(w: World, closedYear: number) {
+  const pool = freeAgentsOf(w);
+  const readPerson = personReader(w, () =>
+    pool.filter((p) => p.freeSince > closedYear).map((p) => p.id),
+  );
   const stayed: FreeAgent[] = [];
-  for (const p of freeAgentsOf(w)) {
-    if (p.freeSince <= closedYear || personOf(w, p.id)?.retirement) {
+  for (const p of pool) {
+    if (p.freeSince <= closedYear || readPerson(p.id)?.retirement) {
       retireFreeAgent(w, p);
       freePlace(w, p.id);
     } else {
@@ -296,8 +300,10 @@ class WantedLines {
 /** Ablest affordable first; contested players prefer stature, then wage in comparable money. */
 export function refreshFreeAgents(w: World, year = w.year) {
   // A war gap or an older checkpoint may leave an announced retiree in the held pool.
-  w.freeAgents = freeAgentsOf(w).filter((p) => {
-    const person = personOf(w, p.id);
+  const pool = freeAgentsOf(w);
+  const readPerson = personReader(w, () => pool.map((p) => p.id));
+  w.freeAgents = pool.filter((p) => {
+    const person = readPerson(p.id);
     if (
       year - p.born < RETIREMENT.lastAge &&
       person?.playing !== 'retired' &&

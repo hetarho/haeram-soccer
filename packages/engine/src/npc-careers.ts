@@ -3,9 +3,10 @@ import { pruneRenewalBids } from './renewal-bids';
 import { hasPlayerRecord, retirePlayerRecord, settleAbsentPlayerRecords } from './player-records';
 import { recordRetirementNews } from './news';
 /** The shared summer of every playable club nobody owns (→WORLD-16). */
-import type { Club, Player, World } from '../../contracts/src/types';
+import type { Club, PersonCareer, Player, World } from '../../contracts/src/types';
 import { atCareerDate } from './person-careers';
-import { personIdsWithPrefix, personOf } from './person-reads';
+import { recordReader, recordStoreOf, type RecordReader } from '../../contracts/src/record-store';
+import { hasPerson, personReader } from './person-reads';
 import { announceNpcRetirements, RETIREMENT, retirePerson, retirementAnnounceDay } from './careers';
 import { TRAINING_GROUND } from './facility-model';
 import { clubManager } from './managerMarket';
@@ -164,10 +165,10 @@ function npcYouthIds(w: World) {
     ...w.players.map((p) => p.id),
     ...(w.academy?.players ?? []).map((p) => p.id),
     ...(w.freeAgents ?? []).map((p) => p.id),
-    ...Object.keys(w.people ?? {}),
-    ...Object.keys(w.playerRecords ?? {}),
   ]);
 }
+const YOUTH_ID_LOOKAHEAD = 8;
+
 /**
  * A club's youth intake (→WORLD-16): its academy's count, then any youngsters its standing size or
  * a line needs. A war-gap summer (`refillOnly`) takes only the refills, ready to play (→WORLD-14).
@@ -183,9 +184,15 @@ export function intakeNpcYouth(
   if (!players || !c.levels) return;
   const count = refillOnly ? 0 : NPC_YOUTH.byAcademy[c.levels.academy]!.count;
   let added = 0;
-  // `used` holds the people and player records in memory; a cold person's or record's ID is never
-  // taken again either (→SAVE-32).
-  const kept = personIdsWithPrefix(w, `${c.id}:y:${year}:`);
+  const prefix = `${c.id}:y:${year}:`;
+  const canBatch = recordStoreOf(w)?.getMany !== undefined;
+  const held = (id: string) =>
+    used.has(id) ||
+    (w.people && Object.hasOwn(w.people, id)) ||
+    (w.playerRecords && Object.hasOwn(w.playerRecords, id));
+  let nextRead = 0;
+  let people: RecordReader | undefined;
+  let records: RecordReader | undefined;
   for (
     let serial = 0;
     added < count || players.length < NPC_SQUAD.size || lacksLine(players);
@@ -193,8 +200,20 @@ export function intakeNpcYouth(
   ) {
     const state = clubRegistration(c, year, players);
     if (state.total >= state.ceiling) break;
-    const id = `${c.id}:y:${year}:${serial}`;
-    if (used.has(id) || kept.has(id) || hasPlayerRecord(w, id)) continue;
+    const id = prefix + serial;
+    if (held(id)) continue;
+    // Look ahead within this club's serials. A retained cold person or record still reserves its ID.
+    if (canBatch && serial >= nextRead) {
+      nextRead = serial + YOUTH_ID_LOOKAHEAD;
+      const keys: string[] = [];
+      for (let next = serial; next < nextRead; next++) {
+        const key = prefix + next;
+        if (!held(key)) keys.push(key);
+      }
+      people = recordReader(w, 'person', () => keys);
+      records = recordReader(w, 'player_record', () => keys);
+    }
+    if (hasPerson(w, id, people) || hasPlayerRecord(w, id, records)) continue;
     const { age, level, potential } = youthDraw(w, c, id, added >= count, refillOnly);
     const p = generatedPlayer(
       c.country,
@@ -321,8 +340,7 @@ export function closeNpcSummer(w: World, afterRetirements?: () => void, matches 
   atCareerDate(w, { year: w.year, day: retirementAnnounceDay(w.year) }, () =>
     announceNpcRetirements(w),
   );
-  const retiring = (p: Player) => {
-    const person = personOf(w, p.id);
+  const retiring = (p: Player, person: PersonCareer | undefined) => {
     const year = person?.retirement?.year ?? p.retiring;
     return (
       person?.playing === 'retired' ||
@@ -333,8 +351,10 @@ export function closeNpcSummer(w: World, afterRetirements?: () => void, matches 
   for (const [id, players] of Object.entries(w.squads ?? {})) {
     const c = clubById(w, id);
     if (!c?.levels) continue;
+    const readPerson = personReader(w, () => players.map((p) => p.id));
     for (const p of players)
-      if (retiring(p) && retirePlayerRecord(w, p, id)) recordRetirementNews(w, p, id);
+      if (retiring(p, readPerson(p.id)) && retirePlayerRecord(w, p, id))
+        recordRetirementNews(w, p, id);
     const manager = clubManager(w, c);
     // A skipped summer's development stands for its whole season, which has no rounds, so a
     // prodigy's rule reads his age in that season (→WORLD-14, PLAYER-15).
@@ -349,10 +369,11 @@ export function closeNpcSummer(w: World, afterRetirements?: () => void, matches 
       });
   }
   for (const [id, players] of Object.entries(w.squads ?? {})) {
+    const readPerson = personReader(w, () => players.map((p) => p.id));
     w.squads![id] = players.filter((p) => {
       // Current-only: a squad player holds a current role, so memory holds him (T1014).
       const person = w.people?.[p.id];
-      const retire = retiring(p);
+      const retire = retiring(p, readPerson(p.id));
       if (retire && person) retirePerson(w, person, false);
       return !retire;
     });

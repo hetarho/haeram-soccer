@@ -83,7 +83,7 @@
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
 | T1104 | Fix phase 2 gate failure | ARCH | - | todo |
-| T1107 | Batch stored player lookups at season close | ARCH | T1106 | todo |
+| T1107 | Batch stored player lookups at season close | ARCH | T1106 | doing@261130.xr30 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

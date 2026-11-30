@@ -6,7 +6,12 @@
  */
 import { ownMatchesFrom } from './own-matches';
 import { archiveSummaries } from './archives';
-import { recordStoreOf } from '../../contracts/src/record-store';
+import {
+  recordReader,
+  recordStoreOf,
+  type RecordReader,
+  type StoredRow,
+} from '../../contracts/src/record-store';
 import type {
   MatchRecord,
   Player,
@@ -24,13 +29,13 @@ type Records = NonNullable<World['playerRecords']>;
  */
 const coldRecords = new WeakMap<World, Map<string, PlayerRecord>>();
 /** The cold row of `id` in `w`'s attached store, parsed once; rows memory holds are not read. */
-function coldRecord(w: World, id: string): PlayerRecord | undefined {
+function coldRecord(w: World, id: string, stored?: StoredRow): PlayerRecord | undefined {
   const store = recordStoreOf(w);
   if (!store) return undefined;
   let parsed = coldRecords.get(w);
   const hit = parsed?.get(id);
   if (hit) return hit;
-  const row = store.get('player_record', id);
+  const row = stored ?? store.get('player_record', id);
   if (!row?.cold) return undefined;
   const record = JSON.parse(row.data) as PlayerRecord;
   if (!parsed) coldRecords.set(w, (parsed = new Map()));
@@ -45,9 +50,9 @@ export function playerRecordOf(w: World, id: string): PlayerRecord | undefined {
   return w.playerRecords?.[id] ?? coldRecord(w, id);
 }
 /** Whether the world keeps a record of player `id`, in memory or as a cold row. */
-export function hasPlayerRecord(w: World, id: string): boolean {
+export function hasPlayerRecord(w: World, id: string, read?: RecordReader): boolean {
   if (w.playerRecords?.[id]) return true;
-  return !!recordStoreOf(w)?.get('player_record', id)?.cold;
+  return !!(read ? read(id) : recordStoreOf(w)?.get('player_record', id))?.cold;
 }
 /** The last recorded move of player `id`, wherever his record is kept. */
 export function lastPlayerMove(w: World, id: string): PlayerMove | undefined {
@@ -60,13 +65,17 @@ export function lastPlayerMove(w: World, id: string): PlayerMove | undefined {
  * world does not keep returns undefined. It is saved like any current record until it leaves
  * memory again.
  */
-export function restorePlayerRecord(w: World, id: string): PlayerRecord | undefined {
+export function restorePlayerRecord(
+  w: World,
+  id: string,
+  read?: RecordReader,
+): PlayerRecord | undefined {
   const held = w.playerRecords?.[id];
   if (held) return held;
   const store = recordStoreOf(w);
-  const stored = store?.get('player_record', id);
+  const stored = read ? read(id) : store?.get('player_record', id);
   if (!store || !stored?.cold) return undefined;
-  const record = coldRecord(w, id)!;
+  const record = coldRecord(w, id, stored)!;
   coldRecords.get(w)?.delete(id);
   // Memory holds records in stored `seq` order, then those not saved yet, which came after it.
   const records: Records = {};
@@ -86,9 +95,9 @@ export function restorePlayerRecord(w: World, id: string): PlayerRecord | undefi
   return record;
 }
 /** The record of player `id` for a write: a cold one is brought back first, a missing one made. */
-export function playerRecord(w: World, id: string): PlayerRecord {
+export function playerRecord(w: World, id: string, read?: RecordReader): PlayerRecord {
   return (
-    restorePlayerRecord(w, id) ??
+    restorePlayerRecord(w, id, read) ??
     ((w.playerRecords ??= {})[id] = { moves: [], lines: [], linked: false })
   );
 }
@@ -183,6 +192,8 @@ export function restorePlayerLinks(w: World) {
     for (const item of items) for (const id of item.players ?? []) restore(id);
 }
 
+const SEASON_LINE_BATCH_SIZE = 256;
+
 /** The season's settled competitions share one line per player and club, including winter moves. */
 export function closePlayerLines(w: World) {
   if (w.npcSeason?.year !== w.year) return;
@@ -211,13 +222,25 @@ export function closePlayerLines(w: World) {
         if (part.cleanSheets === undefined) delete line.cleanSheets;
         else if (line.cleanSheets !== undefined) line.cleanSheets += part.cleanSheets;
       }
-  for (const [id, clubs] of lines) {
-    const record = playerRecord(w, id);
-    record.lines = [
-      ...(record.lines ?? []).filter((line) => line.year !== w.year),
-      ...clubs.values(),
-    ];
+  const batch: [string, Map<string, PlayerSeasonLine>][] = [];
+  const writeLines = () => {
+    const read = recordReader(w, 'player_record', () =>
+      batch.filter(([id]) => !w.playerRecords?.[id]).map(([id]) => id),
+    );
+    for (const [id, clubs] of batch) {
+      const record = playerRecord(w, id, read);
+      record.lines = [
+        ...(record.lines ?? []).filter((line) => line.year !== w.year),
+        ...clubs.values(),
+      ];
+    }
+    batch.length = 0;
+  };
+  for (const entry of lines) {
+    batch.push(entry);
+    if (batch.length === SEASON_LINE_BATCH_SIZE) writeLines();
   }
+  if (batch.length) writeLines();
 }
 
 /** Snapshot before annual development changes the last season's player; own rows have their own lifetime. */

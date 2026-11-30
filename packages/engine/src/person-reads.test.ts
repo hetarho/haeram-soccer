@@ -7,8 +7,11 @@ import {
 } from '../../contracts/src/record-store';
 import type { PersonCareer, World } from '../../contracts/src/types';
 import { memoryRecordStore } from '../../../tests/fixtures/node-sqlite';
+import { intakeNpcYouth } from './npc-careers';
 import { forgetColdPerson, hasPerson, personIdsWithPrefix, personOf } from './person-careers';
 import { personReader } from './person-reads';
+import { foundSquads } from './persisted-squads';
+import { worldMarketFixture } from './world-market.testkit';
 
 const person = (id: string, name = id): PersonCareer => ({
   id,
@@ -119,5 +122,43 @@ describe('person reads through the record store (→SAVE-32, →ARCH-36)', () =>
     expect(keys).not.toHaveBeenCalled();
     expect(read(b.id)).toEqual(b);
     expect(read('missing')).toBeUndefined();
+  });
+
+  it('skips cold youth IDs across lookup windows and sees a later committed ID', () => {
+    const start = worldMarketFixture();
+    start.clubs[2]!.representative = true;
+    foundSquads(start);
+    const clubId = start.clubs[1]!.id;
+    start.squads![clubId] = [];
+    const youthId = (serial: number) => `${clubId}:y:${start.year + 1}:${serial}`;
+    const store = memoryRecordStore();
+    const collisions = Array.from({ length: 9 }, (_, serial): StoredRow =>
+      serial % 2 === 0
+        ? row(person(youthId(serial)), serial, true)
+        : {
+            table: 'player_record',
+            key: youthId(serial),
+            seq: serial,
+            cold: true,
+            data: JSON.stringify({ moves: [], lines: [], linked: true }),
+          },
+    );
+    store.write({ put: collisions, delete: [] });
+    const intake = (records: typeof store) => {
+      const w = attachRecordStore(structuredClone(start), records);
+      intakeNpcYouth(w, w.clubs[1]!);
+      return w.squads![clubId]!;
+    };
+
+    const first = intake(store);
+    expect(first[0]?.id).toBe(youthId(9));
+    expect(first).toEqual(intake({ ...store, getMany: undefined }));
+    for (const entry of collisions) expect(store.get(entry.table, entry.key)).toEqual(entry);
+
+    const justKept = row(person(youthId(9)), 9, true);
+    store.write({ put: [justKept], delete: [] });
+    const second = intake(store);
+    expect(second[0]?.id).toBe(youthId(10));
+    expect(second).toEqual(intake({ ...store, getMany: undefined }));
   });
 });
