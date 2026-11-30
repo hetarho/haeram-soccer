@@ -10,7 +10,7 @@ import { newsJournalSchema } from './news';
 import { z } from 'zod';
 z.config({ jitless: true });
 import type { GenerationDigest, GenerationFeatKind, SponsorSlot, World } from './types';
-import { PD, PLAYER_DETAIL_SIZE, TD, TEAM_DETAIL_SIZE } from './detail';
+import { M, PD, PLAYER_DETAIL_SIZE, TD, TEAM_DETAIL_SIZE } from './detail';
 import { BUILD_OPTIONS, STRATEGY_NAME_LIMIT } from './build';
 import { ATTRIBUTES, FREE_AGENT_CAP, LINES, PLAY_TRAITS, POSITIONS } from './player';
 import type { Position, Positions } from './player';
@@ -29,6 +29,7 @@ import {
 } from './match-model';
 import { managerHistoryFactsSchema } from './manager-history';
 import { RECENT_RESULT_LIMIT } from './recent-results';
+import { MATCH_RATING_SCALE, matchRatingsConsistent, ratingTotalConsistent } from './match-rating';
 import { DIVIDEND_SHARES, OWNER_TRAIT_IDS, OWNER_TRAIT_LIMIT, WEALTH_TIER_IDS } from './owner';
 const money = z.string().regex(/^-?\d{1,80}$/);
 /** Money that is never negative: wages asked, contract amounts. */
@@ -436,11 +437,25 @@ export const matchMaterialSchema = z.object({
   network: materialRow(3 * 30 + 3 * 300),
   report: materialRow(60),
 });
-const match = fixture
+const scoreTenths = z
+  .number()
+  .int()
+  .min(MATCH_RATING_SCALE.minTenths)
+  .max(MATCH_RATING_SCALE.maxTenths);
+export const matchRecordSchema = fixture
   .extend({
     score,
     metrics: z.tuple([metrics, metrics]),
-    players: z.array(z.object({ id, metrics, detail: playerDetail.optional() })).max(60),
+    players: z
+      .array(
+        z.object({
+          id,
+          metrics,
+          detail: playerDetail.optional(),
+          rating: z.tuple([scoreTenths, z.number().int().nonnegative()]).optional(),
+        }),
+      )
+      .max(60),
     highlights: z
       .array(
         z.object({
@@ -468,9 +483,10 @@ const match = fixture
     model: z.enum(MATCH_MODEL_REVISIONS).optional(),
     managerTenure: id.optional(),
   })
-  .refine((m) => !m.lineCounts || m.lineCounts[0] + m.lineCounts[1] === m.players.length);
+  .refine((m) => !m.lineCounts || m.lineCounts[0] + m.lineCounts[1] === m.players.length)
+  .refine(matchRatingsConsistent);
 /** Current-season NPC aggregates under the full model (→HIST-17); widths follow the record rows. */
-const npcSeasonSchema = z.strictObject({
+export const npcSeasonSchema = z.strictObject({
   year: season,
   model: z.enum(MATCH_MODEL_REVISIONS),
   trackedFrom: trackingBoundarySchema,
@@ -508,11 +524,19 @@ const npcSeasonSchema = z.strictObject({
                       cleanSheets: z.number().int().nonnegative().max(1000).optional(),
                       metrics,
                       detail: playerDetail,
+                      rating: z
+                        .tuple([z.number().int().positive(), z.number().int().positive()])
+                        .optional(),
                     })
                     .refine(
                       (part) =>
                         part.starts <= part.appearances &&
-                        (part.cleanSheets === undefined || part.cleanSheets <= part.starts),
+                        (part.cleanSheets === undefined || part.cleanSheets <= part.starts) &&
+                        (part.rating === undefined ||
+                          ratingTotalConsistent(
+                            part.rating,
+                            Math.min(part.metrics[M.minutes]!, part.appearances * 120),
+                          )),
                     ),
                 )
                 .min(1)
@@ -679,21 +703,38 @@ export const seasonArchiveSchema = z.object({
   // The podium, winner first (→PLAYER-27): three distinct players at most.
   ballonDor: z
     .array(
-      z.strictObject({
-        id,
-        name: text,
-        club: id,
-        position,
-        goals: z.number().int().nonnegative(),
-        assists: z.number().int().nonnegative(),
-        appearances: z.number().int().min(1).max(200),
-        points: z.number().int().nonnegative(),
-        honours: z.array(z.enum(['europe', 'europe-final', 'continental', 'league', 'cup'])).max(5),
-      }),
+      z
+        .strictObject({
+          id,
+          name: text,
+          club: id,
+          position,
+          goals: z.number().int().nonnegative(),
+          assists: z.number().int().nonnegative(),
+          appearances: z.number().int().min(1).max(200),
+          points: z.number().int().nonnegative(),
+          honours: z
+            .array(z.enum(['europe', 'europe-final', 'continental', 'league', 'cup']))
+            .max(5),
+          rating: z
+            .strictObject({
+              averageTenths: scoreTenths,
+              ratedMinutes: z.number().int().positive(),
+              points: z.number().int().nonnegative(),
+            })
+            .optional(),
+        })
+        .refine(
+          (place) =>
+            !place.rating ||
+            (place.rating.points <= place.points &&
+              place.rating.ratedMinutes <= place.appearances * 120),
+        ),
     )
     .min(1)
     .max(3)
     .refine((places) => new Set(places.map((place) => place.id)).size === places.length)
+    .refine((places) => places.every((place) => !!place.rating === !!places[0]?.rating))
     .optional(),
 });
 const knockoutRound = z.strictObject({
@@ -1352,7 +1393,7 @@ export const worldSchema: z.ZodType<World> = z.object({
   kitChoice: fixtureKitChoiceSchema.optional(),
   designCommission: designCommissionSchema.optional(),
   ownMatchesBase: z.number().int().nonnegative().optional(),
-  ownMatches: z.array(match).max(100000),
+  ownMatches: z.array(matchRecordSchema).max(100000),
   newsJournal: newsJournalSchema.optional(),
   careerReads: z.preprocess((value) => {
     const format =

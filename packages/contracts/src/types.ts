@@ -21,6 +21,7 @@ import type {
 } from './owner';
 import type { RecentResults } from './recent-results';
 import type { MatchScript, StagingSide } from './match-script';
+import type { BallonDorRating, MatchPlayerRating } from './match-rating';
 import type {
   IntentionObservation,
   MatchModelRevision,
@@ -743,7 +744,7 @@ export interface MatchRecord extends Fixture {
   score: Score;
   metrics: [Metrics, Metrics];
   /** `detail` follows PD (contracts/detail.ts); present for every player or for none. */
-  players: { id: string; metrics: Metrics; detail?: Metrics }[];
+  players: { id: string; metrics: Metrics; detail?: Metrics; rating?: MatchPlayerRating }[];
   highlights: Highlight[];
   tactics: [Tactic, Tactic];
   /** Expected goals of the duel chain, home then away, in hundredths; absent before rules 1.5.0. */
@@ -1043,6 +1044,7 @@ export interface BallonDorPlace {
   appearances: number;
   points: number;
   honours: BallonDorHonour[];
+  rating?: BallonDorRating;
 }
 /** A club as a generation digest names it, so the start shows it without the world (→WEB-115). */
 export interface DigestClub {

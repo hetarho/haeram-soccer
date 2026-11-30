@@ -61,7 +61,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1068 | Define compatible match rating records | ARCH SAVE HIST MATCH | - | todo |
+| T1068 | Define compatible match rating records | ARCH SAVE HIST MATCH | - | doing@261130.rate30 |
 | T1069 | Calculate position-weighted match ratings | ARCH MATCH PLAYER | T1068 | todo |
 | T1070 | Settle ratings with the full match record | ARCH MATCH PLAYER SAVE | T1069 | todo |
 | T1071 | Accumulate rated minutes in season records | ARCH MATCH HIST SAVE | T1070 | todo |

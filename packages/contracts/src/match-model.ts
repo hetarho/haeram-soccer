@@ -16,6 +16,7 @@ import type {
   World,
 } from './types';
 import { SaveCompatibilityError } from './versions';
+import type { PlayerRatingTotal } from './match-rating';
 
 /**
  * The candidate model's revisions, oldest first; a world or record naming any other revision is
@@ -127,7 +128,7 @@ export const matchModelStateSchema = z.strictObject({
  */
 export type FullMatchRecord = Omit<MatchRecord, 'players'> &
   Required<Pick<MatchRecord, 'model' | 'xg' | 'detail' | 'incidents' | 'lineCounts' | 'added'>> & {
-    players: { id: string; metrics: Metrics; detail: Metrics }[];
+    players: (MatchRecord['players'][number] & { detail: Metrics })[];
   };
 
 /** One club's settled totals in a competition; rows follow the record's M and TD widths. */
@@ -153,6 +154,7 @@ export interface NpcContribution {
   starts: number;
   metrics: Metrics;
   detail: Metrics;
+  rating?: PlayerRatingTotal;
 }
 /**
  * A named participant under his stable identity (→WORLD-6/11), not a cloned `Player`. A departed or

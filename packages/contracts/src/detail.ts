@@ -4,6 +4,22 @@
  * non-negative integers indexed by these keys; new keys are appended, existing indexes never move.
  */
 
+/** Indexes of the basic per-player and team metric lines. */
+export const M = {
+  goals: 0,
+  assists: 1,
+  passes: 2,
+  completed: 3,
+  shots: 4,
+  onTarget: 5,
+  tackles: 6,
+  interceptions: 7,
+  dribbles: 8,
+  saves: 9,
+  minutes: 10,
+  possession: 11,
+} as const;
+
 /** One side of one match. */
 export const TD = {
   /** Last completed passes before a shot (assists included): chances created. */

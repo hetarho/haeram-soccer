@@ -52,21 +52,7 @@ const inCutBackZone = (cell: number) =>
  * no condition at cell resolution.
  */
 export const isCutBack = (from: number, to: number) => inCutBackZone(from) && inBoxCell(to);
-/** Indexes of the per-player and team metric lines. */
-export const M = {
-  goals: 0,
-  assists: 1,
-  passes: 2,
-  completed: 3,
-  shots: 4,
-  onTarget: 5,
-  tackles: 6,
-  interceptions: 7,
-  dribbles: 8,
-  saves: 9,
-  minutes: 10,
-  possession: 11,
-} as const;
+export { M } from '../../../contracts/src/detail';
 
 /** x (attack frame) where MATCH-13's zones start: the final third and the press. */
 const FINAL_THIRD = BAND_EDGES[COUNTER_ZONES.finalThird];
