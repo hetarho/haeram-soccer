@@ -84,6 +84,7 @@
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
 | T1104 | Fix phase 2 gate failure | ARCH | - | todo |
 | T1107 | Batch stored player lookups at season close | ARCH | T1106 | doing@261130.xr30 |
+| T1108 | Fix phase 3 gate failure | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -107,3 +108,4 @@
 - gusta-implement-task T1098
 - sl30 (261130, owner request): T1102, T1103 and T1105 landed — the start address's slot screen opens no game database (WEB r235 WEB-62); a game opens from its slot's 이어하기. Pre-existing import/recovery edges found by the independent reviews are listed under limits in tasks/done/T1105. Making open-game itself faster is a separate perf follow-up (measured 261130 on hq-dev1 under load ~20–30: a 50-season career opens in ~6.7 s, a fresh 2000 takeover in ~12 s; validateWorld, rowsToWorld and saver.prime dominate).
 - gusta-implement-task T1104
+- gusta-implement-task T1108
