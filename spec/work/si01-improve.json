@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T18:31:30.551Z",
-  "sourceCommit": "49691cec6703aae878e32af2ac883c873069be37",
+  "snapshotAt": "2026-11-30T18:33:39.219Z",
+  "sourceCommit": "4fde5af313e254027eb340095b8202d8dfec0f65",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -11,6 +11,349 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "4fde5af313e254027eb340095b8202d8dfec0f65",
+      "at": "2026-11-30T18:32:50.439Z",
+      "verified": false,
+      "owner": {
+        "tag": "si01",
+        "branch": "gusta-session-self-improve-si01-d9be77fe"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": [
+        {
+          "id": "T1114-ac-e2e-pace-options",
+          "scenario": "The pace dropdown in the browser lists x1, x2, x5, x10 and MAX in order, and MAX shows its label and explanation",
+          "steps": [
+            "Open the game in automatic mode",
+            "Open the pace dropdown",
+            "Read the option values and the MAX label and explanation"
+          ],
+          "expected": "Option values are ['x1','x2','x5','x10','max']; MAX reads 'MAX' with the 0.01 s explanation",
+          "observed": "Not run: no computer-use tool, and e2e specs run only in the integration gate's Chromium phase. The spec was edited to expect the five values.",
+          "evidence": [
+            "tests/e2e/progression-settings.spec.ts"
+          ],
+          "status": "not-run",
+          "reason": "No computer-use tool here; browser journeys run only in CI/integration (ARCH-30). Handed to the host.",
+          "replaces": [
+            "tests/e2e/progression-settings.spec.ts option-values assertion"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator (capable host, Chromium phase)",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1116-unit-1",
+          "scenario": "Parser moved to zod-parse.ts with behaviour unchanged",
+          "steps": [
+            "Move the parser region into zod-parse.ts",
+            "Re-export zodParse from schema.ts",
+            "Run typecheck, lint, format:check, validate:i18n",
+            "Run vitest unit on packages/contracts/src and apps/web/src/adapters"
+          ],
+          "expected": "All checks pass and no importer changes",
+          "observed": "typecheck, lint, format:check and validate:i18n passed; 25 unit test files (194 tests) passed",
+          "evidence": [
+            "pnpm run typecheck",
+            "pnpm run lint",
+            "pnpm run format:check",
+            "pnpm run validate:i18n",
+            "pnpm exec vitest run --project unit packages/contracts/src apps/web/src/adapters"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1116-batch-1",
+          "scenario": "Contract tier via verify:batch",
+          "steps": [
+            "Run pnpm run verify:batch on the final candidate"
+          ],
+          "expected": "verify:batch passes",
+          "observed": "not run by the worker",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The contract tier belongs to the shared final gate, not to a task worker.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1115-integration-day-loop",
+          "scenario": "Day-loop equivalence integration tests still pass after the signings split",
+          "steps": [
+            "Run pnpm run verify:batch on the group's final candidate, which includes packages/engine/src/calendar.progression-eng.test.ts, season.test.ts and full-model-throughput.test.ts"
+          ],
+          "expected": "All three equivalence tests pass with the split signings modules",
+          "observed": "Not run in this unit. The acceptance names these integration tests as handed off to the group's verify:batch.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration-tier tests belong to the shared final gate, not a task unit.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1119-view-identity",
+          "scenario": "Stopped-read-free view keeps identity under a running clock",
+          "steps": [
+            "publish a view with stopped reads while clockRunning",
+            "republish the stripped view four times"
+          ],
+          "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+          "observed": "One notification; view and world identity kept",
+          "evidence": [
+            "apps/web/src/runtime/store.test.ts"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1119-render-trace",
+          "scenario": "A shown day renders once instead of four times in the browser",
+          "steps": [
+            "Run the automatic clock in a browser and trace renders for one day"
+          ],
+          "expected": "One render per shown day",
+          "observed": "not run",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1120-browser-trace",
+          "scenario": "Days shown per 60 s at x10 and MAX in automatic play from a fixed save, comparing the candidate with its baseline in Chromium",
+          "steps": [
+            "Build the preview of the integration candidate and of its baseline",
+            "Load the same fixed save and start automatic play at x10, then at MAX",
+            "Count the days shown over 60 s on each side, paired, and check that no day is skipped and stops land on the same days"
+          ],
+          "expected": "At MAX the candidate shows at least as many days per 60 s as the baseline. At x10 the shown days match the baseline when the engine keeps up. Every day is shown in order, and every stop lands on the same day.",
+          "observed": "not run: browser traces do not run locally (ARCH-30), and the worker has no browser or computer-use tool",
+          "evidence": [
+            "Deterministic fake-timer stand-in using the real GameClient command queue over a fake worker, in apps/web/src/runtime/progression.runahead.test.ts: every day N+1 is posted before day N is published at x10 and MAX; MAX shows 100 vs 75 days in 3 s; x10 shows identical days. This is an ordering model, not an ARCH-34 claim."
+          ],
+          "status": "not-run",
+          "reason": "Browser measurement is an integration-stage check for the capable host. ARCH-30 forbids browser specs in task checks.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1121-host-progress",
+          "scenario": "A one-day advance-days step posts no progress; a 15-day step posts one",
+          "steps": [
+            "Start a host and advance 1 day",
+            "Count posted progress messages",
+            "Advance 15 days",
+            "Count again"
+          ],
+          "expected": "0 progress posts for the one-day step; at least 1 for the 15-day step",
+          "observed": "Test passes in the integration project; host.test.ts 36/36 pass",
+          "evidence": [
+            "apps/web/src/runtime/host.test.ts"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1121-ab-measure",
+          "scenario": "ARCH-34 A/B engine measurement of the last-day yield skip",
+          "steps": [
+            "Run scripts/perf/ab.mjs --base 01fc31b74 --workload view --procs 4 --reps 5"
+          ],
+          "expected": "Result recorded as faster, flat or noisy, with hashes equal",
+          "observed": "Hashes equal (a2ff07c9f6fa4229). Own-day CPU 0.977 [0.960, 0.996] and wall 0.968 [0.947, 0.989]; other-day CPU 0.857 [0.818, 0.885] and wall 0.779 [0.758, 0.802]. Every interval is below 1, so the call is faster under ARCH-34. Host loaded (load1 about 30) and only 4-6 pairs, so the magnitude is context only.",
+          "evidence": [
+            "spec/tasks/T1121.skip-last-day-progress-yield.md"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1122-bitwise",
+          "scenario": "The new fitPlaceWeights gives bit-for-bit the same output as the previous fit on varied inputs",
+          "steps": [
+            "Run pnpm exec vitest run --project unit packages/engine/src/aggregate",
+            "Replay the scout's 6,000 captured fitPlaceWeights calls (fitsample.json) against fitA, comparing every element with Object.is"
+          ],
+          "expected": "All tests pass; 0 element mismatches",
+          "observed": "3 files, 30 tests passed; replay of 6,000 calls covered 1,918,411 elements with 0 mismatches",
+          "evidence": [
+            "packages/engine/src/aggregate/place.test.ts: 'shared row sums in the place fit (T1122)'",
+            "scratchpad replay.ts output: calls 6000 elements 1918411 mismatches 0 iterations 128"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "claude-worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1122-ab",
+          "scenario": "ARCH-34 A/B on the aggregate and day workloads with equal hashes",
+          "steps": [
+            "node scripts/perf/ab.mjs --base 01fc31b74953 --workload aggregate",
+            "node scripts/perf/ab.mjs --base 01fc31b74953 --workload day",
+            "node scripts/perf/ab.mjs --base 01fc31b74953 --workload own-match",
+            "node scripts/perf/ab.mjs --base 01fc31b74953 --workload staging"
+          ],
+          "expected": "Hashes equal; ratios and intervals recorded",
+          "observed": "aggregate: CPU x0.976 [0.963, 0.988], faster; hash 1d91d53ac17bf3c4 equal. day: own-match days CPU x0.973 [0.960, 0.992], faster; other days x0.961 [0.910, 1.015], no difference; hash 8b0e0f33457ffa8c equal. own-match: hash 03345b5da6314c0b equal, CPU x1.003 [0.958, 1.056], no difference. staging: hash a2876ac32d978ff7 equal, CPU x0.989 [0.966, 1.015], no difference. Apple M1 Max, load 8-35.",
+          "evidence": [
+            "scratchpad ab-aggregate.json",
+            "scratchpad ab-day.json",
+            "scratchpad ab-own.json",
+            "scratchpad ab-staging.json"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "claude-worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1122-day-loop-equivalence",
+          "scenario": "Day-loop equivalence integration tests (calendar.progression, season, full-model-throughput)",
+          "steps": [
+            "pnpm run verify:batch on the group candidate"
+          ],
+          "expected": "Integration tests pass with unchanged results",
+          "observed": "Not run in this worker; handed off to the shared final gate",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration tests belong to the coordinator's shared batch gate under ARCH-30",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator (host)",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1117-unit",
+          "scenario": "Moved clusters keep behaviour and exports",
+          "steps": [
+            "pnpm exec vitest run --project unit packages/engine/src/world packages/engine/src/persisted-squads packages/engine/src/npc-continuity packages/engine/src/squad-spread scripts/lib/architecture apps/web/src/constants",
+            "pnpm run typecheck, lint, format:check, validate:i18n"
+          ],
+          "expected": "All pass",
+          "observed": "5 test files, 106 tests passed; typecheck, lint, format and i18n clean",
+          "evidence": [
+            "vitest output",
+            "tsc/eslint/prettier clean"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1117-day-loop",
+          "scenario": "Day-loop equivalence integration tests",
+          "steps": [
+            "pnpm run verify:batch"
+          ],
+          "expected": "Equivalence tests pass",
+          "observed": "not run in this unit",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration tier is owned by the group's final gate",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1120-arch34-paired",
+          "scenario": "ARCH-34 paired player-facing measurement deciding whether the result-identical request-before-render variant is kept",
+          "steps": [
+            "Build the candidate and its baseline (requestFirst off, or the parent commit) with the same toolchain",
+            "From the same fixed save in Chromium with the same storage backend, run automatic play at MAX and at x10, alternating which side runs first",
+            "Record wall time per shown day (or days shown per 60 s) for each pair, plus the machine and its load",
+            "Compute the per-pair log-ratio and a 95% bootstrap interval of the time-per-day ratio",
+            "After the same number of shown days, compare the canonical world hashes and the stop days of both sides"
+          ],
+          "expected": "The whole 95% interval lies below 1 at MAX. World hashes and stop days are equal on both sides. If the interval is not below 1, the variant is reverted and the result recorded (ARCH-34).",
+          "observed": "not run: needs a browser and paired runs on the gate host, which this worker does not have. The hand-off now splits the wait into queue wait, worker execution (worker-side marks aligned through performance.timeOrigin), the request and reply delivery delays (the reply delay can include main-thread blocking such as day N's render), and main-thread time to the publish. Day N's render is recorded separately with its overlap with day N+1's worker execution. Required parity adds the own-match, aggregate, staging, day and view workload hashes. Static result: the scripts/perf/workloads.ts bundles of bb635fe64 and 3849750bc are byte-identical (897ed90a449417bb), so those workload hashes are equal by construction; no timed reps were run.",
+          "evidence": [
+            "Parity evidence from unit tests only: the controller posts one advance-days of 1 per day in order (post 1..N in the T1120 cases), shows identical days at x10 with requestFirst on or off, and every existing progression.runahead and progression case passes",
+            "Static workload-hash parity: esbuild metafile of scripts/perf/workloads.ts lists 397 inputs, none runtime/progression; bundles of the baseline tree bb635fe64 and the candidate tree 3849750bc via scripts/perf/bundle.mjs have sha256 prefix 897ed90a449417bb on both sides",
+            "Hand-off written in spec/tasks/T1120.request-next-day-before-render.md, result 'ARCH-34 hand-off'"
+          ],
+          "status": "not-run",
+          "reason": "ARCH-34 requires a paired measurement on the host that runs the candidate, which is only possible at the coordinator's final gate",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": "T1120-browser-trace counts days per 60 s without the ARCH-34 interval, hash parity or keep/revert rule; this check adds those and can reuse the same paired runs"
+        }
+      ]
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "agentChecks": [
       {
@@ -351,7 +694,7 @@
       "T1122",
       "T1126"
     ],
-    "runner": {
+    "lastRun": {
       "id": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
       "adapter": "builtin",
       "providers": {
@@ -374,6 +717,46 @@
         }
       ],
       "startedAt": "2026-11-30T15:42:55.381Z",
+      "stoppedAt": "2026-11-30T18:33:36.729Z",
+      "dispatched": 34,
+      "outcome": "completed",
+      "failures": [
+        {
+          "attempt": "b7261d8d-42c8-4e1b-ba1c-30163d370037",
+          "role": "worker",
+          "error": "T1114: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+        },
+        {
+          "attempt": "66816c75-61b9-4074-98c3-44a7278b511b",
+          "role": "worker",
+          "error": "T1116: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        },
+        {
+          "attempt": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+          "role": "worker",
+          "error": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests"
+        },
+        {
+          "attempt": "66816c75-61b9-4074-98c3-44a7278b511b",
+          "role": "worker",
+          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+        },
+        {
+          "attempt": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+          "role": "worker",
+          "error": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+        },
+        {
+          "attempt": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+          "role": "worker",
+          "error": "T1121: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+        },
+        {
+          "attempt": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+          "role": "worker",
+          "error": "T1120: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+        }
+      ],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -516,6 +899,7 @@
       "submittedAt": "2026-11-30T17:34:45.065Z",
       "integratedCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
       "integratedAt": "2026-11-30T17:53:16.383Z",
+      "cleanedAt": "2026-11-30T18:32:55.980Z",
       "risk": null,
       "agentChecks": [
         {
@@ -746,6 +1130,7 @@
       "submittedAt": "2026-11-30T17:36:57.808Z",
       "integratedCommit": "6f5bd8ea83e1b8fe729b718268c123bb98d0c57d",
       "integratedAt": "2026-11-30T17:57:10.248Z",
+      "cleanedAt": "2026-11-30T18:33:01.236Z",
       "risk": null,
       "agentChecks": [
         {
@@ -866,6 +1251,7 @@
       "submittedAt": "2026-11-30T18:24:32.434Z",
       "integratedCommit": "49691cec6703aae878e32af2ac883c873069be37",
       "integratedAt": "2026-11-30T18:27:57.797Z",
+      "cleanedAt": "2026-11-30T18:33:09.167Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1086,6 +1472,7 @@
       "submittedAt": "2026-11-30T17:30:21.912Z",
       "integratedCommit": "6cca51ea32577cfed8fe4cafac215d905c5d835a",
       "integratedAt": "2026-11-30T17:51:19.606Z",
+      "cleanedAt": "2026-11-30T18:33:15.386Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1233,6 +1620,7 @@
       "submittedAt": "2026-11-30T17:28:59.517Z",
       "integratedCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
       "integratedAt": "2026-11-30T17:47:01.401Z",
+      "cleanedAt": "2026-11-30T18:33:21.839Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1402,6 +1790,7 @@
       "submittedAt": "2026-11-30T17:58:56.539Z",
       "integratedCommit": "de0fba8a8d902d37de304dce3bc211e30b9aa9f5",
       "integratedAt": "2026-11-30T18:15:02.477Z",
+      "cleanedAt": "2026-11-30T18:33:27.127Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1522,6 +1911,7 @@
       "submittedAt": "2026-11-30T18:24:03.917Z",
       "integratedCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
       "integratedAt": "2026-11-30T18:26:11.588Z",
+      "cleanedAt": "2026-11-30T18:33:32.459Z",
       "risk": null,
       "dispatch": {
         "id": "9856e6d1-723c-4666-8e30-2d879fd15660",
@@ -1598,6 +1988,9 @@
       "submittedBase": "49691cec6703aae878e32af2ac883c873069be37",
       "submissionId": "9117578c-7701-4bf1-a6fd-e52c2529d29e",
       "submittedAt": "2026-11-30T18:30:34.168Z",
+      "integratedCommit": "4fde5af313e254027eb340095b8202d8dfec0f65",
+      "integratedAt": "2026-11-30T18:32:43.724Z",
+      "cleanedAt": "2026-11-30T18:33:36.702Z",
       "risk": null,
       "dispatch": {
         "id": "b1f69afb-8a48-44f8-8cac-8fccd5a7a069",
@@ -1644,6 +2037,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-11-30T18:28:56.595Z",
           "finishedAt": "2026-11-30T18:30:33.935Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-11-30T18:31:33.301Z",
+          "finishedAt": "2026-11-30T18:32:43.184Z"
         }
       ]
     }
@@ -11999,6 +12399,686 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1547,
+      "at": "2026-11-30T18:32:43.430Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-11-30T18:31:33.301Z",
+            "finishedAt": "2026-11-30T18:32:43.184Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1548,
+      "at": "2026-11-30T18:32:43.724Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "4fde5af313e254027eb340095b8202d8dfec0f65",
+        "integratedAt": "2026-11-30T18:32:43.724Z"
+      }
+    },
+    {
+      "sequence": 1549,
+      "at": "2026-11-30T18:32:50.454Z",
+      "type": "group",
+      "group": "si01-improve",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "4fde5af313e254027eb340095b8202d8dfec0f65",
+          "at": "2026-11-30T18:32:50.439Z",
+          "verified": false,
+          "owner": {
+            "tag": "si01",
+            "branch": "gusta-session-self-improve-si01-d9be77fe"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": [
+            {
+              "id": "T1114-ac-e2e-pace-options",
+              "scenario": "The pace dropdown in the browser lists x1, x2, x5, x10 and MAX in order, and MAX shows its label and explanation",
+              "steps": [
+                "Open the game in automatic mode",
+                "Open the pace dropdown",
+                "Read the option values and the MAX label and explanation"
+              ],
+              "expected": "Option values are ['x1','x2','x5','x10','max']; MAX reads 'MAX' with the 0.01 s explanation",
+              "observed": "Not run: no computer-use tool, and e2e specs run only in the integration gate's Chromium phase. The spec was edited to expect the five values.",
+              "evidence": [
+                "tests/e2e/progression-settings.spec.ts"
+              ],
+              "status": "not-run",
+              "reason": "No computer-use tool here; browser journeys run only in CI/integration (ARCH-30). Handed to the host.",
+              "replaces": [
+                "tests/e2e/progression-settings.spec.ts option-values assertion"
+              ],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator (capable host, Chromium phase)",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1116-unit-1",
+              "scenario": "Parser moved to zod-parse.ts with behaviour unchanged",
+              "steps": [
+                "Move the parser region into zod-parse.ts",
+                "Re-export zodParse from schema.ts",
+                "Run typecheck, lint, format:check, validate:i18n",
+                "Run vitest unit on packages/contracts/src and apps/web/src/adapters"
+              ],
+              "expected": "All checks pass and no importer changes",
+              "observed": "typecheck, lint, format:check and validate:i18n passed; 25 unit test files (194 tests) passed",
+              "evidence": [
+                "pnpm run typecheck",
+                "pnpm run lint",
+                "pnpm run format:check",
+                "pnpm run validate:i18n",
+                "pnpm exec vitest run --project unit packages/contracts/src apps/web/src/adapters"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1116-batch-1",
+              "scenario": "Contract tier via verify:batch",
+              "steps": [
+                "Run pnpm run verify:batch on the final candidate"
+              ],
+              "expected": "verify:batch passes",
+              "observed": "not run by the worker",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The contract tier belongs to the shared final gate, not to a task worker.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1115-integration-day-loop",
+              "scenario": "Day-loop equivalence integration tests still pass after the signings split",
+              "steps": [
+                "Run pnpm run verify:batch on the group's final candidate, which includes packages/engine/src/calendar.progression-eng.test.ts, season.test.ts and full-model-throughput.test.ts"
+              ],
+              "expected": "All three equivalence tests pass with the split signings modules",
+              "observed": "Not run in this unit. The acceptance names these integration tests as handed off to the group's verify:batch.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration-tier tests belong to the shared final gate, not a task unit.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1119-view-identity",
+              "scenario": "Stopped-read-free view keeps identity under a running clock",
+              "steps": [
+                "publish a view with stopped reads while clockRunning",
+                "republish the stripped view four times"
+              ],
+              "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+              "observed": "One notification; view and world identity kept",
+              "evidence": [
+                "apps/web/src/runtime/store.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1119-render-trace",
+              "scenario": "A shown day renders once instead of four times in the browser",
+              "steps": [
+                "Run the automatic clock in a browser and trace renders for one day"
+              ],
+              "expected": "One render per shown day",
+              "observed": "not run",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1120-browser-trace",
+              "scenario": "Days shown per 60 s at x10 and MAX in automatic play from a fixed save, comparing the candidate with its baseline in Chromium",
+              "steps": [
+                "Build the preview of the integration candidate and of its baseline",
+                "Load the same fixed save and start automatic play at x10, then at MAX",
+                "Count the days shown over 60 s on each side, paired, and check that no day is skipped and stops land on the same days"
+              ],
+              "expected": "At MAX the candidate shows at least as many days per 60 s as the baseline. At x10 the shown days match the baseline when the engine keeps up. Every day is shown in order, and every stop lands on the same day.",
+              "observed": "not run: browser traces do not run locally (ARCH-30), and the worker has no browser or computer-use tool",
+              "evidence": [
+                "Deterministic fake-timer stand-in using the real GameClient command queue over a fake worker, in apps/web/src/runtime/progression.runahead.test.ts: every day N+1 is posted before day N is published at x10 and MAX; MAX shows 100 vs 75 days in 3 s; x10 shows identical days. This is an ordering model, not an ARCH-34 claim."
+              ],
+              "status": "not-run",
+              "reason": "Browser measurement is an integration-stage check for the capable host. ARCH-30 forbids browser specs in task checks.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1121-host-progress",
+              "scenario": "A one-day advance-days step posts no progress; a 15-day step posts one",
+              "steps": [
+                "Start a host and advance 1 day",
+                "Count posted progress messages",
+                "Advance 15 days",
+                "Count again"
+              ],
+              "expected": "0 progress posts for the one-day step; at least 1 for the 15-day step",
+              "observed": "Test passes in the integration project; host.test.ts 36/36 pass",
+              "evidence": [
+                "apps/web/src/runtime/host.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1121-ab-measure",
+              "scenario": "ARCH-34 A/B engine measurement of the last-day yield skip",
+              "steps": [
+                "Run scripts/perf/ab.mjs --base 01fc31b74 --workload view --procs 4 --reps 5"
+              ],
+              "expected": "Result recorded as faster, flat or noisy, with hashes equal",
+              "observed": "Hashes equal (a2ff07c9f6fa4229). Own-day CPU 0.977 [0.960, 0.996] and wall 0.968 [0.947, 0.989]; other-day CPU 0.857 [0.818, 0.885] and wall 0.779 [0.758, 0.802]. Every interval is below 1, so the call is faster under ARCH-34. Host loaded (load1 about 30) and only 4-6 pairs, so the magnitude is context only.",
+              "evidence": [
+                "spec/tasks/T1121.skip-last-day-progress-yield.md"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1122-bitwise",
+              "scenario": "The new fitPlaceWeights gives bit-for-bit the same output as the previous fit on varied inputs",
+              "steps": [
+                "Run pnpm exec vitest run --project unit packages/engine/src/aggregate",
+                "Replay the scout's 6,000 captured fitPlaceWeights calls (fitsample.json) against fitA, comparing every element with Object.is"
+              ],
+              "expected": "All tests pass; 0 element mismatches",
+              "observed": "3 files, 30 tests passed; replay of 6,000 calls covered 1,918,411 elements with 0 mismatches",
+              "evidence": [
+                "packages/engine/src/aggregate/place.test.ts: 'shared row sums in the place fit (T1122)'",
+                "scratchpad replay.ts output: calls 6000 elements 1918411 mismatches 0 iterations 128"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "claude-worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1122-ab",
+              "scenario": "ARCH-34 A/B on the aggregate and day workloads with equal hashes",
+              "steps": [
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload aggregate",
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload day",
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload own-match",
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload staging"
+              ],
+              "expected": "Hashes equal; ratios and intervals recorded",
+              "observed": "aggregate: CPU x0.976 [0.963, 0.988], faster; hash 1d91d53ac17bf3c4 equal. day: own-match days CPU x0.973 [0.960, 0.992], faster; other days x0.961 [0.910, 1.015], no difference; hash 8b0e0f33457ffa8c equal. own-match: hash 03345b5da6314c0b equal, CPU x1.003 [0.958, 1.056], no difference. staging: hash a2876ac32d978ff7 equal, CPU x0.989 [0.966, 1.015], no difference. Apple M1 Max, load 8-35.",
+              "evidence": [
+                "scratchpad ab-aggregate.json",
+                "scratchpad ab-day.json",
+                "scratchpad ab-own.json",
+                "scratchpad ab-staging.json"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "claude-worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1122-day-loop-equivalence",
+              "scenario": "Day-loop equivalence integration tests (calendar.progression, season, full-model-throughput)",
+              "steps": [
+                "pnpm run verify:batch on the group candidate"
+              ],
+              "expected": "Integration tests pass with unchanged results",
+              "observed": "Not run in this worker; handed off to the shared final gate",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration tests belong to the coordinator's shared batch gate under ARCH-30",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator (host)",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1117-unit",
+              "scenario": "Moved clusters keep behaviour and exports",
+              "steps": [
+                "pnpm exec vitest run --project unit packages/engine/src/world packages/engine/src/persisted-squads packages/engine/src/npc-continuity packages/engine/src/squad-spread scripts/lib/architecture apps/web/src/constants",
+                "pnpm run typecheck, lint, format:check, validate:i18n"
+              ],
+              "expected": "All pass",
+              "observed": "5 test files, 106 tests passed; typecheck, lint, format and i18n clean",
+              "evidence": [
+                "vitest output",
+                "tsc/eslint/prettier clean"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1117-day-loop",
+              "scenario": "Day-loop equivalence integration tests",
+              "steps": [
+                "pnpm run verify:batch"
+              ],
+              "expected": "Equivalence tests pass",
+              "observed": "not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration tier is owned by the group's final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1120-arch34-paired",
+              "scenario": "ARCH-34 paired player-facing measurement deciding whether the result-identical request-before-render variant is kept",
+              "steps": [
+                "Build the candidate and its baseline (requestFirst off, or the parent commit) with the same toolchain",
+                "From the same fixed save in Chromium with the same storage backend, run automatic play at MAX and at x10, alternating which side runs first",
+                "Record wall time per shown day (or days shown per 60 s) for each pair, plus the machine and its load",
+                "Compute the per-pair log-ratio and a 95% bootstrap interval of the time-per-day ratio",
+                "After the same number of shown days, compare the canonical world hashes and the stop days of both sides"
+              ],
+              "expected": "The whole 95% interval lies below 1 at MAX. World hashes and stop days are equal on both sides. If the interval is not below 1, the variant is reverted and the result recorded (ARCH-34).",
+              "observed": "not run: needs a browser and paired runs on the gate host, which this worker does not have. The hand-off now splits the wait into queue wait, worker execution (worker-side marks aligned through performance.timeOrigin), the request and reply delivery delays (the reply delay can include main-thread blocking such as day N's render), and main-thread time to the publish. Day N's render is recorded separately with its overlap with day N+1's worker execution. Required parity adds the own-match, aggregate, staging, day and view workload hashes. Static result: the scripts/perf/workloads.ts bundles of bb635fe64 and 3849750bc are byte-identical (897ed90a449417bb), so those workload hashes are equal by construction; no timed reps were run.",
+              "evidence": [
+                "Parity evidence from unit tests only: the controller posts one advance-days of 1 per day in order (post 1..N in the T1120 cases), shows identical days at x10 with requestFirst on or off, and every existing progression.runahead and progression case passes",
+                "Static workload-hash parity: esbuild metafile of scripts/perf/workloads.ts lists 397 inputs, none runtime/progression; bundles of the baseline tree bb635fe64 and the candidate tree 3849750bc via scripts/perf/bundle.mjs have sha256 prefix 897ed90a449417bb on both sides",
+                "Hand-off written in spec/tasks/T1120.request-next-day-before-render.md, result 'ARCH-34 hand-off'"
+              ],
+              "status": "not-run",
+              "reason": "ARCH-34 requires a paired measurement on the host that runs the candidate, which is only possible at the coordinator's final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": "T1120-browser-trace counts days per 60 s without the ARCH-34 interval, hash parity or keep/revert rule; this check adds those and can reuse the same paired runs"
+            }
+          ]
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 1550,
+      "at": "2026-11-30T18:32:50.653Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1551,
+      "at": "2026-11-30T18:32:55.980Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:32:55.980Z"
+      }
+    },
+    {
+      "sequence": 1552,
+      "at": "2026-11-30T18:32:56.035Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1553,
+      "at": "2026-11-30T18:33:01.236Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:01.236Z"
+      }
+    },
+    {
+      "sequence": 1554,
+      "at": "2026-11-30T18:33:01.274Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1555,
+      "at": "2026-11-30T18:33:09.167Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:09.167Z"
+      }
+    },
+    {
+      "sequence": 1556,
+      "at": "2026-11-30T18:33:09.210Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1557,
+      "at": "2026-11-30T18:33:15.386Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:15.386Z"
+      }
+    },
+    {
+      "sequence": 1558,
+      "at": "2026-11-30T18:33:15.431Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "6d0df7d5-8e20-44fd-9d98-d70fe294581c",
+      "taskId": "T1122",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1559,
+      "at": "2026-11-30T18:33:21.840Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "6d0df7d5-8e20-44fd-9d98-d70fe294581c",
+      "taskId": "T1122",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:21.839Z"
+      }
+    },
+    {
+      "sequence": 1560,
+      "at": "2026-11-30T18:33:21.881Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "taskId": "T1117",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1561,
+      "at": "2026-11-30T18:33:27.127Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "taskId": "T1117",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:27.127Z"
+      }
+    },
+    {
+      "sequence": 1562,
+      "at": "2026-11-30T18:33:27.167Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fa9c8f1b-cbfd-49fe-83c5-d568424c8818",
+      "taskId": "T1118",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1563,
+      "at": "2026-11-30T18:33:32.459Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fa9c8f1b-cbfd-49fe-83c5-d568424c8818",
+      "taskId": "T1118",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:32.459Z"
+      }
+    },
+    {
+      "sequence": 1564,
+      "at": "2026-11-30T18:33:32.500Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1565,
+      "at": "2026-11-30T18:33:36.702Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T18:33:36.702Z"
+      }
+    },
+    {
+      "sequence": 1566,
+      "at": "2026-11-30T18:33:36.729Z",
+      "type": "group",
+      "group": "si01-improve",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.316 (Claude Code)"
+            },
+            "reviewer": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.167.0"
+            }
+          },
+          "workers": [
+            {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.316 (Claude Code)"
+            }
+          ],
+          "startedAt": "2026-11-30T15:42:55.381Z",
+          "stoppedAt": "2026-11-30T18:33:36.729Z",
+          "dispatched": 34,
+          "outcome": "completed",
+          "failures": [
+            {
+              "attempt": "b7261d8d-42c8-4e1b-ba1c-30163d370037",
+              "role": "worker",
+              "error": "T1114: 태스크 계약(notes)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            },
+            {
+              "attempt": "66816c75-61b9-4074-98c3-44a7278b511b",
+              "role": "worker",
+              "error": "T1116: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            },
+            {
+              "attempt": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+              "role": "worker",
+              "error": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests"
+            },
+            {
+              "attempt": "66816c75-61b9-4074-98c3-44a7278b511b",
+              "role": "worker",
+              "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+            },
+            {
+              "attempt": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+              "role": "worker",
+              "error": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            },
+            {
+              "attempt": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+              "role": "worker",
+              "error": "T1121: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            },
+            {
+              "attempt": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+              "role": "worker",
+              "error": "T1120: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
