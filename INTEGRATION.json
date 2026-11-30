@@ -2560,11 +2560,119 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-ci30-5c5c885c",
-      "head": "fa65fc4b5f185138c58d34c478d0bcd9fbed48d3",
+      "head": "6ea80695330fb005914b629261092e34df8e6ae6",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T03:54:25.009Z",
-      "agentChecks": [],
+      "at": "2026-11-30T03:56:20.460Z",
+      "agentChecks": [
+        {
+          "id": "ci30-main-chromium-evidence",
+          "scenario": "Verify the five Chromium shards and season-close journeys on the first main CI run after implementation lands.",
+          "steps": [
+            "Review all five Chromium jobs and the changed journey outcomes.",
+            "Inspect the public timing annotations for files split across workers and refresh measured entries in the duration table."
+          ],
+          "expected": "All five jobs pass, the seeded journeys retain their season-close assertions, and the public annotations include per-file durations across workers.",
+          "observed": "The planning commit is published. Browser evidence is pending the implementation landing.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The host owns browser verification through the first main CI run after implementation lands.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1095-chromium-season-close",
+          "scenario": "The four seeded season-close journeys (analysis records reload, cup history replay, Italian regional groups, records room) and second-career's retirement close open their typed late-season save through the slot screen, play the last own league match and the close in the UI, and keep every post-close assertion; the two retained full-season cases still pass",
+          "steps": [
+            "Push the candidate containing b9d91c1e5 to main",
+            "Let the five Chromium CI shards run every browser journey",
+            "Read the outcomes of analysis.spec.ts 'reproduces earned season records after reload on mobile', cups-and-club.spec.ts 'replays a closed season of the cup…', management.spec.ts 'browses every historical regional group…' and 'operates a club…', records.spec.ts 'reads the records room in seven tabs…', second-career.spec.ts 'playing retirement retains the unexpired coach job…' and recruitment.spec.ts's loan case, and use the failure annotations to fix forward"
+          ],
+          "expected": "Each case passes on Chromium; seeded cases finish in a fraction of their former 2–4 minute season, after a 42–61 s Node world build on a cold cache",
+          "observed": "Not run: browser journeys run only in CI (ARCH-30); task checks and a Node check (each world stops one round before its last own league fixture, which is unplayed, and closes to 1931 round 0) passed locally",
+          "evidence": [
+            "vibe check --tier task check-64737a6a passed typecheck, lint, format, i18n, affected units",
+            "spec/tasks/done/T1095.seed-season-close-journeys.md result"
+          ],
+          "status": "not-run",
+          "reason": "Browser specs are excluded from task and batch tiers; only CI on main runs them after the host's push",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1096-annotations-first-main-run",
+          "scenario": "First main Chromium CI run after this change publishes per-file duration warnings summed across workers and failure error annotations in public check-run annotations",
+          "steps": [
+            "Open the first main push's Chromium jobs after T1096 lands",
+            "Read the public check-run annotations of each e2e (chromium) job",
+            "Confirm warnings titled chromium-file-duration with JSON durationMs/workers per spec file over 60 s, at most 10 per job, longest first, including a heavy file spanning both workers once T1097 schedules per test",
+            "Record timings and any failure annotations with their file/line"
+          ],
+          "expected": "Up to 10 per-file warnings per job with numeric durationMs; any failure appears as an error annotation at its spec file and line with Playwright's error text",
+          "observed": "Not run: browser journeys run only in CI after a main push (ARCH-30); unit and a local browser-free two-worker Playwright smoke run showed one warning {durationMs:631,workers:2} and one escaped error annotation at line 3 col 53",
+          "evidence": [
+            "tests/config/chromium-annotations.test.ts (3 unit tests passed in vibe check --tier task, tree c5549819619b)",
+            "spec/tasks/done/T1096.annotate-chromium-file-durations.md result"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage CI observation; needs the first main Chromium run after push, which only the host can trigger and read",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1097-ci-shards",
+          "scenario": "First main CI run after landing: five Chromium jobs each run only their duration-assigned spec files with two workers and test-level scheduling",
+          "steps": [
+            "Push the landed candidate to main",
+            "Observe jobs e2e (chromium 1/5) through e2e (chromium 5/5)",
+            "Read each job's duration, outcome and check-run annotations"
+          ],
+          "expected": "All five jobs pass, the longest takes well under the former 54 minutes, and the slow-file annotations supply measured worker-minutes for the table refresh",
+          "observed": "not run: browser journeys run only on CI after the push (ARCH-30)",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "CI-only browser coverage. No candidate has been pushed yet.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1097-ci",
+          "scenario": "Five duration-balanced Chromium shards on the integration candidate",
+          "steps": [
+            "Run all five commands recorded in T1097’s result limits and inspect the first main run’s annotations."
+          ],
+          "expected": "Every browser journey is covered by one shard; record each job’s outcome and duration.",
+          "observed": "Not run in this task unit; Playwright list discovery covered 305 tests in 67 files.",
+          "evidence": [
+            "spec/tasks/done/T1097.balance-chromium-ci-shards.md",
+            "Commit e4c4789abc4f4f1d1d14d87ebbec6707137a4863"
+          ],
+          "status": "not-run",
+          "reason": "Browser execution and the shared integration candidate belong to the host.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     }
   },
