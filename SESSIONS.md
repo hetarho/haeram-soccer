@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T15:49Z | T1079 | gusta-session-start-mn30-dff58c5b | b897ea3fc5b6 | 6b65efbc4391c8397aaa4f57 |
+| mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T15:49Z | - | gusta-session-start-mn30-dff58c5b | b897ea3fc | 6b65efbc4391c8397aaa4f57 |
 | br01 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T15:40Z | 2026-11-30T15:40Z | - | gusta-session-start-br01-c2cebb7d | 0e591ad45240 | b44355853018128fe699a846 |
 
 ## inbox
@@ -293,8 +293,10 @@
 | T1077 | mn30 | gusta-session-start-mn30-dff58c5b | 2c05f54415ca | 2026-11-30T14:34Z |
 | T1078 | mn30 | gusta-session-start-mn30-dff58c5b | e7ccd5dc5 | 2026-11-30T14:49Z |
 | T1093 | mn30 | gusta-session-start-mn30-dff58c5b | 699e648f1 | 2026-11-30T15:19Z |
+| T1079 | mn30 | gusta-session-start-mn30-dff58c5b | b897ea3fc | 2026-11-30T15:49Z |
 
 ## log
+- 261130 T1079 done
 - 261130 gusta-create-task T1111 T1112 T1113: MATCH@73 and PLAYER@24; task-tier checks passed for the planning tree
 - 261130 gusta-create-task MATCH PLAYER start
 - 261130 gusta-update-ssot MATCH@73 PLAYER@24; T1093 references PLAYER-27 for podium record identity, so its active result must retain the podium writer contract when integrated
@@ -314,4 +316,3 @@
 - 261130 T1085 done
 - 261130 T1104 done
 - 261130 T1101 integrated
-- 261130 T1099 integrated
