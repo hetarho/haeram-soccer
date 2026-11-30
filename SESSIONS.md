@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T03:45Z | T1081 | gusta-session-start-st30-f3d01c68 | d9b6b4262b4a | 0f884f5cb8b6c435d96eb549 |
-| ci30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T03:01Z | 2026-11-30T03:32Z | T1096 | gusta-session-start-ci30-5c5c885c | 98ece62b7def | 4cd2761814d210021fd8f157 |
+| ci30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T03:01Z | 2026-11-30T03:47Z | - | gusta-session-start-ci30-5c5c885c | 98ece62b7def | 4cd2761814d210021fd8f157 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -270,8 +270,10 @@
 | T1076 | st30 | gusta-session-start-st30-f3d01c68 | 839b4edc7167 | 2026-11-30T02:50Z |
 | T1080 | st30 | gusta-session-start-st30-f3d01c68 | c2655680fb16 | 2026-11-30T02:53Z |
 | T1095 | ci30 | gusta-session-start-ci30-5c5c885c | 2a729938f65d | 2026-11-30T03:31Z |
+| T1096 | ci30 | gusta-session-start-ci30-5c5c885c | 98ece62b7def | 2026-11-30T03:47Z |
 
 ## log
+- 261130 T1096 done
 - 261130 T1095 done
 - 261130 gusta-create-task ARCH r56 T1095 T1096 T1097
 - 261130 gusta-create-task ARCH start
@@ -291,4 +293,3 @@
 - 261130 T1070 done
 - 261130 T1069 done
 - 261130 T1068 done
-- 261130 gusta-create-task T1068–T1074: 2–5 production paths per task, fresh bases, 9 decided entries. Task-tier checks took 165s with no affected unit tests. The existing global reference closure alone is 220,920 characters in the brief budget.
