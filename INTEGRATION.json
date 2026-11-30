@@ -2483,8 +2483,8 @@
       "branch": "gusta-session-start-rate30-0a1dbf4e",
       "head": "3e55ce04628296bc065753060d53a4204e71b151",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T02:55:34.980Z",
+      "status": "paused",
+      "at": "2026-11-30T02:55:38.477Z",
       "agentChecks": [
         {
           "id": "match-report-rating",
