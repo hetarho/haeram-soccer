@@ -61,6 +61,21 @@ export function rankedScorers(season: GoalScorerSeason) {
  * later round (an older save) is not the season's record, so it keeps none.
  */
 export function archivedScorers(w: World): SeasonArchive['scorers'] {
+  const index = new Map(w.clubs.map((club, i) => [club.id, i]));
+  return leadingScorers(w)?.map((player) => ({
+    name: player.name,
+    club: index.get(player.club)!,
+    ...(player.clubs
+      ? { clubs: player.clubs.map((part) => ({ ...part, club: index.get(part.club)! })) }
+      : {}),
+    position: player.position,
+    goals: player.goals,
+    appearances: player.appearances,
+  }));
+}
+
+/** The season players `archivedScorers` keeps, in its order; none for a table it keeps none of. */
+function leadingScorers(w: World) {
   const season = w.scorerSeason;
   if (
     !season ||
@@ -69,20 +84,19 @@ export function archivedScorers(w: World): SeasonArchive['scorers'] {
     season.trackedSinceRound !== 1
   )
     return undefined;
-  const index = new Map(w.clubs.map((club, i) => [club.id, i]));
+  const clubs = new Set(w.clubs.map((club) => club.id));
   return rankedScorers(season)
-    .filter(({ player }) => index.has(player.club))
+    .filter(({ player }) => clubs.has(player.club))
     .slice(0, 10)
-    .map(({ player }) => ({
-      name: player.name,
-      club: index.get(player.club)!,
-      ...(player.clubs
-        ? { clubs: player.clubs.map((part) => ({ ...part, club: index.get(part.club)! })) }
-        : {}),
-      position: player.position,
-      goals: player.goals,
-      appearances: player.appearances,
-    }));
+    .map(({ player }) => player);
+}
+
+/**
+ * The identities of the scorers the closed season's archive names (→HIST-13): its list keeps names
+ * only, so the close marks them from the live table it was drawn from (→HIST-25).
+ */
+export function archivedScorerIds(w: World): string[] {
+  return leadingScorers(w)?.map((player) => player.id) ?? [];
 }
 
 /**

@@ -154,7 +154,7 @@ describe('persisted player records on isolated settled inputs', () => {
     },
   );
 
-  it('links participants and retained incident names, excluding unused bench players', () => {
+  it('links every line the record keeps and its retained incident names (→HIST-25)', () => {
     const w = fixture();
     const metrics = zeroMetrics();
     metrics[M.minutes] = 1;
@@ -165,9 +165,8 @@ describe('persisted player records on isolated settled inputs', () => {
       ],
       incidents: [{ player: 'other-opponent', other: 'substitute' }],
     } as unknown as MatchRecord);
-    for (const id of ['opponent', 'other-opponent', 'substitute'])
+    for (const id of ['opponent', 'bench', 'other-opponent', 'substitute'])
       expect(w.playerRecords![id]!.linked).toBe(true);
-    expect(w.playerRecords!.bench).toBeUndefined();
     recordTransfer(w, {
       direction: 'in',
       loan: false,

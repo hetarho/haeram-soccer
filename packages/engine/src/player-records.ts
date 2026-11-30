@@ -168,13 +168,37 @@ export function isHistoric(w: World, id: string, record = playerRecordOf(w, id))
   return !!personOf(w, id)?.historic || !!record?.linked;
 }
 
-/** The own writer keeps participants and the opponents named by its retained incidents. */
-export function linkOwnMatchPlayers(w: World, match: MatchRecord) {
-  for (const line of match.players) if (line.metrics[M.minutes]! > 0) linkPlayer(w, line.id);
+/**
+ * An own match names everyone in its line-ups, substitutes who never came on included, every
+ * player with a line and its incidents (→HIST-25): each is linked and marked (highlights keep names
+ * only). A line-up name alone marks a person the world keeps and gives no record to anyone else,
+ * since the retained record keeps lines only for those who played.
+ */
+export function linkOwnMatchPlayers(
+  w: World,
+  match: MatchRecord,
+  lineups: readonly (readonly { id: string }[])[] = [],
+) {
+  for (const line of match.players) linkPlayer(w, line.id);
   for (const incident of match.incidents ?? []) {
     if (incident.player) linkPlayer(w, incident.player);
     if (incident.other) linkPlayer(w, incident.other);
   }
+  for (const lineup of lineups) for (const p of lineup) markHistoric(w, p.id);
+}
+
+/**
+ * A closed season's archive names its Ballon d'Or podium (→PLAYER-27) and the leading scorers of
+ * our league (→HIST-13, whose list keeps names only, so their identities come from the live table):
+ * each is linked and marked (→HIST-25).
+ */
+export function linkClosedSeason(
+  w: World,
+  podium: readonly { id: string }[] = [],
+  scorers: readonly string[] = [],
+) {
+  for (const place of podium) linkPlayer(w, place.id);
+  for (const id of scorers) linkPlayer(w, id);
 }
 
 /** Own departed rows remain profiles under the own-career retention rule. */

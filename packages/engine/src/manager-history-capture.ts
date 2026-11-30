@@ -22,7 +22,7 @@ import {
   createManagerHistoryFacts,
   recordManagerTenureChange,
 } from './manager-history';
-import { careerDate } from './person-careers';
+import { careerDate, markHistoric } from './person-careers';
 import { clubOf } from './player-state';
 
 /**
@@ -47,6 +47,8 @@ const identityOf = (m: Manager, since?: number): ManagerHistoryIdentity => ({
  */
 export function ensureManagerHistory(w: World, takeover = false): ManagerHistoryFacts {
   if (w.managerHistory) return w.managerHistory;
+  // The first tenure names the manager in charge (→HIST-18, HIST-25).
+  if (w.manager.person) markHistoric(w, w.manager.person);
   const at = careerDate(w);
   const founding =
     (takeover || archiveCount(w) === 0) && ownMatchCount(w) === 0 && w.round === 0 && at.day === 0;
@@ -86,6 +88,8 @@ export function captureManagerChange(w: World, manager: Manager, departure?: Man
   const last = facts.tenures.at(-1)!;
   const at = settlementDate(w, last.ended ?? last.trackedFrom, facts.outcomes.at(-1)?.at);
   if (!at) return;
+  // His tenure is a retained record naming him (→HIST-18, HIST-25).
+  if (manager.person) markHistoric(w, manager.person);
   w.managerHistory = recordManagerTenureChange(facts, {
     kind: 'appointment',
     key: `${manager.id}@${at.year}:${at.day}#${facts.serial + 1}`,

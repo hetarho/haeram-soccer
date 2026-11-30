@@ -65,7 +65,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | todo |
+| T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | doing@261130.mn30 |
 | T1079 | Delete people who leave football without the historic mark | ARCH HIST SAVE STAFF | T1092 T1093 | todo |
 | T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |

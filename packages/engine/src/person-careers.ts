@@ -15,6 +15,7 @@ import { retiredFromFootball } from './coaching';
 import { recordStoreOf } from '../../contracts/src/record-store';
 import {
   hasPerson,
+  markHistoric,
   peopleLists,
   peopleOf,
   personOf,
@@ -129,6 +130,8 @@ export function retainPerson(
     if (formerOwn) {
       existing.formerOwn = true;
       existing.ownCareer = [...player.career];
+      // His time with us is a retained record naming him (→HIST-25).
+      existing.historic = true;
     }
     return existing;
   }
@@ -148,8 +151,9 @@ export function retainPerson(
     employment: [],
     mentors: [],
   };
-  // A record linked him before he had a person (→HIST-25): the mark follows the link.
-  if (w.playerRecords?.[player.id]?.linked) person.historic = true;
+  // Our own career names him (→HIST-25), and so does a record that linked him before he had a
+  // person: the mark follows either.
+  if (formerOwn || w.playerRecords?.[player.id]?.linked) person.historic = true;
   (w.people ??= {})[person.id] = person;
   enrolled(w.people, person);
   return person;
@@ -259,6 +263,8 @@ export function openEmployment(
   const coached =
     person.mentors.length > 0 || person.employment.some((held) => isCoachingRole(held.role));
   person.employment.push(job);
+  // A job at our club, playing or on the staff, is a retained record naming him (→HIST-25).
+  if (club === w.playerClub) person.historic = true;
   if (isCoachingRole(role) && !coached) coachingIndexesEver.delete(w);
   employmentChanged(w, person, job, true);
   if (observed) syncMentorExposure(w, person, from);
@@ -380,6 +386,8 @@ export function syncMentorExposure(w: World, person: PersonCareer, at = careerDa
   )
     return;
   for (const mentor of active) mentor.to = { ...at };
+  // The mentor link names the manager (→HIST-25, STAFF-44): his person is kept with it.
+  if (manager.person) markHistoric(w, manager.person);
   person.mentors.push({
     manager: manager.id,
     name: manager.name,
