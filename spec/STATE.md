@@ -75,7 +75,6 @@
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
-| T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
 | T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
 | T1113 | Measure match ratings and award positions together | MATCH PLAYER | T1111 T1112 | todo |
 | T1114 | Add the MAX automatic pace | WEB SAVE | - | todo |
@@ -93,7 +92,6 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- gusta-implement-task T1111
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078

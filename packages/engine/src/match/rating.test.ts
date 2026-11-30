@@ -13,9 +13,9 @@ it('weights own-box wins for a defender and adds a bounded allowance for reading
   detail[PD.xa] = 15;
   detail[PD.lineBreakingPasses] = 1;
 
-  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.5)).toBe(84);
-  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.9)).toBe(87);
-  expect(calculateMatchRating(metrics, detail, 0, { DF: 90 }, 0.5)).toBe(76);
+  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.5)).toBe(90);
+  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.9)).toBe(94);
+  expect(calculateMatchRating(metrics, detail, 0, { DF: 90 }, 0.5)).toBe(80);
 });
 
 it('rewards successful take-ons and the quality of chances created, and debits failed take-ons', () => {
@@ -53,14 +53,46 @@ it('counts a late goal without per-90 extrapolation and charges a dismissal only
   metrics[M.minutes] = 9;
   metrics[M.goals] = 1;
   metrics[M.onTarget] = 1;
-  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(68);
+  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(70);
   detail[PD.yellowCards] = 1;
-  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(66);
+  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(68);
   detail[PD.redCards] = 1;
   detail[PD.yellowCards] = 2;
-  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(60);
+  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(62);
   detail[PD.yellowCards] = 0;
-  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(60);
+  expect(calculateMatchRating(metrics, detail, 0, { FW: 9 }, 0.5)).toBe(62);
+});
+
+it('gives decisive goals more separation than an assist on identical routine play', () => {
+  const metrics = zeroMetrics();
+  const detail = emptyPlayerDetail();
+  metrics[M.minutes] = 90;
+  metrics[M.dribbles] = 3;
+  metrics[M.tackles] = 1;
+  detail[PD.takeOns] = 3;
+  detail[PD.keyPasses] = 1;
+  detail[PD.xa] = 20;
+
+  const quiet = calculateMatchRating(metrics, detail, 0, { FW: 90 }, 0.75)!;
+  metrics[M.goals] = metrics[M.onTarget] = 1;
+  const oneGoal = calculateMatchRating(metrics, detail, 0, { FW: 90 }, 0.75)!;
+  metrics[M.goals] = metrics[M.onTarget] = 2;
+  const twoGoals = calculateMatchRating(metrics, detail, 0, { FW: 90 }, 0.75)!;
+  metrics[M.goals] = metrics[M.onTarget] = 3;
+  const hatTrick = calculateMatchRating(metrics, detail, 0, { FW: 90 }, 0.75)!;
+  metrics[M.goals] = 0;
+  metrics[M.onTarget] = 0;
+  metrics[M.assists] = 1;
+  const assist = calculateMatchRating(metrics, detail, 0, { FW: 90 }, 0.75)!;
+
+  expect(quiet).toBeGreaterThanOrEqual(62);
+  expect(quiet).toBeLessThanOrEqual(68);
+  expect(twoGoals).toBeGreaterThanOrEqual(85);
+  expect(hatTrick).toBeGreaterThanOrEqual(90);
+  expect(assist).toBeGreaterThan(quiet);
+  expect(oneGoal).toBeGreaterThan(assist);
+  expect(twoGoals).toBeGreaterThan(oneGoal);
+  expect(hatTrick).toBeGreaterThan(twoGoals);
 });
 
 it('clamps extreme scores to the scale', () => {
