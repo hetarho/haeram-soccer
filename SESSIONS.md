@@ -287,6 +287,7 @@
 - 261130 decided T1115: 게이트 회복 범위 → 코치 풀은 은퇴 판정을 지난 새 후보를 건너뛰어 기존 정원을 채우고, 소방수는 계약 만료가 은퇴보다 빠른 실제 후보를 쓰며, 자동 저장은 살아 있는 타이머만 세고, 위임 매각은 자금이 있는 실제 구단의 매수 제안 두 건으로 고정합니다 (alt: 세 실패를 모두 시드나 예상값 변경으로 처리). 기존 은퇴·매각·저장 규칙과 합격 조건을 유지합니다.
 - 261130 suggest T1115 STAFF-17: 감독 시장도 개장 때 원시 후보 네 명을 저장한 뒤 열람에서 은퇴 후보를 제외하고, 갱신에서는 저장된 인원으로 하한을 판단합니다. T1115 소방수 실패에서는 기존 퇴직 정책에 맞춰 실제 선임 후보를 고쳤습니다. 감독 시장의 가용 인원 하한은 STAFF-17을 따라 별도 점검할 수 있습니다.
 - 261130 decided WEB-18 T1114: MAX pace design → one day per 0.01 s, run-ahead depth 7 as at x10, every day still shown; no per-frame coalescing (alt: deeper run-ahead | coalesce shown days per animation frame)
+- 261130 decided review/agent-read-cost-261201 T1115 T1116 T1117 T1118: si01 self-improve: read-cost splits of signings, schema parser, world and npc-market approved as export-preserving moves; world validation split waits for mn30 (alt: split all now | defer all)
 
 ## unlanded
 | id | tag | branch | commit | at |
