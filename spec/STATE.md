@@ -83,6 +83,7 @@
 | T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
 | T1121 | Skip the progress post and yield on a step's last day | ARCH | - | todo |
 | T1122 | Share place-weight row sums across groups in one fit | ARCH | - | todo |
+| T1126 | Give the 30-second x10 run-ahead test a load-tolerant timeout | ARCH | T1120 | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
 | T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
