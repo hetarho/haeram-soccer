@@ -1,5 +1,5 @@
 # WEB Browser game delivery
-> r234 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r235 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
 - WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Flutter is deferred and there is no game backend.
@@ -333,12 +333,14 @@
 
 - WEB-61 [x] 방향 만들기 opens a composer: every area with its rows, drawn as the board's rows (→WEB-60) and starting from the direction in force, the combined effects and the synergies they light, a name of 1–20 characters, and save; a saved direction (내 방향) can be edited, deleted or applied as a draft.
 - WEB-62 [o] The game keeps three game slots (게임 슬롯, →SAVE-14).
-  - opening the start address (/) in a new tab or window shows the slot screen whenever a slot holds a game; an in-game address, or reloading a tab that is already in a game, continues the game in play; with every slot empty the app opens 새 게임 for slot 1; a game in play that fails to load opens its recovery path (→WEB-8) instead.
-  - an occupied slot shows crest, club, country and division, season date and when it was last played, with 이어하기 and, behind its menu, 내보내기 and 삭제; an empty slot offers 새 게임 and 파일 가져오기.
+  - opening the start address (/) in a new tab or window shows the slot screen whenever a slot holds a game; an in-game address, or reloading a tab that is already in a game, opens the game in play at once; with every slot empty the app opens 새 게임 for slot 1; a game in play that fails to load opens its recovery path (→WEB-8) instead.
+  - the slot screen reached from the start address reads only the slot index and the engine worker's list of game files (→SAVE-29) and opens no game database; its actions are usable as soon as that listing answers. ← opening a long career's database takes seconds the slot screen does not need
+  - a game opens only from its slot's 이어하기: while it opens, that slot says 불러오는 중 and the other actions wait. A game that fails to open as corrupted opens its recovery path (→WEB-8, →SAVE-31), the game left staying saved and closed; a compatibility refusal (→SAVE-11) stays an error on the slot screen.
+  - an occupied slot shows crest, club, country and division, season date and when it was last played, with 이어하기 and, behind its menu, 내보내기 and 삭제; an empty slot offers 새 게임 and 파일 가져오기. The slot index's active slot is marked 진행 중 whether or not its game is open.
   - the HUD menu's 게임 슬롯 returns to the screen and stops the clock; switching games saves the game in play first.
   - deleting a game, or starting a new one over an occupied slot, needs an explicit confirmation that offers export first; deleting the game in play reloads the page onto the slot screen, even with every slot empty.
   - No automatic legacy-storage cleanup runs (→!SAVE-29); current-game deletion/replacement keeps the preceding confirmation rule.
-  - while another tab plays the game, this tab offers only 여기서 이어 하기 (→SAVE-6).
+  - while another tab plays the game, this tab offers only 여기서 이어 하기 (→SAVE-6). A tab on the slot screen holds the playing-tab lock with no game open, and a tab taking it over while on the slot screen opens no game.
   - wording is 새 게임, never 새로운 세계 or 새 세계.
 - WEB-64 [o] Automatic mode can play on while the owner does something else; manual mode never progresses unattended or catches up time away. ← owners leave the club running in a background window
   - in automatic mode a hidden tab keeps a running clock going at its wall-clock pace: when the browser throttles timers, the next tick plays every owed day in consecutive steps, each still ending on news and match days and stopping for the configured responsibility/observation events (→WEB-18); nothing is computed ahead while hidden or away, and days already computed ahead are shown at once when the tab hides. A per-browser setting (백그라운드 진행) can pause it while hidden instead.
@@ -641,6 +643,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r235 261130 WEB-62✎ the start address opened the game in play behind the slot screen→the slot screen reads only the slot index and game-file list, a game opens only from its slot's 이어하기 (불러오는 중; corrupted → recovery path, the game left closed), 진행 중 marks the index's active slot, a slot-screen tab holds the playing-tab lock with no game open
 - r234 261130 WEB-1✎ Supabase and Flutter deferred→Flutter deferred, no game backend
 - r233 261129 WEB-22✎ report excludes synthetic ratings→shows settled ratings and defensive context in final and archived own-match contributions · WEB-89✎ complete settled comparison statistics→complete counters with ratings on their dedicated surfaces · WEB-111✎ podium with production, honours and points→also shows the rating sample and points used, or their absence
 - r232 261124 WEB-119✎ recompute stopped reads for the current day→allow reuse of unchanged discipline and office inputs across days with fresh-read reply parity

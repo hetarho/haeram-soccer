@@ -16,7 +16,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 56 | 56 | - | 1 |
-| WEB | 234 | 234 | - | 0 |
+| WEB | 235 | 235 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
@@ -84,6 +84,8 @@
 | T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
 | T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
+| T1102 | Start the client without opening a game, and keep a corrupted switch's recovery offer | WEB SAVE | - | todo |
+| T1103 | Open no game behind the start address's slot screen | WEB SAVE | T1102 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -102,3 +104,4 @@
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
 - gusta-implement-task T1098
+- sl30 (261130, owner request): the start address's slot screen opens no game database (WEB r235 WEB-62); `gusta-implement-task T1102` then T1103. Making open-game itself faster is a separate perf follow-up.
