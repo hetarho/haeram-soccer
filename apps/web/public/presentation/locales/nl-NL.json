@@ -3509,6 +3509,7 @@
     "copy.ProgressControls.ed4b871fd5": "Eén dag in 0,5 seconde",
     "copy.ProgressControls.ac638f71f3": "Eén dag in 0,2 seconden",
     "copy.ProgressControls.cc7550306a": "Eén dag in 0,1 seconde",
+    "copy.ProgressControls.e158aeea46": "Zo snel als dagen worden berekend, hooguit één dag per 0,01 seconde",
     "copy.ProgressControls.f7cd8bd5b1": "Seizoensinformatie",
     "copy.ProgressControls.ada5a7be8d": "Handmatige voortgang",
     "copy.ProgressControls.dde292aa5d": "Volgend evenement{p0}",

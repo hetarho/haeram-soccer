@@ -3490,6 +3490,7 @@
     "copy.ProgressControls.ed4b871fd5": "One day in 0.5 seconds",
     "copy.ProgressControls.ac638f71f3": "One day in 0.2 seconds",
     "copy.ProgressControls.cc7550306a": "One day in 0.1 second",
+    "copy.ProgressControls.e158aeea46": "As fast as days are computed, at most one day in 0.01 second",
     "copy.ProgressControls.f7cd8bd5b1": "Season information",
     "copy.ProgressControls.ada5a7be8d": "Manual progress",
     "copy.ProgressControls.dde292aa5d": "Next Event{p0}",

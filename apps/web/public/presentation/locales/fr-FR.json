@@ -3568,6 +3568,7 @@
     "copy.ProgressControls.ed4b871fd5": "Un jour en 0,5 seconde",
     "copy.ProgressControls.ac638f71f3": "Un jour en 0,2 seconde",
     "copy.ProgressControls.cc7550306a": "Un jour en 0,1 seconde",
+    "copy.ProgressControls.e158aeea46": "Aussi vite que les jours sont calculés, au plus un jour en 0,01 seconde",
     "copy.ProgressControls.f7cd8bd5b1": "Informations sur la saison",
     "copy.ProgressControls.ada5a7be8d": "Progression manuelle",
     "copy.ProgressControls.dde292aa5d": "Événement suivant{p0}",
