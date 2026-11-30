@@ -269,6 +269,7 @@
 - 261130 decided review/test-time-261130: ti30 self-improve (owner 261130, 3 h budget, keep every case/assertion/timeout): adopt behaviour-preserving test changes → F1 whistle-frame wait (T1099), F2 presentation setup trims (T1100), F7 locale assertion overhead (T1101); defer F3 progression parity, F4 management timing split, F6 cold weights (overlaps st30 T1098), F8 worker cap, F10 contract world reuse; reject F9 lint cache (T723 kept lint uncached) (alt: adopt cold weights now | defer everything to measurement)
 - 261130 parked review/test-time-261130: CI trace filmstrip (review/test-time-261130 F5): turning off CI trace screenshots on passing cases may save runner CPU but drops the filmstrip kept on purpose on 261110; owner to decide after a paired CI measurement
 - 261130 decided WEB-62 T1103: 진행 중 mark on the slot screen before any game is open → mark the slot index's active slot (the game last played) without opening it, so the slot screen keeps showing where the owner left off (alt: no mark until a game is opened)
+- 261130 decided WEB-62 SAVE-6 T1102: Playing-tab lock while the slot screen has no game open (SAVE-6) → keep taking the lock and the pool at start, since the tab needs the pool to list game files; a second tab still shows 다른 탭에서 진행 중 + 여기서 이어 하기 (alt: release the lock while no game is open and re-take it on 이어하기)
 
 ## unlanded
 | id | tag | branch | commit | at |
