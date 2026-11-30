@@ -2725,10 +2725,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-sl30b-81c06d63",
-      "head": "a99eab687fbce3394f95f7cbcb0f24e532d1c8d5",
+      "head": "102a683753127d9755e698b5e3419969f822e0fb",
       "land": "main",
-      "status": "paused",
-      "at": "2026-11-30T05:45:10.443Z",
+      "status": "working",
+      "at": "2026-11-30T05:57:45.013Z",
       "agentChecks": [
         {
           "id": "T1103-slot-screen-no-open",
