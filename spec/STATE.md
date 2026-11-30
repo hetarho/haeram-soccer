@@ -78,7 +78,6 @@
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1117 | Move squad spread and lineup selection out of the world module | ARCH | - | todo |
 | T1118 | Move NPC market top-level clusters into their own files | ARCH | - | todo |
-| T1119 | Keep the view identity while the clock runs | ARCH | - | todo |
 | T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
 | T1126 | Give the 30-second x10 run-ahead test a load-tolerant timeout | ARCH | T1120 | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
@@ -99,7 +98,7 @@
 | xf18-market | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T22:03:36.102Z | [history](work/xf18-market.json) |
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
-| si01-improve | 2 | 10 | 5 | 5 | 0 | 2 | 0 | 2026-11-30T17:51:55.264Z | [history](work/si01-improve.json) |
+| si01-improve | 2 | 10 | 6 | 4 | 1 | 1 | 0 | 2026-11-30T17:55:50.998Z | [history](work/si01-improve.json) |
 
 ## next
 - inspect work board for remaining tasks

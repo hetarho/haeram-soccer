@@ -40,6 +40,15 @@ export function shareView(previous: View | undefined, next: View | undefined): V
 }
 
 export function withoutStoppedReads(view: View): View {
+  // An already stripped view keeps its identity, so an unchanged publish stays a no-op.
+  if (
+    view.coaches === undefined &&
+    view.managers === undefined &&
+    view.transfers === undefined &&
+    view.office === undefined &&
+    view.world.disciplineNames === undefined
+  )
+    return view;
   const { coaches, managers, transfers, office, ...rest } = view;
   const { disciplineNames, ...world } = rest.world;
   void [coaches, managers, transfers, office, disciplineNames];

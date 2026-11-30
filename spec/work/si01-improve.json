@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T17:51:55.264Z",
-  "sourceCommit": "6cca51ea32577cfed8fe4cafac215d905c5d835a",
+  "snapshotAt": "2026-11-30T17:55:50.998Z",
+  "sourceCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -314,31 +314,25 @@
   },
   "summary": {
     "total": 10,
-    "completed": 5,
-    "remaining": 5,
-    "running": 0,
-    "review": 2,
+    "completed": 6,
+    "remaining": 4,
+    "running": 1,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 2
   },
   "tasks": [
     {
       "id": "T1117",
       "title": "Move squad spread and lineup selection out of the world module",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1118",
       "title": "Move NPC market top-level clusters into their own files",
       "dep": [],
       "status": "todo"
-    },
-    {
-      "id": "T1119",
-      "title": "Keep the view identity while the clock runs",
-      "dep": [],
-      "status": "ready"
     },
     {
       "id": "T1120",
@@ -483,6 +477,8 @@
       "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
       "submissionId": "43bb6496-6386-4f0d-a91a-1431081032ba",
       "submittedAt": "2026-11-30T17:34:45.065Z",
+      "integratedCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
+      "integratedAt": "2026-11-30T17:53:16.383Z",
       "risk": null,
       "agentChecks": [
         {
@@ -549,6 +545,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-11-30T17:31:26.264Z",
           "finishedAt": "2026-11-30T17:34:44.397Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-11-30T17:51:58.313Z",
+          "finishedAt": "2026-11-30T17:53:15.819Z"
         }
       ]
     },
@@ -696,7 +699,7 @@
       "contributors": [
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-11-30T16:17:36.248Z",
       "startCommit": "f0fa4b7ceb174f8bf13a5f894cfa12333ff6f661",
@@ -747,17 +750,30 @@
         }
       ],
       "dispatch": {
-        "id": "b827fbbe-6f50-427d-8216-384c89be33af",
+        "id": "198104bf-4383-410f-87ae-f90fb2d8899d",
         "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
-        "role": "worker",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "sonnet",
+        "provider": "codex",
+        "model": "gpt-6-luna",
         "status": "finished",
-        "startedAt": "2026-11-30T16:17:48.504Z",
-        "finishedAt": "2026-11-30T16:50:47.897Z",
-        "error": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
-        "summary": "`withoutStoppedReads` in `apps/web/src/runtime/store.ts` now returns its input unchanged when `coaches`, `managers`, `transfers`, `office` and `world.disciplineNames` are all absent. A view that still carries those reads is stripped once, as before. I added one case to `store.test.ts`. With `clockRunning`, four emits of an already stripped view keep the same `view` and `view.world` and notify once. That is the before/after count for one automatic day: 4 notifications and fresh objects before, 1 after. It was counted with `viewShared`, the path the client uses; I did not run the old code to get the \"before\" figure. The runtime suite passes (267 tests), and typecheck, lint and format:check pass. `validate:i18n` was not run separately (no copy changed). One timing test, \"x10 for 30 s shows no skipped day…\", failed on the first run and passed on two reruns. I take that to be load-related but did not look into the cause. The browser render trace is not run locally; it is handed off as not-run to the si01 coordinator. The task file's `## result` is filled in."
+        "startedAt": "2026-11-30T17:53:29.623Z",
+        "finishedAt": "2026-11-30T17:55:45.264Z",
+        "error": null,
+        "summary": "The pinned diff preserves stripped-view identity and suppresses unchanged notifications without altering stopped-read handling or view content. Worker checks passed; the browser trace is recorded as not run and handed to the coordinator’s host gate."
+      },
+      "review": {
+        "id": "ef560aa1-f4fd-40ff-84af-2425fca1cab2",
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "The pinned diff preserves stripped-view identity and suppresses unchanged notifications without altering stopped-read handling or view content. Worker checks passed; the browser trace is recorded as not run and handed to the coordinator’s host gate.",
+        "findings": [],
+        "commit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+        "baseCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
+        "submissionId": "51960be5-7efb-4b8f-a7bd-476b50b054bb",
+        "createdAt": "2026-11-30T17:53:26.195Z",
+        "finishedAt": "2026-11-30T17:55:45.228Z"
       },
       "steps": [
         {
@@ -1200,6 +1216,32 @@
           "finishedAt": "2026-11-30T17:47:00.705Z"
         }
       ]
+    },
+    {
+      "id": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "group": "si01-improve",
+      "taskId": "T1117",
+      "tasks": [
+        "T1117"
+      ],
+      "lane": null,
+      "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
+      "contributors": [
+        "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
+      ],
+      "status": "doing",
+      "createdAt": "2026-11-30T17:53:19.331Z",
+      "startCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
+      "dispatch": {
+        "id": "a00fdc93-6a4e-428a-bcfe-c71635a042fb",
+        "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+        "role": "worker",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "running",
+        "startedAt": "2026-11-30T17:53:25.570Z"
+      }
     }
   ],
   "history": [
@@ -7552,6 +7594,253 @@
       "group": "si01-improve",
       "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
       "taskId": "T1115",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1433,
+      "at": "2026-11-30T17:53:16.044Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-11-30T17:51:58.313Z",
+            "finishedAt": "2026-11-30T17:53:15.819Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1434,
+      "at": "2026-11-30T17:53:16.383Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
+        "integratedAt": "2026-11-30T17:53:16.383Z"
+      }
+    },
+    {
+      "sequence": 1435,
+      "at": "2026-11-30T17:53:19.331Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "taskId": "T1117",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+        "group": "si01-improve",
+        "taskId": "T1117",
+        "tasks": [
+          "T1117"
+        ],
+        "lane": null,
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
+        "contributors": [
+          "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-11-30T17:53:19.331Z",
+        "startCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6"
+      }
+    },
+    {
+      "sequence": 1436,
+      "at": "2026-11-30T17:53:24.775Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "taskId": "T1117",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1437,
+      "at": "2026-11-30T17:53:25.570Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "taskId": "T1117",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "a00fdc93-6a4e-428a-bcfe-c71635a042fb",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-11-30T17:53:25.570Z"
+        }
+      }
+    },
+    {
+      "sequence": 1438,
+      "at": "2026-11-30T17:53:25.984Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "4de06ff6-5908-44aa-be21-0c9f727a0307",
+      "taskId": "T1117",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "a00fdc93-6a4e-428a-bcfe-c71635a042fb",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-11-30T17:53:25.570Z"
+        }
+      }
+    },
+    {
+      "sequence": 1439,
+      "at": "2026-11-30T17:53:26.195Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ef560aa1-f4fd-40ff-84af-2425fca1cab2",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "reviewing",
+          "commit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+          "baseCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
+          "submissionId": "51960be5-7efb-4b8f-a7bd-476b50b054bb",
+          "createdAt": "2026-11-30T17:53:26.195Z"
+        }
+      }
+    },
+    {
+      "sequence": 1440,
+      "at": "2026-11-30T17:53:29.623Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "198104bf-4383-410f-87ae-f90fb2d8899d",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-11-30T17:53:29.623Z"
+        }
+      }
+    },
+    {
+      "sequence": 1441,
+      "at": "2026-11-30T17:53:29.645Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "198104bf-4383-410f-87ae-f90fb2d8899d",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-11-30T17:53:29.623Z"
+        }
+      }
+    },
+    {
+      "sequence": 1442,
+      "at": "2026-11-30T17:55:45.228Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "ef560aa1-f4fd-40ff-84af-2425fca1cab2",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "The pinned diff preserves stripped-view identity and suppresses unchanged notifications without altering stopped-read handling or view content. Worker checks passed; the browser trace is recorded as not run and handed to the coordinator’s host gate.",
+          "findings": [],
+          "commit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+          "baseCommit": "1ef367665ab95c92cfe108c87838e6f9edf665c6",
+          "submissionId": "51960be5-7efb-4b8f-a7bd-476b50b054bb",
+          "createdAt": "2026-11-30T17:53:26.195Z",
+          "finishedAt": "2026-11-30T17:55:45.228Z"
+        }
+      }
+    },
+    {
+      "sequence": 1443,
+      "at": "2026-11-30T17:55:45.264Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "198104bf-4383-410f-87ae-f90fb2d8899d",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-11-30T17:53:29.623Z",
+          "finishedAt": "2026-11-30T17:55:45.264Z",
+          "error": null,
+          "summary": "The pinned diff preserves stripped-view identity and suppresses unchanged notifications without altering stopped-read handling or view content. Worker checks passed; the browser trace is recorded as not run and handed to the coordinator’s host gate."
+        }
+      }
+    },
+    {
+      "sequence": 1444,
+      "at": "2026-11-30T17:55:45.378Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

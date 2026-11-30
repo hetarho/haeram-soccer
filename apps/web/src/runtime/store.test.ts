@@ -5,7 +5,13 @@ import type { StoragePort } from '../adapters/repository';
 import type { ClientState } from './client';
 import type { View } from './protocol';
 import { projectWorldFacts } from './worldProjection';
-import { NOTIFICATIONS_KEY, createGameStore, createNotificationStore, shareView } from './store';
+import {
+  NOTIFICATIONS_KEY,
+  createGameStore,
+  createNotificationStore,
+  shareView,
+  withoutStoppedReads,
+} from './store';
 
 function view(): View {
   const world = careerWorld({ country: 'ENG', seed: 'stable-store' });
@@ -94,6 +100,29 @@ describe('selective simulation snapshots', () => {
     store.publish(state(replacement), { viewShared: true });
     expect(store.getSnapshot().view).toBe(replacement);
     expect(store.getSnapshot().view!.world.tables).not.toBe(first.world.tables);
+  });
+
+  it('keeps the view identity while the clock runs and strips a stopped-read view once', () => {
+    const full = view();
+    full.world.disciplineNames = {};
+    const store = createGameStore();
+    let notifications = 0;
+    store.subscribe(() => notifications++);
+    const running = (v: View): ClientState => ({ ...state(v), clockRunning: true });
+    store.publish(running(full), { viewShared: true });
+    const stripped = store.getSnapshot().view!;
+    expect(stripped).not.toBe(full);
+    expect(stripped.coaches).toBeUndefined();
+    expect(stripped.managers).toBeUndefined();
+    expect(stripped.transfers).toBeUndefined();
+    expect(stripped.world.disciplineNames).toBeUndefined();
+    expect(full.coaches).toBeDefined();
+    // The day's four emits of an already stripped view change nothing.
+    for (let emit = 0; emit < 4; emit++) store.publish(running(stripped), { viewShared: true });
+    expect(store.getSnapshot().view).toBe(stripped);
+    expect(store.getSnapshot().view!.world).toBe(stripped.world);
+    expect(notifications).toBe(1);
+    expect(withoutStoppedReads(stripped)).toBe(stripped);
   });
 
   it('suppresses cloned equal publications and preserves table/chart records on off days', () => {
