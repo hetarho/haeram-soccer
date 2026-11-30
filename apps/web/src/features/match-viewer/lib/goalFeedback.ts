@@ -35,44 +35,63 @@ export function goalInstants(
   frames: readonly MatchFrame[],
   frameStarts: readonly number[],
 ): GoalInstant[] {
+  return createGoalInstants(record).extend(frames, frameStarts);
+}
+
+/**
+ * `goalInstants` kept as a playback grows (T1084): `extend` reads only the frames past those it
+ * has read, carrying the running score, and returns the goals so far, equal to
+ * `goalInstants(record, frames, frameStarts)`. `frames` must extend the frames it was given. The
+ * list is a new array whenever a goal is added and the same one otherwise.
+ */
+export function createGoalInstants(record: MatchRecord) {
   const scorers = new Map(
     recordedGoals(record).map((goal) => [`${goal.home}:${goal.away}`, goal.player]),
   );
-  const goals: GoalInstant[] = [];
+  let goals: GoalInstant[] = [];
   let home = 0,
     away = 0;
-  frames.forEach((frame, i) => {
-    const added: [number, number] = [frame.score.home - home, frame.score.away - away];
-    if (added[0] <= 0 && added[1] <= 0) return;
-    // A shot or a direct free kick: the event's time is when the ball reaches the net.
-    const shots = (frame.events ?? []).filter((event) => event.outcome === 'goal');
-    const boundary = frameStarts[i] ?? i * 60;
-    const scored: { side: 0 | 1; seconds: number }[] = [];
-    for (const side of [0, 1] as const) {
-      const own = shots.filter((event) => event.side === side);
-      for (let k = 0; k < added[side]; k++)
-        scored.push({
-          side,
-          seconds: own[k] ? i * 60 + Math.min(60, Math.max(0, own[k]!.t)) : boundary,
-        });
-    }
-    scored.sort((a, b) => a.seconds - b.seconds || a.side - b.side);
-    for (const { side, seconds } of scored) {
-      if (side === 0) home++;
-      else away++;
-      goals.push({
-        id: goals.length,
-        seconds,
-        side,
-        home,
-        away,
-        scorer: scorers.get(`${home}:${away}`) || undefined,
-      });
-    }
-    home = frame.score.home;
-    away = frame.score.away;
-  });
-  return goals;
+  let read = 0;
+  return {
+    extend(frames: readonly MatchFrame[], frameStarts: readonly number[]) {
+      const added: GoalInstant[] = [];
+      for (let i = read; i < frames.length; i++) {
+        const frame = frames[i]!;
+        const scoredNow: [number, number] = [frame.score.home - home, frame.score.away - away];
+        if (scoredNow[0] <= 0 && scoredNow[1] <= 0) continue;
+        // A shot or a direct free kick: the event's time is when the ball reaches the net.
+        const shots = (frame.events ?? []).filter((event) => event.outcome === 'goal');
+        const boundary = frameStarts[i] ?? i * 60;
+        const scored: { side: 0 | 1; seconds: number }[] = [];
+        for (const side of [0, 1] as const) {
+          const own = shots.filter((event) => event.side === side);
+          for (let k = 0; k < scoredNow[side]; k++)
+            scored.push({
+              side,
+              seconds: own[k] ? i * 60 + Math.min(60, Math.max(0, own[k]!.t)) : boundary,
+            });
+        }
+        scored.sort((a, b) => a.seconds - b.seconds || a.side - b.side);
+        for (const { side, seconds } of scored) {
+          if (side === 0) home++;
+          else away++;
+          added.push({
+            id: goals.length + added.length,
+            seconds,
+            side,
+            home,
+            away,
+            scorer: scorers.get(`${home}:${away}`) || undefined,
+          });
+        }
+        home = frame.score.home;
+        away = frame.score.away;
+      }
+      read = frames.length;
+      if (added.length) goals = [...goals, ...added];
+      return goals;
+    },
+  };
 }
 
 /** The presentation clock with its goal feedback: what a running clock carries between updates. */

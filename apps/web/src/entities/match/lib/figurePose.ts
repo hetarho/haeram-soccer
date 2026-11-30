@@ -240,32 +240,59 @@ export function figureOffset(
 export function gaitDistances(
   samples: readonly PresentationSample[],
 ): ReadonlyMap<string, Float64Array> {
-  const distances = new Map<string, Float64Array>();
+  return createGaitDistances().extend(samples);
+}
+
+/**
+ * `gaitDistances` kept as a playback grows (T1084): `extend` measures only the samples past those
+ * it has read, carrying each player's metres, and returns rows as long as `samples`, equal to
+ * `gaitDistances(samples)`. `samples` must extend the samples it was given. Rows share growing
+ * buffers, so a later extension never copies what is measured.
+ */
+export function createGaitDistances() {
+  const buffers = new Map<string, Float64Array>();
   // Each player's last sample, where he stood then and his metres by then.
   const last = new Map<string, { k: number; at: [number, number]; total: number }>();
-  samples.forEach((sample, k) => {
-    for (const side of sample.players ?? [])
-      for (const { id, position } of side) {
-        let row = distances.get(id);
-        if (!row) {
-          row = new Float64Array(samples.length).fill(NaN);
-          distances.set(id, row);
+  let capacity = 0;
+  let read = 0;
+  return {
+    extend(samples: readonly PresentationSample[]): ReadonlyMap<string, Float64Array> {
+      if (samples.length > capacity) {
+        capacity = Math.max(samples.length, capacity * 2);
+        for (const [id, row] of buffers) {
+          const grown = new Float64Array(capacity).fill(NaN);
+          grown.set(row.subarray(0, read));
+          buffers.set(id, grown);
         }
-        const before = last.get(id);
-        const total = !before
-          ? 0
-          : before.k === k - 1
-            ? before.total +
-              Math.hypot(
-                (position[0] - before.at[0]) * PITCH_METRES[0],
-                (position[1] - before.at[1]) * PITCH_METRES[1],
-              )
-            : before.total;
-        row[k] = total;
-        last.set(id, { k, at: position, total });
       }
-  });
-  return distances;
+      for (let k = read; k < samples.length; k++)
+        for (const side of samples[k]!.players ?? [])
+          for (const { id, position } of side) {
+            let row = buffers.get(id);
+            if (!row) {
+              row = new Float64Array(capacity).fill(NaN);
+              buffers.set(id, row);
+            }
+            const before = last.get(id);
+            const total = !before
+              ? 0
+              : before.k === k - 1
+                ? before.total +
+                  Math.hypot(
+                    (position[0] - before.at[0]) * PITCH_METRES[0],
+                    (position[1] - before.at[1]) * PITCH_METRES[1],
+                  )
+                : before.total;
+            row[k] = total;
+            last.set(id, { k, at: position, total });
+          }
+      read = samples.length;
+      const distances = new Map<string, Float64Array>();
+      for (const [id, row] of buffers)
+        distances.set(id, row.length === read ? row : row.subarray(0, read));
+      return distances;
+    },
+  };
 }
 
 /**

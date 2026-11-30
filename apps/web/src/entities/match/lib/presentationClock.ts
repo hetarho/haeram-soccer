@@ -84,10 +84,23 @@ export interface Preparation {
  * playback, the pre-feature model) keep running speed throughout. Frames are read only.
  */
 export function deadBallBeats(frames: readonly MatchFrame[]) {
+  return extendDeadBallBeats([], frames, 0);
+}
+
+/**
+ * `deadBallBeats` resumed (T1084): appends to `beats` (those of `frames` before `from`) the beats of
+ * frames `from` onward, so a staging reply costs its new minutes only. A beat looks back across
+ * minutes for its incidents and after the last beat, both already in place; the result equals
+ * `deadBallBeats(frames)`. Returns `beats`.
+ */
+export function extendDeadBallBeats(
+  beats: Preparation[],
+  frames: readonly MatchFrame[],
+  from: number,
+) {
   const C = DEAD_BALL_CONFIG;
-  const beats: Preparation[] = [];
-  frames.forEach((frame, i) => {
-    for (const stoppage of frame.stoppages ?? []) {
+  for (let i = from; i < frames.length; i++) {
+    for (const stoppage of frames[i]!.stoppages ?? []) {
       const kick = i * 60 + Math.min(60, stoppage.kick);
       const settled = Math.min(kick, i * 60 + stoppage.settled);
       const dead = Math.min(settled, i * 60 + stoppage.dead);
@@ -110,7 +123,7 @@ export function deadBallBeats(frames: readonly MatchFrame[]) {
           beat: { kind: stoppage.kind, incidents },
         });
     }
-  });
+  }
   return beats;
 }
 
@@ -278,42 +291,100 @@ export interface PresentationSample {
  * a legacy frame's at equal shares of its minute. A frame without motion keeps one sample at its
  * minute's end and no ball track; nothing is invented between recorded points.
  */
-export function presentationSamples(frames: MatchFrame[]) {
-  const samples: PresentationSample[] = frames.flatMap((frame, i) =>
-    frame.motion?.length
-      ? frame.motion.map((motion, j) => {
-          const share = (j + 1) / frame.motion!.length;
-          const time = runningTime(i, frame, motion.elapsedSeconds, share);
-          return {
-            frame: i,
-            ball: motion.ball,
-            players: motion.players,
-            phase: motion.phase,
-            ownerId: motion.ownerId,
-            within: (time - i * 60) / 60,
-            time,
-          };
-        })
-      : [{ frame: i, ball: frame.ball, players: frame.players, within: 1, time: i * 60 + 60 }],
-  );
+export function presentationSamples(frames: readonly MatchFrame[]) {
+  const timeline = createPresentationTimeline();
+  timeline.extend(frames);
+  return timeline.read();
+}
+
+/** The playback's samples and ball track on the presentation clock, as `presentationSamples` reads them. */
+export interface PresentationTimeline {
+  samples: PresentationSample[];
+  times: number[];
+  /** Whether a period change lies between samples k and k + 1, read lazily. */
+  sampleBreak: (k: number) => boolean;
+  track: [number, number, number][];
+  trackTimes: number[];
+  /** Whether a period change lies between track points k and k + 1, read lazily. */
+  trackBreak: (k: number) => boolean;
+}
+
+/**
+ * An append-only presentation timeline (T1084): `extend` adds the samples and ball points of the
+ * frames past those it holds, each computed once, so a staging reply costs its new minutes only.
+ * `frames` must extend the frames it was last given. `read` returns its arrays, which keep growing
+ * with later extensions; the period-break checks read the latest frames when asked.
+ */
+export function createPresentationTimeline() {
+  const samples: PresentationSample[] = [];
+  const times: number[] = [];
   const track: [number, number, number][] = [];
   const trackTimes: number[] = [];
   const trackFrames: number[] = [];
-  frames.forEach((frame, i) => {
-    const points = frame.ballTrack ?? [];
-    points.forEach((point, j) => {
-      track.push(point);
-      trackTimes.push(
-        runningTime(i, frame, frame.ballTimes?.[j], frame.ballTimes ? 0 : (j + 1) / points.length),
-      );
-      trackFrames.push(i);
-    });
-  });
-  const times = samples.map((sample) => sample.time);
+  let frames: readonly MatchFrame[] = [];
   // A period change between neighbours is a transition, never running play.
   const sampleBreak = (k: number) =>
     frames[samples[k]!.frame]?.period !== frames[samples[k + 1]!.frame]?.period;
   const trackBreak = (k: number) =>
     frames[trackFrames[k]!]?.period !== frames[trackFrames[k + 1]!]?.period;
-  return { samples, times, sampleBreak, track, trackTimes, trackBreak };
+  const timeline: PresentationTimeline = {
+    samples,
+    times,
+    sampleBreak,
+    track,
+    trackTimes,
+    trackBreak,
+  };
+  return {
+    /** How many frames it holds. */
+    get frames() {
+      return frames.length;
+    },
+    extend(next: readonly MatchFrame[]) {
+      const from = frames.length;
+      frames = next;
+      for (let i = from; i < next.length; i++) {
+        const frame = next[i]!;
+        if (frame.motion?.length)
+          frame.motion.forEach((motion, j) => {
+            const share = (j + 1) / frame.motion!.length;
+            const time = runningTime(i, frame, motion.elapsedSeconds, share);
+            samples.push({
+              frame: i,
+              ball: motion.ball,
+              players: motion.players,
+              phase: motion.phase,
+              ownerId: motion.ownerId,
+              within: (time - i * 60) / 60,
+              time,
+            });
+            times.push(time);
+          });
+        else {
+          samples.push({
+            frame: i,
+            ball: frame.ball,
+            players: frame.players,
+            within: 1,
+            time: i * 60 + 60,
+          });
+          times.push(i * 60 + 60);
+        }
+        const points = frame.ballTrack ?? [];
+        points.forEach((point, j) => {
+          track.push(point);
+          trackTimes.push(
+            runningTime(
+              i,
+              frame,
+              frame.ballTimes?.[j],
+              frame.ballTimes ? 0 : (j + 1) / points.length,
+            ),
+          );
+          trackFrames.push(i);
+        });
+      }
+    },
+    read: () => timeline,
+  };
 }

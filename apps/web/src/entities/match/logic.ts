@@ -1,6 +1,11 @@
 /** Match entity, framework-free entry: the `lib/` helpers read outside the slice (pitch, figure and kit painting, the presentation clock and archive playback, material views and advanced match statistics), loadable outside the Vite build since it reaches no component or stylesheet. */
 export { hundredths, matchComparison, PD, recordCounters, share, sideLines } from './lib/advanced';
-export { figureActionWindows, PITCH_METRES } from './lib/figureActions';
+export {
+  createFigureActionWindows,
+  type FigureActionWindow,
+  figureActionWindows,
+  PITCH_METRES,
+} from './lib/figureActions';
 export {
   createFigurePainter,
   figurePoint,
@@ -11,12 +16,14 @@ export {
   FIGURE_POSE_CONFIG,
   type FigureInput,
   type FigurePose,
+  createGaitDistances,
   gaitDistances,
   poseAt,
 } from './lib/figurePose';
 export { editorPreviewAppearance, KIT_ROLE_LABELS } from './lib/identityPreview';
 export { describeShirt } from './lib/kitPainting';
 export {
+  createKeepersBySample,
   keepersBySample,
   matchLook,
   type MatchLook,
@@ -47,8 +54,10 @@ export {
 export {
   beatAt,
   beatCaptions,
+  createPresentationTimeline,
   DEAD_BALL_CONFIG,
   deadBallBeats,
+  extendDeadBallBeats,
   FRAME_STEP_LIMIT_MS,
   frameElapsedMs,
   locate,
@@ -57,6 +66,7 @@ export {
   presentationMs,
   type PresentationSample,
   presentationSamples,
+  type PresentationTimeline,
   runningLength,
   runningRate,
   runningTime,

@@ -152,33 +152,52 @@ export function keepersBySample(
   samples: readonly PresentedSample[],
   squads: readonly [Roster, Roster],
 ): [string | undefined, string | undefined][] {
+  return createKeepersBySample(squads).extend(samples);
+}
+
+/**
+ * `keepersBySample` kept as a playback grows (T1084): `extend` finds the keepers of the samples
+ * past those it has read, carrying the previous sample's keepers, and returns its list for every
+ * sample, equal to `keepersBySample(samples, squads)`. `samples` must extend the samples it was
+ * given, a minute's samples arriving together. The list is its own, grown by later extensions.
+ */
+export function createKeepersBySample(squads: readonly [Roster, Roster]) {
   const goalkeepers = squads.map(
     (squad) => new Set(squad.filter((player) => player.position === 'GK').map((p) => p.id)),
   );
   const inGoal = (players: readonly PlayerMotion[] | undefined) =>
     players?.find((motion) => motion.state === 'keeper')?.id;
-  const byMinute = new Map<number, [string | undefined, string | undefined]>();
-  for (const sample of samples) {
-    const known = byMinute.get(sample.frame) ?? [undefined, undefined];
-    known[0] ??= inGoal(sample.players?.[0]);
-    known[1] ??= inGoal(sample.players?.[1]);
-    byMinute.set(sample.frame, known);
-  }
+  const keepers: [string | undefined, string | undefined][] = [];
   let previous: [string | undefined, string | undefined] = [undefined, undefined];
-  return samples.map((sample) => {
-    const keepers = ([0, 1] as const).map((side) => {
-      const players = sample.players?.[side];
-      if (!players) return undefined;
-      const onPitch = (id: string | undefined) =>
-        id && players.some((motion) => motion.id === id) ? id : undefined;
-      return (
-        inGoal(players) ??
-        onPitch(byMinute.get(sample.frame)?.[side]) ??
-        onPitch(previous[side]) ??
-        players.find((motion) => goalkeepers[side]!.has(motion.id))?.id
-      );
-    }) as [string | undefined, string | undefined];
-    previous = keepers;
-    return keepers;
-  });
+  return {
+    extend(samples: readonly PresentedSample[]) {
+      const from = keepers.length;
+      const byMinute = new Map<number, [string | undefined, string | undefined]>();
+      for (let k = from; k < samples.length; k++) {
+        const sample = samples[k]!;
+        const known = byMinute.get(sample.frame) ?? [undefined, undefined];
+        known[0] ??= inGoal(sample.players?.[0]);
+        known[1] ??= inGoal(sample.players?.[1]);
+        byMinute.set(sample.frame, known);
+      }
+      for (let k = from; k < samples.length; k++) {
+        const sample = samples[k]!;
+        const found = ([0, 1] as const).map((side) => {
+          const players = sample.players?.[side];
+          if (!players) return undefined;
+          const onPitch = (id: string | undefined) =>
+            id && players.some((motion) => motion.id === id) ? id : undefined;
+          return (
+            inGoal(players) ??
+            onPitch(byMinute.get(sample.frame)?.[side]) ??
+            onPitch(previous[side]) ??
+            players.find((motion) => goalkeepers[side]!.has(motion.id))?.id
+          );
+        }) as [string | undefined, string | undefined];
+        previous = found;
+        keepers.push(found);
+      }
+      return keepers;
+    },
+  };
 }

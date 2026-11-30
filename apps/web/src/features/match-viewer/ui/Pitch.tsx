@@ -38,14 +38,13 @@ import { MatchMoments } from './MatchMoments';
 import { MatchCharts } from './MatchCharts';
 import { CrestMark } from '../../../entities/club';
 import { inkOn } from '../../../entities/club';
-import { figureActionWindows } from '../../../entities/match';
 import {
   createFigurePainter,
   figurePoint,
   playerLook,
   type PlayerLook,
 } from '../../../entities/match';
-import { gaitDistances, poseAt, type FigurePose } from '../../../entities/match';
+import { poseAt, type FigurePose } from '../../../entities/match';
 import { reducedMotion } from '../../../shared/ui/motion';
 import { drawNumberTag, numberTagStyle, placeNumberTags } from '../../../entities/match';
 import { figureInputs } from '../lib/pitchFigures';
@@ -58,13 +57,13 @@ import {
   type PitchSkin,
 } from '../../../entities/match';
 import { usePitchSkin } from '../../../entities/match';
-import { keepersBySample, matchLook, UNRECORDED_KIT } from '../../../entities/match';
+import { matchLook, UNRECORDED_KIT } from '../../../entities/match';
+import { createPlaybackTimeline, EMPTY_PLAYBACK_TIMELINE } from '../lib/playbackTimeline';
 import { scoreboardHalves } from '../lib/scoreboardHalves';
 import { incidentFrame, momentReady, sampleAt, sentOff } from '../lib/moments';
 import {
   advanceGoalFeedback,
   GOAL_FEEDBACK_CONFIG,
-  goalInstants,
   goalsShown,
   seekGoalFeedback,
   type GoalFeedbackState,
@@ -89,10 +88,8 @@ import { motionStateLabel } from '../lib/motionState';
 import {
   beatAt,
   beatCaptions,
-  deadBallBeats,
   frameElapsedMs,
   locate,
-  presentationSamples,
   runningLength,
   type Preparation,
   WATCH_DEFAULT_SPEED,
@@ -159,18 +156,6 @@ function paintBall(
   ctx.ellipse(x + 1.5, y + 2, ball.shadow, ball.shadow * 0.6, 0, 0, Math.PI * 2);
   ctx.fill();
   paintPitchBall(ctx, x, y - ball.lift, ball.radius, skin, ball.spin);
-}
-
-/** The ground distance the ball has travelled by each track point, pitch units. */
-function trackTravel(track: readonly (readonly [number, number, number])[]): number[] {
-  const travel: number[] = [];
-  let sum = 0;
-  track.forEach((point, i) => {
-    const before = track[i - 1];
-    if (before) sum += Math.hypot(point[0] - before[0], point[1] - before[1]);
-    travel.push(sum);
-  });
-  return travel;
 }
 
 /**
@@ -296,31 +281,24 @@ export function Pitch({
   const replayReturn = useRef<HTMLButtonElement>(null);
   const replayOpen = useRef<HTMLButtonElement>(null);
   const refocusReplay = useRef(false);
-  // Every sample and recorded ball position at its match time, so a pass flies at its real speed.
-  const timed = useMemo(() => presentationSamples(p?.frames ?? []), [p?.frames]);
+  // Every frame-wide reading of the playback, extended by each staging reply's new frames only
+  // (T1084): every sample and recorded ball position at its match time, so a pass flies at its real
+  // speed; how far the ball has rolled by each track point, so its panels turn with its travel;
+  // every stoppage's rush and still beat, drawn at their own rates (→WEB-32); the goals; and what
+  // the figures are posed from besides the presented instant (→MATCH-37) — every recorded action's
+  // window, every player's metres travelled and who is in goal in each sample.
+  const [timeline] = useState(createPlaybackTimeline);
+  const derived = useMemo(() => timeline.read(p), [timeline, p]) ?? EMPTY_PLAYBACK_TIMELINE;
+  const { timed, travel, preparations, goals, windows, distances, keepers } = derived;
   const { samples, track } = timed;
-  // How far the ball has rolled by each track point, so its panels turn with its travel.
-  const travel = useMemo(() => trackTravel(track), [track]);
   const length = runningLength(p?.frames.length ?? 0);
   const complete = !p?.staged || p.staged.done;
   const revealed = !!p && revealedId === p.record.id;
-  // Every stoppage's rush and still beat, drawn at their own rates (→WEB-32).
-  const preparations = useMemo(() => deadBallBeats(p?.frames ?? []), [p?.frames]);
-  const goals = useMemo(() => {
-    if (!p) return [];
-    const starts: number[] = [];
-    for (const sample of samples) starts[sample.frame] ??= sample.time;
-    return goalInstants(p.record, p.frames, starts);
-  }, [p?.record, p?.frames, samples]);
   // Each player's place in his matchday roster (starters, then the bench) numbers his figure.
   const numbers = useMemo(
     () => new Map(p?.squads.flatMap((squad) => squad.map((player, i) => [player.id, i] as const))),
     [p?.squads],
   );
-  // What the figures are posed from besides the presented instant (→MATCH-37): every recorded
-  // action's window and every player's metres travelled, built once per playback.
-  const windows = useMemo(() => figureActionWindows(p?.frames ?? []), [p?.frames]);
-  const distances = useMemo(() => gaitDistances(samples), [samples]);
   // Each player's own skin and hair (→MATCH-36), the same in every match.
   const looks = useMemo(
     () =>
@@ -339,11 +317,6 @@ export function Pitch({
   const look = useMemo(() => (p ? matchLook(p.record) : undefined), [p?.record]);
   // The scoreboard's halves in the shirts the sides wore (→WEB-50).
   const halves = useMemo(() => (look ? scoreboardHalves(look) : undefined), [look]);
-  // Who is in goal in each sample, found by player over the whole matchday roster.
-  const keepers = useMemo(
-    () => keepersBySample(samples, p?.squads ?? [[], []]),
-    [samples, p?.squads],
-  );
   // One painter, and so one torso-sprite cache, per mounted pitch: rAF only blits cached shirts.
   const [painter] = useState(() => createFigurePainter());
   const [selectedSide, selectedIndex] = selection.split(':').map(Number);
@@ -468,7 +441,7 @@ export function Pitch({
     setCue(undefined);
     setShownGoals(goalsShown(clock.current));
     noteSeen(clock.current);
-  }, [revealed, complete, samples, goals, noteSeen, replay]);
+  }, [revealed, complete, samples, derived, goals, noteSeen, replay]);
 
   useLayoutEffect(() => {
     clock.current = { seconds: 0, next: 0 };

@@ -65,7 +65,7 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1077 | Save automatic progression every 120 s | SAVE | - | todo |
-| T1084 | Extend playback by each staging reply's new frames only | MATCH WEB ARCH | - | todo |
+| T1084 | Extend playback by each staging reply's new frames only | MATCH WEB ARCH | - | doing@261130.st30 |
 | T1092 | Retire managers and coaches at an age drawn for each | STAFF HIST | - | todo |
 | T1078 | Store a never-clearing historic mark with every person | HIST SAVE ARCH | - | todo |
 | T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | todo |

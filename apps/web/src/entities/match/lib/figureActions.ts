@@ -1,5 +1,10 @@
 import type { MatchEvent, MatchFrame } from '../../../../../../packages/contracts/src/types';
-import { locate, presentationSamples, type PresentationSample } from './presentationClock';
+import {
+  createPresentationTimeline,
+  locate,
+  type PresentationSample,
+  type PresentationTimeline,
+} from './presentationClock';
 
 /** What a recorded action has a figure do (→MATCH-37). */
 export type FigureActionKind =
@@ -127,84 +132,154 @@ const motionOf = (sample: PresentationSample | undefined, id: string) =>
 export function figureActionWindows(
   frames: readonly MatchFrame[],
 ): ReadonlyMap<string, readonly FigureActionWindow[]> {
+  const timeline = createPresentationTimeline();
+  timeline.extend(frames);
+  return createFigureActionWindows().extend(frames, timeline.read());
+}
+
+/** A window placed in its player's list. */
+interface Placed {
+  player: string;
+  window: FigureActionWindow;
+}
+
+/**
+ * `figureActionWindows` kept as a playback grows (T1084): `extend` reads the frames past those it
+ * has settled, on `timeline` (the same frames' presentation timeline), and returns each player's
+ * windows in `start` order, equal to `figureActionWindows(frames)` at every extension. A later
+ * minute's samples and ball points all lie at or after its own start (`runningTime`), so only an
+ * action past the frames read, or a save at or after the last sample (its keeper drawn toward the
+ * next one), can still move: its frame and every later one are read again with the next reply,
+ * the others once. `frames` must extend the frames it was given. The returned map and its lists
+ * are its own, kept up to date by later extensions.
+ */
+export function createFigureActionWindows() {
   const C = FIGURE_ACTION_CONFIG;
-  const { samples, times, sampleBreak, track, trackTimes } = presentationSamples([...frames]);
   const windows = new Map<string, FigureActionWindow[]>();
-  const add = (
-    kind: FigureActionKind,
-    player: string,
-    contact: number,
-    toward: [number, number],
-    dive?: -1 | 1,
-  ) => {
-    const [before, after] = C.span[kind];
-    const window: FigureActionWindow = {
-      kind,
-      player,
-      start: contact - before,
-      contact,
-      end: contact + after,
-      toward: [toward[0], toward[1]],
-    };
-    if (dive) window.dive = dive;
+  // Equal times keep the order the actions were read in: frame, event and the action's place in it.
+  const order = new WeakMap<FigureActionWindow, number>();
+  // Windows of frames still open, taken out before those frames are read again.
+  let open: Placed[] = [];
+  let settled = 0;
+  const before = (a: FigureActionWindow, b: FigureActionWindow) =>
+    a.start - b.start || a.contact - b.contact || order.get(a)! - order.get(b)!;
+  const insert = ({ player, window }: Placed) => {
     const list = windows.get(player);
-    if (list) list.push(window);
-    else windows.set(player, [window]);
-  };
-  // Where a player is drawn at `t`: between the samples around it, held across a break and where
-  // the next sample leaves him out.
-  const drawnAt = (id: string, t: number) => {
-    const at = locate(times, t, sampleBreak);
-    const k = Math.floor(at);
-    const here = motionOf(samples[k], id)?.position;
-    const next = motionOf(samples[k + 1], id)?.position;
-    const mix = at - k;
-    return here && next && mix > 0
-      ? ([here[0] + (next[0] - here[0]) * mix, here[1] + (next[1] - here[1]) * mix] as const)
-      : here;
-  };
-  frames.forEach((frame, i) => {
-    for (const event of frame.events ?? []) {
-      const at = i * 60 + event.t;
-      const strike = strikeOf(event);
-      if (strike) {
-        let contact = at - C.fallbackFlight;
-        for (
-          let k = lastBefore(trackTimes, at);
-          k >= 0 && trackTimes[k]! >= at - C.maxFlight;
-          k--
-        ) {
-          const ball = track[k]!;
-          if (Math.hypot(ball[0] - event.from[0], ball[1] - event.from[1]) <= C.contactRadius) {
-            contact = trackTimes[k]!;
-            break;
-          }
-        }
-        add(strike, event.actor, contact, event.to);
-      }
-      // Only a lost carry or take-on with its winner named is a tackle; a lost pass was intercepted.
-      if ((event.kind === 'carry' || event.kind === 'takeOn') && event.lost && event.opponent) {
-        const before = samples[Math.max(0, lastBefore(times, at))];
-        const tackler = motionOf(before, event.opponent)?.position;
-        const carrier = motionOf(before, event.actor)?.position ?? event.from;
-        const slide = !!tackler && metres(tackler, event.from) > C.standingReach;
-        add(slide ? 'slide' : 'tackle', event.opponent, at, carrier);
-      }
-      if (strike && isShot(event) && event.outcome === 'save' && event.opponent) {
-        // The keeper faces the shooter; the shot arrives where the record ends it.
-        const keeper = drawnAt(event.opponent, at);
-        if (!keeper || metres(keeper, event.to) <= C.catchReach)
-          add('catch', event.opponent, at, event.from);
-        else {
-          const [ax, ay] = [event.from[0] - keeper[0], event.from[1] - keeper[1]];
-          const [bx, by] = [event.to[0] - keeper[0], event.to[1] - keeper[1]];
-          // Playback y runs down the screen, so his right is ahead turned a quarter clockwise.
-          add('dive', event.opponent, at, event.from, ax * by - ay * bx >= 0 ? 1 : -1);
-        }
-      }
+    if (!list) {
+      windows.set(player, [window]);
+      return;
     }
-  });
-  for (const list of windows.values())
-    list.sort((a, b) => a.start - b.start || a.contact - b.contact);
-  return windows;
+    let low = 0,
+      high = list.length;
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (before(list[mid]!, window) <= 0) low = mid + 1;
+      else high = mid;
+    }
+    list.splice(low, 0, window);
+  };
+  const remove = ({ player, window }: Placed) => {
+    const list = windows.get(player)!;
+    list.splice(list.lastIndexOf(window), 1);
+    if (!list.length) windows.delete(player);
+  };
+  return {
+    extend(
+      frames: readonly MatchFrame[],
+      timeline: PresentationTimeline,
+    ): ReadonlyMap<string, readonly FigureActionWindow[]> {
+      const { samples, times, sampleBreak, track, trackTimes } = timeline;
+      // Every later minute's samples and ball points lie at or after this running second.
+      const horizon = frames.length * 60;
+      const lastSample = times.at(-1);
+      for (let k = open.length - 1; k >= 0; k--) remove(open[k]!);
+      open = [];
+      // Where a player is drawn at `t`: between the samples around it, held across a break and
+      // where the next sample leaves him out.
+      const drawnAt = (id: string, t: number) => {
+        const at = locate(times, t, sampleBreak);
+        const k = Math.floor(at);
+        const here = motionOf(samples[k], id)?.position;
+        const next = motionOf(samples[k + 1], id)?.position;
+        const mix = at - k;
+        return here && next && mix > 0
+          ? ([here[0] + (next[0] - here[0]) * mix, here[1] + (next[1] - here[1]) * mix] as const)
+          : here;
+      };
+      for (let i = settled; i < frames.length; i++) {
+        const read: Placed[] = [];
+        let final = true;
+        const add = (
+          seq: number,
+          kind: FigureActionKind,
+          player: string,
+          contact: number,
+          toward: [number, number],
+          dive?: -1 | 1,
+        ) => {
+          const [before, after] = C.span[kind];
+          const window: FigureActionWindow = {
+            kind,
+            player,
+            start: contact - before,
+            contact,
+            end: contact + after,
+            toward: [toward[0], toward[1]],
+          };
+          if (dive) window.dive = dive;
+          order.set(window, seq);
+          read.push({ player, window });
+        };
+        (frames[i]!.events ?? []).forEach((event, e) => {
+          const at = i * 60 + event.t;
+          // Three actions at most per event, after every earlier event's.
+          const seq = (i * 65536 + e) * 4;
+          // A later minute's samples or ball points before this action would move it.
+          if (at > horizon) final = false;
+          const strike = strikeOf(event);
+          if (strike) {
+            let contact = at - C.fallbackFlight;
+            for (
+              let k = lastBefore(trackTimes, at);
+              k >= 0 && trackTimes[k]! >= at - C.maxFlight;
+              k--
+            ) {
+              const ball = track[k]!;
+              if (Math.hypot(ball[0] - event.from[0], ball[1] - event.from[1]) <= C.contactRadius) {
+                contact = trackTimes[k]!;
+                break;
+              }
+            }
+            add(seq, strike, event.actor, contact, event.to);
+          }
+          // Only a lost carry or take-on with its winner named is a tackle; a lost pass was intercepted.
+          if ((event.kind === 'carry' || event.kind === 'takeOn') && event.lost && event.opponent) {
+            const before = samples[Math.max(0, lastBefore(times, at))];
+            const tackler = motionOf(before, event.opponent)?.position;
+            const carrier = motionOf(before, event.actor)?.position ?? event.from;
+            const slide = !!tackler && metres(tackler, event.from) > C.standingReach;
+            add(seq + 1, slide ? 'slide' : 'tackle', event.opponent, at, carrier);
+          }
+          if (strike && isShot(event) && event.outcome === 'save' && event.opponent) {
+            // From the last sample on, where the keeper is drawn depends on the next minute's.
+            if (lastSample !== undefined && at >= lastSample) final = false;
+            // The keeper faces the shooter; the shot arrives where the record ends it.
+            const keeper = drawnAt(event.opponent, at);
+            if (!keeper || metres(keeper, event.to) <= C.catchReach)
+              add(seq + 2, 'catch', event.opponent, at, event.from);
+            else {
+              const [ax, ay] = [event.from[0] - keeper[0], event.from[1] - keeper[1]];
+              const [bx, by] = [event.to[0] - keeper[0], event.to[1] - keeper[1]];
+              // Playback y runs down the screen, so his right is ahead turned a quarter clockwise.
+              add(seq + 2, 'dive', event.opponent, at, event.from, ax * by - ay * bx >= 0 ? 1 : -1);
+            }
+          }
+        });
+        read.forEach(insert);
+        if (final && i === settled) settled++;
+        else open.push(...read);
+      }
+      return windows;
+    },
+  };
 }
