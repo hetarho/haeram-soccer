@@ -82,6 +82,7 @@
 | T1113 | Measure match ratings and award positions together | MATCH PLAYER | T1111 T1112 | todo |
 | T1123 | Retune settled match ratings and check the award anchor | MATCH PLAYER HIST | T1113 | todo |
 | T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
+| T1127 | Find the next own fixture in one pass | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
