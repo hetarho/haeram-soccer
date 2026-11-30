@@ -458,8 +458,8 @@ class SideLines {
     moves: readonly AggregateMove[],
     pinned: ReadonlyMap<number, readonly number[]>,
     winning = false,
-  ): Map<number, number[]> {
-    const fitted = new Map<number, number[]>();
+  ): ReadonlyMap<number, readonly number[]> {
+    const fitted = new Map<number, readonly number[]>();
     if (!this.plan.placed) return fitted;
     const classes = new Map<string, { index: number; group: PlaceGroup }[]>();
     moves.forEach((move, index) => {
