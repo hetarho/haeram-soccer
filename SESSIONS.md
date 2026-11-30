@@ -289,8 +289,10 @@
 | T1102 | sl30b | gusta-session-start-sl30b-81c06d63 | 0ec9e54e59e4 | 2026-11-30T05:38Z |
 | T1103 | sl30b | gusta-session-start-sl30b-81c06d63 | 66bf7e8a8382 | 2026-11-30T05:44Z |
 | T1084 | st30 | gusta-session-start-st30-f3d01c68 | 08cec522d9f5 | 2026-11-30T05:54Z |
+| T1100 | work | gusta-session-self-improve-ti30-7e7f78cb | 4530d569f323 | 2026-11-30T05:59Z |
 
 ## log
+- 261130 T1100 integrated
 - 261130 T1084 done
 - 261130 T1103 done
 - 261130 T1102 done
@@ -310,4 +312,3 @@
 - 261130 T1080 done
 - 261130 T1076 done
 - 261130 T1091 done
-- 261130 plan o30 published to main (1a8cefc14) after rebase; T1093 base PLAYER@23; line refs refreshed
