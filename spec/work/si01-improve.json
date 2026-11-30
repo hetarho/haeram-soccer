@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T18:33:39.219Z",
-  "sourceCommit": "4fde5af313e254027eb340095b8202d8dfec0f65",
+  "snapshotAt": "2026-11-30T18:36:01.889Z",
+  "sourceCommit": "8eb68ce1fb4762e920637d7d38a38e6fa9dc4bdf",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -13,8 +13,8 @@
       "maxPending": 8
     },
     "ready": {
-      "commit": "4fde5af313e254027eb340095b8202d8dfec0f65",
-      "at": "2026-11-30T18:32:50.439Z",
+      "commit": "8eb68ce1fb4762e920637d7d38a38e6fa9dc4bdf",
+      "at": "2026-11-30T18:35:59.080Z",
       "verified": false,
       "owner": {
         "tag": "si01",
@@ -13078,6 +13078,353 @@
           ],
           "autopilot": true,
           "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1567,
+      "at": "2026-11-30T18:35:59.098Z",
+      "type": "group",
+      "group": "si01-improve",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "8eb68ce1fb4762e920637d7d38a38e6fa9dc4bdf",
+          "at": "2026-11-30T18:35:59.080Z",
+          "verified": false,
+          "owner": {
+            "tag": "si01",
+            "branch": "gusta-session-self-improve-si01-d9be77fe"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": [
+            {
+              "id": "T1114-ac-e2e-pace-options",
+              "scenario": "The pace dropdown in the browser lists x1, x2, x5, x10 and MAX in order, and MAX shows its label and explanation",
+              "steps": [
+                "Open the game in automatic mode",
+                "Open the pace dropdown",
+                "Read the option values and the MAX label and explanation"
+              ],
+              "expected": "Option values are ['x1','x2','x5','x10','max']; MAX reads 'MAX' with the 0.01 s explanation",
+              "observed": "Not run: no computer-use tool, and e2e specs run only in the integration gate's Chromium phase. The spec was edited to expect the five values.",
+              "evidence": [
+                "tests/e2e/progression-settings.spec.ts"
+              ],
+              "status": "not-run",
+              "reason": "No computer-use tool here; browser journeys run only in CI/integration (ARCH-30). Handed to the host.",
+              "replaces": [
+                "tests/e2e/progression-settings.spec.ts option-values assertion"
+              ],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator (capable host, Chromium phase)",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1116-unit-1",
+              "scenario": "Parser moved to zod-parse.ts with behaviour unchanged",
+              "steps": [
+                "Move the parser region into zod-parse.ts",
+                "Re-export zodParse from schema.ts",
+                "Run typecheck, lint, format:check, validate:i18n",
+                "Run vitest unit on packages/contracts/src and apps/web/src/adapters"
+              ],
+              "expected": "All checks pass and no importer changes",
+              "observed": "typecheck, lint, format:check and validate:i18n passed; 25 unit test files (194 tests) passed",
+              "evidence": [
+                "pnpm run typecheck",
+                "pnpm run lint",
+                "pnpm run format:check",
+                "pnpm run validate:i18n",
+                "pnpm exec vitest run --project unit packages/contracts/src apps/web/src/adapters"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1116-batch-1",
+              "scenario": "Contract tier via verify:batch",
+              "steps": [
+                "Run pnpm run verify:batch on the final candidate"
+              ],
+              "expected": "verify:batch passes",
+              "observed": "not run by the worker",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The contract tier belongs to the shared final gate, not to a task worker.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1115-integration-day-loop",
+              "scenario": "Day-loop equivalence integration tests still pass after the signings split",
+              "steps": [
+                "Run pnpm run verify:batch on the group's final candidate, which includes packages/engine/src/calendar.progression-eng.test.ts, season.test.ts and full-model-throughput.test.ts"
+              ],
+              "expected": "All three equivalence tests pass with the split signings modules",
+              "observed": "Not run in this unit. The acceptance names these integration tests as handed off to the group's verify:batch.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration-tier tests belong to the shared final gate, not a task unit.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1119-view-identity",
+              "scenario": "Stopped-read-free view keeps identity under a running clock",
+              "steps": [
+                "publish a view with stopped reads while clockRunning",
+                "republish the stripped view four times"
+              ],
+              "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+              "observed": "One notification; view and world identity kept",
+              "evidence": [
+                "apps/web/src/runtime/store.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1119-render-trace",
+              "scenario": "A shown day renders once instead of four times in the browser",
+              "steps": [
+                "Run the automatic clock in a browser and trace renders for one day"
+              ],
+              "expected": "One render per shown day",
+              "observed": "not run",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1120-browser-trace",
+              "scenario": "Days shown per 60 s at x10 and MAX in automatic play from a fixed save, comparing the candidate with its baseline in Chromium",
+              "steps": [
+                "Build the preview of the integration candidate and of its baseline",
+                "Load the same fixed save and start automatic play at x10, then at MAX",
+                "Count the days shown over 60 s on each side, paired, and check that no day is skipped and stops land on the same days"
+              ],
+              "expected": "At MAX the candidate shows at least as many days per 60 s as the baseline. At x10 the shown days match the baseline when the engine keeps up. Every day is shown in order, and every stop lands on the same day.",
+              "observed": "not run: browser traces do not run locally (ARCH-30), and the worker has no browser or computer-use tool",
+              "evidence": [
+                "Deterministic fake-timer stand-in using the real GameClient command queue over a fake worker, in apps/web/src/runtime/progression.runahead.test.ts: every day N+1 is posted before day N is published at x10 and MAX; MAX shows 100 vs 75 days in 3 s; x10 shows identical days. This is an ordering model, not an ARCH-34 claim."
+              ],
+              "status": "not-run",
+              "reason": "Browser measurement is an integration-stage check for the capable host. ARCH-30 forbids browser specs in task checks.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1121-host-progress",
+              "scenario": "A one-day advance-days step posts no progress; a 15-day step posts one",
+              "steps": [
+                "Start a host and advance 1 day",
+                "Count posted progress messages",
+                "Advance 15 days",
+                "Count again"
+              ],
+              "expected": "0 progress posts for the one-day step; at least 1 for the 15-day step",
+              "observed": "Test passes in the integration project; host.test.ts 36/36 pass",
+              "evidence": [
+                "apps/web/src/runtime/host.test.ts"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1121-ab-measure",
+              "scenario": "ARCH-34 A/B engine measurement of the last-day yield skip",
+              "steps": [
+                "Run scripts/perf/ab.mjs --base 01fc31b74 --workload view --procs 4 --reps 5"
+              ],
+              "expected": "Result recorded as faster, flat or noisy, with hashes equal",
+              "observed": "Hashes equal (a2ff07c9f6fa4229). Own-day CPU 0.977 [0.960, 0.996] and wall 0.968 [0.947, 0.989]; other-day CPU 0.857 [0.818, 0.885] and wall 0.779 [0.758, 0.802]. Every interval is below 1, so the call is faster under ARCH-34. Host loaded (load1 about 30) and only 4-6 pairs, so the magnitude is context only.",
+              "evidence": [
+                "spec/tasks/T1121.skip-last-day-progress-yield.md"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1122-bitwise",
+              "scenario": "The new fitPlaceWeights gives bit-for-bit the same output as the previous fit on varied inputs",
+              "steps": [
+                "Run pnpm exec vitest run --project unit packages/engine/src/aggregate",
+                "Replay the scout's 6,000 captured fitPlaceWeights calls (fitsample.json) against fitA, comparing every element with Object.is"
+              ],
+              "expected": "All tests pass; 0 element mismatches",
+              "observed": "3 files, 30 tests passed; replay of 6,000 calls covered 1,918,411 elements with 0 mismatches",
+              "evidence": [
+                "packages/engine/src/aggregate/place.test.ts: 'shared row sums in the place fit (T1122)'",
+                "scratchpad replay.ts output: calls 6000 elements 1918411 mismatches 0 iterations 128"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "claude-worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1122-ab",
+              "scenario": "ARCH-34 A/B on the aggregate and day workloads with equal hashes",
+              "steps": [
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload aggregate",
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload day",
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload own-match",
+                "node scripts/perf/ab.mjs --base 01fc31b74953 --workload staging"
+              ],
+              "expected": "Hashes equal; ratios and intervals recorded",
+              "observed": "aggregate: CPU x0.976 [0.963, 0.988], faster; hash 1d91d53ac17bf3c4 equal. day: own-match days CPU x0.973 [0.960, 0.992], faster; other days x0.961 [0.910, 1.015], no difference; hash 8b0e0f33457ffa8c equal. own-match: hash 03345b5da6314c0b equal, CPU x1.003 [0.958, 1.056], no difference. staging: hash a2876ac32d978ff7 equal, CPU x0.989 [0.966, 1.015], no difference. Apple M1 Max, load 8-35.",
+              "evidence": [
+                "scratchpad ab-aggregate.json",
+                "scratchpad ab-day.json",
+                "scratchpad ab-own.json",
+                "scratchpad ab-staging.json"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "claude-worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1122-day-loop-equivalence",
+              "scenario": "Day-loop equivalence integration tests (calendar.progression, season, full-model-throughput)",
+              "steps": [
+                "pnpm run verify:batch on the group candidate"
+              ],
+              "expected": "Integration tests pass with unchanged results",
+              "observed": "Not run in this worker; handed off to the shared final gate",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration tests belong to the coordinator's shared batch gate under ARCH-30",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator (host)",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1117-unit",
+              "scenario": "Moved clusters keep behaviour and exports",
+              "steps": [
+                "pnpm exec vitest run --project unit packages/engine/src/world packages/engine/src/persisted-squads packages/engine/src/npc-continuity packages/engine/src/squad-spread scripts/lib/architecture apps/web/src/constants",
+                "pnpm run typecheck, lint, format:check, validate:i18n"
+              ],
+              "expected": "All pass",
+              "observed": "5 test files, 106 tests passed; typecheck, lint, format and i18n clean",
+              "evidence": [
+                "vitest output",
+                "tsc/eslint/prettier clean"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "worker",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1117-day-loop",
+              "scenario": "Day-loop equivalence integration tests",
+              "steps": [
+                "pnpm run verify:batch"
+              ],
+              "expected": "Equivalence tests pass",
+              "observed": "not run in this unit",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "Integration tier is owned by the group's final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1120-arch34-paired",
+              "scenario": "ARCH-34 paired player-facing measurement deciding whether the result-identical request-before-render variant is kept",
+              "steps": [
+                "Build the candidate and its baseline (requestFirst off, or the parent commit) with the same toolchain",
+                "From the same fixed save in Chromium with the same storage backend, run automatic play at MAX and at x10, alternating which side runs first",
+                "Record wall time per shown day (or days shown per 60 s) for each pair, plus the machine and its load",
+                "Compute the per-pair log-ratio and a 95% bootstrap interval of the time-per-day ratio",
+                "After the same number of shown days, compare the canonical world hashes and the stop days of both sides"
+              ],
+              "expected": "The whole 95% interval lies below 1 at MAX. World hashes and stop days are equal on both sides. If the interval is not below 1, the variant is reverted and the result recorded (ARCH-34).",
+              "observed": "not run: needs a browser and paired runs on the gate host, which this worker does not have. The hand-off now splits the wait into queue wait, worker execution (worker-side marks aligned through performance.timeOrigin), the request and reply delivery delays (the reply delay can include main-thread blocking such as day N's render), and main-thread time to the publish. Day N's render is recorded separately with its overlap with day N+1's worker execution. Required parity adds the own-match, aggregate, staging, day and view workload hashes. Static result: the scripts/perf/workloads.ts bundles of bb635fe64 and 3849750bc are byte-identical (897ed90a449417bb), so those workload hashes are equal by construction; no timed reps were run.",
+              "evidence": [
+                "Parity evidence from unit tests only: the controller posts one advance-days of 1 per day in order (post 1..N in the T1120 cases), shows identical days at x10 with requestFirst on or off, and every existing progression.runahead and progression case passes",
+                "Static workload-hash parity: esbuild metafile of scripts/perf/workloads.ts lists 397 inputs, none runtime/progression; bundles of the baseline tree bb635fe64 and the candidate tree 3849750bc via scripts/perf/bundle.mjs have sha256 prefix 897ed90a449417bb on both sides",
+                "Hand-off written in spec/tasks/T1120.request-next-day-before-render.md, result 'ARCH-34 hand-off'"
+              ],
+              "status": "not-run",
+              "reason": "ARCH-34 requires a paired measurement on the host that runs the candidate, which is only possible at the coordinator's final gate",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "si01 coordinator",
+              "candidate": null,
+              "duplicationReason": "T1120-browser-trace counts days per 60 s without the ARCH-34 interval, hash parity or keep/revert rule; this check adds those and can reuse the same paired runs"
+            }
+          ]
         }
       }
     }
