@@ -566,7 +566,7 @@ export const INFLUENCE_GROUPS: InfluenceGroup[] = [
             sourceMessage('copy.influences.b04a4e0d1e'),
           ),
         ],
-        src('signings', 'signingVerdict', 'candidates', 'needLine'),
+        [...src('signing-needs', 'signingVerdict', 'needLine'), ...src('signings', 'candidates')],
         [
           link('bid-acceptance', sourceMessage('copy.influences.493003c002')),
           link('manager-request', sourceMessage('copy.influences.fc028b5aa5')),
@@ -1463,7 +1463,7 @@ export const INFLUENCE_GROUPS: InfluenceGroup[] = [
             sourceMessage('copy.influences.f22ca7a082'),
           ),
         ],
-        src('signings', 'judgeRequests', 'meetsRequest'),
+        [...src('signings', 'judgeRequests'), ...src('signing-core', 'meetsRequest')],
         [
           link('manager-resignation', sourceMessage('copy.influences.01086c6293')),
           link('squad-morale', sourceMessage('copy.influences.7ff342cc52')),
