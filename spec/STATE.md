@@ -98,7 +98,7 @@
 
 ## next
 - inspect work board for remaining tasks
-- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); review/progression-speed-261201 F1/F2/F4 → T1119–T1121 (F3 bye-round helpers parked: ARCH-6); F5 fitPlaceWeights → T1122, F6 wasm kernel parked (owner)
+- si01 (261201): T1114 (WEB r236 MAX pace), T1115–T1122, T1126–T1128 integrated on gusta-session-self-improve-si01-d9be77fe and ready; land waits for br03’s waiting-agent gate — then sync main, `pnpm run release:prepare`, `npx @haeram/gusta vibe integration finish --tag si01`, observe T1114’s pace dropdown on the candidate. Owner decisions parked: review/agent-read-cost-261201 F5, review/progression-speed-261201 F3/F6 (reports/261201-si01).
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
