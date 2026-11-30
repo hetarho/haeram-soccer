@@ -104,6 +104,7 @@ describe('legacy crest map (T236)', () => {
       '../../contracts/src/identity',
       '../../contracts/src/types',
       './primitives',
+      './portable-math',
     ]);
   });
 });

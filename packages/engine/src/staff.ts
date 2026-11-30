@@ -37,7 +37,7 @@ import { insolvencyStop, warnCashFloor, youthPayCap } from './delegation';
 import { pushInbox } from './inbox';
 import { moneyLabel } from './finance';
 import { currentDay, seasonDayOf } from './calendar';
-import { coachSeason } from './coaching';
+import { coachSeason, retiredFromFootball } from './coaching';
 import { STYLE_INFO } from './styles';
 import { freeStaff, joinStaffPool, poachStaff, takeStaff } from './club-staff';
 import { poachable } from './managerMarket';
@@ -330,7 +330,7 @@ export function staffMarket(
     at = careerDate(w);
   for (const person of profiledCoaches(w)) {
     const role = person.coaching?.role;
-    if (!role || !roles.includes(role) || !coachingEntryReady(person, at)) continue;
+    if (!role || !roles.includes(role) || !coachingEntryReady(person, at, w)) continue;
     const same = ready.get(role);
     if (same) same.push(person);
     else ready.set(role, [person]);
@@ -864,6 +864,7 @@ export function seasonStaff(w: World): void {
   expirePlayingCoachProposals(w);
   if (!w.staff) return;
   developStaff(w);
+  retireStaff(w);
   const report: string[] = [];
   for (const role of STAFF_ROLES) {
     const member = staffMember(w, role);
@@ -904,6 +905,35 @@ export function seasonStaff(w: World): void {
       detail: `${directionLine(w, 'coaches')} · ${report.join(' · ')}`.slice(0, 400),
       attention: false,
     });
+}
+/**
+ * At the first close at or after the age drawn for him a coach retires from football (→STAFF-16):
+ * his post falls vacant and is filled as any vacancy is, by 코치 기조 when the department is
+ * delegated (→STAFF-15), else the owner is told as of an unrenewed contract. Volunteers and
+ * coaches from older saves have no age and stay put.
+ */
+function retireStaff(w: World) {
+  for (const role of STAFF_ROLES) {
+    const member = staffMember(w, role);
+    if (!member || !retiredFromFootball(w, member.person ?? member.id, member.born)) continue;
+    const label = STAFF_INFO[role].label;
+    departStaff(w, member);
+    w.staff = w.staff!.filter((other) => other.role !== role);
+    addEvent(
+      w,
+      'staff-leave',
+      sourceMessage('copy.staff.retired', { p0: label, p1: member.name }),
+      sourceMessage('copy.ops_staff.91648c3b7d'),
+    );
+    if (coachDelegated(w, role)) continue;
+    pushInbox(w, {
+      kind: 'staff-renewal',
+      title: sourceMessage('copy.staff.retired', { p0: label, p1: member.name }),
+      detail: sourceMessage('copy.staff.b3b9c5c3d6', { p0: label }),
+      attention: true,
+      ref: member.id,
+    });
+  }
 }
 /**
  * A season of every paid coach's career (→STAFF-16): the young learn toward their ceiling, those

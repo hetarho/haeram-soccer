@@ -12,12 +12,18 @@ export const BALLON_DOR_CONFIG = {
   first: 1955,
   /** Raw production weights over every competition, bounded by `production` below. */
   goals: 4,
-  assists: 3,
-  production: { maximum: 120, scale: 80 },
+  assists: 3.25,
+  production: {
+    maximum: 120,
+    scale: 80,
+    exceptionalAssistsFrom: 30,
+    exceptionalAssistWeight: 2,
+    exceptionalAssistMaximum: 36,
+  },
   rating: {
     maximum: 240,
     floorTenths: 60,
-    fullAtTenths: 80,
+    fullAtTenths: 87,
     fullSampleMinutes: 1350,
     productionShare: 1,
     classShare: 0.5,
@@ -60,11 +66,18 @@ export const BALLON_DOR_CONFIG = {
   },
 };
 
-/** Diminishing individual production keeps team achievements meaningful even at extreme totals. */
+/** Diminishing production with bounded additional credit for exceptional assist totals. */
 export function ballonDorProduction(goals: number, assists: number): number {
   const config = BALLON_DOR_CONFIG;
   const raw = goals * config.goals + assists * config.assists;
-  return Math.round((config.production.maximum * raw) / (config.production.scale + raw));
+  return (
+    Math.round((config.production.maximum * raw) / (config.production.scale + raw)) +
+    Math.min(
+      config.production.exceptionalAssistMaximum,
+      config.production.exceptionalAssistWeight *
+        Math.max(0, assists - config.production.exceptionalAssistsFrom),
+    )
+  );
 }
 
 /** Archive the display mean, using its unrounded value to award points (PLAYER-27). */

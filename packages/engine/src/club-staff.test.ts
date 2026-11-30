@@ -22,6 +22,7 @@ import { SAFETY_ROUNDS } from './delegation-info';
 import { operatingCosts } from './finance';
 import { ownLeagueClubs } from './season';
 import { random, ratio } from './primitives';
+import { staffRetirementAge } from './coaching';
 import { holdRows } from './testing';
 import { world } from './staff.testkit';
 import {
@@ -85,10 +86,10 @@ describe('club staff holders (→STAFF-49)', () => {
             STAFF_MARKET_CONFIG.spread + 0.5,
           );
         expect(STAFF_INFO[role].traits).toContain(member.trait);
-        // Hired at 25–62, retired at 70 (→STAFF-16).
+        // Hired at 25–62, retired at the age drawn for him (→STAFF-16).
         const age = w.year - member.born!;
         expect(age).toBeGreaterThanOrEqual(25);
-        expect(age).toBeLessThan(STAFF_MARKET_CONFIG.retireAge);
+        expect(age).toBeLessThan(staffRetirementAge(w.seed, member.person ?? member.id));
         expect(member.since).toBeLessThanOrEqual(w.year);
         expect(member.potential).toBeGreaterThanOrEqual(member.ability);
         expect(member.wage).toBe(coachWage(w, member.ability));
@@ -110,7 +111,7 @@ describe('club staff holders (→STAFF-49)', () => {
     w.staffMarket!.clubs[club.id]!.attack = [0, w.year - 100];
     const now = clubStaffMember(w, club, 'attack');
     expect(countOf(now.id)).toBeGreaterThan(0);
-    expect(w.year - now.born!).toBeLessThan(STAFF_MARKET_CONFIG.retireAge);
+    expect(w.year - now.born!).toBeLessThan(staffRetirementAge(w.seed, now.id));
   });
 });
 

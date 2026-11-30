@@ -1,7 +1,7 @@
 import { applyPendingDeductions } from './distress';
 import { hasOwnMatch, ownMatchById, ownMatchesOfSeason } from './own-matches';
 import { archiveLeagueDeductions } from './league-fixtures';
-import { closePlayerLines, linkOwnMatchPlayers, linkPlayer } from './player-records';
+import { closePlayerLines, linkClosedSeason, linkOwnMatchPlayers } from './player-records';
 import { message as sourceMessage } from '../../contracts/src/messages';
 import { refreshReadModels } from './read-models';
 import { applyDelegatePlans } from './delegation';
@@ -18,7 +18,7 @@ import { finishTerm, settleReputation } from './reputation';
 import { judgePromises } from './promises';
 import { qualifyManagers } from './manager-entry';
 import { refreshCoachingMarket, settleNpcCoaching } from './coaching-market';
-import { atCareerDate } from './person-careers';
+import { atCareerDate, deleteLeavers } from './person-careers';
 import { materializePeople, movePerson, returnLoan } from './npc-continuity';
 import { settleClubRounds, settleCohesion, settleStarts, settleSubs } from './adaptation';
 import { seasonTour } from './bases';
@@ -119,6 +119,7 @@ import {
   seasonLength,
 } from './calendar';
 import {
+  archivedScorerIds,
   archivedScorers,
   ensureScorers,
   prepareScorers,
@@ -268,7 +269,7 @@ export function recordMatch(w: World, playback: MatchPlayback, league = false) {
     // The manager in charge is frozen on the kept record as it settles (→HIST-18).
     const saved = attributeOwnMatch(w, { ...m, players, ...(lineCounts ? { lineCounts } : {}) });
     w.ownMatches.push(saved);
-    linkOwnMatchPlayers(w, m);
+    linkOwnMatchPlayers(w, m, playback.squads);
     refreshReadModels(w);
     gate(w, m);
     // Every starter settles a little by the slot he played, a substitute by the slot of the
@@ -674,7 +675,7 @@ export function closeSeason(w: World, finishEurope?: (w: World) => void) {
     ...seasonRecords(w, order, oldTier, oldGroup),
     ...(ballonDor ? { ballonDor } : {}),
   });
-  for (const place of ballonDor ?? []) linkPlayer(w, place.id);
+  linkClosedSeason(w, ballonDor, archivedScorerIds(w));
   // The playoff is part of these player lines, while the existing season archive stays as recorded.
   const promotion = promotionResults(w);
   closePlayerLines(w);
@@ -797,6 +798,8 @@ export function closeSeason(w: World, finishEurope?: (w: World) => void) {
   refreshStaffMarket(w);
   refreshFreeAgents(w);
   capFreeAgents(w);
+  // Every retirement of the close is settled: who left football without the mark leaves (→HIST-25).
+  deleteLeavers(w);
   // The new season's first day of club business opens the summer window.
   // NPC opening moves settle when this day is first advanced, after the legal opening snapshot.
   clubDay(w, false);
@@ -896,7 +899,7 @@ function closeWorldSeason(w: World, finishEurope?: (w: World) => void) {
     brackets: seasonBrackets(w),
     ...(ballonDor ? { ballonDor } : {}),
   });
-  for (const place of ballonDor ?? []) linkPlayer(w, place.id);
+  linkClosedSeason(w, ballonDor);
   // The playoff is part of these player lines, while the existing season archive stays as recorded.
   const promotion = promotionResults(w);
   closePlayerLines(w);
@@ -934,6 +937,7 @@ function closeWorldSeason(w: World, finishEurope?: (w: World) => void) {
   refreshStaffMarket(w);
   refreshFreeAgents(w);
   capFreeAgents(w);
+  deleteLeavers(w);
   clubDay(w, false);
 }
 /**

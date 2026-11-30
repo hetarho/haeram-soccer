@@ -11,7 +11,7 @@ import {
 import { coachingEntryReady } from './coaching-entry';
 import { compareIds, random } from './primitives';
 import { coachWage, moneyCountry } from './staff';
-import { coachSeason } from './coaching';
+import { coachSeason, retiredFromFootball } from './coaching';
 import { hasOwner } from './owner';
 import { currency } from '../../catalogs/src/index';
 import { nameNextHolder } from './club-staff';
@@ -37,6 +37,9 @@ export function settleNpcCoaching(w: World, grow = false) {
     }
     if (job.contractUntil && careerOrdinal(job.contractUntil) <= now)
       closeEmployment(w, person.id, job.role, job.contractUntil);
+    // At the close at or after the age drawn for him he retires from his post (→STAFF-16).
+    else if (grow && retiredFromFootball(w, person.id, person.born))
+      closeEmployment(w, person.id, job.role, at);
   }
 }
 /**
@@ -81,7 +84,7 @@ export function refreshCoachingMarket(
   const posts = new Map<string, { clubs: typeof clubs; next: number }>();
   // Only someone with a coaching profile can be placed (T450).
   for (const person of profiledCoaches(w)
-    .filter((person) => coachingEntryReady(person, careerDate(w)) && person.coaching)
+    .filter((person) => coachingEntryReady(person, careerDate(w), w) && person.coaching)
     .sort((a, b) => compareIds(a.id, b.id))) {
     if (!coachingMarketPass(draw(person, at))) continue;
     const coaching = person.coaching!;

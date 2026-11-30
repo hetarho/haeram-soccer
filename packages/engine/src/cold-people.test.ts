@@ -13,6 +13,7 @@ import {
   releasePeople,
   restorePerson,
 } from './person-careers';
+import { staffRetirementAge } from './coaching';
 
 /** A retired person with nothing current about him; tests give him what they check. */
 const retiree = (id: string, extra: Partial<PersonCareer> = {}): PersonCareer => ({
@@ -37,6 +38,7 @@ const row = (p: PersonCareer, seq: number, cold: boolean): StoredRow => ({
 /** A synthetic world of one club in 1960; not a playable world. */
 function world(people: PersonCareer[] = []): World {
   return {
+    seed: 'cold-people',
     year: 1960,
     round: 2,
     calendar: { day: 20 },
@@ -68,7 +70,9 @@ describe('who holds a current role (→SAVE-32)', () => {
     const mentor = { manager: 'm', name: 'M', club: 'c1', from: at };
     expect(current(retiree('a', { mentors: [mentor] }))).toBe(true);
     expect(current(retiree('a', { mentors: [{ ...mentor, to: at }] }))).toBe(false);
-    expect(current(retiree('a', { coaching: {} as PersonCareer['coaching'] }))).toBe(true);
+    expect(current(retiree('a', { born: 1930, coaching: {} as PersonCareer['coaching'] }))).toBe(
+      true,
+    );
     expect(current(retiree('a', { loan: { until: 1950 } }))).toBe(true);
     for (const id of ['mgr-person', 'staff-person', 'free-person', 'proposal-person'])
       expect(current(retiree(id))).toBe(true);
@@ -77,10 +81,15 @@ describe('who holds a current role (→SAVE-32)', () => {
     );
   });
 
-  it('holds a manager profile only below 70', () => {
-    const management = {} as PersonCareer['management'];
-    expect(current(retiree('a', { born: 1891, management }))).toBe(true);
-    expect(current(retiree('a', { born: 1890, management }))).toBe(false);
+  it('holds a coaching or manager profile only before the age drawn for him (→STAFF-16)', () => {
+    const retiresAt = staffRetirementAge(w.seed, 'a');
+    for (const profile of [
+      { coaching: {} as PersonCareer['coaching'] },
+      { management: {} as PersonCareer['management'] },
+    ]) {
+      expect(current(retiree('a', { born: w.year - retiresAt + 1, ...profile }))).toBe(true);
+      expect(current(retiree('a', { born: w.year - retiresAt, ...profile }))).toBe(false);
+    }
   });
 });
 

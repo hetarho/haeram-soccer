@@ -1,3 +1,4 @@
+import { staffRetirementAge } from './coaching';
 import { describe, it, expect } from 'vitest';
 import {
   transferOffers,
@@ -202,7 +203,9 @@ describe('fixed-deadline reinforcement commitments', () => {
     yearlyStaff(expiry.w);
     expect(expiry.w.promises![0].status).toBe('cancelled');
     const retirement = fixture();
-    retirement.w.manager.born = retirement.w.year - 70;
+    retirement.w.manager.born =
+      retirement.w.year -
+      staffRetirementAge(retirement.w.seed, retirement.w.manager.person ?? retirement.w.manager.id);
     yearlyStaff(retirement.w);
     expect(retirement.w.promises![0].status).toBe('cancelled');
     const { w, promise } = fixture();

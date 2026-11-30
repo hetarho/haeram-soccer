@@ -6,6 +6,7 @@ import { addEvent } from './events';
 import { clubOf, lastOwnSeason } from './player-state';
 import { footballQuote } from './quotes';
 import { ratio } from './primitives';
+import { pow } from './portable-math';
 import { moneyLabel, SPONSOR_SLOT_LABELS } from './finance';
 import { buildEffects } from './build';
 import { synergyEffects } from './synergy';
@@ -159,7 +160,7 @@ export function commercialValue(w: World) {
     table[Math.min(c.tier, table.length - 1)] *
     (reputation.base + c.reputation * reputation.per) *
     finishFactor(w) *
-    (c.fans / following.reference) ** following.power *
+    pow(c.fans / following.reference, following.power) *
     buildEffects(w).sponsor *
     synergyEffects(w).sponsor
   );

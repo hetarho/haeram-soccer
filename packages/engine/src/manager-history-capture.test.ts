@@ -1,3 +1,4 @@
+import { staffRetirementAge } from './coaching';
 import { describe, expect, it } from 'vitest';
 import { staffAuthority } from './testing';
 import { canonical, validateWorld } from '../../contracts/src/index';
@@ -114,7 +115,13 @@ describe('manager-history capture (→HIST-18/19, SAVE-24)', () => {
 
   it('records retirement and contract expiry at the season boundary', () => {
     const retiring = founded();
-    retiring.manager = { ...retiring.manager, born: retiring.year - 69 };
+    retiring.manager = {
+      ...retiring.manager,
+      born:
+        retiring.year +
+        1 -
+        staffRetirementAge(retiring.seed, retiring.manager.person ?? retiring.manager.id),
+    };
     retiring.year++;
     yearlyStaff(retiring);
     expect(facts(retiring).tenures[0]).toMatchObject({ departure: 'retired' });

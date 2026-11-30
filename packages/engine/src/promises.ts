@@ -1,6 +1,6 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 import type { ReinforcementPromise, World } from '../../contracts/src/types';
-import { careerDate, careerOrdinal } from './person-careers';
+import { careerDate, careerOrdinal, markHistoric } from './person-careers';
 import { lineOf } from './player';
 import { pushInbox } from './inbox';
 import { addEvent } from './events';
@@ -16,7 +16,11 @@ function finish(
   promise.status = status;
   promise.resolved = careerDate(w);
   promise.reason = reason;
-  if (arrival) promise.arrival = { player: arrival.player, at: { ...arrival.at } };
+  if (arrival) {
+    promise.arrival = { player: arrival.player, at: { ...arrival.at } };
+    // The kept promise names the player who met it (→HIST-15, HIST-25).
+    markHistoric(w, arrival.player);
+  }
   promise.reaction =
     status === 'fulfilled'
       ? sourceMessage('copy.promises.ad9da72818', { p0: promise.manager.name })

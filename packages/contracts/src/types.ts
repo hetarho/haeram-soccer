@@ -1245,6 +1245,11 @@ export interface PersonCareer {
     at: CareerDate;
   };
   management?: { ability: number; potential: number; school: ManagerStyle; at: CareerDate };
+  /**
+   * The historic mark (→HIST-25): on once a retained record names him, never off. Written only when
+   * on, so an unmarked person's row keeps its bytes.
+   */
+  historic?: true;
 }
 /** One completed fee signing, sale or loan of our club (→HIST-20). */
 export interface TransferFact {

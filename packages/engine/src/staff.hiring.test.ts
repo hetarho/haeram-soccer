@@ -1,3 +1,4 @@
+import { staffRetirementAge } from './coaching';
 import { describe, expect, it } from 'vitest';
 import { canonical, validateWorld } from '../../contracts/src/index';
 import { CATALOG_HASH, CATALOG_VERSION, footballIndex } from '../../catalogs/src/index';
@@ -373,7 +374,7 @@ describe('contract terms (STAFF-11, STAFF-14)', () => {
     w.manager.born = w.year - 68;
     expect(managerRenewal(w)!.limit).toBe(1);
     expect(() => operate(w, { type: 'renew-manager', term: 2 })).toThrow('70세');
-    // A year older he retires at this close: nothing to renew and no 1 April reminder.
+    // A year older no term fits before his 70th year: nothing to renew and no 1 April reminder.
     w.manager.born = w.year - 69;
     expect(managerRenewal(w)).toBeUndefined();
     w.calendar = { day: renewalDay(w.year) };
@@ -528,7 +529,13 @@ describe('delegated manager appointment (STAFF-7, STAFF-18)', () => {
 
   it('fills retirement and unrenewed vacancies at the close, a firefighter for one season', () => {
     const retiring = seeded('delegated-retire').w;
-    retiring.manager = { ...retiring.manager, born: retiring.year - 69 };
+    retiring.manager = {
+      ...retiring.manager,
+      born:
+        retiring.year +
+        1 -
+        staffRetirementAge(retiring.seed, retiring.manager.person ?? retiring.manager.id),
+    };
     retiring.year++;
     yearlyStaff(retiring);
     expect(retiring.manager.interim).toBe(false);

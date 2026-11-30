@@ -16,23 +16,25 @@
  * e_exp.c, `log` from e_log.c, `tanh` from s_tanh.c with s_expm1.c; `sin` and `cos` from s_sin.c
  * and s_cos.c with k_sin.c, k_cos.c and the medium Cody–Waite reduction of e_rem_pio2.c, larger
  * arguments reduced exactly with `BigInt` against 1,280 bits of 2/π; `atan2` from e_atan2.c and
- * s_atan.c. `hypot` is V8's own two-argument algorithm (normalised by the larger magnitude, one
- * Kahan step that is exact for two terms, the root times the larger), so on V8 it gives
- * `Math.hypot`'s bits, and the same bits elsewhere, without the argument array V8's builtin
- * allocates. `powInt` multiplies a whole power out left to right.
+ * s_atan.c; `pow` from e_pow.c, with ECMAScript's NaN for 1^NaN and (±1)^±∞ (T1088). `hypot` is
+ * V8's own two-argument algorithm (normalised by the larger magnitude, one Kahan step that is exact
+ * for two terms, the root times the larger), so on V8 it gives `Math.hypot`'s bits, and the same
+ * bits elsewhere, without the argument array V8's builtin allocates. `powInt` multiplies a whole
+ * power out left to right.
  *
  * Accuracy: the largest error against the exact value, measured for T358 against references
  * computed exactly in `BigInt` (400 fraction bits, π to 1,700) on 200,000 random arguments a range,
- * is 0.87 ulp for `exp` on [−745, 709.7] (0.84 on the grid's [−200, 50]); 0.81 ulp for `log` on
- * the form draw's (10⁻⁶, 1] and 0.70 over 10^±307; 2.09 ulp for `tanh` (fdlibm's own, the host's
- * reached 2.02 on the same ranges) on the duels' [−4, 4], on [−25, 25] and on 10⁻¹²…1; 0.78 ulp
- * for `sin` and `cos` on [−2π, 2π], on (0, π/5], on [−10⁶, 10⁶] and up to 10³⁰⁰ (the grid's
- * carry headings lie within ±π, its turns within (0, π/5]); 1.42 ulp for `atan2` on pitch
- * offsets (both coordinates within ±110 m) and 1.26 over magnitudes 10^±20; 1.91 ulp for `hypot`
- * (V8's algorithm; its error analysis bounds it by 3.25). The documented bounds are 1 ulp for
- * `exp`, `log`, `sin` and `cos`, 2 for `atan2`, 2.5 for `tanh` and 3.25 for `hypot`;
- * `portable-math.test.ts` records the bits of a fixed vector and holds each function within its
- * bound plus one ulp (the host's own error) of `Math.*`.
+ * is 0.87 ulp for `exp` on [−745, 709.7] (0.84 on the grid's [−200, 50]); 0.81 ulp for `log` on the
+ * form draw's (10⁻⁶, 1] and 0.70 over 10^±307; 2.09 ulp for `tanh` (fdlibm's own, the host's
+ * reached 2.02 on the same ranges) on the duels' [−4, 4], on [−25, 25] and on 10⁻¹²…1; 0.78 ulp for
+ * `sin` and `cos` on [−2π, 2π], on (0, π/5], on [−10⁶, 10⁶] and up to 10³⁰⁰ (the grid's carry
+ * headings lie within ±π, its turns within (0, π/5]); 1.42 ulp for `atan2` on pitch offsets (both
+ * coordinates within ±110 m) and 1.26 over magnitudes 10^±20; 1.91 ulp for `hypot` (V8's algorithm;
+ * its error analysis bounds it by 3.25). `pow` gives Java's `StrictMath.pow` (fdlibm) bits on
+ * 400,361 arguments and stays within 1 ulp of V8's `**`, whose bits differ in about one call in ten
+ * on darwin-arm64 (T1088). The documented bounds are 1 ulp for `exp`, `log`, `sin` and `cos`, 2 for
+ * `atan2`, 2.5 for `tanh` and 3.25 for `hypot`; `portable-math.test.ts` records the bits of a fixed
+ * vector and holds each function within its bound plus one ulp (the host's own error) of `Math.*`.
  */
 
 /** Big-endian bit access on every host: offset 0 is the high word. */
@@ -533,6 +535,211 @@ export function hypot(x: number, y: number): number {
   const p = a / max;
   const q = b / max;
   return Math.sqrt(p * p + q * q) * max;
+}
+
+// pow (e_pow.c)
+const BP = [1, 1.5];
+const DP_H = [0, fromWords(0x3fe2b803, 0x40000000)]; // log2(1.5) high
+const DP_L = [0, fromWords(0x3e4cfdeb, 0x43cfd006)]; // log2(1.5) tail
+const TWO53 = fromWords(0x43400000, 0);
+const HUGE = 1e300;
+const TINY = 1e-300;
+const PL1 = fromWords(0x3fe33333, 0x33333303);
+const PL2 = fromWords(0x3fdb6db6, 0xdb6fabff);
+const PL3 = fromWords(0x3fd55555, 0x518f264d);
+const PL4 = fromWords(0x3fd17460, 0xa91d4101);
+const PL5 = fromWords(0x3fcd864a, 0x93c9db65);
+const PL6 = fromWords(0x3fca7e28, 0x4a454eef);
+const LN2 = fromWords(0x3fe62e42, 0xfefa39ef);
+const LN2_H = fromWords(0x3fe62e43, 0);
+const LN2_L = fromWords(0xbe205c61, 0x0ca86c39);
+const OVT = 8.0085662595372944372e-17; // −(1024 − log2(overflow + 0.5 ulp))
+const CP = fromWords(0x3feec709, 0xdc3a03fd); // 2/(3·ln2)
+const CP_H = fromWords(0x3feec709, 0xe0000000);
+const CP_L = fromWords(0xbe3e2fe0, 0x145b01f5);
+const IVLN2 = fromWords(0x3ff71547, 0x652b82fe);
+const IVLN2_H = fromWords(0x3ff71547, 0x60000000);
+const IVLN2_L = fromWords(0x3e54ae0b, 0xf85ddf44);
+const THIRD = fromWords(0x3fd55555, 0x55555555);
+
+/** `x` with its low word cleared: the high 21 significant bits, so products of two stay exact. */
+const highPart = (x: number) => fromWords(highWord(x), 0);
+
+/**
+ * x^y for any doubles (e_pow.c): log2|x| as t1 + t2 to about 70 bits, y split the same way, the
+ * product's 2^(integer part) exact and its fraction by `exp`'s kernel. Every engine `**` whose
+ * exponent is not a small whole literal reads this (T1088).
+ */
+export function pow(x: number, y: number): number {
+  const hx = highWord(x) | 0;
+  const lx = lowWord(x);
+  const hy = highWord(y) | 0;
+  const ly = lowWord(y);
+  let ix = hx & 0x7fffffff;
+  const iy = hy & 0x7fffffff;
+
+  if ((iy | ly) === 0) return 1; // x^0
+  // ECMAScript (and Java) where C99 differs: 1^NaN and (±1)^±∞ are NaN, not 1.
+  if (y !== y) return NaN;
+  if (hx === 0x3ff00000 && lx === 0) return iy === 0x7ff00000 ? NaN : 1;
+  if (
+    ix > 0x7ff00000 ||
+    (ix === 0x7ff00000 && lx !== 0) ||
+    iy > 0x7ff00000 ||
+    (iy === 0x7ff00000 && ly !== 0)
+  )
+    return x + y;
+
+  // For x < 0: 0 when y is not a whole number, 1 when it is odd, 2 when even.
+  let yisint = 0;
+  if (hx < 0) {
+    if (iy >= 0x43400000) yisint = 2;
+    else if (iy >= 0x3ff00000) {
+      const k = (iy >> 20) - 0x3ff;
+      if (k > 20) {
+        const j = ly >>> (52 - k);
+        if ((j << (52 - k)) >>> 0 === ly) yisint = 2 - (j & 1);
+      } else if (ly === 0) {
+        const j = iy >> (20 - k);
+        if (j << (20 - k) === iy) yisint = 2 - (j & 1);
+      }
+    }
+  }
+
+  if (ly === 0) {
+    if (iy === 0x7ff00000) {
+      // y = ±∞
+      if (((ix - 0x3ff00000) | lx) === 0) return NaN;
+      if (ix >= 0x3ff00000) return hy >= 0 ? y : 0;
+      return hy < 0 ? -y : 0;
+    }
+    if (iy === 0x3ff00000) return hy < 0 ? 1 / x : x;
+    if (hy === 0x40000000) return x * x;
+    if (hy === 0x3fe00000 && hx >= 0) return Math.sqrt(x);
+  }
+
+  let ax = Math.abs(x);
+  if (lx === 0 && (ix === 0x7ff00000 || ix === 0 || ix === 0x3ff00000)) {
+    // x = ±0, ±∞, ±1
+    let z = ax;
+    if (hy < 0) z = 1 / z;
+    if (hx < 0) {
+      if (((ix - 0x3ff00000) | yisint) === 0) z = NaN;
+      else if (yisint === 1) z = -z;
+    }
+    return z;
+  }
+
+  let n = (hx >>> 31) - 1;
+  if ((n | yisint) === 0) return NaN; // (x < 0)^(not whole)
+  const s = (n | (yisint - 1)) === 0 ? -1 : 1; // (x < 0)^odd
+
+  let t1: number, t2: number;
+  if (iy > 0x41e00000) {
+    // |y| > 2^31
+    if (iy > 0x43f00000) {
+      if (ix <= 0x3fefffff) return hy < 0 ? HUGE * HUGE : TINY * TINY;
+      if (ix >= 0x3ff00000) return hy > 0 ? HUGE * HUGE : TINY * TINY;
+    }
+    if (ix < 0x3fefffff) return hy < 0 ? s * HUGE * HUGE : s * TINY * TINY;
+    if (ix > 0x3ff00000) return hy > 0 ? s * HUGE * HUGE : s * TINY * TINY;
+    // |1 − x| ≤ 2^-20: log x by its series x − x²/2 + x³/3 − x⁴/4.
+    const t = ax - 1;
+    const w = t * t * (0.5 - t * (THIRD - t * 0.25));
+    const u = IVLN2_H * t;
+    const v = t * IVLN2_L - w * IVLN2;
+    t1 = highPart(u + v);
+    t2 = v - (t1 - u);
+  } else {
+    n = 0;
+    if (ix < 0x00100000) {
+      ax *= TWO53;
+      n -= 53;
+      ix = highWord(ax) | 0;
+    }
+    n += (ix >> 20) - 0x3ff;
+    const j = ix & 0x000fffff;
+    let k: number;
+    ix = j | 0x3ff00000;
+    if (j <= 0x3988e)
+      k = 0; // |x| < √(3/2)
+    else if (j < 0xbb67a)
+      k = 1; // |x| < √3
+    else {
+      k = 0;
+      n += 1;
+      ix -= 0x00100000;
+    }
+    ax = fromWords(ix, lowWord(ax));
+    // ss = s_h + s_l = (x − 1)/(x + 1) or (x − 1.5)/(x + 1.5)
+    let u = ax - BP[k]!;
+    let v = 1 / (ax + BP[k]!);
+    const ss = u * v;
+    const sH = highPart(ss);
+    let tH = fromWords(((ix >> 1) | 0x20000000) + 0x00080000 + (k << 18), 0);
+    let tL = ax - (tH - BP[k]!);
+    const sL = v * (u - sH * tH - sH * tL);
+    // log(ax)
+    let s2 = ss * ss;
+    let r = s2 * s2 * (PL1 + s2 * (PL2 + s2 * (PL3 + s2 * (PL4 + s2 * (PL5 + s2 * PL6)))));
+    r += sL * (sH + ss);
+    s2 = sH * sH;
+    tH = highPart(3 + s2 + r);
+    tL = r - (tH - 3 - s2);
+    u = sH * tH;
+    v = sL * tH + tL * ss;
+    const pH = highPart(u + v);
+    const pL = v - (pH - u);
+    const zH = CP_H * pH;
+    const zL = CP_L * pH + pL * CP + DP_L[k]!;
+    // log2(ax) = n + dp_h + z_h + z_l
+    const t = n;
+    t1 = highPart(zH + zL + DP_H[k]! + t);
+    t2 = zL - (t1 - t - DP_H[k]! - zH);
+  }
+
+  // (y1 + y2)·(t1 + t2)
+  const y1 = highPart(y);
+  const pL = (y - y1) * t1 + y * t2;
+  let pH = y1 * t1;
+  let z = pL + pH;
+  let j = highWord(z) | 0;
+  const i = lowWord(z);
+  if (j >= 0x40900000) {
+    // z ≥ 1024
+    if (j !== 0x40900000 || i !== 0) return s * HUGE * HUGE;
+    if (pL + OVT > z - pH) return s * HUGE * HUGE;
+  } else if ((j & 0x7fffffff) >= 0x4090cc00) {
+    // z ≤ −1075
+    if (j >>> 0 !== 0xc090cc00 || i !== 0) return s * TINY * TINY;
+    if (pL <= z - pH) return s * TINY * TINY;
+  }
+  // 2^(pH + pL)
+  const iz = j & 0x7fffffff;
+  let k = (iz >> 20) - 0x3ff;
+  n = 0;
+  if (iz > 0x3fe00000) {
+    // |z| > 0.5: n = [z + 0.5]
+    n = (j + (0x00100000 >> (k + 1))) | 0;
+    k = ((n & 0x7fffffff) >> 20) - 0x3ff;
+    const t = fromWords(n & ~(0x000fffff >> k), 0);
+    n = ((n & 0x000fffff) | 0x00100000) >> (20 - k);
+    if (j < 0) n = -n;
+    pH -= t;
+  }
+  const t = highPart(pL + pH);
+  const u = t * LN2_H;
+  const v = (pL - (t - pH)) * LN2 + t * LN2_L;
+  z = u + v;
+  const w = v - (z - u);
+  const tt = z * z;
+  const c = z - tt * (P1 + tt * (P2 + tt * (P3 + tt * (P4 + tt * P5))));
+  const r = (z * c) / (c - 2) - (w + z * w);
+  z = 1 - (r - z);
+  j = ((highWord(z) | 0) + (n << 20)) | 0;
+  // A subnormal result: one rounding, by 2^-1000 after the exact part of the scale (scalbn).
+  if (j >> 20 <= 0) return s * (z * pow2(n + 1000) * TWO_M1000);
+  return s * fromWords(j, lowWord(z));
 }
 
 /** x^n for a small whole n ≥ 0, multiplied out left to right (1·x·x·…). */

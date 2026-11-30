@@ -96,10 +96,52 @@ export function recordReader(
   return (key) => (rows.has(key) ? rows.get(key) : store.get(table, key));
 }
 
-/** A deep copy of `w` that reads the same store as `w`. */
+/**
+ * Each world's records deleted from its game database but not yet saved (→HIST-25): the next
+ * committed save deletes their rows, cold ones included, through `RecordChanges.delete`. Until
+ * then every read treats them as gone (`isDeleted`).
+ */
+const deletions = new WeakMap<object, Map<TableName, Set<string>>>();
+
+/** Deletes records `keys` of `table` from `w`'s game database at its next committed save. */
+export function deleteRecords(w: object, table: TableName, keys: Iterable<string>) {
+  let byTable = deletions.get(w);
+  for (const key of keys) {
+    if (!byTable) deletions.set(w, (byTable = new Map()));
+    let set = byTable.get(table);
+    if (!set) byTable.set(table, (set = new Set()));
+    set.add(key);
+  }
+}
+
+/** Whether record `key` of `table` is deleted from `w` and only waits for the next save. */
+export function isDeleted(w: object, table: TableName, key: string): boolean {
+  return !!deletions.get(w)?.get(table)?.has(key);
+}
+
+/** The records deleted from `w` that the next save deletes, by table in deletion order. */
+export function pendingDeletions(w: object): { table: TableName; key: string }[] {
+  const out: { table: TableName; key: string }[] = [];
+  for (const [table, keys] of deletions.get(w) ?? [])
+    for (const key of keys) out.push({ table, key });
+  return out;
+}
+
+/** Forgets `w`'s pending deletions once a committed save has deleted their rows. */
+export function deletionsSaved(w: object) {
+  deletions.delete(w);
+}
+
+/** A deep copy of `w` that reads the same store as `w`, with the same deletions pending. */
 export function cloneWorld<W extends object>(w: W): W {
   const copy = structuredClone(w);
   const store = stores.get(w);
   if (store) stores.set(copy, store);
+  const pending = deletions.get(w);
+  if (pending)
+    deletions.set(
+      copy,
+      new Map([...pending].map(([table, keys]) => [table, new Set(keys)] as const)),
+    );
   return copy;
 }

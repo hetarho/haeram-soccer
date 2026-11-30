@@ -1707,7 +1707,11 @@ export function newsTotal(w: World): number {
     ? (j.count ?? j.years.reduce((n, year) => n + newsBucket(w, j, year).length, 0))
     : deriveClubNews(w).length;
 }
-function appendHeadline(w: World, j: NewsJournal, item: NewsItem) {
+/**
+ * Keeps `item` once. A headline names its players and marks them (→HIST-25); with `link` false it
+ * marks nobody, for news that may name only someone another record already keeps.
+ */
+function appendHeadline(w: World, j: NewsJournal, item: NewsItem, link = true) {
   let bucket = j.seasons[item.year];
   if (!bucket && j.years.includes(item.year)) {
     // A headline for a season whose bucket left memory brings it back, to be saved warm again.
@@ -1731,7 +1735,7 @@ function appendHeadline(w: World, j: NewsJournal, item: NewsItem) {
   numberJournal(j);
   ids.add(item.id);
   bucket.push({ ...item, sequence: ++j.count! });
-  for (const id of item.players ?? []) linkPlayer(w, id);
+  if (link) for (const id of item.players ?? []) linkPlayer(w, id);
   // Only the affected season is sorted, never the complete career.
   bucket.sort((a, b) => b.order - a.order);
 }
@@ -1908,26 +1912,35 @@ export function newsBefore(w: World, before?: string, tag?: NewsTag): NewsItem[]
 }
 
 /** Retirement never creates its own eligibility link; its profile must already be retained. */
+/**
+ * A kept player's retirement (→HIST-23): his record holds the retirement only when another record
+ * keeps him, so the headline names him without marking him (→HIST-25).
+ */
 export function recordRetirementNews(w: World, player: Player, club?: string) {
   if (!w.newsJournal || !playerRecordOf(w, player.id)?.retired) return;
-  appendHeadline(w, w.newsJournal, {
-    id: `${w.year}:retirement:${player.id}`,
-    year: w.year,
-    round: w.round,
-    order: w.round * 1000 + 900,
-    tag: sourceMessage('team.column.player'),
-    tone: 'neutral',
-    weight: 'minor',
-    title: sourceMessage('player.record.retirementNews', { player: player.name }),
-    ...(club
-      ? {
-          detail: sourceMessage('player.record.lastClub', {
-            club: w.clubs.find((c) => c.id === club)?.name ?? club,
-          }),
-        }
-      : {}),
-    players: [player.id],
-  });
+  appendHeadline(
+    w,
+    w.newsJournal,
+    {
+      id: `${w.year}:retirement:${player.id}`,
+      year: w.year,
+      round: w.round,
+      order: w.round * 1000 + 900,
+      tag: sourceMessage('team.column.player'),
+      tone: 'neutral',
+      weight: 'minor',
+      title: sourceMessage('player.record.retirementNews', { player: player.name }),
+      ...(club
+        ? {
+            detail: sourceMessage('player.record.lastClub', {
+              club: w.clubs.find((c) => c.id === club)?.name ?? club,
+            }),
+          }
+        : {}),
+      players: [player.id],
+    },
+    false,
+  );
 }
 
 /**

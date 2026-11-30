@@ -47,6 +47,7 @@ import {
 import { hasOwner } from './owner';
 import { DEFAULT_TICKET, foundWithPreset, presetById } from './presets';
 import { hash, scaleBy } from './primitives';
+import { pow } from './portable-math';
 import { currencyChange } from './books';
 import { trackingBoundary } from './npc-stats';
 import { defaultSettings } from './responsibilities';
@@ -63,7 +64,7 @@ export function takeoverLoan(debt: string): TakeoverLoan {
   const { seasons, rate } = TAKEOVER_DEBT;
   return {
     balance: debt,
-    installment: scaleBy(debt, rate / (1 - (1 + rate) ** -seasons), 1_000_000n),
+    installment: scaleBy(debt, rate / (1 - pow(1 + rate, -seasons)), 1_000_000n),
     seasonsLeft: seasons,
   };
 }

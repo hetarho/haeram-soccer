@@ -8,7 +8,7 @@ import { message as sourceMessage } from '../../../contracts/src/messages';
  */
 import type { Incident } from '../../../contracts/src/types';
 import type { Line } from '../../../contracts/src/player';
-import { cos, exp, log } from '../portable-math';
+import { cos, exp, log, pow } from '../portable-math';
 import { CHANGES_CONFIG, inMatchFatigue } from '../match/changes';
 import { INTERVAL_STAMPS } from '../match-model';
 import type { EraRules } from '../match/rules';
@@ -94,7 +94,7 @@ export function binomialDraw(r: Rng, n: number, p: number): number {
  * equals the power exactly (IEEE pow returns x for y = 1 and x·x for y = 2), without the power's
  * cost on the many groups of one or two (T326).
  */
-export const noneOf = (q: number, n: number) => (n === 1 ? q : n === 2 ? q * q : q ** n);
+export const noneOf = (q: number, n: number) => (n === 1 ? q : n === 2 ? q * q : pow(q, n));
 /**
  * Splits `n` over `weights` exactly, all of it when any weight is positive: unit by unit when
  * there are fewer units than weights, otherwise by sequential binomials.

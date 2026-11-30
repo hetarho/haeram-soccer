@@ -33,6 +33,7 @@ import {
 import { addEvent } from './events';
 import { clubOf } from './player-state';
 import { makeManager } from './world';
+import { MANAGER_CAREER, retiredFromFootball } from './coaching';
 import { TAKEOVER_DECADES } from '../../contracts/src/owner';
 
 /**
@@ -58,7 +59,6 @@ export const SACKING = { struggling: 0.4, relegated: 0.6, lossesOfFive: 3 } as c
 export const COMPENSATION = [3n, 2n] as const;
 /** Other clubs' managers listed as candidates. */
 export const POACH_LIST = 8;
-const RETIREMENT_AGE = 70;
 
 export type MarketManager = Manager & { style: ManagerStyle };
 export interface ManagerCandidate extends MarketManager {
@@ -170,7 +170,8 @@ export function clubManager(w: World, club: Club): MarketManager {
   cache.set(cached, manager);
   return manager;
 }
-const age = (w: World, m: Manager) => (m.born === undefined ? 0 : w.year - m.born);
+/** Whether a manager has reached the age drawn for him (→STAFF-16); one without an age never has. */
+const retired = (w: World, m: Manager) => retiredFromFootball(w, m.person ?? m.id, m.born);
 /** A new free agent, his school in turn from the season's seeded order. */
 function freeAgent(w: World, serial: number): MarketManager {
   const code = clubOf(w).country,
@@ -205,12 +206,10 @@ export function poachable(w: World) {
   return [...league, ...above];
 }
 
-/** The free agents we may sign now; nobody signs past his 70th year (→STAFF-14). */
+/** The free agents we may sign now; a retired manager signs nowhere (→STAFF-16). */
 function freeCandidates(w: World): ManagerCandidate[] {
   return marketOf(w)
-    .free.filter(
-      (m): m is MarketManager => !!m.style && m.id !== w.manager.id && age(w, m) < RETIREMENT_AGE,
-    )
+    .free.filter((m): m is MarketManager => !!m.style && m.id !== w.manager.id && !retired(w, m))
     .map((m) => ({ ...m, source: 'free' as const, fee: signingFee(w, m) }));
 }
 
@@ -219,7 +218,7 @@ function clubCandidates(w: World): ManagerCandidate[] {
   const current = w.manager.id;
   return poachable(w)
     .map((club) => ({ club, manager: clubManager(w, club) }))
-    .filter(({ manager }) => manager.id !== current && age(w, manager) < RETIREMENT_AGE)
+    .filter(({ manager }) => manager.id !== current && !retired(w, manager))
     .sort((a, b) => b.manager.ability - a.manager.ability || (a.club.id < b.club.id ? -1 : 1))
     .slice(0, POACH_LIST)
     .map(({ club, manager }) => ({
@@ -242,7 +241,7 @@ function careerCandidates(w: World): ManagerCandidate[] {
       person.employment.some(
         (job) => !job.to && (job.role === 'manager' || job.role === 'player'),
       ) ||
-      w.year - person.born >= RETIREMENT_AGE
+      retiredFromFootball(w, person.id, person.born)
     )
       return [];
     const job = person.employment.find((job) => !job.to),
@@ -279,7 +278,7 @@ function careerCandidates(w: World): ManagerCandidate[] {
       philosophy: info.tactic ?? drawn.philosophy,
       wage: staffQuote(w, 120 + profile.ability),
       since: w.year,
-      until: w.year + Math.min(info.term, person.born + RETIREMENT_AGE - w.year),
+      until: w.year + Math.min(info.term, person.born + MANAGER_CAREER.termAge - w.year),
     };
     return [
       {
@@ -510,12 +509,7 @@ export function takeManager(w: World, candidate: ManagerCandidate, replaced: Man
     if (club && before) cohesionAfterManager(club, before.style === clubManager(w, club).style);
   }
   // An interim or the founding all-rounder has no school to offer the market.
-  if (
-    !replaced.person &&
-    !replaced.interim &&
-    replaced.style &&
-    age(w, replaced) < RETIREMENT_AGE
-  ) {
+  if (!replaced.person && !replaced.interim && replaced.style && !retired(w, replaced)) {
     // The term he signed with us goes with his contract; his next club chooses its own.
     const { term: _t, ...rest } = replaced;
     void _t;
@@ -539,7 +533,8 @@ export function takeManager(w: World, candidate: ManagerCandidate, replaced: Man
     closeEmployment(w, replaced.person, 'manager');
   }
   if (candidate.person) {
-    // Current-only: a career candidate has `management` and is under 70, so memory holds him (T1014).
+    // Current-only: a career candidate has `management` and has not retired, so memory holds him
+    // (T1014).
     const person = w.people![candidate.person];
     const member = w.staff?.find((member) => member.person === person.id);
     if (member && person.coaching)
@@ -620,7 +615,7 @@ export function refreshManagerMarket(w: World, relegated?: Set<string>) {
   for (const club of changing) {
     const manager = clubManager(w, club);
     const sacked = sacking.has(club.id);
-    if (!sacked && age(w, manager) < RETIREMENT_AGE) continue;
+    if (!sacked && !retired(w, manager)) continue;
     const [count] = m.clubs[club.id] ?? [0, MARKET_START];
     m.clubs[club.id] = [count + 1, w.year];
     // The squad starts to learn its next manager (→LEAGUE-12).
@@ -648,9 +643,9 @@ export function refreshManagerMarket(w: World, relegated?: Set<string>) {
 
 /**
  * The close's changes of manager before anyone owns a club (→WORLD-13): every club's manager
- * retires at RETIREMENT_AGE and a relegated club sacks his as an own league's does at the close;
- * a club's new manager is drawn as its managers always are and its squad starts to learn him
- * (→LEAGUE-12). Nobody hires from a market, so no free agent is kept.
+ * retires at the age drawn for him (→STAFF-16) and a relegated club sacks his as an own league's
+ * does at the close; a club's new manager is drawn as its managers always are and its squad starts
+ * to learn him (→LEAGUE-12). Nobody hires from a market, so no free agent is kept.
  */
 function renewWorldManagers(w: World, relegated: ReadonlySet<string>) {
   const m = (w.managerMarket ??= { year: w.year, round: w.round, free: [], clubs: {}, serial: 0 });
@@ -658,7 +653,7 @@ function renewWorldManagers(w: World, relegated: ReadonlySet<string>) {
   for (const club of w.clubs) {
     const manager = clubManager(w, club);
     const sacked = relegated.has(club.id) && r() < SACKING.relegated;
-    if (!sacked && age(w, manager) < RETIREMENT_AGE) continue;
+    if (!sacked && !retired(w, manager)) continue;
     const [count] = m.clubs[club.id] ?? [0, MARKET_START];
     m.clubs[club.id] = [count + 1, w.year];
     cohesionAfterManager(club, manager.style === clubManager(w, club).style);

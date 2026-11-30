@@ -1,7 +1,7 @@
 import { contractRenewalReads } from './contractRenewals';
 import { projectWorldFacts } from './worldProjection';
 import { disciplineNames } from './disciplineNames';
-import { adoptSquads } from './squadActivation';
+import { adoptHistoricMarks, adoptSquads } from './squadActivation';
 import { message as sourceMessage } from '../../../../packages/contracts/src/messages';
 import { newsBefore, newsTotal } from '../../../../packages/engine/src/news';
 import { NEWS_LIMITS } from '../../../../packages/contracts/src/news';
@@ -106,6 +106,7 @@ import type {
 } from '../../../../packages/contracts/src/manager-history-view';
 import type { World, MatchPlayback } from '../../../../packages/contracts/src/types';
 import {
+  CURRENT_ENGINE_VERSION,
   earlierRulesMessage,
   isEarlierEngine,
   isSaveCompatibilityError,
@@ -607,15 +608,21 @@ export class Host {
   }
   /**
    * The writer's activation of a loaded world (→SAVE-10/21/23/24/28): its rules and catalog pin,
-   * missing identities, match model, squads, manager history and read models brought up to date, or
-   * `w` itself when nothing changes. `w` is never changed, and the revision moves once.
+   * missing identities, match model, squads, manager history, an earlier label's historic marks
+   * (read with the cold rows of its `store`) and read models brought up to date, or `w` itself when
+   * nothing changes. `w` is never changed, and the revision moves once.
    */
-  private writerUpgrade(w: World): World {
+  private writerUpgrade(w: World, store: RecordStore): World {
     const rules = upgradeWorldRules(w, CURRENT_CATALOG);
     const identified = adoptIdentities(rules, rules !== w);
     const modelled = this.adoptModel(identified, identified !== w);
     const squadWorld = adoptSquads(modelled, modelled !== w);
-    let activated = this.adoptManagerHistory(squadWorld, squadWorld !== w);
+    const historyWorld = this.adoptManagerHistory(squadWorld, squadWorld !== w);
+    // An earlier label's career gets its historic marks once, from what it already links (→HIST-25).
+    let activated =
+      w.engine === CURRENT_ENGINE_VERSION
+        ? historyWorld
+        : adoptHistoricMarks(historyWorld, historyWorld !== w, store);
     if (needsReadModels(activated) && !settledAhead(this.world, activated)) {
       const journalled = cloneWorld(activated);
       initializeReadModels(journalled);
@@ -669,7 +676,7 @@ export class Host {
       throw openFailure(error);
     }
     try {
-      activated = checked?.activated ?? this.writerUpgrade(world);
+      activated = checked?.activated ?? this.writerUpgrade(world, store);
       saver = new RowSaver(store);
       saver.prime(world);
     } catch (error) {
@@ -761,7 +768,7 @@ export class Host {
       )
         throw new Error(sourceMessage('copy.persistence.450e2c9cf6'));
       const world = storedWorld(store);
-      checked = { world, activated: this.writerUpgrade(world) };
+      checked = { world, activated: this.writerUpgrade(world, store) };
     } finally {
       scratch.release();
     }
@@ -792,8 +799,9 @@ export class Host {
     const scratch = await this.bytes.scratch(bytes);
     try {
       checkIntegrity(scratch.driver);
-      const world = storedWorld(sqlRecordStore(scratch.driver));
-      checked = { world, activated: this.writerUpgrade(world) };
+      const backup = sqlRecordStore(scratch.driver);
+      const world = storedWorld(backup);
+      checked = { world, activated: this.writerUpgrade(world, backup) };
     } catch (error) {
       throw isSaveCompatibilityError(error)
         ? error

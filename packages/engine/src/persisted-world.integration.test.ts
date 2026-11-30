@@ -1,3 +1,4 @@
+import { personOf } from './person-reads';
 import { describe, expect, it } from 'vitest';
 import { COUNTRIES } from '../../catalogs/src/index';
 import type { Player, World } from '../../contracts/src/types';
@@ -205,7 +206,8 @@ describe('the persisted world from 1930 to 1970', () => {
               );
               expect(lines.every((line) => line.appearances > 0)).toBe(true);
               if (record.retired) {
-                expect(record.linked).toBe(true);
+                // Kept by the link, or with the person a later post keeps in football (→HIST-23/25).
+                expect(record.linked || !!personOf(w, id), `${w.year}:${id}:retired`).toBe(true);
                 expect(record.retired.profile.id).toBe(id);
                 expect(live.has(id), `${w.year}:${id}:retired`).toBe(false);
               }

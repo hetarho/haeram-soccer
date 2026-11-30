@@ -59,6 +59,23 @@ export default tseslint.config(
               'Host Math gives other last bits on other CPUs; use packages/engine/src/portable-math.ts.',
           })),
       ],
+      // The host's `**` is its C library's pow too (T1088): an exponent other than a whole literal
+      // goes through portable-math.ts's `pow` (or `powInt` for an exact small whole power).
+      // BigInt powers are exact.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "BinaryExpression[operator='**']:not([right.type='Literal'][right.raw=/^[0-9]+$/]):not([left.bigint])",
+          message:
+            'Host ** gives other last bits on other CPUs; use pow or powInt from packages/engine/src/portable-math.ts.',
+        },
+        {
+          selector: "AssignmentExpression[operator='**=']",
+          message:
+            'Host ** gives other last bits on other CPUs; use pow or powInt from packages/engine/src/portable-math.ts.',
+        },
+      ],
     },
   },
 );

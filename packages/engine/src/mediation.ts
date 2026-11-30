@@ -1,7 +1,8 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 import { cloneWorld } from '../../contracts/src/record-store';
 import type { RecruitmentMediation, SigningRequest, World } from '../../contracts/src/types';
-import { careerDate, careerOrdinal, atCareerDate } from './person-careers';
+import { careerDate, careerOrdinal, atCareerDate, markHistoric } from './person-careers';
+import { linkPlayer } from './player-records';
 import { transferWindow, transferWindowDays } from './transfer-window';
 import { directionOption } from './direction';
 import { staffBidShare } from './director-bidding';
@@ -117,6 +118,10 @@ export function detectMediations(w: World): RecruitmentMediation[] {
       status: 'pending',
     };
     (w.mediations ??= []).push(mediation);
+    // The kept mediation names its manager, director and candidate (→HIST-15, HIST-25).
+    if (w.manager.person) markHistoric(w, w.manager.person);
+    if (director.person) markHistoric(w, director.person);
+    linkPlayer(w, offer.player.id);
     created.push(mediation);
     pushInbox(w, {
       kind: 'staff-report',

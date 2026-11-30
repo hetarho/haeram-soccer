@@ -2,6 +2,7 @@
 import type { MatchScript, StagingSide } from '../../../contracts/src/match-script';
 import type { MatchDetail } from '../script/detail';
 import { compareRecord, countScript, scriptCost } from '../script/count';
+import { powInt } from '../portable-math';
 import { STAGING_CONFIG } from './config';
 import { stageFixture, stageScript } from './input';
 import { computeMetrics } from './metrics';
@@ -78,7 +79,8 @@ export function stagingMetrics(
   return computeMetrics(playback(frames, events, script, sides));
 }
 
-const round = (n: number, places: number): number => Math.round(n * 10 ** places) / 10 ** places;
+const round = (n: number, places: number): number =>
+  Math.round(n * powInt(10, places)) / powInt(10, places);
 const WINNERS = ['intercept', 'tackle', 'loose'] as const;
 const CONTESTS = ['intercept', 'tackle', 'foul', 'loose', 'block', 'save'];
 

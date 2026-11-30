@@ -980,6 +980,7 @@ const personCareer = z.strictObject({
   management: z
     .strictObject({ ability: rating, potential: rating, school: managerStyle, at: careerDate })
     .optional(),
+  historic: z.literal(true).optional(),
 });
 export const personCareerSchema = personCareer;
 /** A digest's club: identity, name and association, so the start needs no world (→WEB-115). */

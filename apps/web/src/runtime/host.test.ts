@@ -25,7 +25,10 @@ import {
 import type { GameSettings, World } from '../../../../packages/contracts/src/types';
 import { MATCH_MODEL_REVISION } from '../../../../packages/contracts/src/match-model';
 import type { KitRole } from '../../../../packages/contracts/src/identity';
-import { PRIOR_CATALOG_HASHES } from '../../../../packages/contracts/src/versions';
+import {
+  COMPATIBLE_ENGINE_VERSIONS,
+  PRIOR_CATALOG_HASHES,
+} from '../../../../packages/contracts/src/versions';
 import { CATALOG_VERSION } from '../../../../packages/catalogs/src/index';
 import { KIT_FIXTURE_CHANGED } from '../../../../packages/engine/src/identity-operations';
 import { legacyCrestMap } from '../../../../packages/engine/src/identity-legacy';
@@ -523,6 +526,47 @@ describe('supported-career persisted squad adoption', () => {
     const reloaded = await loadWorld(again, 'squad-again', savedWorld(h));
     expect(reloaded.ok, reloaded.error).toBe(true);
     expect(reloaded.upgraded).toBeUndefined();
+  });
+});
+
+describe('supported-career historic marks (→HIST-25, SAVE-10)', () => {
+  it('derives the marks once from what an earlier label links, changing nothing else', async () => {
+    const current = startedWorld();
+    const legacy = structuredClone(current);
+    legacy.engine = COMPATIBLE_ENGINE_VERSIONS.at(-1)!;
+    for (const person of Object.values(legacy.people ?? {})) delete person.historic;
+    const own = Object.values(legacy.people ?? {}).filter(
+      (person) =>
+        person.formerOwn ||
+        !!person.ownCareer ||
+        person.employment.some((job) => job.club === legacy.playerClub),
+    );
+    expect(own.length).toBeGreaterThan(0);
+    const h = gameHost();
+    const reply = await loadWorld(h, 'historic', legacy);
+    expect(reply.ok, reply.error).toBe(true);
+    expect(reply.upgraded).toBe(true);
+    const w = h.world!;
+    for (const person of own) expect(w.people![person.id]!.historic).toBe(true);
+    // Every other fact stays: only the marks, the label and the one revision move.
+    const unmarked = structuredClone(w);
+    for (const person of Object.values(unmarked.people ?? {})) delete person.historic;
+    expect(
+      canonical({
+        ...unmarked,
+        engine: legacy.engine,
+        revision: legacy.revision,
+        newsJournal: undefined,
+        careerReads: undefined,
+      }),
+    ).toBe(canonical({ ...legacy, newsJournal: undefined, careerReads: undefined }));
+    // The database holds the marked world, and a reopen derives nothing again.
+    expect(canonical(savedWorld(h))).toBe(canonical(w));
+    const again = gameHost();
+    const repeat = await loadWorld(again, 'historic-again', savedWorld(h));
+    expect(repeat.ok, repeat.error).toBe(true);
+    expect(repeat.upgraded).toBeUndefined();
+    expect(canonical(again.world)).toBe(canonical(w));
   });
 });
 

@@ -4,6 +4,7 @@ import { validateWorld } from '../../contracts/src/index';
 import type { ManagerStyle, World } from '../../contracts/src/types';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import { careerWorld } from './career.testkit';
+import { retiredFromFootball } from './coaching';
 import {
   advanceRound,
   coachProspect,
@@ -13,6 +14,7 @@ import {
   MANAGER_CAREER,
   MANAGER_GONE,
   MANAGER_STYLES,
+  managerCandidates,
   managerOffers,
   managerRenewal,
   managerTrait,
@@ -43,14 +45,20 @@ function market(seeds = 12, seasons = 30) {
   ).flat(2);
 }
 
-/** A new club whose first season offers a firefighter, with him hired. */
+/** A club hires an available firefighter who can finish the term before retirement. */
 function withFirefighter(seed: string) {
   return cachedWorld(`firefighter:${seed}`, () => {
     for (let n = 0; ; n++) {
       const w = world(`${seed}-${n}`),
-        candidate = managerOffers(w).findIndex((offer) => offer.style === 'firefighter');
-      if (candidate < 0) continue;
-      operate(w, { type: 'hire', id: managerOffers(w)[candidate].id });
+        nextSeason = { seed: w.seed, year: w.year + 1 },
+        candidate = managerCandidates(w).find(
+          (offer) =>
+            offer.source === 'free' &&
+            offer.style === 'firefighter' &&
+            !retiredFromFootball(nextSeason, offer.person ?? offer.id, offer.born),
+        );
+      if (!candidate) continue;
+      operate(w, { type: 'hire', id: candidate.id });
       return w;
     }
   });

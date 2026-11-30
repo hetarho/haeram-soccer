@@ -7,7 +7,7 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 import { closeNeedFor } from './replacements';
 import { registrationRoom } from './registration';
-import { careerDate, openEmployment, retainPerson } from './person-careers';
+import { careerDate, markHistoric, openEmployment, retainPerson } from './person-careers';
 import { movePerson } from './npc-continuity';
 import type { Player, SigningRequest, World } from '../../contracts/src/types';
 import { lineOf, requestLabel } from './player';
@@ -277,6 +277,8 @@ export function noteSigning(w: World, player: Player, sourceClub?: string) {
     positions: { ...player.positions },
     at: careerDate(w),
   });
+  // The arrival is a retained recruitment record naming him (→HIST-25).
+  markHistoric(w, player.id);
   joinClub(player, foreign ? 'abroad' : 'domestic', w.year, player.graduate === true);
   const window = w.shortlist?.window;
   if (
