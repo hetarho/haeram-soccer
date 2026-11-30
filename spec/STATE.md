@@ -83,7 +83,6 @@
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
 | T1104 | Fix phase 2 gate failure | ARCH | - | todo |
-| T1106 | Batch stored player lookups during recruitment | ARCH | - | doing@261130.xr30 |
 | T1107 | Batch stored player lookups at season close | ARCH | T1106 | todo |
 
 ## work
@@ -99,7 +98,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- gusta-implement-task T1106 T1107
+- gusta-implement-task T1107
 - ti30 (261130, gusta-self-improve): review/test-time-261130 → T1099–T1101 landed (whistle-frame wait, presentation setup trims, locale render check 16.5 s → 4.1 s). Main run 46364409522 passed all five shards in 12.1–17.9 min (presentation-settings 9.5, mobile-match-presentation 9.8 worker-minutes); keep watching club-identity-observation.spec.ts:80. F3–F6, F8, F10 stay deferred and F5 parked for the owner.
 - gusta-implement-task T1076 T1077 T1078
 - ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Table refreshed from main run 46351352689 (longest shard 24.1 min, was 54.0); run 46354541062 passed all five in 14.4–19.6 min. club-identity-observation.spec.ts:80 failed once in 46351352689 (keeper colour 0 px at the whistle frame) and passed on the next run — watch it as a flake under test-level scheduling.
