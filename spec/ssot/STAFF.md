@@ -1,5 +1,5 @@
 # STAFF Manager demands and personality
-> r44 | Define the browser-demo rules for manager demands and personality.
+> r45 | Define the browser-demo rules for manager demands and personality.
 
 ## decisions
 - STAFF-1 [o] Manager offers show ability, development (육성: growth of players under 27), philosophy, flexibility, pride, selection trait (or none), salary and term; hiring charges disclosed costs.
@@ -63,8 +63,9 @@
 - STAFF-16 [o] Managers and coaches have an age and a ceiling (potential): one younger than his prime starts 0.7 a year below the level drawn for him and can reach up to 1.1 a year above it; each season he closes 15–40% of the gap; from 60 he loses 0–2 a season with his ceiling. ← trusting a young manager or coach should be a real bet on growth
   | | hired at | prime | other |
   |---|---|---|---|
-  | manager | 32–64 | 46 | retires at 70; a young candidate asks 3 less wage per point he is still short |
+  | manager | 32–64 | 46 | a young candidate asks 3 less wage per point he is still short |
   | coach | 25–62 | 42 | wage follows his current ability |
+  - each manager and coach retires from football at an age drawn once for him from his person's retained draw: 60–76, most often about 67 (a triangular draw). He retires at the first season close at or after it; a post he holds ends then and is filled as any vacancy. ← real managers and coaches stop between their early sixties and mid-seventies, not on one birthday
   - the founding manager and an interim keep the drawn level (an interim never grows); volunteers and people from older saves have no age or ceiling and stay put
   - a former player keeps his actual birth year and age through the coaching/management career (→STAFF-23/24); never redraw his age from candidate-generation bands.
   - growth is reported as manager-growth and staff-growth events; OVR (ability) and POT (ceiling) show on every manager and coach (→WEB-55)
@@ -279,6 +280,7 @@
 - Second career: active-player aptitude evaluation → retirement announcement → playing-coach appointment or retirement/coaching candidacy → actual coaching employment for at least three cumulative years → management candidacy only with managerial aptitude → direct/delegated appointment.
 
 ## chg
+- r45 261130 STAFF-16✎ managers retire at 70, coaches never→each manager and coach retires at an age drawn once for him, 60–76, most often about 67, at the first close at or after it
 - r44 261117 STAFF-14✎ 데이터 헤드코치 bid acceptance +5 points→the selling club's reservation share −0.05 on our bids (CLUB-52)
 - r43 261117 STAFF-20✎ the 단장 raises a selling club's acceptance (ability − 50)/250, negotiator +0.1, vacant −0.05→lowers its reservation share by (ability − 50)/250, negotiator 0.05 more, vacant +0.05
 - r42 261113 STAFF-13✎ rows and 재정 기조, promotion floor→delegate's settings, 단장 plans all money, promotions held by the insolvency stop; STAFF-15/18✎ 재정 기조 runway→insolvency stop (+youth pay ≤ youth share), 코치 기조 not owner-edited→owner's while direct, 단장's while delegated; STAFF-20✎ no direction row→sets delegated settings; STAFF-26✎ not owner-edited→owner's or the 단장's; STAFF-51+ temperament

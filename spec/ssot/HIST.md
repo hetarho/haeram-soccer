@@ -1,5 +1,5 @@
 # HIST Durable metrics and history
-> r31 | Define the browser-demo rules for durable metrics and history.
+> r32 | Define the browser-demo rules for durable metrics and history.
 
 ## decisions
 - HIST-1 [o] Always retain own-club season/career metrics, own settled match scores/player contributions/highlights, personnel tenures and meaningful commercial decisions.
@@ -9,7 +9,7 @@
 - HIST-5 [o] The takeover is the first history entry of the owner's era; promotion, relegation, manager resignation, recruitment, retirement, campaigns, sponsors and currency changes append facts; facts already recorded stay.
 - HIST-6 [o] Metric scopes separate domestic, European, current season and own career; ratios expose denominators and sample size.
 - HIST-7 [o] Statistical changes after an action are observations with markers, not proof of causality; show relevant period and actual applied changes.
-- HIST-8 [o] No automatic expiry/pruning of retained facts, data uploads or silent loss on save/import; per-match maps and reports follow their defined lifetime (→HIST-16). Capacity errors keep the current save and offer export.
+- HIST-8 [o] No automatic expiry/pruning of retained facts, data uploads or silent loss on save/import; per-match maps and reports follow their defined lifetime (→HIST-16), and a person no retained record names leaves when he leaves football (→!HIST-25). Capacity errors keep the current save and offer export.
 - HIST-9 [o] Validate 100-season own-club and global summary retention within the ARCH save budget.
 - HIST-10 [o] Milestone completion derives from retained matches, events, player development, facility work (→ECON-32) and season archives. It grants no synthetic cash, performance multiplier or repeatable claim reward; viewing, importing and reloading the same career reproduce the same completed milestones.
 - HIST-11 [o] Club news is recorded once when its source fact settles, with stable source-derived item IDs and the names and values at that time. Reads return stored items without replaying the career. ← decades of history must not increase the work of producing the next headline
@@ -45,6 +45,7 @@
 
 - HIST-14 [o] Retain a person's linked playing, coaching and management career across role changes and clubs.
   - retirement from playing does not delete his playing totals or reset his age/name. Actual staff/manager appointments and coaching experience extend the same person's record.
+  - once he leaves football he is kept or deleted by →!HIST-25.
   - retain dated coaching employment across clubs for →STAFF-30. Mark overlapping player/coach periods (→STAFF-31) without counting one coaching period twice.
   - during tracked coaching employment, retain the actual manager mentor, known school and dated shared service needed for →STAFF-44. Missing or pre-start mentor histories remain unavailable, never fabricated.
   - player profiles and subsequent candidate/staff/manager views can follow those links (→WEB-78); existing own-player totals and own-manager tenures remain available in records.
@@ -95,7 +96,7 @@
 - HIST-23 [o] Every persisted player (→WORLD-16) keeps his playing record: for each season and club his appearances, goals and assists — a goalkeeper's saves and clean sheets too — and his honours (→HIST-13). ← fans follow a player's career across clubs and decades, not only his current season
   - season lines are written at each close from the season's settled aggregates (→HIST-17), all its competitions together, one per club after a move; no other counter is kept for a player of a club nobody owns (the own club's are →HIST-16).
   - the aggregates are kept for this from the world's first season, with or without an owner; the 발롱도르 still begins in 1955/56 (→PLAYER-27). A season with no tracked aggregates writes no line, never a zero one.
-  - at retirement he is kept — his last profile as his club fielded him (→PLAYER-1), his season lines, honours, last club and retirement season — when any retained record links him by identity: a Ballon d'Or podium, a news item, an own match's record or a transfer fact. A player no retained record links is removed at retirement; his lines are not a retained fact under →HIST-8. Own players (→HIST-1) and people with a later career (→HIST-14) are kept by their own rules. ← every player the owner can open stays openable, and a century of unseen players would outgrow the save
+  - at retirement he keeps his last profile as his club fielded him (→PLAYER-1), his season lines, honours, last club and retirement season; whether he stays once he leaves football is →!HIST-25, and his lines are not a retained fact under →HIST-8.
   - a record written after a player is removed never links him; news of a retirement names only a player kept by another link.
   - kept players stay within →SAVE-4/13's century limits without pruning.
 
@@ -104,12 +105,18 @@
   - Sum the two integers independently across the required scopes before dividing. Divide the sum of rating tenths × minutes by rated minutes and by ten for the mean. Unrated appearances add to ordinary minutes and appearances only. No rated minutes means no mean. Complete rating coverage means each positive appearance belongs to a fully rated contribution whose rated minutes equal its recorded minutes.
   - The compact running accumulators replace individual NPC ratings after settlement. At season close keep the existing own-match lines and award facts (→=HIST-1/13). No further per-player rating archive or replay scan is required.
 
+- HIST-25 [o] A person any retained record names carries a historic mark and is kept; one who leaves football without it leaves the game database. ← every name the owner can open stays openable, and a century of people no record names would outgrow the save
+  - the mark is a boolean stored with the person's row in the game database (→!SAVE-2). It turns on when a retained record first names him by identity and never turns off. The records are: the own club's career as a player (first team, academy or loan) or as manager or staff, a Ballon d'Or podium place (→~PLAYER-27), a closed season's scorer list (→~HIST-13), a news item (→~HIST-11), an own match's line-up, events or report (→~HIST-1), a transfer or recruitment record, a manager tenure (→~HIST-18), a mentor link (→~STAFF-44) and a mediation (→~HIST-15). A record kind added later turns it on for the people it names.
+  - he leaves football when he holds no playing contract, no staff or management post and no coaching or management career still open (→!STAFF-16/23/25). At that season close a person without the mark is deleted with his profile, his career and his season lines (→HIST-23); a person with it is kept whole (→HIST-14).
+  - the engine decides both during the season close, so a career keeps the same people whether or not it was saved in between (→!ARCH-5). A record written after a person is deleted never names him.
+
 ## flow
 
 - Career/mediation outcomes → retained person links and commitments → fact-backed profiles, decisions and derived news.
 
 
 ## chg
+- r32 261130 HIST-25+ historic mark on every person a retained record names, an unmarked person deleted when he leaves football · HIST-23✎ kept at retirement when a podium, news item, own match record or transfer fact links him, else removed→kept or deleted by HIST-25 once he leaves football · HIST-8✎ +a person no record names leaves by HIST-25 · HIST-14✎ +kept or deleted by HIST-25
 - r31 261129 HIST-13✎ archived podium facts without ratings→optional season rating, rated minutes and awarded rating points · HIST-24+ retained own-match ratings and minute-weighted current-season aggregates
 - r30 261120 HIST-13✎ closing Club OVR for each domestic division or group champion→closing Club OVR for every archived domestic league club, with full ratings read on demand
 - r29 261120 HIST-12✎ own-club Elo and value archive→also own-club actual XI OVR at the archive write · HIST-13✎ closed league standings and champions→also the closing OVR of every archived domestic division or group champion

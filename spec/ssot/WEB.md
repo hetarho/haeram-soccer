@@ -1,8 +1,8 @@
 # WEB Browser game delivery
-> r233 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r234 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
-- WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Supabase and Flutter are deferred.
+- WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Flutter is deferred and there is no game backend.
 - WEB-2 [o] A career starts with a takeover, not a founding: choose the owner's wealth tier and traits (→!OWNER-3/5), then the takeover decade — 1930, 1940, 1950, 1960, 1970, 1980, 1990 or 2000 — and the seed; the world is generated up to that decade (→!WORLD-13) and the owner buys one club among every club of the playable countries (→!ECON-37/38). Choosing the 1940s takes over at the 1946 restart (→WORLD-14). ← difficulty is who the owner is when the world hands him a club
   - the takeover confirmation shows the club's fan disposition mix (→OWNER-19).
   - each decade card carries one line on the football of its time, naming what the game brings in that decade (e.g. 1950: five seasons before the European Cup; 1990: the Champions League and the euro to come).
@@ -641,6 +641,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r234 261130 WEB-1✎ Supabase and Flutter deferred→Flutter deferred, no game backend
 - r233 261129 WEB-22✎ report excludes synthetic ratings→shows settled ratings and defensive context in final and archived own-match contributions · WEB-89✎ complete settled comparison statistics→complete counters with ratings on their dedicated surfaces · WEB-111✎ podium with production, honours and points→also shows the rating sample and points used, or their absence
 - r232 261124 WEB-119✎ recompute stopped reads for the current day→allow reuse of unchanged discipline and office inputs across days with fresh-read reply parity
 - r231 261124 WEB-14✎ fixed top-preset summary→localized gate-forecast summary with a factual applied-price event · WEB-72✎ art stage naming implicit and period kit generic→alt text follows the completed-stage counter and Sticker Club heritage/terraces stage-10 locker rooms depict association-football kit

@@ -1,5 +1,5 @@
 # SAVE Game persistence and protocol
-> r77 | Define the game database, its saves, backups and portable files, shared by the web and the app.
+> r78 | Define the game database, its saves, backups and portable files, shared by the web and the app.
 
 ## decisions
 - SAVE-1 [o] Protocol and save schema start at version 1; engine/catalog versions and world revision are explicit and checked.
@@ -19,7 +19,7 @@
   - a playing tab that does not answer keeps the game until it closes; the other tab says so and takes the game once the lock frees.
   - Commands carry session/request/expected revision; duplicates return the stored acknowledgment or fail stale without repeated effects.
 - SAVE-7 [o] Worker initialization, serialized command processing, snapshots, saves, export, import and recoverable typed errors use one public bridge contract.
-- SAVE-8 [o] Owner decisions save at once; automatic progression saves in the background every 30 s of running clock and at once when the clock stops, the tab hides or, as far as the browser allows, the page closes. ← saving every day step held x10 to a few days at a time; unsaved automatic days hold no owner decision and replay identically (→ARCH-5)
+- SAVE-8 [o] Owner decisions save at once; automatic progression saves in the background every 120 s of running clock and at once when the clock stops, the tab hides or, as far as the browser allows, the page closes. ← saving every day step held x10 to a few days at a time; unsaved automatic days hold no owner decision and replay identically (→ARCH-5)
   - a save writes the changed rows in the engine worker between simulation steps (→SAVE-3); the UI never waits for it.
   - saves run one at a time in world order; a newer request replaces a waiting one.
   - the UI shows when the game was last saved without changing on every day step.
@@ -40,7 +40,7 @@
 
 - SAVE-12 [x] Browser checkpoint storage uses an injected worker validator; compression and world-schema validation remain in the worker codec path. Existing codec/repository imports preserve their public save API, and compatibility errors remain typed across the bridge.
 
-- SAVE-13 [o] A career keeps every retained fact losslessly, without pruning (→ARCH-25). The baseline and active-management 100-season profiles, including a settled active round after the century, save, reopen and export within →SAVE-4 on a recorded benchmark (→ARCH-14).
+- SAVE-13 [o] A career keeps every retained fact losslessly, without pruning (→ARCH-25); a person no retained record names is not a retained fact once he leaves football (→HIST-25). The baseline and active-management 100-season profiles, including a settled active round after the century, save, reopen and export within →SAVE-4 on a recorded benchmark (→ARCH-14).
 
 - SAVE-14 [o] Three game slots (→WEB-62) are listed in a slot index (localStorage haeram-soccor:games): per slot its game ID, world ID, display summary and last-played time, plus the active slot. Each occupied slot is its game's database with its backup (→SAVE-31); a game not in play stays as last saved. ← switching games only closes one database and opens another
   - switching saves and closes the game in play, then opens the next game's database and validates it (→SAVE-5, →SAVE-10); a failed open leaves both games' files untouched and the previous game reopenable.
@@ -131,6 +131,7 @@
   - Validate rating bounds, actual minutes and credited defensive counts when the data is present (→!SAVE-5). Preserve the values and absence through cold-record reads, save/reopen and export/import within →!SAVE-4/13. Older-reader refusal for unsupported versions follows →=SAVE-11.
 
 ## chg
+- r78 261130 SAVE-8✎ automatic progression saves every 30 s of running clock→every 120 s · SAVE-13✎ without pruning→+a person no retained record names leaves once he leaves football (HIST-25)
 - r77 261129 SAVE-34+ optional match, current-season and award rating values with prospective compatible activation and lossless retention
 - r76 261124 SAVE-3✎ changed-row writes→also allow selective encoding with full-diff row and byte parity on reopen · SAVE-5✎ schema and reference validation→faster validation allowed with every check and the same acceptance, parsed facts and error behavior
 - r75 261120 SAVE-27✎ optional own-club and champion OVR→optional full club snapshot keyed by club ID, six-column standings retained and earlier snapshots preserved without migration

@@ -1,5 +1,5 @@
 # REPORT 261119-facauto
-> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-11-19T16:12:54.233Z | to:- | push:main
+> mode:autopilot | host:ihaelam-ui-MacBookPro.local | from:2026-11-19T16:12:54.233Z | to:2026-11-19T16:52Z | push:main
 
 ## done
 - Published the facility plan in 7fc631632. The rules are ECON-43 at r65 and SAVE-33 at r73. The existing facility card scope is WEB-14 at r226.

@@ -9,23 +9,25 @@
 - level: mid
 - lang: ko   # user's language — interviews, confirmations, reports
 - docs: en  # doc language
+- brief: cited  # a task brief carries its cited decisions and what they reference
+- always: ARCH-2 ARCH-3 ARCH-4 ARCH-5 ARCH-6 ARCH-8 ARCH-9 ARCH-21 ARCH-22 ARCH-30 ARCH-32 ARCH-33 ARCH-36  # conventions, determinism, storage port, tests and verification tiers
 
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 54 | 54 | - | 2 |
-| WEB | 233 | 233 | - | 0 |
+| ARCH | 55 | 55 | - | 1 |
+| WEB | 234 | 234 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
 | MATCH | 72 | 72 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
-| STAFF | 44 | 44 | - | 0 |
+| STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
 | EURO | 4 | 4 | - | 0 |
-| HIST | 31 | 31 | - | 0 |
-| SAVE | 77 | 77 | - | 0 |
+| HIST | 32 | 32 | - | 0 |
+| SAVE | 78 | 78 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
 | PLAYER | 23 | 23 | - | 0 |
 
@@ -48,7 +50,7 @@
 | module-boundaries-261026 | converted@261026 |
 | ui-engine-boundary-261027 | converted@261027 |
 | engine-architecture-261030 | converted@261031 |
-| gusta-self-improve-261109 | open@261109 |
+| gusta-self-improve-261109 | converted@261130 |
 | test-gate-time-261110 | converted@261117 |
 | transfer-market-261117 | converted@261117 |
 | lifecycle-perf-261117 | converted@261117 |
@@ -61,6 +63,22 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1091 | Measure task briefs under the cited scope | ARCH | - | todo |
+| T1076 | Remove the hall-of-fame contract | ARCH | - | todo |
+| T1077 | Save automatic progression every 120 s | SAVE | - | todo |
+| T1080 | Stage a corner when the defending side has no keeper on record | MATCH WEB | - | todo |
+| T1081 | Spread due touches so a minute never bursts | MATCH WEB ARCH | T1080 | todo |
+| T1082 | Choose a shot's blocker from where players stand | MATCH | T1081 | todo |
+| T1083 | Re-measure where outside-the-box shots are struck | MATCH | T1082 | todo |
+| T1084 | Extend playback by each staging reply's new frames only | MATCH WEB ARCH | - | todo |
+| T1092 | Retire managers and coaches at an age drawn for each | STAFF HIST | - | todo |
+| T1078 | Store a never-clearing historic mark with every person | HIST SAVE ARCH | - | todo |
+| T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | todo |
+| T1079 | Delete people who leave football without the historic mark | ARCH HIST SAVE STAFF | T1092 T1093 | todo |
+| T1085 | Cut engine work on days without an own match, results unchanged | ARCH WORLD STAFF | - | todo |
+| T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
+| T1087 | Fix the first-play benchmark's new-game start | ARCH | - | todo |
+| T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -74,16 +92,5 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 
 ## next
-- fs24/fs24c (261124): 0.8.24 fixed main CI (T1039 and three journey test budgets/waits; first green run since 0.8.19 at 0211dd2a0), stad20 follow-ups T1053-T1057 and T1059, speed-up T1058 (다음 이벤트 x0.30-0.75, decisions x0.23-0.37). 0.8.25 adds T1062 (open/import x0.68-0.81). T1061 was reverted after an independent review found stale-row saves; T1065 re-lands it. reports/261124-fs24, reports/261124-fs24c. 0.8.26 (fs24f): T1066 unlocks management after a stop (catch-up in flight; a reopened match view), T1065 adds stale-row regression tests and keeps the full-diff save; reports/261124-fs24f.
-- ovr20 (261120): season-close Club OVR landed as 0.8.20 (T1040 archive, T1041 past tables, 구단 성장 and generation champions); reports/261120-ovr20.
-- Save storage redesign (261119, owner): SQLite game database shared by web and app (ARCH r51, SAVE r72, WEB r224, KIT r11). Interim save fix T999–T1002 (no Brotli/CJK/per-save validation/packing, 256 MiB/1 GiB) lands first as its own patch; then T1003–T1018 and T1022 (record store, changed-row saves, slots, .haeram-save export/import, season backup, one playing tab, records out of memory, measurements). Start with `gusta-implement-task T999`.
-- x10 (261119): landed as 0.8.15 (9c3a60796) — unwatched own matches without script/material, heat maps removed, slow view reads only on a stopped clock with dimmed places, fixture helpers from three cores (three on 6–12 cores); a 10x automatic-play day ×0.72 on own match days and ×0.11 on other days (reports/261119-x10). T989 withdrawn, T1019 parked until T1003/T1004.
-- Speed follow-up (261119): the engine's other days are ×7.26 slower than 0.8.12 since mr18 (0.8.13); profile and cut them result-preserving first (leads in reports/261119-x10).
-- inspect work board for remaining tasks
-- np19 (261119, gusta-self-improve): engine speed-ups T982–T988 landed on main as 0.8.12 (generation ×0.67, 10x own match days ×0.79, worlds identical); measured removal levers, the save codec cliff and the 1980 slowdown wait for the owner in reports/261119-np19 (parked).
-- mr18cx (T953–T980, owner plan mr18) and cx19 (T981) landed together on main as 0.8.13 after merging np19; T978's measured calibration misses are in reports/261118-mr18cx. Follow-up: profile mr18's added per-season cost (+15–19% a lived owner season against 0.8.12); the cash and debt warnings still speak of bankruptcy (parked there).
-- gusta-implement-task T1003 T989 T991
-- gusta-implement-task T953 T954
-- T1039 Chromium follow-up: the 0.8.21 candidate includes fixes for the observed worker and fixture boundary failures. Check the post-push CI against this code. See reports/261120-lgux20.
-- gusta-implement-task T1045
-- ovr20b (261120): every archived domestic club's closing OVR (T1043) and the closed-table OVR column with a champion-row border instead of the badge (T1044) landed as 0.8.22 on unit checks only (owner); reports/261120-ovr20b.
+- o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
+- Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).

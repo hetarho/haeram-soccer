@@ -1,8 +1,8 @@
 # ARCH Web-first game architecture
-> r54 | Deliver a stable, deployable browser demo with recoverable local saves and a planned Flutter migration.
+> r55 | Deliver a stable, deployable browser demo with recoverable local saves and a planned Flutter migration.
 
 ## decisions
-- ARCH-1 [o] Delivery order: complete the playable web demo before optional Supabase hall-of-fame work and Flutter commercial-release work.
+- ARCH-1 [o] Delivery order: complete the playable web demo before Flutter commercial-release work.
   - Product-contract planning precedes the relevant scaffolding, dependency installation, cloud-resource, and publishing milestones.
   - Web goal: attract interest through observable matches, meaningful statistics, strategic experiments, and a continuing club history.
   - Carry the agreed eight-country scope: England, Spain, Germany, Italy, France, Portugal, Netherlands, Belgium; other European associations provide representative clubs.
@@ -13,7 +13,7 @@
   - CSS Modules and CSS design tokens; Canvas 2D for the simplified pitch; SVG for initial charts; semantic HTML for tables and controls.
   - Zustand holds UI selections and engine read models; Zod validates external/serialized boundaries.
   - SQLite is the save database (→ARCH-11).
-  - The first web release requires neither sign-in nor a game backend. Supabase is not a runtime dependency of local play.
+  - The first web release requires neither sign-in nor a game backend.
   - `gusta` remains an npx tool, not an application dependency.
 - ARCH-3 [o] Repository structure separates domain code, contracts, data, browser adapters, and future platform code.
   | Path | Responsibility |
@@ -132,7 +132,7 @@
   - The web demo starts without account creation; after initial assets/catalogs are available, local play does not depend on a network API.
   - Offline reload/service-worker installation is a later scope; do not claim guaranteed offline startup from ordinary HTTP caching.
   - React escapes user text; imported names are data, not executable HTML.
-- ARCH-19 [o] Optional hall of fame is an isolated future Supabase adapter.
+- ARCH-19 [x] Optional hall of fame is an isolated future Supabase adapter.
   - Initial web implementation defines the adapter contract and disabled feature flag; it installs no Supabase SDK and creates no backend resources.
   - Future submission sends a minimal record: pseudonym, world/rule versions, country, takeover decade, wealth tier, trait count, seasons, and score/honor summary; no full private save upload by default.
   - Supabase Auth identifies the submitter; an Edge Function validates and writes submissions, and RLS protects table access.
@@ -143,7 +143,7 @@
   - TypeScript implementation and React UI are not directly reused as Dart/Flutter code; port the domain engine and build native Flutter screens.
   - A future Dart engine runs the same seeded fixture scenarios and compares canonical facts, money, competition progression, and history with the web reference.
   - A Flutter persistence adapter may use app-local files/database storage; preserve the exported save contract and explicit migration path.
-  - Supabase remains optional hall-of-fame infrastructure, not automatic cloud-save synchronization.
+  - No automatic cloud-save synchronization.
   - Avoid a JavaScript-runtime/WebView dependency as the planned native game engine; mobile store integration belongs to the later Flutter architecture revision.
 - ARCH-21 [o] Testing is required for behavior that protects continuity and correctness.
   - Vitest: deterministic engine, calendars, money, contract effects, IDs, and migrations.
@@ -188,13 +188,12 @@
   | Playable observation loop | Seeded founding, domestic fixtures, Canvas observation, statistics, reload | A new club can play a real engine-driven fixture and continue after reloading |
   | Full agreed web loop | Recruitment, manager personality, business choices, historical economy, European competition eras, meaningful history | Changes affect engine facts; domestic/European schedules and financial records remain consistent |
   | Release hardening | Browser/recovery checks, responsive entry, versioned data, preview/deployment procedure | Verification reports, storage benchmark, production-build smoke checks, and save-compatible rollback rehearsal |
-  | Optional hall of fame | Separate score policy and Supabase adapter | Explicit record trust/score rules and independent failure handling |
   | Flutter commercial release | Dart port, native views/storage, mobile packaging | Portable fixtures and save compatibility pass before store-release work |
   - Playable intermediate milestones do not redefine the eight-country/full-feature target as completed.
 - ARCH-25 [o] Durable archive tiers are owned by →HIST-1 and →HIST-2; preserve own-club detail and global season/honor summaries.
   - No automatic expiry, pruning, or private upload; capacity still requires the measured gate.
-- ARCH-26 [?] Hall-of-fame score formula, difficulty/year categories, ownership/visibility, and self-reported versus server-verified records need a later product SSOT.
-- ARCH-27 [?] Netlify project/account and stable production hostname are deployment configuration inputs to supply before publishing.
+- ARCH-26 [x] Hall-of-fame score formula, difficulty/year categories, ownership/visibility, and self-reported versus server-verified records need a later product SSOT.
+- ARCH-27 [?] Production is served at https://hrsoccer.netlify.app/ until a custom domain is attached before launch; the custom domain name is the deployment input still to supply.
   - Production repository: https://github.com/hetarho/haeram-soccer.git.
 - ARCH-28 [o] Browser interest and responsiveness have measured release budgets.
   - Initial entry JavaScript + CSS: at most 250 KiB compressed, excluding lazy engine/catalog chunks; report all first-play transfer sizes separately. Pages visited later (the records room, cup history) load as their own chunks.
@@ -287,6 +286,7 @@
 - Current product rules live in `spec/ssot/` (repository-relative path); archived ideation under `spec/ideation/done/` is background, never a current rule.
 
 ## chg
+- r55 261130 ARCH-1✎ web demo before optional Supabase hall of fame and Flutter→before Flutter · ARCH-2- Supabase not a runtime dependency · ARCH-19 [o]→[x] hall of fame dropped · ARCH-20✎ Supabase optional hall-of-fame infrastructure→no cloud-save sync · ARCH-24- optional hall of fame milestone · ARCH-26 [?]→[x] · ARCH-27✎ Netlify project and hostname to supply→hrsoccer.netlify.app until a custom domain before launch
 - r54 261124 ARCH-34✎ worker-wait comparison and parity criteria→use the paired waits harness and revert variants that miss the speed or parity criteria
 - r53 261124 ARCH-23✎ generic preview asset MIME fallback→WebAssembly streaming MIME on the static preview · ARCH-34✎ CPU-primary engine workload comparison→also wall-time-primary worker wait comparisons with canonical world parity
 - r52 261119 ARCH-6✎ two helpers from two cores→from three cores, fewer cores compute on the engine worker alone (two cores measured 9% slower)
