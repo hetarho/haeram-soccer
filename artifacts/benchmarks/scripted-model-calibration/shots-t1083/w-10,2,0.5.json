@@ -1,0 +1,120 @@
+{
+ "matches": 304,
+ "failed": 0,
+ "xgMismatches": 0,
+ "natural": {
+  "depth": 10,
+  "draws": 2,
+  "centre": 0.5
+ },
+ "perMatch": {
+  "links": 428.24,
+  "linkMetres": 4096,
+  "miscontrols": 20.61
+ },
+ "shots": 7094,
+ "meanShotDistance": 17.53,
+ "shotsFrom30Share": 0.24,
+ "outside": {
+  "n": 2752,
+  "share": 38.79,
+  "mean": 22.02,
+  "p10": 18.9,
+  "p50": 21.73,
+  "p90": 25.44,
+  "from30": 11,
+  "depthMean": 3.79,
+  "lateralMean": 7.46
+ },
+ "groups": {
+  "box": {
+   "n": 2602,
+   "share": 36.68,
+   "mean": 15.92,
+   "p10": 10.38,
+   "p50": 16.84,
+   "p90": 18.4,
+   "from30": 0,
+   "depthMean": 7.93,
+   "lateralMean": 7.74
+  },
+  "boxWide": {
+   "n": 39,
+   "share": 0.55,
+   "mean": 26.87,
+   "p10": 22.77,
+   "p50": 26.35,
+   "p90": 31.98,
+   "from30": 6,
+   "depthMean": 8.4,
+   "lateralMean": 22.86
+  },
+  "front-central": {
+   "n": 1535,
+   "share": 21.64,
+   "mean": 20.79,
+   "p10": 18.56,
+   "p50": 20.32,
+   "p90": 23.9,
+   "from30": 0,
+   "depthMean": 3.82,
+   "lateralMean": 3.98
+  },
+  "front-half": {
+   "n": 1199,
+   "share": 16.9,
+   "mean": 23.48,
+   "p10": 21.17,
+   "p50": 23.05,
+   "p90": 26.44,
+   "from30": 3,
+   "depthMean": 3.76,
+   "lateralMean": 11.7
+  },
+  "front-wide": {
+   "n": 18,
+   "share": 0.25,
+   "mean": 30.04,
+   "p10": 28.31,
+   "p50": 29.9,
+   "p90": 31.52,
+   "from30": 8,
+   "depthMean": 3.67,
+   "lateralMean": 22.18
+  },
+  "goalArea": {
+   "n": 310,
+   "share": 4.37,
+   "mean": 9.62,
+   "p10": 5.15,
+   "p50": 8.64,
+   "p90": 13.74,
+   "from30": 0,
+   "depthMean": 3.8,
+   "lateralMean": 8.58
+  },
+  "header": {
+   "n": 1312,
+   "share": 18.49,
+   "mean": 13.27,
+   "p10": 7.18,
+   "p50": 15.35,
+   "p90": 16.84,
+   "from30": 0,
+   "depthMean": 7.05,
+   "lateralMean": 5.83
+  },
+  "penalty": {
+   "n": 79,
+   "share": 1.11,
+   "mean": 11,
+   "p10": 11,
+   "p50": 11,
+   "p90": 11,
+   "from30": 0,
+   "depthMean": 5.5,
+   "lateralMean": 0
+  }
+ },
+ "seconds": 87.17
+}

@@ -1,0 +1,120 @@
+{
+ "matches": 40,
+ "failed": 0,
+ "xgMismatches": 0,
+ "natural": {
+  "depth": 11,
+  "draws": 2,
+  "centre": 0.75
+ },
+ "perMatch": {
+  "links": 424.3,
+  "linkMetres": 4036.55,
+  "miscontrols": 19.5
+ },
+ "shots": 873,
+ "meanShotDistance": 17.88,
+ "shotsFrom30Share": 0.46,
+ "outside": {
+  "n": 364,
+  "share": 41.7,
+  "mean": 22.03,
+  "p10": 18.87,
+  "p50": 21.73,
+  "p90": 25.38,
+  "from30": 3,
+  "depthMean": 3.98,
+  "lateralMean": 6.75
+ },
+ "groups": {
+  "box": {
+   "n": 312,
+   "share": 35.74,
+   "mean": 16.18,
+   "p10": 11.16,
+   "p50": 16.84,
+   "p90": 18.4,
+   "from30": 0,
+   "depthMean": 8.08,
+   "lateralMean": 7.93
+  },
+  "boxWide": {
+   "n": 3,
+   "share": 0.34,
+   "mean": 28.22,
+   "p10": 26.34,
+   "p50": 26.35,
+   "p90": 31.98,
+   "from30": 1,
+   "depthMean": 9.5,
+   "lateralMean": 23.86
+  },
+  "front-central": {
+   "n": 207,
+   "share": 23.71,
+   "mean": 20.8,
+   "p10": 18.53,
+   "p50": 20.46,
+   "p90": 23.72,
+   "from30": 0,
+   "depthMean": 4,
+   "lateralMean": 3.01
+  },
+  "front-half": {
+   "n": 154,
+   "share": 17.64,
+   "mean": 23.48,
+   "p10": 21.26,
+   "p50": 22.7,
+   "p90": 27.23,
+   "from30": 0,
+   "depthMean": 3.94,
+   "lateralMean": 11.42
+  },
+  "front-wide": {
+   "n": 3,
+   "share": 0.34,
+   "mean": 32.31,
+   "p10": 30.34,
+   "p50": 31.62,
+   "p90": 34.96,
+   "from30": 3,
+   "depthMean": 4.26,
+   "lateralMean": 24.43
+  },
+  "goalArea": {
+   "n": 35,
+   "share": 4.01,
+   "mean": 8.97,
+   "p10": 4.85,
+   "p50": 8.64,
+   "p90": 11.39,
+   "from30": 0,
+   "depthMean": 3.71,
+   "lateralMean": 7.9
+  },
+  "header": {
+   "n": 150,
+   "share": 17.18,
+   "mean": 13.62,
+   "p10": 8.64,
+   "p50": 15.35,
+   "p90": 16.84,
+   "from30": 0,
+   "depthMean": 7.06,
+   "lateralMean": 5.99
+  },
+  "penalty": {
+   "n": 9,
+   "share": 1.03,
+   "mean": 11,
+   "p10": 11,
+   "p50": 11,
+   "p90": 11,
+   "from30": 0,
+   "depthMean": 5.5,
+   "lateralMean": 0
+  }
+ },
+ "seconds": 11.57
+}

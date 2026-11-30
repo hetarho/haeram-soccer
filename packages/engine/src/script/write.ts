@@ -5,7 +5,7 @@
 // tissue (link carries, miscontrols, restart deliveries no recorded pass makes). A pure function of
 // the settled match and the seed (-> ARCH-5).
 import { SCRIPT_CONFIG } from './config';
-import { BAND_EDGES } from '../match/pitch';
+import { BAND_EDGES, LANE_EDGES } from '../match/pitch';
 import {
   PITCH,
   toAttack,
@@ -23,7 +23,7 @@ import { EV, EVENT_KINDS, EVENT_RESULTS, FO, IN, SET_PIECES, SH, SHOT_OUTCOMES }
 import type { MatchDetail as Settled } from './detail';
 import { detailIssues } from './recount';
 import { nominalSpot } from '../staging/shape';
-import { random } from '../primitives';
+import { clamp, random } from '../primitives';
 import type { Beat, BeatKind, BeatOutcome, Phase, Script, TeamId, Vec } from './types';
 import { isPassLike, isRestartKind as isRestart } from './types';
 import { FLOATING, buildTouches, dealFixed, firstCell } from './touches';
@@ -43,7 +43,7 @@ const MIN_INDEXED_POOL = 32;
  * (`spread`: metres of pull per touch behind its share, at most `cap` touches); metres a recorded
  * carry that starts and ends in one cell takes the ball (`cellCarry`); metres a pass lands behind
  * its start for the writer to give it a reason (`backPass`, `passReason`); a shot from outside the
- * box is struck within `shotDepth` metres of its cell's goal-side edge. A touch whose release goes
+ * box is struck from the goal side of its cell (`shot`). A touch whose release goes
  * back costs `reversal` per metre (between cell centres) its link would carry the ball forward first,
  * so the man who drives forward does not then turn round and pass backward, and `backDelay` per metre
  * back from the attacking half, so attacks go on before the ball is recycled (natural-football b).
@@ -61,7 +61,14 @@ export const NATURAL = {
   reserveLead: 3,
   cellCarry: 5,
   backPass: 5,
-  shotDepth: 10,
+  /**
+   * A shot from outside the box (T1083): struck within `depth` metres of its cell's goal-side edge,
+   * nearer that edge the more often (the least of `near` seeded shares of `depth`), and moved a
+   * seeded share of `centre` of the way across its cell toward the goal's middle, so long shots
+   * thin out with distance and gather in front of goal as real ones do. Measured on the 40 own
+   * matches: mean shot distance 18.58 → 17.87 m (MATCH-23's 15–18 m), from 30 m+ 1.7% → 0.5%.
+   */
+  shot: { depth: 10, near: 2, centre: 0.5 },
   reversal: 1,
   backDelay: 0,
   /**
@@ -473,15 +480,22 @@ function writeFitted(settled: Settled, seed: string): Script {
   };
   const shotRng = random(`${seed}:script:shot`);
   /**
-   * Where a shot from `cell` outside the box is struck, the ball at `at` in it: no further from
-   * the cell's goal-side edge than a seeded share of `NATURAL.shotDepth`, so a shooter outside the box
-   * strikes from where real shots come (MATCH-23's distance rows), not from the cell's far side.
+   * Where a shot from `cell` outside the box is struck, the ball at `at` in it: on the cell's goal
+   * side, no further from its goal-side edge than `NATURAL.shot.depth` and nearer it the more
+   * often, and part of the way across the cell toward the goal's middle, so a shooter outside the
+   * box strikes from where real shots come (MATCH-23's distance rows), not from the cell's far side.
+   * Only the place moves: the shot keeps its recorded cell, xG and outcome (MATCH-11, MATCH-38).
    */
   const shootingSpot = (cell: number, at: Vec): Vec => {
     const a = toAttack(side, at);
     const edge = BAND_EDGES[Math.floor(cell / 5) + 1]! - FIT.cellMargin;
-    const x = Math.max(a[0], edge - shotRng() * NATURAL.shotDepth);
-    return intoCell(side, cell, toAttack(side, [x, a[1]]));
+    let share = shotRng();
+    for (let i = 1; i < NATURAL.shot.near; i++) share = Math.min(share, shotRng());
+    const x = Math.max(a[0], edge - share * NATURAL.shot.depth);
+    const lane = cell % 5;
+    const middle = clamp(PITCH.width / 2, LANE_EDGES[lane]!, LANE_EDGES[lane + 1]!);
+    const y = a[1] + (middle - a[1]) * NATURAL.shot.centre * shotRng();
+    return intoCell(side, cell, toAttack(side, [x, y]));
   };
   /** Whether a shot struck from `cell` is one outside the box with the foot. */
   const outsideShot = (shot: number, cell: number) =>

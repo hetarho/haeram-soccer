@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CENTRE } from './cells';
-import { EV, EVENT_RESULTS } from './codes';
+import { EV, EVENT_RESULTS, SH } from './codes';
+import { SCRIPT_CONFIG } from './config';
+import { BAND_EDGES } from '../match/pitch';
 import type { MatchDetail as Settled } from './detail';
 import type { Script } from './types';
 import { isPassLike } from './types';
@@ -12,7 +14,7 @@ import {
   fixtureSeed,
 } from '../../../../tests/fixtures/match-script';
 import { validateScript as validateFitted } from './validate';
-import { writePeriods, writeScript } from './write';
+import { NATURAL, writePeriods, writeScript } from './write';
 const writeFitted = (detail: Settled, seed: string): Script => {
   const result = writePeriods(detail, seed);
   if ('problems' in result) throw new Error(`${detail.id}: ${result.problems.join(';')}`);
@@ -218,7 +220,9 @@ describe('script fitted order of play (T822)', () => {
         expect(out, `${id} beat ${i}`).toBeGreaterThanOrEqual(Math.min(4.5, 0.9 * length) - 0.01);
         expect(out, `${id} beat ${i}`).toBeLessThanOrEqual(8.01);
         expect(toGoal, `${id} beat ${i}`).toBeLessThan(length);
-        const next = script.beats[i + 1]!;
+        // A block that ends the match is followed by the whistle (s07's last beat since T1083).
+        const next = script.beats[i + 1];
+        if (!next) return;
         expect([next.actor, next.side, next.from], `${id} beat ${i}`).toEqual([
           b.opponent,
           b.side === 0 ? 1 : 0,
@@ -226,6 +230,34 @@ describe('script fitted order of play (T822)', () => {
         ]);
       });
     expect(blocks).toBeGreaterThan(20);
+  });
+
+  it('a shot from outside the box is struck from its cell’s goal side, keeping its record', () => {
+    // T1083: the place within the recorded cell is the script's; the cell, xG and outcome are the
+    // record's. Outside shots stand within NATURAL.shot.depth of the cell's goal-side edge, nearer
+    // it the more often and drawn toward the goal's middle, so the ten fixtures' shots average
+    // MATCH-23's 15–18 m (17.77 m; 18.36 m with the depth drawn evenly and no pull to the middle).
+    const distances: number[] = [];
+    let outside = 0;
+    for (const [id, settled, script] of ten)
+      script.beats.forEach((b, i) => {
+        if (b.kind !== 'shot' || b.shot === undefined) return;
+        const s = settled.shots[b.shot]!;
+        const attack = b.side === 0 ? b.from : ([105 - b.from[0], 68 - b.from[1]] as const);
+        distances.push(Math.hypot(105 - attack[0], 34 - attack[1]));
+        expect([cellAt(b.side, b.from), b.xg], `${id} beat ${i}`).toEqual([s[SH.cell], s[SH.xg]]);
+        const band = Math.floor(s[SH.cell]! / 5);
+        if (b.header || band >= 6) return;
+        outside++;
+        const depth = BAND_EDGES[band + 1]! - attack[0];
+        expect(depth, `${id} beat ${i}`).toBeLessThanOrEqual(
+          NATURAL.shot.depth + SCRIPT_CONFIG.cellMargin + 0.01,
+        );
+      });
+    expect(outside).toBeGreaterThan(50);
+    const mean = distances.reduce((n, d) => n + d, 0) / distances.length;
+    expect(mean).toBeGreaterThanOrEqual(15);
+    expect(mean).toBeLessThanOrEqual(18);
   });
 
   it('both sides spend their possession-ending rows at one pace, so neither runs out', () => {

@@ -1,0 +1,120 @@
+{
+ "matches": 304,
+ "failed": 0,
+ "xgMismatches": 0,
+ "natural": {
+  "depth": 10,
+  "draws": 2,
+  "centre": 0
+ },
+ "perMatch": {
+  "links": 426.2,
+  "linkMetres": 4096.06,
+  "miscontrols": 20.43
+ },
+ "shots": 7094,
+ "meanShotDistance": 17.72,
+ "shotsFrom30Share": 0.47,
+ "outside": {
+  "n": 2752,
+  "share": 38.79,
+  "mean": 22.53,
+  "p10": 19.6,
+  "p50": 21.92,
+  "p90": 26.41,
+  "from30": 26,
+  "depthMean": 3.74,
+  "lateralMean": 9.05
+ },
+ "groups": {
+  "box": {
+   "n": 2602,
+   "share": 36.68,
+   "mean": 15.9,
+   "p10": 10.38,
+   "p50": 16.84,
+   "p90": 18.4,
+   "from30": 0,
+   "depthMean": 7.93,
+   "lateralMean": 7.71
+  },
+  "boxWide": {
+   "n": 39,
+   "share": 0.55,
+   "mean": 26.68,
+   "p10": 22.76,
+   "p50": 26.35,
+   "p90": 31.98,
+   "from30": 6,
+   "depthMean": 7.99,
+   "lateralMean": 22.86
+  },
+  "front-central": {
+   "n": 1535,
+   "share": 21.64,
+   "mean": 21.37,
+   "p10": 19.11,
+   "p50": 20.87,
+   "p90": 24.39,
+   "from30": 0,
+   "depthMean": 3.8,
+   "lateralMean": 6.2
+  },
+  "front-half": {
+   "n": 1199,
+   "share": 16.9,
+   "mean": 23.89,
+   "p10": 21.07,
+   "p50": 23.27,
+   "p90": 27.53,
+   "from30": 17,
+   "depthMean": 3.66,
+   "lateralMean": 12.51
+  },
+  "front-wide": {
+   "n": 18,
+   "share": 0.25,
+   "mean": 30.69,
+   "p10": 28.31,
+   "p50": 30.01,
+   "p90": 34.78,
+   "from30": 9,
+   "depthMean": 4.4,
+   "lateralMean": 22.32
+  },
+  "goalArea": {
+   "n": 310,
+   "share": 4.37,
+   "mean": 9.7,
+   "p10": 5.15,
+   "p50": 8.64,
+   "p90": 14.23,
+   "from30": 1,
+   "depthMean": 3.8,
+   "lateralMean": 8.68
+  },
+  "header": {
+   "n": 1312,
+   "share": 18.49,
+   "mean": 13.26,
+   "p10": 7.18,
+   "p50": 15.35,
+   "p90": 16.84,
+   "from30": 0,
+   "depthMean": 7.03,
+   "lateralMean": 5.83
+  },
+  "penalty": {
+   "n": 79,
+   "share": 1.11,
+   "mean": 11,
+   "p10": 11,
+   "p50": 11,
+   "p90": 11,
+   "from30": 0,
+   "depthMean": 5.5,
+   "lateralMean": 0
+  }
+ },
+ "seconds": 86.6
+}

@@ -1,0 +1,120 @@
+{
+ "matches": 304,
+ "failed": 0,
+ "xgMismatches": 0,
+ "natural": {
+  "depth": 10,
+  "draws": 1,
+  "centre": 0
+ },
+ "perMatch": {
+  "links": 425.86,
+  "linkMetres": 4080.84,
+  "miscontrols": 20.39
+ },
+ "shots": 7094,
+ "meanShotDistance": 18.16,
+ "shotsFrom30Share": 1.31,
+ "outside": {
+  "n": 2752,
+  "share": 38.79,
+  "mean": 23.68,
+  "p10": 19.78,
+  "p50": 23.24,
+  "p90": 28.15,
+  "from30": 86,
+  "depthMean": 5.01,
+  "lateralMean": 9.05
+ },
+ "groups": {
+  "box": {
+   "n": 2602,
+   "share": 36.68,
+   "mean": 15.88,
+   "p10": 10.38,
+   "p50": 16.84,
+   "p90": 18.4,
+   "from30": 0,
+   "depthMean": 7.92,
+   "lateralMean": 7.7
+  },
+  "boxWide": {
+   "n": 39,
+   "share": 0.55,
+   "mean": 27.21,
+   "p10": 23.86,
+   "p50": 26.35,
+   "p90": 33.87,
+   "from30": 7,
+   "depthMean": 8.58,
+   "lateralMean": 23.17
+  },
+  "front-central": {
+   "n": 1535,
+   "share": 21.64,
+   "mean": 22.53,
+   "p10": 19.56,
+   "p50": 22.07,
+   "p90": 26.63,
+   "from30": 0,
+   "depthMean": 5.03,
+   "lateralMean": 6.18
+  },
+  "front-half": {
+   "n": 1199,
+   "share": 16.9,
+   "mean": 25.03,
+   "p10": 21.37,
+   "p50": 24.72,
+   "p90": 29.2,
+   "from30": 74,
+   "depthMean": 4.97,
+   "lateralMean": 12.52
+  },
+  "front-wide": {
+   "n": 18,
+   "share": 0.25,
+   "mean": 31.51,
+   "p10": 28.31,
+   "p50": 31.14,
+   "p90": 34.61,
+   "from30": 12,
+   "depthMean": 5.55,
+   "lateralMean": 22.32
+  },
+  "goalArea": {
+   "n": 310,
+   "share": 4.37,
+   "mean": 9.63,
+   "p10": 5.15,
+   "p50": 8.64,
+   "p90": 13.74,
+   "from30": 0,
+   "depthMean": 3.8,
+   "lateralMean": 8.59
+  },
+  "header": {
+   "n": 1312,
+   "share": 18.49,
+   "mean": 13.27,
+   "p10": 7.18,
+   "p50": 15.35,
+   "p90": 16.84,
+   "from30": 0,
+   "depthMean": 7.05,
+   "lateralMean": 5.83
+  },
+  "penalty": {
+   "n": 79,
+   "share": 1.11,
+   "mean": 11,
+   "p10": 11,
+   "p50": 11,
+   "p90": 11,
+   "from30": 0,
+   "depthMean": 5.5,
+   "lateralMean": 0
+  }
+ },
+ "seconds": 86.46
+}

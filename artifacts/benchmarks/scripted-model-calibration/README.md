@@ -430,3 +430,103 @@ goal (nearer from closer in) and the blocker plays the next beat from it; s02's 
 recorded rows (27 before, other details' last minutes fewer: 230 → 226 over the ten), which the
 minute-share test now reads against the minute's 1 + added minutes of play, a half's last minute
 holding its added time.
+
+## T1083: where outside-the-box shots are struck (261130)
+
+Measured first, on the tree after T1082 (`st30` at `0f2cc9ca`, the same 40 own matches and host as
+T1081/T1082: Xeon Silver 4214, 12 cores, Node v24.22.1). Explore timebox 2 h, started 04:53 UTC;
+screening done by 05:00, the final `model-verdict.ts` read 05:00–05:04.
+
+`t1083-shots.ts` writes the scripts of the dumped details (`t1081-details.ts`, 40 matches or the
+304-match `--wide` set) without staging and reads their shots as `sequenceRows` does (mean shot
+distance and from 30 m+ on scripts), split by recorded place, with the outside shots' metres in
+from their band's goal-side edge and from the goal's centre line, the invention a match, and a
+check that each shot beat keeps its recorded xG. `T1083_SHOT=depth,near,centre` screens
+`NATURAL.shot` without a code edit. Outputs are in `shots-t1083/` (`r40-<candidate>.json`,
+`w-<candidate>.json`; `base`/`final` copies of the baseline and the kept change; the baseline files
+predate the rename and label the parameters `draws` for `near`).
+
+**What the baseline did** (40 matches, 873 shots; it reproduces `stage-t1082-final` exactly):
+mean shot distance **18.58 m** against MATCH-23's 15–18 m (inside its tolerance, 12.4–20.6 m) and
+from 30 m+ **1.7%** against at most 10%. T873's `shootingSpot` already keeps outside shots off the
+cell's far side: they stand a mean 5.1 m in from the band's goal-side edge (`shotDepth` 10 drawn
+evenly), not anywhere in the 18.5 m cell, so the 21.1 m / 27.5% of T840's read no longer holds.
+
+| shots by recorded place (baseline) | n | mean m | p90 m | 30 m+ | m in from the edge | m off the middle |
+|---|---|---|---|---|---|---|
+| goal area | 35 | 9.21 | 11.39 | 0 | 3.71 | 8.15 |
+| rest of the box (half-spaces and central) | 312 | 16.13 | 18.40 | 0 | 8.08 | 7.83 |
+| box, wide lanes | 3 | 28.22 | 31.98 | 1 | 9.50 | 23.86 |
+| headers | 150 | 13.58 | 16.84 | 0 | 7.03 | 5.97 |
+| penalties | 9 | 11.00 | 11.00 | 0 | 5.50 | 0 |
+| outside, central (아크 정면) | 207 | 22.52 | 26.78 | 0 | 4.99 | 6.32 |
+| outside, half-spaces | 154 | 25.20 | 29.56 | 11 | 5.17 | 12.53 |
+| outside, wide | 3 | 33.83 | 37.15 | 3 | 5.34 | 25.27 |
+
+The mean sits 0.58 m above the band. Most of it is the box: box foot shots average 16.1 m and
+headers 13.6 m, both standing deep in their cells (8 and 7 m in from the goal-side edge); those are
+placed outside `shootingSpot` and are left to a later task. The outside shots' part: their depth
+is drawn evenly over 10 m, where real long shots thin out with distance, and they keep whatever
+lateral place the ball had (central-cell shots 6.3 m off the middle, more than the 4.6 m an even
+spread gives), where real ones gather in front of goal.
+
+**Kept** (`write.ts`, `shootingSpot`, `NATURAL.shot`): the depth is the least of two seeded shares
+of 10 m (`near` 2: nearer the edge the more often), and the shot moves a seeded share of half the
+way (`centre` 0.5) across its cell toward the goal's middle. Only the point inside the recorded cell
+moves; the cell, xG, outcome and every count stay the record's (the exactness reads below).
+
+**Rounds** (`t1083-shots.ts`; mean distance and 30 m+ of all shots; outside shots' mean / p90 and
+metres in / off the middle; links, link metres and heavy touches a match):
+
+| candidate (depth, near, centre) | 40: mean / 30 m+ | 40: outside mean / p90 / in / off | 40: links / metres / heavy | 304: mean / 30 m+ |
+|---|---|---|---|---|
+| 10, 1, 0 (baseline) | 18.58 / 1.72% | 23.75 / 28.46 / 5.07 / 9.10 | 421.0 / 3,992 / 19.98 | 18.16 / 1.31% |
+| 10, 2, 0 | 18.03 / 0.46% | 22.43 / 26.50 / 3.64 / 9.07 | 423.2 / 4,010 / 19.63 | 17.72 / 0.47% |
+| 10, 1, 0.5 | 18.31 / 1.37% | 23.09 / 27.48 / 4.96 / 7.32 | 424.6 / 3,997 / 20.05 | 17.99 / 0.70% |
+| **10, 2, 0.5 (kept)** | **17.87 / 0.46%** | 22.00 / 25.20 / 3.74 / 7.50 | 424.2 / 4,035 / 19.50 | **17.53 / 0.24%** |
+| 10, 2, 0.75 | 17.79 / 0.46% | 21.80 / 24.86 / 3.72 / 6.76 | 424.2 / 4,034 / 19.68 | |
+| 10, 2, 1 | 17.75 / 0.46% | 21.69 / 24.82 / 3.73 / 6.16 | 423.5 / 4,008 / 19.70 | |
+| 10, 3, 0.5 | 17.62 / 0.23% | 21.38 / 24.48 / 3.09 / 7.42 | 423.8 / 3,987 / 20.20 | |
+| 8, 1, 0 | 18.30 / 1.15% | 23.08 / 26.80 / 4.37 / 9.05 | 421.8 / 3,984 / 20.30 | |
+| 8, 2, 0.5 | 17.70 / 0.34% | 21.58 / 24.70 / 3.29 / 7.49 | 423.3 / 4,011 / 19.85 | |
+| 8, 2, 1 | 17.58 / 0.34% | 21.28 / 23.96 / 3.29 / 6.14 | 423.1 / 4,006 / 19.73 | |
+| 11, 2, 0.5 | 17.96 / 0.92% | 22.22 / 25.69 / 3.98 / 7.48 | 424.2 / 4,031 / 19.58 | 17.61 / 0.38% |
+| 11, 2, 0.75 | 17.88 / 0.46% | 22.03 / 25.38 / 3.98 / 6.75 | 424.3 / 4,037 / 19.50 | |
+| 12, 2, 0.5 | 18.05 / 1.26% | 22.42 / 26.21 / 4.19 / 7.48 | 424.1 / 4,020 / 19.80 | 17.69 / 0.49% |
+| 12, 2, 0.75 | 17.96 / 0.92% | 22.23 / 25.78 / 4.18 / 6.75 | 424.5 / 4,031 / 19.68 | |
+| 12, 2, 1 | 17.92 / 0.57% | 22.12 / 25.66 / 4.18 / 6.14 | 424.2 / 4,036 / 19.63 | |
+
+No candidate failed a script on either set. The depth's shape moves the mean most (a falling
+density alone, 10/2/0, brings it to the band's edge); the pull to the middle adds about 0.15 m and
+gathers the central shots in front of goal (6.3 → 4.0 m off the middle). The kept candidate is the
+smallest that sits inside the band on both sets with the 10 m depth unchanged; deeper (12) or
+stronger pulls change the mean by under 0.2 m. Shots from 30 m+ fall to 0.5% (0.2% on 304
+matches): still inside their band, the long shots left being those the cell's geometry puts
+there (wide cells, the far half-space corner).
+
+**Final read** (`model-verdict.ts stage --set all`, ten `--only` parts, `sum`;
+`stage-t1083-final/` against `stage-t1082-final/`):
+
+| read | T1082 | T1083 |
+|---|---|---|
+| mean shot distance / from 30 m+ (scripts) | 18.58 m / 1.7% | **17.87 m / 0.5%** |
+| outside shots: mean / p90, central cells off the middle | 23.75 / 28.46 m, 6.32 m | 22.00 / 25.20 m, 4.04 m |
+| exactness (`fit.exact`, `performed`, `recast`, `validateScript`), failed scripts | 0, 0 | 0, 0 |
+| failing picture limits in 40 matches | 233 | 233 |
+| events.contest failing matches / mean | 19 / 0.949 | 22 / 0.948 |
+| offside.consistency failing / mean | 33 / 1.575 | 30 / 1.425 |
+| long stretches outside 0.8–1.25 (`t1081-clock.mjs`) / their staged time | 41.9% / 27.6% | 41.9% / 27.6% |
+| most beats within two match minutes | 33 | 42 (T1081's level) |
+| links / metres / heavy touches / restarts without a delivery, a match | 421.0 / 3,992 / 19.98 / 14.38 | 424.2 / 4,035 / 19.50 / 14.33 |
+
+The picture's limits are unchanged in total; a moved shooter ripples through every touch after
+him, so single limits move by a few matches either way (contest +3, offside consistency −3, huddle
+longest −4). The linking carries grow by 1.1% in metres (the step to the shooting spot is a link).
+On the ten prototype details (`write.test.ts`) the shots average 17.77 m (18.36 m with the depth
+drawn evenly and no pull), every outside foot shot stands within 11.5 m of its band's goal-side
+edge in its recorded cell with its recorded xG, link metres 36,389 (bound 37,072), and s07 now ends
+on a blocked shot at 89:59, after which only the whistle follows.
+
+What remains of the distance: box foot shots (16.1 m) and headers (13.6 m) stand 7–8 m in from
+their cells' goal-side edges; a box spot rule like this one would move the mean further toward the
+band's middle, outside this task's `shootingSpot`.
