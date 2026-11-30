@@ -16915,7 +16915,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:8:109",
@@ -16942,7 +16943,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:9:109",
@@ -16969,7 +16971,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:11:108",
@@ -16996,7 +16999,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:2",
@@ -17023,7 +17027,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:0:109",
@@ -17050,7 +17055,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:1:108",
@@ -17077,7 +17083,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:3:109",
@@ -17104,7 +17111,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:4:109",
@@ -17131,7 +17139,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:5:108",
@@ -17158,7 +17167,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:15:109",
@@ -17185,7 +17195,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:7:109",
@@ -17212,7 +17223,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:17:108",
@@ -17239,7 +17251,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:1",
@@ -17266,7 +17279,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:13:109",
@@ -17293,7 +17307,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:14:109",
@@ -17320,7 +17335,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:16:109",
@@ -17347,7 +17363,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:10:109",
@@ -17374,7 +17391,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:2:108",
@@ -17401,7 +17419,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:12:109",
@@ -17428,7 +17447,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:0",
@@ -17455,7 +17475,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:3",
@@ -17482,7 +17503,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:takeover:1950:0",
@@ -17509,7 +17531,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:1:0:11:p:9:109",
@@ -17548,6 +17571,7 @@
             "mentors": [],
             "formerOwn": true,
             "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true,
             "club": "ENG:3:0:0"
           }
         ],
@@ -18034,6 +18058,7 @@
             ],
             "formerOwn": true,
             "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true,
             "intention": {
               "at": {
                 "year": 1950,
@@ -18084,7 +18109,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:9:109",
@@ -18111,7 +18137,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:11:108",
@@ -18138,7 +18165,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:2",
@@ -18165,7 +18193,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:0:109",
@@ -18192,7 +18221,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:1:108",
@@ -18219,7 +18249,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:3:109",
@@ -18246,7 +18277,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:4:109",
@@ -18273,7 +18305,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:5:108",
@@ -18300,7 +18333,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:15:109",
@@ -18327,7 +18361,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:7:109",
@@ -18354,7 +18389,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:17:108",
@@ -18381,7 +18417,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:1",
@@ -18408,7 +18445,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:13:109",
@@ -18435,7 +18473,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:14:109",
@@ -18462,7 +18501,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:16:109",
@@ -18489,7 +18529,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:10:109",
@@ -18516,7 +18557,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:2:108",
@@ -18543,7 +18585,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:12:109",
@@ -18570,7 +18613,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:0",
@@ -18597,7 +18641,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:3",
@@ -18624,7 +18669,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:takeover:1950:0",
@@ -18651,7 +18697,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           }
         ],
         "playingCoachProposals": {
@@ -18930,7 +18977,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:8:109",
@@ -18957,7 +19005,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:9:109",
@@ -18984,7 +19033,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:11:108",
@@ -19011,7 +19061,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:2",
@@ -19038,7 +19089,8 @@
             ],
             "mentors": [],
             "formerOwn": true,
-            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            "ownCareer": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:0:109",
@@ -19065,7 +19117,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:1:108",
@@ -19092,7 +19145,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:3:109",
@@ -19119,7 +19173,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:4:109",
@@ -19146,7 +19201,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:5:108",
@@ -19173,7 +19229,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:15:109",
@@ -19200,7 +19257,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:7:109",
@@ -19227,7 +19285,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:17:108",
@@ -19254,7 +19313,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:1",
@@ -19281,7 +19341,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:13:109",
@@ -19308,7 +19369,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:14:109",
@@ -19335,7 +19397,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:16:109",
@@ -19362,7 +19425,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:10:109",
@@ -19389,7 +19453,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:2:108",
@@ -19416,7 +19481,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:p:12:109",
@@ -19443,7 +19509,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:0",
@@ -19470,7 +19537,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:founding:1950:3",
@@ -19497,7 +19565,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           },
           {
             "id": "ENG:3:0:0:takeover:1950:0",
@@ -19524,7 +19593,8 @@
                 }
               }
             ],
-            "mentors": []
+            "mentors": [],
+            "historic": true
           }
         ],
         "playingCoachProposals": {},
