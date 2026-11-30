@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T17:31:04.440Z",
-  "sourceCommit": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+  "snapshotAt": "2026-11-30T17:50:10.473Z",
+  "sourceCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -314,11 +314,11 @@
   },
   "summary": {
     "total": 10,
-    "completed": 3,
-    "remaining": 7,
-    "running": 2,
-    "review": 1,
-    "blocked": 1,
+    "completed": 4,
+    "remaining": 6,
+    "running": 0,
+    "review": 3,
+    "blocked": 0,
     "unassigned": 3
   },
   "tasks": [
@@ -326,7 +326,7 @@
       "id": "T1115",
       "title": "Split the signings module into cohesive files behind its entry",
       "dep": [],
-      "status": "blocked"
+      "status": "ready"
     },
     {
       "id": "T1117",
@@ -344,7 +344,7 @@
       "id": "T1119",
       "title": "Keep the view identity while the clock runs",
       "dep": [],
-      "status": "verifying"
+      "status": "ready"
     },
     {
       "id": "T1120",
@@ -352,12 +352,6 @@
       "dep": [
         "T1114"
       ],
-      "status": "verifying"
-    },
-    {
-      "id": "T1121",
-      "title": "Skip the progress post and yield on a step's last day",
-      "dep": [],
       "status": "ready"
     },
     {
@@ -487,10 +481,15 @@
       "contributors": [
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
       ],
-      "status": "blocked",
-      "reason": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+      "status": "ready",
+      "reason": null,
       "createdAt": "2026-11-30T15:51:35.300Z",
       "startCommit": "96ee65f74c6b44348c9f93e44ead9d4eed5c188f",
+      "verifiedCommit": "cada108bbe8ab3bbc76acfd1d293438b81202af4",
+      "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+      "submissionId": "43bb6496-6386-4f0d-a91a-1431081032ba",
+      "submittedAt": "2026-11-30T17:34:45.065Z",
+      "risk": null,
       "agentChecks": [
         {
           "id": "T1115-integration-day-loop",
@@ -523,7 +522,28 @@
         "finishedAt": "2026-11-30T16:17:35.820Z",
         "error": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
         "summary": "I split signings.ts into signing-core.ts (141 lines), signing-needs.ts (221), signing-money-bar.ts (356) and director-signings.ts (462). signings.ts keeps the shortlist and manager-request region (308 lines) and re-exports all four files with `export *`. Typecheck, lint, format:check and validate:i18n pass, and so does the acceptance vitest list (10 files, 126 tests). The affected-units check had two 30 s timeouts under parallel load: schema.test.ts and progression.runahead.test.ts. Both pass when rerun alone (2 files, 69 tests). The day-loop equivalence tests (calendar.progression-eng, season, full-model-throughput) were not run and are handed to verify:batch.\n\ninfluences.ts now cites signing-needs for signingVerdict and needLine, and signing-core for meetsRequest. candidates and judgeRequests stay in signings. I did not run the git add/commit/submit steps.\n\nTwo deviations from the layout note, so that no file is much past 450 lines:\n- makeRoom, recentJoiners and the pending-bid helpers (pendingLimit, pendingStaffBids, haggles, raises, heldStaffBids, upgradeCapReached) are in signing-money-bar.ts, not director-signings.ts.\n- lineStarters and UPGRADE_MEASURE are in signing-core.ts.\n\nTo share private helpers across the new files I exported them: Offer, ShortNeed, UpgradeNeed, playsAt, atSlot, isOpen, windowOpening, windowBids and lineStarters from core; stepWage, wageLine, pickNote and recruitmentLine from needs; candidates from signings.\n\ndirector-signings.ts imports candidates, requestCandidates and signingRequests from ./signings, while signings only re-exports director-signings. The two files therefore import each other, but nothing is read at load time, so it is safe."
-      }
+      },
+      "steps": [
+        {
+          "taskId": "T1115",
+          "commit": "cada108bbe8ab3bbc76acfd1d293438b81202af4",
+          "at": "2026-11-30T17:34:44.995Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-11-30T17:31:26.264Z",
+              "finishedAt": "2026-11-30T17:34:44.397Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-11-30T17:31:26.264Z",
+          "finishedAt": "2026-11-30T17:34:44.397Z"
+        }
+      ]
     },
     {
       "id": "66816c75-61b9-4074-98c3-44a7278b511b",
@@ -669,10 +689,15 @@
       "contributors": [
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
       ],
-      "status": "verifying",
+      "status": "ready",
       "reason": null,
       "createdAt": "2026-11-30T16:17:36.248Z",
       "startCommit": "f0fa4b7ceb174f8bf13a5f894cfa12333ff6f661",
+      "verifiedCommit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+      "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+      "submissionId": "51960be5-7efb-4b8f-a7bd-476b50b054bb",
+      "submittedAt": "2026-11-30T17:36:57.808Z",
+      "risk": null,
       "agentChecks": [
         {
           "id": "T1119-view-identity",
@@ -726,7 +751,28 @@
         "finishedAt": "2026-11-30T16:50:47.897Z",
         "error": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
         "summary": "`withoutStoppedReads` in `apps/web/src/runtime/store.ts` now returns its input unchanged when `coaches`, `managers`, `transfers`, `office` and `world.disciplineNames` are all absent. A view that still carries those reads is stripped once, as before. I added one case to `store.test.ts`. With `clockRunning`, four emits of an already stripped view keep the same `view` and `view.world` and notify once. That is the before/after count for one automatic day: 4 notifications and fresh objects before, 1 after. It was counted with `viewShared`, the path the client uses; I did not run the old code to get the \"before\" figure. The runtime suite passes (267 tests), and typecheck, lint and format:check pass. `validate:i18n` was not run separately (no copy changed). One timing test, \"x10 for 30 s shows no skipped day…\", failed on the first run and passed on two reruns. I take that to be load-related but did not look into the cause. The browser render trace is not run locally; it is handed off as not-run to the si01 coordinator. The task file's `## result` is filled in."
-      }
+      },
+      "steps": [
+        {
+          "taskId": "T1119",
+          "commit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+          "at": "2026-11-30T17:36:57.767Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-11-30T17:35:20.682Z",
+              "finishedAt": "2026-11-30T17:36:57.260Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-11-30T17:35:20.682Z",
+          "finishedAt": "2026-11-30T17:36:57.260Z"
+        }
+      ]
     },
     {
       "id": "de3b2938-ff77-4276-ade2-bcc380f30d29",
@@ -740,13 +786,14 @@
       "contributors": [
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
       ],
-      "status": "verifying",
+      "status": "ready",
       "reason": null,
       "createdAt": "2026-11-30T16:50:48.207Z",
       "startCommit": "bb635fe649de71ea90b6a2ab7ef62c2d84ca5c4f",
-      "submittedBase": "01fc31b7495320bb2755a91e77dc9b284b1773a2",
-      "submissionId": "4fb8eef2-487f-44ce-b94d-bdac6159e3d2",
-      "submittedAt": "2026-11-30T17:00:35.288Z",
+      "verifiedCommit": "3849750bcd8af3facf28aa3c17252b7d03e50066",
+      "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+      "submissionId": "e4b6f74f-73aa-4fe9-ab18-7b0022b28f02",
+      "submittedAt": "2026-11-30T17:39:40.264Z",
       "risk": null,
       "agentChecks": [
         {
@@ -811,13 +858,13 @@
       "steps": [
         {
           "taskId": "T1120",
-          "commit": "f617fa0d00432fa005f7206977903b88e27a210c",
-          "at": "2026-11-30T17:00:35.266Z",
+          "commit": "3849750bcd8af3facf28aa3c17252b7d03e50066",
+          "at": "2026-11-30T17:39:40.219Z",
           "verification": [
             {
               "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
-              "startedAt": "2026-11-30T16:58:41.140Z",
-              "finishedAt": "2026-11-30T17:00:34.786Z"
+              "startedAt": "2026-11-30T17:37:37.843Z",
+              "finishedAt": "2026-11-30T17:39:39.693Z"
             }
           ]
         }
@@ -825,8 +872,8 @@
       "verification": [
         {
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
-          "startedAt": "2026-11-30T16:58:41.140Z",
-          "finishedAt": "2026-11-30T17:00:34.786Z"
+          "startedAt": "2026-11-30T17:37:37.843Z",
+          "finishedAt": "2026-11-30T17:39:39.693Z"
         }
       ]
     },
@@ -843,7 +890,7 @@
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2",
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-11-30T16:53:52.422Z",
       "startCommit": "364d7d91d11456fa96c454e2868db18a18bc753b",
@@ -898,17 +945,30 @@
         }
       ],
       "dispatch": {
-        "id": "0b5eb6c1-f6b4-4ebd-9914-8530dba78e22",
+        "id": "6e6da849-a455-4b51-865c-580b0b5412df",
         "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
-        "role": "worker",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "sonnet",
+        "provider": "codex",
+        "model": "gpt-6-luna",
         "status": "finished",
-        "startedAt": "2026-11-30T17:27:20.774Z",
-        "finishedAt": "2026-11-30T17:30:21.946Z",
+        "startedAt": "2026-11-30T17:47:08.406Z",
+        "finishedAt": "2026-11-30T17:50:06.992Z",
         "error": null,
-        "summary": "I rewrote the `limits` line in the task file's `## result` to call the A/B result \"faster\" under ARCH-34. The earlier \"noisy\" label was wrong, and no code changed. The line records the interval for each measure, the equal output hash (a2ff07c9f6fa4229), and that the host was loaded, the sample small (4–6 pairs), and the figures from this machine only. It also notes that the bundles differ because the source differs.\n\nMeasured with `node scripts/perf/ab.mjs --base 01fc31b74 --workload view --procs 4 --reps 5` (Apple M1 Max, load about 30). Candidate over base ratios, all with the 95% interval wholly below 1:\n\n| Day kind | CPU | Wall |\n|---|---|---|\n| Own day | 0.977 [0.960, 0.996] | 0.968 [0.947, 0.989] |\n| Other days | 0.857 [0.818, 0.885] | 0.779 [0.758, 0.802] |\n\nI did not rerun the measurement."
+        "summary": "T1121 skips progress and yield on the final iteration while retaining them before it. Worker evidence covers the behavior and task checks, and the A/B result is now labeled consistently with ARCH-34."
+      },
+      "review": {
+        "id": "d13fae19-8298-4dcc-b16e-3cfd5b9a9945",
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1121 skips progress and yield on the final iteration while retaining them before it. Worker evidence covers the behavior and task checks, and the A/B result is now labeled consistently with ARCH-34.",
+        "findings": [],
+        "commit": "73dd3769873aeeeacede9d6ffe8f40ac7adf0f7f",
+        "baseCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
+        "submissionId": "ac14b088-92a1-4b76-ae96-fe7b4cdeb76d",
+        "createdAt": "2026-11-30T17:47:04.576Z",
+        "finishedAt": "2026-11-30T17:50:06.969Z"
       },
       "reviewHistory": [
         {
@@ -976,6 +1036,8 @@
       "submittedBase": "581c81193c20c12217de5551494a6c1662329bf2",
       "submissionId": "193b0698-7a2e-441b-815d-44918cc73319",
       "submittedAt": "2026-11-30T17:28:59.517Z",
+      "integratedCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
+      "integratedAt": "2026-11-30T17:47:01.401Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1113,6 +1175,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-11-30T17:27:38.502Z",
           "finishedAt": "2026-11-30T17:28:59.019Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-11-30T17:45:49.565Z",
+          "finishedAt": "2026-11-30T17:47:00.705Z"
         }
       ]
     }
@@ -6914,6 +6983,395 @@
       "group": "si01-improve",
       "attemptId": "6d0df7d5-8e20-44fd-9d98-d70fe294581c",
       "taskId": "T1122",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1406,
+      "at": "2026-11-30T17:31:17.636Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests"
+      }
+    },
+    {
+      "sequence": 1407,
+      "at": "2026-11-30T17:31:24.851Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1408,
+      "at": "2026-11-30T17:31:25.825Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1409,
+      "at": "2026-11-30T17:33:35.040Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests"
+      }
+    },
+    {
+      "sequence": 1410,
+      "at": "2026-11-30T17:34:45.065Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fd561f3a-bef3-44e5-8566-f22b8d33bc34",
+      "taskId": "T1115",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "cada108bbe8ab3bbc76acfd1d293438b81202af4",
+        "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+        "submissionId": "43bb6496-6386-4f0d-a91a-1431081032ba",
+        "submittedAt": "2026-11-30T17:34:45.065Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1115",
+            "commit": "cada108bbe8ab3bbc76acfd1d293438b81202af4",
+            "at": "2026-11-30T17:34:44.995Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-11-30T17:31:26.264Z",
+                "finishedAt": "2026-11-30T17:34:44.397Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-11-30T17:31:26.264Z",
+            "finishedAt": "2026-11-30T17:34:44.397Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1411,
+      "at": "2026-11-30T17:35:18.982Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1412,
+      "at": "2026-11-30T17:35:20.298Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1413,
+      "at": "2026-11-30T17:36:57.808Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+        "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+        "submissionId": "51960be5-7efb-4b8f-a7bd-476b50b054bb",
+        "submittedAt": "2026-11-30T17:36:57.808Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1119",
+            "commit": "d9bb560aed2cd9e713973cd6dfb757fea80ec920",
+            "at": "2026-11-30T17:36:57.767Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-11-30T17:35:20.682Z",
+                "finishedAt": "2026-11-30T17:36:57.260Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-11-30T17:35:20.682Z",
+            "finishedAt": "2026-11-30T17:36:57.260Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1414,
+      "at": "2026-11-30T17:37:36.208Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1415,
+      "at": "2026-11-30T17:37:37.337Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1416,
+      "at": "2026-11-30T17:39:40.264Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "16ff04453657c93005fdb4dc29f71eeae1d98b13",
+        "submissionId": "e4b6f74f-73aa-4fe9-ab18-7b0022b28f02",
+        "submittedAt": "2026-11-30T17:39:40.264Z",
+        "steps": [
+          {
+            "taskId": "T1120",
+            "commit": "3849750bcd8af3facf28aa3c17252b7d03e50066",
+            "at": "2026-11-30T17:39:40.219Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-11-30T17:37:37.843Z",
+                "finishedAt": "2026-11-30T17:39:39.693Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-11-30T17:37:37.843Z",
+            "finishedAt": "2026-11-30T17:39:39.693Z"
+          }
+        ],
+        "verifiedCommit": "3849750bcd8af3facf28aa3c17252b7d03e50066"
+      }
+    },
+    {
+      "sequence": 1417,
+      "at": "2026-11-30T17:47:01.006Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "6d0df7d5-8e20-44fd-9d98-d70fe294581c",
+      "taskId": "T1122",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-11-30T17:45:49.565Z",
+            "finishedAt": "2026-11-30T17:47:00.705Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1418,
+      "at": "2026-11-30T17:47:01.401Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "6d0df7d5-8e20-44fd-9d98-d70fe294581c",
+      "taskId": "T1122",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
+        "integratedAt": "2026-11-30T17:47:01.401Z"
+      }
+    },
+    {
+      "sequence": 1419,
+      "at": "2026-11-30T17:47:04.576Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d13fae19-8298-4dcc-b16e-3cfd5b9a9945",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "reviewing",
+          "commit": "73dd3769873aeeeacede9d6ffe8f40ac7adf0f7f",
+          "baseCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
+          "submissionId": "ac14b088-92a1-4b76-ae96-fe7b4cdeb76d",
+          "createdAt": "2026-11-30T17:47:04.576Z"
+        }
+      }
+    },
+    {
+      "sequence": 1420,
+      "at": "2026-11-30T17:47:08.406Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "6e6da849-a455-4b51-865c-580b0b5412df",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-11-30T17:47:08.406Z"
+        }
+      }
+    },
+    {
+      "sequence": 1421,
+      "at": "2026-11-30T17:47:08.427Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "6e6da849-a455-4b51-865c-580b0b5412df",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-11-30T17:47:08.406Z"
+        }
+      }
+    },
+    {
+      "sequence": 1422,
+      "at": "2026-11-30T17:50:06.969Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d13fae19-8298-4dcc-b16e-3cfd5b9a9945",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1121 skips progress and yield on the final iteration while retaining them before it. Worker evidence covers the behavior and task checks, and the A/B result is now labeled consistently with ARCH-34.",
+          "findings": [],
+          "commit": "73dd3769873aeeeacede9d6ffe8f40ac7adf0f7f",
+          "baseCommit": "e7a5828416481c325c9d986f5e1589ca8d5444d6",
+          "submissionId": "ac14b088-92a1-4b76-ae96-fe7b4cdeb76d",
+          "createdAt": "2026-11-30T17:47:04.576Z",
+          "finishedAt": "2026-11-30T17:50:06.969Z"
+        }
+      }
+    },
+    {
+      "sequence": 1423,
+      "at": "2026-11-30T17:50:06.992Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "6e6da849-a455-4b51-865c-580b0b5412df",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-11-30T17:47:08.406Z",
+          "finishedAt": "2026-11-30T17:50:06.992Z",
+          "error": null,
+          "summary": "T1121 skips progress and yield on the final iteration while retaining them before it. Worker evidence covers the behavior and task checks, and the A/B result is now labeled consistently with ARCH-34."
+        }
+      }
+    },
+    {
+      "sequence": 1424,
+      "at": "2026-11-30T17:50:07.045Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

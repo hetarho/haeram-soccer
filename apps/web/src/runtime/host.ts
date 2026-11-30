@@ -1413,7 +1413,7 @@ export class Host {
                     (w.inbox || []).some((item) => !known.has(item.id))))
               )
                 break;
-              if (n % 14 === 0) {
+              if (n % 14 === 0 && n < limit - 1) {
                 this.progress({ requestId: r.requestId, ok: true, progress: (n + 1) / limit });
                 await new Promise((resolve) => setTimeout(resolve, 0));
               }
