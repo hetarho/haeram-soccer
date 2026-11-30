@@ -61,7 +61,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1090 | Measure the position distribution of rated Ballon d'Or winners | ARCH PLAYER MATCH | T1075 | todo |
+| T1090 | Measure the position distribution of rated Ballon d'Or winners | ARCH PLAYER MATCH | T1075 | doing@261130.rate30 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
