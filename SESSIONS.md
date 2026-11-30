@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T08:38Z | T1087 | gusta-session-start-st30-f3d01c68 | 278ce75f3fa3 | 0f884f5cb8b6c435d96eb549 |
+| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T08:38Z | T1087 | gusta-session-start-st30-f3d01c68 | f4ec8941c15f | 0f884f5cb8b6c435d96eb549 |
 | xr30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T08:32Z | 2026-11-30T08:36Z | T1106 | gusta-session-start-xr30-966cc12e | 5e01a070f681 | 0a66fb8fa850b97972627776 |
 
 ## inbox
