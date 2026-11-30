@@ -2941,11 +2941,117 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-br02-f56f6361",
-      "head": "dd3bd4effacdb5171de36882861728e31c15b806",
+      "head": "964038052430657b7dd40b3bd7178b93e33a208d",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T16:31:13.591Z",
-      "agentChecks": [],
+      "at": "2026-11-30T16:42:55.258Z",
+      "agentChecks": [
+        {
+          "id": "T1112-podium-assists",
+          "scenario": "Compare the fully rated assist season against the higher-scoring rival, then remove its honour and compare against a league champion.",
+          "steps": [
+            "Run the Ballon d’Or podium unit cases.",
+            "Check the domestic-cup result and the trophyless comparison."
+          ],
+          "expected": "The 21-goal, 47-assist season wins with the cup despite 15 fewer team points, and loses to the league champion without an honour.",
+          "observed": "Both podium comparisons passed; the paired production scores were 124 and 82.",
+          "evidence": [
+            "packages/engine/src/ballon-dor.test.ts: 21 tests passed"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "br02",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1112-rating-and-fallback",
+          "scenario": "Check rating separation near 8.5–8.7, the cap, fractional precision, sample scaling, and fallback for incomplete coverage.",
+          "steps": [
+            "Run the Ballon d’Or podium unit cases.",
+            "Check the reused scorer and exceptional defender/goalkeeper fixtures."
+          ],
+          "expected": "Full-sample rating distinguishes the means and caps at 240; fractional means and sample scaling hold; incomplete coverage uses production plus class for all candidates.",
+          "observed": "The Ballon d’Or unit file passed 21/21, including the paired rating assertion and existing fallback/scaling cases.",
+          "evidence": [
+            "packages/engine/src/ballon-dor.test.ts: 21 tests passed"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "br02",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1112-host-integration",
+          "scenario": "Run the combined season replay and existing rating integration check on the shared candidate.",
+          "steps": [
+            "Replay the combined season case from T1113.",
+            "Run the existing ballon-dor-rating integration check."
+          ],
+          "expected": "Both integration checks pass on the host's fixed candidate.",
+          "observed": "Not run in this unit; handed off to the host.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration and combined replay are host final-gate work.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "match-report-rating",
+          "scenario": "Check the candidate's match report retains settled ratings and own-box defensive wins.",
+          "steps": [
+            "On the fixed integration candidate, compare new and retained grades, defensive-win counts, and minutes to saved match facts."
+          ],
+          "expected": "The match report agrees with settled facts and retained records.",
+          "observed": "Not run; the fixed integration candidate was unavailable in this unit.",
+          "evidence": [
+            "spec/tasks/done/T1113.measure-rating-and-award-calibration.md records the host handoff and deferred comparison."
+          ],
+          "status": "not-run",
+          "reason": "Integration candidate and computer-use acceptance are host-owned.",
+          "replaces": [
+            "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
+          ],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "ballon-dor-rating",
+          "scenario": "Check rated and legacy award evidence in the records view.",
+          "steps": [
+            "On the fixed integration candidate, compare archived podium ratings, minutes, and rating points; inspect reload and player-sheet behavior."
+          ],
+          "expected": "Rated seasons show archived rating evidence, legacy seasons show unavailable ratings, and stored podium facts remain intact.",
+          "observed": "Not run; the fixed integration candidate was unavailable in this unit.",
+          "evidence": [
+            "spec/tasks/done/T1113.measure-rating-and-award-calibration.md records the host handoff and deferred comparison."
+          ],
+          "status": "not-run",
+          "reason": "Integration candidate and computer-use acceptance are host-owned.",
+          "replaces": [
+            "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
+          ],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": []
     }
   },
