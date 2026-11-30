@@ -27,7 +27,7 @@
 | HIST | 31 | 31 | - | 0 |
 | SAVE | 77 | 77 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 22 | 22 | - | 0 |
+| PLAYER | 23 | 23 | - | 0 |
 
 ## review
 | id | st |
@@ -70,6 +70,7 @@
 | T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |
 | T1075 | Increase the rating credit for productive defending | ARCH MATCH PLAYER | T1072 | todo |
 | T1090 | Measure the position distribution of rated Ballon d'Or winners | ARCH PLAYER MATCH | T1075 | todo |
+| T1094 | Keep defensive Ballon d'Or winners exceptional | ARCH PLAYER | T1090 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
