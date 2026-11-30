@@ -191,14 +191,19 @@ function nextOwnFixtureCopySort(w: World) {
 
 describe('nextOwnFixture', () => {
   it('returns the same fixture object as the copy-filter-sort reading, ties and gaps included', () => {
-    let seed = 12345;
+    // mulberry32: a small deterministic generator with full-width mixing.
+    let state = 12345;
     const rnd = (n: number) => {
-      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
-      return seed % n;
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return Math.floor((((t ^ (t >>> 14)) >>> 0) / 4294967296) * n);
     };
     const clubs = ['own', 'a', 'b', 'c'];
     const kinds: Fixture['kind'][] = ['league', 'cup', 'europe', 'playoff'];
     let seen = 0;
+    let ties = 0;
+    let cupWins = 0;
     for (let trial = 0; trial < 300; trial++) {
       let n = 0;
       const make = (): Fixture => {
@@ -237,8 +242,105 @@ describe('nextOwnFixture', () => {
       }
       const expected = nextOwnFixtureCopySort(w);
       expect(nextOwnFixture(w)).toBe(expected);
-      if (expected) seen++;
+      if (expected) {
+        seen++;
+        const mine = [
+          ...w.fixtures,
+          ...w.europe.flatMap((t) => t.fixtures),
+          ...(w.cups || []).flatMap((c) => c.fixtures),
+        ].filter(
+          (f) =>
+            !f.score &&
+            f.year === w.year &&
+            f.round <= SEASON_ROUNDS &&
+            (f.home === 'own' || f.away === 'own'),
+        );
+        if (mine.filter((f) => fixtureDay(f) === fixtureDay(expected)).length > 1) ties++;
+        if ((w.cups || []).some((c) => c.fixtures.includes(expected))) cupWins++;
+      }
     }
+    // the generated worlds must really contain same-day ties and cup winners
     expect(seen).toBeGreaterThan(100);
+    expect(ties).toBeGreaterThan(20);
+    expect(cupWins).toBeGreaterThan(10);
+  });
+  describe('fixed cases', () => {
+    const fx = (id: string, round: number, kind: Fixture['kind'], home = 'own'): Fixture => ({
+      id,
+      year: 1951,
+      round,
+      kind,
+      home,
+      away: home === 'own' ? 'a' : 'own',
+      country: 'ENG',
+      groupKey: 'g',
+    });
+    const build = (fixtures: Fixture[], europe: Fixture[][] = [], cups?: Fixture[][]): World =>
+      ({
+        year: 1951,
+        playerClub: 'own',
+        fixtures,
+        europe: europe.map((f) => ({ fixtures: f })),
+        cups: cups?.map((f) => ({ fixtures: f })),
+      }) as unknown as World;
+    /** Every eligible fixture on the earliest day, to prove the case is a real tie. */
+    const tied = (w: World) => {
+      const all = [
+        ...w.fixtures,
+        ...w.europe.flatMap((t) => t.fixtures),
+        ...(w.cups || []).flatMap((c) => c.fixtures),
+      ].filter((f) => !f.score && f.year === w.year && f.round <= SEASON_ROUNDS);
+      const first = Math.min(...all.map(fixtureDay));
+      return all.filter((f) => fixtureDay(f) === first).length;
+    };
+
+    it('breaks a same-day tie by id whatever the list order, within and across collections', () => {
+      const late = fx('b', 3, 'league');
+      const early = fx('a', 3, 'league');
+      const w1 = build([late, early]);
+      expect(tied(w1)).toBe(2);
+      expect(nextOwnFixture(w1)).toBe(early);
+      expect(nextOwnFixture(w1)).toBe(nextOwnFixtureCopySort(w1));
+
+      // europe and cup ties share the midweek offset, so round 3 puts both on day 18.
+      const euro = fx('z-euro', 3, 'europe');
+      const cup = fx('c-cup', 3, 'cup');
+      const w2 = build([fx('m', 9, 'league')], [[euro]], [[cup]]);
+      expect(tied(w2)).toBe(2);
+      expect(nextOwnFixture(w2)).toBe(cup);
+      expect(nextOwnFixture(w2)).toBe(nextOwnFixtureCopySort(w2));
+
+      const w3 = build(
+        [fx('m', 9, 'league')],
+        [[fx('c-euro', 3, 'europe')]],
+        [[fx('z-cup', 3, 'cup')]],
+      );
+      expect(nextOwnFixture(w3)).toBe(w3.europe[0].fixtures[0]);
+      expect(nextOwnFixture(w3)).toBe(nextOwnFixtureCopySort(w3));
+    });
+
+    it('finds an eligible fixture that sits only in a cup collection, and the earliest one across cups', () => {
+      const onlyCup = fx('cup-1', 5, 'cup');
+      const w1 = build(
+        [fx('done', 1, 'league')].map((f) => ({
+          ...f,
+          score: { home: 1, away: 0 } as Fixture['score'],
+        })),
+        [],
+        [[onlyCup]],
+      );
+      expect(nextOwnFixture(w1)).toBe(onlyCup);
+      expect(nextOwnFixture(w1)).toBe(nextOwnFixtureCopySort(w1));
+
+      // a cup tie on the midweek day before round 5 beats the round 5 league match
+      const w2 = build([fx('l', 5, 'league')], [], [[fx('c2', 5, 'cup')], [fx('c1', 4, 'cup')]]);
+      expect(nextOwnFixture(w2)).toBe(w2.cups![1].fixtures[0]);
+      expect(nextOwnFixture(w2)).toBe(nextOwnFixtureCopySort(w2));
+
+      const w3 = build([], [], [[fx('d', 6, 'cup')], [fx('c', 6, 'cup')]]);
+      expect(tied(w3)).toBe(2);
+      expect(nextOwnFixture(w3)).toBe(w3.cups![1].fixtures[0]);
+      expect(nextOwnFixture(w3)).toBe(nextOwnFixtureCopySort(w3));
+    });
   });
 });
