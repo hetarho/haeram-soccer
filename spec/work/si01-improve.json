@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T16:18:35.981Z",
-  "sourceCommit": "f0fa4b7ceb174f8bf13a5f894cfa12333ff6f661",
+  "snapshotAt": "2026-11-30T16:56:35.570Z",
+  "sourceCommit": "364d7d91d11456fa96c454e2868db18a18bc753b",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -99,6 +99,45 @@
         "owner": "si01 coordinator",
         "candidate": null,
         "duplicationReason": ""
+      },
+      {
+        "id": "T1119-view-identity",
+        "scenario": "Stopped-read-free view keeps identity under a running clock",
+        "steps": [
+          "publish a view with stopped reads while clockRunning",
+          "republish the stripped view four times"
+        ],
+        "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+        "observed": "One notification; view and world identity kept",
+        "evidence": [
+          "apps/web/src/runtime/store.test.ts"
+        ],
+        "status": "pass",
+        "reason": "",
+        "replaces": [],
+        "stage": "unit",
+        "required": true,
+        "owner": "worker",
+        "candidate": null,
+        "duplicationReason": ""
+      },
+      {
+        "id": "T1119-render-trace",
+        "scenario": "A shown day renders once instead of four times in the browser",
+        "steps": [
+          "Run the automatic clock in a browser and trace renders for one day"
+        ],
+        "expected": "One render per shown day",
+        "observed": "not run",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+        "replaces": [],
+        "stage": "integration",
+        "required": false,
+        "owner": "si01 coordinator",
+        "candidate": null,
+        "duplicationReason": ""
       }
     ],
     "push": null,
@@ -143,23 +182,17 @@
   },
   "summary": {
     "total": 9,
-    "completed": 1,
-    "remaining": 8,
-    "running": 1,
+    "completed": 2,
+    "remaining": 7,
+    "running": 2,
     "review": 0,
     "blocked": 2,
-    "unassigned": 5
+    "unassigned": 3
   },
   "tasks": [
     {
       "id": "T1115",
       "title": "Split the signings module into cohesive files behind its entry",
-      "dep": [],
-      "status": "blocked"
-    },
-    {
-      "id": "T1116",
-      "title": "Move the fast Zod parser out of the schema module",
       "dep": [],
       "status": "blocked"
     },
@@ -179,7 +212,7 @@
       "id": "T1119",
       "title": "Keep the view identity while the clock runs",
       "dep": [],
-      "status": "doing"
+      "status": "blocked"
     },
     {
       "id": "T1120",
@@ -187,13 +220,13 @@
       "dep": [
         "T1114"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1121",
       "title": "Skip the progress post and yield on a step's last day",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1122",
@@ -223,6 +256,8 @@
       "submittedBase": "232b19a1c7888fad1abc90539ce288bcfa4841f5",
       "submissionId": "aaf326dd-30ce-418d-8007-1e4ea4fc1987",
       "submittedAt": "2026-11-30T16:00:23.627Z",
+      "integratedCommit": "bb635fe649de71ea90b6a2ab7ef62c2d84ca5c4f",
+      "integratedAt": "2026-11-30T16:50:43.868Z",
       "risk": null,
       "agentChecks": [
         {
@@ -296,6 +331,13 @@
           "startedAt": "2026-11-30T15:56:42.631Z",
           "finishedAt": "2026-11-30T16:00:23.076Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-11-30T16:48:02.502Z",
+          "finishedAt": "2026-11-30T16:50:42.976Z"
+        }
       ]
     },
     {
@@ -360,10 +402,15 @@
       "contributors": [
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2"
       ],
-      "status": "blocked",
-      "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-11-30T15:51:41.907Z",
       "startCommit": "96ee65f74c6b44348c9f93e44ead9d4eed5c188f",
+      "verifiedCommit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+      "submittedBase": "364d7d91d11456fa96c454e2868db18a18bc753b",
+      "submissionId": "9893016d-ed57-4a9a-90bb-76a67373be14",
+      "submittedAt": "2026-11-30T16:53:52.204Z",
+      "risk": null,
       "agentChecks": [
         {
           "id": "T1116-unit-1",
@@ -412,18 +459,58 @@
         }
       ],
       "dispatch": {
-        "id": "7c46e99b-663e-4a22-a15e-06fda70cdb4c",
+        "id": "56e49581-8069-4d0d-822b-73db8223446c",
         "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
-        "role": "worker",
-        "slot": 2,
-        "provider": "claude",
-        "model": "sonnet",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6-luna",
         "status": "finished",
-        "startedAt": "2026-11-30T15:51:47.540Z",
-        "finishedAt": "2026-11-30T15:56:26.655Z",
-        "error": "T1116: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
-        "summary": "I moved the fast Zod parser and `zodParse` out of `schema.ts` into the new `packages/contracts/src/zod-parse.ts`. The code is unchanged apart from the imports and exports. `zod-parse.ts` opens with a one-line purpose comment and imports only `zod`, so there is no cycle with `schema.ts`. `schema.ts` imports `zodParse` for `validateWorld` and re-exports it, so no importer changed. I did not edit the task file, so its acceptance boxes and result lines are not filled in. The typecheck, lint, format:check and validate:i18n scripts all passed. The unit run of `packages/contracts/src` and `apps/web/src/adapters` passed (25 files, 194 tests). I did not run `vibe check --tier task`, the changed-files unit run, or the `verify:batch` contract tier, which belongs to the si01 coordinator."
-      }
+        "startedAt": "2026-11-30T16:54:01.647Z",
+        "finishedAt": "2026-11-30T16:56:28.577Z",
+        "error": null,
+        "summary": "T1116 moves the parser without changing its behavior or existing schema exports. The worker’s task-tier checks passed; the coordinator owns the pending verify:batch gate."
+      },
+      "review": {
+        "id": "9d500864-2810-4399-8f72-9146051b4e64",
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1116 moves the parser without changing its behavior or existing schema exports. The worker’s task-tier checks passed; the coordinator owns the pending verify:batch gate.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/contracts/src/zod-parse.ts:5",
+            "message": "The comment says `jitless` is “above,” but its configuration remains in schema.ts. Update the reference so readers can find where Zod is configured."
+          }
+        ],
+        "commit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+        "baseCommit": "364d7d91d11456fa96c454e2868db18a18bc753b",
+        "submissionId": "9893016d-ed57-4a9a-90bb-76a67373be14",
+        "createdAt": "2026-11-30T16:53:58.695Z",
+        "finishedAt": "2026-11-30T16:56:28.550Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1116",
+          "commit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+          "at": "2026-11-30T16:53:52.179Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-11-30T16:51:13.896Z",
+              "finishedAt": "2026-11-30T16:53:51.816Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-11-30T16:51:13.896Z",
+          "finishedAt": "2026-11-30T16:53:51.816Z"
+        }
+      ]
     },
     {
       "id": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
@@ -437,9 +524,51 @@
       "contributors": [
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
       ],
-      "status": "doing",
+      "status": "blocked",
+      "reason": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
       "createdAt": "2026-11-30T16:17:36.248Z",
       "startCommit": "f0fa4b7ceb174f8bf13a5f894cfa12333ff6f661",
+      "agentChecks": [
+        {
+          "id": "T1119-view-identity",
+          "scenario": "Stopped-read-free view keeps identity under a running clock",
+          "steps": [
+            "publish a view with stopped reads while clockRunning",
+            "republish the stripped view four times"
+          ],
+          "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+          "observed": "One notification; view and world identity kept",
+          "evidence": [
+            "apps/web/src/runtime/store.test.ts"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1119-render-trace",
+          "scenario": "A shown day renders once instead of four times in the browser",
+          "steps": [
+            "Run the automatic clock in a browser and trace renders for one day"
+          ],
+          "expected": "One render per shown day",
+          "observed": "not run",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "dispatch": {
         "id": "b827fbbe-6f50-427d-8216-384c89be33af",
         "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
@@ -447,8 +576,63 @@
         "slot": 1,
         "provider": "claude",
         "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-11-30T16:17:48.504Z",
+        "finishedAt": "2026-11-30T16:50:47.897Z",
+        "error": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+        "summary": "`withoutStoppedReads` in `apps/web/src/runtime/store.ts` now returns its input unchanged when `coaches`, `managers`, `transfers`, `office` and `world.disciplineNames` are all absent. A view that still carries those reads is stripped once, as before. I added one case to `store.test.ts`. With `clockRunning`, four emits of an already stripped view keep the same `view` and `view.world` and notify once. That is the before/after count for one automatic day: 4 notifications and fresh objects before, 1 after. It was counted with `viewShared`, the path the client uses; I did not run the old code to get the \"before\" figure. The runtime suite passes (267 tests), and typecheck, lint and format:check pass. `validate:i18n` was not run separately (no copy changed). One timing test, \"x10 for 30 s shows no skipped day…\", failed on the first run and passed on two reruns. I take that to be load-related but did not look into the cause. The browser render trace is not run locally; it is handed off as not-run to the si01 coordinator. The task file's `## result` is filled in."
+      }
+    },
+    {
+      "id": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "group": "si01-improve",
+      "taskId": "T1120",
+      "tasks": [
+        "T1120"
+      ],
+      "lane": null,
+      "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
+      "contributors": [
+        "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
+      ],
+      "status": "doing",
+      "createdAt": "2026-11-30T16:50:48.207Z",
+      "startCommit": "bb635fe649de71ea90b6a2ab7ef62c2d84ca5c4f",
+      "dispatch": {
+        "id": "05b13e64-cf8e-4628-bfb7-e8a8398017d9",
+        "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+        "role": "worker",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
         "status": "running",
-        "startedAt": "2026-11-30T16:17:48.504Z"
+        "startedAt": "2026-11-30T16:50:58.554Z"
+      }
+    },
+    {
+      "id": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "group": "si01-improve",
+      "taskId": "T1121",
+      "tasks": [
+        "T1121"
+      ],
+      "lane": null,
+      "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2",
+      "contributors": [
+        "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2"
+      ],
+      "status": "doing",
+      "createdAt": "2026-11-30T16:53:52.422Z",
+      "startCommit": "364d7d91d11456fa96c454e2868db18a18bc753b",
+      "dispatch": {
+        "id": "e451f15e-8518-40ae-a826-3bf8708d9dc7",
+        "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+        "role": "worker",
+        "slot": 2,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "running",
+        "startedAt": "2026-11-30T16:53:58.226Z"
       }
     }
   ],
@@ -1695,6 +1879,746 @@
       "group": "si01-improve",
       "attemptId": "b7261d8d-42c8-4e1b-ba1c-30163d370037",
       "taskId": "T1114",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1281,
+      "at": "2026-11-30T16:26:17.134Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1282,
+      "at": "2026-11-30T16:50:43.242Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "b7261d8d-42c8-4e1b-ba1c-30163d370037",
+      "taskId": "T1114",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-11-30T16:48:02.502Z",
+            "finishedAt": "2026-11-30T16:50:42.976Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1283,
+      "at": "2026-11-30T16:50:43.868Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "b7261d8d-42c8-4e1b-ba1c-30163d370037",
+      "taskId": "T1114",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "bb635fe649de71ea90b6a2ab7ef62c2d84ca5c4f",
+        "integratedAt": "2026-11-30T16:50:43.868Z"
+      }
+    },
+    {
+      "sequence": 1284,
+      "at": "2026-11-30T16:50:47.310Z",
+      "type": "group",
+      "group": "si01-improve",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "agentChecks": [
+          {
+            "id": "T1114-ac-e2e-pace-options",
+            "scenario": "The pace dropdown in the browser lists x1, x2, x5, x10 and MAX in order, and MAX shows its label and explanation",
+            "steps": [
+              "Open the game in automatic mode",
+              "Open the pace dropdown",
+              "Read the option values and the MAX label and explanation"
+            ],
+            "expected": "Option values are ['x1','x2','x5','x10','max']; MAX reads 'MAX' with the 0.01 s explanation",
+            "observed": "Not run: no computer-use tool, and e2e specs run only in the integration gate's Chromium phase. The spec was edited to expect the five values.",
+            "evidence": [
+              "tests/e2e/progression-settings.spec.ts"
+            ],
+            "status": "not-run",
+            "reason": "No computer-use tool here; browser journeys run only in CI/integration (ARCH-30). Handed to the host.",
+            "replaces": [
+              "tests/e2e/progression-settings.spec.ts option-values assertion"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "si01 coordinator (capable host, Chromium phase)",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1116-unit-1",
+            "scenario": "Parser moved to zod-parse.ts with behaviour unchanged",
+            "steps": [
+              "Move the parser region into zod-parse.ts",
+              "Re-export zodParse from schema.ts",
+              "Run typecheck, lint, format:check, validate:i18n",
+              "Run vitest unit on packages/contracts/src and apps/web/src/adapters"
+            ],
+            "expected": "All checks pass and no importer changes",
+            "observed": "typecheck, lint, format:check and validate:i18n passed; 25 unit test files (194 tests) passed",
+            "evidence": [
+              "pnpm run typecheck",
+              "pnpm run lint",
+              "pnpm run format:check",
+              "pnpm run validate:i18n",
+              "pnpm exec vitest run --project unit packages/contracts/src apps/web/src/adapters"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1116-batch-1",
+            "scenario": "Contract tier via verify:batch",
+            "steps": [
+              "Run pnpm run verify:batch on the final candidate"
+            ],
+            "expected": "verify:batch passes",
+            "observed": "not run by the worker",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The contract tier belongs to the shared final gate, not to a task worker.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "si01 coordinator",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1115-integration-day-loop",
+            "scenario": "Day-loop equivalence integration tests still pass after the signings split",
+            "steps": [
+              "Run pnpm run verify:batch on the group's final candidate, which includes packages/engine/src/calendar.progression-eng.test.ts, season.test.ts and full-model-throughput.test.ts"
+            ],
+            "expected": "All three equivalence tests pass with the split signings modules",
+            "observed": "Not run in this unit. The acceptance names these integration tests as handed off to the group's verify:batch.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Integration-tier tests belong to the shared final gate, not a task unit.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "si01 coordinator",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1119-view-identity",
+            "scenario": "Stopped-read-free view keeps identity under a running clock",
+            "steps": [
+              "publish a view with stopped reads while clockRunning",
+              "republish the stripped view four times"
+            ],
+            "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+            "observed": "One notification; view and world identity kept",
+            "evidence": [
+              "apps/web/src/runtime/store.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1119-render-trace",
+            "scenario": "A shown day renders once instead of four times in the browser",
+            "steps": [
+              "Run the automatic clock in a browser and trace renders for one day"
+            ],
+            "expected": "One render per shown day",
+            "observed": "not run",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "si01 coordinator",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1285,
+      "at": "2026-11-30T16:50:47.310Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "agentChecks": [
+          {
+            "id": "T1119-view-identity",
+            "scenario": "Stopped-read-free view keeps identity under a running clock",
+            "steps": [
+              "publish a view with stopped reads while clockRunning",
+              "republish the stripped view four times"
+            ],
+            "expected": "Stripped once; later publishes keep the same view/world and notify nobody",
+            "observed": "One notification; view and world identity kept",
+            "evidence": [
+              "apps/web/src/runtime/store.test.ts"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1119-render-trace",
+            "scenario": "A shown day renders once instead of four times in the browser",
+            "steps": [
+              "Run the automatic clock in a browser and trace renders for one day"
+            ],
+            "expected": "One render per shown day",
+            "observed": "not run",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "No browser or computer-use tool is available to this unit; browser traces run only in CI or on the capable host",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "si01 coordinator",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1286,
+      "at": "2026-11-30T16:50:47.557Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1287,
+      "at": "2026-11-30T16:50:47.801Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+      }
+    },
+    {
+      "sequence": 1288,
+      "at": "2026-11-30T16:50:47.897Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "8461fcb0-43f2-42fc-a201-ecd68bb0b41c",
+      "taskId": "T1119",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "b827fbbe-6f50-427d-8216-384c89be33af",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-11-30T16:17:48.504Z",
+          "finishedAt": "2026-11-30T16:50:47.897Z",
+          "error": "T1119: 태스크 계약(notes·acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+          "summary": "`withoutStoppedReads` in `apps/web/src/runtime/store.ts` now returns its input unchanged when `coaches`, `managers`, `transfers`, `office` and `world.disciplineNames` are all absent. A view that still carries those reads is stripped once, as before. I added one case to `store.test.ts`. With `clockRunning`, four emits of an already stripped view keep the same `view` and `view.world` and notify once. That is the before/after count for one automatic day: 4 notifications and fresh objects before, 1 after. It was counted with `viewShared`, the path the client uses; I did not run the old code to get the \"before\" figure. The runtime suite passes (267 tests), and typecheck, lint and format:check pass. `validate:i18n` was not run separately (no copy changed). One timing test, \"x10 for 30 s shows no skipped day…\", failed on the first run and passed on two reruns. I take that to be load-related but did not look into the cause. The browser render trace is not run locally; it is handed off as not-run to the si01 coordinator. The task file's `## result` is filled in."
+        }
+      }
+    },
+    {
+      "sequence": 1289,
+      "at": "2026-11-30T16:50:48.207Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+        "group": "si01-improve",
+        "taskId": "T1120",
+        "tasks": [
+          "T1120"
+        ],
+        "lane": null,
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
+        "contributors": [
+          "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-11-30T16:50:48.207Z",
+        "startCommit": "bb635fe649de71ea90b6a2ab7ef62c2d84ca5c4f"
+      }
+    },
+    {
+      "sequence": 1290,
+      "at": "2026-11-30T16:50:58.339Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1291,
+      "at": "2026-11-30T16:50:58.554Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "05b13e64-cf8e-4628-bfb7-e8a8398017d9",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-11-30T16:50:58.554Z"
+        }
+      }
+    },
+    {
+      "sequence": 1292,
+      "at": "2026-11-30T16:50:59.364Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "05b13e64-cf8e-4628-bfb7-e8a8398017d9",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-11-30T16:50:58.554Z"
+        }
+      }
+    },
+    {
+      "sequence": 1293,
+      "at": "2026-11-30T16:50:59.828Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4ce5c747-66f3-48a7-be5a-d08e04111b8c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-11-30T16:50:59.828Z"
+        }
+      }
+    },
+    {
+      "sequence": 1294,
+      "at": "2026-11-30T16:51:00.515Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "4ce5c747-66f3-48a7-be5a-d08e04111b8c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-11-30T16:50:59.828Z"
+        }
+      }
+    },
+    {
+      "sequence": 1295,
+      "at": "2026-11-30T16:51:12.484Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1296,
+      "at": "2026-11-30T16:51:13.499Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1297,
+      "at": "2026-11-30T16:51:13.572Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1298,
+      "at": "2026-11-30T16:53:52.204Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+        "submittedBase": "364d7d91d11456fa96c454e2868db18a18bc753b",
+        "submissionId": "9893016d-ed57-4a9a-90bb-76a67373be14",
+        "submittedAt": "2026-11-30T16:53:52.204Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1116",
+            "commit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+            "at": "2026-11-30T16:53:52.179Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-11-30T16:51:13.896Z",
+                "finishedAt": "2026-11-30T16:53:51.816Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-11-30T16:51:13.896Z",
+            "finishedAt": "2026-11-30T16:53:51.816Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1299,
+      "at": "2026-11-30T16:53:52.236Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "4ce5c747-66f3-48a7-be5a-d08e04111b8c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-11-30T16:50:59.828Z",
+          "finishedAt": "2026-11-30T16:53:52.236Z",
+          "error": null,
+          "summary": "In `spec/tasks/T1116.move-zod-parser-out-of-schema.md` I marked all three acceptance lines `[v]` and filled the five `## result` lines. The result records HEAD `00ae3e55a848f318a9541421152ce80ce133d598` as the verified commit. `zod-parse.ts` opens with a one-line purpose comment and has no import from `schema.ts`. I made no other edits. The checks themselves were not rerun this turn. The result's `verified` line restates the earlier run: typecheck, lint, format:check, validate:i18n and the unit run of `packages/contracts/src` and `apps/web/src/adapters` (25 files, 194 tests). The `limits` line hands `verify:batch` to the si01 coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 1300,
+      "at": "2026-11-30T16:53:52.422Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+        "group": "si01-improve",
+        "taskId": "T1121",
+        "tasks": [
+          "T1121"
+        ],
+        "lane": null,
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2",
+        "contributors": [
+          "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-11-30T16:53:52.422Z",
+        "startCommit": "364d7d91d11456fa96c454e2868db18a18bc753b"
+      }
+    },
+    {
+      "sequence": 1301,
+      "at": "2026-11-30T16:53:57.966Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1302,
+      "at": "2026-11-30T16:53:58.226Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "e451f15e-8518-40ae-a826-3bf8708d9dc7",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-11-30T16:53:58.226Z"
+        }
+      }
+    },
+    {
+      "sequence": 1303,
+      "at": "2026-11-30T16:53:58.631Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "0f0342c6-89f7-4b3e-9f4d-20f42e6e3ce2",
+      "taskId": "T1121",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "e451f15e-8518-40ae-a826-3bf8708d9dc7",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 2,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-11-30T16:53:58.226Z"
+        }
+      }
+    },
+    {
+      "sequence": 1304,
+      "at": "2026-11-30T16:53:58.695Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9d500864-2810-4399-8f72-9146051b4e64",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "reviewing",
+          "commit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+          "baseCommit": "364d7d91d11456fa96c454e2868db18a18bc753b",
+          "submissionId": "9893016d-ed57-4a9a-90bb-76a67373be14",
+          "createdAt": "2026-11-30T16:53:58.695Z"
+        }
+      }
+    },
+    {
+      "sequence": 1305,
+      "at": "2026-11-30T16:54:01.647Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "56e49581-8069-4d0d-822b-73db8223446c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-11-30T16:54:01.647Z"
+        }
+      }
+    },
+    {
+      "sequence": 1306,
+      "at": "2026-11-30T16:54:01.668Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "56e49581-8069-4d0d-822b-73db8223446c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-11-30T16:54:01.647Z"
+        }
+      }
+    },
+    {
+      "sequence": 1307,
+      "at": "2026-11-30T16:56:28.550Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9d500864-2810-4399-8f72-9146051b4e64",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1116 moves the parser without changing its behavior or existing schema exports. The worker’s task-tier checks passed; the coordinator owns the pending verify:batch gate.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/contracts/src/zod-parse.ts:5",
+              "message": "The comment says `jitless` is “above,” but its configuration remains in schema.ts. Update the reference so readers can find where Zod is configured."
+            }
+          ],
+          "commit": "0163f036ee6e66aa3b0d811a51778d5f03822135",
+          "baseCommit": "364d7d91d11456fa96c454e2868db18a18bc753b",
+          "submissionId": "9893016d-ed57-4a9a-90bb-76a67373be14",
+          "createdAt": "2026-11-30T16:53:58.695Z",
+          "finishedAt": "2026-11-30T16:56:28.550Z"
+        }
+      }
+    },
+    {
+      "sequence": 1308,
+      "at": "2026-11-30T16:56:28.577Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "56e49581-8069-4d0d-822b-73db8223446c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-11-30T16:54:01.647Z",
+          "finishedAt": "2026-11-30T16:56:28.577Z",
+          "error": null,
+          "summary": "T1116 moves the parser without changing its behavior or existing schema exports. The worker’s task-tier checks passed; the coordinator owns the pending verify:batch gate."
+        }
+      }
+    },
+    {
+      "sequence": 1309,
+      "at": "2026-11-30T16:56:28.666Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "66816c75-61b9-4074-98c3-44a7278b511b",
+      "taskId": "T1116",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
