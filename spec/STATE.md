@@ -65,7 +65,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1077 | Save automatic progression every 120 s | SAVE | - | todo |
 | T1078 | Store a never-clearing historic mark with every person | HIST SAVE ARCH | - | todo |
 | T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | todo |
 | T1079 | Delete people who leave football without the historic mark | ARCH HIST SAVE STAFF | T1092 T1093 | todo |
@@ -89,10 +88,10 @@
 
 ## next
 - gusta-implement-task T1087 T1109 T1110
-- gusta-implement-task T1077 T1078
+- gusta-implement-task T1078
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
-- gusta-implement-task T1076 T1077 T1078
+- gusta-implement-task T1076 T1078
 - ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Table refreshed from main run 46351352689 (longest shard 24.1 min, was 54.0); run 46354541062 passed all five in 14.4–19.6 min. club-identity-observation.spec.ts:80 failed once in 46351352689 (keeper colour 0 px at the whistle frame) and passed on the next run — watch it as a flake under test-level scheduling.
 - ti30 (261130, gusta-self-improve): review/test-time-261130 → T1099–T1101 landed (whistle-frame wait, presentation setup trims, locale render check 16.5 s → 4.1 s). Main run 46364409522 passed all five shards in 12.1–17.9 min (presentation-settings 9.5, mobile-match-presentation 9.8 worker-minutes); keep watching club-identity-observation.spec.ts:80. F3–F6, F8, F10 stay deferred and F5 parked for the owner.
 - sl30 (261130, owner request): T1102, T1103 and T1105 landed — the start address's slot screen opens no game database (WEB r235 WEB-62); a game opens from its slot's 이어하기. Pre-existing import/recovery edges found by the independent reviews are listed under limits in tasks/done/T1105. Making open-game itself faster is a separate perf follow-up (measured 261130 on hq-dev1 under load ~20–30: a 50-season career opens in ~6.7 s, a fresh 2000 takeover in ~12 s; validateWorld, rowsToWorld and saver.prime dominate).
