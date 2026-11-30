@@ -689,7 +689,8 @@ export const INFLUENCE_GROUPS: InfluenceGroup[] = [
           ),
         ],
         [
-          ...src('world', 'selectionValue', 'lineup', 'ownStarters'),
+          ...src('lineup', 'selectionValue', 'lineup'),
+          ...src('world', 'ownStarters'),
           ...src('player-state', 'slotOvr'),
         ],
         [
