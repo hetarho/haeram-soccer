@@ -2727,8 +2727,8 @@
       "branch": "gusta-session-start-sl30b-81c06d63",
       "head": "8034dab8720224d5112a64eb868d821a3970e20f",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T05:44:45.283Z",
+      "status": "ready",
+      "at": "2026-11-30T05:44:51.608Z",
       "agentChecks": [
         {
           "id": "T1103-slot-screen-no-open",
