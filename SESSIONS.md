@@ -263,6 +263,7 @@
 | T1080 | st30 | gusta-session-start-st30-f3d01c68 | c2655680fb16 | 2026-11-30T02:53Z |
 
 ## log
+- 261130 gusta-create-task ARCH start
 - 261130 gusta-update-ssot ARCH r55 to r56; ARCH-23 CI files and season run-ins; ARCH-30 CI invocation
 - 261130 gusta-update-ssot ARCH-23 ARCH-30 start
 - 261130 T1080 done
@@ -282,4 +283,3 @@
 - 261130 gusta-create-task T1068–T1074: 2–5 production paths per task, fresh bases, 9 decided entries. Task-tier checks took 165s with no affected unit tests. The existing global reference closure alone is 220,920 characters in the brief budget.
 - 261129 gusta-create-task MATCH PLAYER HIST SAVE WEB start
 - 261129 gusta-update-ssot MATCH@71 PLAYER@21 HIST@31 SAVE@77 WEB@233: settle ratings and use fully covered samples for the award
-- 261129 gusta-update-ssot MATCH PLAYER HIST SAVE WEB start
