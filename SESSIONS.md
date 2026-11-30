@@ -284,6 +284,7 @@
 - 261130 decided T1079: 삭제된 사람 ID 재생성 방지 → 시드·구단·자리로 다시 만들어지는 ID(대표 구단 생성 선수, :vacancy: 보충)는 삭제 대상에서 제외 (alt: 영구 묘비 ID 집합을 저장 | ID에 연도 성분 추가, 같은 사람이 매 시즌 새 사람이 됨). 이런 사람은 지금 우리 구단을 거쳐야만 사람 기록을 얻어 이미 표시되므로 저장 비용 없이 재등장을 막습니다. 연도 기반 ID(유스·콜업·창단·코치)는 이미 반복되지 않습니다.
 - 261130 suggest T1079: SAVE-32 HIST-23: after T1079 every retiree keeps his record until the close, so a retiree in coaching keeps his playing record (5,109 more records in the 1980 world, memory JSON +16%, later small saves +7 to +18% and open +22% on one loaded 3-run sample). isColdPlayerRecord keeps a record in memory while its person is; a retired record could go cold while its person is held, since no writer changes it. Also recordRetirementNews (news.ts) still guards only on a retired record, which every retiree now has until the close; guarding on isHistoric would make the HIST-23 rule local.
 - 261130 decided MATCH-43 PLAYER-27: 평점 상위 구간과 도움 산식을 어떻게 보정할까 → 경기 평점은 골 0.95·도움 0.55, 두 번째 골부터 0.40 추가와 상한 3.50을 적용하고, 6.8 초과분에 포지션별 0.40–0.75를 곱해 최대 0.80을 더합니다. 시상 도움 가중치는 3.25, 30도움 초과분은 건당 2점·상한 36으로 정하고 평점 만점은 8.7로 옮깁니다. 기준과 후보를 같은 시즌에서 한 번씩 측정해 기준 평균이 범위 안이면 0.10 이내로 유지하고 분포와 승자 구성을 확인합니다 (alt: 모든 출전의 기본 평점 인상 | 생산력 곡선 전체의 확대 | 포지션별 수상 보너스). 일반 출전과 보통 도움 기록의 변화 폭을 줄이고 기록적 시즌을 가려내기 위한 선택입니다.
+- 261130 decided T1115: 게이트 회복 범위 → 코치 풀은 은퇴 판정을 지난 새 후보를 건너뛰어 기존 정원을 채우고, 소방수는 계약 만료가 은퇴보다 빠른 실제 후보를 쓰며, 자동 저장은 살아 있는 타이머만 세고, 위임 매각은 자금이 있는 실제 구단의 매수 제안 두 건으로 고정합니다 (alt: 세 실패를 모두 시드나 예상값 변경으로 처리). 기존 은퇴·매각·저장 규칙과 합격 조건을 유지합니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
