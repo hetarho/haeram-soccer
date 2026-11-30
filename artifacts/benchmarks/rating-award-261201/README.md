@@ -49,8 +49,83 @@ shasum -a 256 .tmp/rating-award-261201.jsonl
 
 ## Independent review
 
-Pending: exact recipe commit and hashes must be reviewed independently before the full cohort run.
+Codex independently reviewed the exact recipe and README hashes shown below before execution and
+approved the cohort for partial calibration evidence. The README hash is the reviewed pre-run
+snapshot; this file now includes the resulting measurements. Reviewed `replay.mts` SHA-256:
+`cdbe16aaf6c925db7931c2d329953d3c44b7fc5fd84deb62762dc44712d11ec3`; reviewed README SHA-256:
+`9f82b9acdd0ae9f6c03b0927dbd5befbd7f7d3ea65486c58975d2df69183acd2`. Reviewed commit:
+`dd3bd4effacdb5171de36882861728e31c15b806`, tree:
+`062cfb156cbc90af7ed4a618a362c7296a3aff80`.
 
 ## Measurements
 
-Pending execution. No unseen cases are counted as passes.
+Run on Node `v26.8.1`, tsx `4.23.15`, macOS arm64; match model `scripted-aggregate-11`. The
+reviewed runner completed all 24/24 worlds with zero failures. Output JSONL SHA-256:
+`57abe96bbd337d91da067f47b34e514c07d9f1bea9803bb995e67e85a6889828`. It contains 12,159 positive-
+minute grades from 897,955 league minutes, on both sides. The result digest identifies this run;
+parallel worker completion order can change JSONL line order and digest.
+
+The reviewed runner's inline aggregate collapsed player IDs reused across seeds. The reproducible
+postprocessor `summarize.mts` groups by seed and player ID; its corrected counts are 442 player-seasons
+and 274 starter seasons. Its SHA-256 is `4e8ed390425e4acac5ff9ada10959f8340e2b96efe14b4e444a3626f09cc8861`.
+These figures replace the raw runner's `uniquePlayers` and starter counts. The postprocessor was added
+after the heavy run and is not a hashed cohort input.
+
+| Measure | Observed | Target / note |
+| --- | ---: | --- |
+| Appearance-weighted mean | 6.355 | 6.6–6.9, miss |
+| Minute-weighted pooled mean | 6.421 | diagnostic |
+| Starter median (1,350+ minutes, majority starts) | 6.440 | 6.6–7.1, miss |
+| Starter middle half | 6.208–6.672 | middle 50% of 274 player-seasons |
+| Top-flight maximum, across 24 worlds | 6.543–7.912 | around 7.7–8.3; several cases miss |
+| DF maximum, 1,350+ league minutes | 6.518–7.175 | around 7.5–7.9, miss |
+| GK maximum, 1,350+ league minutes | 6.197–7.252 | around 7.5–7.9, miss |
+| Candidate podium ratings in 7.5–8.3 band | 44/72 (61.1%) | 28 below 7.5, none above 8.3 |
+
+Candidate award share results over 24 seasons: FW/MF/DF/GK winners `18/5/1/0`; podium places
+`56/13/3/0`. The 0.25 production-share variant on the same current match records elected
+`17/5/2/0`, with podium places `56/12/4/0`. T1090's retained MATCH@72 / PLAYER@23 result was
+`18/5/1/0`; its retained output does not contain match-by-match grades, so no paired rating delta
+is available. Of 28 candidate podiums below 7.5, positions were ST 11, RW 7, RM 3, LW/CM/LM 2 each
+and CB 1; no podium exceeded 8.3.
+
+Each world's pooled mean, maximum rated league mean, and DF/GK maximum at 1,350 rated league minutes:
+
+| Seed | Mean | Top-flight max | DF max | GK max |
+| --- | ---: | ---: | ---: | ---: |
+| 1962-1 | 6.435 | 6.863 | 6.518 | 6.395 |
+| 1962-2 | 6.568 | 7.282 | 6.598 | 6.844 |
+| 1962-3 | 6.363 | 6.897 | 6.573 | 6.853 |
+| 1962-4 | 6.352 | 6.705 | 6.705 | 6.485 |
+| 1962-5 | 6.400 | 7.169 | 7.169 | 6.271 |
+| 1962-6 | 6.252 | 6.831 | 6.831 | 6.445 |
+| 1962-7 | 6.456 | 7.017 | 7.017 | 6.617 |
+| 1962-8 | 6.807 | 7.912 | 6.679 | 6.385 |
+| 1988-1 | 6.348 | 6.636 | 6.636 | 6.300 |
+| 1988-2 | 6.463 | 6.990 | 6.757 | 6.197 |
+| 1988-3 | 6.170 | 6.543 | 6.543 | 6.439 |
+| 1988-4 | 6.485 | 7.019 | 7.019 | 6.495 |
+| 1988-5 | 6.405 | 7.577 | 6.557 | 6.734 |
+| 1988-6 | 6.401 | 7.054 | 7.054 | 6.756 |
+| 1988-7 | 6.358 | 6.900 | 6.900 | 6.860 |
+| 1988-8 | 6.466 | 7.162 | 6.914 | 6.369 |
+| 2024-1 | 6.308 | 6.797 | 6.797 | 6.532 |
+| 2024-2 | 6.597 | 7.252 | 6.744 | 7.252 |
+| 2024-3 | 6.377 | 7.163 | 7.163 | 6.789 |
+| 2024-4 | 6.440 | 6.877 | 6.877 | 6.737 |
+| 2024-5 | 6.304 | 7.175 | 7.175 | 6.969 |
+| 2024-6 | 6.329 | 6.705 | 6.705 | 6.660 |
+| 2024-7 | 6.325 | 6.945 | 6.709 | 6.945 |
+| 2024-8 | 6.695 | 7.273 | 7.051 | 6.971 |
+
+The 2024/25 real-league leaders provide individual examples only, not a pooled-mean target: Salah
+7.78, Kimmich 7.91 and Zaccagni 7.34 ([Sofascore's published list](https://www.sofascore.com/news/sofascore-player-of-the-season-2024-25-full-list-of-winners)).
+The eight 2024 cohort's highest game FW mean was 7.273; DF maxima were 6.705–7.175 and GK maxima
+6.532–7.252. The earlier T1075 two-seed controls (FW 7.289/7.456, DF 7.225/7.254) are different
+seeds and remain context, not a paired comparison.
+
+Recommendation: retain the current coefficients provisionally and do not retune in this task. The
+measured means and starter/podium bands miss their stated ranges, while the required matched
+MATCH@72 / PLAYER@23 rating baseline and actual slot-line minutes are absent. Route both gaps to the
+host before release; any coefficient change needs SSOT planning. This is partial calibration evidence,
+not a full combined release recommendation.
