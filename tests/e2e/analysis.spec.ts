@@ -3,6 +3,7 @@ import { clubhouseDate, openClubRecords, openLeague } from './competition-naviga
 import { closeMatchDetails, openMatchDetails, STAGING_TIMEOUT_MS, watchNext } from './watch';
 import { delegateSales } from './events';
 import { finishSeason } from './season-progression';
+import { lateSeasonWorld, openLateSeason } from './late-season';
 import { openCurrentClubSeason, openSeasonReview, showRecordTabs } from './record-navigation';
 import { chooseOption, selectOptions } from './select';
 import { expect, test } from '@playwright/test';
@@ -95,9 +96,15 @@ test('downloads scoped analysis CSVs and disables empty competition samples on m
 });
 
 test('reproduces earned season records after reload on mobile', async ({ page }) => {
-  await page.goto('/');
-  const club = await startCareer(page, { seed: 'record-book-cycle' });
-  await delegateSales(page);
+  // The season before its last own league match is lived in Node (→ARCH-23); a cold world cache
+  // builds it first, so the journey keeps the slow budget.
+  test.slow();
+  // The English top flight's strongest club the oil fortune's list opens on, as the start flow
+  // takes it over on this seed.
+  const club = await openLateSeason(
+    page,
+    lateSeasonWorld({ seed: 'record-book-cycle', year: 1930, club: 'ENG:0:0:8' }),
+  );
   await finishSeason(page);
   await expect(page.getByTestId('calendar')).toHaveAttribute('data-season', '1931');
   await expect(page.getByTestId('game-round')).toHaveText('0');

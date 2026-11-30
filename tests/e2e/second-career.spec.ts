@@ -297,11 +297,12 @@ test('playing retirement retains the unexpired coach job at the real season clos
   // where 180 s ran out while the page was still loading (WebKit, run 43278670820).
   test.setTimeout(420_000);
   const { retiringCombinedCareer, exportedCareer } = await import('./career-fixtures');
-  const { importResponsibilityCareer } = await import('./responsibility-fixtures');
+  const { openLateSeason } = await import('./late-season');
   const { finishSeason } = await import('./season-progression');
   // Synthetic announced candidate; the following seasons and retirement use real lifecycle code.
+  // The career already stands 45 rounds into its third season, so only its close is played here.
   const { w, player, proposal } = retiringCombinedCareer();
-  await importResponsibilityCareer(page, w);
+  await openLateSeason(page, w);
   await finishSeason(page);
   const after = await exportedCareer(page);
   expect(after.players.find((p) => p.id === player.id)?.status).toBe('retired');

@@ -1,25 +1,26 @@
 import { openClubRecords } from './competition-navigation';
 import { chooseOption } from './select';
 import { finishSeason } from './season-progression';
+import { lateSeasonWorld, openLateSeason } from './late-season';
 import { managerHistoryList, openCurrentClubSeason } from './record-navigation';
 import { expect, test, type Page } from '@playwright/test';
 import { horizontalOverflow, settle } from './layout';
 import { startCareer } from './start';
 
 /**
- * Takes a club over and closes its first season, which leaves one archived season to read.
- * Returns the club's name.
+ * Opens a 1930 takeover of `club` on `seed` shortly before its last own league match, lived in
+ * Node (→ARCH-23), and closes that first season through the UI, which leaves one archived season to
+ * read. Returns the club's name.
  */
-async function closeFirstSeason(page: Page, seed: string) {
-  await page.goto('/');
-  const club = await startCareer(page, { seed });
+async function closeFirstSeason(page: Page, seed: string, club: string) {
+  const name = await openLateSeason(page, lateSeasonWorld({ seed, year: 1930, club }));
   await finishSeason(page);
   await expect(page.getByTestId('calendar')).toHaveAttribute('data-season', '1931');
   await expect(page.getByTestId('game-round')).toHaveText('0');
   await page.keyboard.press('Escape');
   // The tab bar (or the desktop sidebar) reaches every tab; the HUD menu lists only the rest.
   await openClubRecords(page);
-  return club;
+  return name;
 }
 
 for (const [label, viewport] of [['390x844', { width: 390, height: 844 }]] as const)
@@ -79,9 +80,11 @@ for (const [label, viewport] of [['390x844', { width: 390, height: 844 }]] as co
     test('reads the records room in seven tabs with Elo context, chart bubbles and player sheets', async ({
       page,
     }) => {
-      // A whole season is played first; slow CI browsers need the longer budget.
+      // The season's final stretch is played first, after a cold world cache builds the season
+      // before it; slow CI browsers need the longer budget.
       test.slow();
-      const club = await closeFirstSeason(page, 'records-room-journey');
+      // The English top flight's strongest club the oil fortune's list opens on for this seed.
+      const club = await closeFirstSeason(page, 'records-room-journey', 'ENG:0:0:15');
       const tabs = page.getByRole('tablist', { name: '기록실 보기' });
       const tab = (name: string) => tabs.getByRole('tab', { name, exact: true });
       await expect(tabs.getByRole('tab')).toHaveText([

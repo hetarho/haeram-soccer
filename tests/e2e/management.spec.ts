@@ -6,6 +6,7 @@ import { openClubhouse, openClubRecords, openLeague } from './competition-naviga
 import { openArea } from './office';
 import { marketCandidate, marketInfo, closeMarketPanel } from './market';
 import { finishSeason, advanceOneRound } from './season-progression';
+import { lateSeasonWorld, openLateSeason } from './late-season';
 import { openCurrentClubSeason, openSeasonReview } from './record-navigation';
 import { chooseOption } from './select';
 import { test, expect } from '@playwright/test';
@@ -18,7 +19,7 @@ import { horizontalOverflow } from './layout';
 import { openSaveMenu } from './save-menu';
 import { leaveOffice, openOfficeArea } from './office';
 import { matchDetails } from './watch';
-import { fundClub, startCareer } from './start';
+import { startCareer } from './start';
 test('operates a club, reads a season and exports/imports the actual save', async ({ page }) => {
   // Simulates a full season with staff, academy and market days; slow CI browsers need longer.
   test.slow();
@@ -174,15 +175,20 @@ test('operates a club, reads a season and exports/imports the actual save', asyn
 test('browses every historical regional group and resets filters on country changes', async ({
   page,
 }) => {
-  await page.goto('/');
-  // An Italian club, so the season's own league is Italy's; supplement its opening cash for
-  // the full-season browsing journey (→ECON-24, OWNER-9).
-  await startCareer(page, {
-    seed: 'historical-regional-groups',
-    country: 'ITA',
-    division: 0,
-  });
-  await fundClub(page);
+  // The season before its last own league match is lived in Node (→ARCH-23); a cold world cache
+  // builds it first, so the journey keeps the slow budget.
+  test.slow();
+  // An Italian top-flight club, so the season's own league is Italy's. The career kit's opening
+  // cash, years of fixed costs, carries it through the season without distress (→ECON-24).
+  await openLateSeason(
+    page,
+    lateSeasonWorld({
+      seed: 'historical-regional-groups',
+      year: 1930,
+      country: 'ITA',
+      club: 'ITA:0:0:8',
+    }),
+  );
   await finishSeason(page);
   await expect(page.getByTestId('calendar')).toHaveAttribute('data-season', '1931');
   await expect(page.getByTestId('game-round')).toHaveText('0');

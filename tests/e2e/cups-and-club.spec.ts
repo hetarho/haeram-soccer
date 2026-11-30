@@ -3,6 +3,7 @@ import { message } from '../../packages/contracts/src/messages';
 import { openPersonnel } from './personnel-navigation';
 import { openClubRecords, openCups, openLeague } from './competition-navigation';
 import { finishSeason } from './season-progression';
+import { lateSeasonWorld, openLateSeason } from './late-season';
 import { test, expect } from '@playwright/test';
 import { chooseLevel, closeOutcome, setResponsibility } from './events';
 import { chooseOption } from './select';
@@ -252,9 +253,14 @@ test.describe('cups, transfer stance, coaching and club trends at 390x844', () =
   test('replays a closed season of the cup: its bracket, our road, a report and the honours', async ({
     page,
   }) => {
-    // Plays a whole season; slow CI browsers need longer.
+    // The season before its last own league match is lived in Node (→ARCH-23); a cold world cache
+    // builds it first, and slow CI browsers need longer.
     test.slow();
-    await found(page, 'cup-history-journey', FIRST_ROUND);
+    // The strongest third-division club, which enters the cup in its first round (FIRST_ROUND).
+    await openLateSeason(
+      page,
+      lateSeasonWorld({ seed: 'cup-history-journey', year: 1930, club: 'ENG:2:0:6' }),
+    );
     await finishSeason(page);
     await expect(page.getByTestId('calendar')).toHaveAttribute('data-season', '1931');
     await expect(page.getByTestId('game-round')).toHaveText('0');
