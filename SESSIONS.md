@@ -301,6 +301,7 @@
 - 261130 decided review/progression-speed-261201 T1127: si01 round 2: nextOwnFixture single pass approved as result-identical (147/147 same objects, A/B ratios 0.885–0.985); publish stringify floor and club identity cut left to game-runtime-speed F9 owner decision (alt: compare content instead of stringify, measured no gain)
 - 261130 decided review/agent-read-cost-261201 T1128: si01 round 2: world validation split out of schema.ts approved now; the waiting mn30 and br03 branches touch only personCareer (line 981) there (alt: wait for them to land)
 - 261130 decided WEB-62: 슬롯 불러오기가 실패한 화면의 다시 시도는 어떻게 동작할까요 → 현재대로 페이지를 다시 로드해 슬롯 목록으로 돌아갑니다 (alt: 현재 문서에서 슬롯 목록으로 전환). 기존 복구 동작을 유지한 채 삭제 경로만 바꿀 수 있습니다.
+- 261130 decided WEB-62: 재로딩 없는 삭제와 저장 회귀의 검증 범위를 어떻게 나눌까요 → 고정 후보에서 호스트가 삭제 뒤 화면 흐름을 확인하고, 기존 recovery 브라우저 검사는 페이지를 떠날 때 삭제된 슬롯이 되살아나지 않는 검사로 좁힙니다 (alt: 브라우저 검증을 모두 호스트에 위임). T117의 저장 회귀를 CI가 감시하면서 화면 흐름의 중복 검증을 없앱니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
