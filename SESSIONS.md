@@ -255,6 +255,7 @@
 - 261130 decided PLAYER-27 T1094: T1090 동일 24시즌 비교에 따라 골·도움의 한계효용 공식은 전부 반영하고 평균 평점은 최대 240점을 더한다. 초기 가중치의 수비수 우승 2회에서 채택안은 1회로 줄었으며, 공격수 18회, 미드필더 5회, 골키퍼 0회다. 평점 240점 상한은 예외적으로 뛰어난 수비수나 골키퍼의 수상 가능성을 유지한다.
 
 ## log
+- 261130 plan o30 published to main (1a8cefc14) after rebase; T1093 base PLAYER@23; line refs refreshed
 - 261130 T1094 done
 - 261130 T1090 done
 - 261130 T1074 done
@@ -274,4 +275,3 @@
 - 261124 fix client: one 120 s engine silence limit; season-close next-event and the settings command after it failed the worker on a busy 2-core runner (main 45417944693)
 - 261124 T1066 done
 - 261124 T1065 done
-- 261124 T1064 done
