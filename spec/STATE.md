@@ -21,7 +21,7 @@
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 73 | 73 | - | 0 |
+| MATCH | 74 | 74 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
@@ -89,6 +89,8 @@
 | T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
 | T1121 | Skip the progress post and yield on a step's last day | ARCH | - | todo |
 | T1122 | Share place-weight row sums across groups in one fit | ARCH | - | todo |
+| T1123 | Retune settled match ratings and check the award anchor | MATCH PLAYER HIST | T1113 | todo |
+| T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -114,3 +116,4 @@
 - sl30 (261130, owner request): T1102, T1103 and T1105 landed — the start address's slot screen opens no game database (WEB r235 WEB-62); a game opens from its slot's 이어하기. Pre-existing import/recovery edges found by the independent reviews are listed under limits in tasks/done/T1105. Making open-game itself faster is a separate perf follow-up (measured 261130 on hq-dev1 under load ~20–30: a 50-season career opens in ~6.7 s, a fresh 2000 takeover in ~12 s; validateWorld, rowsToWorld and saver.prime dominate).
 - gusta-implement-task T1111
 - si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); review/progression-speed-261201 F1/F2/F4 → T1119–T1121 (F3 bye-round helpers parked: ARCH-6); F5 fitPlaceWeights → T1122, F6 wasm kernel parked (owner)
+- gusta-implement-task T1123 T1124
