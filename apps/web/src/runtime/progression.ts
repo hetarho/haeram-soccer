@@ -25,14 +25,14 @@ import type { GameClient } from './client';
 import { gameStore } from './store';
 import { unfinishedPlayback, useMatchView } from './matchView';
 
-export type Pace = 'x1' | 'x2' | 'x5' | 'x10';
-/** Real milliseconds per game day: x1 is one day a second, x10 one day every 0.1 s. */
-export const PACE_MS: Record<Pace, number> = { x1: 1000, x2: 500, x5: 200, x10: 100 };
+export type Pace = 'x1' | 'x2' | 'x5' | 'x10' | 'max';
+/** Real milliseconds per game day: x1 is one day a second, x10 one day every 0.1 s, MAX every 0.01 s. */
+export const PACE_MS: Record<Pace, number> = { x1: 1000, x2: 500, x5: 200, x10: 100, max: 10 };
 /**
  * Days the engine may compute ahead of the shown date while the page is shown, so a slow match
  * day is absorbed by the fast days before it (→WEB-18).
  */
-export const RUN_AHEAD_DAYS: Record<Pace, number> = { x1: 3, x2: 3, x5: 5, x10: 7 };
+export const RUN_AHEAD_DAYS: Record<Pace, number> = { x1: 3, x2: 3, x5: 5, x10: 7, max: 7 };
 /** Preserve old ended careers without inventing an owner cause (→OWNER-16). */
 function endedReason(w: Pick<World, 'bankrupt' | 'ended'>) {
   return w.ended === 'owner'

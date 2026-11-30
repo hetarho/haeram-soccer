@@ -21,7 +21,7 @@ function quiet() {
   world.settings!.observations.windowOpen = false;
   return world;
 }
-const ONE_DAY_AT_A_TIME: Record<Pace, number> = { x1: 0, x2: 0, x5: 0, x10: 0 };
+const ONE_DAY_AT_A_TIME: Record<Pace, number> = { x1: 0, x2: 0, x5: 0, x10: 0, max: 0 };
 /**
  * Step times modelled on the 261027 measurement with the result-identical speed-ups (its trace
  * stays on perf/integrated): an ordinary day well inside x10's 0.1 s, a midweek tie day just over
@@ -484,6 +484,75 @@ describe('pace changes while days are held (WEB-18)', () => {
     // one x10 beat apart.
     const held = fake.shown.slice(shownBefore, shownBefore + RUN_AHEAD_DAYS.x1);
     expect(held.map((s) => s.at - changedAt)).toEqual([0, 100, 200]);
+    expect(consecutive(fake, 0)).toBe(true);
+  });
+});
+
+describe('the MAX pace (WEB-18)', () => {
+  it('shows every day in order, one per 10 ms, with at most seven days computed ahead', async () => {
+    const fake = worker(quiet(), () => 1);
+    const controller = clock(fake);
+    controller.setPace('max');
+    controller.start();
+    expect(RUN_AHEAD_DAYS.max).toBe(7);
+    expect(PACE_MS.max).toBe(10);
+    await vi.advanceTimersByTimeAsync(PACE_MS.max - 1);
+    expect(fake.head()).toBe(RUN_AHEAD_DAYS.max);
+    expect(fake.shown).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(consecutive(fake, 0)).toBe(true);
+    expect(fake.shown.length).toBeGreaterThan(90);
+    expect(fake.head() - fake.shown.at(-1)!.day).toBeLessThanOrEqual(RUN_AHEAD_DAYS.max);
+    expect(fake.shown.slice(1).every((s, i) => s.at - fake.shown[i].at === PACE_MS.max)).toBe(true);
+  });
+
+  it('waits for a late step and never skips a shown day', async () => {
+    const fake = worker(quiet(), (day) => (day % 7 === 0 ? 80 : 2));
+    const controller = clock(fake);
+    controller.setPace('max');
+    controller.start();
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(fake.shown.length).toBeGreaterThan(50);
+    expect(consecutive(fake, 0)).toBe(true);
+  });
+
+  it('MAX → x10 shows the held days at MAX, then new days at x10', async () => {
+    const fake = worker(quiet(), () => 1);
+    const controller = clock(fake);
+    controller.setPace('max');
+    controller.start();
+    await vi.advanceTimersByTimeAsync(PACE_MS.max * 3 + 5);
+    const heldDays = fake.held.length;
+    expect(heldDays).toBeGreaterThan(0);
+    expect(heldDays).toBeLessThanOrEqual(RUN_AHEAD_DAYS.max);
+    const shownBefore = fake.shown.length,
+      lastBefore = fake.shown.at(-1)!,
+      lastAt = lastBefore.at;
+    controller.setPace('x10');
+    await vi.advanceTimersByTimeAsync(PACE_MS.max * heldDays);
+    const held = fake.shown.slice(shownBefore, shownBefore + heldDays);
+    expect(held).toHaveLength(heldDays);
+    expect(held.map((s) => s.at - lastAt)).toEqual(
+      Array.from({ length: heldDays }, (_, i) => (i + 1) * PACE_MS.max),
+    );
+    expect(consecutive(fake, 0)).toBe(true);
+  });
+
+  it('x10 → MAX shows the held days at MAX', async () => {
+    const fake = worker(quiet(), () => 1);
+    const controller = clock(fake);
+    controller.setPace('x10');
+    controller.start();
+    await vi.advanceTimersByTimeAsync(350);
+    expect(fake.held).toHaveLength(RUN_AHEAD_DAYS.x10);
+    const shownBefore = fake.shown.length,
+      changedAt = Date.now();
+    controller.setPace('max');
+    await vi.advanceTimersByTimeAsync(PACE_MS.max * RUN_AHEAD_DAYS.x10);
+    const held = fake.shown.slice(shownBefore, shownBefore + RUN_AHEAD_DAYS.x10);
+    expect(held.map((s) => s.at - changedAt)).toEqual(
+      Array.from({ length: RUN_AHEAD_DAYS.x10 }, (_, i) => i * PACE_MS.max),
+    );
     expect(consecutive(fake, 0)).toBe(true);
   });
 });

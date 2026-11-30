@@ -4012,6 +4012,7 @@ export const sourceMessages = {
   'copy.ProgressControls.ed4b871fd5': '0.5초에 하루',
   'copy.ProgressControls.ac638f71f3': '0.2초에 하루',
   'copy.ProgressControls.cc7550306a': '0.1초에 하루',
+  'copy.ProgressControls.e158aeea46': '계산되는 만큼 빠르게, 최대 0.01초에 하루',
   'copy.ProgressControls.f7cd8bd5b1': '시즌 정보',
   'copy.ProgressControls.ada5a7be8d': '수동 진행',
   'copy.ProgressControls.dde292aa5d': '다음 이벤트{p0}',

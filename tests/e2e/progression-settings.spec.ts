@@ -63,7 +63,7 @@ test('mobile clock keeps actions in one row and advances at the dropdown pace', 
   );
   await expect(controls.getByRole('combobox', { name: '진행 모드', exact: true })).toHaveCount(0);
   const options = await selectOptions(pace);
-  expect(options.map((option) => option.value)).toEqual(['x1', 'x2', 'x5', 'x10']);
+  expect(options.map((option) => option.value)).toEqual(['x1', 'x2', 'x5', 'x10', 'max']);
   for (const [index, hint] of [
     '1초에 하루',
     '0.5초에 하루',

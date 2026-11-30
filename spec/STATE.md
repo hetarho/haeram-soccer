@@ -76,7 +76,6 @@
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
-| T1114 | Add the MAX automatic pace | WEB SAVE | - | todo |
 | T1115 | Split the signings module into cohesive files behind its entry | ARCH | - | todo |
 | T1116 | Move the fast Zod parser out of the schema module | ARCH | - | todo |
 | T1117 | Move squad spread and lineup selection out of the world module | ARCH | - | todo |
@@ -101,8 +100,10 @@
 | xf18-market | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T22:03:36.102Z | [history](work/xf18-market.json) |
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
+| si01-improve | 2 | 9 | 1 | 8 | 1 | 0 | 2 | 2026-11-30T16:18:35.981Z | [history](work/si01-improve.json) |
 
 ## next
+- inspect work board for remaining tasks
 - si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); review/progression-speed-261201 F1/F2/F4 → T1119–T1121 (F3 bye-round helpers parked: ARCH-6); F5 fitPlaceWeights → T1122, F6 wasm kernel parked (owner)
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
