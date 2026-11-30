@@ -1,0 +1,2269 @@
+{
+ "task": "T840",
+ "read": "c+d",
+ "all": {
+  "matches": 40,
+  "staged": 40,
+  "scriptFailures": 0,
+  "exactness": {
+   "exact": 0,
+   "performed": 0,
+   "recast": 0,
+   "validateScript": 0
+  },
+  "failingLimits": 237,
+  "invention": {
+   "links": 426.7,
+   "linkMetres": 4232.02,
+   "miscontrols": 20.68,
+   "connectiveRestarts": 13.3
+  },
+  "sequences": {
+   "possessionsPerTeam": 81.875,
+   "medianPasses": 4.625,
+   "possessionShotShare": 0.135,
+   "meanShotDistance": 18.552,
+   "shotsFrom30Share": 0.018,
+   "shotsPerTeam": 10.91
+  },
+  "fit": {
+   "fit.stretch": 0.118,
+   "fit.late": 21.65,
+   "fit.orphans": 8.85,
+   "fit.stagedSeconds": 5979.035,
+   "fit.clockRatio": 0.854
+  },
+  "clock": {
+   "stretches": 2146,
+   "outside": 1212,
+   "matchesOutside": 40,
+   "min": 0.012,
+   "median": 0.821,
+   "max": 3000
+  },
+  "place": {
+   "median": 12.5,
+   "far": 0.151,
+   "winnersFar": 0.242,
+   "target": {
+    "median": 13,
+    "far": 0.2,
+    "winnersFar": 0.25
+   }
+  },
+  "metrics": {
+   "duration": {
+    "limit": ">= 599.5",
+    "matches": 40,
+    "failing": 0,
+    "mean": 5979.035,
+    "worst": 6937.5,
+    "best": 5354.9
+   },
+   "kinematics.maxStep": {
+    "limit": "<= 11",
+    "matches": 40,
+    "failing": 0,
+    "mean": 10.617,
+    "worst": 10.89,
+    "best": 9.625
+   },
+   "kinematics.outside": {
+    "limit": "= 0",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "ball.maxSpeed": {
+    "limit": "= 0",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "ball.ownerDistance": {
+    "limit": ">= 0.99",
+    "matches": 40,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "events.reception": {
+    "limit": ">= 0.98",
+    "matches": 40,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "events.contest": {
+    "limit": ">= 0.95",
+    "matches": 40,
+    "failing": 35,
+    "mean": 0.914,
+    "worst": 0.965,
+    "best": 0.838
+   },
+   "events.recastRate": {
+    "limit": "<= 0.25",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "events.stretchRate": {
+    "limit": "<= 0.1",
+    "matches": 40,
+    "failing": 40,
+    "mean": 0.303,
+    "worst": 0.429,
+    "best": 0.131
+   },
+   "offside.consistency": {
+    "limit": "= 0",
+    "matches": 40,
+    "failing": 26,
+    "mean": 1.55,
+    "worst": 7,
+    "best": 0
+   },
+   "shape.swarm": {
+    "limit": "<= 0.02",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.007,
+    "worst": 0.017,
+    "best": 0.001
+   },
+   "shape.teamLength.H": {
+    "limit": "22..52",
+    "matches": 40,
+    "failing": 0,
+    "mean": 32.618,
+    "worst": 34.88,
+    "best": 31.11
+   },
+   "shape.teamLength.A": {
+    "limit": "22..52",
+    "matches": 40,
+    "failing": 0,
+    "mean": 32.464,
+    "worst": 35.87,
+    "best": 29.29
+   },
+   "shape.spacing": {
+    "limit": "<= 0.03",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.017,
+    "worst": 0.026,
+    "best": 0.012
+   },
+   "role.invertedFullBack.inside": {
+    "limit": ">= 8",
+    "matches": 16,
+    "failing": 1,
+    "mean": 10.568,
+    "worst": 12.272,
+    "best": 7.393
+   },
+   "role.invertedFullBack.pivot": {
+    "limit": "<= 8",
+    "matches": 16,
+    "failing": 0,
+    "mean": 3.692,
+    "worst": 4.588,
+    "best": 2.744
+   },
+   "role.falseNine.drop": {
+    "limit": ">= 5",
+    "matches": 16,
+    "failing": 1,
+    "mean": 8.573,
+    "worst": 18.818,
+    "best": 4.667
+   },
+   "script.backPassReason": {
+    "limit": "= 0",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "stage.pressVisible": {
+    "limit": ">= 0.9",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.998,
+    "worst": 1,
+    "best": 0.978
+   },
+   "score.consistent": {
+    "limit": "= score",
+    "matches": 40,
+    "failing": 0,
+    "mean": 2.3,
+    "worst": 6,
+    "best": 0
+   },
+   "events.shortKick": {
+    "limit": "<= 0.05",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.029,
+    "worst": 0.047,
+    "best": 0.013
+   },
+   "shape.huddle": {
+    "limit": "<= 0.6",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.272,
+    "worst": 0.562,
+    "best": 0.082
+   },
+   "shape.huddleLongest": {
+    "limit": "<= 4",
+    "matches": 40,
+    "failing": 31,
+    "mean": 5.842,
+    "worst": 11.3,
+    "best": 3.2
+   },
+   "motion.restarts": {
+    "limit": "<= 4",
+    "matches": 40,
+    "failing": 17,
+    "mean": 3.994,
+    "worst": 4.456,
+    "best": 3.711
+   },
+   "motion.startSync": {
+    "limit": "<= 0.2",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.095,
+    "worst": 0.167,
+    "best": 0.035
+   },
+   "motion.speedSync": {
+    "limit": "<= 0.3",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.231,
+    "worst": 0.296,
+    "best": 0.155
+   },
+   "turn.reverse": {
+    "limit": "<= 0.3",
+    "matches": 40,
+    "failing": 31,
+    "mean": 0.339,
+    "worst": 0.418,
+    "best": 0.251
+   },
+   "turn.run": {
+    "limit": "<= 0.4",
+    "matches": 40,
+    "failing": 0,
+    "mean": 0.222,
+    "worst": 0.316,
+    "best": 0.15
+   },
+   "turn.counterRun": {
+    "limit": ">= 0.5",
+    "matches": 40,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "mark.near": {
+    "limit": ">= 0.5",
+    "matches": 40,
+    "failing": 34,
+    "mean": 0.444,
+    "worst": 0.586,
+    "best": 0.352
+   },
+   "role.poacher.shoulder": {
+    "limit": "<= 3.5",
+    "matches": 28,
+    "failing": 21,
+    "mean": 3.91,
+    "worst": 5.09,
+    "best": 2.575
+   }
+  },
+  "seconds": 51.5
+ },
+ "tune": {
+  "matches": 20,
+  "staged": 20,
+  "scriptFailures": 0,
+  "exactness": {
+   "exact": 0,
+   "performed": 0,
+   "recast": 0,
+   "validateScript": 0
+  },
+  "failingLimits": 115,
+  "invention": {
+   "links": 439.3,
+   "linkMetres": 4316.85,
+   "miscontrols": 21.95,
+   "connectiveRestarts": 12.65
+  },
+  "sequences": {
+   "possessionsPerTeam": 83.075,
+   "medianPasses": 4.7,
+   "possessionShotShare": 0.138,
+   "meanShotDistance": 18.81,
+   "shotsFrom30Share": 0.015,
+   "shotsPerTeam": 11.45
+  },
+  "fit": {
+   "fit.stretch": 0.123,
+   "fit.late": 22.3,
+   "fit.orphans": 8.15,
+   "fit.stagedSeconds": 6032.91,
+   "fit.clockRatio": 0.864
+  },
+  "clock": {
+   "stretches": 1102,
+   "outside": 627,
+   "matchesOutside": 20,
+   "min": 0.023,
+   "median": 0.817,
+   "max": 3000
+  },
+  "place": {
+   "median": 12.5,
+   "far": 0.147,
+   "winnersFar": 0.238,
+   "target": {
+    "median": 13,
+    "far": 0.2,
+    "winnersFar": 0.25
+   }
+  },
+  "metrics": {
+   "duration": {
+    "limit": ">= 599.5",
+    "matches": 20,
+    "failing": 0,
+    "mean": 6032.91,
+    "worst": 6937.5,
+    "best": 5460.2
+   },
+   "kinematics.maxStep": {
+    "limit": "<= 11",
+    "matches": 20,
+    "failing": 0,
+    "mean": 10.697,
+    "worst": 10.89,
+    "best": 9.625
+   },
+   "kinematics.outside": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "ball.maxSpeed": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "ball.ownerDistance": {
+    "limit": ">= 0.99",
+    "matches": 20,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "events.reception": {
+    "limit": ">= 0.98",
+    "matches": 20,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "events.contest": {
+    "limit": ">= 0.95",
+    "matches": 20,
+    "failing": 18,
+    "mean": 0.913,
+    "worst": 0.965,
+    "best": 0.843
+   },
+   "events.recastRate": {
+    "limit": "<= 0.25",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "events.stretchRate": {
+    "limit": "<= 0.1",
+    "matches": 20,
+    "failing": 20,
+    "mean": 0.321,
+    "worst": 0.405,
+    "best": 0.221
+   },
+   "offside.consistency": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 13,
+    "mean": 1.55,
+    "worst": 7,
+    "best": 0
+   },
+   "shape.swarm": {
+    "limit": "<= 0.02",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.008,
+    "worst": 0.017,
+    "best": 0.001
+   },
+   "shape.teamLength.H": {
+    "limit": "22..52",
+    "matches": 20,
+    "failing": 0,
+    "mean": 32.435,
+    "worst": 34.43,
+    "best": 31.11
+   },
+   "shape.teamLength.A": {
+    "limit": "22..52",
+    "matches": 20,
+    "failing": 0,
+    "mean": 32.606,
+    "worst": 35.87,
+    "best": 29.95
+   },
+   "shape.spacing": {
+    "limit": "<= 0.03",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.017,
+    "worst": 0.021,
+    "best": 0.013
+   },
+   "role.invertedFullBack.inside": {
+    "limit": ">= 8",
+    "matches": 8,
+    "failing": 0,
+    "mean": 10.662,
+    "worst": 12.272,
+    "best": 9.336
+   },
+   "role.invertedFullBack.pivot": {
+    "limit": "<= 8",
+    "matches": 8,
+    "failing": 0,
+    "mean": 3.528,
+    "worst": 4.153,
+    "best": 2.744
+   },
+   "role.falseNine.drop": {
+    "limit": ">= 5",
+    "matches": 8,
+    "failing": 0,
+    "mean": 7.928,
+    "worst": 10.781,
+    "best": 5.903
+   },
+   "script.backPassReason": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "stage.pressVisible": {
+    "limit": ">= 0.9",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.998,
+    "worst": 1,
+    "best": 0.978
+   },
+   "score.consistent": {
+    "limit": "= score",
+    "matches": 20,
+    "failing": 0,
+    "mean": 2.55,
+    "worst": 6,
+    "best": 0
+   },
+   "events.shortKick": {
+    "limit": "<= 0.05",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.029,
+    "worst": 0.037,
+    "best": 0.015
+   },
+   "shape.huddle": {
+    "limit": "<= 0.6",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.258,
+    "worst": 0.436,
+    "best": 0.12
+   },
+   "shape.huddleLongest": {
+    "limit": "<= 4",
+    "matches": 20,
+    "failing": 15,
+    "mean": 5.71,
+    "worst": 11.3,
+    "best": 3.3
+   },
+   "motion.restarts": {
+    "limit": "<= 4",
+    "matches": 20,
+    "failing": 7,
+    "mean": 3.98,
+    "worst": 4.456,
+    "best": 3.721
+   },
+   "motion.startSync": {
+    "limit": "<= 0.2",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.095,
+    "worst": 0.149,
+    "best": 0.035
+   },
+   "motion.speedSync": {
+    "limit": "<= 0.3",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.228,
+    "worst": 0.296,
+    "best": 0.155
+   },
+   "turn.reverse": {
+    "limit": "<= 0.3",
+    "matches": 20,
+    "failing": 16,
+    "mean": 0.343,
+    "worst": 0.409,
+    "best": 0.269
+   },
+   "turn.run": {
+    "limit": "<= 0.4",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.22,
+    "worst": 0.3,
+    "best": 0.15
+   },
+   "turn.counterRun": {
+    "limit": ">= 0.5",
+    "matches": 20,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "mark.near": {
+    "limit": ">= 0.5",
+    "matches": 20,
+    "failing": 16,
+    "mean": 0.442,
+    "worst": 0.586,
+    "best": 0.352
+   },
+   "role.poacher.shoulder": {
+    "limit": "<= 3.5",
+    "matches": 14,
+    "failing": 10,
+    "mean": 3.921,
+    "worst": 5.09,
+    "best": 2.575
+   }
+  },
+  "seconds": 51.75
+ },
+ "held": {
+  "matches": 20,
+  "staged": 20,
+  "scriptFailures": 0,
+  "exactness": {
+   "exact": 0,
+   "performed": 0,
+   "recast": 0,
+   "validateScript": 0
+  },
+  "failingLimits": 122,
+  "invention": {
+   "links": 414.1,
+   "linkMetres": 4147.2,
+   "miscontrols": 19.4,
+   "connectiveRestarts": 13.95
+  },
+  "sequences": {
+   "possessionsPerTeam": 80.675,
+   "medianPasses": 4.55,
+   "possessionShotShare": 0.131,
+   "meanShotDistance": 18.268,
+   "shotsFrom30Share": 0.022,
+   "shotsPerTeam": 10.38
+  },
+  "fit": {
+   "fit.stretch": 0.112,
+   "fit.late": 21,
+   "fit.orphans": 9.55,
+   "fit.stagedSeconds": 5925.16,
+   "fit.clockRatio": 0.843
+  },
+  "clock": {
+   "stretches": 1044,
+   "outside": 585,
+   "matchesOutside": 20,
+   "min": 0.012,
+   "median": 0.845,
+   "max": 2400
+  },
+  "place": {
+   "median": 12.5,
+   "far": 0.154,
+   "winnersFar": 0.245,
+   "target": {
+    "median": 13,
+    "far": 0.2,
+    "winnersFar": 0.25
+   }
+  },
+  "metrics": {
+   "duration": {
+    "limit": ">= 599.5",
+    "matches": 20,
+    "failing": 0,
+    "mean": 5925.16,
+    "worst": 6552.5,
+    "best": 5354.9
+   },
+   "kinematics.maxStep": {
+    "limit": "<= 11",
+    "matches": 20,
+    "failing": 0,
+    "mean": 10.537,
+    "worst": 10.885,
+    "best": 9.794
+   },
+   "kinematics.outside": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "ball.maxSpeed": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "ball.ownerDistance": {
+    "limit": ">= 0.99",
+    "matches": 20,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "events.reception": {
+    "limit": ">= 0.98",
+    "matches": 20,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "events.contest": {
+    "limit": ">= 0.95",
+    "matches": 20,
+    "failing": 17,
+    "mean": 0.915,
+    "worst": 0.957,
+    "best": 0.838
+   },
+   "events.recastRate": {
+    "limit": "<= 0.25",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "events.stretchRate": {
+    "limit": "<= 0.1",
+    "matches": 20,
+    "failing": 20,
+    "mean": 0.285,
+    "worst": 0.429,
+    "best": 0.131
+   },
+   "offside.consistency": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 13,
+    "mean": 1.55,
+    "worst": 5,
+    "best": 0
+   },
+   "shape.swarm": {
+    "limit": "<= 0.02",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.007,
+    "worst": 0.016,
+    "best": 0.001
+   },
+   "shape.teamLength.H": {
+    "limit": "22..52",
+    "matches": 20,
+    "failing": 0,
+    "mean": 32.8,
+    "worst": 34.88,
+    "best": 31.23
+   },
+   "shape.teamLength.A": {
+    "limit": "22..52",
+    "matches": 20,
+    "failing": 0,
+    "mean": 32.321,
+    "worst": 35.37,
+    "best": 29.29
+   },
+   "shape.spacing": {
+    "limit": "<= 0.03",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.018,
+    "worst": 0.026,
+    "best": 0.012
+   },
+   "role.invertedFullBack.inside": {
+    "limit": ">= 8",
+    "matches": 8,
+    "failing": 1,
+    "mean": 10.475,
+    "worst": 12.002,
+    "best": 7.393
+   },
+   "role.invertedFullBack.pivot": {
+    "limit": "<= 8",
+    "matches": 8,
+    "failing": 0,
+    "mean": 3.855,
+    "worst": 4.588,
+    "best": 2.784
+   },
+   "role.falseNine.drop": {
+    "limit": ">= 5",
+    "matches": 8,
+    "failing": 1,
+    "mean": 9.219,
+    "worst": 18.818,
+    "best": 4.667
+   },
+   "script.backPassReason": {
+    "limit": "= 0",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0,
+    "worst": 0,
+    "best": 0
+   },
+   "stage.pressVisible": {
+    "limit": ">= 0.9",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.999,
+    "worst": 1,
+    "best": 0.988
+   },
+   "score.consistent": {
+    "limit": "= score",
+    "matches": 20,
+    "failing": 0,
+    "mean": 2.05,
+    "worst": 4,
+    "best": 1
+   },
+   "events.shortKick": {
+    "limit": "<= 0.05",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.029,
+    "worst": 0.047,
+    "best": 0.013
+   },
+   "shape.huddle": {
+    "limit": "<= 0.6",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.286,
+    "worst": 0.562,
+    "best": 0.082
+   },
+   "shape.huddleLongest": {
+    "limit": "<= 4",
+    "matches": 20,
+    "failing": 16,
+    "mean": 5.975,
+    "worst": 10.4,
+    "best": 3.2
+   },
+   "motion.restarts": {
+    "limit": "<= 4",
+    "matches": 20,
+    "failing": 10,
+    "mean": 4.009,
+    "worst": 4.293,
+    "best": 3.711
+   },
+   "motion.startSync": {
+    "limit": "<= 0.2",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.095,
+    "worst": 0.167,
+    "best": 0.045
+   },
+   "motion.speedSync": {
+    "limit": "<= 0.3",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.233,
+    "worst": 0.286,
+    "best": 0.172
+   },
+   "turn.reverse": {
+    "limit": "<= 0.3",
+    "matches": 20,
+    "failing": 15,
+    "mean": 0.336,
+    "worst": 0.418,
+    "best": 0.251
+   },
+   "turn.run": {
+    "limit": "<= 0.4",
+    "matches": 20,
+    "failing": 0,
+    "mean": 0.225,
+    "worst": 0.316,
+    "best": 0.15
+   },
+   "turn.counterRun": {
+    "limit": ">= 0.5",
+    "matches": 20,
+    "failing": 0,
+    "mean": 1,
+    "worst": 1,
+    "best": 1
+   },
+   "mark.near": {
+    "limit": ">= 0.5",
+    "matches": 20,
+    "failing": 18,
+    "mean": 0.446,
+    "worst": 0.581,
+    "best": 0.353
+   },
+   "role.poacher.shoulder": {
+    "limit": "<= 3.5",
+    "matches": 14,
+    "failing": 11,
+    "mean": 3.899,
+    "worst": 4.668,
+    "best": 3.235
+   }
+  },
+  "seconds": 51.25
+ },
+ "perMatch": [
+  {
+   "index": 0,
+   "year": 1975,
+   "pairing": "possession/possession",
+   "fixture": "1975:ENG:0:0:3:9",
+   "ownSide": 0,
+   "score": [
+    2,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.132,
+    17
+   ],
+   "clockOutside": 32,
+   "invention": {
+    "links": 426,
+    "linkMetres": 3863,
+    "miscontrols": 9,
+    "connectiveRestarts": 15
+   }
+  },
+  {
+   "index": 1,
+   "year": 1975,
+   "pairing": "possession/possession",
+   "fixture": "1975:ENG:0:0:1:8",
+   "ownSide": 1,
+   "score": [
+    0,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.stretchRate",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.118,
+    23
+   ],
+   "clockOutside": 19,
+   "invention": {
+    "links": 452,
+    "linkMetres": 4662,
+    "miscontrols": 8,
+    "connectiveRestarts": 10
+   }
+  },
+  {
+   "index": 2,
+   "year": 1975,
+   "pairing": "possession/press",
+   "fixture": "1975:ENG:0:0:2:9",
+   "ownSide": 0,
+   "score": [
+    2,
+    4
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.132,
+    31
+   ],
+   "clockOutside": 54,
+   "invention": {
+    "links": 447,
+    "linkMetres": 4445,
+    "miscontrols": 49,
+    "connectiveRestarts": 6
+   }
+  },
+  {
+   "index": 3,
+   "year": 1975,
+   "pairing": "possession/press",
+   "fixture": "1975:ENG:0:0:6:6",
+   "ownSide": 1,
+   "score": [
+    0,
+    3
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.103,
+    20
+   ],
+   "clockOutside": 29,
+   "invention": {
+    "links": 403,
+    "linkMetres": 3274,
+    "miscontrols": 24,
+    "connectiveRestarts": 12
+   }
+  },
+  {
+   "index": 4,
+   "year": 1975,
+   "pairing": "possession/counter",
+   "fixture": "1975:ENG:0:0:0:7",
+   "ownSide": 0,
+   "score": [
+    0,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.091,
+    14
+   ],
+   "clockOutside": 35,
+   "invention": {
+    "links": 449,
+    "linkMetres": 4074,
+    "miscontrols": 23,
+    "connectiveRestarts": 23
+   }
+  },
+  {
+   "index": 5,
+   "year": 1975,
+   "pairing": "possession/counter",
+   "fixture": "1975:ENG:0:0:8:4",
+   "ownSide": 1,
+   "score": [
+    0,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.invertedFullBack.inside",
+    "role.poacher.shoulder",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.117,
+    14
+   ],
+   "clockOutside": 27,
+   "invention": {
+    "links": 408,
+    "linkMetres": 3955,
+    "miscontrols": 14,
+    "connectiveRestarts": 7
+   }
+  },
+  {
+   "index": 6,
+   "year": 1975,
+   "pairing": "possession/balanced",
+   "fixture": "1975:ENG:0:0:11:1",
+   "ownSide": 0,
+   "score": [
+    0,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "motion.restarts",
+    "turn.reverse"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.134,
+    17
+   ],
+   "clockOutside": 13,
+   "invention": {
+    "links": 388,
+    "linkMetres": 3885,
+    "miscontrols": 20,
+    "connectiveRestarts": 13
+   }
+  },
+  {
+   "index": 7,
+   "year": 1975,
+   "pairing": "possession/balanced",
+   "fixture": "1975:ENG:0:0:15:3",
+   "ownSide": 1,
+   "score": [
+    3,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.174,
+    18
+   ],
+   "clockOutside": 43,
+   "invention": {
+    "links": 445,
+    "linkMetres": 4604,
+    "miscontrols": 6,
+    "connectiveRestarts": 17
+   }
+  },
+  {
+   "index": 8,
+   "year": 1975,
+   "pairing": "press/press",
+   "fixture": "1975:ENG:0:0:7:5",
+   "ownSide": 0,
+   "score": [
+    0,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.176,
+    32
+   ],
+   "clockOutside": 26,
+   "invention": {
+    "links": 403,
+    "linkMetres": 3544,
+    "miscontrols": 5,
+    "connectiveRestarts": 17
+   }
+  },
+  {
+   "index": 9,
+   "year": 1975,
+   "pairing": "press/press",
+   "fixture": "1975:ENG:0:0:4:8",
+   "ownSide": 1,
+   "score": [
+    2,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.147,
+    46
+   ],
+   "clockOutside": 41,
+   "invention": {
+    "links": 423,
+    "linkMetres": 4222,
+    "miscontrols": 12,
+    "connectiveRestarts": 15
+   }
+  },
+  {
+   "index": 10,
+   "year": 1975,
+   "pairing": "press/counter",
+   "fixture": "1975:ENG:0:0:14:2",
+   "ownSide": 0,
+   "score": [
+    2,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.145,
+    23
+   ],
+   "clockOutside": 35,
+   "invention": {
+    "links": 400,
+    "linkMetres": 3861,
+    "miscontrols": 29,
+    "connectiveRestarts": 17
+   }
+  },
+  {
+   "index": 11,
+   "year": 1975,
+   "pairing": "press/counter",
+   "fixture": "1975:ENG:0:0:21:9",
+   "ownSide": 1,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.093,
+    16
+   ],
+   "clockOutside": 24,
+   "invention": {
+    "links": 381,
+    "linkMetres": 3861,
+    "miscontrols": 26,
+    "connectiveRestarts": 19
+   }
+  },
+  {
+   "index": 12,
+   "year": 1975,
+   "pairing": "press/balanced",
+   "fixture": "1975:ENG:0:0:16:4",
+   "ownSide": 0,
+   "score": [
+    1,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.102,
+    26
+   ],
+   "clockOutside": 39,
+   "invention": {
+    "links": 403,
+    "linkMetres": 4231,
+    "miscontrols": 42,
+    "connectiveRestarts": 8
+   }
+  },
+  {
+   "index": 13,
+   "year": 1975,
+   "pairing": "press/balanced",
+   "fixture": "1975:ENG:0:0:26:5",
+   "ownSide": 1,
+   "score": [
+    2,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.112,
+    26
+   ],
+   "clockOutside": 26,
+   "invention": {
+    "links": 410,
+    "linkMetres": 3726,
+    "miscontrols": 33,
+    "connectiveRestarts": 10
+   }
+  },
+  {
+   "index": 14,
+   "year": 1975,
+   "pairing": "counter/counter",
+   "fixture": "1975:ENG:0:0:29:2",
+   "ownSide": 0,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.119,
+    17
+   ],
+   "clockOutside": 34,
+   "invention": {
+    "links": 425,
+    "linkMetres": 4375,
+    "miscontrols": 6,
+    "connectiveRestarts": 19
+   }
+  },
+  {
+   "index": 15,
+   "year": 1975,
+   "pairing": "counter/counter",
+   "fixture": "1975:ENG:0:0:10:2",
+   "ownSide": 1,
+   "score": [
+    0,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "turn.reverse"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.171,
+    19
+   ],
+   "clockOutside": 37,
+   "invention": {
+    "links": 453,
+    "linkMetres": 4091,
+    "miscontrols": 8,
+    "connectiveRestarts": 14
+   }
+  },
+  {
+   "index": 16,
+   "year": 1975,
+   "pairing": "counter/balanced",
+   "fixture": "1975:ENG:0:0:18:6",
+   "ownSide": 0,
+   "score": [
+    2,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.096,
+    16
+   ],
+   "clockOutside": 27,
+   "invention": {
+    "links": 396,
+    "linkMetres": 4237,
+    "miscontrols": 13,
+    "connectiveRestarts": 16
+   }
+  },
+  {
+   "index": 17,
+   "year": 1975,
+   "pairing": "counter/balanced",
+   "fixture": "1975:ENG:0:0:17:5",
+   "ownSide": 1,
+   "score": [
+    0,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.123,
+    23
+   ],
+   "clockOutside": 38,
+   "invention": {
+    "links": 373,
+    "linkMetres": 3804,
+    "miscontrols": 11,
+    "connectiveRestarts": 18
+   }
+  },
+  {
+   "index": 18,
+   "year": 1975,
+   "pairing": "balanced/balanced",
+   "fixture": "1975:ENG:0:0:31:0",
+   "ownSide": 0,
+   "score": [
+    1,
+    3
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.096,
+    23
+   ],
+   "clockOutside": 20,
+   "invention": {
+    "links": 403,
+    "linkMetres": 4402,
+    "miscontrols": 13,
+    "connectiveRestarts": 11
+   }
+  },
+  {
+   "index": 19,
+   "year": 1975,
+   "pairing": "balanced/balanced",
+   "fixture": "1975:ENG:0:0:12:0",
+   "ownSide": 1,
+   "score": [
+    0,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.082,
+    15
+   ],
+   "clockOutside": 25,
+   "invention": {
+    "links": 379,
+    "linkMetres": 4280,
+    "miscontrols": 22,
+    "connectiveRestarts": 12
+   }
+  },
+  {
+   "index": 20,
+   "year": 2024,
+   "pairing": "possession/possession",
+   "fixture": "2024:ENG:0:0:1:7",
+   "ownSide": 0,
+   "score": [
+    1,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.146,
+    24
+   ],
+   "clockOutside": 25,
+   "invention": {
+    "links": 493,
+    "linkMetres": 4529,
+    "miscontrols": 18,
+    "connectiveRestarts": 6
+   }
+  },
+  {
+   "index": 21,
+   "year": 2024,
+   "pairing": "possession/possession",
+   "fixture": "2024:ENG:0:0:4:4",
+   "ownSide": 1,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "role.falseNine.drop",
+    "motion.restarts",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.138,
+    17
+   ],
+   "clockOutside": 22,
+   "invention": {
+    "links": 409,
+    "linkMetres": 3954,
+    "miscontrols": 10,
+    "connectiveRestarts": 13
+   }
+  },
+  {
+   "index": 22,
+   "year": 2024,
+   "pairing": "possession/press",
+   "fixture": "2024:ENG:0:0:5:3",
+   "ownSide": 0,
+   "score": [
+    0,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.133,
+    30
+   ],
+   "clockOutside": 34,
+   "invention": {
+    "links": 493,
+    "linkMetres": 4335,
+    "miscontrols": 19,
+    "connectiveRestarts": 15
+   }
+  },
+  {
+   "index": 23,
+   "year": 2024,
+   "pairing": "possession/press",
+   "fixture": "2024:ENG:0:0:6:2",
+   "ownSide": 1,
+   "score": [
+    0,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.116,
+    25
+   ],
+   "clockOutside": 33,
+   "invention": {
+    "links": 413,
+    "linkMetres": 4662,
+    "miscontrols": 33,
+    "connectiveRestarts": 27
+   }
+  },
+  {
+   "index": 24,
+   "year": 2024,
+   "pairing": "possession/counter",
+   "fixture": "2024:ENG:0:0:10:2",
+   "ownSide": 0,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.113,
+    24
+   ],
+   "clockOutside": 28,
+   "invention": {
+    "links": 524,
+    "linkMetres": 4774,
+    "miscontrols": 30,
+    "connectiveRestarts": 14
+   }
+  },
+  {
+   "index": 25,
+   "year": 2024,
+   "pairing": "possession/counter",
+   "fixture": "2024:ENG:0:0:13:5",
+   "ownSide": 1,
+   "score": [
+    3,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.stretchRate",
+    "offside.consistency",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.056,
+    9
+   ],
+   "clockOutside": 21,
+   "invention": {
+    "links": 419,
+    "linkMetres": 4763,
+    "miscontrols": 27,
+    "connectiveRestarts": 16
+   }
+  },
+  {
+   "index": 26,
+   "year": 2024,
+   "pairing": "possession/balanced",
+   "fixture": "2024:ENG:0:0:14:6",
+   "ownSide": 0,
+   "score": [
+    1,
+    4
+   ],
+   "problems": [],
+   "failing": [
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.099,
+    19
+   ],
+   "clockOutside": 24,
+   "invention": {
+    "links": 456,
+    "linkMetres": 4683,
+    "miscontrols": 12,
+    "connectiveRestarts": 6
+   }
+  },
+  {
+   "index": 27,
+   "year": 2024,
+   "pairing": "possession/balanced",
+   "fixture": "2024:ENG:0:0:18:9",
+   "ownSide": 1,
+   "score": [
+    3,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.071,
+    14
+   ],
+   "clockOutside": 19,
+   "invention": {
+    "links": 390,
+    "linkMetres": 3947,
+    "miscontrols": 29,
+    "connectiveRestarts": 5
+   }
+  },
+  {
+   "index": 28,
+   "year": 2024,
+   "pairing": "press/press",
+   "fixture": "2024:ENG:0:0:7:1",
+   "ownSide": 0,
+   "score": [
+    3,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.145,
+    40
+   ],
+   "clockOutside": 48,
+   "invention": {
+    "links": 514,
+    "linkMetres": 4870,
+    "miscontrols": 42,
+    "connectiveRestarts": 21
+   }
+  },
+  {
+   "index": 29,
+   "year": 2024,
+   "pairing": "press/press",
+   "fixture": "2024:ENG:0:0:0:8",
+   "ownSide": 1,
+   "score": [
+    2,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "shape.huddleLongest",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.113,
+    31
+   ],
+   "clockOutside": 31,
+   "invention": {
+    "links": 409,
+    "linkMetres": 4311,
+    "miscontrols": 13,
+    "connectiveRestarts": 25
+   }
+  },
+  {
+   "index": 30,
+   "year": 2024,
+   "pairing": "press/counter",
+   "fixture": "2024:ENG:0:0:12:4",
+   "ownSide": 0,
+   "score": [
+    1,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.125,
+    29
+   ],
+   "clockOutside": 44,
+   "invention": {
+    "links": 517,
+    "linkMetres": 5169,
+    "miscontrols": 30,
+    "connectiveRestarts": 7
+   }
+  },
+  {
+   "index": 31,
+   "year": 2024,
+   "pairing": "press/counter",
+   "fixture": "2024:ENG:0:0:2:6",
+   "ownSide": 1,
+   "score": [
+    1,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.098,
+    27
+   ],
+   "clockOutside": 23,
+   "invention": {
+    "links": 397,
+    "linkMetres": 4104,
+    "miscontrols": 27,
+    "connectiveRestarts": 14
+   }
+  },
+  {
+   "index": 32,
+   "year": 2024,
+   "pairing": "press/balanced",
+   "fixture": "2024:ENG:0:0:16:8",
+   "ownSide": 0,
+   "score": [
+    0,
+    3
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.094,
+    12
+   ],
+   "clockOutside": 26,
+   "invention": {
+    "links": 394,
+    "linkMetres": 4120,
+    "miscontrols": 24,
+    "connectiveRestarts": 11
+   }
+  },
+  {
+   "index": 33,
+   "year": 2024,
+   "pairing": "press/balanced",
+   "fixture": "2024:ENG:0:0:24:3",
+   "ownSide": 1,
+   "score": [
+    0,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.14,
+    23
+   ],
+   "clockOutside": 47,
+   "invention": {
+    "links": 459,
+    "linkMetres": 4814,
+    "miscontrols": 21,
+    "connectiveRestarts": 14
+   }
+  },
+  {
+   "index": 34,
+   "year": 2024,
+   "pairing": "counter/counter",
+   "fixture": "2024:ENG:0:0:34:7",
+   "ownSide": 0,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "turn.reverse"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.137,
+    15
+   ],
+   "clockOutside": 35,
+   "invention": {
+    "links": 395,
+    "linkMetres": 4365,
+    "miscontrols": 10,
+    "connectiveRestarts": 5
+   }
+  },
+  {
+   "index": 35,
+   "year": 2024,
+   "pairing": "counter/counter",
+   "fixture": "2024:ENG:0:0:15:7",
+   "ownSide": 1,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.1,
+    12
+   ],
+   "clockOutside": 28,
+   "invention": {
+    "links": 407,
+    "linkMetres": 4132,
+    "miscontrols": 11,
+    "connectiveRestarts": 10
+   }
+  },
+  {
+   "index": 36,
+   "year": 2024,
+   "pairing": "counter/balanced",
+   "fixture": "2024:ENG:0:0:27:0",
+   "ownSide": 0,
+   "score": [
+    0,
+    2
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.151,
+    25
+   ],
+   "clockOutside": 27,
+   "invention": {
+    "links": 445,
+    "linkMetres": 4897,
+    "miscontrols": 25,
+    "connectiveRestarts": 11
+   }
+  },
+  {
+   "index": 37,
+   "year": 2024,
+   "pairing": "counter/balanced",
+   "fixture": "2024:ENG:0:0:17:9",
+   "ownSide": 1,
+   "score": [
+    3,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.098,
+    23
+   ],
+   "clockOutside": 30,
+   "invention": {
+    "links": 405,
+    "linkMetres": 4032,
+    "miscontrols": 39,
+    "connectiveRestarts": 10
+   }
+  },
+  {
+   "index": 38,
+   "year": 2024,
+   "pairing": "balanced/balanced",
+   "fixture": "2024:ENG:0:0:28:1",
+   "ownSide": 0,
+   "score": [
+    1,
+    1
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "offside.consistency",
+    "role.poacher.shoulder",
+    "motion.restarts",
+    "turn.reverse"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.094,
+    12
+   ],
+   "clockOutside": 21,
+   "invention": {
+    "links": 415,
+    "linkMetres": 3678,
+    "miscontrols": 20,
+    "connectiveRestarts": 12
+   }
+  },
+  {
+   "index": 39,
+   "year": 2024,
+   "pairing": "balanced/balanced",
+   "fixture": "2024:ENG:0:0:8:0",
+   "ownSide": 1,
+   "score": [
+    1,
+    0
+   ],
+   "problems": [],
+   "failing": [
+    "events.contest",
+    "events.stretchRate",
+    "role.poacher.shoulder",
+    "shape.huddleLongest",
+    "motion.restarts",
+    "turn.reverse",
+    "mark.near"
+   ],
+   "fit": [
+    0,
+    0,
+    0,
+    0.074,
+    19
+   ],
+   "clockOutside": 22,
+   "invention": {
+    "links": 447,
+    "linkMetres": 3746,
+    "miscontrols": 14,
+    "connectiveRestarts": 11
+   }
+  }
+ ]
+}

@@ -155,7 +155,10 @@ describe('script fitted order of play (T822)', () => {
       const c = scriptCost(s, d);
       for (const k of Object.keys(sum) as (keyof typeof sum)[]) sum[k] += c[k];
     }
-    expect(sum.linkMetres).toBeLessThanOrEqual(54014 * 1.02);
+    // T1081 measured 36,345 m once each minute takes its share of the time and no longer waits on
+    // touches the side on the ball cannot reach (38,565 m before; the owner allowed up to 7% more
+    // than the prototype's 54,014 m).
+    expect(sum.linkMetres).toBeLessThanOrEqual(36345 * 1.02);
     expect(sum.miscontrols).toBeLessThanOrEqual(172 * 1.02);
     expect(sum.connectiveRestarts).toBeLessThanOrEqual(114 * 1.02);
   });
@@ -186,11 +189,13 @@ describe('script fitted order of play (T822)', () => {
   });
 
   it('every minute holds its share of the recorded rows', () => {
-    for (const script of [s01, s06]) {
+    // s09 piled 4.5 times a minute's share into one minute while both sides, each with a touch
+    // fixed to it, gave the ball away in turn (T1081).
+    for (const [id, , script] of ten) {
       const per = rowsByMinute(script);
       const mean = per.reduce((s, n) => s + n, 0) / 90;
-      expect(Math.min(...per)).toBeGreaterThan(0);
-      expect(Math.max(...per)).toBeLessThan(mean * 3);
+      expect(Math.min(...per), id).toBeGreaterThan(0);
+      expect(Math.max(...per), id).toBeLessThan(mean * 3);
     }
   });
 

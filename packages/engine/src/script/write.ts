@@ -47,9 +47,18 @@ const MIN_INDEXED_POOL = 32;
  * back costs `reversal` per metre (between cell centres) its link would carry the ball forward first,
  * so the man who drives forward does not then turn round and pass backward, and `backDelay` per metre
  * back from the attacking half, so attacks go on before the ball is recycled (natural-football b).
+ * Each minute takes an even share of the time the touches still to play are expected to need, a beat
+ * counted as its ball travel and dead time plus `minuteHold` seconds and a touch before any is
+ * played as `touchSeconds` (T1081: shared by touch count, minutes of long beats ran slow on the
+ * staged clock and a burst left the minutes after it empty). A delivery reserved for a restart
+ * stops waiting for it `reserveLead` minutes before its window closes, so the minute it must be
+ * played in is not held open while the ball is brought to it.
  */
 export const NATURAL = {
   spread: { weight: 4, cap: 10 },
+  minuteHold: 3,
+  touchSeconds: 3.4,
+  reserveLead: 3,
   cellCarry: 5,
   backPass: 5,
   shotDepth: 10,
@@ -128,8 +137,9 @@ export function writeCounted(
 /**
  * A script performing every row of `settled`. Rows the record gives a minute (shots, their sources,
  * booked fouls) are played in it; every other row floats and is played in whichever minute the
- * order of play reaches it, each minute taking its even share of all touches (T822). The order is
- * greedy: the next touch is the one starting nearest the ball (`touchCost`), ties broken by row id.
+ * order of play reaches it, each minute taking its even share of the time they need (T1081). The
+ * order is greedy: the next touch is the one starting nearest the ball (`touchCost`), ties broken by
+ * row id.
  */
 function writeFitted(settled: Settled, seed: string): Script {
   const rng = random(`${seed}:script`);
@@ -167,7 +177,8 @@ function writeFitted(settled: Settled, seed: string): Script {
     ),
   );
   const fixedRemaining = Array.from({ length: settled.length }, () => [0, 0]);
-  const expiring = Array<number>(settled.length).fill(0);
+  /** Each side's unplayed touches whose window closes with minute `m`: they must be played in it. */
+  const expiring = Array.from({ length: settled.length }, () => [0, 0]);
   const turnsRemaining = minuteOrder.map((teams) =>
     teams.map((rows, team) => {
       const counts = settled.sides[team]!.lines.map(() => 0);
@@ -178,7 +189,8 @@ function writeFitted(settled: Settled, seed: string): Script {
   for (const t of touches) {
     if (t.minute >= 0) fixedRemaining[t.minute]![t.side]!++;
     const last = t.until - 1;
-    if (last >= 0 && last < settled.length && t.period === periodOf(last)) expiring[last]!++;
+    if (last >= 0 && last < settled.length && t.period === periodOf(last))
+      expiring[last]![t.side]!++;
   }
   const total = [0, 0];
   const done = [0, 0];
@@ -308,6 +320,12 @@ function writeFitted(settled: Settled, seed: string): Script {
   let minute = 0;
   /** Touches played before the minute being written. */
   let minuteStart = 0;
+  /** Expected seconds of every beat written, and of the minute's beats (`NATURAL.minuteHold`). */
+  let spent = 0;
+  let minuteSpent = 0;
+  let minuteBeats = 0;
+  /** The minute's share of the expected seconds left; computed once it is first asked for. */
+  let minuteTarget = -1;
   let waitingIncidents: NonNullable<Beat['incidents']> = [];
   let eligibilityVersion = 0;
   const available = [0, 1].map(() => ({
@@ -391,6 +409,9 @@ function writeFitted(settled: Settled, seed: string): Script {
     };
     beats.push(beat);
     minuteOf.push(minute);
+    const seconds = deadOf(beat, minuteBeats++, minute) + NATURAL.minuteHold + travel(beat);
+    spent += seconds;
+    minuteSpent += seconds;
     return beat;
   };
   const shotRng = random(`${seed}:script:shot`);
@@ -502,23 +523,45 @@ function writeFitted(settled: Settled, seed: string): Script {
     team === undefined
       ? fixedRemaining[minute]![0]! + fixedRemaining[minute]![1]! > 0
       : fixedRemaining[minute]![team]! > 0;
-  /** The touches played by the end of minute `m`: an even share of all of them. */
+  const expiringLeft = (team?: TeamId) =>
+    team === undefined
+      ? expiring[minute]![0]! + expiring[minute]![1]! > 0
+      : expiring[minute]![team]! > 0;
+  /** Whether touch `i` must be played in this minute: fixed to it, or its window closing with it. */
+  const due = (i: number) => {
+    const t = touches[i]!;
+    return t.minute === minute || (t.until === minute + 1 && t.period === periodOf(minute));
+  };
+  /**
+   * Whether `team` holds touches the minute waits for that a pass in its own possession can reach.
+   * A goal the record credits to no passer cannot follow a pass, so it waits for a ball won back.
+   */
+  const dueInPossession = (team: TeamId) => unplayed(team).some((i) => due(i) && !unassisted(i));
   const periodCounts = [0, 0];
   for (const t of touches) periodCounts[t.period]!++;
-  const quotas = Array.from({ length: settled.length }, (_, m) =>
-    m < 90
-      ? Math.round(((m + 1) * periodCounts[0]!) / 90)
-      : periodCounts[0]! + Math.round(((m - 89) * periodCounts[1]!) / 30),
-  );
-  const quota = (m: number) => quotas[m]!;
-  const quotaMet = () => done[0]! + done[1]! >= quota(minute);
+  /** How many touches are played by the end of minute `m`'s period (regular or extra time). */
+  const periodEnd = (m: number) =>
+    m < 90 ? periodCounts[0]! : periodCounts[0]! + periodCounts[1]!;
+  const lastOfPeriod = (m: number) => m === 89 || m === settled.length - 1;
+  /**
+   * The expected seconds this minute's beats take: an even share, over the period's minutes left,
+   * of the touches still to play at the seconds a touch has needed so far (links, heavy touches and
+   * restarts included), so a minute that ran over is evened out by the ones after it.
+   */
+  const target = () => {
+    if (minuteTarget >= 0) return minuteTarget;
+    const perTouch = minuteStart > 0 ? spent / minuteStart : NATURAL.touchSeconds;
+    const left = (minute < 90 ? 90 : settled.length) - minute;
+    minuteTarget = (Math.max(0, periodEnd(minute) - minuteStart) * perTouch) / left;
+    return minuteTarget;
+  };
+  /** The minute has had its share, and the last of a period every touch left in it. */
+  const quotaMet = () =>
+    minuteSpent >= target() && (!lastOfPeriod(minute) || done[0]! + done[1]! >= periodEnd(minute));
   /** Quota and pace terms are constant during one cheapest-touch search. */
   const costTerms = (team: TeamId) => {
     const met = quotaMet();
-    const fill = Math.min(
-      1,
-      (done[0]! + done[1]! - minuteStart) / Math.max(1, quota(minute) - minuteStart),
-    );
+    const fill = Math.min(1, minuteSpent / Math.max(1, target()));
     const share = done[team]! / Math.max(1, total[team]!);
     const lead = share - done[other(team)]! / Math.max(1, total[other(team)]!);
     const endsLead = endsDone[team]! / Math.max(1, endsTotal[team]!) - share;
@@ -528,7 +571,11 @@ function writeFitted(settled: Settled, seed: string): Script {
       pace: Math.round(
         Math.min(Math.max((lead - endsLead) / FIT.paceSlack, -1), 1) * FIT.paceBias * 100,
       ),
-      push: met && fixedLeft(other(team)),
+      // Once the minute's share is met, a side with nothing the minute waits for in its reach
+      // gives the ball up sooner while the minute still waits for the other side's touches or its
+      // own unassisted goal. Pushing both sides at once threw the ball back and forth, and pushing
+      // neither for a closing window passed it round, for up to 197 beats in two minutes (T1081).
+      push: met && !dueInPossession(team) && (fixedLeft() || expiringLeft()),
     };
   };
   /**
@@ -576,7 +623,7 @@ function writeFitted(settled: Settled, seed: string): Script {
     // A corner's or free kick's delivery waits for its restart rather than be played in open play.
     if (touches[i]!.until === minute + 1) cost -= FIT.fixedPush * 100;
     if (setPiece[i]) cost += FIT.setPieceWait * 100;
-    // A reserved delivery waits for its restart, but not past its window's last minute: a minute
+    // A reserved delivery waits for its restart, but not into its window's last minutes: a minute
     // is held open until such a touch is played, so waiting there writes a burst of the minute's
     // other touches instead (T840: up to 328 beats in two minutes).
     if (
@@ -584,7 +631,7 @@ function writeFitted(settled: Settled, seed: string): Script {
       'event' in release &&
       reserve.has(release.event) &&
       demand[team]![startCell[i]!]! > 0 &&
-      touches[i]!.until !== minute + 1
+      touches[i]!.until > minute + NATURAL.reserveLead
     )
       cost += FIT.restartPull * 100;
     if (ends[i]) {
@@ -928,7 +975,8 @@ function writeFitted(settled: Settled, seed: string): Script {
         turnsRemaining[m]![t.side]![t.actor]!--;
     if (t.minute >= 0) fixedRemaining[t.minute]![t.side]!--;
     const last = t.until - 1;
-    if (last >= 0 && last < settled.length && t.period === periodOf(last)) expiring[last]!--;
+    if (last >= 0 && last < settled.length && t.period === periodOf(last))
+      expiring[last]![t.side]!--;
     actorLeft[t.side]![t.actor]!--;
     if (winner[i]! >= 0) winsLeft[other(t.side)]![winner[i]!]!--;
     done[t.side]!++;
@@ -1219,12 +1267,7 @@ function writeFitted(settled: Settled, seed: string): Script {
         finishIncidents();
       }
       // The minute ends with its share of touches played and nothing fixed to it left.
-      if (
-        quotaMet() &&
-        done[0]! + done[1]! > minuteStart &&
-        !fixedLeft() &&
-        expiring[minute] === 0
-      ) {
+      if (quotaMet() && done[0]! + done[1]! > minuteStart && !fixedLeft() && !expiringLeft()) {
         if (waitingIncidents.length) finishIncidents();
         break;
       }
@@ -1267,10 +1310,15 @@ function writeFitted(settled: Settled, seed: string): Script {
         miscontrol(touches[choose(other(side), cellAt(other(side), ball))]!.actor);
         continue;
       }
-      // Yield to the other side's fixed touch only after this side has played its own. Otherwise
-      // two sides with possession-preserving fixed touches can yield forever without playing one.
-      if (quotaMet() && !fixedLeft(side) && fixedLeft(other(side))) {
-        const waiting = theirs.filter((i) => touches[i]!.minute === minute);
+      // Yield to the other side's touch the minute waits for (fixed to it, or its window closing)
+      // only when this side has none of its own left in reach. Otherwise two sides with
+      // possession-preserving fixed touches can yield forever without playing one.
+      if (
+        quotaMet() &&
+        !dueInPossession(side) &&
+        (fixedLeft(other(side)) || expiringLeft(other(side)))
+      ) {
+        const waiting = theirs.filter(due);
         const lone = waiting.find((i) => unassisted(i));
         if (waiting.length > 0 && (lone !== undefined || !mine.some((i) => ends[i]))) {
           miscontrol(
@@ -1298,6 +1346,7 @@ function writeFitted(settled: Settled, seed: string): Script {
       const spread =
         ends[pickOwn] &&
         touches[pickOwn]!.minute === FLOATING &&
+        !due(pickOwn) &&
         touches[pickOwn]!.actor === holder &&
         endsShare(side) - endsShare(other(side)) > FIT.endsSlack &&
         theirs.length > 0;
@@ -1316,6 +1365,9 @@ function writeFitted(settled: Settled, seed: string): Script {
 
   for (minute = 0; minute < settled.length; minute++) {
     minuteStart = done[0]! + done[1]!;
+    minuteSpent = 0;
+    minuteBeats = 0;
+    minuteTarget = -1;
     waitingIncidents = settled.incidents.flatMap((row, i) =>
       row[IN.minute] === minute + 1 && !booked.has(i) ? [beatIncident(row)] : [],
     );

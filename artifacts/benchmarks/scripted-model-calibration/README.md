@@ -261,3 +261,82 @@ that year, the median-rated English top-flight club taken over, its tactic set a
   a match and every scheduling lever tried (restartPull, duePull) raised them; what remains is the
   record's flows not chaining from one action's end to the next one's start, which only drawing
   the aggregate path's flows as chains (a result-model change, →MATCH-22) would remove.
+
+## T1081: due touches and the minute's share (261130)
+
+The writer change that answers the clock-rate row above, measured on the same 40 own matches
+(`model-verdict.ts stage --set all`, ten parallel `--only` parts, then `sum`) on the shared host
+(Xeon Silver 4214, 12 cores, Node v24.22.1) in worktree `st30` from `d9b6b426`. The tree had moved
+since T840's `final.json` (natural-football writer rules, `spreadPull`): its own baseline is read
+first (`stage-t1081-base/`), the kept change last (`stage-t1081-final/`).
+
+Writer screening without staging: `t1081-details.ts` dumps the 40 matches' settled details and
+seeds (`--wide`: every own league fixture of both worlds under each own tactic, 304 details), and
+`t1081-probe.ts` writes their scripts in seconds: beats a script minute, the most in two running
+minutes, minutes above twice / below a third of the mean, the invention and any failed script.
+`t1081-clock.mjs` reads a stage run's long stretches (10+ staged seconds) against
+`limits.clockRate` 0.8–1.25.
+
+**What held minutes open** (probe on the baseline, a minute's state at its 60th beat): never
+a closing window's touches piling up (each departing player was on his share), but a minute whose
+share was met waiting for touches the side on the ball could not reach:
+
+- both sides with a touch fixed to the minute: the push that makes a side give the ball up applied
+  to both, so they threw it to each other for 60–175 beats (#5, #7, #30; s09's 94-beat minute);
+- a closing window's touches of the side without the ball: nothing pushed the side on it to give
+  it up, and a side with no possession-ending touch left passed it round for up to 200 beats (#33);
+- an unassisted goal fixed to the minute, which a pass cannot reach (#25: 175 beats);
+- after a burst the even touch quota left the next minutes with one beat each (133 minutes under a
+  third of the mean in 40 matches).
+
+**Kept** (`write.ts`):
+
+- a side with nothing the minute waits for in its reach (fixed or closing touches, an unassisted
+  goal excepted) gives the ball up sooner (`push`), and yields it with a heavy touch only when it
+  has no ending of its own, once the minute waits for the other side's fixed or closing touches;
+- the heavy touch that spreads possession endings never takes a touch the minute must play
+  (without it a closing touch could be handed back and forth until the step guard failed the
+  script: found on round 4's variant);
+- each minute takes an even share of the expected seconds the touches still to play need (a beat:
+  ball travel + dead time + `NATURAL.minuteHold` 3 s; per touch as measured so far,
+  `NATURAL.touchSeconds` 3.4 before any), re-shared over the minutes left, and the last minute of
+  a period plays every touch left;
+- a delivery reserved for a restart stops waiting for it `NATURAL.reserveLead` (3) minutes before
+  its window closes (was: in the last minute only).
+
+**Rounds** (each a full 40-match stage read; summaries in `stage-t1081-<round>/summary.json`):
+
+| round | change | long stretches outside 0.8–1.25 | their staged time | linking carries / metres a match | heavy touches | restarts without a delivery | probe: most beats in two minutes (mean of each match's most) | failing limits |
+|---|---|---|---|---|---|---|---|---|
+| base | – | 49.5% (659 of 1,330) | 37.0% | 426.8 / 4,211 m | 20.4 | 13.6 | 197 (91.6) | 250 |
+| r1 | push and yield read due touches in reach | 47.1% | 34.3% | 424.1 / 4,180 m | 20.1 | 14.0 | 127 (68.9) | 244 |
+| r2 | + the share of touches re-shared over the minutes left | 45.7% | 31.6% | 426.7 / 4,232 m | 20.7 | 13.3 | 104 (65.8) | 237 |
+| r3 | + reserved delivery released 3 minutes before | 45.2% | 31.1% | 425.4 / 4,153 m | 20.5 | 13.5 | 104 (63.7) | 241 |
+| r4 | + the share by expected seconds (hold 3 s) | 41.8% | 27.2% | 420.1 / 4,020 m | 20.1 | 14.2 | 105 (80.7) | 245 |
+| final | r4 + no spreading heavy touch on a due touch | **41.7%** (550 of 1,320) | **27.0%** | **419.6 / 4,009 m** | 19.9 | 14.2 | **105** (80.8) | 244 |
+| r5 | final with hold 6 s | 42.8% | 27.9% | 421.6 / 4,014 m | 19.3 | 14.2 | – | 238 |
+| r6 | final with a half's last minute weighted 1 + its added time | 41.3% | 27.6% | 421.3 / 4,181 m | 18.9 | 14.9 | (its last minute holds the added time) | 243 |
+
+Final against the baseline: long stretches outside the band 49.5% → 41.7% (slow 482 → 429, fast
+177 → 121; 5th/50th/95th percentile rates 0.29/0.93/1.81 → 0.34/0.95/1.55), linking metres −4.8%,
+heavy touches −2.8%, restarts without a recorded delivery +4.0% (13.6 → 14.15). Against T840's
+`final.json`: 49% → 41.7%, and its worst burst of 328 beats in two minutes (`1975:ENG:0:0:4:8`, 65
+script beats on this tree's baseline) has no counterpart: the most in two script minutes is 105, in
+that match's last two minutes (#9). The share by seconds evens staged time, not beat counts, so
+beats a minute vary more than under r3 (mean of each match's most 63.7 → 80.8), and the touches a
+time share leaves fall to the period's last minutes: 88' or 89' is the busiest minute in 33 of the
+40 matches (39–77 beats); on the clock 89' also carries the second half's added time. Weighting it by its
+added time (r6) read no better and added linking metres and restarts, so it was not kept.
+
+Exactness: `fit.exact`, `fit.performed`, `fit.recast` and `validateScript` 0 on all 40, no failed
+script; on the 304-detail wide sample no failed script before or after (most beats in two
+minutes 241 → 126, linking metres 4,293 → 4,079 m a match). The ten prototype details
+(`write.test.ts`): linking metres 38,565 → 36,345 m, heavy touches 157 → 157, restarts 108 → 107,
+most beats in a minute 94 (s09) → 58.
+
+Side effect read on the scripts (MATCH-23's sequence rows): median passes in a possession 4.19 →
+4.54 (band 2–4; already outside at the baseline), as the minutes no longer throw the ball back and
+forth; possessions a team 81.7 → 81.5, possessions ending in a shot 13.5% → 13.5%. Picture limits
+failing in the 40 matches 250 → 244 (motion.restarts 23 → 17, events.contest 40 → 34,
+offside.consistency 29 → 33). What still runs slow is staged play running longer than the clock
+(`fit.clockRatio` 0.843 → 0.865), which the writer's order cannot change.
