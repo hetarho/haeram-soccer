@@ -2894,8 +2894,8 @@
       "branch": "gusta-session-start-mn30-dff58c5b",
       "head": "017f19b783d0860eb76bea781b2cc28d9e8221b7",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T17:08:22.065Z",
+      "status": "paused",
+      "at": "2026-11-30T17:08:26.186Z",
       "agentChecks": [
         {
           "id": "T1088-batch",
