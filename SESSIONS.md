@@ -271,6 +271,7 @@
 - 261130 decided WEB-62 T1103: 진행 중 mark on the slot screen before any game is open → mark the slot index's active slot (the game last played) without opening it, so the slot screen keeps showing where the owner left off (alt: no mark until a game is opened)
 - 261130 decided WEB-62 SAVE-6 T1102: Playing-tab lock while the slot screen has no game open (SAVE-6) → keep taking the lock and the pool at start, since the tab needs the pool to list game files; a second tab still shows 다른 탭에서 진행 중 + 여기서 이어 하기 (alt: release the lock while no game is open and re-take it on 이어하기)
 - 261130 decided WEB-62 T1102 T1103: A takeover (여기서 이어 하기) by a tab whose screen is the slot screen → lands on the slot screen with nothing open, the game opening only from 이어하기 (alt: open the slot index's active game as before)
+- 261130 decided WEB-62 SAVE-14 T1102: 이어하기 to a corrupted game while another game was in play → keep the game left saved and closed (reopenable from its slot, SAVE-14) and show the corrupted game's recovery path; reopening the game left would clear the recovery offer (alt: reopen the game left and show the recovery offer over it | show only an error on the slot screen)
 
 ## unlanded
 | id | tag | branch | commit | at |
