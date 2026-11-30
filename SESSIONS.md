@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T15:59Z | T1086 | gusta-session-start-mn30-dff58c5b | f615c524d0df | 6b65efbc4391c8397aaa4f57 |
-| br02 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T16:01Z | 2026-11-30T16:31Z | T1113 | gusta-session-start-br02-f56f6361 | dd3bd4effacd | dbfe5a1c866d89c1352072b3 |
+| br02 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T16:01Z | 2026-11-30T16:42Z | - | gusta-session-start-br02-f56f6361 | dd3bd4effacd | dbfe5a1c866d89c1352072b3 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -306,8 +306,10 @@
 | T1111 | br01 | gusta-session-start-br01-c2cebb7d | 9aac8bb986b8 | 2026-11-30T15:56Z |
 | T1115 | mn30 | gusta-session-start-mn30-dff58c5b | 7b2871dd4a91 | 2026-11-30T15:58Z |
 | T1112 | br02 | gusta-session-start-br02-f56f6361 | 42f9c3c672fa | 2026-11-30T16:20Z |
+| T1113 | br02 | gusta-session-start-br02-f56f6361 | dd3bd4effacd | 2026-11-30T16:42Z |
 
 ## log
+- 261130 T1113 done
 - 261130 T1112 done
 - 261130 T1115 done
 - 261130 T1111 done
@@ -327,4 +329,3 @@
 - 261130 T1106 done
 - 261130 gusta-create-task review/x10-record-reads-261130 converted to T1106 T1107. Plan published on main at 5e01a070f.
 - 261130 plan x10-record-reads-261130 start
-- 261130 T1105 done
