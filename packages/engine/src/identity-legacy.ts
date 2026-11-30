@@ -9,6 +9,7 @@ import {
 } from '../../contracts/src/identity';
 import type { Club, World } from '../../contracts/src/types';
 import { hash } from './primitives';
+import { pow } from './portable-math';
 
 /**
  * KIT-15: the crest every club wore before explicit club identities (WEB-49), moved unchanged from
@@ -26,7 +27,7 @@ export interface LegacyCrest {
 
 function channel(value: number) {
   const c = value / 255;
-  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  return c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4);
 }
 export function luminance(hex: string) {
   const n = parseInt(hex.slice(1), 16);

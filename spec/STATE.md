@@ -70,7 +70,6 @@
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
-| T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1114 | Add the MAX automatic pace | WEB SAVE | - | todo |
 | T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
 | T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
@@ -97,8 +96,8 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
+- gusta-implement-task T1115
 - gusta-implement-task T1114
-- gusta-implement-task T1088
 - gusta-implement-task T1087 T1109 T1110
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).

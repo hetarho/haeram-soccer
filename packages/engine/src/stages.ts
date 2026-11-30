@@ -10,6 +10,7 @@ import {
   roundLabel,
   roundsFor,
 } from './competition-keys';
+import { powInt } from './portable-math';
 
 /** Where a cup match stood: its competition, the stage as media name it and the leg of a tie. */
 export interface CupStage {
@@ -54,7 +55,7 @@ export function knockoutStage(
     const index = Number(domestic[1]);
     // The first round brings the field to a power of two, and no country's field is one (cups.ts),
     // so it is 1라운드; after it the clubs halve each round to the final in the last slot.
-    const clubs = 2 ** (DOMESTIC_CUP_ROUNDS.length - slot);
+    const clubs = powInt(2, DOMESTIC_CUP_ROUNDS.length - slot);
     return {
       competition: 'cup',
       label: index === 0 ? sourceMessage('copy.stages.72d4251787') : roundLabel(clubs, index),
@@ -107,7 +108,7 @@ export function knockoutStage(
   const label =
     era.format !== 'knockout' && back === 4
       ? sourceMessage('copy.europe.7a2cab9ff4')
-      : roundLabel(2 ** (back + 1), Number(index));
+      : roundLabel(powInt(2, back + 1), Number(index));
   return label === sourceMessage('copy.CupHistory.d7f030913a')
     ? { competition: key, label }
     : { competition: key, label, leg };

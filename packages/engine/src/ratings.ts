@@ -2,6 +2,7 @@ import type { Club, MatchRecord, World } from '../../contracts/src/types';
 import { activePlayers, clubOf } from './player-state';
 import { findClub } from './world';
 import { eloOf } from './elo';
+import { pow } from './portable-math';
 export { eloOf, eloRank } from './elo';
 import { footballQuote, quote } from './quotes';
 import { playerValue } from './transfers';
@@ -18,7 +19,7 @@ export function settleElo(w: World, m: Pick<MatchRecord, 'home' | 'away' | 'scor
     away = findClub(w, m.away);
   const rh = eloOf(home),
     ra = eloOf(away);
-  const expected = 1 / (1 + 10 ** ((ra - rh - ELO.home) / 400));
+  const expected = 1 / (1 + pow(10, (ra - rh - ELO.home) / 400));
   const result = m.score.home > m.score.away ? 1 : m.score.home === m.score.away ? 0.5 : 0;
   const margin = Math.abs(m.score.home - m.score.away);
   const weight = margin <= 1 ? 1 : margin === 2 ? 1.5 : (11 + margin) / 8;
