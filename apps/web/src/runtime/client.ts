@@ -604,6 +604,7 @@ export class GameClient {
           body.type === 'command' ||
           body.type === 'ack-critical' ||
           body.type === 'open-game' ||
+          body.type === 'restore-backup' ||
           body.type === 'import-game',
         taking: automatic
           ? 'hold'
@@ -1131,6 +1132,15 @@ export class GameClient {
           sourceMessage('backup.restored', { season: String(backup.season), date: backup.date }),
         );
     });
+  }
+  /**
+   * Leaves a corrupted game's recovery offer for the slot screen: its file stays as it is and its
+   * 이어하기 offers recovery again (→WEB-62, →SAVE-31).
+   */
+  dismissRecovery() {
+    if (!this.state.recovery) return;
+    delete this.state.recovery;
+    this.emit();
   }
   /**
    * Imports a `.haeram-save` file as the game in play (→SAVE-9). The engine worker checks it whole

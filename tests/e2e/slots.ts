@@ -2,13 +2,18 @@ import { expect, type Page } from '@playwright/test';
 import type { World } from '../../packages/contracts/src/types';
 import { saveFileOf } from '../fixtures/save-roundtrip';
 
-/** Continues a slot's game from the slot screen the start address opens on (→WEB-62). */
+/**
+ * Continues a slot's game from the slot screen the start address opens on (→WEB-62) and waits
+ * until it is open: the slot screen opens no game, so 이어하기 opens it, which takes seconds for a
+ * longer career and several times that on a CI runner beside other journeys (the import's minute).
+ */
 export async function continueSlot(page: Page, slot = 1) {
-  await page
-    .getByTestId('game-slots')
+  const slots = page.getByTestId('game-slots');
+  await slots
     .getByRole('listitem', { name: `슬롯 ${slot}` })
     .getByRole('button', { name: '이어하기' })
     .click();
+  await expect(slots).toHaveCount(0, { timeout: 60_000 });
 }
 
 /**

@@ -301,7 +301,8 @@ const ConnectedStart = memo(function ConnectedStart({
 }) {
   useTextLocale();
   const busy = useGameState((state) => state.busy);
-  const failed = useGameState((state) => !!state.error);
+  // A standing recovery offer keeps founding locked as its error does (→SAVE-31, →WEB-62).
+  const failed = useGameState((state) => !!state.error || !!state.recovery);
   const loading = useGameState((state) => state.busy && !state.view && !state.start);
   const start = useGameState((state) => state.start);
   if (loading)
@@ -476,20 +477,24 @@ const RuntimeFeedback = memo(function RuntimeFeedback({
   localError,
   playing,
   onDownload,
+  onReload,
 }: {
   client: GameClient;
   localError: string;
   /** The club's bands belong to the game in play, never to founding beside a parked one. */
   playing: boolean;
   onDownload: () => Promise<void>;
+  onReload: () => void;
 }) {
   useTextLocale();
   const { t } = useLocale();
   const state = useGameState((state) => state);
   const critical = playing ? state.view?.world.critical : undefined;
   const blocked = state.busy;
-  const error = state.error || localError;
   const recovery = state.recovery;
+  // A recovery offer stands until it is taken or left, even after another action (the recovery
+  // export) cleared the error it came with (→SAVE-31).
+  const error = state.error || localError || (recovery ? sourceMessage('backup.corrupted') : '');
   return (
     <>
       {localizeValue(
@@ -506,9 +511,7 @@ const RuntimeFeedback = memo(function RuntimeFeedback({
                         })
                       : error,
                   )}
-                  <button onClick={() => location.reload()}>
-                    {localizeValue(t('save.reload'))}
-                  </button>
+                  <button onClick={onReload}>{localizeValue(t('save.reload'))}</button>
                   {localizeValue(
                     recovery?.backup && (
                       <button
@@ -521,7 +524,7 @@ const RuntimeFeedback = memo(function RuntimeFeedback({
                     ),
                   )}
                   {localizeValue(
-                    state.error && !playing && (
+                    (state.error || recovery) && !playing && (
                       <button disabled={state.busy} onClick={() => void onDownload()}>
                         {localizeValue(t('save.exportRecovery'))}
                       </button>
@@ -730,12 +733,20 @@ export function App() {
     [screen, setScreenState] = useState(initialScreen),
     [slots, setSlots] = useState<GameSlots>(),
     [targetSlot, setTargetSlot] = useState<number>(),
-    [pendingImport, setPendingImport] = useState<Uint8Array>(),
+    /** A file waiting for the replace confirmation, with the slot it goes into when no game is open. */
+    [pendingImport, setPendingImport] = useState<{ bytes: Uint8Array; slot?: number }>(),
     [moreOpen, setMoreOpen] = useState(false),
     [guideOpen, setGuideOpen] = useState(false);
   // The client starts before `screen` is readable in the mount effect, and a takeover reads it
   // later: the ref mirrors it, set together with the state (→WEB-62).
   const screenRef = useRef(screen);
+  /** The failed-load view shows a slot's corrupted game from its 이어하기, not a startup load. */
+  const slotRecovery = useRef(false);
+  // Reloading that view returns to the slots, where 이어하기 offers recovery again (→WEB-62).
+  const reload = useCallback(
+    () => (slotRecovery.current ? reloadToSlots() : location.reload()),
+    [],
+  );
   const setScreen = useCallback((next: 'slots' | 'game') => {
     screenRef.current = next;
     setScreenState(next);
@@ -852,6 +863,9 @@ export function App() {
     slots?.cancel();
     // A new game not taken over yet is left with its world (→WORLD-13).
     client?.leaveStart();
+    // A corrupted game's recovery offer is left with its slot, which offers it again (→SAVE-31).
+    client?.dismissRecovery();
+    slotRecovery.current = false;
     rememberInGame(false);
     setMoreOpen(false);
     setReplacing(false);
@@ -863,6 +877,7 @@ export function App() {
   };
   /** A game entered from the slot screen or game over, continued or new, opens on home. */
   const enterGame = () => {
+    slotRecovery.current = false;
     rememberInGame(true);
     replacePage('dashboard');
     setScreen('game');
@@ -873,6 +888,7 @@ export function App() {
    * a game, so a reload shows the slots again (→WEB-62, →WEB-8).
    */
   const showRecovery = (slot: number) => {
+    slotRecovery.current = true;
     setTargetSlot(slot);
     setReplacing(false);
     setScreen('game');
@@ -993,8 +1009,32 @@ export function App() {
     // The stored game in play has its database file (→SAVE-3).
     if (w || client?.hasStoredGame()) {
       setMoreOpen(false);
-      setPendingImport(bytes);
-    } else await client?.importFile(bytes);
+      setPendingImport({ bytes });
+      return;
+    }
+    // With no game open, the import replaces the slot it goes into, after the same confirmation.
+    const slot = importSlot();
+    if (slot === undefined) await client?.importFile(bytes);
+    else {
+      setMoreOpen(false);
+      setPendingImport({ bytes, slot });
+    }
+  };
+  /**
+   * The slot an import replaces when no game is open (→WEB-62, →SAVE-14): the corrupted game's
+   * whose recovery offer stands, else the slot index's active slot; none with every slot empty.
+   */
+  const importSlot = () => {
+    const index = slots?.read();
+    if (!index) return undefined;
+    const recovering = gameStore.getSnapshot().recovery?.gameId;
+    const at = recovering ? index.slots.findIndex((entry) => entry?.id === recovering) : -1;
+    return at >= 0 ? at : (index.active ?? undefined);
+  };
+  /** A slot's game as a file, as last saved: the game an import replaces when none is open. */
+  const exportSlot = async (slot: number) => {
+    const file = await slots?.exportFile(slot).catch(() => undefined);
+    if (file) saveFile(file, slots?.read().slots[slot]?.summary.club ?? 'backup');
   };
   const menuDisabled = !playing;
   return (
@@ -1057,6 +1097,7 @@ export function App() {
               localError={localError}
               playing={playing}
               onDownload={download}
+              onReload={reload}
             />
           ),
         )}
@@ -1273,13 +1314,20 @@ export function App() {
           <SaveImportConfirmation
             blocked={importBlocked}
             onClose={() => setPendingImport(undefined)}
-            onExport={download}
+            onExport={
+              pendingImport.slot === undefined ? download : () => exportSlot(pendingImport.slot!)
+            }
             onImport={() => {
               if (!client || gameActionsBlocked(gameStore.getSnapshot(), { recovery: true }))
                 return undefined;
+              const { bytes, slot } = pendingImport;
+              if (slot !== undefined)
+                // The slot's game is replaced once the import is in place; a refusal leaves it and
+                // shows the client's error (→SAVE-9, →WEB-62).
+                return slots?.importInto(slot, bytes).catch(() => undefined);
               // The game in play is the one the import replaces (→WEB-62).
               client.replaceOnCreate(client.gameId);
-              return client.importFile(pendingImport);
+              return client.importFile(bytes);
             }}
           />
         ),

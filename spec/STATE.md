@@ -85,7 +85,7 @@
 | T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
 | T1104 | Fix phase 2 gate failure | ARCH | - | todo |
-| T1105 | Close the independent review's findings on the slot screen that opens no game | WEB SAVE | T1103 | todo |
+| T1105 | Close the independent review's findings on the slot screen that opens no game | WEB SAVE | T1103 | doing@261130.sl30b |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
