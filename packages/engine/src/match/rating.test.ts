@@ -13,9 +13,9 @@ it('weights own-box wins for a defender and adds a bounded allowance for reading
   detail[PD.xa] = 15;
   detail[PD.lineBreakingPasses] = 1;
 
-  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.5)).toBe(75);
-  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.9)).toBe(77);
-  expect(calculateMatchRating(metrics, detail, 0, { DF: 90 }, 0.5)).toBe(69);
+  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.5)).toBe(84);
+  expect(calculateMatchRating(metrics, detail, 2, { DF: 90 }, 0.9)).toBe(87);
+  expect(calculateMatchRating(metrics, detail, 0, { DF: 90 }, 0.5)).toBe(76);
 });
 
 it('rewards successful take-ons and the quality of chances created, and debits failed take-ons', () => {

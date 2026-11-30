@@ -14,7 +14,7 @@ const MATCH_RATING_CONFIG = {
   offBallCap: 0.35,
   line: {
     GK: { ballUse: 0.4, defence: 1.15, routine: 0.5 },
-    DF: { ballUse: 0.75, defence: 1.1, routine: 0.65 },
+    DF: { ballUse: 0.75, defence: 1.55, routine: 0.5 },
     MF: { ballUse: 1, defence: 0.8, routine: 0.7 },
     FW: { ballUse: 1, defence: 0.6, routine: 0.45 },
   },
