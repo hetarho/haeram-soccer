@@ -2694,8 +2694,8 @@
       "branch": "gusta-session-self-improve-ti30-7e7f78cb",
       "head": "2be65132869a61997c10366c6349d2a6a9555362",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T06:05:19.240Z",
+      "status": "landed",
+      "at": "2026-11-30T06:10:00.797Z",
       "agentChecks": [
         {
           "id": "T1100-ci-durations",
@@ -2788,7 +2788,14 @@
       ],
       "verificationCommands": [
         "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n"
-      ]
+      ],
+      "landed": "15dfa7aef55fe2d53cb9650d460c5d1775be98df",
+      "reconciled": {
+        "at": "2026-11-30T06:10:00.797Z",
+        "from": "working",
+        "reason": "ti30 landed outside the gate: fast-forward push 15dfa7aef after task-tier checks and Codex reviews (owner rule); st30/sl30b still working",
+        "verified": false
+      }
     },
     "100e6b30d184208b3c131764": {
       "id": "100e6b30d184208b3c131764",
