@@ -83,6 +83,7 @@
 | T1123 | Retune settled match ratings and check the award anchor | MATCH PLAYER HIST | T1113 | todo |
 | T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
 | T1127 | Find the next own fixture in one pass | ARCH | - | todo |
+| T1128 | Move world validation out of the schema module | ARCH | T1116 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
