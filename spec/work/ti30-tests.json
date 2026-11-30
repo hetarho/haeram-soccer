@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T05:59:52.979Z",
-  "sourceCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
+  "snapshotAt": "2026-11-30T06:02:06.542Z",
+  "sourceCommit": "4b9faa82b196b8fdd9d78d8d0ab52d000b9cac2f",
   "group": {
     "id": "ti30-tests",
     "branch": "gusta-session-self-improve-ti30-7e7f78cb",
@@ -109,7 +109,7 @@
       "T1100",
       "T1101"
     ],
-    "runner": {
+    "lastRun": {
       "id": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
       "adapter": "builtin",
       "providers": {
@@ -132,42 +132,10 @@
         }
       ],
       "startedAt": "2026-11-30T05:56:50.003Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "289c8b21-370b-4579-99ec-ffd9e9bf4684",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "claude",
-          "model": null,
-          "version": "2.1.332 (Claude Code)"
-        },
-        "reviewer": {
-          "provider": "codex",
-          "model": null,
-          "version": "codex-cli 0.169.0"
-        }
-      },
-      "workers": [
-        {
-          "provider": "claude",
-          "model": null,
-          "version": "2.1.332 (Claude Code)"
-        }
-      ],
-      "startedAt": "2026-11-30T05:17:06.822Z",
-      "stoppedAt": "2026-11-30T05:55:34.014Z",
-      "dispatched": 4,
+      "stoppedAt": "2026-11-30T06:02:01.852Z",
+      "dispatched": 2,
       "outcome": "needs-attention",
-      "failures": [
-        {
-          "attempt": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
-          "role": "worker",
-          "error": "ENOENT: no such file or directory, realpath '/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/self-improve-ti30-7e7f78cb'"
-        }
-      ],
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -210,6 +178,9 @@
       "submittedBase": "620690712c6bbe2d951d601346ea336c53f9acbf",
       "submissionId": "68366191-92c4-4ed6-8e70-0e2725585e71",
       "submittedAt": "2026-11-30T05:28:02.224Z",
+      "integratedCommit": "4b9faa82b196b8fdd9d78d8d0ab52d000b9cac2f",
+      "integratedAt": "2026-11-30T06:01:55.102Z",
+      "cleanedAt": "2026-11-30T06:01:59.694Z",
       "risk": null,
       "agentChecks": [
         {
@@ -290,7 +261,14 @@
           "verification": []
         }
       ],
-      "verification": []
+      "verification": [],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint",
+          "startedAt": "2026-11-30T05:59:56.100Z",
+          "finishedAt": "2026-11-30T06:01:54.616Z"
+        }
+      ]
     },
     {
       "id": "d2d053f6-cba7-45d1-a646-6761537cafa1",
@@ -314,6 +292,7 @@
       "submittedAt": "2026-11-30T05:27:39.653Z",
       "integratedCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
       "integratedAt": "2026-11-30T05:59:14.297Z",
+      "cleanedAt": "2026-11-30T06:02:01.807Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1874,6 +1853,135 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 688,
+      "at": "2026-11-30T06:01:54.809Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint",
+            "startedAt": "2026-11-30T05:59:56.100Z",
+            "finishedAt": "2026-11-30T06:01:54.616Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 689,
+      "at": "2026-11-30T06:01:55.102Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "4b9faa82b196b8fdd9d78d8d0ab52d000b9cac2f",
+        "integratedAt": "2026-11-30T06:01:55.102Z"
+      }
+    },
+    {
+      "sequence": 690,
+      "at": "2026-11-30T06:01:58.362Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 691,
+      "at": "2026-11-30T06:01:59.694Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T06:01:59.694Z"
+      }
+    },
+    {
+      "sequence": 692,
+      "at": "2026-11-30T06:01:59.752Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "d2d053f6-cba7-45d1-a646-6761537cafa1",
+      "taskId": "T1100",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 693,
+      "at": "2026-11-30T06:02:01.807Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "d2d053f6-cba7-45d1-a646-6761537cafa1",
+      "taskId": "T1100",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T06:02:01.807Z"
+      }
+    },
+    {
+      "sequence": 694,
+      "at": "2026-11-30T06:02:01.852Z",
+      "type": "group",
+      "group": "ti30-tests",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.332 (Claude Code)"
+            },
+            "reviewer": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.169.0"
+            }
+          },
+          "workers": [
+            {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.332 (Claude Code)"
+            }
+          ],
+          "startedAt": "2026-11-30T05:56:50.003Z",
+          "stoppedAt": "2026-11-30T06:02:01.852Z",
+          "dispatched": 2,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
