@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T18:24:59.171Z",
-  "sourceCommit": "de0fba8a8d902d37de304dce3bc211e30b9aa9f5",
+  "snapshotAt": "2026-11-30T18:26:44.998Z",
+  "sourceCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -380,22 +380,14 @@
   },
   "summary": {
     "total": 10,
-    "completed": 8,
-    "remaining": 2,
+    "completed": 9,
+    "remaining": 1,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T1120",
-      "title": "Request the next day before the shown day renders",
-      "dep": [
-        "T1114"
-      ],
-      "status": "ready"
-    },
     {
       "id": "T1126",
       "title": "Give the 30-second x10 run-ahead test a load-tolerant timeout",
@@ -873,7 +865,7 @@
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
         "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-2"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-11-30T16:50:48.207Z",
       "startCommit": "bb635fe649de71ea90b6a2ab7ef62c2d84ca5c4f",
@@ -933,17 +925,30 @@
         }
       ],
       "dispatch": {
-        "id": "a109ae0a-636d-4525-9198-de1fe7c3d7e1",
+        "id": "8262179c-a2cd-4a09-b675-05ada81f442c",
         "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
-        "role": "worker",
-        "slot": 2,
-        "provider": "claude",
-        "model": "opus",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-11-30T18:20:06.003Z",
-        "finishedAt": "2026-11-30T18:24:32.459Z",
+        "startedAt": "2026-11-30T18:26:17.322Z",
+        "finishedAt": "2026-11-30T18:26:41.657Z",
         "error": null,
-        "summary": "I fixed both findings in correction 4a4be53b by revising the ARCH-34 hand-off in spec/tasks/T1120.request-next-day-before-render.md. No code changed.\n\nP2-1 (timing split): the primary wait is now split into five parts:\n- queue wait on the main thread;\n- worker execution, timed by worker-side marks from request receipt to reply postMessage and aligned to the main thread's clock through performance.timeOrigin;\n- the two delivery delays, request post to worker receipt and reply post to the main-thread handler (the second can include main-thread blocking such as the render of day N, so a reply's arrival time is never counted as worker computation);\n- main-thread time from the reply to the publish of day N+1.\n\nThe render of day N is recorded on its own, together with its overlap with day N+1's worker execution. That overlap is the claimed gain, and a render that delays the reply is not counted twice. A Chromium trace that shows the worker thread is named as an equivalent source, and the trace marks now cover both threads.\n\nP2-2 (workload hashes): the required parity now includes the ARCH-34 own-match, aggregate, staging and day workload hashes, plus view. I recorded a baseline-to-candidate result:\n- T1120's code diff (bb635fe64..3849750bc) touches only progression.ts and its test.\n- The import closure of scripts/perf/workloads.ts (397 inputs, from the esbuild metafile) does not include runtime/progression.\n- Bundles built with scripts/perf/bundle.mjs from both trees are byte-identical (sha256 prefix 897ed90a449417bb), so every workload hash is equal by construction.\n\nThis is a static check; no timed reps were run. If the integration candidate adds other changes, the coordinator reruns the ab.mjs comparison.\n\nThe task-tier check (`vibe check --tier task --diff-base 3015c3673 --task T1120`) passed: typecheck, lint, format, i18n and affected units. The browser trace and the ARCH-34 paired measurement are still not run and are handed to the si01 coordinator."
+        "summary": "T1120’s pinned commit was reviewed against its acceptance criteria, the relevant SSOT, and the worker’s test evidence. The prior review findings are addressed in the measurement handoff. The browser trace, paired performance measurement, and integration checks remain with the coordinator’s final gate."
+      },
+      "review": {
+        "id": "843baeff-4a80-4468-955e-b8c8df591516",
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1120’s pinned commit was reviewed against its acceptance criteria, the relevant SSOT, and the worker’s test evidence. The prior review findings are addressed in the measurement handoff. The browser trace, paired performance measurement, and integration checks remain with the coordinator’s final gate.",
+        "findings": [],
+        "commit": "30670928ccf150a3781a33f69080eeca661166ef",
+        "baseCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
+        "submissionId": "f38c7fba-6790-4849-ac02-55c2710deac2",
+        "createdAt": "2026-11-30T18:26:14.683Z",
+        "finishedAt": "2026-11-30T18:26:41.633Z"
       },
       "reviewHistory": [
         {
@@ -1515,6 +1520,8 @@
       "submittedBase": "de0fba8a8d902d37de304dce3bc211e30b9aa9f5",
       "submissionId": "aa576478-7baf-490f-bdf4-3476c3b0ade1",
       "submittedAt": "2026-11-30T18:24:03.917Z",
+      "integratedCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
+      "integratedAt": "2026-11-30T18:26:11.588Z",
       "risk": null,
       "dispatch": {
         "id": "9856e6d1-723c-4666-8e30-2d879fd15660",
@@ -1561,6 +1568,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-11-30T18:22:31.998Z",
           "finishedAt": "2026-11-30T18:24:03.657Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-11-30T18:25:01.736Z",
+          "finishedAt": "2026-11-30T18:26:11.158Z"
         }
       ]
     }
@@ -11397,6 +11411,170 @@
       "group": "si01-improve",
       "attemptId": "fa9c8f1b-cbfd-49fe-83c5-d568424c8818",
       "taskId": "T1118",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1522,
+      "at": "2026-11-30T18:26:11.320Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fa9c8f1b-cbfd-49fe-83c5-d568424c8818",
+      "taskId": "T1118",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-11-30T18:25:01.736Z",
+            "finishedAt": "2026-11-30T18:26:11.158Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1523,
+      "at": "2026-11-30T18:26:11.588Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "fa9c8f1b-cbfd-49fe-83c5-d568424c8818",
+      "taskId": "T1118",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
+        "integratedAt": "2026-11-30T18:26:11.588Z"
+      }
+    },
+    {
+      "sequence": 1524,
+      "at": "2026-11-30T18:26:14.683Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "843baeff-4a80-4468-955e-b8c8df591516",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "reviewing",
+          "commit": "30670928ccf150a3781a33f69080eeca661166ef",
+          "baseCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
+          "submissionId": "f38c7fba-6790-4849-ac02-55c2710deac2",
+          "createdAt": "2026-11-30T18:26:14.683Z"
+        }
+      }
+    },
+    {
+      "sequence": 1525,
+      "at": "2026-11-30T18:26:17.322Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8262179c-a2cd-4a09-b675-05ada81f442c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-11-30T18:26:17.322Z"
+        }
+      }
+    },
+    {
+      "sequence": 1526,
+      "at": "2026-11-30T18:26:17.343Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8262179c-a2cd-4a09-b675-05ada81f442c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-11-30T18:26:17.322Z"
+        }
+      }
+    },
+    {
+      "sequence": 1527,
+      "at": "2026-11-30T18:26:41.633Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "843baeff-4a80-4468-955e-b8c8df591516",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1120’s pinned commit was reviewed against its acceptance criteria, the relevant SSOT, and the worker’s test evidence. The prior review findings are addressed in the measurement handoff. The browser trace, paired performance measurement, and integration checks remain with the coordinator’s final gate.",
+          "findings": [],
+          "commit": "30670928ccf150a3781a33f69080eeca661166ef",
+          "baseCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
+          "submissionId": "f38c7fba-6790-4849-ac02-55c2710deac2",
+          "createdAt": "2026-11-30T18:26:14.683Z",
+          "finishedAt": "2026-11-30T18:26:41.633Z"
+        }
+      }
+    },
+    {
+      "sequence": 1528,
+      "at": "2026-11-30T18:26:41.657Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "8262179c-a2cd-4a09-b675-05ada81f442c",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-11-30T18:26:17.322Z",
+          "finishedAt": "2026-11-30T18:26:41.657Z",
+          "error": null,
+          "summary": "T1120’s pinned commit was reviewed against its acceptance criteria, the relevant SSOT, and the worker’s test evidence. The prior review findings are addressed in the measurement handoff. The browser trace, paired performance measurement, and integration checks remain with the coordinator’s final gate."
+        }
+      }
+    },
+    {
+      "sequence": 1529,
+      "at": "2026-11-30T18:26:41.704Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

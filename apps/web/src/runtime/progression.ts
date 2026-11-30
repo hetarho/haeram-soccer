@@ -306,10 +306,15 @@ export class ProgressionController {
   private armed?: ClockRecord;
   private clockWrittenAt = 0;
 
-  /** `runAhead` is RUN_AHEAD_DAYS; a test may compare it with computing one day at a time. */
+  /**
+   * `runAhead` is RUN_AHEAD_DAYS; a test may compare it with computing one day at a time.
+   * `requestFirst` asks for the next day before the due one is shown; a test may compare it with
+   * showing first.
+   */
   constructor(
     private client: GameClient,
     private runAhead: Record<Pace, number> = RUN_AHEAD_DAYS,
+    private requestFirst = true,
   ) {
     try {
       localStorage.removeItem(STOP_KEY);
@@ -863,10 +868,34 @@ export class ProgressionController {
     }
     // Shown, a computed day is shown on its beat, or as soon as it lands when late (→WEB-18).
     this.due ??= this.firstBeat();
-    if (this.ahead.length && Date.now() >= this.due) this.reveal(false);
+    if (this.ahead.length && Date.now() >= this.due) {
+      // The next day is asked for before the due one is shown, so the engine computes it while
+      // the screen renders; the due day counts as shown and every gate holds as it would after.
+      if (this.requestFirst && progress.running && (await this.requestBeforeShowing())) {
+        if (this.disposed) return;
+        // A stop or a hidden tab in between showed the held days already.
+        if (this.ahead.length) this.reveal(false);
+      } else this.reveal(false);
+    }
     if (this.store.getState().running) this.compute();
     else this.drained();
     this.schedule();
+  }
+  /**
+   * Asks for the next day before the due one is shown; true when a request went. The client posts
+   * it to the engine worker from its command queue a microtask later, so the due day waits for that
+   * turn of the queue — at most one macrotask when other admitted work still holds the queue.
+   */
+  private async requestBeforeShowing() {
+    const head = this.nextHead(1);
+    if (!head) return false;
+    // The queue as it stands before this request: its turn posts the request.
+    const idle = this.client.whenIdle();
+    void this.step(head);
+    let bound: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([idle, new Promise<void>((done) => (bound = setTimeout(done, 0)))]);
+    clearTimeout(bound);
+    return true;
   }
   /**
    * Computes the next day while fewer than the pace's run-ahead days wait to be shown, never past
@@ -874,6 +903,14 @@ export class ProgressionController {
    * computed once it is due.
    */
   private compute() {
+    const head = this.nextHead(0);
+    if (head) void this.step(head);
+  }
+  /**
+   * The world the next day is computed from, when one may be computed now; `showing` days held are
+   * about to be shown and count as shown.
+   */
+  private nextHead(showing: number) {
     const state = gameStore.getSnapshot(),
       shown = state.view?.world,
       last = this.ahead.at(-1);
@@ -882,10 +919,11 @@ export class ProgressionController {
     const head = last?.after ?? shown;
     if (head.critical || careerEnded(head)) return;
     const depth = this.runAhead[this.store.getState().pace];
-    if (this.ahead.length >= Math.max(depth, Date.now() >= this.due! ? 1 : 0)) return;
+    const held = this.ahead.length - showing;
+    if (held >= Math.max(depth, !showing && Date.now() >= this.due! ? 1 : 0)) return;
     // The day on screen may itself stop the clock: a start on a match eve.
     if (!last && this.eveStop(head)) return;
-    void this.step(head);
+    return head;
   }
   /** One day computed ahead; it is shown on its turn. */
   private async step(before: World) {
