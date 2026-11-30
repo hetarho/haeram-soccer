@@ -21,7 +21,7 @@
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 72 | 72 | - | 0 |
+| MATCH | 73 | 73 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
@@ -29,7 +29,7 @@
 | HIST | 32 | 32 | - | 0 |
 | SAVE | 78 | 78 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 23 | 23 | - | 0 |
+| PLAYER | 24 | 24 | - | 0 |
 
 ## review
 | id | st |
@@ -81,6 +81,9 @@
 | T1117 | Move squad spread and lineup selection out of the world module | ARCH | - | todo |
 | T1118 | Move NPC market top-level clusters into their own files | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
+| T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
+| T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
+| T1113 | Measure match ratings and award positions together | MATCH PLAYER | T1111 T1112 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -105,3 +108,4 @@
 - ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Table refreshed from main run 46351352689 (longest shard 24.1 min, was 54.0); run 46354541062 passed all five in 14.4–19.6 min. club-identity-observation.spec.ts:80 failed once in 46351352689 (keeper colour 0 px at the whistle frame) and passed on the next run — watch it as a flake under test-level scheduling.
 - ti30 (261130, gusta-self-improve): review/test-time-261130 → T1099–T1101 landed (whistle-frame wait, presentation setup trims, locale render check 16.5 s → 4.1 s). Main run 46364409522 passed all five shards in 12.1–17.9 min (presentation-settings 9.5, mobile-match-presentation 9.8 worker-minutes); keep watching club-identity-observation.spec.ts:80. F3–F6, F8, F10 stay deferred and F5 parked for the owner.
 - sl30 (261130, owner request): T1102, T1103 and T1105 landed — the start address's slot screen opens no game database (WEB r235 WEB-62); a game opens from its slot's 이어하기. Pre-existing import/recovery edges found by the independent reviews are listed under limits in tasks/done/T1105. Making open-game itself faster is a separate perf follow-up (measured 261130 on hq-dev1 under load ~20–30: a 50-season career opens in ~6.7 s, a fresh 2000 takeover in ~12 s; validateWorld, rowsToWorld and saver.prime dominate).
+- gusta-implement-task T1111

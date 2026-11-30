@@ -1,5 +1,5 @@
 # MATCH Observable match simulation
-> r72 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
+> r73 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
 
 ## decisions
 - MATCH-1 [o] Every match is settled once, as one joint probabilistic draw of its whole record (→!MATCH-22/26/27): two halves of 45 minutes plus added time, and extra time and a shoot-out where →MATCH-6 calls for them. The record is the only source of match facts; an own match's script and picture (→!MATCH-38/39) are made from it and never change it. ← one way of settling a match for every club, and a picture that cannot disagree with the record
@@ -361,15 +361,17 @@
 - MATCH-43 [o] A match rating rewards chance creation, finishing, ball wins and saves in proportion to the position played, with a bounded off-ball allowance (→!MATCH-41/42 →=PLAYER-26).
   - Ball use = min(1.60, 0.11 × successful take-ons + 0.09 × key passes + 0.40 × xA in goals + 0.04 × line-breaking passes). Read the settled xA hundredths in goal units.
   - Defence = min(2.00, 0.12 × tackles + 0.14 × interceptions + 0.25 × own-box wins + 0.24 × saves). Box wins receive a contextual bonus on top of the ordinary credit.
-  - Finishing = min(2.40, 0.80 × goals + 0.45 × assists + 0.06 × non-goal shots on target).
+  - Finishing = min(3.50, 0.95 × goals + 0.55 × assists + 0.06 × non-goal shots on target + 0.40 × max(0, goals − 1)).
   - Errors = min(0.40, 0.025 × failed take-ons + 0.035 × fouls) plus 0.75 when dismissed, otherwise 0.15 per yellow. A second-yellow dismissal uses the dismissal charge.
-  | line | ball use weight | defence weight | routine activity allowance |
-  |---|---:|---:|---:|
-  | GK | 0.40 | 1.15 | 0.50 |
-  | DF | 0.75 | 1.55 | 0.50 |
-  | MF | 1.00 | 0.80 | 0.70 |
-  | FW | 1.00 | 0.60 | 0.45 |
-  - Start at 6.0 and add the weighted ball use, weighted defence, finishing and off-ball allowance. Subtract errors and the routine activity allowance × min(1, minutes / 90). Use action totals as recorded in the player's stint so a late decisive contribution counts without extrapolating cameo statistics to 90 minutes. Clamp once to 1.0–10.0 and round to the nearest tenth, halves upward.
+  | line | ball use weight | defence weight | routine activity allowance | upper-range weight |
+  |---|---:|---:|---:|---:|
+  | GK | 0.40 | 1.15 | 0.50 | 0.40 |
+  | DF | 0.75 | 1.55 | 0.50 | 0.40 |
+  | MF | 1.00 | 0.80 | 0.70 | 0.65 |
+  | FW | 1.00 | 0.60 | 0.45 | 0.75 |
+  - Start at 6.0 and add the weighted ball use, weighted defence, finishing and off-ball allowance. Subtract errors and the routine activity allowance × min(1, minutes / 90). Add min(0.80, max(0, this unrounded score − 6.8) × weighted upper-range weight). Use action totals as recorded in the player's stint so a late decisive contribution counts without extrapolating cameo statistics to 90 minutes. Clamp once to 1.0–10.0 and round to the nearest tenth, halves upward.
+  - Calibrate on full seeded seasons. Target an appearance-weighted overall mean around 6.6–6.9, preserving an in-band baseline within 0.10 points, and ordinary starter season means around 6.6–7.1. Report each top flight's best league-only minute-weighted mean at 1,350 rated league minutes or more against a target around 7.7–8.3. Best DF and GK league means are typically around 7.5–7.9. Typical quiet full appearances score around 6.2–6.8, two-goal appearances about 8.5 or better, and hat-tricks at least 9.0 with comparable ordinary play.
+  - Apply the formula at new settlements. Keep earlier settled ratings and their contributions to the ongoing season at their recorded values (→~HIST-24).
 
 ## flow
 - Fixture: prepared squads and fixture conditions → aggregate joint match facts (→ extra time and shootout in a cup tie) → complete record → invariant validation → ordinary world settlement and bounded aggregates.
@@ -379,6 +381,7 @@
 - A career on an earlier match model moves to this one prospectively at its next safe boundary (→SAVE-23); its settled matches keep their records.
 
 ## chg
+- r73 261201 MATCH-43✎ finishing cap/goal/assist 2.40/0.80/0.45→3.50/0.95/0.55 plus 0.40 for each goal after the first; uniform post-finishing scale→bounded role-weighted lift above 6.8 with seeded season targets and prospective settlement
 - r72 261130 MATCH-43✎ DF defence weight 1.10→1.55 and routine activity allowance 0.65→0.50
 - r71 261129 MATCH-26✎ complete numerical result→also carries post-takeover match ratings · MATCH-41+ eligible appearances, actual slot weights and settlement parity · MATCH-42+ attributed own-box defensive wins · MATCH-43+ capped action scoring, position coefficients and off-ball allowance
 - r70 261119 MATCH-16✎ the place fit within 0.1% in other fixtures→exact in every fixture (measured 261119 after T983: the tolerance saved 1.2% of a non-match day and moved NPC per-90 role averages by up to 0.8%)
