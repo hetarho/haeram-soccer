@@ -2930,10 +2930,10 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-self-improve-si01-d9be77fe",
-      "head": "40a4b8e923a5b2aded1efeb085a09ae1e4e4f226",
+      "head": "7d635bfe39ee3e025fce2dd986b0042d3f9b726d",
       "land": "main",
-      "status": "ready",
-      "at": "2026-11-30T18:36:37.551Z",
+      "status": "working",
+      "at": "2026-11-30T19:12:10.619Z",
       "agentChecks": [
         {
           "id": "T1114-ac-e2e-pace-options",
@@ -3257,6 +3257,68 @@
           "owner": "si01 coordinator",
           "candidate": null,
           "duplicationReason": "T1120-browser-trace counts days per 60 s without the ARCH-34 interval, hash parity or keep/revert rule; this check adds those and can reuse the same paired runs"
+        },
+        {
+          "id": "T1127-equivalence",
+          "scenario": "The new nextOwnFixture returns the same fixture object as the copy-filter-sort original.",
+          "steps": [
+            "Run pnpm exec vitest run packages/engine/src/calendar packages/engine/src/stopping packages/engine/src/next-event (calendar.test.ts is outside the unit project, so this runs without --project unit)",
+            "The nextOwnFixture cases compare the new function with a verbatim copy of the old one on 300 generated worlds that contain ties and cup winners, plus fixed tie-break and cup cases"
+          ],
+          "expected": "Identical object for every generated and fixed world; fixture days finite; existing calendar, stopping and next-event tests pass.",
+          "observed": "Passed: 6 test files, 38 tests (calendar.test, calendar.fast-path.test, calendar.progression-eng.test, stopping.test (15 tests), next-event.test, next-event-bound.test). With --project unit, 2 files and 19 tests pass. Mutating the tie-break or dropping the cup scan makes all three nextOwnFixture tests fail. vibe check --tier task passed earlier; code unchanged since.",
+          "evidence": [
+            "packages/engine/src/calendar.test.ts",
+            "packages/engine/src/stopping.test.ts",
+            "vibe check --tier task passed"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1127-perf-ab",
+          "scenario": "ab.mjs view workload comparing HEAD with the candidate under ARCH-34.",
+          "steps": [
+            "node scripts/perf/ab.mjs --base HEAD --workload view",
+            "Compare the output hashes and the CPU and wall ratio intervals"
+          ],
+          "expected": "Equal hashes; report CPU and wall ratios and intervals honestly.",
+          "observed": "Hashes equal (7b5c0215d2238175). Own days: CPU x0.998 [0.968, 1.028], wall x1.016 [0.958, 1.079]. Other days: CPU x0.906 [0.804, 1.008], wall x0.886 [0.700, 1.161]. All intervals contain 1; flat or noisy, no speed-up claimed.",
+          "evidence": [
+            "scripts/perf/ab.mjs --workload view output, recorded in the task result"
+          ],
+          "status": "pass",
+          "reason": "Measurement recorded as required, with wall time beside CPU; the result is flat, not a speed-up pass.",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "worker",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1127-day-loop-integration",
+          "scenario": "The day-loop equivalence integration tests still hold with the new function.",
+          "steps": [
+            "pnpm run verify:batch on the shared candidate"
+          ],
+          "expected": "calendar.progression, season and full-model-throughput equivalence tests pass.",
+          "observed": "Not run by this worker; integration tier belongs to the shared gate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration and full suites run once in the shared final gate, not per task.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "si01 coordinator",
+          "candidate": null,
+          "duplicationReason": ""
         }
       ],
       "verificationCommands": [
