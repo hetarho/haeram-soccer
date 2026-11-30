@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T06:03:17.269Z",
-  "sourceCommit": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
+  "snapshotAt": "2026-11-30T06:05:26.775Z",
+  "sourceCommit": "2be65132869a61997c10366c6349d2a6a9555362",
   "group": {
     "id": "ti30-tests",
     "branch": "gusta-session-self-improve-ti30-7e7f78cb",
@@ -11,6 +11,114 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "2be65132869a61997c10366c6349d2a6a9555362",
+      "at": "2026-11-30T06:05:21.068Z",
+      "verified": false,
+      "owner": {
+        "tag": "ti30",
+        "branch": "gusta-session-self-improve-ti30-7e7f78cb"
+      },
+      "checks": [
+        "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n"
+      ],
+      "agentChecks": [
+        {
+          "id": "T1100-ci-durations",
+          "scenario": "The two trimmed presentation journeys pass in CI Chromium and cost fewer worker-minutes than before",
+          "steps": [
+            "Run the next main CI Chromium shards containing tests/e2e/mobile-match-presentation.spec.ts and tests/e2e/presentation-settings.spec.ts",
+            "Read the public chromium-file-duration and failure annotations for both files"
+          ],
+          "expected": "Both files pass. Their worker-minutes are at or below 10.8 / 9.2 (mobile-match-presentation) and 11.7 / 10.3 (presentation-settings).",
+          "observed": "Not run: browser journeys run only in CI after the push (ARCH-30), and this unit has no CI candidate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "This unit does not run Playwright locally and has no integration candidate. Only main CI can produce the duration annotations.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1099-task-checks",
+          "scenario": "Task-tier static and affected-unit checks on the spec edit",
+          "steps": [
+            "vibe check --tier task --diff-base 620690712c6bbe2d951d601346ea336c53f9acbf --task T1099"
+          ],
+          "expected": "typecheck, lint, format, i18n and affected units pass",
+          "observed": "All five checks passed, none from cache (tree 87cfe9bafa99f69385412c95e54e71c8e7a1e00f)",
+          "evidence": [
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-78aa8e82-bb6b-4a4a-b860-aab6c8120f20.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4c66969a-93ca-4305-82a3-6f4a0109f9a8.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-219265ea-f8c9-42ee-beed-a590d93e44de.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-5628dfe8-729d-4c83-8f4c-34c4e5a1c0b2.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a12442a-9d0d-46a7-b99b-208f02dce1f3.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "task",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1099-ci-keeper-colours",
+          "scenario": "Chromium CI runs the phone-scale club-identity observation case on main",
+          "steps": [
+            "After the next main push, read the public Chromium check-run annotations for tests/e2e/club-identity-observation.spec.ts › 'the live Canvas wears the recorded stripes, checks and keeper colours at phone scale'",
+            "Classify the result as a pass, a failure in paintedWhistle's meta wait (staging did not finish in 60 s), or a failure at the keeper threshold after the frame was painted"
+          ],
+          "expected": "The case passes; a failure names its frame state",
+          "observed": "Not run: browser journeys run only in CI (ARCH-30), and no integration candidate was observed by this worker",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The browser journey belongs to CI on main, after the host commits and pushes this change",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1101-locale-exhaustive-collected",
+          "scenario": "The exhaustive locale case still renders every message of every registered locale at the same counts, collects failures and asserts once per locale, with readable failure output",
+          "steps": [
+            "Run pnpm exec vitest run --project unit apps/web/src/presentation/locale.test.ts three times before and three times after the edit",
+            "Temporarily set en-GB shell.menu to '{name} 설정' and run the case, then revert",
+            "Temporarily put Korean text in en-GB shell.menu and shell.help, add a test wrapper returning 'News {name}' for en-GB shell.gameSettings, run the case, then revert",
+            "Run vibe check --tier task --diff-base 620690712 --task T1101"
+          ],
+          "expected": "The case passes at the same render counts and finishes faster. A broken translation fails with the locale, message ID, count and rendered text, capped at 20 lines plus a count. Task-tier checks pass.",
+          "observed": "Case time went from 16.3/18.7/16.6 s to 4.5/3.5/4.2 s, with 31/31 tests passing each run. Edit (a) failed in validateLocalePack, naming shell.menu. Edit (b) failed with 'en-GB: expected [ …(21) ]', listing shell.menu and shell.help Korean-text lines and shell.gameSettings unresolved-parameter lines with counts and rendered text, then '… and 4 more'. The task-tier check passed: typecheck, lint, format, i18n and affected units 31/31.",
+          "evidence": [
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-3e4f9cb3-01c0-43ce-9e0a-8eb16a0e033d.log",
+            "/tmp/claude-2378/-home-deep-haeram--gusta-worktrees-haeram-soccor-17cecd52-ti30-tests-T1101-930c3562/9f1da279-4df5-4855-902a-b52c0aed1318/scratchpad/proof-a.txt",
+            "/tmp/claude-2378/-home-deep-haeram--gusta-worktrees-haeram-soccor-17cecd52-ti30-tests-T1101-930c3562/9f1da279-4df5-4855-902a-b52c0aed1318/scratchpad/proof-b.txt",
+            "spec/tasks/T1101.locale-render-check-without-per-render-assertions.md result section"
+          ],
+          "status": "pass",
+          "reason": "Ran task-stage unit checks on this host",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "task",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ]
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "agentChecks": [
       {
@@ -109,7 +217,7 @@
       "T1100",
       "T1101"
     ],
-    "runner": {
+    "lastRun": {
       "id": "84c56740-d06b-4d41-8ac4-8870950508ab",
       "adapter": "builtin",
       "providers": {
@@ -132,35 +240,9 @@
         }
       ],
       "startedAt": "2026-11-30T06:02:32.504Z",
-      "autopilot": true,
-      "decisionWaitMs": 900000
-    },
-    "lastRun": {
-      "id": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
-      "adapter": "builtin",
-      "providers": {
-        "worker": {
-          "provider": "claude",
-          "model": null,
-          "version": "2.1.332 (Claude Code)"
-        },
-        "reviewer": {
-          "provider": "codex",
-          "model": null,
-          "version": "codex-cli 0.169.0"
-        }
-      },
-      "workers": [
-        {
-          "provider": "claude",
-          "model": null,
-          "version": "2.1.332 (Claude Code)"
-        }
-      ],
-      "startedAt": "2026-11-30T05:56:50.003Z",
-      "stoppedAt": "2026-11-30T06:02:01.852Z",
-      "dispatched": 2,
-      "outcome": "needs-attention",
+      "stoppedAt": "2026-11-30T06:05:22.804Z",
+      "dispatched": 1,
+      "outcome": "completed",
       "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
@@ -414,6 +496,9 @@
       "submittedBase": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
       "submissionId": "cd223a51-5187-4c5c-8e62-96392d5bf121",
       "submittedAt": "2026-11-30T06:02:25.149Z",
+      "integratedCommit": "2be65132869a61997c10366c6349d2a6a9555362",
+      "integratedAt": "2026-11-30T06:05:15.041Z",
+      "cleanedAt": "2026-11-30T06:05:22.747Z",
       "risk": null,
       "agentChecks": [
         {
@@ -477,7 +562,14 @@
           "verification": []
         }
       ],
-      "verification": []
+      "verification": [],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint",
+          "startedAt": "2026-11-30T06:03:20.562Z",
+          "finishedAt": "2026-11-30T06:05:14.628Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -2248,6 +2340,226 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 705,
+      "at": "2026-11-30T06:05:14.790Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint",
+            "startedAt": "2026-11-30T06:03:20.562Z",
+            "finishedAt": "2026-11-30T06:05:14.628Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 706,
+      "at": "2026-11-30T06:05:15.041Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "2be65132869a61997c10366c6349d2a6a9555362",
+        "integratedAt": "2026-11-30T06:05:15.041Z"
+      }
+    },
+    {
+      "sequence": 707,
+      "at": "2026-11-30T06:05:21.089Z",
+      "type": "group",
+      "group": "ti30-tests",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "2be65132869a61997c10366c6349d2a6a9555362",
+          "at": "2026-11-30T06:05:21.068Z",
+          "verified": false,
+          "owner": {
+            "tag": "ti30",
+            "branch": "gusta-session-self-improve-ti30-7e7f78cb"
+          },
+          "checks": [
+            "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n"
+          ],
+          "agentChecks": [
+            {
+              "id": "T1100-ci-durations",
+              "scenario": "The two trimmed presentation journeys pass in CI Chromium and cost fewer worker-minutes than before",
+              "steps": [
+                "Run the next main CI Chromium shards containing tests/e2e/mobile-match-presentation.spec.ts and tests/e2e/presentation-settings.spec.ts",
+                "Read the public chromium-file-duration and failure annotations for both files"
+              ],
+              "expected": "Both files pass. Their worker-minutes are at or below 10.8 / 9.2 (mobile-match-presentation) and 11.7 / 10.3 (presentation-settings).",
+              "observed": "Not run: browser journeys run only in CI after the push (ARCH-30), and this unit has no CI candidate.",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "This unit does not run Playwright locally and has no integration candidate. Only main CI can produce the duration annotations.",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1099-task-checks",
+              "scenario": "Task-tier static and affected-unit checks on the spec edit",
+              "steps": [
+                "vibe check --tier task --diff-base 620690712c6bbe2d951d601346ea336c53f9acbf --task T1099"
+              ],
+              "expected": "typecheck, lint, format, i18n and affected units pass",
+              "observed": "All five checks passed, none from cache (tree 87cfe9bafa99f69385412c95e54e71c8e7a1e00f)",
+              "evidence": [
+                "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-78aa8e82-bb6b-4a4a-b860-aab6c8120f20.log",
+                "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4c66969a-93ca-4305-82a3-6f4a0109f9a8.log",
+                "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-219265ea-f8c9-42ee-beed-a590d93e44de.log",
+                "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-5628dfe8-729d-4c83-8f4c-34c4e5a1c0b2.log",
+                "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a12442a-9d0d-46a7-b99b-208f02dce1f3.log"
+              ],
+              "status": "pass",
+              "reason": "",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "task",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1099-ci-keeper-colours",
+              "scenario": "Chromium CI runs the phone-scale club-identity observation case on main",
+              "steps": [
+                "After the next main push, read the public Chromium check-run annotations for tests/e2e/club-identity-observation.spec.ts › 'the live Canvas wears the recorded stripes, checks and keeper colours at phone scale'",
+                "Classify the result as a pass, a failure in paintedWhistle's meta wait (staging did not finish in 60 s), or a failure at the keeper threshold after the frame was painted"
+              ],
+              "expected": "The case passes; a failure names its frame state",
+              "observed": "Not run: browser journeys run only in CI (ARCH-30), and no integration candidate was observed by this worker",
+              "evidence": [],
+              "status": "not-run",
+              "reason": "The browser journey belongs to CI on main, after the host commits and pushes this change",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1101-locale-exhaustive-collected",
+              "scenario": "The exhaustive locale case still renders every message of every registered locale at the same counts, collects failures and asserts once per locale, with readable failure output",
+              "steps": [
+                "Run pnpm exec vitest run --project unit apps/web/src/presentation/locale.test.ts three times before and three times after the edit",
+                "Temporarily set en-GB shell.menu to '{name} 설정' and run the case, then revert",
+                "Temporarily put Korean text in en-GB shell.menu and shell.help, add a test wrapper returning 'News {name}' for en-GB shell.gameSettings, run the case, then revert",
+                "Run vibe check --tier task --diff-base 620690712 --task T1101"
+              ],
+              "expected": "The case passes at the same render counts and finishes faster. A broken translation fails with the locale, message ID, count and rendered text, capped at 20 lines plus a count. Task-tier checks pass.",
+              "observed": "Case time went from 16.3/18.7/16.6 s to 4.5/3.5/4.2 s, with 31/31 tests passing each run. Edit (a) failed in validateLocalePack, naming shell.menu. Edit (b) failed with 'en-GB: expected [ …(21) ]', listing shell.menu and shell.help Korean-text lines and shell.gameSettings unresolved-parameter lines with counts and rendered text, then '… and 4 more'. The task-tier check passed: typecheck, lint, format, i18n and affected units 31/31.",
+              "evidence": [
+                "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-3e4f9cb3-01c0-43ce-9e0a-8eb16a0e033d.log",
+                "/tmp/claude-2378/-home-deep-haeram--gusta-worktrees-haeram-soccor-17cecd52-ti30-tests-T1101-930c3562/9f1da279-4df5-4855-902a-b52c0aed1318/scratchpad/proof-a.txt",
+                "/tmp/claude-2378/-home-deep-haeram--gusta-worktrees-haeram-soccor-17cecd52-ti30-tests-T1101-930c3562/9f1da279-4df5-4855-902a-b52c0aed1318/scratchpad/proof-b.txt",
+                "spec/tasks/T1101.locale-render-check-without-per-render-assertions.md result section"
+              ],
+              "status": "pass",
+              "reason": "Ran task-stage unit checks on this host",
+              "replaces": [],
+              "stage": "unit",
+              "required": true,
+              "owner": "task",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ]
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 708,
+      "at": "2026-11-30T06:05:21.269Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 709,
+      "at": "2026-11-30T06:05:22.747Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-11-30T06:05:22.747Z"
+      }
+    },
+    {
+      "sequence": 710,
+      "at": "2026-11-30T06:05:22.804Z",
+      "type": "group",
+      "group": "ti30-tests",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "84c56740-d06b-4d41-8ac4-8870950508ab",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.332 (Claude Code)"
+            },
+            "reviewer": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.169.0"
+            }
+          },
+          "workers": [
+            {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.332 (Claude Code)"
+            }
+          ],
+          "startedAt": "2026-11-30T06:02:32.504Z",
+          "stoppedAt": "2026-11-30T06:05:22.804Z",
+          "dispatched": 1,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
