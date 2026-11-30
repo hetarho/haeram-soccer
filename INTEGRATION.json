@@ -2890,7 +2890,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 339439
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "4ecbb2895b7b4c9ba99069de9968b80076c48e50",
     "cohort": [
@@ -2976,16 +2976,213 @@
     "at": "2026-11-30T10:05:57.410Z",
     "deadline": "2026-11-30T11:05:45.395Z",
     "candidate": "0eea6f27087ea75f7719a58cd209d459f09460b6",
-    "checks": [],
+    "checks": [
+      {
+        "command": "verification-plan:scripts/verification-plan.json",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": true,
+        "stale": false,
+        "ms": 30068,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "4ecbb2895b7b4c9ba99069de9968b80076c48e50",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "0eea6f27087ea75f7719a58cd209d459f09460b6",
+        "tree": "6c405a28d7e6162c6c640db5fd7dbf3ece10d863",
+        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-2701af24-4347-49af-a0f2-8a2bd86f33f1.log",
+        "tail": [
+          "\",\"typecheck\"],\"pid\":341742,\"started\":\"2026-11-30T10:06:16.077Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.169Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.731Z\",\"elapsedMs\":28659,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+          "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelling\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+          "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelled\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.758Z\",\"elapsedMs\":28680,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+          "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelling\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+          "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelled\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.781Z\",\"elapsedMs\":28700,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+          "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/report.json\"}"
+        ],
+        "failedTests": [],
+        "plan": {
+          "source": "scripts/verification-plan.json",
+          "checks": [
+            "verify-batch"
+          ]
+        },
+        "checks": [
+          {
+            "id": "verify-batch",
+            "command": "pnpm run verify:batch",
+            "inputs": [
+              "*.json",
+              "*.mjs",
+              "*.toml",
+              "*.ts",
+              "*.yaml",
+              ".github",
+              ".gitignore",
+              ".node-version",
+              ".prettierignore",
+              "apps",
+              "artifacts",
+              "packages",
+              "patches",
+              "scripts",
+              "tests"
+            ],
+            "inputFingerprint": "b6c29b9b63614f397159d6d1b48463c8ed200d65c6205c9c024a19b596c200e3",
+            "executionFingerprint": "6ccf6ed30d25067c14bf5d4d51024823f93f689886339e3442a93330b8f5c063",
+            "ok": false,
+            "status": "failed",
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": true,
+            "stale": false,
+            "ms": 29924,
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-2701af24-4347-49af-a0f2-8a2bd86f33f1.log",
+            "failedTests": [],
+            "tail": [
+              "\",\"typecheck\"],\"pid\":341742,\"started\":\"2026-11-30T10:06:16.077Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.169Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.731Z\",\"elapsedMs\":28659,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+              "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelling\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelled\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.758Z\",\"elapsedMs\":28680,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+              "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelling\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelled\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.781Z\",\"elapsedMs\":28700,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+              "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/report.json\"}"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": true,
+              "escalated": false
+            }
+          }
+        ],
+        "failedCheckIds": [
+          "verify-batch"
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": true,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "0eea6f27087ea75f7719a58cd209d459f09460b6",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": true,
+            "stale": false,
+            "ms": 30068,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "4ecbb2895b7b4c9ba99069de9968b80076c48e50",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "0eea6f27087ea75f7719a58cd209d459f09460b6",
+            "tree": "6c405a28d7e6162c6c640db5fd7dbf3ece10d863",
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-2701af24-4347-49af-a0f2-8a2bd86f33f1.log",
+            "tail": [
+              "\",\"typecheck\"],\"pid\":341742,\"started\":\"2026-11-30T10:06:16.077Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.169Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.731Z\",\"elapsedMs\":28659,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+              "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelling\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelled\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.758Z\",\"elapsedMs\":28680,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+              "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelling\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelled\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.781Z\",\"elapsedMs\":28700,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+              "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/report.json\"}"
+            ],
+            "failedTests": [],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "b6c29b9b63614f397159d6d1b48463c8ed200d65c6205c9c024a19b596c200e3",
+                "executionFingerprint": "6ccf6ed30d25067c14bf5d4d51024823f93f689886339e3442a93330b8f5c063",
+                "ok": false,
+                "status": "failed",
+                "exitCode": 1,
+                "cached": false,
+                "timedOut": false,
+                "cancelled": true,
+                "stale": false,
+                "ms": 29924,
+                "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-2701af24-4347-49af-a0f2-8a2bd86f33f1.log",
+                "failedTests": [],
+                "tail": [
+                  "\",\"typecheck\"],\"pid\":341742,\"started\":\"2026-11-30T10:06:16.077Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/typecheck.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.169Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.731Z\",\"elapsedMs\":28659,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelling\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"lint\",\"status\":\"cancelled\",\"command\":\"pnpm run lint\",\"argv\":[\"pnpm\",\"run\",\"lint\"],\"pid\":341743,\"started\":\"2026-11-30T10:06:16.081Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/lint.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.200Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.758Z\",\"elapsedMs\":28680,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelling\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"format:check\",\"status\":\"cancelled\",\"command\":\"pnpm run format:check\",\"argv\":[\"pnpm\",\"run\",\"format:check\"],\"pid\":341745,\"started\":\"2026-11-30T10:06:16.084Z\",\"exitCode\":null,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/format_check.stderr.log\",\"cancelRequested\":{\"at\":\"2026-11-30T10:06:44.230Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-11-30T10:06:44.781Z\",\"elapsedMs\":28700,\"commandExitCode\":null,\"signal\":\"SIGTERM\"}",
+                  "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f/.tmp/verification/2026-11-30T10-06-15-862Z-341692/report.json\"}"
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": true,
+                  "escalated": false
+                }
+              }
+            ],
+            "failedCheckIds": [
+              "verify-batch"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": true,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-11-30T10:06:45.862Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-c3c07171-a34e-4b28-8877-4770b8314a9f",
     "branch": "integration/c3c07171-a34e-4b28-8877-4770b8314a9f",
     "version": {
       "skipped": "manual",
       "from": "0.8.29",
       "to": "0.8.30"
-    }
+    },
+    "ciCommands": [
+      "pnpm exec tsx scripts/chromium-shard.ts 1/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 2/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 3/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
+    ]
   },
   "history": [
     {
