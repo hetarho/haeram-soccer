@@ -62,7 +62,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |
-| T1075 | Increase the rating credit for productive defending | ARCH MATCH PLAYER | T1072 | doing@261130.rate30 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
