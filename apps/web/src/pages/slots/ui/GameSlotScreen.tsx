@@ -34,6 +34,7 @@ export function GameSlotScreen({
   slots,
   onEnter,
   onNew,
+  onRecovery,
   onExport,
   onRemovedInPlay,
 }: {
@@ -41,6 +42,8 @@ export function GameSlotScreen({
   onEnter: () => void;
   /** Readies the slot (saving the game in play) and opens founding for it. */
   onNew: (slot: number) => Promise<void>;
+  /** A slot's game failed to open as corrupted: its recovery path opens (→WEB-8, →SAVE-31). */
+  onRecovery: (slot: number) => void;
   onExport: (file: Uint8Array, label: string) => void;
   /** The game in play was deleted: a fresh page reads what remains, on this screen. */
   onRemovedInPlay: () => void;
@@ -66,6 +69,8 @@ export function GameSlotScreen({
   }, [slots, loading, clientError]);
   const [working, setWorking] = useState('');
   const [error, setError] = useState('');
+  /** The slot whose game 이어하기 is opening: only it reads 불러오는 중. */
+  const [continuing, setContinuing] = useState<number>();
   const [confirm, setConfirm] = useState<{ kind: 'delete' | 'overwrite'; slot: number }>();
   const busy = !!working || loading;
   const run = async (label: string, task: () => Promise<void>) => {
@@ -83,6 +88,20 @@ export function GameSlotScreen({
   const entryOf = (slot: number) => index.slots[slot];
   const live = (entry: GameEntry) =>
     world && entry.worldId === world.id ? summarize(world) : entry.summary;
+  const continueSlot = (slot: number) => {
+    const gameId = entryOf(slot)?.id;
+    setContinuing(slot);
+    return run('slots.loadingGame', async () => {
+      try {
+        await slots.continue(slot);
+      } catch (failure) {
+        // A corrupted game is not a slot-screen error: it opens its recovery path.
+        if (gameId && gameStore.getSnapshot().recovery?.gameId === gameId) return onRecovery(slot);
+        throw failure;
+      }
+      onEnter();
+    }).finally(() => setContinuing(undefined));
+  };
   const exportSlot = (slot: number) =>
     run('slots.exporting', async () => {
       const file = await slots.exportFile(slot);
@@ -178,7 +197,7 @@ export function GameSlotScreen({
                 </li>
               );
             const summary = live(entry),
-              inPlay = index.active === slot && !!world && world.id === entry.worldId;
+              inPlay = index.active === slot;
             const earlier = earlierRules(entry);
             if (earlier)
               // A career of earlier rules never opens: it can be kept as a file or deleted (→SAVE-16).
@@ -270,16 +289,9 @@ export function GameSlotScreen({
                     data-ui="primary"
                     className={a.primary}
                     disabled={busy}
-                    onClick={() =>
-                      void run('slots.loadingGame', async () => {
-                        await slots.continue(slot);
-                        onEnter();
-                      })
-                    }
+                    onClick={() => void continueSlot(slot)}
                   >
-                    {localizeValue(
-                      t(loading && index.active === slot ? 'slots.loading' : 'slots.continue'),
-                    )}
+                    {localizeValue(t(continuing === slot ? 'slots.loading' : 'slots.continue'))}
                   </button>
                   <details data-ui="disclosure" className={s.more}>
                     <summary>{localizeValue(t('slots.manage'))}</summary>

@@ -727,12 +727,19 @@ export function App() {
     [controller, setController] = useState<ProgressionController>(),
     [localError, setLocalError] = useState(''),
     [replacing, setReplacing] = useState(false),
-    [screen, setScreen] = useState(initialScreen),
+    [screen, setScreenState] = useState(initialScreen),
     [slots, setSlots] = useState<GameSlots>(),
     [targetSlot, setTargetSlot] = useState<number>(),
     [pendingImport, setPendingImport] = useState<Uint8Array>(),
     [moreOpen, setMoreOpen] = useState(false),
     [guideOpen, setGuideOpen] = useState(false);
+  // The client starts before `screen` is readable in the mount effect, and a takeover reads it
+  // later: the ref mirrors it, set together with the state (→WEB-62).
+  const screenRef = useRef(screen);
+  const setScreen = useCallback((next: 'slots' | 'game') => {
+    screenRef.current = next;
+    setScreenState(next);
+  }, []);
   const { page, replacePage } = useNavigation();
   const mobileNavigation = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -777,7 +784,9 @@ export function App() {
       setClient(c);
       setController(progression);
       setSlots(library);
-      void c.start();
+      // Only a tab in a game opens the game in play: the slot screen needs the game file listing
+      // alone, and a game opens from its slot's 이어하기 (→WEB-62).
+      void c.start(() => screenRef.current === 'game');
       return () => {
         document.removeEventListener('visibilitychange', visibility);
         window.removeEventListener('pagehide', leave);
@@ -835,7 +844,7 @@ export function App() {
     launched.current = true;
     // A game that fails to open shows the recovery path.
     if (loadFailed) setScreen('game');
-  }, [client, settled, loadFailed]);
+  }, [client, settled, loadFailed, setScreen]);
   const openSlots = () => {
     // Leaving play shows the days computed ahead at once, so the slot card has the saved date.
     controller?.pause(true);
@@ -856,6 +865,16 @@ export function App() {
   const enterGame = () => {
     rememberInGame(true);
     replacePage('dashboard');
+    setScreen('game');
+  };
+  /**
+   * A game continued from its slot failed as corrupted: the screen shows the failed-load view of
+   * a startup failure, naming that slot, with its recovery and export. It is not remembered as in
+   * a game, so a reload shows the slots again (→WEB-62, →WEB-8).
+   */
+  const showRecovery = (slot: number) => {
+    setTargetSlot(slot);
+    setReplacing(false);
     setScreen('game');
   };
   /** Readies a slot (parking the game in play) and opens the new game for it. */
@@ -1071,6 +1090,7 @@ export function App() {
                     slots={slots}
                     onEnter={enterGame}
                     onNew={startNew}
+                    onRecovery={showRecovery}
                     onExport={saveFile}
                     onRemovedInPlay={reloadToSlots}
                   />

@@ -8,6 +8,7 @@ import { MANAGER_GONE } from '../../packages/engine/src/operations';
 import { openSaveMenu } from './save-menu';
 import { savedFacts } from './club-identity-helpers';
 import { FUTURE_FILES } from '../fixtures/club-identity';
+import { continueSlot } from './slots';
 import { startCareer, startFlow } from './start';
 const found = async (page: import('@playwright/test').Page) => {
   await page.goto('/');
@@ -51,12 +52,14 @@ test('one playing tab: another offers 여기서 이어 하기, hands over and ta
       .getByRole('heading', { name: '게임이 다른 탭으로 옮겨 갔어요' }),
   ).toBeVisible({ timeout: 30000 });
   await expect(waiting).toHaveCount(0, { timeout: 30000 });
-  await second
-    .getByTestId('game-slots')
-    .getByRole('listitem', { name: '슬롯 1' })
-    .getByRole('button', { name: '이어하기' })
-    .click();
-  await expect(second.getByTestId('game-round')).toHaveText('1', { timeout: 10000 });
+  // The takeover lands on the slot screen with nothing open: the slot is usable and marked 진행 중
+  // as the game last played, and the game opens only from its 이어하기 (→WEB-62).
+  const taken = second.getByTestId('game-slots').getByRole('listitem', { name: '슬롯 1' });
+  await expect(taken).toContainText('진행 중');
+  await expect(taken.getByRole('button', { name: '이어하기' })).toBeEnabled();
+  await expect(second.getByTestId('club-hub')).toHaveCount(0);
+  await continueSlot(second, 1);
+  await expect(second.getByTestId('game-round')).toHaveText('1', { timeout: 30000 });
   await clubhouseTab(second).click();
   await expect(second.getByRole('button', { name: '자동 진행 시작', exact: true })).toBeEnabled();
   // The first tab takes it back the same way.

@@ -84,7 +84,6 @@
 | T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
 | T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
-| T1103 | Open no game behind the start address's slot screen | WEB SAVE | T1102 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
