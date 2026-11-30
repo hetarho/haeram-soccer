@@ -3205,7 +3205,272 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "e9f245d5-8682-450c-ab97-156c22db4881",
+    "owner": "br03",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 66110
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
+    "cohort": [
+      {
+        "id": "6b65efbc4391c8397aaa4f57",
+        "tag": "mn30",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-mn30-dff58c5b",
+        "head": "530f5ca42adb9bd6c23b44dd28415146024f7aea",
+        "agentChecks": [
+          {
+            "id": "T1088-batch",
+            "scenario": "Engine integration tests, world warm-up and the rest of the batch gate on the candidate containing the portable pow change",
+            "steps": [
+              "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
+            ],
+            "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
+            "observed": "Not run in this unit; task-tier checks and test:contract passed locally",
+            "evidence": [
+              "spec/tasks/done/T1088.portable-pow.md result limits"
+            ],
+            "status": "not-run",
+            "reason": "Integration and full suites belong to the host's shared final gate (ARCH-30)",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      },
+      {
+        "id": "49e41fadcdf19e8657a484ca",
+        "tag": "br03",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-br03-0be39d3f",
+        "head": "4aba03ef81b1d9921f95d2514180d118999de642",
+        "agentChecks": [
+          {
+            "id": "match-report-rating",
+            "scenario": "Verify newly settled and retained match grades on the fixed integration candidate.",
+            "steps": [
+              "At phone width, reveal a newly settled own match and compare a player’s grade, minutes and own-box wins with the saved contribution.",
+              "Open an unwatched report, a report saved under the earlier formula and an ungraded legacy report."
+            ],
+            "expected": "New and retained grades agree with their saved records. Ungraded legacy reports show no rating.",
+            "observed": "Not run during planning.",
+            "evidence": [
+              "spec/tasks/done/T1073.show-own-match-ratings.md"
+            ],
+            "status": "not-run",
+            "reason": "The planning unit had no fixed integration candidate or computer-use session.",
+            "replaces": [
+              "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "Reuses T1073’s acceptance check and its existing E2E replacement."
+          },
+          {
+            "id": "ballon-dor-rating",
+            "scenario": "Verify rated and legacy Ballon d’Or podiums on the fixed integration candidate.",
+            "steps": [
+              "At phone width, open Club Records and compare a newly closed rated podium’s order, total points, average rating, rated minutes and rating points with the archive.",
+              "Open retained and ungraded awards, reload the view and open a podium player’s sheet."
+            ],
+            "expected": "Rated podiums show the archived evidence, retained podiums preserve their order and points, and ungraded awards show no rating evidence. The view remains usable after reload.",
+            "observed": "Not run during planning.",
+            "evidence": [
+              "spec/tasks/done/T1074.show-ballon-dor-rating-evidence.md"
+            ],
+            "status": "not-run",
+            "reason": "The planning unit had no fixed integration candidate or computer-use session.",
+            "replaces": [
+              "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "Reuses T1074’s acceptance check and its existing E2E replacement."
+          },
+          {
+            "id": "T1123-full-replay",
+            "scenario": "Full-cohort rating and award integration validation",
+            "steps": [
+              "Run T1124's full replay on the fixed integration candidate."
+            ],
+            "expected": "Host reviews full-cohort rating ranges and award distribution.",
+            "observed": "Not run in this unit; T1124 owns the full replay.",
+            "evidence": [
+              "artifacts/benchmarks/rating-award-261201/README.md"
+            ],
+            "status": "not-run",
+            "reason": "Integration-stage coverage is deferred to the capable host; T1124 owns the full replay.",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1073",
+            "scenario": "Match-report rating integration acceptance",
+            "steps": [
+              "Compare new and retained match reports with saved ratings, minutes, and own-box wins; check legacy reports and the E2E replacement."
+            ],
+            "expected": "Report values match saved facts; legacy reports show the unavailable-grade state.",
+            "observed": "Not run by this unit; handed off to the capable integration host.",
+            "evidence": [
+              "T1073 E2E replacement"
+            ],
+            "status": "not-run",
+            "reason": "Integration computer-use belongs to the host.",
+            "replaces": [
+              "T1073"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable integration host",
+            "candidate": null,
+            "duplicationReason": "Reuses T1073's E2E replacement."
+          },
+          {
+            "id": "T1074",
+            "scenario": "Ballon d’Or rating integration acceptance",
+            "steps": [
+              "Compare new and retained podium order, points, and rating evidence with the archive, including legacy data, reload, and player sheet."
+            ],
+            "expected": "Displayed podium facts match the archive; legacy rating evidence remains unavailable.",
+            "observed": "Not run by this unit; handed off to the capable integration host.",
+            "evidence": [
+              "T1074 E2E replacement"
+            ],
+            "status": "not-run",
+            "reason": "Integration computer-use belongs to the host.",
+            "replaces": [
+              "T1074"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable integration host",
+            "candidate": null,
+            "duplicationReason": "Reuses T1074's E2E replacement."
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "85b2d45965b2d07e73f2e8fb",
+        "tag": "np19",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+        "status": "paused",
+        "at": "2026-11-18T20:53:44.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "ea1a0db8eec814a3c131d34b",
+        "tag": "sv19",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-sv19-0cc2a73b",
+        "status": "paused",
+        "at": "2026-11-19T13:00:21.749Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bdd614ebd62a8dd70a0866a2",
+        "tag": "facauto",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-facauto-7fb6ee3c",
+        "status": "paused",
+        "at": "2026-11-19T16:52:06.078Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "fb13eadd7bf9b51d38f9f565",
+        "tag": "ovr20",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-ovr20-f773a1bb",
+        "status": "paused",
+        "at": "2026-11-20T03:33:51.725Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "4cfd772b0e7dc044bcc22ca4",
+        "tag": "fs24h",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fs24h-dbfd0a77",
+        "status": "paused",
+        "at": "2026-11-24T18:09:34.655Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2b5da33895e04a910703597e",
+        "tag": "rate30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rate30-0a1dbf4e",
+        "status": "paused",
+        "at": "2026-11-30T02:55:38.477Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "0f884f5cb8b6c435d96eb549",
+        "tag": "st30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-st30-f3d01c68",
+        "status": "paused",
+        "at": "2026-11-30T10:57:58.325Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "cc8af490f85e548b627d34e1",
+        "tag": "si01",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-si01-d9be77fe",
+        "status": "working",
+        "at": "2026-11-30T15:38:03.781Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "b44355853018128fe699a846",
+        "tag": "br01",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-br01-c2cebb7d",
+        "status": "paused",
+        "at": "2026-11-30T15:57:25.806Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "dbfe5a1c866d89c1352072b3",
+        "tag": "br02",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-br02-f56f6361",
+        "status": "paused",
+        "at": "2026-11-30T16:43:18.999Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-11-30T17:23:09.637Z",
+    "deadline": "2026-12-01T00:44:04.660Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "992a85d0-2b0c-4f40-b673-da216c7b24d4",
