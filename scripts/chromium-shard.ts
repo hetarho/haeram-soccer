@@ -107,12 +107,21 @@ export function shardFiles(files: readonly string[], table: DurationTable, shard
   return assigned;
 }
 
+/**
+ * Pinned Playwright 1.63 reads a `--test-list` line as a comment when it starts with `#`, trims it,
+ * splits titles at `›` or `>`, takes a leading `[` as a project and a trailing `:<number>` as a
+ * line, so a path like that would silently select nothing.
+ */
+const UNLISTABLE = /^[#[]|[>›]|:\d+$|^\s|\s$/;
+
 /** `--test-list` lines: each file relative to `testDir`, as Playwright matches them. */
 export function testListLines(files: readonly string[], testDir = CHROMIUM_TEST_DIR): string[] {
   const prefix = `${testDir}/`;
   return files.map((file) => {
     if (!file.startsWith(prefix)) throw new Error(`${file} is outside ${testDir}`);
-    return file.slice(prefix.length);
+    const line = file.slice(prefix.length);
+    if (UNLISTABLE.test(line)) throw new Error(`${file} cannot be named in a Playwright test list`);
+    return line;
   });
 }
 

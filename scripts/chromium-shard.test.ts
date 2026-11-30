@@ -102,6 +102,10 @@ describe('chromium shard planner', () => {
       'nested/c.spec.ts',
     ]);
     expect(() => testListLines(['tests/other/d.spec.ts'])).toThrow(/outside/);
+    // Playwright would read these as a comment, a project, a title path or a line number.
+    for (const name of ['#promotion', '[x]y', 'a>b', 'a›b'])
+      expect(() => testListLines([`tests/e2e/${name}.spec.ts`])).toThrow(/test list/);
+    expect(() => testListLines(['tests/e2e/a.spec.ts:12'])).toThrow(/test list/);
   });
 
   it('commits a well-formed duration table of repo-relative spec paths', () => {
