@@ -3601,10 +3601,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-sd01-166fff23",
-      "head": "ba78e688433282cb7f3acb44505ca9679e3190bd",
+      "head": "1da9b0f1fe517f6e83e6764c3ea440544471b3b5",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T23:29:06.904Z",
+      "at": "2026-11-30T23:37:29.708Z",
       "agentChecks": [],
       "verificationCommands": []
     }
