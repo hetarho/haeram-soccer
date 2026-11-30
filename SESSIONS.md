@@ -260,6 +260,7 @@
 - 261130 decided ARCH-23: CI 체크 이름과 월드 캐시를 어떻게 구성할까요 → `e2e (chromium N/5)`와 샤드별 `chromium-N` 캐시 슬러그 유지 (alt: 체크를 집계 이름 하나로 통합 | 모든 샤드가 캐시 키 하나를 공유). 작업별 결과와 캐시 재사용 경로를 계속 확인할 수 있습니다.
 - 261130 decided ARCH-23: 두 워커가 실행한 파일의 시간도 어떻게 공개할까요 → 공개 Playwright Reporter API에서 테스트 시간을 파일별로 합치고 60초 초과 상위 10개와 실패 위치를 GitHub annotations에 기록 (alt: 기본 GitHub reporter 설정만 변경 | Playwright 내부 코드 패치). 1.63 기본 slow-file 보고는 워커가 둘 이상인 파일을 제외합니다.
 - 261130 parked ARCH-23: GitHub 공개 main rulesets에 필수 체크 이름이 없으며 classic protection의 필수 체크 읽기는 HTTP 401입니다. classic 설정에서 기존 `e2e (chromium N/3)` 이름을 요구하는 경우 소유자가 다섯 `e2e (chromium N/5)` 이름으로 조정해야 합니다. 저장소 계획은 진행합니다.
+- 261130 decided T1095 ARCH-21: 늦은 시즌 저장 생성 방식 → late-season.ts의 cachedWorld로 careerWorld에 모든 업무 위임을 켠 뒤 마지막 자기 리그 경기 직전 라운드까지 진행 (alt: simulatedWorld rounds 그대로, 기본 보고받기 상태에서 결재가 쌓여 지연 사기 하락). 원래 finishSeason이 시즌 내내 전체 위임으로 진행했으므로 같은 조건의 사실을 남깁니다. 캐시 정체성은 career.testkit·worlds.ts 의존성과 LATE_SEASON_RECIPE 버전으로 두어 Playwright·슬롯 도우미 변경이 엔진 월드를 무효화하지 않습니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
