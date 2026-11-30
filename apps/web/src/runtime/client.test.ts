@@ -66,8 +66,12 @@ const keepStore = (gameId: string, driver: SerializableDriver) => {
   drivers.set(gameId, driver);
   return store;
 };
-const openStore: OpenStore = (gameId, { create }) =>
-  files.get(gameId) ?? (create ? keepStore(gameId, nodeSqliteDriver()) : undefined);
+/** Games whose database fails to open as the pool's integrity check would fail it (→SAVE-31). */
+let corruptGames = new Set<string>();
+const openStore: OpenStore = (gameId, { create }) => {
+  if (!create && corruptGames.has(gameId)) throw new Error('database disk image is malformed');
+  return files.get(gameId) ?? (create ? keepStore(gameId, nodeSqliteDriver()) : undefined);
+};
 const gameFiles: GameFiles = {
   list: () => [...files.keys()],
   remove: (gameId) => {
@@ -253,6 +257,7 @@ beforeEach(() => {
   files = new Map();
   drivers = new Map();
   failWrites = false;
+  corruptGames = new Set();
   HelperWorker.instances = [];
   ChannelPort.instances = [];
   vi.stubGlobal('Worker', FakeWorker);
@@ -618,6 +623,33 @@ describe('background worker publication', () => {
     expect(
       WorkerPort.instances[1].requests.some((request) => request.body.type === 'open-game'),
     ).toBe(false);
+  });
+
+  it('a takeover by a tab on the slot screen lists the files and opens no game (→WEB-62)', async () => {
+    await start();
+    let release: (lock: object) => void = () => {};
+    const granted = new Promise<object>((resolve) => (release = resolve));
+    vi.stubGlobal('navigator', {
+      locks: {
+        request: (
+          _name: string,
+          options: { ifAvailable?: boolean },
+          callback: (lock: object | null) => Promise<void>,
+        ) => (options.ifAvailable ? callback(null) : granted.then((lock) => callback(lock))),
+      },
+    });
+    const reader = new GameClient(() => {});
+    clients.push(reader);
+    await reader.start(() => false);
+    reader.continueHere();
+    release({ name: 'haeram-soccor:writer' });
+    await vi.waitFor(() => expect(reader.state.elsewhere).toBeUndefined());
+    await reader.whenIdle();
+    const port = WorkerPort.instances[1];
+    expect(port.requests.some((request) => request.body.type === 'list-games')).toBe(true);
+    expect(port.requests.some((request) => request.body.type === 'open-game')).toBe(false);
+    expect(reader.state.view).toBeUndefined();
+    expect(reader.state.busy).toBe(false);
   });
 
   it('opens no game in a tab without Web Locks, saying why, with no notification', async () => {
@@ -1292,6 +1324,56 @@ describe('game slots', () => {
     await client.command({ type: 'advance-days', days: 1 }, { background: true });
     await client.whenSaved();
     expect(committed(firstGame)).toBe(client.state.view!.world.revision);
+  });
+
+  it('a client started for the slot screen lists the files, opens nothing and continues a slot (→WEB-62)', async () => {
+    const first = await start();
+    const game = first.gameId!;
+    const worldId = first.state.view!.world.id;
+    const reader = new GameClient(() => {});
+    clients.push(reader);
+    await reader.start(() => false);
+    await reader.whenIdle();
+    const port = WorkerPort.instances[1];
+    expect(port.requests.some((request) => request.body.type === 'open-game')).toBe(false);
+    expect(reader.state.view).toBeUndefined();
+    expect(reader.state.busy).toBe(false);
+    expect(reader.hasGameFile(game)).toBe(true);
+    expect(reader.hasGameFile('absent')).toBe(false);
+    const slots = new GameSlots(reader, new GameIndexStore(storage));
+    // Nothing is open: saving is a no-op, and a slot's 이어하기 opens its game.
+    await reader.saveGame();
+    expect(reader.state.error).toBeUndefined();
+    await slots.continue(0);
+    expect(reader.gameId).toBe(game);
+    expect(reader.state.view!.world.id).toBe(worldId);
+  });
+
+  it('a corrupted target keeps its recovery offer and the game left stays closed (→SAVE-14, →SAVE-31)', async () => {
+    const client = await start();
+    const slots = new GameSlots(client, new GameIndexStore(storage));
+    slots.sync(client.state.view!.world);
+    await slots.prepare(1);
+    await startGame(client, 'second-slot', true);
+    await client.whenSaved();
+    slots.sync(client.state.view!.world, true);
+    const [firstGame, secondGame] = ids(slots) as string[];
+    await slots.continue(0);
+    const kept = committed(firstGame);
+    corruptGames.add(secondGame);
+    const port = WorkerPort.instances[0];
+    const opens = () => port.requests.filter((request) => request.body.type === 'open-game').length;
+    const before = opens();
+    await expect(slots.continue(1)).rejects.toThrow();
+    // Only the corrupted game's open was tried: the game left was not reopened over its offer.
+    expect(opens() - before).toBe(1);
+    expect(client.state.recovery).toMatchObject({ gameId: secondGame });
+    expect(client.state.view).toBeUndefined();
+    expect(client.gameId).toBeUndefined();
+    expect(committed(firstGame)).toBe(kept);
+    // The game left reopens from its slot.
+    await slots.continue(0);
+    expect(client.gameId).toBe(firstGame);
   });
 
   it('a new game over an occupied slot deletes the old file once the new one is created', async () => {

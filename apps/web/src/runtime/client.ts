@@ -213,6 +213,8 @@ export class GameClient {
    */
   readGate?: ReadGate;
   private tab?: PlayingTab;
+  /** Whether this tab opens the game in play when it takes the lock (→WEB-62). */
+  private opensGame: () => boolean = () => true;
   /** Set by the app: stops the clock before this tab gives the game to another (→SAVE-6). */
   onHandOver?: () => void;
   private cancelled = false;
@@ -347,7 +349,13 @@ export class GameClient {
   private emit() {
     this.notify({ ...this.state });
   }
-  async start() {
+  /**
+   * Starts the tab: it takes the playing-tab lock, then lists the game files and, when
+   * `opensGame()` says so, opens the game in play. The predicate is read at each acquisition, so a
+   * tab on the slot screen opens no game database, startup or takeover alike (→WEB-62, →SAVE-6).
+   */
+  async start(opensGame: () => boolean = () => true) {
+    this.opensGame = opensGame;
     if (!globalThis.CompressionStream || !globalThis.DecompressionStream || !crypto.subtle) {
       this.state.busy = false;
       this.state.processing = false;
@@ -390,7 +398,7 @@ export class GameClient {
   private async acquired(moved: boolean) {
     delete this.state.elsewhere;
     if (moved) notificationStore.add(sourceMessage('tab.takenHere'));
-    await this.enqueue(() => this.load());
+    await this.enqueue(() => this.load(this.opensGame()));
   }
   /**
    * Another tab asked for the game (→SAVE-6): the clock stops, the game is saved and its database
@@ -420,12 +428,13 @@ export class GameClient {
    * Opens the game in play — the slot index's active game — in the engine worker, which validates
    * its database and commits any writer upgrade at once (→SAVE-5, →SAVE-10). A game without a
    * database file reads as an empty slot (→SAVE-29). Only the playing tab calls it: a game's
-   * database opens in one tab only (→SAVE-6).
+   * database opens in one tab only (→SAVE-6). Without `open` it only lists the game files, so the
+   * slot screen needs no database (→WEB-62).
    */
-  private async load() {
+  private async load(open = true) {
     await this.whenSaved();
     await this.listGames();
-    const gameId = activeGameId();
+    const gameId = open ? activeGameId() : undefined;
     if (gameId) await this.open(gameId);
     this.emit();
   }
@@ -1177,7 +1186,9 @@ export class GameClient {
         } catch (error) {
           failure = error;
         }
-        if (opened) await this.open(previous).catch(() => false);
+        // A corrupted target keeps its recovery offer: reopening the game left would clear it
+        // (→WEB-62); the game left stays saved and closed (→SAVE-14).
+        if (opened && !isSaveCorruptedError(failure)) await this.open(previous).catch(() => false);
         throw failure;
       })) === true
     );
