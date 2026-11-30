@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { advanceToNextMatch } from './testing';
 import { canonical, validateWorld } from '../../contracts/src/index';
+import type { Fixture, World } from '../../contracts/src/index';
 import {
   advanceDays,
   advanceRound,
@@ -13,6 +14,7 @@ import {
   seasonDate,
   SEASON_END_DAY,
   seasonLength,
+  SEASON_ROUNDS,
 } from './index';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import { world as calendarClub } from './calendar.testkit';
@@ -167,5 +169,76 @@ describe('persistent season calendar', () => {
     expect(seasonLength({ ...w, year: 1952 })).toBe(365);
     w.calendar = { day: 8 };
     expect(() => validateWorld(w)).toThrow('시즌 날짜');
+  });
+});
+
+/** The function as it was before the single pass: copy, filter and sort every fixture. */
+function nextOwnFixtureCopySort(w: World) {
+  return [
+    ...w.fixtures,
+    ...w.europe.flatMap((t) => t.fixtures),
+    ...(w.cups || []).flatMap((cup) => cup.fixtures),
+  ]
+    .filter(
+      (f) =>
+        !f.score &&
+        f.year === w.year &&
+        f.round <= SEASON_ROUNDS &&
+        (f.home === w.playerClub || f.away === w.playerClub),
+    )
+    .sort((a, b) => fixtureDay(a) - fixtureDay(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))[0];
+}
+
+describe('nextOwnFixture', () => {
+  it('returns the same fixture object as the copy-filter-sort reading, ties and gaps included', () => {
+    let seed = 12345;
+    const rnd = (n: number) => {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      return seed % n;
+    };
+    const clubs = ['own', 'a', 'b', 'c'];
+    const kinds: Fixture['kind'][] = ['league', 'cup', 'europe', 'playoff'];
+    let seen = 0;
+    for (let trial = 0; trial < 300; trial++) {
+      let n = 0;
+      const make = (): Fixture => {
+        const home = clubs[rnd(4)];
+        const away = clubs[(clubs.indexOf(home) + 1 + rnd(3)) % 4];
+        const f: Fixture = {
+          id: `f${rnd(40)}:${n++ % 7}`,
+          year: rnd(5) === 0 ? 1950 : 1951,
+          round: 1 + rnd(8),
+          kind: kinds[rnd(4)],
+          home,
+          away,
+          country: 'ENG',
+          groupKey: 'g',
+        };
+        if (rnd(4) === 0) f.score = { home: 1, away: 0 } as Fixture['score'];
+        if (rnd(12) === 0) delete (f as Partial<Fixture>).round;
+        if (rnd(12) === 0) f.round = SEASON_ROUNDS + 1;
+        return f;
+      };
+      const list = (max: number) => Array.from({ length: rnd(max) }, make);
+      const w = {
+        year: 1951,
+        playerClub: 'own',
+        fixtures: list(12),
+        europe: Array.from({ length: rnd(3) }, () => ({ fixtures: list(5) })),
+        cups:
+          rnd(3) === 0 ? undefined : Array.from({ length: rnd(3) }, () => ({ fixtures: list(5) })),
+      } as unknown as World;
+      for (const f of [
+        ...w.fixtures,
+        ...w.europe.flatMap((t) => t.fixtures),
+        ...(w.cups || []).flatMap((c) => c.fixtures),
+      ]) {
+        if (f.round !== undefined) expect(Number.isFinite(fixtureDay(f))).toBe(true);
+      }
+      const expected = nextOwnFixtureCopySort(w);
+      expect(nextOwnFixture(w)).toBe(expected);
+      if (expected) seen++;
+    }
+    expect(seen).toBeGreaterThan(100);
   });
 });
