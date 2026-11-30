@@ -190,9 +190,11 @@ const facts = (w: World) => ({
 // T990 (MATCH-7/25): an own match the owner does not watch keeps its record without script or
 // material, so the unobserved candidate rounds lose their own material and move; every record and
 // ledger is unchanged (the aggregate records keep theirs). a797ee48156e555f before.
+// T1070/T1071 add the match-line ratings and season rating totals. Projecting out these fields
+// recovers both preceding digests, 3c38762494d8fc4b and 4bebd5994ee4b5ed.
 const BEFORE = {
-  aggregateRecords: '3c38762494d8fc4b',
-  candidateRounds: '4bebd5994ee4b5ed',
+  aggregateRecords: '97b7a52281992ccb',
+  candidateRounds: '7f9961e30e48193e',
 };
 
 describe('complete-result throughput (T285)', () => {
