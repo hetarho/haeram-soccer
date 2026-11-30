@@ -2875,8 +2875,8 @@
       "branch": "gusta-session-start-xr30-966cc12e",
       "head": "89a654825f5ee2ae7eab4d3cea754f4f4ed5be27",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T09:31:07.311Z",
+      "status": "ready",
+      "at": "2026-11-30T09:31:12.440Z",
       "agentChecks": [],
       "verificationCommands": []
     }
