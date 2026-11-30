@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T18:26:44.998Z",
-  "sourceCommit": "d91c064e13fbd28f65b5b3a10bfd3495449b821a",
+  "snapshotAt": "2026-11-30T18:31:30.551Z",
+  "sourceCommit": "49691cec6703aae878e32af2ac883c873069be37",
   "group": {
     "id": "si01-improve",
     "branch": "gusta-session-self-improve-si01-d9be77fe",
@@ -380,23 +380,14 @@
   },
   "summary": {
     "total": 10,
-    "completed": 9,
-    "remaining": 1,
+    "completed": 10,
+    "remaining": 0,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T1126",
-      "title": "Give the 30-second x10 run-ahead test a load-tolerant timeout",
-      "dep": [
-        "T1120"
-      ],
-      "status": "todo"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "b7261d8d-42c8-4e1b-ba1c-30163d370037",
@@ -873,6 +864,8 @@
       "submittedBase": "de0fba8a8d902d37de304dce3bc211e30b9aa9f5",
       "submissionId": "f38c7fba-6790-4849-ac02-55c2710deac2",
       "submittedAt": "2026-11-30T18:24:32.434Z",
+      "integratedCommit": "49691cec6703aae878e32af2ac883c873069be37",
+      "integratedAt": "2026-11-30T18:27:57.797Z",
       "risk": null,
       "agentChecks": [
         {
@@ -1060,6 +1053,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-11-30T18:24:04.666Z",
           "finishedAt": "2026-11-30T18:24:32.191Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-11-30T18:26:47.781Z",
+          "finishedAt": "2026-11-30T18:27:57.329Z"
         }
       ]
     },
@@ -1575,6 +1575,75 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
           "startedAt": "2026-11-30T18:25:01.736Z",
           "finishedAt": "2026-11-30T18:26:11.158Z"
+        }
+      ]
+    },
+    {
+      "id": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "group": "si01-improve",
+      "taskId": "T1126",
+      "tasks": [
+        "T1126"
+      ],
+      "lane": null,
+      "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
+      "contributors": [
+        "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-11-30T18:28:00.773Z",
+      "startCommit": "49691cec6703aae878e32af2ac883c873069be37",
+      "verifiedCommit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+      "submittedBase": "49691cec6703aae878e32af2ac883c873069be37",
+      "submissionId": "9117578c-7701-4bf1-a6fd-e52c2529d29e",
+      "submittedAt": "2026-11-30T18:30:34.168Z",
+      "risk": null,
+      "dispatch": {
+        "id": "b1f69afb-8a48-44f8-8cac-8fccd5a7a069",
+        "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6-luna",
+        "status": "finished",
+        "startedAt": "2026-11-30T18:30:37.417Z",
+        "finishedAt": "2026-11-30T18:31:27.388Z",
+        "error": null,
+        "summary": "T1126’s pinned diff applies the requested 120-second timeout and records the task results without changing other cases. The worker’s evidence shows task-tier checks passed, including the affected test file (53 tests, 25.04 seconds). ARCH-30 alignment is intact; the final gate remains with the coordinator host."
+      },
+      "review": {
+        "id": "b19aa65a-9bf9-4fe3-be5c-e7f965d78ede",
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1126’s pinned diff applies the requested 120-second timeout and records the task results without changing other cases. The worker’s evidence shows task-tier checks passed, including the affected test file (53 tests, 25.04 seconds). ARCH-30 alignment is intact; the final gate remains with the coordinator host.",
+        "findings": [],
+        "commit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+        "baseCommit": "49691cec6703aae878e32af2ac883c873069be37",
+        "submissionId": "9117578c-7701-4bf1-a6fd-e52c2529d29e",
+        "createdAt": "2026-11-30T18:30:34.507Z",
+        "finishedAt": "2026-11-30T18:31:27.365Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1126",
+          "commit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+          "at": "2026-11-30T18:30:34.145Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-11-30T18:28:56.595Z",
+              "finishedAt": "2026-11-30T18:30:33.935Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-11-30T18:28:56.595Z",
+          "finishedAt": "2026-11-30T18:30:33.935Z"
         }
       ]
     }
@@ -11575,6 +11644,357 @@
       "group": "si01-improve",
       "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
       "taskId": "T1120",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1530,
+      "at": "2026-11-30T18:27:57.518Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-11-30T18:26:47.781Z",
+            "finishedAt": "2026-11-30T18:27:57.329Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1531,
+      "at": "2026-11-30T18:27:57.797Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "de3b2938-ff77-4276-ade2-bcc380f30d29",
+      "taskId": "T1120",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "49691cec6703aae878e32af2ac883c873069be37",
+        "integratedAt": "2026-11-30T18:27:57.797Z"
+      }
+    },
+    {
+      "sequence": 1532,
+      "at": "2026-11-30T18:28:00.773Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+        "group": "si01-improve",
+        "taskId": "T1126",
+        "tasks": [
+          "T1126"
+        ],
+        "lane": null,
+        "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1",
+        "contributors": [
+          "bc53b481-c5ed-45c5-b982-3952679f2ea1/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-11-30T18:28:00.773Z",
+        "startCommit": "49691cec6703aae878e32af2ac883c873069be37"
+      }
+    },
+    {
+      "sequence": 1533,
+      "at": "2026-11-30T18:28:05.767Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1534,
+      "at": "2026-11-30T18:28:05.989Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d4eae21e-9882-47f7-a23e-6214f1f2b611",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-11-30T18:28:05.989Z"
+        }
+      }
+    },
+    {
+      "sequence": 1535,
+      "at": "2026-11-30T18:28:06.387Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d4eae21e-9882-47f7-a23e-6214f1f2b611",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-11-30T18:28:05.989Z"
+        }
+      }
+    },
+    {
+      "sequence": 1536,
+      "at": "2026-11-30T18:28:55.623Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 1537,
+      "at": "2026-11-30T18:28:56.369Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1538,
+      "at": "2026-11-30T18:28:56.410Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1539,
+      "at": "2026-11-30T18:30:34.168Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+        "submittedBase": "49691cec6703aae878e32af2ac883c873069be37",
+        "submissionId": "9117578c-7701-4bf1-a6fd-e52c2529d29e",
+        "submittedAt": "2026-11-30T18:30:34.168Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1126",
+            "commit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+            "at": "2026-11-30T18:30:34.145Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-11-30T18:28:56.595Z",
+                "finishedAt": "2026-11-30T18:30:33.935Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-11-30T18:28:56.595Z",
+            "finishedAt": "2026-11-30T18:30:33.935Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1540,
+      "at": "2026-11-30T18:30:34.194Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d4eae21e-9882-47f7-a23e-6214f1f2b611",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-11-30T18:28:05.989Z",
+          "finishedAt": "2026-11-30T18:30:34.193Z",
+          "error": null,
+          "summary": "The x10 30 s case in progression.runahead.test.ts now has an explicit 120_000 ms per-test timeout. Its assertions, fake timers and inputs are unchanged, and no other case changed. The file passed (53 tests, 25.7 s file wall time), and prettier --check on it is clean. I did not run typecheck, lint or validate:i18n; the host's task-tier run covers them. I ticked both acceptance boxes and wrote the result lines in the T1126 task file, but the second box (task-tier checks) is ticked ahead of that host run."
+        }
+      }
+    },
+    {
+      "sequence": 1541,
+      "at": "2026-11-30T18:30:34.507Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b19aa65a-9bf9-4fe3-be5c-e7f965d78ede",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "reviewing",
+          "commit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+          "baseCommit": "49691cec6703aae878e32af2ac883c873069be37",
+          "submissionId": "9117578c-7701-4bf1-a6fd-e52c2529d29e",
+          "createdAt": "2026-11-30T18:30:34.507Z"
+        }
+      }
+    },
+    {
+      "sequence": 1542,
+      "at": "2026-11-30T18:30:37.417Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b1f69afb-8a48-44f8-8cac-8fccd5a7a069",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-11-30T18:30:37.417Z"
+        }
+      }
+    },
+    {
+      "sequence": 1543,
+      "at": "2026-11-30T18:30:37.439Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b1f69afb-8a48-44f8-8cac-8fccd5a7a069",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-11-30T18:30:37.417Z"
+        }
+      }
+    },
+    {
+      "sequence": 1544,
+      "at": "2026-11-30T18:31:27.365Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b19aa65a-9bf9-4fe3-be5c-e7f965d78ede",
+          "owner": "bc53b481-c5ed-45c5-b982-3952679f2ea1/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1126’s pinned diff applies the requested 120-second timeout and records the task results without changing other cases. The worker’s evidence shows task-tier checks passed, including the affected test file (53 tests, 25.04 seconds). ARCH-30 alignment is intact; the final gate remains with the coordinator host.",
+          "findings": [],
+          "commit": "ca3a631cefe2b419770906c6331d1f1b524accbf",
+          "baseCommit": "49691cec6703aae878e32af2ac883c873069be37",
+          "submissionId": "9117578c-7701-4bf1-a6fd-e52c2529d29e",
+          "createdAt": "2026-11-30T18:30:34.507Z",
+          "finishedAt": "2026-11-30T18:31:27.365Z"
+        }
+      }
+    },
+    {
+      "sequence": 1545,
+      "at": "2026-11-30T18:31:27.388Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "b1f69afb-8a48-44f8-8cac-8fccd5a7a069",
+          "runner": "bc53b481-c5ed-45c5-b982-3952679f2ea1",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-11-30T18:30:37.417Z",
+          "finishedAt": "2026-11-30T18:31:27.388Z",
+          "error": null,
+          "summary": "T1126’s pinned diff applies the requested 120-second timeout and records the task results without changing other cases. The worker’s evidence shows task-tier checks passed, including the affected test file (53 tests, 25.04 seconds). ARCH-30 alignment is intact; the final gate remains with the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 1546,
+      "at": "2026-11-30T18:31:27.438Z",
+      "type": "attempt",
+      "group": "si01-improve",
+      "attemptId": "dc3f4d29-f5db-447f-b8e4-62b0edf00c9b",
+      "taskId": "T1126",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

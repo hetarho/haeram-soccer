@@ -184,7 +184,7 @@ describe('computing ahead of the shown date (WEB-18)', () => {
     expect(stalls(ahead, 'x10')).toBeLessThan(stalls(alone, 'x10'));
     expect(stalls(ahead, 'x10')).toBeLessThanOrEqual(stalls(alone, 'x10') / 4);
     expect(ahead.shown.length).toBeGreaterThan(alone.shown.length * 1.5);
-  });
+  }, 120_000);
 
   it('keeps computing back to back while fewer than the pace’s days are held', async () => {
     const fake = worker(quiet(), () => 10);
