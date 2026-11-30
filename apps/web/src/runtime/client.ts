@@ -433,6 +433,9 @@ export class GameClient {
    */
   private async load(open = true) {
     await this.whenSaved();
+    // An offer from before this load is stale (another tab may have deleted that game); a failed
+    // open below makes a fresh one (→SAVE-31).
+    delete this.state.recovery;
     await this.listGames();
     const gameId = open ? activeGameId() : undefined;
     if (gameId) await this.open(gameId);
