@@ -86,7 +86,6 @@
 | T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
 | T1121 | Skip the progress post and yield on a step's last day | ARCH | - | todo |
 | T1122 | Share place-weight row sums across groups in one fit | ARCH | - | todo |
-| T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -101,7 +100,6 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- gusta-implement-task T1124
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
