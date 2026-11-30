@@ -19,7 +19,7 @@ export const BALLON_DOR_CONFIG = {
     floorTenths: 60,
     fullAtTenths: 80,
     fullSampleMinutes: 1350,
-    productionShare: 0.25,
+    productionShare: 1,
     classShare: 0.5,
   },
   /** Class: (OVR at the close − `classFrom`) × `classWeight`, only above `classFrom`. */

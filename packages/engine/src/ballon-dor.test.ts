@@ -34,11 +34,16 @@ function season() {
   return { w, top };
 }
 /** One of our squad rated `ability` at every attribute. */
-function rated(w: World, index: number, ability: number): Player {
+function rated(
+  w: World,
+  index: number,
+  ability: number,
+  position: Player['position'] = 'ST',
+): Player {
   const p = activePlayers(w)[index]!;
   for (const a of ATTRIBUTES) p.attrs[a] = ability;
-  p.position = 'ST';
-  p.positions = { ST: 3 };
+  p.position = position;
+  p.positions = { [position]: 3 };
   return p;
 }
 /** His season in one competition for one club: appearances, goals and assists. */
@@ -93,33 +98,54 @@ function finish(w: World, order: World['clubs']) {
 }
 
 describe('the Ballon d’Or podium (→PLAYER-27)', () => {
-  it('lets a defender beat a 30-goal teammate and take a larger share of their title points', () => {
+  it('favours a prolific attacker even against well-rated defensive teammates', () => {
     const { w, top } = season();
-    const defender = rated(w, 0, 80);
-    defender.position = 'CB';
-    defender.positions = { CB: 3 };
+    const defender = rated(w, 0, 80, 'CB');
     const scorer = rated(w, 1, 80);
+    const keeper = rated(w, 2, 80, 'GK');
     const club = top[0]!.id;
     rateMinutes(played(w, LEAGUE, defender, club, 30), 76, 2700);
     rateMinutes(played(w, LEAGUE, scorer, club, 30, 30, 10), 72, 2700);
-
+    rateMinutes(played(w, LEAGUE, keeper, club, 30), 75, 2700);
     const podium = ballonDorPodium(w, champions(club))!;
-    expect(podium.map(({ id }) => id)).toEqual([defender.id, scorer.id]);
-    expect(podium[0]).toMatchObject({
-      position: 'CB',
-      goals: 0,
-      assists: 0,
-      points: 322,
-      honours: ['league'],
-      rating: { averageTenths: 76, ratedMinutes: 2700, points: 192 },
-    });
-    expect(podium[1]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 144 });
-
-    played(w, CUP, scorer, club, 1);
-    const incomplete = ballonDorPodium(w, champions(club))!;
-    expect(incomplete.map(({ id }) => id)).toEqual([scorer.id, defender.id]);
-    expect(incomplete.every((place) => !Object.hasOwn(place, 'rating'))).toBe(true);
+    expect(podium.map(({ id }) => id)).toEqual([scorer.id, defender.id, keeper.id]);
+    expect(podium[0]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 144 });
   });
+
+  it.each([
+    ['CB', 79, 228],
+    ['GK', 80, 240],
+  ] as const)(
+    'lets an exceptional %s carry the title and beat a 30-goal scorer',
+    (position, averageTenths, ratingPoints) => {
+      const { w, top } = season();
+      const defensivePlayer = rated(w, 0, 80, position);
+      const scorer = rated(w, 1, 80);
+      const club = top[0]!.id;
+      rateMinutes(played(w, LEAGUE, defensivePlayer, club, 30), averageTenths, 2700);
+      rateMinutes(played(w, LEAGUE, scorer, club, 30, 30, 10), 72, 2700);
+      const podium = ballonDorPodium(w, champions(club))!;
+      expect(podium.map(({ id }) => id)).toEqual([defensivePlayer.id, scorer.id]);
+      expect(podium[0]).toMatchObject({
+        position,
+        goals: 0,
+        assists: 0,
+        points: ratingPoints + 10 + 120,
+        honours: ['league'],
+        rating: { averageTenths, ratedMinutes: 2700, points: ratingPoints },
+      });
+      expect(podium[1]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 144 });
+
+      const unratedAppearance = played(w, CUP, scorer, club, 1);
+      unratedAppearance.metrics[M.minutes] = 90;
+      const incomplete = ballonDorPodium(w, champions(club))!;
+      expect(incomplete.map(({ id, points }) => [id, points])).toEqual([
+        [scorer.id, 218],
+        [defensivePlayer.id, 86],
+      ]);
+      expect(incomplete.every((place) => !Object.hasOwn(place, 'rating'))).toBe(true);
+    },
+  );
 
   it('weights competitions and transfer clubs by minutes before rounding the stored mean', () => {
     const { w, top } = season();
