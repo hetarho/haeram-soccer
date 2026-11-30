@@ -27,7 +27,7 @@
 | HIST | 31 | 31 | - | 0 |
 | SAVE | 77 | 77 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 22 | 22 | - | 0 |
+| PLAYER | 23 | 23 | - | 0 |
 
 ## review
 | id | st |
@@ -61,6 +61,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1094 | Keep defensive Ballon d'Or winners exceptional | ARCH PLAYER | T1090 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
