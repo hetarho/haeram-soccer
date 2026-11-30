@@ -300,6 +300,7 @@
 - 261130 parked T1079 T1123: Shared gate e9f245d5 (owner br03, cohort mn30+br03, candidate f5b33963) failed 6 checks: mn30's persisted-world retiree check (fixed on the mn30 branch in a21da02a9, test-only, HIST-25) and br03's rating retune (4 portable golden ratings, full-model-throughput BEFORE digest; mn30 alone keeps both). mn30 head is frozen in the cohort; repair needs the owner's candidate or an abandon. Resume: repair the candidate (cherry-pick a21da02a9, scripts/update-golden.ts --write, new BEFORE digest) and vibe integration repair, or abandon and re-finish
 - 261130 parked T1073 T1074 T1123: br03 공동 통합 e9f245d5 후보 44a94cef6: verify:batch 통과, T1088-batch 수락. 남은 필수 화면 검수 match-report-rating·ballon-dor-rating·T1073·T1074는 Browser MCP 확장 허용(사용자 클릭)이 필요해 미실행. 재개: 빌드된 후보를 PORT=4183 node scripts/preview.mjs로 띄워 휴대폰 너비에서 관측 → vibe integration accept --file → vibe integration finish --tag br03
 - 261130 decided review/progression-speed-261201 T1127: si01 round 2: nextOwnFixture single pass approved as result-identical (147/147 same objects, A/B ratios 0.885–0.985); publish stringify floor and club identity cut left to game-runtime-speed F9 owner decision (alt: compare content instead of stringify, measured no gain)
+- 261130 decided review/agent-read-cost-261201 T1128: si01 round 2: world validation split out of schema.ts approved now; the waiting mn30 and br03 branches touch only personCareer (line 981) there (alt: wait for them to land)
 
 ## unlanded
 | id | tag | branch | commit | at |
