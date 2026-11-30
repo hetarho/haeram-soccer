@@ -2825,8 +2825,8 @@
       "branch": "gusta-session-start-sl30b-81c06d63",
       "head": "102a683753127d9755e698b5e3419969f822e0fb",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T05:57:45.013Z",
+      "status": "landed",
+      "at": "2026-11-30T06:51:50.216Z",
       "agentChecks": [
         {
           "id": "T1103-slot-screen-no-open",
@@ -2851,7 +2851,14 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "4b2c7cc87b30f9e68c9c32347ef097a08df22441",
+      "reconciled": {
+        "at": "2026-11-30T06:51:50.216Z",
+        "from": "working",
+        "reason": "landed on main 4b2c7cc87 by hand (owner rule)",
+        "verified": false
+      }
     }
   },
   "gate": null,
