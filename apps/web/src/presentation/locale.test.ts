@@ -33,6 +33,9 @@ describe('locale messages', () => {
     const baselineEntry = registry.entries.find((entry) => entry.id === registry.defaultId)!;
     const baseline = validateLocalePack(readResource(baselineEntry.resource));
     const counts = [0, 1, 2, 3, 11, 100, 1_000_000, 1.5];
+    const unresolved = /\{[A-Za-z_][A-Za-z0-9_]*\}/;
+    const hangul = /[가-힣]/;
+    const shownFailures = 20;
     for (const entry of registry.entries) {
       const pack = validateLocalePack(readResource(entry.resource), baseline);
       expect(Object.keys(pack.messages).sort(), entry.id).toEqual(
@@ -40,21 +43,40 @@ describe('locale messages', () => {
       );
       const onDiagnostic = vi.fn();
       const { t } = createLoadedLocale(registry, pack, baseline, { onDiagnostic });
+      const pluralCategories = [
+        ...new Intl.PluralRules(entry.id).resolvedOptions().pluralCategories,
+      ]
+        .sort()
+        .join(',');
+      const checksHangul = entry.id !== baseline.id;
+      const failures: string[] = [];
       for (const [id, message] of Object.entries(pack.messages)) {
         const parameters = Object.fromEntries(
           getMessageParameters(message).map((name) => [name, `sample-${name}`]),
         );
         if (typeof message !== 'string') {
-          expect(Object.keys(message.forms).sort(), `${entry.id}/${id}`).toEqual(
-            new Intl.PluralRules(entry.id).resolvedOptions().pluralCategories.sort(),
-          );
+          const forms = Object.keys(message.forms).sort().join(',');
+          if (forms !== pluralCategories) {
+            failures.push(`${id}: plural forms [${forms}], expected [${pluralCategories}]`);
+          }
         }
         for (const count of counts) {
           const rendered = t(id, { ...parameters, count });
-          expect(rendered, `${entry.id}/${id}`).not.toMatch(/\{[A-Za-z_][A-Za-z0-9_]*\}/);
-          if (entry.id !== baseline.id) expect(rendered).not.toMatch(/[가-힣]/);
+          if (unresolved.test(rendered)) {
+            failures.push(
+              `${id} (count ${count}): unresolved parameter in ${JSON.stringify(rendered)}`,
+            );
+          }
+          if (checksHangul && hangul.test(rendered)) {
+            failures.push(`${id} (count ${count}): Korean text in ${JSON.stringify(rendered)}`);
+          }
         }
       }
+      const report = failures.slice(0, shownFailures);
+      if (failures.length > shownFailures) {
+        report.push(`… and ${failures.length - shownFailures} more`);
+      }
+      expect(report, entry.id).toEqual([]);
       expect(onDiagnostic, entry.id).not.toHaveBeenCalled();
     }
   });
