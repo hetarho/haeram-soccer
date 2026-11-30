@@ -2562,8 +2562,8 @@
       "branch": "gusta-session-start-ci30-5c5c885c",
       "head": "6ea80695330fb005914b629261092e34df8e6ae6",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T03:56:20.460Z",
+      "status": "ready",
+      "at": "2026-11-30T03:56:25.453Z",
       "agentChecks": [
         {
           "id": "ci30-main-chromium-evidence",
