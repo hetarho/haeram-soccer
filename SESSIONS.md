@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| rate30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T00:05Z | 2026-11-30T00:05Z | T1068 | gusta-session-start-rate30-0a1dbf4e | ee7e3cd5d5b0 | 2b5da33895e04a910703597e |
+| rate30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T00:05Z | 2026-11-30T00:11Z | - | gusta-session-start-rate30-0a1dbf4e | caf55fde1 | 2b5da33895e04a910703597e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -256,8 +256,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T1067 | fs24h | gusta-session-start-fs24h-dbfd0a77 | 446c52baab93 | 2026-11-24T17:10Z |
+| T1068 | rate30 | gusta-session-start-rate30-0a1dbf4e | caf55fde1 | 2026-11-30T00:11Z |
 
 ## log
+- 261130 T1068 done
 - 261130 gusta-create-task T1068–T1074: 2–5 production paths per task, fresh bases, 9 decided entries. Task-tier checks took 165s with no affected unit tests. The existing global reference closure alone is 220,920 characters in the brief budget.
 - 261129 gusta-create-task MATCH PLAYER HIST SAVE WEB start
 - 261129 gusta-update-ssot MATCH@71 PLAYER@21 HIST@31 SAVE@77 WEB@233: settle ratings and use fully covered samples for the award
@@ -277,4 +279,3 @@
 - 261124 gusta-update-ssot SAVE WEB ARCH start
 - 261124 T1055 done
 - 261124 T1054 done
-- 261124 fix next-event test: freeze the heartbeat clock so batch load cannot add a progress reply (fs24 phase gate 1, T1060)
