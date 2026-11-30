@@ -299,6 +299,8 @@ function levelAtAge(w: World, c: Club, sample: Player, budget: bigint, age: numb
   return low;
 }
 
+/** A club's needs, missing lines first (exported for the lazy reading's equivalence test). */
+export { needs as npcNeeds };
 function needs(w: World, c: Club, settlement?: Settlement): Need[] {
   const players = w.squads?.[c.id] ?? [];
   const result: Need[] = [];
@@ -330,6 +332,41 @@ function needs(w: World, c: Club, settlement?: Settlement): Need[] {
 const fills = (p: Player, need: Need, settlement?: Settlement) =>
   lineOf(p.position) === need.line &&
   (!need.slot || rating(p, settlement, need.slot) >= need.best + NPC_MARKET.upgrade);
+
+/**
+ * Exactly `needs(w, c).some((need) => fills(p, need))` outside a settlement, reading only his
+ * line: a short line or the refill's line, else a slot of his line whose best is within the
+ * affordable level and whom he beats by the upgrade. A squad player rated within the upgrade of
+ * him already bars a slot (its best is at least that rating), so its scan stops there.
+ */
+function fillsNeed(w: World, c: Club, p: Player): boolean {
+  const players = w.squads?.[c.id] ?? [];
+  const line = lineOf(p.position);
+  let count = 0;
+  for (const q of players) if (lineOf(q.position) === line) count++;
+  if (count < LINE_MINIMUM[line]) return true;
+  if (players.length < NPC_SQUAD.size && lineOf(refillPlace(clubStyle(c), players)) === line)
+    return true;
+  let level: number | undefined;
+  for (const slot of formationOf(clubStyle(c))) {
+    if (lineOf(slot.position) !== line) continue;
+    const own = rating(p, undefined, slot);
+    let best = 0,
+      barred = false;
+    for (const q of players) {
+      const value = rating(q, undefined, slot);
+      if (!(own >= value + NPC_MARKET.upgrade)) {
+        barred = true;
+        break;
+      }
+      best = Math.max(best, value);
+    }
+    if (barred) continue;
+    level ??= affordableLevel(w, c, players);
+    if (best <= level - NPC_MARKET.upgrade && own >= best + NPC_MARKET.upgrade) return true;
+  }
+  return false;
+}
 
 /** One conservative departure gate, also used for the highest-paid sell-down. */
 export function npcCanSell(w: World, c: Club, p: Player) {
@@ -380,9 +417,10 @@ export function npcOffer(
   seller: Club,
   fee: string,
   loan = false,
-  wanted = needs(w, buyer),
+  wanted?: Need[],
   settlement?: Settlement,
 ) {
+  // Without the buyer's needs, his are read only for this player, after the cheaper refusals.
   if (
     forcedSales(buyer.books?.distress) ||
     !/^\d{1,80}$/.test(fee) ||
@@ -391,7 +429,11 @@ export function npcOffer(
     !buyer.books ||
     !w.squads?.[buyer.id] ||
     buyer.id === seller.id ||
-    !wanted.some((n) => fills(p, n, settlement)) ||
+    !(wanted
+      ? wanted.some((n) => fills(p, n, settlement))
+      : settlement
+        ? needs(w, buyer).some((n) => fills(p, n, settlement))
+        : fillsNeed(w, buyer, p)) ||
     !canRegister(w, buyer, p, loan, settlement)
   )
     return undefined;

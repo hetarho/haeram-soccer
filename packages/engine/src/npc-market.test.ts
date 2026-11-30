@@ -6,13 +6,14 @@ import {
   npcCanSell,
   npcMarket,
   npcMarketDays,
+  npcNeeds,
   npcOffer,
   NPC_MARKET,
   npcBidFee,
   returnNpcLoans,
   SettlementRatings,
 } from './npc-market';
-import { FORMATIONS, mainOvr } from './player';
+import { FORMATIONS, lineOf, mainOvr } from './player';
 import { closeNpcSummer, closeNpcWindow, intakeNpcYouth } from './npc-careers';
 import { foundSquads } from './persisted-squads';
 import { clubStyle, generatedPlayer, invalidateNpcSquad, stature } from './world';
@@ -131,6 +132,41 @@ const locations = (w: World, id: string) =>
     .map(([club]) => club);
 
 describe('isolated NPC transfer windows', () => {
+  it("reads a buyer's needs for one player as the whole list of them does", () => {
+    const { w } = fixture(1950, 6);
+    const clubs = w.clubs.filter((c) => w.squads?.[c.id]);
+    const [short, keeperless, thin, rich] = clubs;
+    // A short line, a missing keeper, a squad below its standing size and money for upgrades.
+    w.squads![short!.id] = w.squads![short!.id]!.filter(
+      (p, i) => lineOf(p.position) !== 'DF' || i % 2,
+    );
+    missingKeeper(w, keeperless!);
+    w.squads![thin!.id] = w.squads![thin!.id]!.slice(0, 16);
+    rich!.books!.openingIncome = '999999999999';
+    const players = clubs.flatMap((c) => w.squads![c.id]!);
+    // Stronger copies by one point more each, so some land just inside a slot's upgrade margin.
+    const stars = players.slice(0, 80).map((p, i) => {
+      const q = structuredClone(p);
+      q.id = `star:${i}`;
+      for (const a of ATTRIBUTES) q.attrs[a] = Math.min(99, q.attrs[a] + (i % 25));
+      return q;
+    });
+    let offered = 0,
+      refused = 0;
+    for (const buyer of clubs)
+      for (const p of [...players, ...stars]) {
+        const seller = clubs.find((c) => c !== buyer)!;
+        const lazy = npcOffer(w, buyer, p, seller, '1');
+        expect(lazy, `${buyer.id} ${p.id}`).toEqual(
+          npcOffer(w, buyer, p, seller, '1', false, npcNeeds(w, buyer)),
+        );
+        if (lazy) offered++;
+        else refused++;
+      }
+    expect(offered).toBeGreaterThan(0);
+    expect(refused).toBeGreaterThan(0);
+  });
+
   it('keeps one settlement rating per slot object, main OVR apart, and a slot outside the formations', () => {
     const { w, seller } = fixture();
     const [p, q] = w.squads![seller.id]!;

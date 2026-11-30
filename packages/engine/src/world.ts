@@ -663,6 +663,18 @@ export function lineup(
   year?: number,
   multiplier: (p: Player) => number = () => 1,
 ): Player[] {
+  const width = formationOf(tactic).length;
+  const { values, finite } = lineupValues(players, tactic, manager, year, multiplier);
+  return finite ? bestFreePairs(players, width, values) : sortedPairs(players, width, values);
+}
+/** `lineup`'s values, `values[player * width + slot]`, and whether every one is finite. */
+function lineupValues(
+  players: readonly Player[],
+  tactic: Tactic,
+  manager: Manager | undefined,
+  year: number | undefined,
+  multiplier: (p: Player) => number,
+) {
   const slots = formationOf(tactic);
   const width = slots.length;
   const values = new Float64Array(players.length * width);
@@ -675,7 +687,7 @@ export function lineup(
       if (!Number.isFinite(value)) finite = false;
     }
   }
-  return finite ? bestFreePairs(players, width, values) : sortedPairs(players, width, values);
+  return { values, finite };
 }
 /**
  * `lineup` over finite values, `values[player * width + slot]`: the best pair whose slot and
@@ -796,7 +808,8 @@ function chooseStarters(w: World, f?: Pick<Fixture, 'kind' | 'groupKey'>) {
 }
 /**
  * What `startersWithArrival` reads of `w` once for many arrivals: the fit players' XI without a
- * fixture and, when that XI fills every slot from finite values, the value each slot was filled at.
+ * fixture and, when that XI fills every slot from finite values, the value each slot was filled at
+ * with the fit players and their values in `lineup`'s order.
  */
 export interface ArrivalBase {
   w: World;
@@ -805,44 +818,58 @@ export interface ArrivalBase {
   active: Set<string>;
   /** Per slot, the value its starter took it at; absent when an arrival is always chosen afresh. */
   floor?: Float64Array;
+  /** With `floor`: the fit players `xi` was chosen from and their `lineup` values. */
+  fit?: Player[];
+  values?: Float64Array;
 }
 export function arrivalBase(w: World): ArrivalBase {
   const players = activePlayers(w),
     active = new Set(players.map((p) => p.id)),
     fit = players.filter((p) => !isInjured(w, p)),
     slots = formationOf(w.tactic),
-    xi = lineup(fit, w.tactic, w.manager, w.year, ownMultiplier);
-  if (xi.length < 11 || xi.length !== slots.length) return { w, xi, active };
-  for (const p of fit)
-    for (const slot of slots)
-      if (!Number.isFinite(selectionValue(p, slot, w.manager, w.year, ownMultiplier(p))))
-        return { w, xi, active };
+    { values, finite } = lineupValues(fit, w.tactic, w.manager, w.year, ownMultiplier),
+    xi = finite ? bestFreePairs(fit, slots.length, values) : sortedPairs(fit, slots.length, values);
+  if (xi.length < 11 || xi.length !== slots.length || !finite) return { w, xi, active };
   const floor = Float64Array.from(xi, (p, s) =>
     selectionValue(p, slots[s]!, w.manager, w.year, ownMultiplier(p)),
   );
-  return { w, xi, active, floor };
+  return { w, xi, active, floor, fit, values };
 }
 /**
  * The own XI without a fixture once `arriving` joins the squad, replacing any row of his id: what
  * `ownStarters` chooses on that squad. `lineup` fills slots best pair first and its best pair's
  * value never rises, so an arrival whose value at every slot is below the value that slot was
  * filled at is never chosen and the fit players' XI stands; an injured arrival leaves the fit
- * players alone. Anything else — a tie, a slot left empty, a value that is not finite — chooses
- * the XI afresh. Reading many arrivals against one `base` reads the squad once (scout searches).
+ * players alone. An arrival who may be chosen is paired afresh over the fit players' values read
+ * once with his own row added after them, as `lineup` orders that squad: the base XI filled every
+ * slot, so the squad's XI fills them too and no fallback to the injured applies. Anything else — a
+ * slot left empty, a value that is not finite — chooses the XI afresh. Reading many arrivals
+ * against one `base` reads the squad once (scout searches).
  */
 export function startersWithArrival(w: World, arriving: Player, base?: ArrivalBase): Player[] {
   const known = base?.w === w ? base : undefined;
   if (known?.floor && arriving.status === 'active' && !known.active.has(arriving.id)) {
-    const slots = formationOf(w.tactic);
-    let below = isInjured(w, arriving);
-    if (!below) {
-      const multiplier = ownMultiplier(arriving);
-      below = slots.every(
-        (slot, s) =>
-          selectionValue(arriving, slot, w.manager, w.year, multiplier) < known.floor![s]!,
-      );
+    if (isInjured(w, arriving)) return [...known.xi];
+    const slots = formationOf(w.tactic),
+      width = slots.length,
+      multiplier = ownMultiplier(arriving),
+      row = new Float64Array(width);
+    let below = true,
+      finite = true;
+    for (let s = 0; s < width; s++) {
+      const value = selectionValue(arriving, slots[s]!, w.manager, w.year, multiplier);
+      row[s] = value;
+      if (!(value < known.floor[s]!)) below = false;
+      if (!Number.isFinite(value)) finite = false;
     }
     if (below) return [...known.xi];
+    if (finite && known.fit && known.values) {
+      const n = known.fit.length,
+        values = new Float64Array((n + 1) * width);
+      values.set(known.values);
+      values.set(row, n * width);
+      return bestFreePairs([...known.fit, arriving], width, values);
+    }
   }
   return ownStarters({
     ...w,
