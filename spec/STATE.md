@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| agent-read-cost-261201 | converted@261201 |
 | x10-record-reads-261130 | converted@261130 |
 | test-time-261130 | converted@261130 |
 | verification-prerequisite-261116 | converted@261116 |
@@ -75,6 +76,10 @@
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1114 | Add the MAX automatic pace | WEB SAVE | - | todo |
+| T1115 | Split the signings module into cohesive files behind its entry | ARCH | - | todo |
+| T1116 | Move the fast Zod parser out of the schema module | ARCH | - | todo |
+| T1117 | Move squad spread and lineup selection out of the world module | ARCH | - | todo |
+| T1118 | Move NPC market top-level clusters into their own files | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 
 ## work
@@ -90,7 +95,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; scout proposals on progression speed and code structure pending approval
+- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); progression speed proposals pending approval
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
