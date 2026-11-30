@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { careerWorld } from '../../../../packages/engine/src/career.testkit';
 import { currentDay } from '../../../../packages/engine/src/calendar';
 import type { Command, World } from '../../../../packages/contracts/src/types';
-import { GameClient } from './client';
+import { GameClient, type ClientState } from './client';
 import type { Body, Reply, Request, View } from './protocol';
 import { gameStore, initialClientState } from './store';
 import {
@@ -559,35 +559,95 @@ describe('the MAX pace (WEB-18)', () => {
 
 describe('the next day is requested before the shown day renders (T1120, WEB-18)', () => {
   /**
-   * Logs each request with the day it asks for and each day the store publishes; a store listener
-   * stands in for rendering and blocks the main thread `blockMs` a publish, so a request posted
-   * after it in the same turn reaches the engine that much later.
+   * A real client, its command queue included, over a fake engine worker: each posted day is
+   * logged and answered `stepMs` later, and each day the store publishes is logged. A store
+   * listener stands in for rendering and blocks the main thread `blockMs` a publish until the
+   * current task ends, so a request posted after it in the same task reaches the worker that much
+   * later.
    */
   function rendered(stepMs: number, blockMs = 0, requestFirst = true) {
-    const fake = worker(quiet(), () => stepMs);
+    vi.stubGlobal('window', globalThis);
+    const template = quiet();
+    const at = (day: number) =>
+      ({ world: { ...template, calendar: { day }, revision: template.revision + day } }) as View;
     const log: string[] = [];
-    let blocked = 0,
-      last = fake.showing();
+    const shown: { day: number; at: number }[] = [];
+    let head = currentDay(template),
+      blocked = 0,
+      seq = 1;
+    const first = at(head);
+    const client = Object.assign(Object.create(GameClient.prototype), {
+      state: {
+        ...initialClientState,
+        busy: false,
+        processing: false,
+        activity: 'idle',
+        savedRevision: template.revision,
+        view: first,
+      },
+      queue: Promise.resolve(),
+      automaticPending: 0,
+      cancelled: false,
+      held: [],
+      views: new Map([[1, first]]),
+      viewSeq: 1,
+      waiters: new Map(),
+      session: 'session-request-first',
+      serial: 0,
+      failed: false,
+      staging: { replace() {} },
+      notify: (state: ClientState) => gameStore.publish(state),
+      autosave() {},
+      saveSoon: vi.fn(),
+      refreshStoppedReads: vi.fn(async () => {}),
+    }) as GameClient;
+    const internals = client as unknown as { received(reply: Reply): void };
+    Object.assign(client, {
+      worker: {
+        postMessage(message: Request) {
+          const body = message.body;
+          if (body?.type !== 'command' || body.command.type !== 'advance-days') return;
+          const days = body.command.days;
+          log.push(`post ${head + days}`);
+          const lag = blocked;
+          setTimeout(
+            () => {
+              head += days;
+              internals.received({
+                requestId: message.requestId,
+                ok: true,
+                view: at(head),
+                viewSeq: ++seq,
+              });
+            },
+            lag + stepMs * days,
+          );
+        },
+      },
+    });
+    gameStore.publish({ ...client.state });
+    let last = head;
     const unsubscribe = gameStore.subscribe((state) => {
       const day = currentDay(state.view!.world as World);
       if (day === last) return;
       last = day;
       log.push(`show ${day}`);
+      shown.push({ day, at: Date.now() });
+      if (!blockMs) return;
+      if (!blocked) setTimeout(() => (blocked = 0), 0);
       blocked += blockMs;
-      queueMicrotask(() => (blocked = 0));
     });
-    const compute = fake.client.command.bind(fake.client);
-    fake.client.command = (async (cmd: Command, options?: { automatic?: boolean }) => {
-      log.push(`post ${fake.head() + (cmd.type === 'advance-days' ? cmd.days : 0)}`);
-      const lag = blocked;
-      if (lag) await new Promise((resolve) => setTimeout(resolve, lag));
-      return compute(cmd, options);
-    }) as GameClient['command'];
-    const controller = new ProgressionController(fake.client, RUN_AHEAD_DAYS, requestFirst);
+    const controller = new ProgressionController(client, RUN_AHEAD_DAYS, requestFirst);
     controllers.push(controller);
-    return { fake, log, controller, unsubscribe };
+    /** Stops the clock and lets the step still in flight land before the next run starts. */
+    const close = async () => {
+      controller.dispose();
+      unsubscribe();
+      await vi.advanceTimersByTimeAsync(1000);
+    };
+    return { log, shown, controller, close, head: () => head };
   }
-  /** Every shown day after the first whose next day was asked for only after it was shown. */
+  /** Every shown day whose next day was posted to the worker only after it was published. */
   function postedAfter(log: string[]) {
     const late: number[] = [];
     for (const entry of log) {
@@ -598,56 +658,57 @@ describe('the next day is requested before the shown day renders (T1120, WEB-18)
     }
     return late;
   }
+  const consecutiveFrom = (shown: { day: number }[], from: number) =>
+    shown.every((s, i) => s.day === from + 1 + i);
   for (const pace of ['x10', 'max'] as const)
-    it(`at ${pace} the request for day N+1 goes before day N is published`, async () => {
+    it(`at ${pace} the worker gets day N+1 through the client queue before day N is published`, async () => {
       // An engine slower than the pace holds no day ahead, so the next request is day N+1.
-      const { fake, log, controller, unsubscribe } = rendered(PACE_MS[pace] + 50);
-      controller.setPace(pace);
-      controller.start();
+      const run = rendered(PACE_MS[pace] + 50);
+      run.controller.setPace(pace);
+      run.controller.start();
       await vi.advanceTimersByTimeAsync(3000);
-      unsubscribe();
-      expect(fake.shown.length).toBeGreaterThan(10);
-      expect(consecutive(fake, 0)).toBe(true);
-      expect(postedAfter(log)).toEqual([]);
-      // One day per step, never more than the run-ahead depth past the shown date.
-      expect(fake.days().every((days) => days === 1)).toBe(true);
-      expect(fake.head() - fake.showing()).toBeLessThanOrEqual(RUN_AHEAD_DAYS[pace]);
+      await run.close();
+      expect(run.shown.length).toBeGreaterThan(10);
+      expect(consecutiveFrom(run.shown, 0)).toBe(true);
+      expect(postedAfter(run.log)).toEqual([]);
+      // One day per request, never more than the run-ahead depth past the shown date.
+      const posts = run.log.filter((entry) => entry.startsWith('post'));
+      expect(posts).toEqual(posts.map((_, i) => `post ${i + 1}`));
+      expect(run.head() - run.shown.at(-1)!.day).toBeLessThanOrEqual(RUN_AHEAD_DAYS[pace]);
     });
   it('showing first posts the request after the publish, as before', async () => {
-    const { log, controller, unsubscribe } = rendered(PACE_MS.x10 + 50, 0, false);
-    controller.setPace('x10');
-    controller.start();
+    const run = rendered(PACE_MS.x10 + 50, 0, false);
+    run.controller.setPace('x10');
+    run.controller.start();
     await vi.advanceTimersByTimeAsync(3000);
-    unsubscribe();
-    expect(postedAfter(log).length).toBeGreaterThan(10);
+    await run.close();
+    expect(postedAfter(run.log).length).toBeGreaterThan(10);
   });
   it('a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX', async () => {
     const play = async (requestFirst: boolean) => {
-      const { fake, controller, unsubscribe } = rendered(30, 10, requestFirst);
-      controller.setPace('max');
-      controller.start();
+      const run = rendered(30, 10, requestFirst);
+      run.controller.setPace('max');
+      run.controller.start();
       await vi.advanceTimersByTimeAsync(3000);
-      controller.dispose();
-      unsubscribe();
-      expect(consecutive(fake, 0)).toBe(true);
-      return fake.shown.length;
+      await run.close();
+      expect(consecutiveFrom(run.shown, 0)).toBe(true);
+      return run.shown.length;
     };
     const first = await play(true),
       before = await play(false);
     // Requesting first overlaps the render with the engine: about 3000 / 30 days against
-    // 3000 / 40 (measured: 100 against 75).
+    // 3000 / 40.
     expect(first).toBeGreaterThan(before);
     expect([first, before]).toEqual([100, 75]);
   });
   it('at x10 an engine faster than the pace shows the same days either way', async () => {
     const play = async (requestFirst: boolean) => {
-      const { fake, controller, unsubscribe } = rendered(30, 10, requestFirst);
-      controller.setPace('x10');
-      controller.start();
+      const run = rendered(30, 10, requestFirst);
+      run.controller.setPace('x10');
+      run.controller.start();
       await vi.advanceTimersByTimeAsync(3000);
-      controller.dispose();
-      unsubscribe();
-      return fake.shown.map((s) => s.day);
+      await run.close();
+      return run.shown.map((s) => s.day);
     };
     expect(await play(true)).toEqual(await play(false));
   });
