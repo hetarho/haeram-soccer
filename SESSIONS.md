@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| br03 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T16:44Z | 2026-11-30T17:12Z | T1124 | gusta-session-start-br03-0be39d3f | ee20e8b0d460 | 49e41fadcdf19e8657a484ca |
+| br03 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T16:44Z | 2026-11-30T17:21Z | - | gusta-session-start-br03-0be39d3f | ee20e8b0d460 | 49e41fadcdf19e8657a484ca |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -315,8 +315,10 @@
 | T1116 | work | gusta-session-self-improve-si01-d9be77fe | 01fc31b74953 | 2026-11-30T16:58Z |
 | T1088 | mn30 | gusta-session-start-mn30-dff58c5b | 6ef63d7eba2a | 2026-11-30T17:07Z |
 | T1123 | br03 | gusta-session-start-br03-0be39d3f | af787471ff16 | 2026-11-30T17:11Z |
+| T1124 | br03 | gusta-session-start-br03-0be39d3f | ee20e8b0d460 | 2026-11-30T17:21Z |
 
 ## log
+- 261130 T1124 done
 - 261130 T1123 done
 - 261130 T1088 done
 - 261130 T1116 integrated
@@ -336,4 +338,3 @@
 - 261130 gusta-update-ssot MATCH@73 PLAYER@24; T1093 references PLAYER-27 for podium record identity, so its active result must retain the podium writer contract when integrated
 - 261130 si01 gusta-self-improve start: WEB r236 MAX pace → T1114; scouts on progression speed and code structure
 - 261130 gusta-update-ssot MATCH-43 PLAYER-27 start
-- 261130 T1093 done
