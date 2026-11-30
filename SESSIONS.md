@@ -270,6 +270,7 @@
 - 261130 parked review/test-time-261130: CI trace filmstrip (review/test-time-261130 F5): turning off CI trace screenshots on passing cases may save runner CPU but drops the filmstrip kept on purpose on 261110; owner to decide after a paired CI measurement
 - 261130 decided WEB-62 T1103: 진행 중 mark on the slot screen before any game is open → mark the slot index's active slot (the game last played) without opening it, so the slot screen keeps showing where the owner left off (alt: no mark until a game is opened)
 - 261130 decided WEB-62 SAVE-6 T1102: Playing-tab lock while the slot screen has no game open (SAVE-6) → keep taking the lock and the pool at start, since the tab needs the pool to list game files; a second tab still shows 다른 탭에서 진행 중 + 여기서 이어 하기 (alt: release the lock while no game is open and re-take it on 이어하기)
+- 261130 decided WEB-62 T1102 T1103: A takeover (여기서 이어 하기) by a tab whose screen is the slot screen → lands on the slot screen with nothing open, the game opening only from 이어하기 (alt: open the slot index's active game as before)
 
 ## unlanded
 | id | tag | branch | commit | at |
