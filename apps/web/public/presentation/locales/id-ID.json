@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "id-ID",
   "messages": {
+    "match.rating.value": "Nilai {rating}",
+    "match.rating.explanation": "Posisi menentukan bobot keberhasilan melewati lawan, penciptaan peluang, aksi bertahan, dan penyelamatan. Kemampuan membaca permainan memberi sedikit nilai untuk kontribusi tanpa bola.",
+    "match.rating.noRecords": "Nilai pemain untuk pertandingan ini tidak tercatat.",
+    "match.rating.boxWins": "Tekel dan intersep di kotak penalti sendiri: {count}",
     "match.rating.invalidRecord": "Catatan penilaian pertandingan tidak valid.",
     "fans.disposition.title": "Kecenderungan suporter",
     "fans.disposition.results": "Berorientasi hasil {percent}% · Mengutamakan hasil liga dan pencapaian musim.",

@@ -3,6 +3,7 @@ import { displayMessage, localizeValue, useTextLocale } from '../../../presentat
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { lazy, Suspense, useState } from 'react';
 import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
+import { MATCH_RATING_SCALE } from '../../../../../../packages/contracts/src/match-rating';
 import { tacticLabel } from '../../../../../../packages/engine/src/tactics';
 import { ClubLink } from '../../../entities/club';
 import { decimal, kindLabel, number, seasonName } from '../../../presentation/format';
@@ -31,6 +32,7 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
   // Every own line that played, starters and substitutes alike (→WEB-22).
   const contributions = [...sideLines(record, own)].sort(
     (a, b) =>
+      (b.rating?.[0] ?? 0) - (a.rating?.[0] ?? 0) ||
       b.metrics[0] - a.metrics[0] ||
       b.metrics[1] - a.metrics[1] ||
       (b.detail?.[PD.xg] ?? 0) +
@@ -38,6 +40,7 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
         ((a.detail?.[PD.xg] ?? 0) + (a.detail?.[PD.xa] ?? 0)) ||
       a.id.localeCompare(b.id),
   );
+  const hasRatings = contributions.some((player) => player.rating !== undefined);
   const [material, setMaterial] = useState(false);
   const rows = matchComparison(record);
   // A note names only the rules a match was played under, never the engine that settled it.
@@ -131,6 +134,11 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
       )}
       <p className={s.note}>{richMessage('copy.MatchReport.47eec9db89')}</p>
       <h4>{richMessage('copy.MatchReport.8641267f15', { p0: number(contributions.length) })}</h4>
+      <p className={s.note}>
+        {hasRatings
+          ? richMessage('match.rating.explanation')
+          : richMessage('match.rating.noRecords')}
+      </p>
       <div className={s.cards}>
         {localizeValue(
           contributions.map((p) => {
@@ -138,6 +146,14 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
             return (
               <article data-surface="panel" key={p.id}>
                 <b>{localizeValue(players.get(p.id)?.name ?? p.id)}</b>
+                {p.rating && (
+                  <span className={s.note}>
+                    {' · '}
+                    {richMessage('match.rating.value', {
+                      rating: decimal(p.rating[0] / MATCH_RATING_SCALE.tenthsPerPoint, 1),
+                    })}
+                  </span>
+                )}
                 <p className={s.note}>
                   {richMessage('copy.MatchReport.7245e3516c', {
                     p0: number(p.metrics[10]),
@@ -195,6 +211,12 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
                       ? sourceMessage('copy.MatchReport.73cb75b111', { p0: number(p.metrics[9]) })
                       : '',
                   })}
+                  {p.rating && (
+                    <>
+                      {' · '}
+                      {richMessage('match.rating.boxWins', { count: number(p.rating[1]) })}
+                    </>
+                  )}
                 </p>
                 {localizeValue(
                   d && grid && (

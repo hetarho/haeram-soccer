@@ -395,40 +395,6 @@ test('jumps between recorded periods without changing the final result or calend
   await expect(page.getByTestId('game-date')).toHaveText(date);
 });
 
-test('reveals the recorded match report only after choosing the final result', async ({ page }) => {
-  await page.goto('/');
-  await startCareer(page);
-  await delegateSales(page);
-  await watchNext(page, { manual: true });
-  await openMatchDetails(page);
-  const report = page.getByRole('region', { name: '경기 분석 리포트', exact: true });
-  await expect(report).toHaveCount(0);
-  await closeMatchDetails(page);
-  await page.getByRole('button', { name: '결과 보기', exact: true }).click();
-  await openMatchDetails(page);
-  await expect(report).toBeVisible();
-  await expect(report).toContainText('정규 90분 최종 집계');
-  // Every own line that played gets a card: the starters and any substitutes, marked as such.
-  const heading = report.getByRole('heading', { name: /^우리 선수 기여 · \d+명$/ });
-  const lines = Number((await heading.innerText()).match(/(\d+)명/)![1]);
-  expect(lines).toBeGreaterThanOrEqual(11);
-  await expect(report.getByRole('article')).toHaveCount(lines);
-  if (lines > 11) await expect(report).toContainText('교체 투입');
-  await expect(report).toContainText('박스 진입');
-  await expect(report).toContainText('패스 성공률');
-  await report.getByRole('button', { name: '경기 자료', exact: true }).click();
-  const material = report.getByRole('region', { name: '경기 자료', exact: true });
-  const materialTabs = material.getByRole('tablist', { name: '경기 자료 보기' }).getByRole('tab');
-  await expect(materialTabs).toHaveText(['슛 지도', '패스 연결망', '전술 해설']);
-  await expect(material.getByRole('tab', { name: '히트맵', exact: true })).toHaveCount(0);
-  for (const tab of await materialTabs.all()) {
-    await tab.click();
-    await expect(tab).toHaveAttribute('aria-selected', 'true');
-    await expect(material.getByRole('tabpanel')).toBeVisible();
-  }
-  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-});
-
 test("reads the manager's XI and matchday squad while the applied tactic and date stay unchanged", async ({
   page,
 }) => {

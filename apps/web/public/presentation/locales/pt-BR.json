@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "pt-BR",
   "messages": {
+    "match.rating.value": "Nota {rating}",
+    "match.rating.explanation": "A posição determina o peso dos dribles certos, das chances criadas, das ações defensivas e das defesas do goleiro. A leitura de jogo dá um pequeno bônus pelo trabalho sem bola.",
+    "match.rating.noRecords": "As notas dos jogadores não foram registradas nesta partida.",
+    "match.rating.boxWins": "Desarmes e interceptações na própria área: {count}",
     "match.rating.invalidRecord": "O registro das notas da partida é inválido.",
     "fans.disposition.title": "Perfil da torcida",
     "fans.disposition.results": "Foco em resultados {percent}% · Valorizam os resultados da liga e as conquistas da temporada.",

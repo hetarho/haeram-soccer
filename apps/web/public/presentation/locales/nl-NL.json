@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "nl-NL",
   "messages": {
+    "match.rating.value": "Cijfer {rating}",
+    "match.rating.explanation": "De positie bepaalt het gewicht van geslaagde dribbels, gecreëerde kansen, verdedigende acties en reddingen. Spelinzicht levert een kleine bonus op voor werk zonder bal.",
+    "match.rating.noRecords": "Voor deze wedstrijd zijn geen spelerscijfers vastgelegd.",
+    "match.rating.boxWins": "Tackles en onderscheppingen in eigen strafschopgebied: {count}",
     "match.rating.invalidRecord": "De wedstrijdbeoordelingen zijn ongeldig.",
     "fans.disposition.title": "Profiel van de supporters",
     "fans.disposition.results": "Resultaatgericht {percent}% · Hechten aan competitieresultaten en seizoensprestaties.",

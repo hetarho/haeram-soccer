@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "de-DE",
   "messages": {
+    "match.rating.value": "Spielnote {rating}",
+    "match.rating.explanation": "Die Position bestimmt, wie stark erfolgreiche Dribblings, kreierte Chancen, Defensivaktionen und Paraden zählen. Gutes Spielverständnis bringt einen kleinen Bonus für die Arbeit ohne Ball.",
+    "match.rating.noRecords": "Für dieses Spiel wurden keine Spielnoten gespeichert.",
+    "match.rating.boxWins": "Tacklings und abgefangene Pässe im eigenen Strafraum: {count}",
     "match.rating.invalidRecord": "Die gespeicherten Spielnoten sind ungültig.",
     "fans.disposition.title": "Fan-Ausrichtung",
     "fans.disposition.results": "Erfolgsorientierte {percent}% · Legen Wert auf Ligaergebnisse und Saisonerfolge.",

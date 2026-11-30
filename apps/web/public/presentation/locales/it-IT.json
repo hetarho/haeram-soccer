@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "it-IT",
   "messages": {
+    "match.rating.value": "Voto {rating}",
+    "match.rating.explanation": "Il ruolo determina il peso di dribbling riusciti, occasioni create, interventi difensivi e parate. La lettura del gioco aggiunge un piccolo bonus per il lavoro senza palla.",
+    "match.rating.noRecords": "Per questa partita non sono stati registrati i voti dei giocatori.",
+    "match.rating.boxWins": "Contrasti e intercetti nella propria area: {count}",
     "match.rating.invalidRecord": "Il registro delle valutazioni della partita non è valido.",
     "fans.disposition.title": "Profilo dei tifosi",
     "fans.disposition.results": "Orientati ai risultati {percent}% · Danno peso ai risultati in campionato e ai traguardi stagionali.",

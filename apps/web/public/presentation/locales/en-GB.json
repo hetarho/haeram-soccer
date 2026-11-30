@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "en-GB",
   "messages": {
+    "match.rating.value": "Rating {rating}",
+    "match.rating.explanation": "Position determines how much weight successful take-ons, chance creation, defending and saves carry. Reading the play adds a small allowance for off-the-ball work.",
+    "match.rating.noRecords": "No player ratings were recorded for this match.",
+    "match.rating.boxWins": "Tackles and interceptions in own box: {count}",
     "match.rating.invalidRecord": "The match rating record is invalid.",
     "fans.disposition.title": "Fan dispositions",
     "fans.disposition.results": "Results-focused {percent}% · Care about league results and season achievements.",

@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "ja-JP",
   "messages": {
+    "match.rating.value": "評価点 {rating}",
+    "match.rating.explanation": "ドリブル突破、チャンスメイク、守備、セーブの比重はポジションごとに異なります。プレーを読む力によるオフザボールの貢献も少し加点します。",
+    "match.rating.noRecords": "この試合の選手評価は記録されていません。",
+    "match.rating.boxWins": "自陣ペナルティーエリア内のタックル・インターセプト {count}回",
     "match.rating.invalidRecord": "試合評価の記録が無効です。",
     "fans.disposition.title": "ファンの志向",
     "fans.disposition.results": "成績重視派 {percent}% · リーグ戦の結果とシーズンの成果を重視します。",

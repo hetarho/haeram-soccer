@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "es-ES",
   "messages": {
+    "match.rating.value": "Nota {rating}",
+    "match.rating.explanation": "La posición determina el peso de los regates completados, la creación de ocasiones, la defensa y las paradas. La lectura del juego añade un pequeño plus por el trabajo sin balón.",
+    "match.rating.noRecords": "No se registraron notas de los jugadores en este partido.",
+    "match.rating.boxWins": "Entradas e intercepciones en el área propia: {count}",
     "match.rating.invalidRecord": "El registro de valoraciones del partido no es válido.",
     "fans.disposition.title": "Perfil de la afición",
     "fans.disposition.results": "Resultadistas {percent}% · Valoran los resultados de liga y los logros de la temporada.",

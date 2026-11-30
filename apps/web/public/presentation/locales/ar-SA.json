@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "ar-SA",
   "messages": {
+    "match.rating.value": "التقييم {rating}",
+    "match.rating.explanation": "يحدد المركز وزن المراوغات الناجحة وصناعة الفرص والعمل الدفاعي والتصديات. وتضيف قراءة اللعب مكافأة بسيطة للمساهمة من دون كرة.",
+    "match.rating.noRecords": "لم تُسجَّل تقييمات للاعبين في هذه المباراة.",
+    "match.rating.boxWins": "افتكاكات واعتراضات في منطقة الجزاء الخاصة بالفريق: {count}",
     "match.rating.invalidRecord": "سجل تقييمات المباراة غير صالح.",
     "fans.disposition.title": "توجهات المشجعين",
     "fans.disposition.results": "المهتمون بالنتائج {percent}% · يهتمون بنتائج الدوري وإنجازات الموسم.",

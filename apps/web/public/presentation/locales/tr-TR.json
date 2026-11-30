@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "tr-TR",
   "messages": {
+    "match.rating.value": "Maç puanı {rating}",
+    "match.rating.explanation": "Başarılı çalımların, yaratılan fırsatların, savunma hamlelerinin ve kurtarışların ağırlığı pozisyona göre değişir. Oyunu okuma becerisi, topsuz katkıya küçük bir ek puan sağlar.",
+    "match.rating.noRecords": "Bu maçta oyuncu puanları kaydedilmedi.",
+    "match.rating.boxWins": "Kendi ceza sahasında top kapma ve pas arası: {count}",
     "match.rating.invalidRecord": "Maç puanı kaydı geçersiz.",
     "fans.disposition.title": "Taraftar eğilimleri",
     "fans.disposition.results": "Sonuç odaklılar {percent}% · Lig sonuçlarına ve sezon başarılarına önem verirler.",

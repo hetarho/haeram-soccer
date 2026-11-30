@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "id": "fr-FR",
   "messages": {
+    "match.rating.value": "Note {rating}",
+    "match.rating.explanation": "Le poste détermine le poids des dribbles réussis, des occasions créées, des actions défensives et des arrêts. La lecture du jeu apporte un léger bonus pour le travail sans ballon.",
+    "match.rating.noRecords": "Aucune note de joueur n’a été enregistrée pour ce match.",
+    "match.rating.boxWins": "Tacles et interceptions dans sa propre surface : {count}",
     "match.rating.invalidRecord": "Le relevé des notes du match est invalide.",
     "fans.disposition.title": "Profil des supporters",
     "fans.disposition.results": "Attachés aux résultats {percent}% · Privilégient les résultats en championnat et les succès de la saison.",

@@ -1,5 +1,10 @@
 /** Canonical source-language message resource. Edit alongside every registered locale pack. */
 export const sourceMessages = {
+  'match.rating.value': '평점 {rating}',
+  'match.rating.explanation':
+    '포지션에 따라 드리블 돌파, 찬스 창출, 수비와 선방의 비중이 달라요. 축구 지능에 따른 오프더볼 기여도 소폭 반영해요.',
+  'match.rating.noRecords': '이 경기의 평점은 기록되지 않았어요.',
+  'match.rating.boxWins': '박스 안 태클·가로채기 {count}회',
   'match.rating.invalidRecord': '경기 평점 기록이 올바르지 않습니다.',
   'progression.clockRunning.dimReason':
     '자동 진행 중에는 현재 날짜의 정보가 아직 계산되지 않아 이 영역을 볼 수 없습니다.',
