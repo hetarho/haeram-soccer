@@ -78,6 +78,7 @@
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
 | T1102 | Start the client without opening a game, and keep a corrupted switch's recovery offer | WEB SAVE | - | todo |
 | T1103 | Open no game behind the start address's slot screen | WEB SAVE | T1102 | todo |
+| T1105 | Close the independent review's findings on the slot screen that opens no game | WEB SAVE | T1103 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -97,4 +98,4 @@
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
 - gusta-implement-task T1076 T1077 T1078
 - ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Table refreshed from main run 46351352689 (longest shard 24.1 min, was 54.0); run 46354541062 passed all five in 14.4–19.6 min. club-identity-observation.spec.ts:80 failed once in 46351352689 (keeper colour 0 px at the whistle frame) and passed on the next run — watch it as a flake under test-level scheduling.
-- sl30 (261130, owner request): the start address's slot screen opens no game database (WEB r235 WEB-62); `gusta-implement-task T1102` then T1103. Making open-game itself faster is a separate perf follow-up.
+- sl30 (261130, owner request): the start address's slot screen opens no game database (WEB r235 WEB-62); T1102 and T1103 done on gusta-session-start-sl30b-81c06d63; `gusta-implement-task T1105` closes the independent review's findings before landing. Making open-game itself faster is a separate perf follow-up.
