@@ -258,6 +258,7 @@
 | T1067 | fs24h | gusta-session-start-fs24h-dbfd0a77 | 446c52baab93 | 2026-11-24T17:10Z |
 
 ## log
+- 261130 gusta-create-task T1068–T1074: 2–5 production paths per task, fresh bases, 9 decided entries. Task-tier checks took 165s with no affected unit tests. The existing global reference closure alone is 220,920 characters in the brief budget.
 - 261129 gusta-create-task MATCH PLAYER HIST SAVE WEB start
 - 261129 gusta-update-ssot MATCH@71 PLAYER@21 HIST@31 SAVE@77 WEB@233: settle ratings and use fully covered samples for the award
 - 261129 gusta-update-ssot MATCH PLAYER HIST SAVE WEB start
@@ -277,4 +278,3 @@
 - 261124 T1055 done
 - 261124 T1054 done
 - 261124 fix next-event test: freeze the heartbeat clock so batch load cannot add a progress reply (fs24 phase gate 1, T1060)
-- 261124 T1060 done
