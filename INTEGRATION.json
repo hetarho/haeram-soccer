@@ -2926,10 +2926,11 @@
       "branch": "gusta-session-start-br01-c2cebb7d",
       "head": "6bff6c9c44b1a77ff01eeea68a6f48a031ffdca2",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T15:57:22.253Z",
+      "status": "paused",
+      "at": "2026-11-30T15:57:25.806Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
