@@ -195,14 +195,17 @@ export class GameSlots {
     if (!file && this.client.state.error) throw new Error(this.client.state.error);
     return file;
   }
-  /** Deletes a slot's game; true when it was the game in play, which the app then reloads away. */
+  /**
+   * Deletes a slot's game in place (→WEB-62): the game in play leaves the page with its file, and
+   * a deleted active slot is no longer marked 진행 중.
+   */
   async remove(slot: number) {
     const index = this.index.read();
     // An earlier-rules checkpoint the index never listed is still the game in play's slot.
     const shown = this.display(this.client.state.view?.world);
     const entry = index.slots[slot] ?? (shown.active === slot ? shown.slots[slot] : null);
-    if (!entry) return false;
-    const inPlay = index.active === slot || shown.active === slot;
+    if (!entry) return;
+    const active = index.active === slot || shown.active === slot;
     // A world in play the index never listed is deleted under the ID its database has; an entry
     // that only names an unread checkpoint has no database file to delete.
     const id = entry.id === 'in-play' ? this.client.gameId : entry.id;
@@ -211,8 +214,7 @@ export class GameSlots {
       if (this.client.state.error) throw new Error(this.client.state.error);
     }
     index.slots[slot] = null;
-    if (inPlay) index.active = null;
+    if (active) index.active = null;
     this.index.write(index);
-    return inPlay;
   }
 }

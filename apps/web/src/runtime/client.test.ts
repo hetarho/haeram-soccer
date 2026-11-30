@@ -1305,15 +1305,32 @@ describe('game slots', () => {
     expect(client.state.view!.world.id).toBe(second);
     expect(client.state.view!.world.calendar?.day).toBe(1);
 
-    // Deleting a game not in play removes its file only; the game in play's takes its file with it.
-    expect(await slots.remove(0)).toBe(false);
+    // Deleting a game not in play removes its file only and leaves the game in play open.
+    await slots.remove(0);
     index = slots.read();
     expect(index.slots[0]).toBeNull();
     expect([...files.keys()]).toEqual([secondGame]);
-    expect(await slots.remove(1)).toBe(true);
+    expect(client.state.view!.world.id).toBe(second);
+    // The game in play takes its file with it, and nothing of it stays in the page (→WEB-62).
+    await slots.remove(1);
     expect(files.size).toBe(0);
     expect(client.state.view).toBeUndefined();
     expect(slots.read()).toMatchObject({ active: null, slots: [null, null, null] });
+    // Leaving the page after the deletion saves nothing and lists nothing again.
+    client.saveSoon();
+    await client.whenSaved();
+    expect(slots.sync(client.state.view?.world, true).slots).toEqual([null, null, null]);
+    expect(client.state.error).toBeUndefined();
+    expect(files.size).toBe(0);
+    // The same page founds a new game into an emptied slot, in its own file.
+    await slots.prepare(2);
+    await startGame(client, 'after-delete', true);
+    await client.whenSaved();
+    expect(client.state.error).toBeUndefined();
+    index = slots.sync(client.state.view!.world, true);
+    expect(index.active).toBe(2);
+    expect(ids(slots)).toEqual([undefined, undefined, client.gameId]);
+    expect([...files.keys()]).toEqual([client.gameId]);
   });
 
   it('a failed open leaves both files untouched and the previous game in play (→SAVE-14)', async () => {

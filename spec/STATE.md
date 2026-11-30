@@ -91,7 +91,7 @@
 | T1122 | Share place-weight row sums across groups in one fit | ARCH | - | todo |
 | T1123 | Retune settled match ratings and check the award anchor | MATCH PLAYER HIST | T1113 | todo |
 | T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
-| T1129 | Delete games in place on the slot screen | WEB SAVE | - | todo |
+| T1129 | Delete games in place on the slot screen | WEB SAVE | - | doing@261130.sd01 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

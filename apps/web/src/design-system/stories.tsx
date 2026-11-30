@@ -688,7 +688,6 @@ function Slots({ runtime }: { runtime: Runtime }) {
       onNew={async () => {}}
       onRecovery={noop}
       onExport={noop}
-      onRemovedInPlay={noop}
     />
   );
 }
