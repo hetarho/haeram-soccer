@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T15:49Z | - | gusta-session-start-mn30-dff58c5b | b897ea3fc | 6b65efbc4391c8397aaa4f57 |
+| mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T15:49Z | - | gusta-session-start-mn30-dff58c5b | 011440169199 | 6b65efbc4391c8397aaa4f57 |
 | br01 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T15:40Z | 2026-11-30T15:40Z | - | gusta-session-start-br01-c2cebb7d | 0e591ad45240 | b44355853018128fe699a846 |
 
 ## inbox
