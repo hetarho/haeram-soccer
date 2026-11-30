@@ -264,8 +264,11 @@ for (const viewport of [
         ),
       );
     const world = goalWorld();
-    const playback = stagedPlayback(advanceToNextMatch(structuredClone(world))!);
-    const expected = playback.record;
+    // The settled record holds the goals and score; only the full-match budget at 360 reads the
+    // staged frames, so only that case stages, still before the browser watch.
+    const settled = advanceToNextMatch(structuredClone(world))!;
+    const expected = settled.record;
+    const frames = viewport.width === 360 ? stagedPlayback(settled).frames : [];
     const openingGoal = expected.highlights[0];
     expect(openingGoal).toMatchObject({ side: 0 });
     expect(openingGoal!.minute).toBeLessThanOrEqual(5);
@@ -356,7 +359,7 @@ for (const viewport of [
     if (viewport.width !== 360) return;
     // Include actual added time and every goal hold using the presentation clock's own rule.
     const restMs =
-      presentationMs(0, runningLength(playback.frames.length), 16, deadBallBeats(playback.frames)) +
+      presentationMs(0, runningLength(frames.length), 16, deadBallBeats(frames)) +
       expected.highlights.length * GOAL_FEEDBACK_CONFIG.holdMs +
       5000;
     test.info().setTimeout(test.info().timeout + restMs);
