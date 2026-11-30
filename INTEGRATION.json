@@ -3643,7 +3643,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2282803
     },
-    "phase": "preparing",
+    "phase": "conflict",
     "land": "main",
     "base": "02eaaf795e5a0065c37073869182ea35da92ed1b",
     "cohort": [
@@ -4128,7 +4128,8 @@
     "candidate": null,
     "checks": [],
     "agentChecks": [],
-    "rounds": []
+    "rounds": [],
+    "error": "Command failed: git -C /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-d4cc0698-2cc3-40d4-9bee-df0a893871fc -c core.attributesFile=/home/deep/haeram/haeram-soccor/.git/gusta/v1/state.gitattributes -c merge.gusta-state.name=gusta STATE sections -c merge.gusta-state.driver=\"/home/deep/.nvm/versions/node/v24.22.1/bin/node\" \"/home/deep/.npm/_npx/c183f26c8545da3b/node_modules/@haeram/gusta/bin/gusta.mjs\" vibe merge-state %O %A %B merge --no-edit --quiet d185896545fdd90013bd29ec8807fbcea333c6d5\n"
   },
   "history": [
     {
