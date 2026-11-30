@@ -2863,6 +2863,22 @@
         "reason": "landed on main 4b2c7cc87 by hand (owner rule)",
         "verified": false
       }
+    },
+    "0a66fb8fa850b97972627776": {
+      "id": "0a66fb8fa850b97972627776",
+      "owner": "f6b8b523-2bfb-456e-8327-c100ccba8731",
+      "tag": "xr30",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-xr30-966cc12e",
+      "head": "5e01a070f681576c60d853fe5638fdc48f4717ba",
+      "land": "main",
+      "status": "working",
+      "at": "2026-11-30T08:30:54.429Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
