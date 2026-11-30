@@ -105,8 +105,12 @@ function filled(w: World, role: StaffRole, kept: Staff[], round: number, r?: () 
   while (
     pool.length + retained < min ||
     (r && pool.length + retained < max && r() < STAFF_MARKET_CONFIG.growth)
-  )
-    pool.push(freeAgent(w, role, round, n++));
+  ) {
+    let member = freeAgent(w, role, round, n++);
+    // A draw already past retirement cannot fill a market place (→STAFF-16/49).
+    while (retired(w, member)) member = freeAgent(w, role, round, n++);
+    pool.push(member);
+  }
   return capped(pool, max - retained);
 }
 /** The season's opening pools, each at its floor, numbered from the season's first round. */
