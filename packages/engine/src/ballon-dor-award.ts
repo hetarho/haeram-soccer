@@ -11,7 +11,8 @@ import type {
   SeasonArchive,
   World,
 } from '../../contracts/src/types';
-import { BALLON_DOR_CONFIG, ballonDorProduction } from './ballon-dor';
+import { accumulateRatingTotal, type PlayerRatingTotal } from '../../contracts/src/match-rating';
+import { BALLON_DOR_CONFIG, ballonDorProduction, ballonDorRating } from './ballon-dor';
 import { cupKey } from './competition-keys';
 import { europeFinal } from './europe';
 import { addEvent } from './events';
@@ -37,6 +38,8 @@ interface Candidate {
   goals: number;
   assists: number;
   appearances: number;
+  rating?: PlayerRatingTotal;
+  fullyRated: boolean;
   /** Top-flight league appearances, the eligibility measure. */
   top: number;
   /** Top-flight clubs with an actual league contribution, for one best-finish bonus. */
@@ -86,6 +89,7 @@ function candidates(w: World): Candidate[] {
             goals: 0,
             assists: 0,
             appearances: 0,
+            fullyRated: true,
             top: 0,
             leagueClubs: new Set(),
             club: '',
@@ -97,6 +101,9 @@ function candidates(w: World): Candidate[] {
         candidate.assists += part.metrics[M.assists] ?? 0;
         candidate.appearances += part.appearances;
         if (!part.appearances) continue;
+        if (part.rating) candidate.rating = accumulateRatingTotal(candidate.rating, ...part.rating);
+        if (!part.rating || part.rating[1] <= 0 || part.rating[1] !== part.metrics[M.minutes])
+          candidate.fullyRated = false;
         const club = clubs.get(part.club);
         const league = competition.kind === 'league';
         if (league && club?.tier === 0 && !club.representative) {
@@ -180,18 +187,25 @@ export function ballonDorPodium(
   if (stats.trackedFrom.day !== 1 || stats.trackedFrom.round !== 1) return undefined;
   const won = seasonHonours(w, champions);
   const finishes = leaguePlacePoints(w);
-  const eligible = candidates(w)
-    .filter((candidate) => candidate.top >= config.appearances)
-    .map((candidate) => {
-      const ovr = closingOvr(w, candidate) ?? 0;
-      const individual =
-        ballonDorProduction(candidate.goals, candidate.assists) +
-        Math.max(0, ovr - config.classFrom) * config.classWeight;
-      return { candidate, ovr, individual };
-    });
+  const qualified = candidates(w).filter((candidate) => candidate.top >= config.appearances);
+  const useRatings = qualified.every(
+    (candidate) => candidate.fullyRated && candidate.rating !== undefined,
+  );
+  const eligible = qualified.map((candidate) => {
+    const ovr = closingOvr(w, candidate) ?? 0;
+    const production = ballonDorProduction(candidate.goals, candidate.assists);
+    const classPoints = Math.max(0, ovr - config.classFrom) * config.classWeight;
+    const rating = useRatings ? ballonDorRating(candidate.rating!) : undefined;
+    const individual = rating
+      ? rating.points +
+        production * config.rating.productionShare +
+        classPoints * config.rating.classShare
+      : production + classPoints;
+    return { candidate, ovr, individual, rating };
+  });
   const share = clubShares(eligible);
   const ranked = eligible
-    .map(({ candidate, ovr, individual }) => {
+    .map(({ candidate, ovr, individual, rating }) => {
       // Each honour once, at his share of the club that won it with him.
       const credit = new Map<BallonDorHonour, number>();
       for (const entry of won) {
@@ -207,14 +221,14 @@ export function ballonDorPodium(
       );
       const team = [...credit.values()].reduce((sum, value) => sum + value, place);
       const points = Math.round(individual + team);
-      return { candidate, honours: [...credit.keys()], ovr, points };
+      return { candidate, honours: [...credit.keys()], ovr, points, rating };
     })
     .sort(
       (a, b) => b.points - a.points || b.ovr - a.ovr || compareIds(a.candidate.id, b.candidate.id),
     )
     .slice(0, config.places);
   if (!ranked.length) return undefined;
-  return ranked.map(({ candidate, honours, points }) => ({
+  return ranked.map(({ candidate, honours, points, rating }) => ({
     id: candidate.id,
     name: candidate.name,
     club: candidate.club,
@@ -224,6 +238,7 @@ export function ballonDorPodium(
     appearances: candidate.appearances,
     points,
     honours,
+    ...(rating && { rating }),
   }));
 }
 

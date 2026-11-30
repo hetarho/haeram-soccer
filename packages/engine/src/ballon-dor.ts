@@ -5,6 +5,7 @@ import { message as sourceMessage } from '../../contracts/src/messages';
  * without the season's orchestration. The award itself is decided at the close (ballon-dor-award).
  */
 import type { BallonDorHonour, SeasonArchive } from '../../contracts/src/types';
+import type { BallonDorRating, PlayerRatingTotal } from '../../contracts/src/match-rating';
 
 export const BALLON_DOR_CONFIG = {
   /** The season whose close awards the first Ballon d'Or: 1955/56, as France Football's 1956. */
@@ -13,6 +14,14 @@ export const BALLON_DOR_CONFIG = {
   goals: 4,
   assists: 3,
   production: { maximum: 120, scale: 80 },
+  rating: {
+    maximum: 240,
+    floorTenths: 60,
+    fullAtTenths: 80,
+    fullSampleMinutes: 1350,
+    productionShare: 0.25,
+    classShare: 0.5,
+  },
   /** Class: (OVR at the close − `classFrom`) × `classWeight`, only above `classFrom`. */
   classFrom: 70,
   classWeight: 2,
@@ -28,7 +37,7 @@ export const BALLON_DOR_CONFIG = {
   leaguePlaces: [80, 60, 45, 30, 20, 10] as readonly number[],
   /**
    * Teammates split the votes a club's season earns: its honours and league place count in full
-   * for its best eligible player by individual points (production and class), then at these
+   * for its best eligible player by individual points, then at these
    * shares for the next; the last share holds for the rest.
    */
   shares: [1, 0.55, 0.35] as readonly number[],
@@ -56,6 +65,22 @@ export function ballonDorProduction(goals: number, assists: number): number {
   const config = BALLON_DOR_CONFIG;
   const raw = goals * config.goals + assists * config.assists;
   return Math.round((config.production.maximum * raw) / (config.production.scale + raw));
+}
+
+/** Archive the display mean, using its unrounded value to award points (PLAYER-27). */
+export function ballonDorRating([
+  weightedTenths,
+  ratedMinutes,
+]: PlayerRatingTotal): BallonDorRating {
+  const config = BALLON_DOR_CONFIG.rating;
+  const mean = weightedTenths / ratedMinutes;
+  const quality = (mean - config.floorTenths) / (config.fullAtTenths - config.floorTenths);
+  const sample = Math.min(1, ratedMinutes / config.fullSampleMinutes);
+  return {
+    averageTenths: Math.round(mean),
+    ratedMinutes,
+    points: Math.round(config.maximum * Math.min(1, Math.max(0, quality)) * sample),
+  };
 }
 
 /** How the media name each honour beside a podium place. */

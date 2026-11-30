@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ATTRIBUTES } from '../../contracts/src/player';
 import type { BallonDorPlace, Player, SeasonArchive, World } from '../../contracts/src/types';
-import type { NpcCompetitionStats } from '../../contracts/src/match-model';
+import type { NpcCompetitionStats, NpcContribution } from '../../contracts/src/match-model';
 import {
   activePlayers,
   BALLON_DOR_CONFIG,
@@ -59,12 +59,25 @@ function played(
   const metrics = zeroMetrics();
   metrics[M.goals] = goals;
   metrics[M.assists] = assists;
+  const part: NpcContribution = {
+    club,
+    appearances,
+    starts: appearances,
+    metrics,
+    detail: zeroMetrics(),
+  };
   competition.players.push({
     id: p.id,
     name: p.name,
     position: p.position,
-    clubs: [{ club, appearances, starts: appearances, metrics, detail: zeroMetrics() }],
+    clubs: [part],
   });
+  return part;
+}
+
+function rateMinutes(part: NpcContribution, scoreTenths: number, minutes: number) {
+  part.metrics[M.minutes] = minutes;
+  part.rating = [scoreTenths * minutes, minutes];
 }
 const LEAGUE = { kind: 'league', groupKey: 'ENG:0:0' } as const;
 const CUP = { kind: 'cup', groupKey: 'cup:ENG' } as const;
@@ -80,6 +93,63 @@ function finish(w: World, order: World['clubs']) {
 }
 
 describe('the Ballon d’Or podium (→PLAYER-27)', () => {
+  it('lets a defender beat a 30-goal teammate and take a larger share of their title points', () => {
+    const { w, top } = season();
+    const defender = rated(w, 0, 80);
+    defender.position = 'CB';
+    defender.positions = { CB: 3 };
+    const scorer = rated(w, 1, 80);
+    const club = top[0]!.id;
+    rateMinutes(played(w, LEAGUE, defender, club, 30), 76, 2700);
+    rateMinutes(played(w, LEAGUE, scorer, club, 30, 30, 10), 72, 2700);
+
+    const podium = ballonDorPodium(w, champions(club))!;
+    expect(podium.map(({ id }) => id)).toEqual([defender.id, scorer.id]);
+    expect(podium[0]).toMatchObject({
+      position: 'CB',
+      goals: 0,
+      assists: 0,
+      points: 322,
+      honours: ['league'],
+      rating: { averageTenths: 76, ratedMinutes: 2700, points: 192 },
+    });
+    expect(podium[1]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 144 });
+
+    played(w, CUP, scorer, club, 1);
+    const incomplete = ballonDorPodium(w, champions(club))!;
+    expect(incomplete.map(({ id }) => id)).toEqual([scorer.id, defender.id]);
+    expect(incomplete.every((place) => !Object.hasOwn(place, 'rating'))).toBe(true);
+  });
+
+  it('weights competitions and transfer clubs by minutes before rounding the stored mean', () => {
+    const { w, top } = season();
+    const defender = rated(w, 0, 70);
+    defender.position = 'CB';
+    defender.positions = { CB: 3 };
+    const cameo = rated(w, 1, 70);
+    const leaguePart = played(w, LEAGUE, defender, top[0]!.id, 15);
+    rateMinutes(leaguePart, 70, 1350);
+    const moved = {
+      ...leaguePart,
+      club: top[1]!.id,
+      appearances: 10,
+      starts: 10,
+      metrics: zeroMetrics(),
+    };
+    rateMinutes(moved, 80, 900);
+    w.npcSeason!.competitions[0]!.players[0]!.clubs.push(moved);
+    rateMinutes(played(w, CUP, defender, top[1]!.id, 5), 83, 450);
+    rateMinutes(played(w, LEAGUE, cameo, top[2]!.id, 15), 90, 90);
+
+    const [winner, runnerUp] = ballonDorPodium(w, [])!;
+    expect(winner).toMatchObject({
+      id: defender.id,
+      appearances: 30,
+      rating: { averageTenths: 76, ratedMinutes: 2700, points: 186 },
+    });
+    expect(runnerUp!.rating).toEqual({ averageTenths: 90, ratedMinutes: 90, points: 16 });
+  });
+
   it('ranks bounded individual production, class and substantial team honours, winner first', () => {
     const { w, top } = season();
     const [a, b, c] = [rated(w, 0, 70), rated(w, 1, 70), rated(w, 2, 80)];
