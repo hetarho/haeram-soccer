@@ -10,13 +10,6 @@
 - lang: ko   # user's language — interviews, confirmations, reports
 - docs: en  # doc language
 
-## ideation
-| id | st |
-|---|---|
-| other-clubs-match-maps | open@261111 |
-| kick-off-fresh-seed | open@261111 |
-| historical-era-rules | open@261118 |
-
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
@@ -97,7 +90,6 @@
 - inspect work board for remaining tasks
 - np19 (261119, gusta-self-improve): engine speed-ups T982–T988 landed on main as 0.8.12 (generation ×0.67, 10x own match days ×0.79, worlds identical); measured removal levers, the save codec cliff and the 1980 slowdown wait for the owner in reports/261119-np19 (parked).
 - mr18cx (T953–T980, owner plan mr18) and cx19 (T981) landed together on main as 0.8.13 after merging np19; T978's measured calibration misses are in reports/261118-mr18cx. Follow-up: profile mr18's added per-season cost (+15–19% a lived owner season against 0.8.12); the cash and debt warnings still speak of bankruptcy (parked there).
-- Historical era rules parked in ideation/historical-era-rules.
 - gusta-implement-task T1003 T989 T991
 - gusta-implement-task T953 T954
 - T1039 Chromium follow-up: the 0.8.21 candidate includes fixes for the observed worker and fixture boundary failures. Check the post-push CI against this code. See reports/261120-lgux20.
