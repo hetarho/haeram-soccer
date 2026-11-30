@@ -300,6 +300,7 @@
 - 261130 parked T1073 T1074 T1123: br03 공동 통합 e9f245d5 후보 44a94cef6: verify:batch 통과, T1088-batch 수락. 남은 필수 화면 검수 match-report-rating·ballon-dor-rating·T1073·T1074는 Browser MCP 확장 허용(사용자 클릭)이 필요해 미실행. 재개: 빌드된 후보를 PORT=4183 node scripts/preview.mjs로 띄워 휴대폰 너비에서 관측 → vibe integration accept --file → vibe integration finish --tag br03
 - 261130 decided review/progression-speed-261201 T1127: si01 round 2: nextOwnFixture single pass approved as result-identical (147/147 same objects, A/B ratios 0.885–0.985); publish stringify floor and club identity cut left to game-runtime-speed F9 owner decision (alt: compare content instead of stringify, measured no gain)
 - 261130 decided review/agent-read-cost-261201 T1128: si01 round 2: world validation split out of schema.ts approved now; the waiting mn30 and br03 branches touch only personCareer (line 981) there (alt: wait for them to land)
+- 261130 decided WEB-62: 슬롯 불러오기가 실패한 화면의 다시 시도는 어떻게 동작할까요 → 현재대로 페이지를 다시 로드해 슬롯 목록으로 돌아갑니다 (alt: 현재 문서에서 슬롯 목록으로 전환). 기존 복구 동작을 유지한 채 삭제 경로만 바꿀 수 있습니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
