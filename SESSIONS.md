@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T03:45Z | T1081 | gusta-session-start-st30-f3d01c68 | d9b6b4262b4a | 0f884f5cb8b6c435d96eb549 |
+| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T03:56Z | - | gusta-session-start-st30-f3d01c68 | dfdae1f2b151 | 0f884f5cb8b6c435d96eb549 |
 | ci30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T03:01Z | 2026-11-30T03:55Z | - | gusta-session-start-ci30-5c5c885c | fa65fc4b5f18 | 4cd2761814d210021fd8f157 |
 
 ## inbox
@@ -273,8 +273,10 @@
 | T1095 | ci30 | gusta-session-start-ci30-5c5c885c | 2a729938f65d | 2026-11-30T03:31Z |
 | T1096 | ci30 | gusta-session-start-ci30-5c5c885c | 98ece62b7def | 2026-11-30T03:47Z |
 | T1097 | ci30 | gusta-session-start-ci30-5c5c885c | fa65fc4b5f18 | 2026-11-30T03:55Z |
+| T1081 | st30 | gusta-session-start-st30-f3d01c68 | dfdae1f2b151 | 2026-11-30T03:56Z |
 
 ## log
+- 261130 T1081 done
 - 261130 T1097 done
 - 261130 T1096 done
 - 261130 T1095 done
@@ -294,4 +296,3 @@
 - 261130 T1072 done
 - 261130 T1071 done
 - 261130 T1070 done
-- 261130 T1069 done
