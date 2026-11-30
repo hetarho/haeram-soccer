@@ -82,7 +82,6 @@
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
 | T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
-| T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
 
 ## work
@@ -95,8 +94,10 @@
 | lc17-perf | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T08:28:58.113Z | [history](work/lc17-perf.json) |
 | xf18-market | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T22:03:36.102Z | [history](work/xf18-market.json) |
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
+| ti30-tests | 2 | 3 | 1 | 2 | 0 | 1 | 1 | 2026-11-30T05:57:24.213Z | [history](work/ti30-tests.json) |
 
 ## next
+- inspect work board for remaining tasks
 - gusta-implement-task T1076 T1077 T1078
 - ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Table refreshed from main run 46351352689 (longest shard 24.1 min, was 54.0); run 46354541062 passed all five in 14.4–19.6 min. club-identity-observation.spec.ts:80 failed once in 46351352689 (keeper colour 0 px at the whistle frame) and passed on the next run — watch it as a flake under test-level scheduling.
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
