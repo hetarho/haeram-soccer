@@ -21,7 +21,7 @@
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 73 | 73 | - | 0 |
+| MATCH | 74 | 74 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
@@ -86,6 +86,8 @@
 | T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
 | T1121 | Skip the progress post and yield on a step's last day | ARCH | - | todo |
 | T1122 | Share place-weight row sums across groups in one fit | ARCH | - | todo |
+| T1123 | Retune settled match ratings and check the award anchor | MATCH PLAYER HIST | T1113 | todo |
+| T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -100,6 +102,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
+- gusta-implement-task T1123 T1124
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
