@@ -298,6 +298,7 @@
 | T1105 | sl30b | gusta-session-start-sl30b-81c06d63 | ca0ee86c921a | 2026-11-30T06:38Z |
 
 ## log
+- 261130 gusta-create-task review/x10-record-reads-261130 converted to T1106 T1107. Plan published on main at 5e01a070f.
 - 261130 plan x10-record-reads-261130 start
 - 261130 T1105 done
 - 261130 T1085 done
@@ -317,4 +318,3 @@
 - 261130 T1097 done
 - 261130 T1096 done
 - 261130 T1095 done
-- 261130 gusta-create-task ARCH r56 T1095 T1096 T1097
