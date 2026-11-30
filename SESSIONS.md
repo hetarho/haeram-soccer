@@ -305,6 +305,7 @@
 | T1107 | xr30 | gusta-session-start-xr30-966cc12e | cfa1c3ffb7f5 | 2026-11-30T09:05Z |
 
 ## log
+- 261130 gusta-create-task T1087 split into T1087, T1109 and T1110
 - 261130 T1107 done
 - 261130 T1106 done
 - 261130 gusta-create-task review/x10-record-reads-261130 converted to T1106 T1107. Plan published on main at 5e01a070f.
@@ -324,4 +325,3 @@
 - 261130 T1082 done
 - 261130 T1098 done
 - 261130 T1081 done
-- 261130 T1097 done
