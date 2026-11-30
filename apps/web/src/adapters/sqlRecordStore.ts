@@ -31,6 +31,8 @@ export interface SqlDriver {
 
 /** Above every key character a prefix scan meets: `key < prefix + PREFIX_END` bounds the prefix. */
 const PREFIX_END = '￿';
+/** Stay below SQLite's variable limit, including builds with the older limit of 999. */
+const KEYS_PER_QUERY = 256;
 
 interface SqlRow {
   key: string;
@@ -51,6 +53,9 @@ function source(table: TableName): { from: string; columns: readonly IndexColumn
   if (!columns) throw new Error(`Unknown record table ${String(table)}`);
   return { from: table, columns };
 }
+
+const rowColumns = (columns: readonly IndexColumn[]) =>
+  ['key', 'seq', 'cold', 'data', ...columns].join(', ');
 
 function toRow(table: TableName, row: SqlRow, columns: readonly IndexColumn[]): StoredRow {
   const stored: StoredRow = {
@@ -161,18 +166,33 @@ export function sqlRecordStore(driver: SqlDriver): RecordStore {
     const limit = filter.limit !== undefined ? ' LIMIT ?' : '';
     return {
       columns,
-      sql: `SELECT key, seq, cold, data${columns.map((column) => `, ${column}`).join('')} FROM ${from}${clause.sql} ORDER BY seq ${order}, key ${order}${limit}`,
+      sql: `SELECT ${rowColumns(columns)} FROM ${from}${clause.sql} ORDER BY seq ${order}, key ${order}${limit}`,
       params: filter.limit !== undefined ? [...clause.params, filter.limit] : clause.params,
     };
   };
   return {
     get(table, key) {
       const { from, columns } = source(table);
-      const row = driver.get<SqlRow>(
-        `SELECT key, seq, cold, data${columns.map((column) => `, ${column}`).join('')} FROM ${from} WHERE key = ?`,
-        [key],
-      );
+      const row = driver.get<SqlRow>(`SELECT ${rowColumns(columns)} FROM ${from} WHERE key = ?`, [
+        key,
+      ]);
       return row && toRow(table, row, columns);
+    },
+    getMany(table, keys) {
+      const { from, columns } = source(table);
+      const rows = new Map<string, StoredRow | undefined>();
+      for (const key of keys) rows.set(key, undefined);
+      const distinct = [...rows.keys()];
+      for (let start = 0; start < distinct.length; start += KEYS_PER_QUERY) {
+        const batch = distinct.slice(start, start + KEYS_PER_QUERY);
+        const placeholders = batch.map(() => '?').join(', ');
+        const found = driver.all<SqlRow>(
+          `SELECT ${rowColumns(columns)} FROM ${from} WHERE key IN (${placeholders})`,
+          batch,
+        );
+        for (const row of found) rows.set(row.key, toRow(table, row, columns));
+      }
+      return rows;
     },
     has(table, key) {
       const { from } = source(table);

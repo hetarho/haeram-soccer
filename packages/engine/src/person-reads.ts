@@ -3,7 +3,7 @@
  * rows of the attached record store. A leaf beside the types, so read leaves and the UI's engine
  * imports reach it without the career writers (`person-careers.ts` re-exports it).
  */
-import { recordStoreOf } from '../../contracts/src/record-store';
+import { recordReader, recordStoreOf, type RecordReader } from '../../contracts/src/record-store';
 import type { PersonCareer, World } from '../../contracts/src/types';
 
 /**
@@ -13,13 +13,13 @@ import type { PersonCareer, World } from '../../contracts/src/types';
  */
 const coldPeople = new WeakMap<World, Map<string, PersonCareer>>();
 /** The cold row of `id` in `w`'s attached store, parsed once; rows still held in memory are not. */
-function coldPerson(w: World, id: string): PersonCareer | undefined {
+function coldPerson(w: World, id: string, read?: RecordReader): PersonCareer | undefined {
   const store = recordStoreOf(w);
   if (!store) return undefined;
   let parsed = coldPeople.get(w);
   const hit = parsed?.get(id);
   if (hit) return hit;
-  const row = store.get('person', id);
+  const row = read ? read(id) : store.get('person', id);
   if (!row?.cold) return undefined;
   const person = JSON.parse(row.data) as PersonCareer;
   if (!parsed) coldPeople.set(w, (parsed = new Map()));
@@ -39,10 +39,18 @@ export function forgetColdPerson(w: World, id: string) {
 export function personOf(w: World, id: string): PersonCareer | undefined {
   return w.people?.[id] ?? coldPerson(w, id);
 }
+/** Reads a group of people within one operation, with live world facts still taking precedence. */
+export function personReader(w: World, ids: () => Iterable<string>) {
+  const read = recordReader(w, 'person', () => {
+    const parsed = coldPeople.get(w);
+    return [...ids()].filter((id) => !w.people?.[id] && !parsed?.has(id));
+  });
+  return (id: string) => w.people?.[id] ?? coldPerson(w, id, read);
+}
 /** Whether the world keeps a person `id`, in memory or as a cold row of its store. */
-export function hasPerson(w: World, id: string): boolean {
+export function hasPerson(w: World, id: string, read?: RecordReader): boolean {
   if (w.people?.[id]) return true;
-  return !!recordStoreOf(w)?.get('person', id)?.cold;
+  return !!(read ? read(id) : recordStoreOf(w)?.get('person', id))?.cold;
 }
 /**
  * The IDs of every person the world keeps starting with `prefix`, in memory or as cold rows:

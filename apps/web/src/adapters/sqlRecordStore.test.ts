@@ -50,6 +50,33 @@ describe('sqlRecordStore over node:sqlite', () => {
     expect(store.get('own_match', 'm1')).toEqual(match('m1', 4, 1951, 'c8', true));
   });
 
+  it('reads only distinct requested keys in bounded groups and keeps point-read answers', () => {
+    const driver = nodeSqliteDriver();
+    const queries: unknown[][] = [];
+    const store = sqlRecordStore({
+      ...driver,
+      all<T>(sql: string, params?: unknown[]) {
+        queries.push(params ?? []);
+        return driver.all<T>(sql, params);
+      },
+    });
+    try {
+      const late = match('m:z', 1, 1951, 'c9', true);
+      const early = match("m:'?", 7, 1950, 'c8');
+      const keys = [late.key, ...Array.from({ length: 1_000 }, (_, i) => `absent:${i}`), early.key];
+      store.write({ put: [early, late, match('unrequested', 0, 1950, 'c8')], delete: [] });
+
+      expect([...store.getMany!('own_match', [])]).toEqual([]);
+      expect(queries).toEqual([]);
+      const rows = store.getMany!('own_match', [...keys, late.key]);
+      expect([...rows]).toEqual(keys.map((key) => [key, store.get('own_match', key)]));
+      expect(queries.length).toBeGreaterThan(1);
+      expect(queries.flat()).toEqual(keys);
+    } finally {
+      store.close();
+    }
+  });
+
   it('lists keys by prefix and rows by index in seq order', () => {
     const store = memoryRecordStore();
     store.write({

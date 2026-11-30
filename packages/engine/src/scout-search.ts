@@ -22,6 +22,7 @@ import { termsChance, resolvedTermsContext, termsSearchContext } from './persona
 import { freeAgentsOf, nationalityOf, originClub } from './free-agents';
 import {
   askingMultiplier,
+  clubAvailability,
   clubPlayer,
   clubTerms,
   freeAgentTerms,
@@ -258,11 +259,12 @@ function search(w: World, reach: ScoutReach, everyone = false): ScoutOffer[] {
       second: potentialFirst ? ovr : player.potential,
     });
   };
-  for (const club of reachClubs(w, reach)) {
-    const players = clubPlayers(w, club),
-      ovrs = abilities(players);
+  const rosters = reachClubs(w, reach).map((club) => ({ club, players: clubPlayers(w, club) }));
+  const available = clubAvailability(w, () => rosters.flatMap(({ players }) => players));
+  for (const { club, players } of rosters) {
+    const ovrs = abilities(players);
     players.forEach((player, i) => {
-      if (!unavailableAtClub(w, player)) consider(player, ovrs[i]!, club, club.country);
+      if (available(player)) consider(player, ovrs[i]!, club, club.country);
     });
   }
   const pool = freeAgentsOf(w),

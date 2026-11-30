@@ -1,7 +1,9 @@
 import { emptyTeamDetail } from '../../contracts/src/detail';
 import { describe, expect, it } from 'vitest';
+import { attachRecordStore, type StoredRow } from '../../contracts/src/record-store';
 import type { MatchPlayback, MatchRecord, Player, World } from '../../contracts/src/types';
 import { MATCH_MODEL_REVISION } from '../../contracts/src/match-model';
+import { memoryRecordStore } from '../../../tests/fixtures/node-sqlite';
 import { worldMarketFixture } from './world-market.testkit';
 import { zeroMetrics } from './primitives';
 import { M } from './match/record';
@@ -82,6 +84,37 @@ describe('persisted player records on isolated settled inputs', () => {
     delete w.npcSeason;
     closePlayerLines(w);
     expect(w.playerRecords![p.id]!.lines).toHaveLength(2);
+  });
+
+  it('restores a cold record to its saved position when closing player lines', () => {
+    const reference = fixture();
+    const p = reference.players[1]!;
+    settleNpcSeason(reference, playback(reference, p), true);
+    playerRecord(reference, 'older');
+    const record = playerRecord(reference, p.id);
+    record.linked = true;
+    record.lines = [
+      { year: reference.year - 1, club: 'foreign', appearances: 3, goals: 1, assists: 0 },
+    ];
+    playerRecord(reference, 'newer');
+    const saved = structuredClone(reference);
+    const rows: StoredRow[] = Object.entries(saved.playerRecords!).map(([key, value], seq) => ({
+      table: 'player_record',
+      key,
+      seq,
+      cold: key === p.id,
+      data: JSON.stringify(value),
+    }));
+    const store = memoryRecordStore();
+    store.write({ put: rows, delete: [] });
+    delete saved.playerRecords![p.id];
+    attachRecordStore(saved, store);
+
+    closePlayerLines(reference);
+    closePlayerLines(saved);
+    expect(saved.playerRecords).toEqual(reference.playerRecords);
+    expect(Object.keys(saved.playerRecords!)).toEqual(['older', p.id, 'newer']);
+    expect(saved.playerRecords![p.id]!.lines).toHaveLength(2);
   });
 
   it.each([true, false])(
