@@ -2562,8 +2562,8 @@
       "branch": "gusta-session-start-ci30-5c5c885c",
       "head": "890ffdf2208e751070fec128da9ebd7d1959aede",
       "land": "main",
-      "status": "paused",
-      "at": "2026-11-30T03:56:35.482Z",
+      "status": "landed",
+      "at": "2026-11-30T04:08:47.112Z",
       "agentChecks": [
         {
           "id": "ci30-main-chromium-evidence",
@@ -2674,7 +2674,14 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "22a7f46d3ccadeaa19f2c7e4a47f0e66dbd21b7a",
+      "reconciled": {
+        "at": "2026-11-30T04:08:47.112Z",
+        "from": "paused",
+        "reason": "ci30 landed outside the gate: fast-forward push 22a7f46d3 after task-tier checks (owner rule: merge + push when locally verified); st30 still working",
+        "verified": false
+      }
     }
   },
   "gate": null,
