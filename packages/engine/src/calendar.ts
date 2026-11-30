@@ -47,20 +47,26 @@ export function todayStamp(w: World) {
 export function fixtureDate(_w: World, f: Fixture) {
   return dateLabel(f.year, fixtureDay(f));
 }
+/** The earliest unplayed own fixture of this season: day, then id; one pass, no copies. */
 export function nextOwnFixture(w: World) {
-  return [
-    ...w.fixtures,
-    ...w.europe.flatMap((t) => t.fixtures),
-    ...(w.cups || []).flatMap((cup) => cup.fixtures),
-  ]
-    .filter(
-      (f) =>
-        !f.score &&
-        f.year === w.year &&
-        f.round <= SEASON_ROUNDS &&
-        (f.home === w.playerClub || f.away === w.playerClub),
-    )
-    .sort((a, b) => fixtureDay(a) - fixtureDay(b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))[0];
+  const club = w.playerClub;
+  let best: Fixture | undefined;
+  let bestDay = 0;
+  const scan = (fixtures: readonly Fixture[]) => {
+    for (const f of fixtures) {
+      if (f.home !== club && f.away !== club) continue;
+      if (f.score || f.year !== w.year || !(f.round <= SEASON_ROUNDS)) continue;
+      const day = fixtureDay(f);
+      if (!best || day < bestDay || (day === bestDay && f.id < best.id)) {
+        best = f;
+        bestDay = day;
+      }
+    }
+  };
+  scan(w.fixtures);
+  for (const t of w.europe) scan(t.fixtures);
+  for (const cup of w.cups || []) scan(cup.fixtures);
+  return best;
 }
 export function daysUntilNextMatch(w: World) {
   const next = nextOwnFixture(w);
