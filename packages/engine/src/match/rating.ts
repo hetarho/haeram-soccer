@@ -5,7 +5,7 @@ import type { Metrics } from '../../../contracts/src/types';
 import { clamp } from '../primitives';
 
 const MATCH_RATING_CONFIG = {
-  base: 6,
+  base: 6.3,
   regulationMinutes: 90,
   ballUse: { cap: 1.6, dribble: 0.11, keyPass: 0.09, expectedAssist: 0.4, lineBreak: 0.04 },
   defence: { cap: 2, tackle: 0.12, interception: 0.14, boxWin: 0.25, save: 0.24 },
@@ -19,10 +19,10 @@ const MATCH_RATING_CONFIG = {
   errors: { cap: 0.4, failedTakeOn: 0.025, foul: 0.035, dismissal: 0.75, yellow: 0.15 },
   offBallCap: 0.35,
   line: {
-    GK: { ballUse: 0.4, defence: 1.15, routine: 0.5, upperRange: 0.4 },
-    DF: { ballUse: 0.75, defence: 1.55, routine: 0.5, upperRange: 0.4 },
-    MF: { ballUse: 1, defence: 0.8, routine: 0.7, upperRange: 0.65 },
-    FW: { ballUse: 1, defence: 0.6, routine: 0.45, upperRange: 0.75 },
+    GK: { ballUse: 0.4, defence: 1.15, routine: 0.5, upperRange: 0.75 },
+    DF: { ballUse: 0.75, defence: 1.55, routine: 0.5, upperRange: 0.75 },
+    MF: { ballUse: 1, defence: 0.8, routine: 0.7, upperRange: 0.85 },
+    FW: { ballUse: 1, defence: 0.6, routine: 0.45, upperRange: 0.5 },
   },
 };
 
@@ -81,7 +81,7 @@ export function calculateMatchRating(
     (weight, line) => weight + ((minutesByLine[line] ?? 0) / minutes) * c.line[line].upperRange,
     0,
   );
-  const upperRangeLift = Math.min(0.8, Math.max(0, score - 6.8) * upperRangeWeight);
+  const upperRangeLift = Math.min(1.2, Math.max(0, score - 6.8) * upperRangeWeight);
   const { minTenths, maxTenths, tenthsPerPoint } = MATCH_RATING_SCALE;
   return Math.round(clamp((score + upperRangeLift) * tenthsPerPoint, minTenths, maxTenths));
 }

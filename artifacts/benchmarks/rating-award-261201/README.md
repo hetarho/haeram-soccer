@@ -71,6 +71,56 @@ and 274 starter seasons. Its SHA-256 is `4e8ed390425e4acac5ff9ada10959f8340e2b96
 These figures replace the raw runner's `uniquePlayers` and starter counts. The postprocessor was added
 after the heavy run and is not a hashed cohort input.
 
+## T1123 screen
+
+The six requested cohort indexes (2, 7, 10, 12, 17, 21; zero-based) were replayed with the reviewed
+recipe using the retained candidate rating code. Individual raw outputs are retained as
+`candidate-sample-<index>.json`. Recipe SHA-256 remains
+`cdbe16aaf6c925db7931c2d329953d3c44b7fc5fd84deb62762dc44712d11ec3`; candidate
+`match/rating.ts` SHA-256 is `517753e2bbbdc5bd5dea96dcbd4ee1396d5507d943b521f04ff835eb6b97910f`.
+The baseline 24-world study above used the same recipe and original rating input hash
+`c488d72e782b21f1dee2196b1356518e919cfe8b528147d713ad9d418e7b6078`.
+
+| Seed | rated appearances | league minutes | pooled mean | overall max | DF max | GK max |
+|---|---:|---:|---:|---:|---:|---:|
+| 1962-3 | 418 | 37,437 | 6.727 | 7.363 | 7.003 | 7.363 |
+| 1962-8 | 418 | 36,944 | 7.209 | 8.201 | 7.125 | 6.777 |
+| 1988-3 | 494 | 37,608 | 6.519 | 6.954 | 6.954 | 6.839 |
+| 1988-5 | 494 | 37,539 | 6.772 | 7.889 | 6.974 | 7.212 |
+| 2024-2 | 607 | 37,314 | 6.992 | 7.825 | 7.235 | 7.825 |
+| 2024-6 | 608 | 37,572 | 6.699 | 7.168 | 7.168 | 7.106 |
+
+Across the six worlds, 3,039 grades cover 224,414 league minutes. The appearance-weighted mean is
+6.737, minute-weighted mean 6.818, and the 68 eligible starter-season means have a median of
+6.836. Per-world means span 6.519–7.209; the overall eligible top-flight maximum spans 6.954–8.201,
+DF 6.954–7.235 and GK 6.777–7.825. This clears the pooled and starter targets in this screen; the
+low-era 1988-3 pooled mean and DF/GK maxima remain low, while 1962-8's 7.209 mean is high. The
+sample is only six of 24 worlds and does not establish the full-cohort ranges.
+
+With the existing PLAYER-27 r24 anchor and full production share, winners in this screen are
+FW/MF/DF/GK 2/3/1/0; podium places are 11/6/1/0. The 18 podium rating means span 7.4–8.4,
+with rating points 125–217 and none at the 240 cap. The comparison using 25% production has the same
+winner mix 2/3/1/0 and podium mix 9/8/1/0, so full production moves two podium places from FW to MF
+without changing winners or compressing the upper rating points. Keep r24, its 240 cap, assist term,
+class, eligibility, honours and ties. No `BALLON_DOR_CONFIG.rating` edit is indicated.
+
+The requested baseline table in the 24-world measurement has selected-index pooled means
+6.170–6.807, overall maxima 6.543–7.912, DF maxima 6.543–7.175 and GK maxima 6.385–7.252.
+The new screen is directionally higher and brings ordinary means into target, while DF and GK
+maxima still miss parts of their 7.5–7.9 target. The first lift candidate (all upper weights
+0.75/0.75/0.85/0.95) made the synthetic two-goal and hat-trick fixtures both clamp to 10.0. The
+retained candidate lowers only FW's upper weight to 0.50; its fixture scores are 9.7 and 10.0,
+preserving separation. These are not paired grade deltas: the retained
+baseline report has summary rows, not raw per-appearance values for the selected indexes. T1124
+owns the full replay and final cohort assessment.
+
+Raw result SHA-256 values: index 2 `91ee9f69bbc18a4e6f54b4cef5884d313086cd314370a4b48ffbfccd117e72f5`,
+7 `1038a1aae278ce58a34a7d4e5fb43598829f7ee57d1c2f04116fd05f21d1bc3c`,
+10 `9636b4bf2fea16be9682ec5627a092dfb7dfc3d53627b8d417552890f7bf7d78`,
+12 `4c85e5c8fcdaf7efb1680a3992a52b73e770b8e7f21ae541ad138af4c89d40c3`,
+17 `c12f6453f168d52e0a4112f01d96a7cdec1dc657c8fb48634dd585ceed24ee58`,
+21 `6f3d090983be61e95a7f3d46111b847dc17d0045bd55107abd22e23a98b33dad`.
+
 | Measure | Observed | Target / note |
 | --- | ---: | --- |
 | Appearance-weighted mean | 6.355 | 6.6–6.9, miss |
