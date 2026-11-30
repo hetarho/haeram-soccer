@@ -557,6 +557,102 @@ describe('the MAX pace (WEB-18)', () => {
   });
 });
 
+describe('the next day is requested before the shown day renders (T1120, WEB-18)', () => {
+  /**
+   * Logs each request with the day it asks for and each day the store publishes; a store listener
+   * stands in for rendering and blocks the main thread `blockMs` a publish, so a request posted
+   * after it in the same turn reaches the engine that much later.
+   */
+  function rendered(stepMs: number, blockMs = 0, requestFirst = true) {
+    const fake = worker(quiet(), () => stepMs);
+    const log: string[] = [];
+    let blocked = 0,
+      last = fake.showing();
+    const unsubscribe = gameStore.subscribe((state) => {
+      const day = currentDay(state.view!.world as World);
+      if (day === last) return;
+      last = day;
+      log.push(`show ${day}`);
+      blocked += blockMs;
+      queueMicrotask(() => (blocked = 0));
+    });
+    const compute = fake.client.command.bind(fake.client);
+    fake.client.command = (async (cmd: Command, options?: { automatic?: boolean }) => {
+      log.push(`post ${fake.head() + (cmd.type === 'advance-days' ? cmd.days : 0)}`);
+      const lag = blocked;
+      if (lag) await new Promise((resolve) => setTimeout(resolve, lag));
+      return compute(cmd, options);
+    }) as GameClient['command'];
+    const controller = new ProgressionController(fake.client, RUN_AHEAD_DAYS, requestFirst);
+    controllers.push(controller);
+    return { fake, log, controller, unsubscribe };
+  }
+  /** Every shown day after the first whose next day was asked for only after it was shown. */
+  function postedAfter(log: string[]) {
+    const late: number[] = [];
+    for (const entry of log) {
+      if (!entry.startsWith('show ')) continue;
+      const day = Number(entry.slice(5));
+      const post = log.indexOf(`post ${day + 1}`);
+      if (post >= 0 && post > log.indexOf(entry)) late.push(day);
+    }
+    return late;
+  }
+  for (const pace of ['x10', 'max'] as const)
+    it(`at ${pace} the request for day N+1 goes before day N is published`, async () => {
+      // An engine slower than the pace holds no day ahead, so the next request is day N+1.
+      const { fake, log, controller, unsubscribe } = rendered(PACE_MS[pace] + 50);
+      controller.setPace(pace);
+      controller.start();
+      await vi.advanceTimersByTimeAsync(3000);
+      unsubscribe();
+      expect(fake.shown.length).toBeGreaterThan(10);
+      expect(consecutive(fake, 0)).toBe(true);
+      expect(postedAfter(log)).toEqual([]);
+      // One day per step, never more than the run-ahead depth past the shown date.
+      expect(fake.days().every((days) => days === 1)).toBe(true);
+      expect(fake.head() - fake.showing()).toBeLessThanOrEqual(RUN_AHEAD_DAYS[pace]);
+    });
+  it('showing first posts the request after the publish, as before', async () => {
+    const { log, controller, unsubscribe } = rendered(PACE_MS.x10 + 50, 0, false);
+    controller.setPace('x10');
+    controller.start();
+    await vi.advanceTimersByTimeAsync(3000);
+    unsubscribe();
+    expect(postedAfter(log).length).toBeGreaterThan(10);
+  });
+  it('a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX', async () => {
+    const play = async (requestFirst: boolean) => {
+      const { fake, controller, unsubscribe } = rendered(30, 10, requestFirst);
+      controller.setPace('max');
+      controller.start();
+      await vi.advanceTimersByTimeAsync(3000);
+      controller.dispose();
+      unsubscribe();
+      expect(consecutive(fake, 0)).toBe(true);
+      return fake.shown.length;
+    };
+    const first = await play(true),
+      before = await play(false);
+    // Requesting first overlaps the render with the engine: about 3000 / 30 days against
+    // 3000 / 40 (measured: 100 against 75).
+    expect(first).toBeGreaterThan(before);
+    expect([first, before]).toEqual([100, 75]);
+  });
+  it('at x10 an engine faster than the pace shows the same days either way', async () => {
+    const play = async (requestFirst: boolean) => {
+      const { fake, controller, unsubscribe } = rendered(30, 10, requestFirst);
+      controller.setPace('x10');
+      controller.start();
+      await vi.advanceTimersByTimeAsync(3000);
+      controller.dispose();
+      unsubscribe();
+      return fake.shown.map((s) => s.day);
+    };
+    expect(await play(true)).toEqual(await play(false));
+  });
+});
+
 describe('reads outside the command queue wait for the shown date (WEB-18)', () => {
   const record = {} as NonNullable<Reply['headToHead']>;
   const answered = { ok: true, requestId: 'read', headToHead: record } as Reply;
