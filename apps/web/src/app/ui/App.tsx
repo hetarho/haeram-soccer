@@ -1013,11 +1013,15 @@ export function App() {
       return;
     }
     setLocalError('');
+    // The screen a file was chosen on decides what it replaces: a read that ends after the owner
+    // left it (the recovery for the slots, say) is dropped, never imported elsewhere (→WEB-62).
+    const chosenOn = screenRef.current;
     const bytes = new Uint8Array(await file.arrayBuffer());
-    if (gameActionsBlocked(gameStore.getSnapshot(), { recovery: true })) return;
+    const state = gameStore.getSnapshot();
+    if (screenRef.current !== chosenOn || gameActionsBlocked(state, { recovery: true })) return;
     // The stored game in play has its database file (→SAVE-3); a corrupted game whose recovery
     // stands is replaced too, so both ask first and offer export (→WEB-62, →SAVE-31).
-    if (w || client?.hasStoredGame() || gameStore.getSnapshot().recovery) {
+    if (state.view || client?.hasStoredGame() || state.recovery) {
       setMoreOpen(false);
       setPendingImport(bytes);
     } else await client?.importFile(bytes);
