@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import type { BallonDorPlace, World } from '../../../packages/contracts/src/types';
@@ -9,9 +10,9 @@ import { BALLON_DOR_CONFIG } from '../../../packages/engine/src/ballon-dor';
 import { ballonDorPodium } from '../../../packages/engine/src/ballon-dor-award';
 import { careerWorld } from '../../../packages/engine/src/career.testkit';
 import { finishEurope } from '../../../packages/engine/src/europe';
+import { MATCH_MODEL_RELEASE } from '../../../packages/engine/src/match-model';
 import { lineOf } from '../../../packages/engine/src/player';
 import { advanceRound, closeSeason } from '../../../packages/engine/src/season';
-import { staffAuthority } from '../../../packages/engine/src/testing';
 
 const SAMPLES = [1962, 1988, 2024].flatMap((year) =>
   Array.from({ length: 8 }, (_, index) => ({
@@ -42,7 +43,6 @@ function replay(index: number): Replay {
   const sample = SAMPLES[index];
   assert(sample);
   const world = careerWorld(sample);
-  world.settings = staffAuthority(2);
   for (let round = 0; round < 46; round++) advanceRound(world, undefined, false);
   assert.equal(world.round, 46);
 
@@ -59,6 +59,8 @@ function replay(index: number): Replay {
 
   const config = BALLON_DOR_CONFIG;
   const original = config.rating;
+  assert.equal(original.productionShare, VARIANTS[0].productionShare);
+  assert.equal(original.maximum, VARIANTS[0].maximum);
   const podiums = {} as Replay['podiums'];
   try {
     for (const { id, productionShare, maximum } of VARIANTS) {
@@ -70,11 +72,14 @@ function replay(index: number): Replay {
   } finally {
     config.rating = original;
   }
+  assert.deepEqual(podiums.initial, stored.ballonDor);
   return { sample, podiums };
 }
 
 const recipe = fileURLToPath(import.meta.url);
-const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+const cwd = fileURLToPath(new URL('../../../', import.meta.url));
+const git = (...args: string[]) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+const sha256 = (path: string | URL) => createHash('sha256').update(readFileSync(path)).digest('hex');
 if (process.argv[2] === '--sample') {
   console.log(JSON.stringify(replay(Number(process.argv[3]))));
 } else {
@@ -82,24 +87,51 @@ if (process.argv[2] === '--sample') {
   const provenance = {
     commit: git('rev-parse', 'HEAD'),
     tree: git('rev-parse', 'HEAD^{tree}'),
-    recipeSha256: createHash('sha256').update(readFileSync(recipe)).digest('hex'),
+    recipeSha256: sha256(recipe),
+    lockfileSha256: sha256(new URL('../../../pnpm-lock.yaml', import.meta.url)),
     node: process.version,
+    tsx: createRequire(import.meta.url)('tsx/package.json').version,
+    platform: process.platform,
+    architecture: process.arch,
+    model: MATCH_MODEL_RELEASE,
   };
   const workers = Number(process.argv[2] ?? 6);
   assert(Number.isInteger(workers) && workers > 0 && workers <= SAMPLES.length);
   const run = promisify(execFile);
-  const replays: Replay[] = [];
-  console.log(JSON.stringify({ type: 'manifest', provenance, samples: SAMPLES, variants: VARIANTS }));
+  const replays: (Replay | undefined)[] = Array(SAMPLES.length).fill(undefined);
+  const failures: { index: number; sample: (typeof SAMPLES)[number]; error: string }[] = [];
+  console.log(
+    JSON.stringify({
+      type: 'manifest',
+      provenance,
+      workers,
+      args: process.argv.slice(2),
+      samples: SAMPLES,
+      variants: VARIANTS,
+    }),
+  );
   await Promise.all(
     Array.from({ length: workers }, async (_, worker) => {
       for (let index = worker; index < SAMPLES.length; index += workers) {
-        const { stdout } = await run(
-          process.execPath,
-          ['--import', 'tsx', recipe, '--sample', String(index)],
-          { maxBuffer: 1 << 20 },
-        );
-        replays[index] = JSON.parse(stdout) as Replay;
-        console.log(JSON.stringify({ type: 'sample', index, ...replays[index] }));
+        try {
+          const { stdout } = await run(
+            process.execPath,
+            ['--import', 'tsx', recipe, '--sample', String(index)],
+            { cwd, maxBuffer: 1 << 20, timeout: 8 * 60_000 },
+          );
+          const result = JSON.parse(stdout) as Replay;
+          assert.deepEqual(result.sample, SAMPLES[index]);
+          replays[index] = result;
+          console.log(JSON.stringify({ type: 'sample', index, ...result }));
+        } catch (error) {
+          const failure = {
+            index,
+            sample: SAMPLES[index]!,
+            error: error instanceof Error ? error.message : String(error),
+          };
+          failures.push(failure);
+          console.log(JSON.stringify({ type: 'failure', ...failure }));
+        }
       }
     }),
   );
@@ -116,13 +148,16 @@ if (process.argv[2] === '--sample') {
     }
     return { seasons: seasons.length, wins, podium };
   };
+  const completed = replays.filter((replay): replay is Replay => replay !== undefined);
+  const complete = completed.length === SAMPLES.length;
   const summary = VARIANTS.map((variant) => ({
     ...variant,
-    ...tally(variant.id, replays),
+    ...tally(variant.id, completed),
     byEra: [1962, 1988, 2024].map((year) => ({
       year,
-      ...tally(variant.id, replays.filter(({ sample }) => sample.year === year)),
+      ...tally(variant.id, completed.filter(({ sample }) => sample.year === year)),
     })),
   }));
-  console.log(JSON.stringify({ type: 'summary', provenance, summary }));
+  console.log(JSON.stringify({ type: 'summary', provenance, complete, failures, summary }));
+  if (!complete) process.exitCode = 1;
 }
