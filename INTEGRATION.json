@@ -3570,17 +3570,18 @@
           "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
         ],
         "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
-        "observed": "Not run in this unit; task-tier checks and test:contract passed locally",
+        "observed": "pnpm run verify:batch (verification-plan batch tier) passed on the fixed candidate 44a94cef602b60454a9b537d29f91f121360291f in 818 s after the gate repair; the first round on f5b33963d failed only on rating goldens/digests and the stale HIST-25 retiree invariant, repaired in 44a94cef6.",
         "evidence": [
+          "gate e9f245d5-8682-450c-ab97-156c22db4881 checks: verification-plan:scripts/verification-plan.json ok, commit 44a94cef602b60454a9b537d29f91f121360291f",
           "spec/tasks/done/T1088.portable-pow.md result limits"
         ],
-        "status": "not-run",
-        "reason": "Integration and full suites belong to the host's shared final gate (ARCH-30)",
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
         "duplicationReason": ""
       },
       {
