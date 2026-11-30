@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| test-time-261130 | converted@261130 |
 | verification-prerequisite-261116 | converted@261116 |
 | wartime-employment-261116 | converted@261116 |
 | generation-market-261116 | converted@261116 |
@@ -80,6 +81,9 @@
 | T1087 | Fix the first-play benchmark's new-game start | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
+| T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
+| T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
+| T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
