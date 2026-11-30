@@ -19,7 +19,7 @@
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 71 | 71 | - | 0 |
+| MATCH | 72 | 72 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 44 | 44 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
@@ -62,6 +62,7 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |
+| T1075 | Increase the rating credit for productive defending | ARCH MATCH PLAYER | T1072 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
