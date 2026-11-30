@@ -67,7 +67,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
+| T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | doing@261130.mn30 |
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |

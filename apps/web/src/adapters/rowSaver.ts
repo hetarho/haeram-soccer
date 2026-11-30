@@ -35,7 +35,14 @@ export function worldMeta(w: World): Record<string, string> {
   };
 }
 
-const id = (table: TableName, key: string) => `${table}\u0000${key}`;
+/** Keys by table; a row is found by its table and its own key, never a key built per row. */
+type ByTable<T> = Map<TableName, T>;
+
+function keysOf(sets: ByTable<Set<string>>, table: TableName): Set<string> {
+  let keys = sets.get(table);
+  if (!keys) sets.set(table, (keys = new Set()));
+  return keys;
+}
 
 /** Tables whose `seq` is a memory position rather than an absolute array index. */
 const POSITIONAL = new Set<TableName>([
@@ -48,16 +55,23 @@ const POSITIONAL = new Set<TableName>([
 
 export class RowSaver {
   /** The rows last committed and still held in memory, by table and key. */
-  private readonly written = new Map<string, StoredRow>();
+  private readonly written: ByTable<Map<string, StoredRow>> = new Map();
   /** Per positional table, the highest `seq` the store holds or this saver wrote. */
   private top: Map<TableName, number> | undefined;
-  private readonly cold = new Map<string, { table: RecordTable; key: string }>();
+  /** The keys the next save writes cold, by table. */
+  private readonly cold: ByTable<Set<string>> = new Map();
   /** World fields this save writes with another value than memory holds (`setField`). */
   private readonly fields = new Map<string, unknown>();
   /** The positional tables the store holds cold rows of, read once and kept as saves add them. */
   private coldTables: Set<TableName> | undefined;
 
   constructor(private readonly store: RecordStore) {}
+
+  private heldIn(table: TableName): Map<string, StoredRow> {
+    let held = this.written.get(table);
+    if (!held) this.written.set(table, (held = new Map()));
+    return held;
+  }
 
   /**
    * Takes `w`, the world just opened from the store, as this saver's last commit, so the next save
@@ -66,14 +80,16 @@ export class RowSaver {
    * record's keys rewrites nothing.
    */
   prime(w: World): void {
-    const held = new Map<string, number>();
-    for (const table of WORLD_TABLES)
+    const seqs: ByTable<Map<string, number>> = new Map();
+    for (const table of WORLD_TABLES) {
+      const held = new Map<string, number>();
       for (const stored of this.store.rows(table, { cold: false }))
-        held.set(id(table, stored.key), stored.seq);
+        held.set(stored.key, stored.seq);
+      seqs.set(table, held);
+    }
     for (const stored of worldToRows(w)) {
-      const at = id(stored.table, stored.key);
-      const seq = held.get(at);
-      if (seq !== undefined) this.written.set(at, { ...stored, seq });
+      const seq = seqs.get(stored.table)?.get(stored.key);
+      if (seq !== undefined) this.heldIn(stored.table).set(stored.key, { ...stored, seq });
     }
   }
 
@@ -83,7 +99,8 @@ export class RowSaver {
    * committed or not, so each save's movers mark afresh what has left play by then.
    */
   markCold(table: RecordTable, keys: Iterable<string>): void {
-    for (const key of keys) this.cold.set(id(table, key), { table, key });
+    const cold = keysOf(this.cold, table);
+    for (const key of keys) cold.add(key);
   }
 
   /**
@@ -132,43 +149,50 @@ export class RowSaver {
   private write(w: World): SaveStats {
     const rows = this.stable(this.rowsOf(w));
     const put: StoredRow[] = [];
-    const current = new Set<string>();
-    const cooled = new Set<string>();
+    const current: ByTable<Set<string>> = new Map();
+    const cooled: ByTable<Set<string>> = new Map();
     for (const stored of rows) {
-      const at = id(stored.table, stored.key);
-      if (this.cold.has(at)) {
+      if (this.cold.get(stored.table)?.has(stored.key)) {
         put.push({ ...stored, cold: true });
-        cooled.add(at);
+        keysOf(cooled, stored.table).add(stored.key);
         continue;
       }
-      current.add(at);
-      const before = this.written.get(at);
+      keysOf(current, stored.table).add(stored.key);
+      const before = this.written.get(stored.table)?.get(stored.key);
       if (!before || before.seq !== stored.seq || before.data !== stored.data) put.push(stored);
     }
     const remove: { table: TableName; key: string }[] = [];
-    for (const [at, before] of this.written) {
-      if (current.has(at) || cooled.has(at)) continue;
-      // A record marked cold after leaving memory keeps its last committed row, now cold.
-      if (this.cold.has(at)) put.push({ ...before, cold: true });
-      else remove.push({ table: before.table, key: before.key });
+    const removed: ByTable<Set<string>> = new Map();
+    for (const [table, held] of this.written) {
+      const now = current.get(table);
+      const gone = cooled.get(table);
+      const cold = this.cold.get(table);
+      for (const [key, before] of held) {
+        if (now?.has(key) || gone?.has(key)) continue;
+        // A record marked cold after leaving memory keeps its last committed row, now cold.
+        if (cold?.has(key)) put.push({ ...before, cold: true });
+        else {
+          remove.push({ table, key });
+          keysOf(removed, table).add(key);
+        }
+      }
     }
     // Records the engine deleted (→HIST-25): a row memory no longer holds, cold ones included,
     // which leave `written` once cold and so are not removed above.
-    const removed = new Set(remove.map(({ table, key }) => id(table, key)));
     for (const gone of pendingDeletions(w)) {
-      const at = id(gone.table, gone.key);
-      if (!current.has(at) && !cooled.has(at) && !removed.has(at)) remove.push(gone);
+      const { table, key } = gone;
+      if (!current.get(table)?.has(key) && !cooled.get(table)?.has(key))
+        if (!removed.get(table)?.has(key)) remove.push(gone);
     }
     this.store.write({ put, delete: remove, meta: worldMeta(w) });
     deletionsSaved(w);
     for (const stored of put) {
-      const at = id(stored.table, stored.key);
       if (stored.cold) {
         this.coldTables?.add(stored.table);
-        this.written.delete(at);
-      } else this.written.set(at, stored);
+        this.written.get(stored.table)?.delete(stored.key);
+      } else this.heldIn(stored.table).set(stored.key, stored);
     }
-    for (const { table, key } of remove) this.written.delete(id(table, key));
+    for (const { table, key } of remove) this.written.get(table)?.delete(key);
     return { written: put.length, deleted: remove.length, rows: rows.length };
   }
 
@@ -183,7 +207,8 @@ export class RowSaver {
     return rows.map((stored) => {
       if (!POSITIONAL.has(stored.table)) return stored;
       const previous = last.get(stored.table) ?? -1;
-      const committed = this.written.get(id(stored.table, stored.key))?.seq ?? this.coldSeq(stored);
+      const committed =
+        this.written.get(stored.table)?.get(stored.key)?.seq ?? this.coldSeq(stored);
       const seq =
         committed !== undefined && committed > previous
           ? committed
