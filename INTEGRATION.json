@@ -2894,10 +2894,11 @@
       "branch": "gusta-session-start-mn30-dff58c5b",
       "head": "1a0417b09a9c0977d8c6ccc0d195f60e90dae36e",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T16:48:13.550Z",
+      "status": "paused",
+      "at": "2026-11-30T16:48:16.874Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     },
     "cc8af490f85e548b627d34e1": {
       "id": "cc8af490f85e548b627d34e1",
