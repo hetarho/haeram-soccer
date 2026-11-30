@@ -1,48 +1,44 @@
 import { recordRenewalBid } from './renewal-bids';
-import { distressSalePlan, forcedSales } from './distress';
-import { npcDebt, npcFixedCosts } from './books';
-import { message as sourceMessage } from '../../contracts/src/messages';
-import { addEvent } from './events';
-import { playerRecord } from './player-records';
+import { forcedSales } from './distress';
 /** Settled, need-led business between persisted clubs (→WORLD-11/16/17). */
-import type { Club, Line, Player, PlayerMove, World } from '../../contracts/src/types';
+import type { Club, Line, Player, World } from '../../contracts/src/types';
 import { currentDay } from './calendar';
 import { fromPounds, inPounds } from './club-value';
-import {
-  currencyChange,
-  npcCanPay,
-  npcWageBill,
-  npcWageBudget,
-  npcWageLimit,
-  recordNpcTransferFee,
-} from './books';
-import { npcContractTerm } from './free-agents';
+import { npcCanPay, npcWageBudget } from './books';
 import { MARKET_CONFIG, marketValueAt, marketWageAt } from './market-prices';
-import { movePerson, restoreLoanStint } from './npc-continuity';
-import { CLUB_LEVELS, moveSquadPlayer } from './persisted-squads';
+import { CLUB_LEVELS } from './persisted-squads';
 import { TRAINING_GROUND } from './facility-model';
 import { clubManager } from './managerMarket';
 import { departmentMultiplier } from './staff';
 import { expectedOvr, type ExpectedDevelopmentLevels } from './training';
-import { formationOf, freshSlotOvr, withSlotRatings } from './player-state';
-import { ageingCurve, FORMATIONS, LINE_MINIMUM, lineOf, mainOvr, type Slot } from './player';
+import { formationOf, withSlotRatings } from './player-state';
+import { ageingCurve, LINE_MINIMUM, lineOf, type Slot } from './player';
 import { compareIds, random, ratio } from './primitives';
 import { clubRegistration, registrationExempt } from './registration';
 import { SQUAD_MINIMUM } from './squad-size';
-import {
-  clubById,
-  clubPlayers,
-  joinClub,
-  clubStyle,
-  NPC_SQUAD,
-  refillPlace,
-  startingSquad,
-  stature,
-} from './world';
+import { clubPlayers, clubStyle, NPC_SQUAD, refillPlace, startingSquad, stature } from './world';
 import { npcSaleContext, saleAnswer } from './sale-answer';
 import { npcTermsContext, termsAnswer } from './personal-terms';
 import { npcMarketCaps, SALE_FACTOR_VALUES } from './transfer-policy';
 import { transferWindowDays } from './transfer-window';
+import {
+  NPC_BID_FLOW,
+  PLAYER_MOVE_FLOW,
+  recordPlayerMove,
+  returnNpcLoans,
+  settleMove,
+  withMoveReason,
+  type BidRefusal,
+  type MoveReason,
+} from './npc-moves';
+import { compareSellDown, listings, type Listing, type SellDownRow } from './npc-listings';
+import {
+  clubFacts,
+  rating,
+  reservedReturns,
+  SettlementRatings,
+  type Settlement,
+} from './settlement-ratings';
 
 /**
  * The pull market's constants (→WORLD-16), starting values tuned by measurement (T950): settlement
@@ -82,6 +78,10 @@ export const NPC_MARKET = {
   cashRunway: 3,
 };
 
+export { NPC_BID_FLOW, PLAYER_MOVE_FLOW, recordPlayerMove, returnNpcLoans, withMoveReason };
+export { SettlementRatings, compareSellDown };
+export type { MoveReason, SellDownRow };
+
 export function npcMarketDays(year: number) {
   const d = transferWindowDays(year);
   return [
@@ -93,162 +93,8 @@ export function npcMarketDays(year: number) {
 }
 
 type Need = { line: Line; slot?: Slot; best: number; rank: number };
-/** Why a club offers a player before anyone asks (→WORLD-16); a listed player comes first on ties. */
-type ListingReason = 'forced-sale' | 'sell-down' | 'surplus' | 'blocked' | 'final-season';
-type Listing = {
-  club: Club;
-  player: Player;
-  loan: boolean;
-  reason: ListingReason;
-};
 const lines = Object.keys(LINE_MINIMUM) as Line[];
-const compareMoney = (a: bigint, b: bigint) => (a > b ? -1 : a < b ? 1 : 0);
-type ClubFacts = {
-  registration: ReturnType<typeof clubRegistration>;
-  limit: bigint | undefined;
-  bill: bigint;
-};
-type Settlement = {
-  clubs: Map<string, ClubFacts>;
-  returns: Map<string, number>;
-  ratings: SettlementRatings;
-};
-
-/** Each formation slot object's place in a rating row, by identity; main OVR takes the last place. */
-const SLOT_PLACES = new Map<Slot, number>();
-for (const formation of Object.values(FORMATIONS))
-  for (const slot of formation.slots)
-    if (!SLOT_PLACES.has(slot)) SLOT_PLACES.set(slot, SLOT_PLACES.size);
-const MAIN_PLACE = SLOT_PLACES.size,
-  ROW = MAIN_PLACE + 1;
-
-/**
- * One atomic settlement's ratings; none outlive it. Each player has a row of one place per formation
- * slot object and one for main OVR (NaN until read); a slot outside the formations keeps a map.
- */
-export class SettlementRatings {
-  private rows = new Map<Player, number>();
-  private values: Float64Array;
-  private used = 0;
-  private others = new Map<Player, Map<Slot, number>>();
-  private lastSlot: Slot | undefined;
-  private lastPlace = MAIN_PLACE;
-  /** The last player read and his row, so a run of reads for one player skips the row map. */
-  private lastPlayer: Player | undefined;
-  private lastRow = 0;
-
-  constructor(players = 64) {
-    this.values = new Float64Array(ROW * Math.max(1, players)).fill(NaN);
-  }
-
-  /** A missing slot means main-position OVR. */
-  of(p: Player, slot?: Slot): number {
-    let place = MAIN_PLACE;
-    if (slot) {
-      if (slot === this.lastSlot) place = this.lastPlace;
-      else {
-        const known = SLOT_PLACES.get(slot);
-        if (known === undefined) return this.other(p, slot);
-        this.lastSlot = slot;
-        this.lastPlace = place = known;
-      }
-    }
-    const row = this.rowOf(p);
-    const cached = this.values[row + place]!;
-    // NaN marks an unread place; a NaN rating is simply read again.
-    if (cached === cached) return cached;
-    const value = slot ? freshSlotOvr(p, slot) : mainOvr(p);
-    this.values[row + place] = value;
-    return value;
-  }
-
-  /**
-   * Each slot's best rating over `players`, exactly `Math.max(0, ...players.map((p) => of(p, slot)))`:
-   * each player's row is read once and each slot's place resolved once; the running maximum starts at
-   * +0, so a -0 rating leaves +0 and a NaN rating makes the slot's best NaN, as `Math.max` does.
-   */
-  bests(players: readonly Player[], slots: readonly Slot[]): number[] {
-    const places: number[] = [];
-    for (const slot of slots) {
-      const place = SLOT_PLACES.get(slot);
-      if (place === undefined)
-        return slots.map((s) => Math.max(0, ...players.map((p) => this.of(p, s))));
-      places.push(place);
-    }
-    const best = slots.map(() => 0);
-    for (const p of players) {
-      const row = this.rowOf(p);
-      for (let s = 0; s < places.length; s++) {
-        const at = row + places[s]!;
-        let value = this.values[at]!;
-        if (value !== value) this.values[at] = value = freshSlotOvr(p, slots[s]!);
-        const current = best[s]!;
-        if (current !== current) continue;
-        if (value > current || value !== value) best[s] = value;
-      }
-    }
-    return best;
-  }
-
-  /** A moved player's ratings are read afresh. */
-  forget(p: Player) {
-    if (p === this.lastPlayer) this.lastPlayer = undefined;
-    this.rows.delete(p);
-    this.others.delete(p);
-  }
-
-  private rowOf(p: Player) {
-    if (p === this.lastPlayer) return this.lastRow;
-    let row = this.rows.get(p);
-    if (row === undefined) {
-      if (this.used === this.values.length) {
-        const values = new Float64Array(this.values.length * 2).fill(NaN);
-        values.set(this.values);
-        this.values = values;
-      }
-      this.rows.set(p, (row = this.used));
-      this.used += ROW;
-    }
-    this.lastPlayer = p;
-    this.lastRow = row;
-    return row;
-  }
-
-  private other(p: Player, slot: Slot) {
-    let scores = this.others.get(p);
-    const cached = scores?.get(slot);
-    if (cached !== undefined) return cached;
-    const value = freshSlotOvr(p, slot);
-    if (!scores) this.others.set(p, (scores = new Map()));
-    scores.set(slot, value);
-    return value;
-  }
-}
-
-/** A missing slot means main-position OVR. No ratings outlive this atomic settlement. */
-const rating = (p: Player, settlement?: Settlement, slot?: Slot) =>
-  settlement ? settlement.ratings.of(p, slot) : slot ? freshSlotOvr(p, slot) : mainOvr(p);
-
-function clubFacts(w: World, club: Club, settlement?: Settlement): ClubFacts {
-  const cached = settlement?.clubs.get(club.id);
-  if (cached) return cached;
-  const facts = {
-    registration: clubRegistration(club, w.year, w.squads?.[club.id] ?? []),
-    limit: npcWageLimit(w, club),
-    bill: npcWageBill(w, club),
-  };
-  settlement?.clubs.set(club.id, facts);
-  return facts;
-}
-
-function reservedReturns(w: World, club: string, settlement?: Settlement) {
-  if (settlement) return settlement.returns.get(club) ?? 0;
-  let count = 0;
-  // Memory holds every record with a loan (`isColdPlayerRecord`, →SAVE-32).
-  for (const record of Object.values(w.playerRecords ?? {}))
-    if (record.loan?.club === club) count++;
-  return count;
-}
+export const compareMoney = (a: bigint, b: bigint) => (a > b ? -1 : a < b ? 1 : 0);
 const convertFee = (w: World, from: Club, to: Club, fee: string) =>
   fromPounds(to.country, w.year, inPounds(from.country, w.year, fee));
 
@@ -380,7 +226,7 @@ export function npcCanSell(w: World, c: Club, p: Player) {
  * The squad side of `npcCanSell`, by line: the squad holds more than its floor and the line more
  * than its minimum.
  */
-function sellableLines(players: readonly Player[]): Record<Line, boolean> {
+export function sellableLines(players: readonly Player[]): Record<Line, boolean> {
   const counts = { GK: 0, DF: 0, MF: 0, FW: 0 } as Record<Line, number>;
   for (const q of players) counts[lineOf(q.position)]++;
   const big = players.length > Math.max(SQUAD_MINIMUM, NPC_MARKET.minimum);
@@ -456,286 +302,6 @@ function refusesEveryBid(w: World, buyer: Club, settlement: Settlement) {
     registration.total + reservedReturns(w, buyer.id, settlement) >= registration.ceiling ||
     (limit !== undefined && bill > limit)
   );
-}
-
-/**
- * Why a move happened (→WORLD-16), reported to measurement only and never stored: a pull bid for an
- * unlisted player, one for a listed player under its listing's reason (`listed-down` when a lower
- * division's club pays a fee for a higher division's listed player), a loan, a loan's return, a
- * free agent's signing, or another club's accepted offer for our player.
- */
-export type MoveReason =
-  'pull' | ListingReason | 'listed-down' | 'loan' | 'loan-return' | 'free-signing' | 'offer';
-/** Observation only for measurement; no observer changes settlement inputs or stores the reason. */
-export const PLAYER_MOVE_FLOW: {
-  observe?: (w: World, id: string, move: PlayerMove, reason: MoveReason) => void;
-} = {};
-
-type BidRefusal = 'seller-refused' | 'player-refused' | 'buyer-refused';
-type BidClub = Pick<Club, 'id' | 'country' | 'tier'>;
-
-/** A counted bid's outcome. Candidate previews and unsubmitted offers do not emit. */
-export const NPC_BID_FLOW: {
-  observe?: (bid: {
-    from: BidClub;
-    to: BidClub;
-    playerId: string;
-    outcome: BidRefusal | 'completed';
-  }) => void;
-} = {};
-
-let pendingReason: MoveReason | undefined;
-/** Runs `act` with `reason` given to every move it records without one of its own. */
-export function withMoveReason<T>(reason: MoveReason, act: () => T): T {
-  const before = pendingReason;
-  pendingReason = reason;
-  try {
-    return act();
-  } finally {
-    pendingReason = before;
-  }
-}
-/** A move's reason when its caller names none: read from the move and his loan. */
-function readReason(w: World, id: string, move: PlayerMove): MoveReason {
-  if (move.loan) return 'loan';
-  if (w.playerRecords?.[id]?.loan?.club === move.to) return 'loan-return';
-  return move.fee === '0' ? 'free-signing' : 'offer';
-}
-export function recordPlayerMove(w: World, id: string, move: PlayerMove, reason?: MoveReason) {
-  if (PLAYER_MOVE_FLOW.observe)
-    PLAYER_MOVE_FLOW.observe(w, id, move, reason ?? pendingReason ?? readReason(w, id, move));
-  const record = playerRecord(w, id);
-  if (record.loan?.club === move.to && !move.loan) delete record.loan;
-  record.moves.push(move);
-  return record;
-}
-
-/** A settled sale: the seller, the player, whether it is a loan, and why it happened. */
-type Sale = { club: Club; player: Player; loan: boolean; reason: MoveReason };
-function settleMove(
-  w: World,
-  sale: Sale,
-  offer: NonNullable<ReturnType<typeof npcOffer>>,
-  fee: string,
-) {
-  const { player: p, club: seller, loan } = sale;
-  const record = recordPlayerMove(
-    w,
-    p.id,
-    {
-      year: w.year,
-      day: currentDay(w),
-      from: seller.id,
-      to: offer.club.id,
-      fee,
-      ...(loan ? { loan: true } : {}),
-    },
-    sale.reason,
-  );
-  if (loan) {
-    record.loan = {
-      club: seller.id,
-      until: w.year + 1,
-      wage: p.wage,
-      contractUntil: p.until,
-      year: w.year,
-    };
-    if (p.graduate) record.loan.graduate = true;
-    if (p.joined !== undefined) record.loan.joined = p.joined;
-    p.loanUntil = w.year + 1;
-  } else {
-    p.until = w.year + npcContractTerm(w.year - p.born) - 1;
-  }
-  p.wage = offer.wage;
-  joinClub(p, seller.country === offer.club.country ? 'domestic' : 'abroad', w.year);
-  delete p.clauses;
-  recordNpcTransferFee(w, seller, fee, true);
-  recordNpcTransferFee(w, offer.club, offer.paid, false);
-  // Current-only: a player a club sells plays for it, so memory holds his person (T1014).
-  if (w.people?.[p.id]) {
-    movePerson(w, p, offer.club.id, false, p.loanUntil, seller.id);
-    const job = w.people[p.id]!.employment.find((j) => j.role === 'player' && !j.to);
-    if (job) job.contractUntil = { year: p.loanUntil ?? p.until, day: 365 };
-  } else moveSquadPlayer(w, p, offer.club.id, seller.id);
-}
-
-/** The close returns the single live player before either side renews contracts. */
-export function returnNpcLoans(w: World) {
-  const held = new Map<string, { club: Club; player: Player }>();
-  for (const c of w.clubs) {
-    const players =
-      c.id === w.playerClub
-        ? w.players.filter((p) => p.status === 'active')
-        : (w.squads?.[c.id] ?? []);
-    for (const player of players) held.set(player.id, { club: c, player });
-  }
-  // Memory holds every record with a loan, in the order a world that never saved holds them
-  // (`isColdPlayerRecord`, `restorePlayerRecord`, →SAVE-32).
-  for (const [id, record] of Object.entries(w.playerRecords ?? {})) {
-    const loan = record.loan;
-    if (!loan || loan.until > w.year + 1) continue;
-    const current = held.get(id),
-      borrower = current?.club;
-    const parent = clubById(w, loan.club);
-    const p = current?.player;
-    if (p && parent) {
-      recordPlayerMove(
-        w,
-        id,
-        { year: w.year, day: currentDay(w), from: borrower!.id, to: parent.id, fee: '0' },
-        'loan-return',
-      );
-      delete p.loanUntil;
-      p.wage = currencyChange(parent.country, loan.year, w.year)?.(loan.wage) ?? loan.wage;
-      p.until = loan.contractUntil;
-      // The borrower keeps its own history; only the returning copy resumes the parent's stint.
-      const returning = borrower?.id === w.playerClub ? structuredClone(p) : p;
-      restoreLoanStint(w, returning, parent.id, loan);
-      // Current-only: a person on loan holds his loan, so memory holds him (T1014).
-      if (w.people?.[id]) {
-        movePerson(w, returning, parent.id, borrower?.id === w.playerClub, undefined, borrower?.id);
-        delete w.people[id]!.loan;
-      } else moveSquadPlayer(w, returning, parent.id, borrower?.id);
-      if (borrower!.id === w.playerClub)
-        addEvent(
-          w,
-          'loan-return',
-          sourceMessage('copy.careers.a1549f3110', { p0: p.name }),
-          sourceMessage('copy.season.f3d7a85a92'),
-        );
-    }
-    delete record.loan;
-  }
-}
-
-/** A sell-down candidate's facts, in the seller's money (→WORLD-16). */
-export interface SellDownRow {
-  id: string;
-  value: bigint;
-  wage: bigint;
-  age: number;
-  finalSeason: boolean;
-}
-/**
- * Whom a club over its funded envelope can best spare first (→WORLD-16): the lowest value for his
- * wage, then aged 30 or over, then in his final contract season, then the highest-paid.
- */
-export function compareSellDown(a: SellDownRow, b: SellDownRow) {
-  // Value per wage ascending, compared exactly; an unpaid player costs nothing to keep and goes last.
-  if (a.wage === 0n || b.wage === 0n) {
-    if (a.wage !== b.wage) return a.wage === 0n ? 1 : -1;
-  } else {
-    const left = a.value * b.wage,
-      right = b.value * a.wage;
-    if (left !== right) return left < right ? -1 : 1;
-  }
-  const veteran = SALE_FACTOR_VALUES.veteranAge;
-  return (
-    Number(b.age >= veteran) - Number(a.age >= veteran) ||
-    Number(b.finalSeason) - Number(a.finalSeason) ||
-    compareMoney(a.wage, b.wage) ||
-    compareIds(a.id, b.id)
-  );
-}
-
-/** Players a club offers before anyone asks, by id: its sell-down, surplus, blocked and expiring. */
-function listings(w: World, clubs: Club[], settlement: Settlement) {
-  const listed = new Map<string, Listing>();
-  for (const c of clubs) {
-    const players = w.squads![c.id]!;
-    const { limit, bill: wages } = clubFacts(w, c, settlement);
-    let bill = wages;
-    const sellDown = limit !== undefined && bill > limit;
-    const row = (p: Player): SellDownRow => ({
-      id: p.id,
-      value: BigInt(marketValueAt(c.country, w.year, c.tier, p)),
-      wage: BigInt(p.wage),
-      age: w.year - p.born,
-      finalSeason: p.until <= w.year,
-    });
-    // Each player's main OVR and line, read once; the squad stays as it is while listings are read.
-    const count = players.length,
-      ovrs = new Float64Array(count),
-      playerLines: Line[] = [];
-    for (let i = 0; i < count; i++) {
-      ovrs[i] = rating(players[i]!, settlement);
-      playerLines.push(lineOf(players[i]!.position));
-    }
-    const sellable = sellableLines(players);
-    // `npcCanSell` read from the squad's line counts.
-    const canSell = (p: Player) =>
-      !p.loanUntil && p.retiring === undefined && sellable[lineOf(p.position)];
-    const forced = forcedSales(c.books?.distress)
-      ? distressSalePlan(
-          players,
-          npcDebt(w, c),
-          npcFixedCosts(w, c),
-          (p) => row(p).value,
-          (remaining, p) =>
-            canSell(p) &&
-            remaining.length > Math.max(SQUAD_MINIMUM, NPC_MARKET.minimum) &&
-            remaining.filter((q) => lineOf(q.position) === lineOf(p.position)).length >
-              LINE_MINIMUM[lineOf(p.position)],
-        )
-      : [];
-    const forcedIds = new Set(forced.map((p) => p.id));
-    // The same comparisons over the same starting order, so the same ranking; forced sales first.
-    const ordered = players.map((_, i) => i);
-    if (sellDown) {
-      const rows = players.map(row);
-      ordered.sort((a, b) => compareSellDown(rows[a]!, rows[b]!));
-    } else
-      ordered.sort((a, b) => ovrs[a]! - ovrs[b]! || compareIds(players[a]!.id, players[b]!.id));
-    const ranked = forced.length
-      ? [
-          ...forced.map((p) => players.indexOf(p)),
-          ...ordered.filter((i) => !forcedIds.has(players[i]!.id)),
-        ]
-      : ordered;
-    const remaining = [...players];
-    let surplus = Math.max(0, players.length - NPC_SQUAD.size);
-    for (const i of ranked) {
-      const p = players[i]!,
-        line = playerLines[i]!,
-        isForced = forcedIds.has(p.id);
-      if (!canSell(p)) continue;
-      if (
-        sellDown &&
-        (remaining.length <= Math.max(SQUAD_MINIMUM, NPC_MARKET.minimum) ||
-          remaining.filter((q) => lineOf(q.position) === line).length <= LINE_MINIMUM[line])
-      )
-        continue;
-      const bar = ovrs[i]! + NPC_MARKET.blocked;
-      let above = 0;
-      for (let j = 0; j < count; j++) if (playerLines[j] === line && ovrs[j]! >= bar) above++;
-      const blocked = above >= LINE_MINIMUM[line];
-      if (!isForced && (sellDown ? bill <= limit! : !(surplus > 0 || blocked || p.until <= w.year)))
-        continue;
-      listed.set(p.id, {
-        club: c,
-        player: p,
-        loan:
-          !isForced &&
-          !sellDown &&
-          (blocked || surplus > 0) &&
-          w.year - p.born <= NPC_MARKET.loanAge,
-        reason: isForced
-          ? 'forced-sale'
-          : sellDown
-            ? 'sell-down'
-            : blocked
-              ? 'blocked'
-              : surplus > 0
-                ? 'surplus'
-                : 'final-season',
-      });
-      if (sellDown || isForced) {
-        remaining.splice(remaining.indexOf(p), 1);
-        bill -= BigInt(p.wage);
-      } else if (surplus > 0) surplus--;
-    }
-  }
-  return listed;
 }
 
 /**
