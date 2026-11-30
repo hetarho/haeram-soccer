@@ -262,6 +262,7 @@
 - 261130 decided T1095 ARCH-21: 늦은 시즌 저장 생성 방식 → late-season.ts의 cachedWorld로 careerWorld에 모든 업무 위임을 켠 뒤 마지막 자기 리그 경기 직전 라운드까지 진행 (alt: simulatedWorld rounds 그대로, 기본 보고받기 상태에서 결재가 쌓여 지연 사기 하락). 원래 finishSeason이 시즌 내내 전체 위임으로 진행했으므로 같은 조건의 사실을 남깁니다. 캐시 정체성은 career.testkit·worlds.ts 의존성과 LATE_SEASON_RECIPE 버전으로 두어 Playwright·슬롯 도우미 변경이 엔진 월드를 무효화하지 않습니다.
 - 261130 decided T1081 MATCH-38 MATCH-12: 분이 몰리는 원인과 분 할당 방식 → 반쯤 찬 분이 공을 가진 팀이 닿을 수 없는 터치를 기다릴 때 그 팀이 공을 내주게 하고(양쪽이 서로 던지는 순환 제거), 각 분은 남은 터치의 예상 소요 시간(공 이동+죽은 공+기본 3초)을 남은 분에 고르게 나눈 몫으로 닫으며, 재시작 예약 전달은 창 마감 3분 전에 풀어 줍니다 (alt: T840의 duePull처럼 마감 임박 터치를 거리로 당기기, 링크 +6.7% | 터치 수 균등 할당 유지 | 하프 마지막 분에 추가시간 가중, 링크 +4%·재시작 +5%로 개선 없음). 40경기 긴 구간 시계 이탈 49.5%→41.7%, 2분 최다 197→105비트, 링크 −4.8%, 재시작 보충 +4%.
 - 261130 decided T1097: T1097 runs on codex/gpt-6.1-terra@ultra instead of claude/opus@high: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
+- 261130 decided T1082: 블록 슈팅의 블로커와 블록 지점 → 골 방향 경로의 4.5–8 m 구간에서 비보유 대형 위치가 가장 가까운 수비수가 막고 공은 그 지점에 멈추며, 남은 터치 선호는 2 m 안 동률에서만 씁니다 (alt: 위치 추정만 바꾸고 블록 지점은 슈터 발밑 유지, 186–191로 개선 없음 | 1.5–8 m 구간, 141). 40경기 1.6 m 초과 182→96, 슛 장면 시계율 악화 없음. 연쇄로 s02의 89분에 기록 37개(이전 27)가 몰려 분당 몫 테스트가 하프 마지막 분을 1+추가시간 분으로 읽도록 고쳤습니다 (alt: 테스트를 통과하는 값을 골라 맞추기).
 
 ## unlanded
 | id | tag | branch | commit | at |
