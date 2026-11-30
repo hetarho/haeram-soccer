@@ -290,6 +290,7 @@
 - 261130 decided review/agent-read-cost-261201 T1115 T1116 T1117 T1118: si01 self-improve: read-cost splits of signings, schema parser, world and npc-market approved as export-preserving moves; world validation split waits for mn30 (alt: split all now | defer all)
 - 261130 decided review/progression-speed-261201 T1119 T1120 T1121 T1122: si01 self-improve: result-identical progression speed-ups approved (view identity, request before render, last-day progress post, fitPlaceWeights shared rows) (alt: measure in a browser first | skip)
 - 261130 parked review/agent-read-cost-261201: F5 engine MODULES.md map with an architecture test adds a maintenance duty and a failing check to every task that adds an engine module; needs the owner to accept that verification scope
+- 261130 parked review/progression-speed-261201 ARCH-6: F3 helpers playing bye-round fixtures needs an ARCH-6 change (helpers only on days with our league fixture); about 0.5–1.5 s a season, unmeasured
 
 ## unlanded
 | id | tag | branch | commit | at |
