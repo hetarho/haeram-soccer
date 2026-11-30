@@ -2535,7 +2535,129 @@
       "reason": "session-ended"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "aba5f8d2-617d-4425-9da7-7a2e627e1807",
+    "owner": "rate30",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 2474643
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "1dd78f9a738418abd58e8d1a8a95aff6845d395e",
+    "cohort": [
+      {
+        "id": "2b5da33895e04a910703597e",
+        "tag": "rate30",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rate30-0a1dbf4e",
+        "head": "54921e0c2fe82910a1b372c94a9b1ba8fbda2dd3",
+        "agentChecks": [
+          {
+            "id": "match-report-rating",
+            "scenario": "관전 경기와 저장된 경기의 분석 리포트에서 평점과 수비 기여를 확인한다.",
+            "steps": [
+              "휴대폰 너비에서 우리 경기를 관전하고 결과 공개 전후에 경기 분석 리포트를 연다.",
+              "출전 선수의 평점, 출전시간, 페널티 박스 안 태클·가로채기를 정산 기록과 비교한다.",
+              "같은 경기를 일정 기록에서 다시 열고, 자동 진행으로 정산한 경기와 평점 도입 전 경기의 리포트도 확인한다."
+            ],
+            "expected": "결과 공개 후 실제 출전 선수의 한 자리 소수 평점과 수비 기여가 기록과 일치한다. 저장된 경기에서도 같은 값이 보이고, 평점 도입 전에는 기록 없음이 표시된다.",
+            "observed": "미실행",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "기획 단위에서 관찰할 통합 후보가 아직 없습니다. 호스트가 구현 후 고정 후보에서 확인합니다.",
+            "replaces": [
+              "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "ballon-dor-rating",
+            "scenario": "발롱도르 포디움에서 평점이 반영된 시즌과 이전 시즌을 비교한다.",
+            "steps": [
+              "휴대폰 너비에서 클럽 기록실의 발롱도르를 열고 평점이 반영된 시즌과 이전 시즌을 오간다.",
+              "포디움의 순위, 총점, 평균 평점, 평가에 사용된 출전시간과 평점 점수를 시즌 기록과 비교한다.",
+              "새로고침 후 발롱도르 탭이 유지되는지 확인하고 포디움에 오른 선수의 기록을 연다."
+            ],
+            "expected": "평점이 반영된 시즌은 저장된 평균·출전시간·평점 점수를 보여준다. 이전 시즌에는 평점 기록이 없다고 표시하면서 당시 순위와 총점을 그대로 보여준다. 휴대폰 너비에서도 표와 선수 기록을 열 수 있다.",
+            "observed": "미실행",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "기획 단위에서 관찰할 통합 후보가 아직 없습니다. 호스트가 구현 후 고정 후보에서 확인합니다.",
+            "replaces": [
+              "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "85b2d45965b2d07e73f2e8fb",
+        "tag": "np19",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+        "status": "paused",
+        "at": "2026-11-18T20:53:44.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "ea1a0db8eec814a3c131d34b",
+        "tag": "sv19",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-sv19-0cc2a73b",
+        "status": "paused",
+        "at": "2026-11-19T13:00:21.749Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bdd614ebd62a8dd70a0866a2",
+        "tag": "facauto",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-facauto-7fb6ee3c",
+        "status": "paused",
+        "at": "2026-11-19T16:52:06.078Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "fb13eadd7bf9b51d38f9f565",
+        "tag": "ovr20",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-ovr20-f773a1bb",
+        "status": "paused",
+        "at": "2026-11-20T03:33:51.725Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "4cfd772b0e7dc044bcc22ca4",
+        "tag": "fs24h",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fs24h-dbfd0a77",
+        "status": "paused",
+        "at": "2026-11-24T18:09:34.655Z",
+        "reason": "session-ended"
+      }
+    ],
+    "at": "2026-11-30T01:07:21.968Z",
+    "deadline": "2026-11-30T02:07:10.461Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "205f9bf7-761d-4ff1-82f9-b5da7ec3e207",
