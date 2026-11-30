@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T06:02:06.542Z",
-  "sourceCommit": "4b9faa82b196b8fdd9d78d8d0ab52d000b9cac2f",
+  "snapshotAt": "2026-11-30T06:03:17.269Z",
+  "sourceCommit": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
   "group": {
     "id": "ti30-tests",
     "branch": "gusta-session-self-improve-ti30-7e7f78cb",
@@ -109,6 +109,32 @@
       "T1100",
       "T1101"
     ],
+    "runner": {
+      "id": "84c56740-d06b-4d41-8ac4-8870950508ab",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "claude",
+          "model": null,
+          "version": "2.1.332 (Claude Code)"
+        },
+        "reviewer": {
+          "provider": "codex",
+          "model": null,
+          "version": "codex-cli 0.169.0"
+        }
+      },
+      "workers": [
+        {
+          "provider": "claude",
+          "model": null,
+          "version": "2.1.332 (Claude Code)"
+        }
+      ],
+      "startedAt": "2026-11-30T06:02:32.504Z",
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    },
     "lastRun": {
       "id": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
       "adapter": "builtin",
@@ -142,21 +168,14 @@
   },
   "summary": {
     "total": 3,
-    "completed": 2,
-    "remaining": 1,
+    "completed": 3,
+    "remaining": 0,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T1101",
-      "title": "Check every locale render without a Vitest assertion per render",
-      "dep": [],
-      "status": "blocked"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
@@ -387,10 +406,15 @@
       "contributors": [
         "289c8b21-370b-4579-99ec-ffd9e9bf4684/worker-2"
       ],
-      "status": "blocked",
-      "reason": "ENOENT: no such file or directory, realpath '/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/self-improve-ti30-7e7f78cb'",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-11-30T05:27:40.169Z",
       "startCommit": "620690712c6bbe2d951d601346ea336c53f9acbf",
+      "verifiedCommit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+      "submittedBase": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
+      "submissionId": "cd223a51-5187-4c5c-8e62-96392d5bf121",
+      "submittedAt": "2026-11-30T06:02:25.149Z",
+      "risk": null,
       "agentChecks": [
         {
           "id": "T1101-locale-exhaustive-collected",
@@ -420,18 +444,40 @@
         }
       ],
       "dispatch": {
-        "id": "96a7542e-59ce-460c-9964-f01ff078000d",
-        "runner": "289c8b21-370b-4579-99ec-ffd9e9bf4684",
-        "role": "worker",
-        "slot": 2,
-        "provider": "claude",
-        "model": "opus",
+        "id": "bc11a5e3-7adf-4460-9b73-0161446c290b",
+        "runner": "84c56740-d06b-4d41-8ac4-8870950508ab",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-11-30T05:27:52.402Z",
-        "finishedAt": "2026-11-30T05:55:33.967Z",
-        "error": "ENOENT: no such file or directory, realpath '/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/self-improve-ti30-7e7f78cb'",
-        "summary": "T1101 is done. In apps/web/src/presentation/locale.test.ts, the case \"ships complete translations and plural forms without fallback or unresolved parameters\" still renders every message of all 12 locales at the same 8 counts. It still checks message keys, plural forms and diagnostics. Instead of calling `expect` up to twice per render, it now tests the unresolved-parameter and Korean patterns directly and collects each failure with its message ID, count and rendered text. Plural-form mismatches go into the same list, and plural categories are computed once per locale. It then asserts once per locale (`expect(report, locale).toEqual([])`), showing the first 20 failures plus \"… and N more\". The timeout is unchanged.\n\nTiming on this shared host (load average 19–22), focused file run three times each: before, the case took 16.3 / 18.7 / 16.6 s; after, it takes 4.5 / 3.5 / 4.2 s. All 31 tests passed every run.\n\nFailure path, with both edits reverted afterwards:\n(a) Setting en-GB `shell.menu` to `{name} 설정` fails earlier, in `validateLocalePack`, with \"Message parameters differ from the default: shell.menu\". A raw unresolved placeholder cannot get past pack validation.\n(b) Korean text in two en-GB messages, plus a temporary test wrapper that returns `News {name}` for one message, fails as \"en-GB: expected [ …(21) ]\". The output lists lines such as `shell.menu (count 0): Korean text in \"설정\"` and `shell.gameSettings (count 0): unresolved parameter in \"News {name}\"`, followed by \"… and 4 more\".\n\n`vibe check --tier task` passed once (tree 488e67a0, 372 s: typecheck, lint, format, i18n, affected units 31/31). The results are written in the task file. Nothing was committed."
-      }
+        "startedAt": "2026-11-30T06:02:37.566Z",
+        "finishedAt": "2026-11-30T06:03:12.181Z",
+        "error": null,
+        "summary": "T1101 commit 55ca48d preserves the locale-render checks while reducing per-render assertion overhead. The worker’s recorded timings and failure-path evidence support the change; the coordinator retains the final verification gate."
+      },
+      "review": {
+        "id": "91dbc3f2-9c9d-45de-b045-19983257f553",
+        "owner": "84c56740-d06b-4d41-8ac4-8870950508ab/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1101 commit 55ca48d preserves the locale-render checks while reducing per-render assertion overhead. The worker’s recorded timings and failure-path evidence support the change; the coordinator retains the final verification gate.",
+        "findings": [],
+        "commit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+        "baseCommit": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
+        "submissionId": "cd223a51-5187-4c5c-8e62-96392d5bf121",
+        "createdAt": "2026-11-30T06:02:32.912Z",
+        "finishedAt": "2026-11-30T06:03:12.134Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1101",
+          "commit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+          "at": "2026-11-30T06:02:25.118Z",
+          "verification": []
+        }
+      ],
+      "verification": []
     }
   ],
   "history": [
@@ -1982,6 +2028,226 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 695,
+      "at": "2026-11-30T06:02:20.598Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 696,
+      "at": "2026-11-30T06:02:24.963Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 697,
+      "at": "2026-11-30T06:02:25.149Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+        "submittedBase": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
+        "submissionId": "cd223a51-5187-4c5c-8e62-96392d5bf121",
+        "submittedAt": "2026-11-30T06:02:25.149Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1101",
+            "commit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+            "at": "2026-11-30T06:02:25.118Z",
+            "verification": []
+          }
+        ],
+        "verification": []
+      }
+    },
+    {
+      "sequence": 698,
+      "at": "2026-11-30T06:02:32.531Z",
+      "type": "group",
+      "group": "ti30-tests",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "84c56740-d06b-4d41-8ac4-8870950508ab",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.332 (Claude Code)"
+            },
+            "reviewer": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.169.0"
+            }
+          },
+          "workers": [
+            {
+              "provider": "claude",
+              "model": null,
+              "version": "2.1.332 (Claude Code)"
+            }
+          ],
+          "startedAt": "2026-11-30T06:02:32.504Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 699,
+      "at": "2026-11-30T06:02:32.912Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "91dbc3f2-9c9d-45de-b045-19983257f553",
+          "owner": "84c56740-d06b-4d41-8ac4-8870950508ab/reviewer-1",
+          "status": "reviewing",
+          "commit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+          "baseCommit": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
+          "submissionId": "cd223a51-5187-4c5c-8e62-96392d5bf121",
+          "createdAt": "2026-11-30T06:02:32.912Z"
+        }
+      }
+    },
+    {
+      "sequence": 700,
+      "at": "2026-11-30T06:02:37.567Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "bc11a5e3-7adf-4460-9b73-0161446c290b",
+          "runner": "84c56740-d06b-4d41-8ac4-8870950508ab",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-11-30T06:02:37.566Z"
+        }
+      }
+    },
+    {
+      "sequence": 701,
+      "at": "2026-11-30T06:02:37.619Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "bc11a5e3-7adf-4460-9b73-0161446c290b",
+          "runner": "84c56740-d06b-4d41-8ac4-8870950508ab",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-11-30T06:02:37.566Z"
+        }
+      }
+    },
+    {
+      "sequence": 702,
+      "at": "2026-11-30T06:03:12.134Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "91dbc3f2-9c9d-45de-b045-19983257f553",
+          "owner": "84c56740-d06b-4d41-8ac4-8870950508ab/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1101 commit 55ca48d preserves the locale-render checks while reducing per-render assertion overhead. The worker’s recorded timings and failure-path evidence support the change; the coordinator retains the final verification gate.",
+          "findings": [],
+          "commit": "55ca48d4e37e7266ddadc4e70f2370c1397b937b",
+          "baseCommit": "52e0bf8ce88f1b2639bb62eef960cef2d7693ffb",
+          "submissionId": "cd223a51-5187-4c5c-8e62-96392d5bf121",
+          "createdAt": "2026-11-30T06:02:32.912Z",
+          "finishedAt": "2026-11-30T06:03:12.134Z"
+        }
+      }
+    },
+    {
+      "sequence": 703,
+      "at": "2026-11-30T06:03:12.181Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "bc11a5e3-7adf-4460-9b73-0161446c290b",
+          "runner": "84c56740-d06b-4d41-8ac4-8870950508ab",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-11-30T06:02:37.566Z",
+          "finishedAt": "2026-11-30T06:03:12.181Z",
+          "error": null,
+          "summary": "T1101 commit 55ca48d preserves the locale-render checks while reducing per-render assertion overhead. The worker’s recorded timings and failure-path evidence support the change; the coordinator retains the final verification gate."
+        }
+      }
+    },
+    {
+      "sequence": 704,
+      "at": "2026-11-30T06:03:12.266Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
+      "taskId": "T1101",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
