@@ -83,7 +83,6 @@
 | T1123 | Retune settled match ratings and check the award anchor | MATCH PLAYER HIST | T1113 | todo |
 | T1124 | Measure the retuned ratings and award distribution together | MATCH PLAYER HIST | T1123 | todo |
 | T1127 | Find the next own fixture in one pass | ARCH | - | todo |
-| T1128 | Move world validation out of the schema module | ARCH | T1116 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -96,7 +95,7 @@
 | xf18-market | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T22:03:36.102Z | [history](work/xf18-market.json) |
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
-| si01-improve | 2 | 10 | 10 | 0 | 0 | 0 | 0 | 2026-11-30T18:36:13.005Z | [history](work/si01-improve.json) |
+| si01-improve | 2 | 12 | 11 | 1 | 0 | 1 | 0 | 2026-11-30T19:06:35.291Z | [history](work/si01-improve.json) |
 
 ## next
 - inspect work board for remaining tasks
