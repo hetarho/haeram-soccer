@@ -81,7 +81,6 @@
 | T1087 | Fix the first-play benchmark's new-game start | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
-| T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
 
 ## work
@@ -94,7 +93,7 @@
 | lc17-perf | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T08:28:58.113Z | [history](work/lc17-perf.json) |
 | xf18-market | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T22:03:36.102Z | [history](work/xf18-market.json) |
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
-| ti30-tests | 2 | 3 | 1 | 2 | 0 | 1 | 1 | 2026-11-30T05:57:24.213Z | [history](work/ti30-tests.json) |
+| ti30-tests | 2 | 3 | 2 | 1 | 0 | 0 | 1 | 2026-11-30T05:59:52.979Z | [history](work/ti30-tests.json) |
 
 ## next
 - inspect work board for remaining tasks

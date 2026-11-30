@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-11-30T05:57:24.213Z",
-  "sourceCommit": "620690712c6bbe2d951d601346ea336c53f9acbf",
+  "snapshotAt": "2026-11-30T05:59:52.979Z",
+  "sourceCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
   "group": {
     "id": "ti30-tests",
     "branch": "gusta-session-self-improve-ti30-7e7f78cb",
@@ -174,20 +174,14 @@
   },
   "summary": {
     "total": 3,
-    "completed": 1,
-    "remaining": 2,
+    "completed": 2,
+    "remaining": 1,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 1,
     "unassigned": 0
   },
   "tasks": [
-    {
-      "id": "T1099",
-      "title": "Read the keeper colours from the painted final-whistle frame",
-      "dep": [],
-      "status": "ready"
-    },
     {
       "id": "T1101",
       "title": "Check every locale render without a Vitest assertion per render",
@@ -208,7 +202,7 @@
       "contributors": [
         "289c8b21-370b-4579-99ec-ffd9e9bf4684/worker-1"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-11-30T05:17:07.482Z",
       "startCommit": "620690712c6bbe2d951d601346ea336c53f9acbf",
@@ -263,17 +257,30 @@
         }
       ],
       "dispatch": {
-        "id": "dea50124-546f-42f1-b5a9-9572545a9675",
-        "runner": "289c8b21-370b-4579-99ec-ffd9e9bf4684",
-        "role": "worker",
+        "id": "6c49251f-fd88-441e-9376-f13563fa2247",
+        "runner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
+        "role": "reviewer",
         "slot": 1,
-        "provider": "claude",
-        "model": "opus",
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
         "status": "finished",
-        "startedAt": "2026-11-30T05:17:23.404Z",
-        "finishedAt": "2026-11-30T05:28:02.371Z",
+        "startedAt": "2026-11-30T05:59:21.028Z",
+        "finishedAt": "2026-11-30T05:59:48.205Z",
         "error": null,
-        "summary": "T1099 is done and the task-tier checks pass, but the browser case itself has not been run: browser journeys run only in CI. The phone-scale case in tests/e2e/club-identity-observation.spec.ts now waits for the match to be fully staged before it reads any pixels. A new local helper, `paintedWhistle`, waits up to `STAGING_TIMEOUT_MS` for the visible theatre's meta line (`[data-ui=\"match-meta\"] > span`) to end in ` · 경기 종료`. Pitch.tsx adds that suffix only once staging is complete, the last frame is shown, no goal cue is held and every goal has been shown. The helper then waits two animation frames in the page, so the pitch has drawn that last frame at least once. After that the case captures one image for all its pixel checks. It adds no sleep and no new app API. The fixture, viewport, device scale, saved-appearance comparison, shirt-pattern checks, keeper thresholds and legend checks are unchanged, and the half-time case is untouched. `vibe check --tier task` passed once (typecheck, lint, format, i18n, affected units). The task file has both criteria checked and its result filled in, including the CI handoff for the host."
+        "summary": "T1099 commit 5d42eaef satisfies the reviewed acceptance criteria. The worker’s task-tier checks passed; the Chromium journey and final gate remain assigned to the coordinator host."
+      },
+      "review": {
+        "id": "2d7490d7-7242-4a06-ac22-2a9f3ef1dc7c",
+        "owner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1099 commit 5d42eaef satisfies the reviewed acceptance criteria. The worker’s task-tier checks passed; the Chromium journey and final gate remain assigned to the coordinator host.",
+        "findings": [],
+        "commit": "5d42eaefb6fd264ebf1c8a296e4dc7173426b022",
+        "baseCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
+        "submissionId": "68366191-92c4-4ed6-8e70-0e2725585e71",
+        "createdAt": "2026-11-30T05:59:17.095Z",
+        "finishedAt": "2026-11-30T05:59:48.169Z"
       },
       "steps": [
         {
@@ -305,6 +312,8 @@
       "submittedBase": "620690712c6bbe2d951d601346ea336c53f9acbf",
       "submissionId": "0c9ec9ab-6419-4a95-9e9c-9f0ed7ce5873",
       "submittedAt": "2026-11-30T05:27:39.653Z",
+      "integratedCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
+      "integratedAt": "2026-11-30T05:59:14.297Z",
       "risk": null,
       "agentChecks": [
         {
@@ -378,7 +387,14 @@
           "verification": []
         }
       ],
-      "verification": []
+      "verification": [],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint",
+          "startedAt": "2026-11-30T05:57:27.242Z",
+          "finishedAt": "2026-11-30T05:59:12.297Z"
+        }
+      ]
     },
     {
       "id": "930c3562-cbd0-4f6b-8cb1-0e4f70fc95bd",
@@ -1690,6 +1706,170 @@
       "group": "ti30-tests",
       "attemptId": "d2d053f6-cba7-45d1-a646-6761537cafa1",
       "taskId": "T1100",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 680,
+      "at": "2026-11-30T05:59:13.271Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "d2d053f6-cba7-45d1-a646-6761537cafa1",
+      "taskId": "T1100",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint",
+            "startedAt": "2026-11-30T05:57:27.242Z",
+            "finishedAt": "2026-11-30T05:59:12.297Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 681,
+      "at": "2026-11-30T05:59:14.298Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "d2d053f6-cba7-45d1-a646-6761537cafa1",
+      "taskId": "T1100",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
+        "integratedAt": "2026-11-30T05:59:14.297Z"
+      }
+    },
+    {
+      "sequence": 682,
+      "at": "2026-11-30T05:59:17.095Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2d7490d7-7242-4a06-ac22-2a9f3ef1dc7c",
+          "owner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b/reviewer-1",
+          "status": "reviewing",
+          "commit": "5d42eaefb6fd264ebf1c8a296e4dc7173426b022",
+          "baseCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
+          "submissionId": "68366191-92c4-4ed6-8e70-0e2725585e71",
+          "createdAt": "2026-11-30T05:59:17.095Z"
+        }
+      }
+    },
+    {
+      "sequence": 683,
+      "at": "2026-11-30T05:59:21.028Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "6c49251f-fd88-441e-9376-f13563fa2247",
+          "runner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-11-30T05:59:21.028Z"
+        }
+      }
+    },
+    {
+      "sequence": 684,
+      "at": "2026-11-30T05:59:21.070Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "6c49251f-fd88-441e-9376-f13563fa2247",
+          "runner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-11-30T05:59:21.028Z"
+        }
+      }
+    },
+    {
+      "sequence": 685,
+      "at": "2026-11-30T05:59:48.169Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2d7490d7-7242-4a06-ac22-2a9f3ef1dc7c",
+          "owner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1099 commit 5d42eaef satisfies the reviewed acceptance criteria. The worker’s task-tier checks passed; the Chromium journey and final gate remain assigned to the coordinator host.",
+          "findings": [],
+          "commit": "5d42eaefb6fd264ebf1c8a296e4dc7173426b022",
+          "baseCommit": "4530d569f32310a5d99044c3d684b2f08a0727ec",
+          "submissionId": "68366191-92c4-4ed6-8e70-0e2725585e71",
+          "createdAt": "2026-11-30T05:59:17.095Z",
+          "finishedAt": "2026-11-30T05:59:48.169Z"
+        }
+      }
+    },
+    {
+      "sequence": 686,
+      "at": "2026-11-30T05:59:48.205Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "6c49251f-fd88-441e-9376-f13563fa2247",
+          "runner": "b38ad071-1a17-40a6-bf58-f175d42c3e2b",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-11-30T05:59:21.028Z",
+          "finishedAt": "2026-11-30T05:59:48.205Z",
+          "error": null,
+          "summary": "T1099 commit 5d42eaef satisfies the reviewed acceptance criteria. The worker’s task-tier checks passed; the Chromium journey and final gate remain assigned to the coordinator host."
+        }
+      }
+    },
+    {
+      "sequence": 687,
+      "at": "2026-11-30T05:59:48.290Z",
+      "type": "attempt",
+      "group": "ti30-tests",
+      "attemptId": "750e30bc-f51e-4a51-ae4a-bc2ef4becb57",
+      "taskId": "T1099",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
