@@ -37,7 +37,7 @@ export function SaveImportConfirmation({
       <h2>{localizeValue(t('save.importQuestion'))}</h2>
       <p>{localizeValue(t('save.importNotice'))}</p>
       <div className={s.actions}>
-        <button type="button" disabled={importing} onClick={() => void onExport()}>
+        <button type="button" disabled={importing || blocked} onClick={() => void onExport()}>
           {localizeValue(t('save.exportCurrent'))}
         </button>
         <button type="button" disabled={importing} onClick={dismiss}>
