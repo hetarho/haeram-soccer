@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| progression-speed-261201 | converted@261201 |
 | agent-read-cost-261201 | converted@261201 |
 | x10-record-reads-261130 | converted@261130 |
 | test-time-261130 | converted@261130 |
@@ -80,6 +81,9 @@
 | T1116 | Move the fast Zod parser out of the schema module | ARCH | - | todo |
 | T1117 | Move squad spread and lineup selection out of the world module | ARCH | - | todo |
 | T1118 | Move NPC market top-level clusters into their own files | ARCH | - | todo |
+| T1119 | Keep the view identity while the clock runs | ARCH | - | todo |
+| T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
+| T1121 | Skip the progress post and yield on a step's last day | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
 | T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
@@ -98,7 +102,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); progression speed proposals pending approval
+- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); review/progression-speed-261201 F1/F2/F4 → T1119–T1121 (F3 bye-round helpers parked: ARCH-6); own-match engine scout running
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
