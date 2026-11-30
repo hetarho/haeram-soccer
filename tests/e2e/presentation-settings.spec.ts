@@ -14,7 +14,8 @@ import {
   STORED_KOREAN_TITLE,
 } from '../fixtures/presentation';
 import { chooseOption, selectOptions } from './select';
-import { continueSlot, seedSlot } from './slots';
+import { seedSaveFile } from './slots';
+import { saveFileOf } from '../fixtures/save-roundtrip';
 import { exportWorld, savedFacts, savedWorld } from './club-identity-helpers';
 import { expectHomeBounds, settle } from './layout';
 import { textContrast } from './contrast';
@@ -368,11 +369,12 @@ function pausedPresentationWorld() {
   });
   return world;
 }
+/**
+ * Opens the paused fixture straight from its import, which already waits for the club hub and the
+ * persisted slot index and keeps this tab in the game, so later reloads continue it (→WEB-62).
+ */
 async function loadPausedGame(page: Page) {
-  await seedSlot(page, pausedPresentationWorld());
-  await page.goto('/');
-  await continueSlot(page);
-  await expect(page.getByTestId('club-hub')).toBeVisible();
+  await seedSaveFile(page, await saveFileOf(pausedPresentationWorld()));
   await expect(page.getByTestId('save-status')).toContainText('저장 완료');
 }
 
