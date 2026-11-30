@@ -3603,10 +3603,11 @@
       "branch": "gusta-session-start-sd01-166fff23",
       "head": "1da9b0f1fe517f6e83e6764c3ea440544471b3b5",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T23:37:29.708Z",
+      "status": "paused",
+      "at": "2026-11-30T23:37:32.650Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": {
