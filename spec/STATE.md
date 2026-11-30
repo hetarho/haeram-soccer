@@ -79,11 +79,13 @@
 | T1079 | Delete people who leave football without the historic mark | ARCH HIST SAVE STAFF | T1092 T1093 | todo |
 | T1085 | Cut engine work on days without an own match, results unchanged | ARCH WORLD STAFF | - | todo |
 | T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
-| T1087 | Fix the first-play benchmark's new-game start | ARCH | - | todo |
+| T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1098 | Fix phase 1 gate failure | ARCH | - | todo |
 | T1104 | Fix phase 2 gate failure | ARCH | - | todo |
 | T1108 | Fix phase 3 gate failure | ARCH | - | todo |
+| T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
+| T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -107,3 +109,4 @@
 - sl30 (261130, owner request): T1102, T1103 and T1105 landed — the start address's slot screen opens no game database (WEB r235 WEB-62); a game opens from its slot's 이어하기. Pre-existing import/recovery edges found by the independent reviews are listed under limits in tasks/done/T1105. Making open-game itself faster is a separate perf follow-up (measured 261130 on hq-dev1 under load ~20–30: a 50-season career opens in ~6.7 s, a fresh 2000 takeover in ~12 s; validateWorld, rowsToWorld and saver.prime dominate).
 - gusta-implement-task T1104
 - gusta-implement-task T1108
+- gusta-implement-task T1087 T1109 T1110
