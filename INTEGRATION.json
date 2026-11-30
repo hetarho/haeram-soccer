@@ -3086,11 +3086,122 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-br03-0be39d3f",
-      "head": "ee20e8b0d4600842df342f23ee4be05808bc5bb6",
+      "head": "4aba03ef81b1d9921f95d2514180d118999de642",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T17:14:30.494Z",
-      "agentChecks": [],
+      "at": "2026-11-30T17:22:58.208Z",
+      "agentChecks": [
+        {
+          "id": "match-report-rating",
+          "scenario": "Verify newly settled and retained match grades on the fixed integration candidate.",
+          "steps": [
+            "At phone width, reveal a newly settled own match and compare a player’s grade, minutes and own-box wins with the saved contribution.",
+            "Open an unwatched report, a report saved under the earlier formula and an ungraded legacy report."
+          ],
+          "expected": "New and retained grades agree with their saved records. Ungraded legacy reports show no rating.",
+          "observed": "Not run during planning.",
+          "evidence": [
+            "spec/tasks/done/T1073.show-own-match-ratings.md"
+          ],
+          "status": "not-run",
+          "reason": "The planning unit had no fixed integration candidate or computer-use session.",
+          "replaces": [
+            "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Reuses T1073’s acceptance check and its existing E2E replacement."
+        },
+        {
+          "id": "ballon-dor-rating",
+          "scenario": "Verify rated and legacy Ballon d’Or podiums on the fixed integration candidate.",
+          "steps": [
+            "At phone width, open Club Records and compare a newly closed rated podium’s order, total points, average rating, rated minutes and rating points with the archive.",
+            "Open retained and ungraded awards, reload the view and open a podium player’s sheet."
+          ],
+          "expected": "Rated podiums show the archived evidence, retained podiums preserve their order and points, and ungraded awards show no rating evidence. The view remains usable after reload.",
+          "observed": "Not run during planning.",
+          "evidence": [
+            "spec/tasks/done/T1074.show-ballon-dor-rating-evidence.md"
+          ],
+          "status": "not-run",
+          "reason": "The planning unit had no fixed integration candidate or computer-use session.",
+          "replaces": [
+            "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "Reuses T1074’s acceptance check and its existing E2E replacement."
+        },
+        {
+          "id": "T1123-full-replay",
+          "scenario": "Full-cohort rating and award integration validation",
+          "steps": [
+            "Run T1124's full replay on the fixed integration candidate."
+          ],
+          "expected": "Host reviews full-cohort rating ranges and award distribution.",
+          "observed": "Not run in this unit; T1124 owns the full replay.",
+          "evidence": [
+            "artifacts/benchmarks/rating-award-261201/README.md"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage coverage is deferred to the capable host; T1124 owns the full replay.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1073",
+          "scenario": "Match-report rating integration acceptance",
+          "steps": [
+            "Compare new and retained match reports with saved ratings, minutes, and own-box wins; check legacy reports and the E2E replacement."
+          ],
+          "expected": "Report values match saved facts; legacy reports show the unavailable-grade state.",
+          "observed": "Not run by this unit; handed off to the capable integration host.",
+          "evidence": [
+            "T1073 E2E replacement"
+          ],
+          "status": "not-run",
+          "reason": "Integration computer-use belongs to the host.",
+          "replaces": [
+            "T1073"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable integration host",
+          "candidate": null,
+          "duplicationReason": "Reuses T1073's E2E replacement."
+        },
+        {
+          "id": "T1074",
+          "scenario": "Ballon d’Or rating integration acceptance",
+          "steps": [
+            "Compare new and retained podium order, points, and rating evidence with the archive, including legacy data, reload, and player sheet."
+          ],
+          "expected": "Displayed podium facts match the archive; legacy rating evidence remains unavailable.",
+          "observed": "Not run by this unit; handed off to the capable integration host.",
+          "evidence": [
+            "T1074 E2E replacement"
+          ],
+          "status": "not-run",
+          "reason": "Integration computer-use belongs to the host.",
+          "replaces": [
+            "T1074"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable integration host",
+          "candidate": null,
+          "duplicationReason": "Reuses T1074's E2E replacement."
+        }
+      ],
       "verificationCommands": []
     }
   },
