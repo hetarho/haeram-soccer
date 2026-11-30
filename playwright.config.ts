@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { CHROMIUM_TEST_DIR } from './scripts/chromium-shard';
 import { browserTestPort } from './tests/config/browser-port';
 // The run's own free port unless BROWSER_TEST_PORT names one (dev reuse needs a named port).
 const port = browserTestPort();
@@ -15,12 +16,12 @@ const CI = !!process.env.CI;
  * former width) and schedules case by case, which no spec prevents: none runs serially or shares
  * `beforeAll`/`afterAll` state, and the world cache locks per entry. CI runs two workers, as many
  * as its four-core runners hold at two cores each (three stretched the 1950 generation journey
- * from 142–158 s past its 180 s; 261117), and file-level scheduling, so `--shard` still splits by
- * file.
+ * from 142–158 s past its 180 s; 261117), and also schedules test by test: each CI job runs only
+ * the spec files `scripts/chromium-shard.ts` assigns it by duration, not a `--shard` split.
  */
 const localChromiumWorkers = Math.max(1, Math.trunc(Number(process.env.E2E_WORKERS)) || 5);
 export default defineConfig({
-  testDir: 'tests/e2e',
+  testDir: CHROMIUM_TEST_DIR,
   // Sessions on a shared host take turns: one browser run at a time per clone.
   globalSetup: './tests/e2e/global-lock.ts',
   timeout: CI ? 150000 : 30000,
@@ -52,7 +53,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      ...(CI ? {} : { workers: localChromiumWorkers, fullyParallel: true }),
+      fullyParallel: true,
+      ...(CI ? {} : { workers: localChromiumWorkers }),
       use: { ...devices['Desktop Chrome'] },
     },
   ],
