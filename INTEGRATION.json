@@ -2892,11 +2892,32 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-start-mn30-dff58c5b",
-      "head": "6ef63d7eba2a8ece80cc7f622cabe07a6fe6534c",
+      "head": "9d28bd891ccfdfac37228d8137a05f8956e63fb7",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T16:55:13.447Z",
-      "agentChecks": [],
+      "at": "2026-11-30T17:08:04.818Z",
+      "agentChecks": [
+        {
+          "id": "T1088-batch",
+          "scenario": "Engine integration tests, world warm-up and the rest of the batch gate on the candidate containing the portable pow change",
+          "steps": [
+            "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
+          ],
+          "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
+          "observed": "Not run in this unit; task-tier checks and test:contract passed locally",
+          "evidence": [
+            "spec/tasks/done/T1088.portable-pow.md result limits"
+          ],
+          "status": "not-run",
+          "reason": "Integration and full suites belong to the host's shared final gate (ARCH-30)",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": [],
       "reason": "session-ended"
     },
