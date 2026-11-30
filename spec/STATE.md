@@ -84,7 +84,6 @@
 | T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
 | T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
-| T1102 | Start the client without opening a game, and keep a corrupted switch's recovery offer | WEB SAVE | - | todo |
 | T1103 | Open no game behind the start address's slot screen | WEB SAVE | T1102 | todo |
 
 ## work
