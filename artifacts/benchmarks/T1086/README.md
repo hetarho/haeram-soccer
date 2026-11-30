@@ -43,6 +43,14 @@ Cold moves in the 1980 world: `coldPeopleIds` 5.3 ms and `coldPlayerRecordIds` 8
 (11,263 people and 11,646 player records in memory), both engine functions
 (`person-careers.ts`, `player-records.ts`).
 
+The repository's own drivers on the candidate, beside it: `scripts/perf/waits.ts --decade 1930
+--steps 10` (`waits-1930.json`, load 27; hashes `ddf3e6bdf947f096` in memory, complete and reopened)
+timed the two decision saves at 79.9 and 54.5 ms, the saver 51.2 and 52.8 ms of them, SQLite 0.12
+and 0.14 ms, 6 rows each. `scripts/save-db-bench.ts measure takeover-1980` (`save-db-1980.json`,
+3 runs, a `node:sqlite` file): the first save 415 ms (23,467 rows), a save of 7 rows after 14 days
+132 ms, saves of 1,485 / 68 / 53 rows 256 / 191 / 235 ms, open 2.5 s, database 51.3 MB, export
+6.9 MB.
+
 ## 2. The SQLite/OPFS part in Chromium (`opfs.ts`, `opfs/`, `opfs-{1930,1980}.json`)
 
 `split.ts --capture` recorded every write the host's saver made (create-game, stop saves, decision
@@ -130,4 +138,5 @@ table and the same across processes.
 - `split.ts` — the Node split and the write capture (`--capture`).
 - `opfs.ts`, `opfs/` — the Chromium OPFS replay.
 - `pair.ts`, `summary.ts` — the paired saver A/B and its call.
-- `split-*.json`, `opfs-*.json`, `pair-*/run-*.json`, `pair-*/summary.json` — the runs.
+- `split-*.json`, `opfs-*.json`, `pair-*/run-*.json`, `pair-*/summary.json`, `waits-1930.json`,
+  `save-db-1980.json` — the runs.
