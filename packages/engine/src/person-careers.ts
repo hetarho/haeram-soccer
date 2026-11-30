@@ -13,8 +13,28 @@ import type {
 import { currentDay } from './calendar';
 import { retiredFromFootball } from './coaching';
 import { recordStoreOf } from '../../contracts/src/record-store';
-import { forgetColdPerson, personOf } from './person-reads';
-export { forgetColdPerson, hasPerson, personIdsWithPrefix, personOf } from './person-reads';
+import {
+  hasPerson,
+  peopleLists,
+  peopleOf,
+  personOf,
+  playingChanged,
+  resolvePerson,
+  restorePeople,
+} from './person-reads';
+export {
+  forgetColdPerson,
+  hasPerson,
+  markHistoric,
+  peopleOf,
+  personIdsWithPrefix,
+  personOf,
+  playingChanged,
+  playingFor,
+  resolvePerson,
+  restorePeople,
+  restorePerson,
+} from './person-reads';
 const settlementDates = new WeakMap<World, CareerDate>();
 /** Rollover skips summer in the live clock; contracts settled at the close keep their actual date. */
 export function atCareerDate<T>(w: World, date: CareerDate, settle: () => T): T {
@@ -32,14 +52,6 @@ export const careerDate = (w: World): CareerDate => ({
 });
 export const compareCareerDates = (a: CareerDate, b: CareerDate) =>
   a.year - b.year || a.day - b.day;
-/**
- * The person `id` as held in memory, for a writer: a change only lasts on a person `w.people`
- * holds, so a cold person is restored first (`restorePerson`). Every read of someone who may lack
- * a current role goes through `personOf` instead.
- */
-export function resolvePerson(w: World, id: string) {
-  return w.people?.[id] ?? restorePerson(w, id);
-}
 type Registry = NonNullable<World['people']>;
 /**
  * The IDs the world's current posts and offers name (→SAVE-32): our manager, our staff, the staff
@@ -79,38 +91,6 @@ export function hasCurrentRole(
   );
 }
 /**
- * Brings the cold person `id` back into `w.people` for a write (→SAVE-32): at the place his stored
- * `seq` gives him among those memory holds, so `peopleOf` reads everyone in the order a world that
- * never moved him would. A person already in memory is returned as he is; one the world does not
- * keep returns undefined. He is saved like any current person until he leaves memory again.
- */
-export function restorePerson(w: World, id: string): PersonCareer | undefined {
-  const held = w.people?.[id];
-  if (held) return held;
-  const store = recordStoreOf(w);
-  const stored = store?.get('person', id);
-  if (!store || !stored?.cold) return undefined;
-  const person = personOf(w, id)!;
-  forgetColdPerson(w, id);
-  // Memory holds people in stored `seq` order, then those not saved yet, who came after him.
-  const people: Registry = {};
-  let placed = false;
-  for (const [key, other] of Object.entries(w.people ?? {})) {
-    if (!placed) {
-      const seq = store.get('person', key)?.seq;
-      if (seq === undefined || seq > stored.seq) {
-        people[id] = person;
-        placed = true;
-      }
-    }
-    people[key] = other;
-  }
-  if (!placed) people[id] = person;
-  w.people = people;
-  playingChanged(w);
-  return person;
-}
-/**
  * Removes `ids` from `w.people` once their rows are saved cold (→SAVE-32), keeping everyone
  * else's order, and drops every list read from the registry so the next read sees it without them.
  */
@@ -121,52 +101,6 @@ export function releasePeople(w: World, ids: Iterable<string>) {
   peopleLists.delete(registry);
   playingChanged(w);
   employmentVersions.set(w, (employmentVersions.get(w) ?? 0) + 1);
-}
-/** Each registry's `Object.values`, read once (T450); `retainPerson` replaces it as it enrolls. */
-const peopleLists = new WeakMap<Registry, readonly PersonCareer[]>();
-const NOBODY: readonly PersonCareer[] = [];
-/**
- * Everyone in `w.people`, in its own order: `Object.values(w.people)` without copying the
- * registry on every read, which a century of retired people made the season's largest history
- * cost (T450). The list is a snapshot, never changed in place, so a caller that enrolls someone
- * while it walks one keeps walking what it read; enrolment goes through `retainPerson`.
- */
-export function peopleOf(w: World): readonly PersonCareer[] {
-  const registry = w.people;
-  if (!registry) return NOBODY;
-  let list = peopleLists.get(registry);
-  if (!list) peopleLists.set(registry, (list = Object.values(registry)));
-  return list;
-}
-/** Each world's active players by club, from `peopleOf`'s list (T450); dropped as one moves. */
-const playingIndexes = new WeakMap<
-  World,
-  { people: readonly PersonCareer[]; byClub: Map<string, PersonCareer[]> }
->();
-/**
- * The people playing for `club` now (`playing` active, `club` it), in the registry's order:
- * `peopleOf(w).filter(...)` read from an index rebuilt after anyone joins the registry or changes
- * whom or whether he plays for (`playingChanged`).
- */
-export function playingFor(w: World, club: string): readonly PersonCareer[] {
-  const people = peopleOf(w);
-  let hit = playingIndexes.get(w);
-  if (!hit || hit.people !== people) {
-    const byClub = new Map<string, PersonCareer[]>();
-    for (const person of people) {
-      if (person.playing !== 'active' || person.club === undefined) continue;
-      const list = byClub.get(person.club);
-      if (list) list.push(person);
-      else byClub.set(person.club, [person]);
-    }
-    hit = { people, byClub };
-    playingIndexes.set(w, hit);
-  }
-  return hit.byClub.get(club) ?? NOBODY;
-}
-/** Every write of a person's `playing` or `club` ends with this, so `playingFor` reads it. */
-export function playingChanged(w: World) {
-  playingIndexes.delete(w);
 }
 /** An ID an object orders first, as an array index, rather than by insertion. */
 const indexLike = (id: string) => /^(0|[1-9]\d*)$/.test(id) && Number(id) < 2 ** 32 - 1;
@@ -214,6 +148,8 @@ export function retainPerson(
     employment: [],
     mentors: [],
   };
+  // A record linked him before he had a person (→HIST-25): the mark follows the link.
+  if (w.playerRecords?.[player.id]?.linked) person.historic = true;
   (w.people ??= {})[person.id] = person;
   enrolled(w.people, person);
   return person;
@@ -669,4 +605,36 @@ export function addCareerYears(date: CareerDate, years: number): CareerDate {
       Date.UTC(from.getUTCFullYear() + years, from.getUTCMonth(), from.getUTCDate()) / DAY_MS,
     ),
   );
+}
+
+/**
+ * Derives the historic marks (→HIST-25) of a supported earlier career once, at its writer
+ * activation (→SAVE-10): every person its retained facts already name — our former and current
+ * players (`formerOwn`, `ownCareer`), a linked player record, a job at our club and a manager
+ * tenure carrying his person — is marked, the cold among them restored first in one pass. Returns
+ * how many marks it turned on; nothing else changes and no mark is turned off.
+ */
+export function deriveHistoricMarks(w: World): number {
+  const ids = new Set<string>();
+  const own = (person: PersonCareer) =>
+    person.formerOwn ||
+    !!person.ownCareer ||
+    (!!w.playerClub && person.employment.some((job) => job.club === w.playerClub));
+  for (const person of peopleOf(w)) if (!person.historic && own(person)) ids.add(person.id);
+  for (const [id, record] of Object.entries(w.playerRecords ?? {})) if (record.linked) ids.add(id);
+  for (const tenure of w.managerHistory?.tenures ?? []) if (tenure.person) ids.add(tenure.person);
+  const store = recordStoreOf(w);
+  if (store) {
+    for (const row of store.rows('person', { cold: true })) {
+      const person = JSON.parse(row.data) as PersonCareer;
+      if (!person.historic && own(person)) ids.add(person.id);
+    }
+    for (const row of store.rows('player_record', { cold: true }))
+      if (!w.playerRecords?.[row.key] && (JSON.parse(row.data) as { linked?: boolean }).linked)
+        ids.add(row.key);
+  }
+  const unmarked = [...ids].filter((id) => !personOf(w, id)?.historic && hasPerson(w, id));
+  restorePeople(w, unmarked);
+  for (const id of unmarked) w.people![id]!.historic = true;
+  return unmarked.length;
 }

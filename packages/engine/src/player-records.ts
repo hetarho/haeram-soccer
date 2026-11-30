@@ -21,6 +21,7 @@ import type {
   World,
 } from '../../contracts/src/types';
 import { M } from './match/record';
+import { markHistoric, personOf } from './person-reads';
 
 type Records = NonNullable<World['playerRecords']>;
 /**
@@ -149,9 +150,22 @@ export function releasePlayerRecords(w: World, ids: Iterable<string>) {
   for (const id of ids) delete records[id];
 }
 
-/** Called by the writer of a retained identity link, never by a profile read. */
+/**
+ * Called by the writer of a retained identity link, never by a profile read: his record is linked
+ * and his person, when the world keeps one, carries the historic mark (→HIST-25), the two kept in
+ * step here.
+ */
 export function linkPlayer(w: World, id: string) {
   playerRecord(w, id).linked = true;
+  markHistoric(w, id);
+}
+
+/**
+ * The one retention test (→HIST-25): whether a retained record names player or person `id` — his
+ * person's historic mark, or the link on the record of a player the world keeps no person for.
+ */
+export function isHistoric(w: World, id: string, record = playerRecordOf(w, id)): boolean {
+  return !!personOf(w, id)?.historic || !!record?.linked;
 }
 
 /** The own writer keeps participants and the opponents named by its retained incidents. */
@@ -248,7 +262,7 @@ export function retirePlayerRecord(w: World, p: Player, club?: string): boolean 
   // A retiring player is in play, so his record is in memory (`isColdPlayerRecord`); one brought
   // back is linked or retired, so it is never deleted here.
   const record = restorePlayerRecord(w, p.id);
-  if (!record?.linked && !w.players.some((own) => own.id === p.id)) {
+  if (!isHistoric(w, p.id, record) && !w.players.some((own) => own.id === p.id)) {
     if (w.playerRecords) delete w.playerRecords[p.id];
     return false;
   }
@@ -269,5 +283,5 @@ export function retirePlayerRecord(w: World, p: Player, club?: string): boolean 
 export function settleAbsentPlayerRecords(w: World) {
   const live = heldProfileIds(w);
   for (const [id, record] of Object.entries(w.playerRecords ?? {}))
-    if (!live.has(id) && !record.retired && !record.linked) delete w.playerRecords![id];
+    if (!live.has(id) && !record.retired && !isHistoric(w, id, record)) delete w.playerRecords![id];
 }
