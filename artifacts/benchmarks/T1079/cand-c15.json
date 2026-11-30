@@ -1,0 +1,274 @@
+{
+  "label": "cand-c15",
+  "source": "/private/tmp/claude-501/-Users-ihaelam-project--gusta-worktrees-haeram-soccer-7b6c81df-start-mn30-dff58c5b/02b39a60-8ef6-4124-b737-578763e9f9ad/scratchpad/bench/cand-c15.bin",
+  "at": "2026-11-30T15:44:55.013Z",
+  "runs": 3,
+  "limits": {
+    "exportMib": 256,
+    "databaseMib": 1024
+  },
+  "environment": {
+    "node": "v26.8.1",
+    "platform": "darwin",
+    "cpu": "Apple M1 Max",
+    "cores": 10,
+    "loadavg": [
+      8.07958984375,
+      11.8369140625,
+      17.97216796875
+    ],
+    "commit": "b897ea3fc5b6bdc7f3bca4b0dc69d5f2aa5b70a6"
+  },
+  "summary": {
+    "firstSaveMs": 380.28987500000005,
+    "firstSaveRows": 33203,
+    "save7Ms": 274.92841699999985,
+    "save7Rows": 8311,
+    "save7PeopleInMemory": 10658,
+    "save14Ms": 125.61675000000014,
+    "save14Rows": 41,
+    "save63Ms": 115.63349999999991,
+    "save63Rows": 24,
+    "save70Ms": 129.36937500000204,
+    "save70Rows": 52,
+    "openMs": 1188.5980830000008,
+    "completeJsonMb": 55.25503730773926,
+    "memoryJsonMb": 44.91475200653076,
+    "peopleStart": 13507,
+    "peopleInMemoryAfterOpen": 10659,
+    "peopleComplete": 13508,
+    "databaseMb": 67.1484375,
+    "exportMb": 9.215476036071777,
+    "exportMs": 956.9422910000003
+  },
+  "results": [
+    {
+      "firstSave": {
+        "ms": 380.28987500000005,
+        "cpuMs": 355.84000000000003,
+        "rowsPut": 33203,
+        "rowsDeleted": 0
+      },
+      "saves": [
+        {
+          "saveMs": 274.92841699999985,
+          "saveCpuMs": 246.98800000000006,
+          "rowsPut": 8311,
+          "rowsDeleted": 0,
+          "daysMs": 720.5062500000001,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 0,
+          "ownMatches": 0,
+          "peopleInMemory": 10658,
+          "players": 98
+        },
+        {
+          "saveMs": 125.61675000000014,
+          "saveCpuMs": 120.85900000000038,
+          "rowsPut": 41,
+          "rowsDeleted": 0,
+          "daysMs": 1327.3297499999999,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 1,
+          "ownMatches": 1,
+          "peopleInMemory": 10658,
+          "players": 98
+        },
+        {
+          "saveMs": 113.42416600000024,
+          "saveCpuMs": 109.9640000000004,
+          "rowsPut": 24,
+          "rowsDeleted": 0,
+          "daysMs": 313.59691599999996,
+          "daysPlayed": 49,
+          "year": 1995,
+          "round": 1,
+          "ownMatches": 1,
+          "peopleInMemory": 10659,
+          "players": 100
+        },
+        {
+          "saveMs": 147.17891700000018,
+          "saveCpuMs": 127.48100000000068,
+          "rowsPut": 52,
+          "rowsDeleted": 1,
+          "daysMs": 556.1667500000003,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 2,
+          "ownMatches": 2,
+          "peopleInMemory": 10659,
+          "players": 100
+        }
+      ],
+      "openMs": 1181.9958340000003,
+      "openCpuMs": 1141.8409999999994,
+      "heapAfterOpenMb": 864.5280609130859,
+      "rssAfterOpenMb": 1136.84375,
+      "completeJsonMb": 55.25503730773926,
+      "memoryJsonMb": 44.91475200653076,
+      "peopleStart": 13507,
+      "peopleInMemoryAfterOpen": 10659,
+      "peopleComplete": 13508,
+      "playersStart": 98,
+      "databaseMb": 67.1484375,
+      "exportMb": 9.215476036071777,
+      "exportMs": 956.9422910000003,
+      "exportOverLimit": false
+    },
+    {
+      "firstSave": {
+        "ms": 383.5605830000004,
+        "cpuMs": 350.92199999999957,
+        "rowsPut": 33203,
+        "rowsDeleted": 0
+      },
+      "saves": [
+        {
+          "saveMs": 284.6304170000003,
+          "saveCpuMs": 258.85200000000077,
+          "rowsPut": 8311,
+          "rowsDeleted": 0,
+          "daysMs": 631.7767499999991,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 0,
+          "ownMatches": 0,
+          "peopleInMemory": 10658,
+          "players": 98
+        },
+        {
+          "saveMs": 119.2413749999996,
+          "saveCpuMs": 114.09699999999975,
+          "rowsPut": 41,
+          "rowsDeleted": 0,
+          "daysMs": 1253.5745829999996,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 1,
+          "ownMatches": 1,
+          "peopleInMemory": 10658,
+          "players": 98
+        },
+        {
+          "saveMs": 121.36858299999949,
+          "saveCpuMs": 113.79899999999907,
+          "rowsPut": 24,
+          "rowsDeleted": 0,
+          "daysMs": 330.87037600000076,
+          "daysPlayed": 49,
+          "year": 1995,
+          "round": 1,
+          "ownMatches": 1,
+          "peopleInMemory": 10659,
+          "players": 100
+        },
+        {
+          "saveMs": 128.67799999999988,
+          "saveCpuMs": 118.79399999999987,
+          "rowsPut": 52,
+          "rowsDeleted": 1,
+          "daysMs": 525.1552499999998,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 2,
+          "ownMatches": 2,
+          "peopleInMemory": 10659,
+          "players": 100
+        }
+      ],
+      "openMs": 1188.5980830000008,
+      "openCpuMs": 1123.717999999999,
+      "heapAfterOpenMb": 854.2175445556641,
+      "rssAfterOpenMb": 1597.984375,
+      "completeJsonMb": 55.25503730773926,
+      "memoryJsonMb": 44.91475200653076,
+      "peopleStart": 13507,
+      "peopleInMemoryAfterOpen": 10659,
+      "peopleComplete": 13508,
+      "playersStart": 98,
+      "databaseMb": 67.1484375,
+      "exportMb": 9.215476036071777,
+      "exportMs": 946.4060839999984,
+      "exportOverLimit": false
+    },
+    {
+      "firstSave": {
+        "ms": 353.17741699999897,
+        "cpuMs": 326.02599999999984,
+        "rowsPut": 33203,
+        "rowsDeleted": 0
+      },
+      "saves": [
+        {
+          "saveMs": 263.33816600000137,
+          "saveCpuMs": 239.7470000000012,
+          "rowsPut": 8311,
+          "rowsDeleted": 0,
+          "daysMs": 671.8722499999985,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 0,
+          "ownMatches": 0,
+          "peopleInMemory": 10658,
+          "players": 98
+        },
+        {
+          "saveMs": 160.46637499999997,
+          "saveCpuMs": 121.42699999999968,
+          "rowsPut": 41,
+          "rowsDeleted": 0,
+          "daysMs": 1199.953999999998,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 1,
+          "ownMatches": 1,
+          "peopleInMemory": 10658,
+          "players": 98
+        },
+        {
+          "saveMs": 115.63349999999991,
+          "saveCpuMs": 109.38200000000143,
+          "rowsPut": 24,
+          "rowsDeleted": 0,
+          "daysMs": 321.05466700000034,
+          "daysPlayed": 49,
+          "year": 1995,
+          "round": 1,
+          "ownMatches": 1,
+          "peopleInMemory": 10659,
+          "players": 100
+        },
+        {
+          "saveMs": 129.36937500000204,
+          "saveCpuMs": 122.39199999999983,
+          "rowsPut": 52,
+          "rowsDeleted": 1,
+          "daysMs": 582.2098750000005,
+          "daysPlayed": 7,
+          "year": 1995,
+          "round": 2,
+          "ownMatches": 2,
+          "peopleInMemory": 10659,
+          "players": 100
+        }
+      ],
+      "openMs": 1234.1426250000004,
+      "openCpuMs": 1152.7469999999994,
+      "heapAfterOpenMb": 836.5891342163086,
+      "rssAfterOpenMb": 1661.921875,
+      "completeJsonMb": 55.25503730773926,
+      "memoryJsonMb": 44.91475200653076,
+      "peopleStart": 13507,
+      "peopleInMemoryAfterOpen": 10659,
+      "peopleComplete": 13508,
+      "playersStart": 98,
+      "databaseMb": 67.1484375,
+      "exportMb": 9.215476036071777,
+      "exportMs": 976.4599170000001,
+      "exportOverLimit": false
+    }
+  ]
+}

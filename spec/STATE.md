@@ -65,7 +65,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1079 | Delete people who leave football without the historic mark | ARCH HIST SAVE STAFF | T1092 T1093 | todo |
 | T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
@@ -85,7 +84,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- gusta-implement-task T1079
+- gusta-implement-task T1086 T1088
 - gusta-implement-task T1087 T1109 T1110
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
