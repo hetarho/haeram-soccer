@@ -199,6 +199,19 @@ describe('worker command protocol', () => {
     expect(r.view).toBeUndefined();
     expect(started.view?.world.fixtures.length).toBeLessThan(h.world!.fixtures.length);
   });
+  it('posts no progress before a one-day step and still posts one in a 15-day step', async () => {
+    const posted: unknown[] = [];
+    const { host: h } = await startedHost(undefined, {}, new Host((p) => posted.push(p)));
+    await h.handle(req('one', 0, { type: 'command', command: { type: 'advance-days', days: 1 } }));
+    expect(posted).toHaveLength(0);
+    await h.handle(
+      req('fifteen', h.world!.revision, {
+        type: 'command',
+        command: { type: 'advance-days', days: 15 },
+      }),
+    );
+    expect(posted.length).toBeGreaterThanOrEqual(1);
+  });
   it('ends a multi-day step on the day news arrives or our match is played', async () => {
     const { host: h } = await startedHost();
     const before = h.world!.inbox?.length || 0;
