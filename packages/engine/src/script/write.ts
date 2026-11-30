@@ -64,6 +64,13 @@ export const NATURAL = {
   shotDepth: 10,
   reversal: 1,
   backDelay: 0,
+  /**
+   * A blocked shot (T1082): the stretch of its path toward goal, in metres from the shooter, it is
+   * blocked on, and how much farther than the nearest man from it a defender may stand and still
+   * be preferred for a touch he has left this minute. Measured on the 40 own matches: a block
+   * 4.5–8 m out let the staged blocker reach it most often.
+   */
+  block: { near: 4.5, far: 8, tie: 2 },
 };
 const R = (name: (typeof EVENT_RESULTS)[number]) => EVENT_RESULTS.indexOf(name);
 const KIND = (code: number) => EVENT_KINDS[code]!;
@@ -85,6 +92,15 @@ interface Pending {
   outcome: BeatOutcome;
   minute: number;
 }
+
+/** The point of segment a–b nearest p. */
+const onSegment = (a: Vec, b: Vec, p: Vec): Vec => {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  const l2 = dx * dx + dy * dy;
+  const t = l2 === 0 ? 0 : Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2));
+  return [a[0] + dx * t, a[1] + dy * t];
+};
 
 const phaseOf = (side: TeamId, ball: Vec): Phase => {
   const x = toAttack(side, ball)[0];
@@ -341,13 +357,23 @@ function writeFitted(settled: Settled, seed: string): Script {
     tactic: s.tactic,
     roles: Array.from({ length: 11 }, (_, slot) => s.lines.find((l) => l.slot === slot)!.role),
   })) as unknown as Parameters<typeof nominalSpot>[0]['sides'];
-  const spotOf = (index: number, at: Vec = ball, team: TeamId = side): Vec => {
+  /** `team`'s man `index` in his shape for a ball at `at` held by `holding` (his own side). */
+  const spotOf = (
+    index: number,
+    at: Vec = ball,
+    team: TeamId = side,
+    holding: TeamId = team,
+  ): Vec => {
     const line = settled.sides[team].lines[index]!;
     const slot =
       settled.stints.find(
         (s) => s[0] === team && s[1] === index && s[3]! <= minute && s[4]! > minute,
       )?.[2] ?? line.slot;
-    return nominalSpot({ sides: roles, ball: at, team, phase: phaseOf(team, at) }, team, slot);
+    return nominalSpot(
+      { sides: roles, ball: at, team: holding, phase: phaseOf(holding, at) },
+      team,
+      slot,
+    );
   };
   const nearestBy = (team: TeamId, at: Vec, exclude: number[] = [], keeper = false): number => {
     let best = -1;
@@ -365,6 +391,37 @@ function writeFitted(settled: Settled, seed: string): Script {
       if (best < 0 || rank(index) < rank(best)) best = index;
     }
     return best;
+  };
+  /**
+   * The man who blocks a shot from `from` and where (T1082): the defender whose out-of-possession
+   * place for this ball lies nearest the stretch of the shot's path toward goal it is blocked on
+   * (`NATURAL.block`), and the point of that stretch nearest him, where the ball stops. A man with a
+   * touch left this minute is preferred only among those standing within `NATURAL.block.tie` of
+   * the nearest; the record names no blocker, so this is the script's choice (→MATCH-38).
+   */
+  const blockerOf = (from: Vec): { index: number; at: Vec } => {
+    const team = other(side);
+    const goal = goalAim(side, 0);
+    const length = Math.max(dist(from, goal), 1e-6);
+    const near = Math.min(NATURAL.block.near / length, 0.9);
+    const far = Math.max(near, Math.min(0.9, NATURAL.block.far / length));
+    const a: Vec = [from[0] + (goal[0] - from[0]) * near, from[1] + (goal[1] - from[1]) * near];
+    const b: Vec = [from[0] + (goal[0] - from[0]) * far, from[1] + (goal[1] - from[1]) * far];
+    const candidates: { index: number; away: number; at: Vec }[] = [];
+    for (const [index, p] of settled.sides[team].lines.entries()) {
+      if (!present(settled, team, index, minute) || awaitingEntry(team, index) || p.slot === 0)
+        continue;
+      const place = spotOf(index, from, team, side);
+      const at = onSegment(a, b, place);
+      candidates.push({ index, away: Math.round(dist(place, at) * 100), at });
+    }
+    const nearest = Math.min(...candidates.map((c) => c.away));
+    const tie = Math.round(NATURAL.block.tie * 100);
+    const rank = (c: { index: number; away: number; at: Vec }) =>
+      (c.away <= nearest + tie && turnsRemaining[minute]![team]![c.index]! > 0 ? 0 : 1e9) + c.away;
+    let best = candidates[0]!;
+    for (const c of candidates) if (rank(c) < rank(best)) best = c;
+    return { index: best.index, at: best.at };
   };
   const keeperOf = (team: TeamId) => {
     const departing = settled.stints.find(
@@ -910,17 +967,17 @@ function writeFitted(settled: Settled, seed: string): Script {
     const keeper = s[SH.keeper]!;
     const shooter = s[SH.shooter]!;
     const from = ball;
+    const block = out === 'block' ? blockerOf(from) : undefined;
     const to =
       out === 'save'
         ? keeperHold(other(side))
-        : out === 'block'
-          ? from
+        : block
+          ? block.at
           : goalAim(
               side,
               out === 'miss' ? (toAttack(side, from)[1] < PITCH.width / 2 ? -5 : 5) : 0,
             );
-    const opponent =
-      out === 'save' ? keeper : out === 'block' ? nearestBy(other(side), from) : undefined;
+    const opponent = out === 'save' ? keeper : block?.index;
     const outcome: BeatOutcome =
       out === 'goal' ? 'goal' : out === 'save' ? 'saved' : out === 'block' ? 'blocked' : 'wide';
     push({

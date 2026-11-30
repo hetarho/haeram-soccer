@@ -340,3 +340,93 @@ forth; possessions a team 81.7 → 81.5, possessions ending in a shot 13.5% → 
 failing in the 40 matches 250 → 244 (motion.restarts 23 → 17, events.contest 40 → 34,
 offside.consistency 29 → 33). What still runs slow is staged play running longer than the clock
 (`fit.clockRatio` 0.843 → 0.865), which the writer's order cannot change.
+
+## T1082: a shot's blocker from where players stand (261130)
+
+The writer change that answers the blocked-shot row above (`events.contest`,
+`events.stretchRate`), on the same 40 own matches and host as T1081 (Xeon Silver 4214, 12 cores,
+Node v24.22.1), worktree `st30` from `4481f1fd` (its engine equals T1081's kept change, so
+`stage-t1081-final/` is the baseline). Explore timebox 2 h, started 04:10 UTC; rounds done by
+04:37, the final `model-verdict.ts` read 04:38–04:42.
+
+`t1082-blocks.ts` stages the 40 matches (ten parallel `--only` parts, about 3 minutes a round) and
+reads every block: the scripted blocker's distance from the block point in the block's frame
+(`limits.contest` 1.6 m), the lunge, and the clock rate of every fixed-moment stretch holding a
+shot (all, long ones of 10+ staged seconds, staged time outside 0.8–1.25 and the staged-time
+weighted mean |ln rate|); `T1082_BLOCK=near,far,tie` screens `NATURAL.block` without a code edit.
+Round outputs are `blocks-t1082-<round>/`.
+
+**What the baseline did.** `playShot` named the blocker with `nearestBy`: a 300 m penalty
+(`restartPull`) for a man with no touch left this minute, then distance from his place to the
+shooter — a place read as if the defending side had the ball (`spotOf` passes the defending side
+as the side in possession, so its build-up shape). And the block beat's `to` was the shot's own
+`from`, so the staging aimed the shot at the shooter's nominal spot: the block point lay at his
+feet, not on the way to goal. A read of every baseline block at the start of its beat: the scripted
+blocker was the defender standing nearest the shooter in 161 of 393, at a median 4.38 m (p90
+18.35 m) against 2.45 m (p90 4.65 m) for the nearest; 129 of the 181 blocks beyond 1.6 m had a
+nearer man; corner shots were beyond in 35 of 58, open play in 141 of 325.
+
+**Kept** (`write.ts`, `blockerOf`): the shot is blocked on the stretch of its path toward goal
+4.5–8 m from the shooter (`NATURAL.block`, nearer for a shot from closer in, at most 90% of the way);
+the blocker is the outfield defender whose out-of-possession place for this ball (`spotOf` with the
+shooter's side holding it) lies nearest that stretch, a man with a touch left this minute being
+preferred only within 2 m of the nearest; the beat's `to` is the point of the stretch nearest him,
+where the ball stops and he plays on (the next beat is his, from `to`, as before).
+
+**Rounds** (block distances in m; shot stretches: share outside the band, of all / of long ones, and
+the weighted |ln rate|; invention a match):
+
+| round | change | beyond 1.6 m of 393 | lunge | p50 / p90 / max | ≤0.5 / ≤1.6 / ≤3 / ≤5 / ≤8 / ≤12 / ≤20 / more | shot stretches outside, all / long | \|ln rate\| | links / metres / heavy / restarts |
+|---|---|---|---|---|---|---|---|---|
+| base | – | 181 | 233 | 1.45 / 4.20 / 20.7 | 57 / 155 / 115 / 37 / 17 / 7 / 4 / 1 | 56.3% / 38.0% | 0.189 | 419.6 / 4,009 / 19.9 / 14.15 |
+| r1 | out-of-possession place nearest the path 1.5–8 m, tie 2; `to` unchanged | 191 | 236 | 1.52 / 4.20 / 15.6 | | 56.2% / 38.8% | 0.190 | 420.0 / 4,002 / 20.2 / 13.95 |
+| r2 | out-of-possession place nearest the shooter, tie 2 | 186 | 234 | 1.48 / 4.61 / 29.7 | | 55.6% / 39.0% | 0.187 | 421.3 / 3,998 / 20.3 / 14.03 |
+| r2b | r2, tie 0 (nearest only) | 186 | 234 | 1.48 / 4.46 / 29.7 | | 55.6% / 39.1% | 0.188 | 421.3 / 3,997 / 20.4 / 14.03 |
+| r3 | r1 + `to` on the path where the blocker meets it | 141 | 189 | 1.03 / 3.83 / 17.4 | 134 / 118 / 82 / 33 / 12 / 9 / 5 / 0 | 55.6% / 38.6% | 0.182 | 422.2 / 4,031 / 19.9 / 14.08 |
+| r3b | r3, tie 0 | 138 | 188 | 1.02 / 3.83 / 17.4 | | 55.7% / 38.7% | 0.182 | 422.2 / 4,031 / 19.9 / 14.13 |
+| r4 | r3, 1.5–12 m | 147 | 190 | 1.13 / 3.82 / 17.4 | | 55.9% / 38.1% | 0.182 | 422.0 / 4,036 / 19.9 / 14.08 |
+| r5 | r3, 1.5–5 m | 156 | 200 | 1.21 / 4.36 / 25.3 | | 55.4% / 39.1% | 0.191 | 421.8 / 4,021 / 19.7 / 14.15 |
+| r6 | r3, tie 4 | 143 | 188 | 1.09 / 3.83 / 17.4 | | 55.4% / 38.4% | 0.183 | 422.2 / 4,031 / 19.8 / 14.05 |
+| r7 | r3, 3–8 m | 122 | 164 | 0.65 / 3.57 / 17.4 | | 54.7% / 37.3% | 0.184 | 421.1 / 4,033 / 19.8 / 14.23 |
+| r9 | r3, 3–10 m | 118 | 171 | 0.71 / 3.64 / 17.4 | | 54.7% / 37.4% | 0.185 | 421.0 / 4,026 / 19.9 / 14.15 |
+| **r8 (kept)** | r3, **4.5–8 m** | **96** | 168 | **0.58 / 3.05 / 17.8** | 182 / 115 / 54 / 16 / 12 / 9 / 5 / 0 | 55.9% / 37.9% | 0.184 | 421.0 / 3,992 / 20.0 / 14.38 |
+| r11 | r3, 4.5–10 m | 99 | 174 | 0.57 / 3.04 / 17.8 | | 56.1% / 38.5% | 0.186 | 420.4 / 3,983 / 19.9 / 14.35 |
+| r10 | r3, 6–8 m | 107 | 190 | 0.59 / 3.21 / 17.4 | | 54.2% / 37.9% | 0.182 | 420.6 / 3,956 / 20.7 / 14.53 |
+
+The place estimate alone (r1, r2) does not move the blocks: the nominal shape is not where the
+staging stands its men (marking, the presser, set-piece scenes), and changing the man ripples
+through every touch after him. What moves them is blocking the shot on its way to goal: the
+staging can then meet it anywhere from 1.5 m to 90% of the way to `to`, and a stretch starting
+4.5 m out leaves the blocker that room. Rounds of 4.5–6 m start sit on a plateau (96–107);
+the turn-left tie hardly matters (r3/r3b/r6), so it stays at 2 m as the task allows.
+
+**Final read** (`model-verdict.ts stage --set all`, ten `--only` parts, `sum`;
+`stage-t1082-final/` against `stage-t1081-final/`):
+
+| read | T840 `final.json` | baseline | T1082 |
+|---|---|---|---|
+| blocks beyond 1.6 m (of the blocks) | 187 of 406 | 182 of 393 | **96** of 393 |
+| blocks needing the lunge | – | 233 | 168 |
+| saves beyond 1.6 m | 43 of 224 | 43 of 233 | 43 of 233 |
+| events.contest failing matches / mean | 32 / 0.917 | 34 / 0.919 | **19 / 0.949** |
+| events.stretchRate failing / mean | 40 / 0.209 | 40 / 0.313 | 40 / 0.301 |
+| failing picture limits in 40 matches | – | 244 | 233 |
+| long stretches outside 0.8–1.25 (`t1081-clock.mjs`) / their staged time | – | 41.7% / 27.0% | 41.9% / 27.6% |
+| most beats within two match minutes | – | 42 | 33 |
+| exactness (`fit.exact`, `performed`, `recast`, `validateScript`), failed scripts | – | 0, 0 | 0, 0 |
+| links / metres / heavy touches / restarts without a delivery, a match | – | 419.6 / 4,009 / 19.85 / 14.15 | 421.0 / 3,992 / 19.98 / 14.38 |
+| mean shot distance / from 30 m+ (scripts) | – | 18.59 m / 1.7% | 18.58 m / 1.7% |
+
+Shot-scene clock rates do not get worse: of the stretches holding a shot 56.3% → 55.9% lie outside
+the band (long ones 38.0% → 37.9%), staged time outside 23% → 23%, weighted |ln rate| 0.189 →
+0.184. The whole match's long stretches read 41.7% → 41.9% outside (+0.2 pp, one
+read each; their staged time 27.0% → 27.6%), and the worst two-minute burst 42 → 33 beats. What stays beyond 1.6 m: corner and set-piece shots, whose
+staged men stand in the set-piece scene rather than the shape, and men the shape puts near the path
+but the staging has marking elsewhere (26 blocks still 5–18 m out); the staging, which may
+not swap the man (MATCH-39), would need the writer to read its scene positions to close them.
+
+Ten prototype details (`write.test.ts`): every blocked open-play shot's `to` lies 4.5–8 m toward
+goal (nearer from closer in) and the blocker plays the next beat from it; s02's 89' then holds 37
+recorded rows (27 before, other details' last minutes fewer: 230 → 226 over the ten), which the
+minute-share test now reads against the minute's 1 + added minutes of play, a half's last minute
+holding its added time.

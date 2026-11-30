@@ -1,0 +1,59 @@
+{
+ "matches": 40,
+ "failed": 0,
+ "blocks": 393,
+ "beyond": 138,
+ "lunge": 188,
+ "p50": 1.02,
+ "p90": 3.83,
+ "max": 17.44,
+ "hist": [
+  {
+   "upTo": 0.5,
+   "n": 135
+  },
+  {
+   "upTo": 1.6,
+   "n": 120
+  },
+  {
+   "upTo": 3,
+   "n": 79
+  },
+  {
+   "upTo": 5,
+   "n": 33
+  },
+  {
+   "upTo": 8,
+   "n": 12
+  },
+  {
+   "upTo": 12,
+   "n": 9
+  },
+  {
+   "upTo": 20,
+   "n": 5
+  },
+  {
+   "upTo": "more",
+   "n": 0
+  }
+ ],
+ "shotStretches": {
+  "n": 1667,
+  "outside": 928,
+  "long": 858,
+  "longOutside": 332,
+  "median": 0.814,
+  "outsideTime": 0.23,
+  "logError": 0.182
+ },
+ "invention": {
+  "links": 422.15,
+  "linkMetres": 4030.78,
+  "miscontrols": 19.85,
+  "connectiveRestarts": 14.13
+ }
+}

@@ -191,12 +191,41 @@ describe('script fitted order of play (T822)', () => {
   it('every minute holds its share of the recorded rows', () => {
     // s09 piled 4.5 times a minute's share into one minute while both sides, each with a touch
     // fixed to it, gave the ball away in turn (T1081).
-    for (const [id, , script] of ten) {
+    // A half's last minute also holds its added time, so its share is 1 + the added minutes (s02's
+    // 89' held 37 rows for three minutes of play once T1082 moved the blocks, 27 before).
+    for (const [id, settled, script] of ten) {
       const per = rowsByMinute(script);
-      const mean = per.reduce((s, n) => s + n, 0) / 90;
+      const mean = per.reduce((s, n) => s + n, 0) / (90 + settled.added[0]! + settled.added[1]!);
+      const span = (m: number) =>
+        1 + (m === 44 ? settled.added[0]! : m === 89 ? settled.added[1]! : 0);
       expect(Math.min(...per), id).toBeGreaterThan(0);
-      expect(Math.max(...per), id).toBeLessThan(mean * 3);
+      for (const [m, n] of per.entries()) expect(n, `${id} ${m}'`).toBeLessThan(mean * 3 * span(m));
     }
+  });
+
+  it('a shot is blocked in front of the shooter, and the blocker plays on from there', () => {
+    // T1082: the record names no blocker; the script blocks the shot 4.5–8 m out on its way to
+    // goal (nearer for a shot from closer in), and the blocker takes the ball there.
+    let blocks = 0;
+    for (const [id, , script] of ten)
+      script.beats.forEach((b, i) => {
+        if (b.outcome !== 'blocked' || b.corner) return;
+        blocks++;
+        const goal: [number, number] = [b.side === 0 ? 105 : 0, 34];
+        const length = Math.hypot(goal[0] - b.from[0], goal[1] - b.from[1]);
+        const out = Math.hypot(b.to[0] - b.from[0], b.to[1] - b.from[1]);
+        const toGoal = Math.hypot(goal[0] - b.to[0], goal[1] - b.to[1]);
+        expect(out, `${id} beat ${i}`).toBeGreaterThanOrEqual(Math.min(4.5, 0.9 * length) - 0.01);
+        expect(out, `${id} beat ${i}`).toBeLessThanOrEqual(8.01);
+        expect(toGoal, `${id} beat ${i}`).toBeLessThan(length);
+        const next = script.beats[i + 1]!;
+        expect([next.actor, next.side, next.from], `${id} beat ${i}`).toEqual([
+          b.opponent,
+          b.side === 0 ? 1 : 0,
+          b.to,
+        ]);
+      });
+    expect(blocks).toBeGreaterThan(20);
   });
 
   it('both sides spend their possession-ending rows at one pace, so neither runs out', () => {
