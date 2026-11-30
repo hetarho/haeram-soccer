@@ -29,7 +29,7 @@ function playback(id: string): MatchPlayback {
  * These cases pin the clock's rules a day at a time; computing ahead of the shown date has its own
  * suite (progression.runahead.test.ts).
  */
-const ONE_DAY_AT_A_TIME = { x1: 0, x2: 0, x5: 0, x10: 0 };
+const ONE_DAY_AT_A_TIME = { x1: 0, x2: 0, x5: 0, x10: 0, max: 0 };
 function setup(current?: MatchPlayback, world = w) {
   gameStore.publish({
     ...initialClientState,
@@ -691,6 +691,24 @@ describe('background play (WEB-64)', () => {
     controller.pause();
     const stored = JSON.parse(storage.getItem('haeram-soccor:clock')!);
     expect(stored[w.id].running).toBe(false);
+    vi.unstubAllGlobals();
+  });
+
+  it('restores a clock stored at MAX and owes its away time at 10 ms a day', async () => {
+    const storage = memory();
+    vi.stubGlobal('localStorage', storage);
+    storage.setItem(
+      'haeram-soccor:clock',
+      JSON.stringify({ [w.id]: { running: true, pace: 'max', at: Date.now() - 1000 } }),
+    );
+    const s = setup(undefined, quiet);
+    controller = s.controller;
+    const day = calendarHost(s);
+    controller.resumeAway();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(controller.store.getState()).toMatchObject({ running: true, pace: 'max' });
+    expect(day()).toBe(100);
+    controller.pause();
     vi.unstubAllGlobals();
   });
 });

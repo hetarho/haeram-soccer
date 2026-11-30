@@ -3826,6 +3826,7 @@
     "copy.ProgressControls.ed4b871fd5": "0.5秒で一日",
     "copy.ProgressControls.ac638f71f3": "0.2秒で一日",
     "copy.ProgressControls.cc7550306a": "0.1秒に1日",
+    "copy.ProgressControls.e158aeea46": "日数の計算が追いつく限り速く、最大で0.01秒に1日",
     "copy.ProgressControls.f7cd8bd5b1": "シーズン情報",
     "copy.ProgressControls.ada5a7be8d": "手動進行",
     "copy.ProgressControls.dde292aa5d": "次のイベント{p0}",

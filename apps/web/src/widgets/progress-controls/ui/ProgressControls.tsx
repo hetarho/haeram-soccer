@@ -34,6 +34,7 @@ const PACES: [Pace, string, string][] = [
   ['x2', '2×', sourceMessage('copy.ProgressControls.ed4b871fd5')],
   ['x5', '5×', sourceMessage('copy.ProgressControls.ac638f71f3')],
   ['x10', '10×', sourceMessage('copy.ProgressControls.cc7550306a')],
+  ['max', 'MAX', sourceMessage('copy.ProgressControls.e158aeea46')],
 ];
 
 /**
