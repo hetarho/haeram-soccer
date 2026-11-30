@@ -64,7 +64,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1077 | Save automatic progression every 120 s | SAVE | - | todo |
-| T1080 | Stage a corner when the defending side has no keeper on record | MATCH WEB | - | todo |
 | T1081 | Spread due touches so a minute never bursts | MATCH WEB ARCH | T1080 | todo |
 | T1082 | Choose a shot's blocker from where players stand | MATCH | T1081 | todo |
 | T1083 | Re-measure where outside-the-box shots are struck | MATCH | T1082 | todo |
@@ -90,7 +89,7 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 
 ## next
-- gusta-implement-task T1080
+- gusta-implement-task T1081
 - gusta-implement-task T1077 T1078
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
