@@ -84,6 +84,7 @@
 | T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
 | T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
 | T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
+| T1104 | Fix phase 2 gate failure | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -103,3 +104,4 @@
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
 - gusta-implement-task T1098
 - sl30 (261130, owner request): the start address's slot screen opens no game database (WEB r235 WEB-62); `gusta-implement-task T1102` then T1103. Making open-game itself faster is a separate perf follow-up.
+- gusta-implement-task T1104
