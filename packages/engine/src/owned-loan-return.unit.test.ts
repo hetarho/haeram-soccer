@@ -121,10 +121,11 @@ function facts(w: World, eventAt: number) {
   const copy = structuredClone(w);
   // New notification only; retain every earlier event and every other world field.
   copy.events.splice(eventAt);
-  // The capture predates loyalty, including player snapshots held in pending bids.
-  // Keep every earlier fact and compatible release-independent field in this comparison.
+  // The capture predates loyalty, including player snapshots held in pending bids, and the
+  // historic mark (→HIST-25). Keep every earlier fact and compatible release-independent field.
   return JSON.parse(
     JSON.stringify({ ...copy, engine: undefined }, (key, value) => {
+      if (key === 'historic') return undefined;
       if (key !== 'personality' || !value || typeof value !== 'object') return value;
       const { loyalty: _loyalty, ...earlier } = value;
       void _loyalty;
