@@ -3,6 +3,8 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { gzipSync } from 'node:zlib';
+/** The takeover season of benchmark.ts's century checkpoint: CAREER_YEAR 1950 plus 100 seasons. */
+const CENTURY_SEASON = 2050;
 const origin = process.env.BENCHMARK_ORIGIN || 'http://127.0.0.1:4180';
 /** ARCH-28: the initial entry's JavaScript and CSS, compressed. */
 const ENTRY_GZIP_LIMIT = 250 * 1024;
@@ -212,32 +214,73 @@ try {
     });
     return { context, page, resources };
   }
+  /**
+   * A career's start as the player takes it (→WEB-2/15, tests/e2e/start.ts): the 석유 재벌 tier, no
+   * trait, the 1930s takeover on the reference seed, then the first club the list opens on that
+   * the fortune pays for, taken over with the standard defaults. `worldGenerationMs` is ARCH-28's
+   * world generation after a valid start (세계 생성 → to the club list); `takeoverCommandMs` is
+   * 인수 확정 to the first checkpoint saved.
+   */
   async function create(page) {
     const start = performance.now();
     await page.goto(origin);
-    await page.getByText('고급 설정', { exact: true }).click();
-    await page.getByLabel('세계 생성 시드').fill(reference.seed);
-    await expect(page.getByRole('button', { name: '클럽 창단' })).toBeEnabled();
+    const flow = page.getByTestId('start-flow');
+    // The engine worker starts its database pool behind the throttled cold load.
+    await expect(flow).toBeVisible({ timeout: 60000 });
+    await flow
+      .getByTestId('start-tiers')
+      .getByRole('button', { name: '석유 재벌', exact: false })
+      .click();
+    await flow.getByRole('button', { name: '다음 →', exact: true }).click();
+    await expect(flow.getByTestId('start-traits')).toBeVisible();
+    await flow.getByRole('button', { name: '다음 →', exact: true }).click();
+    await flow
+      .getByTestId('start-decades')
+      .getByRole('button', { name: '1930년대', exact: false })
+      .click();
+    await flow.getByText('고급 설정', { exact: true }).click();
+    await flow.getByLabel('세계 생성 시드').fill(reference.seed);
+    const generate = flow.getByRole('button', { name: '세계 생성 →', exact: true });
+    await expect(generate).toBeEnabled();
+    const generation = performance.now();
+    await generate.click();
+    const listing = flow.getByTestId('club-listing');
+    await expect(listing).toBeVisible({ timeout: 60000 });
+    const worldGenerationMs = Math.round(performance.now() - generation);
+    const row = listing.locator('button[data-affordable="true"]').first();
+    const name = (await row.locator('b').first().textContent()).trim();
+    await row.click();
+    const sheet = page.getByRole('dialog', { name, exact: true });
+    await expect(sheet.getByTestId('club-sheet')).toBeVisible();
+    await sheet.getByRole('button', { name: '인수 검토 →', exact: true }).click();
+    const confirm = page.getByRole('dialog', { name: `${name} 인수`, exact: true });
+    await expect(confirm.getByTestId('takeover-confirm')).toBeVisible();
     const command = performance.now();
-    await page.getByRole('button', { name: '클럽 창단' }).click();
+    await confirm.getByRole('button', { name: '인수 확정', exact: true }).click();
+    await expect(page.getByTestId('club-hub')).toBeVisible({ timeout: 60000 });
     await expect(page.getByTestId('save-status')).toContainText('저장 완료');
     return {
-      coldLoadAndFoundMs: Math.round(performance.now() - start),
-      foundingCommandMs: Math.round(performance.now() - command),
+      club: name,
+      coldLoadAndStartMs: Math.round(performance.now() - start),
+      worldGenerationMs,
+      takeoverCommandMs: Math.round(performance.now() - command),
     };
   }
   /**
-   * The founded club's next fixture in its home shirt, whose founding draft is striped (KIT-14):
-   * chosen through preparation's real match-kit selector, so the observed pitch paints a recorded
-   * patterned shirt rather than the plain pair automatic selection gives the reference fixture.
+   * The owned club's next fixture in its home shirt: chosen through the next-match report's real
+   * kit selector, so the observed pitch paints a recorded shirt (its pattern is whatever the
+   * bought club's generated design carries, read back from the match legend) rather than the
+   * pair automatic selection gives the reference fixture.
    */
   async function wearHomeShirt(page) {
     await page
       .getByTestId('club-hub')
-      .getByRole('button', { name: '전술·선발 준비', exact: true })
+      .getByRole('button', { name: '상세 리포트', exact: true })
       .click();
-    const dialog = page.getByRole('dialog', { name: '다음 경기 전술과 선발 준비' });
-    const kit = dialog.getByTestId('fixture-kit');
+    const dialog = page.getByRole('dialog', { name: '다음 경기 상세 리포트' });
+    const kit = dialog
+      .getByRole('region', { name: '유니폼', exact: true })
+      .getByTestId('fixture-kit');
     await kit.getByTestId('fixture-kit-summary').click();
     await kit.getByRole('radio', { name: '우리 홈 유니폼', exact: true }).click();
     await kit.getByRole('button', { name: '이 유니폼으로 정하기', exact: true }).click();
@@ -245,10 +288,10 @@ try {
     await expect(kit.getByTestId('fixture-kit-message')).toContainText('홈 유니폼으로 정했어요.', {
       timeout: 15000,
     });
-    await dialog.getByRole('button', { name: '준비 마치고 돌아가기', exact: true }).click();
+    await dialog.getByRole('button', { name: '확인하고 홈으로', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     const outcome = page.getByTestId('action-outcome');
-    await outcome.getByRole('button', { name: '확인', exact: true }).click();
+    await outcome.getByRole('button', { name: /^(확인|알림 닫기)$/ }).click();
     await expect(outcome).toHaveCount(0);
   }
   /** The two shirts the match legend names for the observed playback, from its recorded look. */
@@ -302,7 +345,8 @@ try {
         .toBe(true);
     }
     await watch.click();
-    await page.getByTestId('match-theatre').waitFor({ state: 'visible' });
+    // The worker stages the match ahead on the 4x-throttled page before the theatre shows.
+    await page.getByTestId('match-theatre').waitFor({ state: 'visible', timeout: 180000 });
   }
   const patterned = (kits) =>
     kits.length === 2 &&
@@ -337,7 +381,7 @@ try {
   // cannot decide the gate on its own. Sample all six primary destinations (→WEB-10).
   const desktopNav = desktop.page.getByRole('navigation', { name: '게임 메뉴', exact: true });
   for (let i = 0; i < 5; i++)
-    for (const name of ['1군', '유소년', '코치진', '시즌', '역사', '클럽 홈'])
+    for (const name of ['클럽하우스', '리그', '컵', '팀', '이적시장', '기록'])
       await desktopNav.getByRole('button', { name, exact: true }).click();
   await desktop.page.evaluate(
     () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
@@ -383,21 +427,25 @@ try {
     throw new Error('Century save file differs from the verified storage artifact');
   const restoreContext = await browser.newContext();
   const restored = await restoreContext.newPage();
-  await restored.goto(`${origin}/`);
   restored.on('pageerror', (error) => errors.push(error.message));
+  await restored.goto(`${origin}/`);
+  const importFile = restored.getByLabel('기록 파일 가져오기');
+  // The input stays disabled while the engine worker starts its database pool, and a file set on
+  // it then is dropped; the wait belongs to the start, not to loading the century career.
+  await expect(importFile).toBeEnabled({ timeout: 60000 });
   // Importing the century game's file opens it as the game in play (→SAVE-9, →SAVE-14), so this
   // measures validating and loading the century career itself.
   const t = performance.now();
-  await restored.getByLabel('기록 파일 가져오기').setInputFiles({
+  await importFile.setInputFiles({
     name: 'century.haeram-save',
     mimeType: 'application/octet-stream',
     buffer: file,
   });
-  // The century checkpoint is 100 seasons after the 1950 founding: the progress controls' calendar
-  // names its season (the date line reads 2050년 8월 1일 since the controls were compacted).
+  // The century checkpoint is 100 seasons after the 1950 takeover (benchmark.ts's CAREER_YEAR):
+  // the HUD's date names its season.
   await expect(restored.locator('[data-testid="calendar"][data-season]')).toHaveAttribute(
     'data-season',
-    '2050',
+    String(CENTURY_SEASON),
   );
   await expect(restored.getByTestId('save-status')).toContainText('저장 완료');
   const centuryLoadMs = performance.now() - t;
@@ -447,8 +495,8 @@ try {
   // ARCH-28's budgets other than the entry's, which `entry` reports against its own baseline.
   const budgetsPassed =
     centuryLoadMs <= 5000 &&
-    desktopInit.foundingCommandMs <= 5000 &&
-    mobileInit.foundingCommandMs <= 5000 &&
+    desktopInit.worldGenerationMs <= 5000 &&
+    mobileInit.worldGenerationMs <= 5000 &&
     pointerP95Ms < 100 &&
     mobilePointerP95Ms < 100 &&
     desktopFps >= 30 &&
@@ -528,7 +576,7 @@ try {
     // The release run's gate: every other budget, and no entry growth past `entry.beforeRelease`.
     releasePassed: budgetsPassed && !entry.regression,
     scope:
-      'Built Netlify-policy local CSP preview. Reference pages use CDP 4x page CPU slowdown and cold Fast 4G (9/1.5 Mbps,60ms); mobile uses DPR2. FPS counts actual pitch background paints during playback, after the founded club chose its striped home shirt for that fixture in preparation, so both pitches paint a recorded patterned shirt (observedKits names the worn shirts from the match legend). Pointer-to-second-frame measures presentation latency for post-founding navigation/replay controls. Entry JavaScript/CSS is budgeted; the conservative all-asset compressed inventory, including the lazy engine worker, is reported separately; page-target transfers may omit worker targets. No universal device-speed or live-provider validation claim.',
+      'Built Netlify-policy local CSP preview. Reference pages use CDP 4x page CPU slowdown and cold Fast 4G (9/1.5 Mbps,60ms); mobile uses DPR2. FPS counts actual pitch background paints during playback, after the taken-over club (석유 재벌, 1930s takeover) chose its home shirt for that fixture in the next-match report, so both pitches paint a recorded shirt (observedKits names the worn shirts from the match legend). Pointer-to-second-frame measures presentation latency for post-takeover navigation/replay controls. Entry JavaScript/CSS is budgeted; the conservative all-asset compressed inventory, including the lazy engine worker, is reported separately; page-target transfers may omit worker targets. No universal device-speed or live-provider validation claim.',
   };
   mkdirSync('artifacts/benchmarks', { recursive: true });
   writeFileSync(
@@ -556,7 +604,8 @@ try {
           buildGzipBytes,
           firstPlayPageTargetTransferBytes: report.firstPlayPageTargetTransferBytes,
           mobileFirstPlayPageTargetTransferBytes: report.mobileFirstPlayPageTargetTransferBytes,
-          foundingCommandMs: [desktopInit.foundingCommandMs, mobileInit.foundingCommandMs],
+          worldGenerationMs: [desktopInit.worldGenerationMs, mobileInit.worldGenerationMs],
+          takeoverCommandMs: [desktopInit.takeoverCommandMs, mobileInit.takeoverCommandMs],
           centuryLoadMs: report.centuryLoadMs,
           initializationLimitMs: report.initializationLimitMs,
           pointerToSecondFrameP95Ms: [
