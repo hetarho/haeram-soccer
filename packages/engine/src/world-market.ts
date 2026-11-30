@@ -1,6 +1,6 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 /** Whole-world recruitment reads: every club's players and the world's free agents (→WEB-43). */
-import { personOf } from './person-reads';
+import { personOf, personReader } from './person-reads';
 import type {
   Club,
   FreeAgent,
@@ -44,16 +44,32 @@ export const askingMultiplier = (w: World) =>
  * a club keeps the man it has just brought in to replace one it lost.
  */
 export const REFILL_SALE: { inForce: 'sold' | 'kept' } = { inForce: 'sold' };
-/** A club player nobody can sign: retired or gone, on loan there, or announced to retire. */
-export function unavailableAtClub(w: World, player: Player) {
+function unavailableFromPlayer(player: Player) {
   return (
     (REFILL_SALE.inForce === 'kept' && player.id.includes(':vacancy:')) ||
     player.status !== 'active' ||
     !!player.loanUntil ||
-    !!player.retiring ||
-    !!personOf(w, player.id)?.loan ||
-    !!personOf(w, player.id)?.retirement
+    !!player.retiring
   );
+}
+/** A club player nobody can sign: retired or gone, on loan there, or announced to retire. */
+export function unavailableAtClub(
+  w: World,
+  player: Player,
+  read?: ReturnType<typeof personReader>,
+) {
+  if (unavailableFromPlayer(player)) return true;
+  const person = read ? read(player.id) : personOf(w, player.id);
+  return !!person?.loan || !!person?.retirement;
+}
+
+export function clubAvailability(w: World, players: () => readonly Player[]) {
+  const read = personReader(w, () =>
+    players()
+      .filter((player) => !unavailableFromPlayer(player))
+      .map((player) => player.id),
+  );
+  return (player: Player) => !unavailableAtClub(w, player, read);
 }
 /**
  * What another club's player would cost us (→CLUB-25): his club asks his value at its own

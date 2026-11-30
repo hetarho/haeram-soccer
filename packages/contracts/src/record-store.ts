@@ -55,6 +55,8 @@ export interface RecordChanges {
 
 export interface RecordStore {
   get(table: TableName, key: string): StoredRow | undefined;
+  /** The point-read answer for each distinct requested key, in request order. */
+  getMany?(table: TableName, keys: Iterable<string>): ReadonlyMap<string, StoredRow | undefined>;
   has(table: TableName, key: string): boolean;
   /** Keys starting with `prefix`, in `seq` order. */
   keysWithPrefix(table: TableName, prefix: string): string[];
@@ -78,6 +80,20 @@ export function attachRecordStore<W extends object>(w: W, store: RecordStore): W
 /** The store attached to `w`, if any. */
 export function recordStoreOf(w: object): RecordStore | undefined {
   return stores.get(w);
+}
+
+export type RecordReader = (key: string) => StoredRow | undefined;
+
+/** Prefetch known keys for one read. Point-only stores and other keys use the existing lookup. */
+export function recordReader(
+  w: object,
+  table: TableName,
+  keys: () => Iterable<string>,
+): RecordReader | undefined {
+  const store = recordStoreOf(w);
+  if (!store?.getMany) return undefined;
+  const rows = store.getMany(table, keys());
+  return (key) => (rows.has(key) ? rows.get(key) : store.get(table, key));
 }
 
 /** A deep copy of `w` that reads the same store as `w`. */

@@ -1,8 +1,14 @@
-import { describe, expect, it } from 'vitest';
-import { attachRecordStore, cloneWorld, type StoredRow } from '../../contracts/src/record-store';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  attachRecordStore,
+  cloneWorld,
+  recordStoreOf,
+  type StoredRow,
+} from '../../contracts/src/record-store';
 import type { PersonCareer, World } from '../../contracts/src/types';
 import { memoryRecordStore } from '../../../tests/fixtures/node-sqlite';
 import { forgetColdPerson, hasPerson, personIdsWithPrefix, personOf } from './person-careers';
+import { personReader } from './person-reads';
 
 const person = (id: string, name = id): PersonCareer => ({
   id,
@@ -77,5 +83,41 @@ describe('person reads through the record store (→SAVE-32, →ARCH-36)', () =>
     delete w.people![b.id];
     expect(personOf(w, b.id)).not.toBe(parsed);
     expect(personOf(w, b.id)).toEqual(b);
+  });
+
+  it('batches misses for one read and keeps live, cold and unrequested answers', () => {
+    const w = world([a], [row(a, 0, false), row(b, 1, true), row(other, 2, false)]);
+    const store = recordStoreOf(w)!;
+    const point = vi.spyOn(store, 'get');
+    const batch = vi.spyOn(store, 'getMany');
+    const read = personReader(w, () => [a.id, b.id, other.id, 'missing']);
+    expect(batch).toHaveBeenCalledWith('person', [b.id, other.id, 'missing']);
+    expect(read(a.id)).toBe(a);
+    expect(read(b.id)).toBe(personOf(w, b.id));
+    expect(read(other.id)).toBeUndefined();
+    expect(read('missing')).toBeUndefined();
+    expect(read('missing')).toBeUndefined();
+    expect(point).not.toHaveBeenCalled();
+
+    const arrived = person('missing');
+    store.write({ put: [row(arrived, 3, true)], delete: [] });
+    expect(personReader(w, () => [arrived.id])(arrived.id)).toEqual(arrived);
+    expect(read('unrequested')).toBeUndefined();
+    expect(point).toHaveBeenCalledWith('person', 'unrequested');
+
+    const restored = { ...b, name: 'Live now' };
+    w.people![b.id] = restored;
+    forgetColdPerson(w, b.id);
+    expect(read(b.id)).toBe(restored);
+  });
+
+  it('keeps point reads in a store without the batch operation', () => {
+    const w = world([], [row(b, 0, true)]);
+    attachRecordStore(w, { ...recordStoreOf(w)!, getMany: undefined });
+    const keys = vi.fn(() => [b.id]);
+    const read = personReader(w, keys);
+    expect(keys).not.toHaveBeenCalled();
+    expect(read(b.id)).toEqual(b);
+    expect(read('missing')).toBeUndefined();
   });
 });
