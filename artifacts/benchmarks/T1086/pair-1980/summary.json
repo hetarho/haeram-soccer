@@ -1,0 +1,53 @@
+{
+  "processes": 8,
+  "pairs": {
+    "decision": 144,
+    "stop": 72
+  },
+  "mismatches": 0,
+  "identical": true,
+  "sameTablesAcrossRuns": true,
+  "year": 1980,
+  "loads": [
+    37.46630859375,
+    29.16357421875,
+    27.46875,
+    24.47705078125,
+    24.1220703125,
+    24.013671875,
+    21.77880859375,
+    21.62841796875
+  ],
+  "decision": {
+    "cpu": {
+      "ratio": 0.8718,
+      "lo": 0.8539,
+      "hi": 0.8916,
+      "call": "faster"
+    },
+    "wall": {
+      "ratio": 0.8648,
+      "lo": 0.8259,
+      "hi": 0.9134,
+      "call": "faster"
+    },
+    "baseCpuMs": 94.92799999999988,
+    "candidateCpuMs": 83.60150000000021
+  },
+  "stop": {
+    "cpu": {
+      "ratio": 0.9171,
+      "lo": 0.8937,
+      "hi": 0.9405,
+      "call": "faster"
+    },
+    "wall": {
+      "ratio": 0.9263,
+      "lo": 0.8743,
+      "hi": 0.9889,
+      "call": "faster"
+    },
+    "baseCpuMs": 151.91649999999981,
+    "candidateCpuMs": 140.61199999999917
+  }
+}

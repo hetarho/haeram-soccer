@@ -5,6 +5,7 @@
  */
 import { canonical } from '../../../../packages/contracts/src/index';
 import {
+  isDeleted,
   recordStoreOf,
   type RecordStore,
   type RowFilter,
@@ -83,9 +84,14 @@ export function worldToRows(w: World): StoredRow[] {
       // The field's row holds the empty container, so its presence and position survive a load.
       rows.push(row('world_field', field, position++, family.shape === 'array' ? [] : {}));
       if (family.shape === 'record') {
+        // Keys and a lookup, not `Object.entries`: a family of tens of thousands of records
+        // otherwise builds a pair array per record on every save.
+        const records = value as Fields;
         let seq = 0;
-        for (const [key, record] of Object.entries(value as Fields))
+        for (const key of Object.keys(records)) {
+          const record = records[key];
           if (record !== undefined) rows.push(row(family.table, key, seq++, record));
+        }
       } else {
         const base = (fields[family.base!] as number | undefined) ?? 0;
         (value as unknown[]).forEach((record, index) => {
@@ -158,7 +164,10 @@ export function worldFacts(w: World): string {
   for (const table of WORLD_TABLES) {
     const held = byTable.get(table) ?? [];
     const keys = new Set(held.map((stored) => stored.key));
-    const cold = store.rows(table, { cold: true }).filter((stored) => !keys.has(stored.key));
+    // A cold row the engine deleted and the next save removes is no fact (→HIST-25).
+    const cold = store
+      .rows(table, { cold: true })
+      .filter((stored) => !keys.has(stored.key) && !isDeleted(w, table, stored.key));
     if (cold.length) byTable.set(table, [...held, ...cold].sort(bySeq));
   }
   return canonical(assemble((table) => byTable.get(table) ?? [], true));

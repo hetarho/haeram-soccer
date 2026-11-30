@@ -11,9 +11,33 @@ import type {
   World,
 } from '../../contracts/src/types';
 import { currentDay } from './calendar';
-import { recordStoreOf } from '../../contracts/src/record-store';
-import { forgetColdPerson, personOf } from './person-reads';
-export { forgetColdPerson, hasPerson, personIdsWithPrefix, personOf } from './person-reads';
+import { retiredFromFootball } from './coaching';
+import { deleteRecords, isDeleted, recordStoreOf } from '../../contracts/src/record-store';
+import { deleteLeftPlayerRecords } from './player-records';
+import {
+  forgetColdPerson,
+  hasPerson,
+  markHistoric,
+  peopleLists,
+  peopleOf,
+  personOf,
+  playingChanged,
+  resolvePerson,
+  restorePeople,
+} from './person-reads';
+export {
+  forgetColdPerson,
+  hasPerson,
+  markHistoric,
+  peopleOf,
+  personIdsWithPrefix,
+  personOf,
+  playingChanged,
+  playingFor,
+  resolvePerson,
+  restorePeople,
+  restorePerson,
+} from './person-reads';
 const settlementDates = new WeakMap<World, CareerDate>();
 /** Rollover skips summer in the live clock; contracts settled at the close keep their actual date. */
 export function atCareerDate<T>(w: World, date: CareerDate, settle: () => T): T {
@@ -31,14 +55,6 @@ export const careerDate = (w: World): CareerDate => ({
 });
 export const compareCareerDates = (a: CareerDate, b: CareerDate) =>
   a.year - b.year || a.day - b.day;
-/**
- * The person `id` as held in memory, for a writer: a change only lasts on a person `w.people`
- * holds, so a cold person is restored first (`restorePerson`). Every read of someone who may lack
- * a current role goes through `personOf` instead.
- */
-export function resolvePerson(w: World, id: string) {
-  return w.people?.[id] ?? restorePerson(w, id);
-}
 type Registry = NonNullable<World['people']>;
 /**
  * The IDs the world's current posts and offers name (→SAVE-32): our manager, our staff, the staff
@@ -57,9 +73,10 @@ export function referencedPeople(w: World): Set<string> {
 /**
  * Whether `person` holds a current role, so the engine may still change him and memory keeps him
  * (→SAVE-32): he plays or is free to; he holds a job or a manager beside him; he has a coaching
- * profile, or a manager's profile below 70; a loan is recorded on him; or a current post or offer
- * names him (`referencedPeople`, read once per walk by passing `referenced`). Every scan of
- * `peopleOf` reads only people this holds for, so moving the others out changes no outcome.
+ * or manager's profile and has not reached the age he retires at (→STAFF-16); a loan is recorded
+ * on him; or a current post or offer names him (`referencedPeople`, read once per walk by passing
+ * `referenced`). Every scan of `peopleOf` reads only people this holds for, so moving the others
+ * out changes no outcome.
  */
 export function hasCurrentRole(
   w: World,
@@ -70,43 +87,11 @@ export function hasCurrentRole(
     person.playing !== 'retired' ||
     person.employment.some((job) => !job.to) ||
     person.mentors.some((mentor) => !mentor.to) ||
-    !!person.coaching ||
-    (!!person.management && w.year - person.born < 70) ||
+    ((!!person.coaching || !!person.management) &&
+      !retiredFromFootball(w, person.id, person.born)) ||
     !!person.loan ||
     referenced.has(person.id)
   );
-}
-/**
- * Brings the cold person `id` back into `w.people` for a write (→SAVE-32): at the place his stored
- * `seq` gives him among those memory holds, so `peopleOf` reads everyone in the order a world that
- * never moved him would. A person already in memory is returned as he is; one the world does not
- * keep returns undefined. He is saved like any current person until he leaves memory again.
- */
-export function restorePerson(w: World, id: string): PersonCareer | undefined {
-  const held = w.people?.[id];
-  if (held) return held;
-  const store = recordStoreOf(w);
-  const stored = store?.get('person', id);
-  if (!store || !stored?.cold) return undefined;
-  const person = personOf(w, id)!;
-  forgetColdPerson(w, id);
-  // Memory holds people in stored `seq` order, then those not saved yet, who came after him.
-  const people: Registry = {};
-  let placed = false;
-  for (const [key, other] of Object.entries(w.people ?? {})) {
-    if (!placed) {
-      const seq = store.get('person', key)?.seq;
-      if (seq === undefined || seq > stored.seq) {
-        people[id] = person;
-        placed = true;
-      }
-    }
-    people[key] = other;
-  }
-  if (!placed) people[id] = person;
-  w.people = people;
-  playingChanged(w);
-  return person;
 }
 /**
  * Removes `ids` from `w.people` once their rows are saved cold (→SAVE-32), keeping everyone
@@ -119,52 +104,6 @@ export function releasePeople(w: World, ids: Iterable<string>) {
   peopleLists.delete(registry);
   playingChanged(w);
   employmentVersions.set(w, (employmentVersions.get(w) ?? 0) + 1);
-}
-/** Each registry's `Object.values`, read once (T450); `retainPerson` replaces it as it enrolls. */
-const peopleLists = new WeakMap<Registry, readonly PersonCareer[]>();
-const NOBODY: readonly PersonCareer[] = [];
-/**
- * Everyone in `w.people`, in its own order: `Object.values(w.people)` without copying the
- * registry on every read, which a century of retired people made the season's largest history
- * cost (T450). The list is a snapshot, never changed in place, so a caller that enrolls someone
- * while it walks one keeps walking what it read; enrolment goes through `retainPerson`.
- */
-export function peopleOf(w: World): readonly PersonCareer[] {
-  const registry = w.people;
-  if (!registry) return NOBODY;
-  let list = peopleLists.get(registry);
-  if (!list) peopleLists.set(registry, (list = Object.values(registry)));
-  return list;
-}
-/** Each world's active players by club, from `peopleOf`'s list (T450); dropped as one moves. */
-const playingIndexes = new WeakMap<
-  World,
-  { people: readonly PersonCareer[]; byClub: Map<string, PersonCareer[]> }
->();
-/**
- * The people playing for `club` now (`playing` active, `club` it), in the registry's order:
- * `peopleOf(w).filter(...)` read from an index rebuilt after anyone joins the registry or changes
- * whom or whether he plays for (`playingChanged`).
- */
-export function playingFor(w: World, club: string): readonly PersonCareer[] {
-  const people = peopleOf(w);
-  let hit = playingIndexes.get(w);
-  if (!hit || hit.people !== people) {
-    const byClub = new Map<string, PersonCareer[]>();
-    for (const person of people) {
-      if (person.playing !== 'active' || person.club === undefined) continue;
-      const list = byClub.get(person.club);
-      if (list) list.push(person);
-      else byClub.set(person.club, [person]);
-    }
-    hit = { people, byClub };
-    playingIndexes.set(w, hit);
-  }
-  return hit.byClub.get(club) ?? NOBODY;
-}
-/** Every write of a person's `playing` or `club` ends with this, so `playingFor` reads it. */
-export function playingChanged(w: World) {
-  playingIndexes.delete(w);
 }
 /** An ID an object orders first, as an array index, rather than by insertion. */
 const indexLike = (id: string) => /^(0|[1-9]\d*)$/.test(id) && Number(id) < 2 ** 32 - 1;
@@ -193,6 +132,8 @@ export function retainPerson(
     if (formerOwn) {
       existing.formerOwn = true;
       existing.ownCareer = [...player.career];
+      // His time with us is a retained record naming him (→HIST-25).
+      existing.historic = true;
     }
     return existing;
   }
@@ -212,6 +153,9 @@ export function retainPerson(
     employment: [],
     mentors: [],
   };
+  // Our own career names him (→HIST-25), and so does a record that linked him before he had a
+  // person: the mark follows either.
+  if (formerOwn || w.playerRecords?.[player.id]?.linked) person.historic = true;
   (w.people ??= {})[person.id] = person;
   enrolled(w.people, person);
   return person;
@@ -321,6 +265,8 @@ export function openEmployment(
   const coached =
     person.mentors.length > 0 || person.employment.some((held) => isCoachingRole(held.role));
   person.employment.push(job);
+  // A job at our club, playing or on the staff, is a retained record naming him (→HIST-25).
+  if (club === w.playerClub) person.historic = true;
   if (isCoachingRole(role) && !coached) coachingIndexesEver.delete(w);
   employmentChanged(w, person, job, true);
   if (observed) syncMentorExposure(w, person, from);
@@ -442,6 +388,8 @@ export function syncMentorExposure(w: World, person: PersonCareer, at = careerDa
   )
     return;
   for (const mentor of active) mentor.to = { ...at };
+  // The mentor link names the manager (→HIST-25, STAFF-44): his person is kept with it.
+  if (manager.person) markHistoric(w, manager.person);
   person.mentors.push({
     manager: manager.id,
     name: manager.name,
@@ -667,4 +615,89 @@ export function addCareerYears(date: CareerDate, years: number): CareerDate {
       Date.UTC(from.getUTCFullYear() + years, from.getUTCMonth(), from.getUTCDate()) / DAY_MS,
     ),
   );
+}
+
+/**
+ * Derives the historic marks (→HIST-25) of a supported earlier career once, at its writer
+ * activation (→SAVE-10): every person its retained facts already name — our former and current
+ * players (`formerOwn`, `ownCareer`), a linked player record, a job at our club and a manager
+ * tenure carrying his person — is marked, the cold among them restored first in one pass. Returns
+ * how many marks it turned on; nothing else changes and no mark is turned off.
+ */
+export function deriveHistoricMarks(w: World): number {
+  const ids = new Set<string>();
+  const own = (person: PersonCareer) =>
+    person.formerOwn ||
+    !!person.ownCareer ||
+    (!!w.playerClub && person.employment.some((job) => job.club === w.playerClub));
+  for (const person of peopleOf(w)) if (!person.historic && own(person)) ids.add(person.id);
+  for (const [id, record] of Object.entries(w.playerRecords ?? {})) if (record.linked) ids.add(id);
+  for (const tenure of w.managerHistory?.tenures ?? []) if (tenure.person) ids.add(tenure.person);
+  const store = recordStoreOf(w);
+  if (store) {
+    for (const row of store.rows('person', { cold: true })) {
+      const person = JSON.parse(row.data) as PersonCareer;
+      if (!person.historic && own(person)) ids.add(person.id);
+    }
+    for (const row of store.rows('player_record', { cold: true }))
+      if (!w.playerRecords?.[row.key] && (JSON.parse(row.data) as { linked?: boolean }).linked)
+        ids.add(row.key);
+  }
+  const unmarked = [...ids].filter((id) => !personOf(w, id)?.historic && hasPerson(w, id));
+  restorePeople(w, unmarked);
+  for (const id of unmarked) w.people![id]!.historic = true;
+  return unmarked.length;
+}
+
+/**
+ * Whether a generated squad can derive person `id` again: a representative club's generated player
+ * or a vacancy refill (`${club}:vacancy:${slot}:${cohort}`), both named by seed, club and place
+ * (→WORLD-6). Such a person is never deleted, so a deleted ID can never be generated again; today
+ * he only gets a person by joining our club, which marks him anyway.
+ */
+function rederivable(w: World): (id: string) => boolean {
+  const prefixes = w.clubs.filter((c) => c.representative).map((c) => `${c.id}:`);
+  return (id) => id.includes(':vacancy:') || prefixes.some((prefix) => id.startsWith(prefix));
+}
+
+/**
+ * The season close's deletion by the mark (→HIST-25), run after its playing and staff
+ * retirements: everyone without the historic mark who has left football — no playing contract
+ * or free agency, no post, no open coaching or management career (`hasCurrentRole`) — leaves the
+ * game, in memory and as a cold row, with his player record, its moves and lines
+ * (`deleteLeftPlayerRecords`). A marked person stays whole (→HIST-14). Memory and cold rows are
+ * read alike, so a career deletes the same people whether or not it was saved in between
+ * (→ARCH-5); cold rows go at the next committed save (`deleteRecords`). Returns the deleted IDs.
+ */
+export function deleteLeavers(w: World): Set<string> {
+  const referenced = referencedPeople(w);
+  // A free-agent manager is in football, and the save validates that his person exists.
+  for (const free of w.managerMarket?.free ?? []) if (free.person) referenced.add(free.person);
+  const kept = rederivable(w);
+  const leaves = (person: PersonCareer) =>
+    !person.historic && !kept(person.id) && !hasCurrentRole(w, person, referenced);
+  const gone = new Set<string>();
+  for (const person of peopleOf(w)) if (leaves(person)) gone.add(person.id);
+  if (gone.size) releasePeople(w, gone);
+  const store = recordStoreOf(w);
+  if (store) {
+    const cold: string[] = [];
+    for (const row of store.rows('person', { cold: true })) {
+      // A marked person is kept whatever his role, so his text is not parsed.
+      if (
+        row.data.includes('"historic":true') ||
+        w.people?.[row.key] ||
+        isDeleted(w, 'person', row.key)
+      )
+        continue;
+      if (leaves(JSON.parse(row.data) as PersonCareer)) cold.push(row.key);
+    }
+    for (const id of cold) {
+      forgetColdPerson(w, id);
+      gone.add(id);
+    }
+    deleteRecords(w, 'person', cold);
+  }
+  deleteLeftPlayerRecords(w, gone);
+  return gone;
 }

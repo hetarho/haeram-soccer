@@ -192,9 +192,12 @@ const facts = (w: World) => ({
 // ledger is unchanged (the aggregate records keep theirs). a797ee48156e555f before.
 // T1070/T1071 add the match-line ratings and season rating totals. Projecting out these fields
 // recovers both preceding digests, 3c38762494d8fc4b and 4bebd5994ee4b5ed.
+// MATCH-43 r73/r74 (T1111, T1123) regrade every settled match line; the portable golden facts move
+// in their ratings alone, so both digests move with the grades. 97b7a52281992ccb and
+// 7f9961e30e48193e before.
 const BEFORE = {
-  aggregateRecords: '97b7a52281992ccb',
-  candidateRounds: '7f9961e30e48193e',
+  aggregateRecords: 'f0452be8164f4b3a',
+  candidateRounds: '2e8b03f9addc8e4d',
 };
 
 describe('complete-result throughput (T285)', () => {

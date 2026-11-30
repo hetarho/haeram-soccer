@@ -27,7 +27,7 @@ import { npcStrength } from './match';
 import { actionWeight, type MatchAction } from './match-weights';
 import { FORMATIONS, isWide, levelFactor, lineOf } from './player';
 import { clamp, random, zeroMetrics } from './primitives';
-import { exp } from './portable-math';
+import { exp, pow } from './portable-math';
 import { npcTactic } from './strategy';
 import { findClub, startingSquad } from './world';
 
@@ -91,7 +91,7 @@ const elevens = new WeakMap<Player[], Map<Tactic, Eleven>>();
 
 /** An attribute's pull at a slot: the aggregate path's skill term (→MATCH-11). */
 const term = (value: number, level: number) =>
-  (Math.max(1, value * level) / AC.attributeScale) ** AC.attributePower;
+  pow(Math.max(1, value * level) / AC.attributeScale, AC.attributePower);
 
 function elevenOf(xi: Player[], tactic: Tactic): Eleven {
   let byTactic = elevens.get(xi);

@@ -2,6 +2,7 @@ import type { CareerDate, PersonCareer, World } from '../../contracts/src/types'
 import { coachingGrade } from './aptitude';
 import { careerDate, coachingProfiled, compareCareerDates } from './person-careers';
 import { integer, random } from './primitives';
+import { retiredFromFootball } from './coaching';
 
 export function personCoachingGrade(person: PersonCareer) {
   return coachingGrade({
@@ -31,8 +32,17 @@ export function decideCoachingIntention(w: World, person: PersonCareer) {
     );
   return person.intention;
 }
-export function coachingEntryReady(person: PersonCareer, at: CareerDate) {
+/**
+ * Whether `person` may take a coaching post on `at`. Given the world, a person past the age he
+ * retires at (→STAFF-16) is not: his coaching career is no longer open.
+ */
+export function coachingEntryReady(
+  person: PersonCareer,
+  at: CareerDate,
+  world?: { seed: string; year: number },
+) {
   return (
+    !(world && retiredFromFootball(world, person.id, person.born)) &&
     person.playing === 'retired' &&
     !!person.intention?.willing &&
     (personCoachingGrade(person) ?? 0) >= 4 &&

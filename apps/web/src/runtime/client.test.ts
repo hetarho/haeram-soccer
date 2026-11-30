@@ -767,13 +767,24 @@ describe('background worker publication', () => {
     expect(client.state.error).toBeUndefined();
   });
   it('saves automatic days when the autosave comes due and an owner decision at once, neither command waiting', async () => {
-    // The autosave timer is held here so the test can bring it due.
-    const due: (() => void)[] = [];
+    // Track live browser timers so canceled worker watchdogs at the same delay do not count.
+    const due = new Map<number, () => void>();
+    let timer = 0;
+    const cancel = clearTimeout;
+    vi.stubGlobal('clearTimeout', (handle: Parameters<typeof clearTimeout>[0]) => {
+      if (typeof handle !== 'number' || !due.delete(handle)) cancel(handle);
+    });
     vi.stubGlobal('window', {
-      setTimeout: (fn: () => void, ms: number) =>
-        ms === AUTOSAVE_MS ? due.push(fn) : setTimeout(fn, ms),
-      addEventListener() {},
-      removeEventListener() {},
+      ...window,
+      setTimeout: (fn: () => void, ms: number) => {
+        if (ms !== AUTOSAVE_MS) return setTimeout(fn, ms);
+        const id = ++timer;
+        due.set(id, () => {
+          due.delete(id);
+          fn();
+        });
+        return id;
+      },
     });
     const client = await start(),
       gameId = client.gameId!,
@@ -787,11 +798,11 @@ describe('background worker publication', () => {
     await client.command({ type: 'advance-days', days: 1 }, { background: true, automatic: true });
     await client.whenSaved();
     expect(saves()).toBe(baseSaves);
-    expect(due).toHaveLength(1);
+    expect(due.size).toBe(1);
     expect(client.state.savedRevision).toBe(baseRevision);
     expect(committed(gameId)).toBe(baseRevision);
     const foundedAt = client.state.savedAt!;
-    due[0]();
+    due.values().next().value!();
     await client.whenSaved();
     expect(saves()).toBe(baseSaves + 1);
     expect(client.state.savedRevision).toBe(baseRevision + 2);
@@ -814,7 +825,7 @@ describe('background worker publication', () => {
     expect(rowsToWorld(files.get(gameId)!, { includeCold: false }).facilityAutoUpgrade).toEqual({
       academy: 'armed',
     });
-    expect(due).toHaveLength(1);
+    expect(due.size).toBe(0);
   });
 
   it('refreshes season and manager archives without publishing or interrupting automatic work', async () => {

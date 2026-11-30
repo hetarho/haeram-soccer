@@ -5,18 +5,24 @@ import type { Metrics } from '../../../contracts/src/types';
 import { clamp } from '../primitives';
 
 const MATCH_RATING_CONFIG = {
-  base: 6,
+  base: 6.3,
   regulationMinutes: 90,
   ballUse: { cap: 1.6, dribble: 0.11, keyPass: 0.09, expectedAssist: 0.4, lineBreak: 0.04 },
   defence: { cap: 2, tackle: 0.12, interception: 0.14, boxWin: 0.25, save: 0.24 },
-  finishing: { cap: 2.4, goal: 0.8, assist: 0.45, otherShotOnTarget: 0.06 },
+  finishing: {
+    cap: 3.5,
+    goal: 0.95,
+    assist: 0.55,
+    secondGoal: 0.4,
+    otherShotOnTarget: 0.06,
+  },
   errors: { cap: 0.4, failedTakeOn: 0.025, foul: 0.035, dismissal: 0.75, yellow: 0.15 },
   offBallCap: 0.35,
   line: {
-    GK: { ballUse: 0.4, defence: 1.15, routine: 0.5 },
-    DF: { ballUse: 0.75, defence: 1.55, routine: 0.5 },
-    MF: { ballUse: 1, defence: 0.8, routine: 0.7 },
-    FW: { ballUse: 1, defence: 0.6, routine: 0.45 },
+    GK: { ballUse: 0.4, defence: 1.15, routine: 0.5, upperRange: 0.75 },
+    DF: { ballUse: 0.75, defence: 1.55, routine: 0.5, upperRange: 0.75 },
+    MF: { ballUse: 1, defence: 0.8, routine: 0.7, upperRange: 0.85 },
+    FW: { ballUse: 1, defence: 0.6, routine: 0.45, upperRange: 0.5 },
   },
 };
 
@@ -51,6 +57,7 @@ export function calculateMatchRating(
     c.finishing.cap,
     m[M.goals]! * c.finishing.goal +
       m[M.assists]! * c.finishing.assist +
+      Math.max(0, m[M.goals]! - 1) * c.finishing.secondGoal +
       (m[M.onTarget]! - m[M.goals]!) * c.finishing.otherShotOnTarget,
   );
   const errors = Math.min(
@@ -70,6 +77,11 @@ export function calculateMatchRating(
   }
 
   const score = c.base + weightedPlay / minutes + finishing + offBall - errors - discipline;
+  const upperRangeWeight = LINES.reduce(
+    (weight, line) => weight + ((minutesByLine[line] ?? 0) / minutes) * c.line[line].upperRange,
+    0,
+  );
+  const upperRangeLift = Math.min(1.2, Math.max(0, score - 6.8) * upperRangeWeight);
   const { minTenths, maxTenths, tenthsPerPoint } = MATCH_RATING_SCALE;
-  return Math.round(clamp(score * tenthsPerPoint, minTenths, maxTenths));
+  return Math.round(clamp((score + upperRangeLift) * tenthsPerPoint, minTenths, maxTenths));
 }

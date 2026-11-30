@@ -8,6 +8,7 @@ import { worldMarketFixture } from './world-market.testkit';
 import { zeroMetrics } from './primitives';
 import { M } from './match/record';
 import { settleNpcSeason } from './npc-stats';
+import { deleteLeavers } from './person-careers';
 import { closeNpcSummer } from './npc-careers';
 import { deriveClubNews, initializeNewsJournal, recordRetirementNews } from './news';
 import { recordTransfer } from './transfer-records';
@@ -154,7 +155,7 @@ describe('persisted player records on isolated settled inputs', () => {
     },
   );
 
-  it('links participants and retained incident names, excluding unused bench players', () => {
+  it('links every line the record keeps and its retained incident names (→HIST-25)', () => {
     const w = fixture();
     const metrics = zeroMetrics();
     metrics[M.minutes] = 1;
@@ -165,9 +166,8 @@ describe('persisted player records on isolated settled inputs', () => {
       ],
       incidents: [{ player: 'other-opponent', other: 'substitute' }],
     } as unknown as MatchRecord);
-    for (const id of ['opponent', 'other-opponent', 'substitute'])
+    for (const id of ['opponent', 'bench', 'other-opponent', 'substitute'])
       expect(w.playerRecords![id]!.linked).toBe(true);
-    expect(w.playerRecords!.bench).toBeUndefined();
     recordTransfer(w, {
       direction: 'in',
       loan: false,
@@ -195,7 +195,7 @@ describe('persisted player records on isolated settled inputs', () => {
     expect(w.playerRecords![p.id]!.linked).toBe(true);
   });
 
-  it('keeps only linked NPC retirees, snapshots before annual ageing, and never writes news for a removed id', () => {
+  it('keeps only linked NPC retirees past the close, snapshots before annual ageing, and never writes news for a removed id', () => {
     const w = fixture();
     const [kept, removed] = w.players.map((p, i) => ({
       ...structuredClone(p),
@@ -213,6 +213,9 @@ describe('persisted player records on isolated settled inputs', () => {
     const profile = structuredClone(kept);
     closeNpcSummer(w, undefined, false);
     expect(w.playerRecords![kept!.id]!.retired).toEqual({ year: w.year, club: 'foreign', profile });
+    // Every retiree keeps his profile until the close's one deletion by the mark (→HIST-25).
+    expect(w.playerRecords![removed!.id]!.retired?.year).toBe(w.year);
+    deleteLeavers(w);
     expect(w.playerRecords![removed!.id]).toBeUndefined();
     expect(w.playerRecords!['already-gone']).toBeUndefined();
     const items = Object.values(w.newsJournal!.seasons).flat();

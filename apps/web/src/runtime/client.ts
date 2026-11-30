@@ -48,7 +48,7 @@ const GENERATION_STEP_MS = 600000;
  */
 const ENGINE_SILENCE_MS = 120_000;
 /** Automatic progress waits at most this long for its background save (→SAVE-8). */
-export const AUTOSAVE_MS = 30000;
+export const AUTOSAVE_MS = 120_000;
 /** The writer's notice once an activated career's updated save data is committed (→WEB-66). */
 export const SAVE_DATA_UPDATED = sourceMessage('copy.client.424f709abd');
 /**

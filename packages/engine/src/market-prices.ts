@@ -1,6 +1,7 @@
 import type { Player, World } from '../../contracts/src/types';
 import { country } from '../../catalogs/src/index';
 import { clamp } from './primitives';
+import { pow } from './portable-math';
 import { clubOf, overall } from './player-state';
 import { footballQuote } from './quotes';
 import { tierLevel } from './tier-levels';
@@ -145,7 +146,7 @@ function promisePoints(ability: number, age: number, potential: number, promise:
 }
 function scaleUnits(points: number, division: number) {
   const c = MARKET_CONFIG;
-  return c.wage * c.perPoint ** (points - c.pivot) * divisionShare(division);
+  return c.wage * pow(c.perPoint, points - c.pivot) * divisionShare(division);
 }
 
 /** The transfer market's multiple beyond the football index in `year` (→CLUB-46). */
@@ -155,7 +156,7 @@ export function transferPremium(year: number) {
   for (let i = 1; i < anchors.length; i++) {
     const [from, low] = anchors[i - 1],
       [to, high] = anchors[i];
-    if (year <= to) return low * (high / low) ** ((year - from) / (to - from));
+    if (year <= to) return low * pow(high / low, (year - from) / (to - from));
   }
   return anchors[anchors.length - 1][1];
 }
@@ -176,7 +177,7 @@ export function marketWageUnits(
   const full = starredWageUnits(division, ability, age, potential);
   if (spread === 1 || ability <= MARKET_CONFIG.star.from) return full;
   const ordinary = ordinaryWageUnits(division, age, potential);
-  return ordinary * (full / ordinary) ** spread;
+  return ordinary * pow(full / ordinary, spread);
 }
 /**
  * W80 (→CLUB-48): the yearly wage a player of this age and potential earns at OVR 80, an ordinary
@@ -217,7 +218,7 @@ export function marketValueUnits(
     premium = transferPremium(year),
     premiumPoints = premium > 1 ? promisePoints(ability, age, potential, c.promise.value) : points,
     reach = clamp((premiumPoints - c.pivot) / c.premiumSpan, 0, 1);
-  return years * premium ** reach * scaleUnits(points, division);
+  return years * pow(premium, reach) * scaleUnits(points, division);
 }
 
 /**

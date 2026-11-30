@@ -16,6 +16,7 @@ import type {
   World,
 } from '../../contracts/src/types';
 import { clamp, random, ratio, scaleBy } from './primitives';
+import { pow } from './portable-math';
 import { activePlayers, clubOf, overall, UNHAPPY_PENALTY } from './player-state';
 import { addEvent } from './events';
 import { marketWage, marketWageAt, starPaySpread } from './market-prices';
@@ -317,7 +318,7 @@ export function playerWorth(w: World, p: Player) {
   const { factor } = ballonDorPremium(w.history, w.year, p.id);
   if (factor === 1) return marketWage(w, p);
   const spread = starPaySpread(clubOf(w).country, w.year);
-  return scaleBy(marketWage(w, p), spread === 1 ? factor : factor ** spread, 1000n);
+  return scaleBy(marketWage(w, p), spread === 1 ? factor : pow(factor, spread), 1000n);
 }
 /**
  * What a player asks now: his worth times the build's player-wage effects (→ECON-22), his agent's

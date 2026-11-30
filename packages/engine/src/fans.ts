@@ -3,6 +3,7 @@ import { clubOf } from './player-state';
 import { stature } from './world';
 import { FAN_MOOD } from './owner-config';
 import { clamp } from './primitives';
+import { pow } from './portable-math';
 
 /**
  * Supporters follow a club's standing, not its stadium (→ECON-23). Every league round they move
@@ -31,7 +32,7 @@ export function fanMoodFollowing(w: Pick<World, 'owner' | 'playerClub'>) {
 export const MIN_FANS = 200;
 /** The following a reputation commands, which supporters drift toward. */
 export function fanFollowing(reputation: number) {
-  return Math.round(FAN_CONFIG.base * FAN_CONFIG.growth ** reputation);
+  return Math.round(FAN_CONFIG.base * pow(FAN_CONFIG.growth, reputation));
 }
 /**
  * One league round of supporters drifting toward the following; 글로벌 인지도 scales it (→ECON-34).

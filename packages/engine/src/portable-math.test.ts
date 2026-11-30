@@ -14,6 +14,7 @@ import {
   hypot,
   log,
   PORTABLE_MATH,
+  pow,
   powInt,
   sin,
   tanh,
@@ -234,7 +235,7 @@ const UNARY: Record<'exp' | 'log' | 'tanh' | 'sin' | 'cos', [number, string][]> 
   ],
 };
 
-const BINARY: Record<'atan2' | 'hypot' | 'powInt', [number, number, string][]> = {
+const BINARY: Record<'atan2' | 'hypot' | 'pow' | 'powInt', [number, number, string][]> = {
   atan2: [
     [0, 0, '0000000000000000'],
     [-0, 0, '8000000000000000'],
@@ -322,13 +323,65 @@ const BINARY: Record<'atan2' | 'hypot' | 'powInt', [number, number, string][]> =
     [-2, 3, 'c020000000000000'],
     [0, 0, '3ff0000000000000'],
   ],
+  // Recorded by T1088 on darwin-arm64 (Node 26.8.1); every row also equals Java's StrictMath.pow
+  // (fdlibm). Whole exponents, the engine's own shapes (Elo, supporters, wage spread, loan
+  // installments, kit luminance), subnormal, overflow, negative bases and the special values.
+  pow: [
+    [2, 0, '3ff0000000000000'],
+    [2, 1, '4000000000000000'],
+    [2, 2, '4010000000000000'],
+    [2, 3, '4020000000000000'],
+    [2, 10, '4090000000000000'],
+    [2, -1, '3fe0000000000000'],
+    [3, 5, '406e600000000000'],
+    [1.6, 3, '4010624dd2f1a9fd'],
+    [0.6, 3, '3fcba5e353f7ced8'],
+    [10, -0.15, '3fe6a77deae8ab8a'],
+    [10, 0.5, '40094c583ada5b53'],
+    [10, 1.25, '4031c86531b4ac69'],
+    [1.085, 50, '404d8b0c6303c33e'],
+    [1.085, 12, '40054b2226c35bb2'],
+    [1.05, -10, '3fe3a52d68513b87'],
+    [1.1, -0.5, '3fee82c3f9d89e1b'],
+    [0.5, 2.4, '3fc8406003b2ae5d'],
+    [0.214, 2.4, '3f994f5f792d8f32'],
+    [0.62, 1.7, '3fdc652fbe8cea65'],
+    [3.5, 0.61, '40012d8e8b97c3f7'],
+    [1.3, -7, '3fc4661d8e09725f'],
+    [0.3, 0.25, '3fe7aec222340adf'],
+    [2, 1.5, '4006a09e667f3bcc'],
+    [2, -0.5, '3fe6a09e667f3bcc'],
+    [1.0000001, 1e9, '48f349445c228792'],
+    [1e-310, 0.5, '1fc1297872d9cbae'],
+    [1e-300, 1.1, '0000000000000000'],
+    [10, 308.5, '7ff0000000000000'],
+    [10, -323.5, '0000000000000001'],
+    [-2, 3, 'c020000000000000'],
+    [-2, -3, 'bfc0000000000000'],
+    [-1.5, 4, '4014400000000000'],
+    [-3, 0.5, 'NaN'],
+    [-8, 1 / 3, 'NaN'],
+    [0, 2.5, '0000000000000000'],
+    [0, -1, '7ff0000000000000'],
+    [-0, 3, '8000000000000000'],
+    [-0, -3, 'fff0000000000000'],
+    [1, 1234.5, '3ff0000000000000'],
+    [1, NaN, 'NaN'],
+    [-1, Infinity, 'NaN'],
+    [NaN, 0, '3ff0000000000000'],
+    [NaN, 1, 'NaN'],
+    [Infinity, -0.5, '0000000000000000'],
+    [-Infinity, 3, 'fff0000000000000'],
+    [0.5, Infinity, '0000000000000000'],
+    [2, -Infinity, '0000000000000000'],
+  ],
 };
 
 const UNARY_FNS = { exp, log, tanh, sin, cos };
-const BINARY_FNS = { atan2, hypot, powInt };
+const BINARY_FNS = { atan2, hypot, pow, powInt };
 
 /** Each function's documented bound in ulps of the exact value (`portable-math.ts`). */
-const BOUND: Record<'exp' | 'log' | 'tanh' | 'sin' | 'cos' | 'atan2' | 'hypot', number> = {
+const BOUND: Record<'exp' | 'log' | 'tanh' | 'sin' | 'cos' | 'atan2' | 'hypot' | 'pow', number> = {
   exp: 1,
   log: 1,
   tanh: 2.5,
@@ -336,6 +389,7 @@ const BOUND: Record<'exp' | 'log' | 'tanh' | 'sin' | 'cos' | 'atan2' | 'hypot', 
   cos: 1,
   atan2: 2,
   hypot: 3.25,
+  pow: 1,
 };
 
 describe('portable math (T358)', () => {
@@ -396,6 +450,11 @@ describe('portable math (T358)', () => {
       check('hypot', hypot(dx, dy), Math.hypot(dx, dy));
       const [big, small] = [10 ** uniform(-150, 150), 10 ** uniform(-150, 150)];
       check('hypot', hypot(big, small), Math.hypot(big, small));
+      const [base, power] = [10 ** uniform(-5, 5), uniform(-40, 40)];
+      check('pow', pow(base, power), base ** power);
+      const near = 1 + uniform(-1e-3, 1e-3);
+      const long = uniform(-1e5, 1e5);
+      check('pow', pow(near, long), near ** long);
     }
     for (const [name, bound] of Object.entries(BOUND))
       expect(worst[name], `${name} on ${HOST}`).toBeLessThanOrEqual(Math.floor(bound) + 1);
@@ -437,6 +496,13 @@ describe('portable math (T358)', () => {
     expect(atan2(0, -0)).toBe(PI);
     expect(Object.is(atan2(-0, 0), -0)).toBe(true);
     expect(powInt(1.6, 3)).toBe(1.6 * 1.6 * 1.6);
+    // A whole power of a whole number is exact, and so is every power of two.
+    for (let n = 0; n <= 30; n++) {
+      expect(pow(3, n)).toBe(powInt(3, n));
+      expect(pow(2, -n)).toBe(1 / powInt(2, n));
+    }
+    expect(pow(-3, 5)).toBe(-243);
+    expect(Number.isNaN(pow(-3, 0.5))).toBe(true);
   });
 
   it('is one table of portable functions (T713)', () => {

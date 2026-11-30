@@ -181,7 +181,7 @@ describe('transfer premium (CLUB-46)', () => {
 
   it('reads exact quotes with full reach and below the transfer premium pivot', () => {
     expect(prices.marketValueUnits(0, 90, 20, 90, 2025)).toBe(76211.39017275894);
-    expect(prices.marketValueUnits(0, 60, 20, 60, 2025)).toBe(733.0746461225204);
+    expect(prices.marketValueUnits(0, 60, 20, 60, 2025)).toBe(733.0746461225206); // T1088: portable pow, one ulp above the host's **
   });
 
   it('still discounts older players through their base price and earning years', () => {

@@ -6,7 +6,7 @@ import { bidCeiling, directorTrait, staffBidShare } from './director-bidding';
 import { SQUAD_TARGET } from './squad-size';
 import { graduateIds, registration, registrationRoom } from './registration';
 import { detectMediations, resolveDelegatedMediations } from './mediation';
-import { careerDate, openEmployment, retainPerson } from './person-careers';
+import { careerDate, markHistoric, openEmployment, retainPerson } from './person-careers';
 import { movePerson } from './npc-continuity';
 import type {
   Line,
@@ -617,6 +617,8 @@ export function noteSigning(w: World, player: Player, sourceClub?: string) {
     positions: { ...player.positions },
     at: careerDate(w),
   });
+  // The arrival is a retained recruitment record naming him (→HIST-25).
+  markHistoric(w, player.id);
   joinClub(player, foreign ? 'abroad' : 'domestic', w.year, player.graduate === true);
   const window = w.shortlist?.window;
   if (

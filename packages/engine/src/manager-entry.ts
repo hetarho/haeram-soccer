@@ -11,6 +11,7 @@ import {
 } from './person-careers';
 import { integer, random } from './primitives';
 import { candidateStyles } from './styles';
+import { retiredFromFootball } from './coaching';
 
 export function managerialEntryReady(person: PersonCareer, at: CareerDate) {
   return (managerialGrade(person) ?? 0) >= 4 && coachingService(person, at).qualified;
@@ -53,7 +54,8 @@ export function qualifyManagers(w: World) {
       (list = coached.filter((p) => !p.management && (managerialGrade(p) ?? 0) >= 4)),
     );
   for (const person of list) {
-    if (person.management) continue;
+    // A coach past the age drawn for him has left football: no management career opens (→STAFF-16).
+    if (person.management || retiredFromFootball(w, person.id, person.born)) continue;
     const wait = waits.get(person);
     if (wait && wait.jobs === person.employment.length && today < wait.until) continue;
     // `managerialEntryReady`'s service, read once and kept while he is short of it.

@@ -109,12 +109,12 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     rateMinutes(played(w, LEAGUE, keeper, club, 30), 75, 2700);
     const podium = ballonDorPodium(w, champions(club))!;
     expect(podium.map(({ id }) => id)).toEqual([scorer.id, defender.id, keeper.id]);
-    expect(podium[0]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 144 });
+    expect(podium[0]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 107 });
   });
 
   it.each([
-    ['CB', 79, 228],
-    ['GK', 80, 240],
+    ['CB', 87, 240],
+    ['GK', 87, 240],
   ] as const)(
     'lets an exceptional %s carry the title and beat a 30-goal scorer',
     (position, averageTenths, ratingPoints) => {
@@ -134,13 +134,13 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
         honours: ['league'],
         rating: { averageTenths, ratedMinutes: 2700, points: ratingPoints },
       });
-      expect(podium[1]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 144 });
+      expect(podium[1]!.rating).toEqual({ averageTenths: 72, ratedMinutes: 2700, points: 107 });
 
       const unratedAppearance = played(w, CUP, scorer, club, 1);
       unratedAppearance.metrics[M.minutes] = 90;
       const incomplete = ballonDorPodium(w, champions(club))!;
       expect(incomplete.map(({ id, points }) => [id, points])).toEqual([
-        [scorer.id, 218],
+        [scorer.id, 219],
         [defensivePlayer.id, 86],
       ]);
       expect(incomplete.every((place) => !Object.hasOwn(place, 'rating'))).toBe(true);
@@ -171,7 +171,7 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     expect(winner).toMatchObject({
       id: defender.id,
       appearances: 30,
-      rating: { averageTenths: 76, ratedMinutes: 2700, points: 186 },
+      rating: { averageTenths: 76, ratedMinutes: 2700, points: 138 },
     });
     expect(runnerUp!.rating).toEqual({ averageTenths: 90, ratedMinutes: 90, points: 16 });
   });
@@ -183,12 +183,12 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     played(w, LEAGUE, b, top[1]!.id, 38, 25, 10);
     played(w, LEAGUE, c, top[2]!.id, 38, 10, 4);
     const podium = ballonDorPodium(w, champions(top[1]!.id))!;
-    // Production a=75, b=74, c=47; b's title adds 120, c's class adds 20.
+    // Production a=75, b=75, c=47; b's title adds 120, c's class adds 20.
     expect(overall(c)).toBe(80);
     expect(podium.map((place) => [place.id, place.points])).toEqual([
-      [b.id, 194],
-      [a.id, 75],
-      [c.id, 67],
+      [b.id, 195],
+      [a.id, 76],
+      [c.id, 68],
     ]);
     expect(podium[0]).toMatchObject({
       club: top[1]!.id,
@@ -197,6 +197,69 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
       appearances: 38,
       honours: ['league'],
     });
+  });
+
+  it('lets a historic assist season beat a higher-scoring rival despite lower team credit', () => {
+    const { w, top } = season();
+    finish(w, top);
+    const [creator, scorer] = [rated(w, 0, 80), rated(w, 1, 80)];
+    const lowerClub = w.clubs.find((club) => club.tier === 1 && !club.representative)!;
+    // The creator played enough league matches at a top-flight club to qualify, then won the
+    // cup with a lower-tier club. The runner-up's 2nd-place credit is 60 vs the cup winner's 45.
+    rateMinutes(played(w, LEAGUE, creator, top[8]!.id, 15, 0, 47), 85, 1350);
+    rateMinutes(played(w, CUP, creator, lowerClub.id, 23, 21, 0), 85, 2070);
+    rateMinutes(played(w, LEAGUE, scorer, top[1]!.id, 38, 35, 10), 85, 3420);
+    const podium = ballonDorPodium(w, champions(top[0]!.id, lowerClub.id))!;
+    expect(ballonDorProduction(21, 47)).toBe(124);
+    expect(ballonDorProduction(35, 10)).toBe(82);
+    expect(podium.slice(0, 2).map((place) => [place.id, place.points])).toEqual([
+      [creator.id, 401],
+      [scorer.id, 374],
+    ]);
+
+    const withoutHonour = season();
+    finish(withoutHonour.w, withoutHonour.top);
+    const [trophylessCreator, leagueChampion] = [
+      rated(withoutHonour.w, 0, 80),
+      rated(withoutHonour.w, 1, 80),
+    ];
+    const lowerClubWithoutHonour = withoutHonour.w.clubs.find(
+      (club) => club.tier === 1 && !club.representative,
+    )!;
+    rateMinutes(
+      played(withoutHonour.w, LEAGUE, trophylessCreator, withoutHonour.top[8]!.id, 15, 21, 47),
+      85,
+      1350,
+    );
+    rateMinutes(
+      played(withoutHonour.w, CUP, trophylessCreator, lowerClubWithoutHonour.id, 23),
+      85,
+      2070,
+    );
+    rateMinutes(
+      played(withoutHonour.w, LEAGUE, leagueChampion, withoutHonour.top[0]!.id, 38, 20, 10),
+      85,
+      3420,
+    );
+    expect(ballonDorPodium(withoutHonour.w, champions(withoutHonour.top[0]!.id))![0]!.id).toBe(
+      leagueChampion.id,
+    );
+  });
+
+  it('uses full precision, sample scaling and the 240 point cap around 8.5–8.7', () => {
+    const { w, top } = season();
+    const [low, high] = [rated(w, 0, 80), rated(w, 1, 80)];
+    const lowFirst = played(w, LEAGUE, low, top[0]!.id, 15);
+    const lowSecond = played(w, CUP, low, top[0]!.id, 15);
+    rateMinutes(lowFirst, 85, 1350);
+    rateMinutes(lowSecond, 86, 1350);
+    rateMinutes(played(w, LEAGUE, high, top[1]!.id, 30), 87, 2700);
+    const podium = ballonDorPodium(w, [])!;
+    expect(podium.map((place) => place.id)).toEqual([high.id, low.id]);
+    expect(podium[0]!.rating?.points).toBe(240);
+    expect(podium[1]!.rating).toEqual({ averageTenths: 86, ratedMinutes: 2700, points: 227 });
+    const partial = ballonDorPodium(w, [])!;
+    expect(partial[1]!.rating?.ratedMinutes).toBe(2700);
   });
 
   it('credits a trophy only to players who played for the winner in that competition', () => {
@@ -221,12 +284,16 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     played(w, LEAGUE, winner, top[0]!.id, 38, 25, 10);
     const podium = ballonDorPodium(w, champions(top[0]!.id))!;
     expect(podium[0]!.id).toBe(winner.id);
-    expect(podium[0]!.points).toBe(314);
-    expect(podium[1]!.points).toBeLessThanOrEqual(BALLON_DOR_CONFIG.production.maximum + 40);
+    expect(podium[0]!.points).toBe(315);
+    expect(podium[1]!.points).toBeLessThanOrEqual(
+      BALLON_DOR_CONFIG.production.maximum +
+        BALLON_DOR_CONFIG.production.exceptionalAssistMaximum +
+        40,
+    );
     expect(ballonDorProduction(0, 0)).toBe(0);
     expect(ballonDorProduction(1000, 30)).toBeGreaterThan(ballonDorProduction(80, 10));
     expect(ballonDorProduction(1_000_000, 0)).toBeLessThanOrEqual(
-      BALLON_DOR_CONFIG.production.maximum,
+      BALLON_DOR_CONFIG.production.maximum + BALLON_DOR_CONFIG.production.exceptionalAssistMaximum,
     );
   });
 
@@ -310,8 +377,8 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     // Individual points (production + class 30): 108, 99, 94, 107. The champions' title and first
     // place (200) count in full, ×0.55 and ×0.35; the runner-up's second place (60) in full.
     expect(podium.map((place) => [place.id, place.points])).toEqual([
-      [star!.id, 308],
-      [second!.id, 209],
+      [star!.id, 309],
+      [second!.id, 210],
       [rival!.id, 167],
     ]);
     expect(podium[1]!.honours).toEqual(['league']);

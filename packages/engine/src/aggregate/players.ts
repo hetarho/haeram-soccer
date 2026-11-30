@@ -14,7 +14,7 @@ import { OFFSIDE_CONFIG } from '../match/config';
 import { COUNTER_ZONES, M, mirrorBand } from '../match/record';
 import type { MatchAction } from '../match';
 import { zeroMetrics } from '../primitives';
-import { exp } from '../portable-math';
+import { exp, pow } from '../portable-math';
 import { AGGREGATE_ATTRIBUTION_CONFIG as AC, AGGREGATE_CONFIG } from './config';
 import { inBoxCell, isPassKind, looseBalls } from './ledger';
 import {
@@ -346,7 +346,7 @@ class SideLines {
         term = exp((-(own - OFFSIDE_CALL.pivot) / OFFSIDE_CALL.spread) * AC.offsideCall);
       } else {
         const value = Math.max(1, this.input.access.skill(this.side, line, role.attribute, mid));
-        term = (value / AC.attributeScale) ** AC.attributePower;
+        term = pow(value / AC.attributeScale, AC.attributePower);
       }
       if (terms) terms[at] = term;
     }

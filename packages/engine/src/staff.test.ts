@@ -1,3 +1,4 @@
+import { staffRetirementAge } from './coaching';
 import { ATTRIBUTES, type Attribute } from '../../contracts/src/player';
 import { lineOf } from './player';
 import { describe, expect, it } from 'vitest';
@@ -272,7 +273,9 @@ describe('coaching staff', () => {
         expect(offer.ability).toBeLessThanOrEqual(STAFF_MARKET_CONFIG.levels[1]);
         expect(offer.ability).toBeLessThanOrEqual(offer.potential!);
         expect(w.year - offer.born!).toBeGreaterThanOrEqual(25);
-        expect(w.year - offer.born!).toBeLessThan(STAFF_MARKET_CONFIG.retireAge);
+        expect(w.year - offer.born!).toBeLessThan(
+          staffRetirementAge(w.seed, offer.person ?? offer.id),
+        );
         expect(STAFF_INFO[role].traits).toContain(offer.trait);
         expect(offer.fee).toBe(ratio(offer.wage, 1n, 4n));
         expect(BigInt(offer.wage)).toBeGreaterThan(0n);

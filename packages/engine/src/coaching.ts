@@ -41,7 +41,48 @@ export function coachSeason(key: string, ability: number, potential: number, age
     gain = Math.min(gap, Math.max(1, Math.round(gap * (0.15 + r() * 0.25))));
   return { ability: ability + gain, potential };
 }
-/** Managers are hired from 32 to 64, reach their prime at 46 and retire at 70. */
-export const MANAGER_CAREER = { ages: [32, 64] as const, prime: 46, retire: 70 };
+/**
+ * Managers are hired from 32 to 64 and reach their prime at 46; a term never runs past their 70th
+ * year (→STAFF-14). When they retire is →`STAFF_RETIREMENT_AGE`.
+ */
+export const MANAGER_CAREER = { ages: [32, 64] as const, prime: 46, termAge: 70 };
 /** Coaches are hired from 25 to 62 and reach their prime at 42. */
 export const COACH_CAREER = { ages: [25, 62] as const, prime: 42 };
+
+/**
+ * Every manager and coach retires from football at an age drawn once for him (→STAFF-16): a
+ * triangular draw from 60 to 76, most often 67.
+ */
+export const STAFF_RETIREMENT_AGE = { min: 60, mode: 67, max: 76 } as const;
+const retirementAges = new Map<string, number>();
+/**
+ * The age `id` retires at, from a stream keyed by the seed and his person alone, so adding people
+ * moves nobody else's. The inverted triangular CDF needs only + − × ÷ and √ (→ARCH-9).
+ */
+export function staffRetirementAge(seed: string, id: string): number {
+  const key = `${seed}:staff-retirement:${id}`;
+  const hit = retirementAges.get(key);
+  if (hit !== undefined) return hit;
+  const { min, mode, max } = STAFF_RETIREMENT_AGE,
+    span = max - min,
+    u = random(key)();
+  const x =
+    u < (mode - min) / span
+      ? min + Math.sqrt(u * span * (mode - min))
+      : max - Math.sqrt((1 - u) * span * (max - mode));
+  const age = Math.min(max, Math.max(min, Math.round(x)));
+  if (retirementAges.size > 16384) retirementAges.clear();
+  retirementAges.set(key, age);
+  return age;
+}
+/**
+ * Whether `id`, born `born`, has retired by the season `w.year` opens: at the first close at or
+ * after his drawn age. Nobody without an age (volunteers, older saves) retires this way.
+ */
+export function retiredFromFootball(
+  w: { seed: string; year: number },
+  id: string,
+  born: number | undefined,
+) {
+  return born !== undefined && w.year - born >= staffRetirementAge(w.seed, id);
+}
