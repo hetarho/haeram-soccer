@@ -78,7 +78,6 @@
 | T1095 | Seed season-close journeys shortly before the last match | ARCH | - | todo |
 | T1096 | Publish Chromium file timings across workers | ARCH | - | todo |
 | T1097 | Balance five Chromium CI shards by spec duration | ARCH | T1095 T1096 | todo |
-| T1098 | Fix phase 1 gate failure | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -92,7 +91,6 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 
 ## next
-- gusta-implement-task T1098
 - gusta-implement-task T1082
 - gusta-implement-task T1077 T1078
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
