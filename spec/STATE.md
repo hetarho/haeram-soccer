@@ -77,7 +77,6 @@
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
-| T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
 | T1113 | Measure match ratings and award positions together | MATCH PLAYER | T1111 T1112 | todo |
 | T1114 | Add the MAX automatic pace | WEB SAVE | - | todo |
 | T1115 | Split the signings module into cohesive files behind its entry | ARCH | - | todo |
