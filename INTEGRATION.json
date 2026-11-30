@@ -2894,8 +2894,8 @@
       "branch": "gusta-session-start-mn30-dff58c5b",
       "head": "530f5ca42adb9bd6c23b44dd28415146024f7aea",
       "land": "main",
-      "status": "ready",
-      "at": "2026-11-30T17:12:00.877Z",
+      "status": "landed",
+      "at": "2026-11-30T23:42:30.351Z",
       "agentChecks": [
         {
           "id": "T1088-batch",
@@ -2919,7 +2919,13 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "landed": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+      "reconciled": {
+        "at": "2026-11-30T23:42:30.351Z",
+        "from": "ready",
+        "reason": "gate e9f245d5 landed outside the CLI as 02eaaf795e5a0065c37073869182ea35da92ed1b (owner fast-forward rule; MacBook executor lost)",
+        "verified": false
+      }
     },
     "cc8af490f85e548b627d34e1": {
       "id": "cc8af490f85e548b627d34e1",
@@ -3336,11 +3342,17 @@
       "branch": "gusta-session-start-br01-c2cebb7d",
       "head": "6bff6c9c44b1a77ff01eeea68a6f48a031ffdca2",
       "land": "main",
-      "status": "paused",
-      "at": "2026-11-30T15:57:25.806Z",
+      "status": "landed",
+      "at": "2026-11-30T23:42:30.351Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "landed": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+      "reconciled": {
+        "at": "2026-11-30T23:42:30.351Z",
+        "from": "paused",
+        "reason": "gate e9f245d5 landed outside the CLI as 02eaaf795e5a0065c37073869182ea35da92ed1b (owner fast-forward rule; MacBook executor lost)",
+        "verified": false
+      }
     },
     "dbfe5a1c866d89c1352072b3": {
       "id": "dbfe5a1c866d89c1352072b3",
@@ -3353,8 +3365,8 @@
       "branch": "gusta-session-start-br02-f56f6361",
       "head": "657f07a80d15fb31b2b44fa35515064fa32e94bc",
       "land": "main",
-      "status": "paused",
-      "at": "2026-11-30T16:43:18.999Z",
+      "status": "landed",
+      "at": "2026-11-30T23:42:30.351Z",
       "agentChecks": [
         {
           "id": "T1112-podium-assists",
@@ -3463,7 +3475,13 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "landed": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+      "reconciled": {
+        "at": "2026-11-30T23:42:30.351Z",
+        "from": "paused",
+        "reason": "gate e9f245d5 landed outside the CLI as 02eaaf795e5a0065c37073869182ea35da92ed1b (owner fast-forward rule; MacBook executor lost)",
+        "verified": false
+      }
     },
     "49e41fadcdf19e8657a484ca": {
       "id": "49e41fadcdf19e8657a484ca",
@@ -3476,8 +3494,8 @@
       "branch": "gusta-session-start-br03-0be39d3f",
       "head": "4aba03ef81b1d9921f95d2514180d118999de642",
       "land": "main",
-      "status": "ready",
-      "at": "2026-11-30T17:44:30.319Z",
+      "status": "landed",
+      "at": "2026-11-30T23:42:30.351Z",
       "agentChecks": [
         {
           "id": "match-report-rating",
@@ -3590,7 +3608,14 @@
           "duplicationReason": "Reuses T1074's E2E replacement."
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "landed": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+      "reconciled": {
+        "at": "2026-11-30T23:42:30.351Z",
+        "from": "ready",
+        "reason": "gate e9f245d5 landed outside the CLI as 02eaaf795e5a0065c37073869182ea35da92ed1b (owner fast-forward rule; MacBook executor lost)",
+        "verified": false
+      }
     },
     "d6b3f0a2b29942087979e757": {
       "id": "d6b3f0a2b29942087979e757",
@@ -3610,740 +3635,743 @@
       "reason": "session-ended"
     }
   },
-  "gate": {
-    "token": "e9f245d5-8682-450c-ab97-156c22db4881",
-    "owner": "br03",
-    "via": "merge",
-    "executor": {
-      "host": "ihaelam-ui-MacBookPro.local",
-      "pid": 59408
-    },
-    "phase": "waiting-agent",
-    "land": "main",
-    "base": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
-    "cohort": [
-      {
-        "id": "6b65efbc4391c8397aaa4f57",
-        "tag": "mn30",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-mn30-dff58c5b",
-        "head": "530f5ca42adb9bd6c23b44dd28415146024f7aea",
-        "agentChecks": [
-          {
-            "id": "T1088-batch",
-            "scenario": "Engine integration tests, world warm-up and the rest of the batch gate on the candidate containing the portable pow change",
-            "steps": [
-              "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
-            ],
-            "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
-            "observed": "Not run in this unit; task-tier checks and test:contract passed locally",
-            "evidence": [
-              "spec/tasks/done/T1088.portable-pow.md result limits"
-            ],
-            "status": "not-run",
-            "reason": "Integration and full suites belong to the host's shared final gate (ARCH-30)",
-            "replaces": [],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": ""
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      },
-      {
-        "id": "49e41fadcdf19e8657a484ca",
-        "tag": "br03",
-        "host": "ihaelam-ui-MacBookPro",
-        "device": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-br03-0be39d3f",
-        "head": "4aba03ef81b1d9921f95d2514180d118999de642",
-        "agentChecks": [
-          {
-            "id": "match-report-rating",
-            "scenario": "Verify newly settled and retained match grades on the fixed integration candidate.",
-            "steps": [
-              "At phone width, reveal a newly settled own match and compare a player’s grade, minutes and own-box wins with the saved contribution.",
-              "Open an unwatched report, a report saved under the earlier formula and an ungraded legacy report."
-            ],
-            "expected": "New and retained grades agree with their saved records. Ungraded legacy reports show no rating.",
-            "observed": "Not run during planning.",
-            "evidence": [
-              "spec/tasks/done/T1073.show-own-match-ratings.md"
-            ],
-            "status": "not-run",
-            "reason": "The planning unit had no fixed integration candidate or computer-use session.",
-            "replaces": [
-              "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
-            ],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "Reuses T1073’s acceptance check and its existing E2E replacement."
-          },
-          {
-            "id": "ballon-dor-rating",
-            "scenario": "Verify rated and legacy Ballon d’Or podiums on the fixed integration candidate.",
-            "steps": [
-              "At phone width, open Club Records and compare a newly closed rated podium’s order, total points, average rating, rated minutes and rating points with the archive.",
-              "Open retained and ungraded awards, reload the view and open a podium player’s sheet."
-            ],
-            "expected": "Rated podiums show the archived evidence, retained podiums preserve their order and points, and ungraded awards show no rating evidence. The view remains usable after reload.",
-            "observed": "Not run during planning.",
-            "evidence": [
-              "spec/tasks/done/T1074.show-ballon-dor-rating-evidence.md"
-            ],
-            "status": "not-run",
-            "reason": "The planning unit had no fixed integration candidate or computer-use session.",
-            "replaces": [
-              "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
-            ],
-            "stage": "integration",
-            "required": true,
-            "owner": "host",
-            "candidate": null,
-            "duplicationReason": "Reuses T1074’s acceptance check and its existing E2E replacement."
-          },
-          {
-            "id": "T1123-full-replay",
-            "scenario": "Full-cohort rating and award integration validation",
-            "steps": [
-              "Run T1124's full replay on the fixed integration candidate."
-            ],
-            "expected": "Host reviews full-cohort rating ranges and award distribution.",
-            "observed": "Not run in this unit; T1124 owns the full replay.",
-            "evidence": [
-              "artifacts/benchmarks/rating-award-261201/README.md"
-            ],
-            "status": "not-run",
-            "reason": "Integration-stage coverage is deferred to the capable host; T1124 owns the full replay.",
-            "replaces": [],
-            "stage": "integration",
-            "required": false,
-            "owner": "capable host",
-            "candidate": null,
-            "duplicationReason": ""
-          },
-          {
-            "id": "T1073",
-            "scenario": "Match-report rating integration acceptance",
-            "steps": [
-              "Compare new and retained match reports with saved ratings, minutes, and own-box wins; check legacy reports and the E2E replacement."
-            ],
-            "expected": "Report values match saved facts; legacy reports show the unavailable-grade state.",
-            "observed": "Not run by this unit; handed off to the capable integration host.",
-            "evidence": [
-              "T1073 E2E replacement"
-            ],
-            "status": "not-run",
-            "reason": "Integration computer-use belongs to the host.",
-            "replaces": [
-              "T1073"
-            ],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable integration host",
-            "candidate": null,
-            "duplicationReason": "Reuses T1073's E2E replacement."
-          },
-          {
-            "id": "T1074",
-            "scenario": "Ballon d’Or rating integration acceptance",
-            "steps": [
-              "Compare new and retained podium order, points, and rating evidence with the archive, including legacy data, reload, and player sheet."
-            ],
-            "expected": "Displayed podium facts match the archive; legacy rating evidence remains unavailable.",
-            "observed": "Not run by this unit; handed off to the capable integration host.",
-            "evidence": [
-              "T1074 E2E replacement"
-            ],
-            "status": "not-run",
-            "reason": "Integration computer-use belongs to the host.",
-            "replaces": [
-              "T1074"
-            ],
-            "stage": "integration",
-            "required": true,
-            "owner": "capable integration host",
-            "candidate": null,
-            "duplicationReason": "Reuses T1074's E2E replacement."
-          }
-        ],
-        "verificationCommands": [],
-        "publication": "merge"
-      }
-    ],
-    "deferred": [
-      {
-        "id": "85b2d45965b2d07e73f2e8fb",
-        "tag": "np19",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
-        "status": "paused",
-        "at": "2026-11-18T20:53:44.088Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "ea1a0db8eec814a3c131d34b",
-        "tag": "sv19",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-sv19-0cc2a73b",
-        "status": "paused",
-        "at": "2026-11-19T13:00:21.749Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "bdd614ebd62a8dd70a0866a2",
-        "tag": "facauto",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-facauto-7fb6ee3c",
-        "status": "paused",
-        "at": "2026-11-19T16:52:06.078Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "fb13eadd7bf9b51d38f9f565",
-        "tag": "ovr20",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-ovr20-f773a1bb",
-        "status": "paused",
-        "at": "2026-11-20T03:33:51.725Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "4cfd772b0e7dc044bcc22ca4",
-        "tag": "fs24h",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-fs24h-dbfd0a77",
-        "status": "paused",
-        "at": "2026-11-24T18:09:34.655Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "2b5da33895e04a910703597e",
-        "tag": "rate30",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-rate30-0a1dbf4e",
-        "status": "paused",
-        "at": "2026-11-30T02:55:38.477Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "0f884f5cb8b6c435d96eb549",
-        "tag": "st30",
-        "host": "hq-dev1-pve2-vm2",
-        "branch": "gusta-session-start-st30-f3d01c68",
-        "status": "paused",
-        "at": "2026-11-30T10:57:58.325Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "cc8af490f85e548b627d34e1",
-        "tag": "si01",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-self-improve-si01-d9be77fe",
-        "status": "working",
-        "at": "2026-11-30T15:38:03.781Z",
-        "reason": "no-signal"
-      },
-      {
-        "id": "b44355853018128fe699a846",
-        "tag": "br01",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-br01-c2cebb7d",
-        "status": "paused",
-        "at": "2026-11-30T15:57:25.806Z",
-        "reason": "session-ended"
-      },
-      {
-        "id": "dbfe5a1c866d89c1352072b3",
-        "tag": "br02",
-        "host": "ihaelam-ui-MacBookPro",
-        "branch": "gusta-session-start-br02-f56f6361",
-        "status": "paused",
-        "at": "2026-11-30T16:43:18.999Z",
-        "reason": "session-ended"
-      }
-    ],
-    "at": "2026-11-30T17:23:09.637Z",
-    "deadline": "2026-12-01T00:44:04.660Z",
-    "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
-    "checks": [
-      {
-        "command": "verification-plan:scripts/verification-plan.json",
-        "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
-        "cached": false,
-        "timedOut": false,
-        "cancelled": false,
-        "stale": false,
-        "ms": 818157,
-        "scope": {
-          "TIER": "batch",
-          "DIFF_BASE": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
-          "TASK": "",
-          "TASKS": ""
-        },
-        "commit": "44a94cef602b60454a9b537d29f91f121360291f",
-        "tree": "0725738c2e1d7a4bf8165cd1d0f47cdd398d1f00",
-        "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
-        "tail": [
-          " Test Files  564 passed (564)",
-          "      Tests  4646 passed | 3 skipped (4649)",
-          "   Start at  03:00:25",
-          "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
-          "",
-          "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
-          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
-          "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
-        ],
-        "failedTests": [],
-        "plan": {
-          "source": "scripts/verification-plan.json",
-          "checks": [
-            "verify-batch"
-          ]
-        },
-        "checks": [
-          {
-            "id": "verify-batch",
-            "command": "pnpm run verify:batch",
-            "inputs": [
-              "*.json",
-              "*.mjs",
-              "*.toml",
-              "*.ts",
-              "*.yaml",
-              ".github",
-              ".gitignore",
-              ".node-version",
-              ".prettierignore",
-              "apps",
-              "artifacts",
-              "packages",
-              "patches",
-              "scripts",
-              "tests"
-            ],
-            "inputFingerprint": "f96d5dd1a5aa940ddb3f3f12e53b286374a10d194132dba25ecf0506a9920ddc",
-            "executionFingerprint": "817c96530c336505789fb5a62a34181be1a809578ac4a1bf9cfb79b19d9010a8",
-            "ok": true,
-            "status": "passed",
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 817532,
-            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
-            "failedTests": [],
-            "tail": [
-              " Test Files  564 passed (564)",
-              "      Tests  4646 passed | 3 skipped (4649)",
-              "   Start at  03:00:25",
-              "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
-              "",
-              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
-              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
-              "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
-            ],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "failedCheckIds": [],
-        "cleanup": {
-          "scope": "process-group",
-          "signalled": false,
-          "escalated": false
-        }
-      }
-    ],
-    "agentChecks": [
-      {
-        "id": "T1088-batch",
-        "scenario": "Engine integration tests, world warm-up and the rest of the batch gate on the candidate containing the portable pow change",
-        "steps": [
-          "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
-        ],
-        "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
-        "observed": "pnpm run verify:batch (verification-plan batch tier) passed on the fixed candidate 44a94cef602b60454a9b537d29f91f121360291f in 818 s after the gate repair; the first round on f5b33963d failed only on rating goldens/digests and the stale HIST-25 retiree invariant, repaired in 44a94cef6.",
-        "evidence": [
-          "gate e9f245d5-8682-450c-ab97-156c22db4881 checks: verification-plan:scripts/verification-plan.json ok, commit 44a94cef602b60454a9b537d29f91f121360291f",
-          "spec/tasks/done/T1088.portable-pow.md result limits"
-        ],
-        "status": "pass",
-        "reason": "",
-        "replaces": [],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
-        "duplicationReason": ""
-      },
-      {
-        "id": "match-report-rating",
-        "scenario": "Verify newly settled and retained match grades on the fixed integration candidate.",
-        "steps": [
-          "At phone width, reveal a newly settled own match and compare a player’s grade, minutes and own-box wins with the saved contribution.",
-          "Open an unwatched report, a report saved under the earlier formula and an ungraded legacy report."
-        ],
-        "expected": "New and retained grades agree with their saved records. Ungraded legacy reports show no rating.",
-        "observed": "Not run during planning.",
-        "evidence": [
-          "spec/tasks/done/T1073.show-own-match-ratings.md"
-        ],
-        "status": "not-run",
-        "reason": "The planning unit had no fixed integration candidate or computer-use session.",
-        "replaces": [
-          "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
-        ],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": "Reuses T1073’s acceptance check and its existing E2E replacement."
-      },
-      {
-        "id": "ballon-dor-rating",
-        "scenario": "Verify rated and legacy Ballon d’Or podiums on the fixed integration candidate.",
-        "steps": [
-          "At phone width, open Club Records and compare a newly closed rated podium’s order, total points, average rating, rated minutes and rating points with the archive.",
-          "Open retained and ungraded awards, reload the view and open a podium player’s sheet."
-        ],
-        "expected": "Rated podiums show the archived evidence, retained podiums preserve their order and points, and ungraded awards show no rating evidence. The view remains usable after reload.",
-        "observed": "Not run during planning.",
-        "evidence": [
-          "spec/tasks/done/T1074.show-ballon-dor-rating-evidence.md"
-        ],
-        "status": "not-run",
-        "reason": "The planning unit had no fixed integration candidate or computer-use session.",
-        "replaces": [
-          "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
-        ],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": "Reuses T1074’s acceptance check and its existing E2E replacement."
-      },
-      {
-        "id": "T1123-full-replay",
-        "scenario": "Full-cohort rating and award integration validation",
-        "steps": [
-          "Run T1124's full replay on the fixed integration candidate."
-        ],
-        "expected": "Host reviews full-cohort rating ranges and award distribution.",
-        "observed": "Not run in this unit; T1124 owns the full replay.",
-        "evidence": [
-          "artifacts/benchmarks/rating-award-261201/README.md"
-        ],
-        "status": "not-run",
-        "reason": "Integration-stage coverage is deferred to the capable host; T1124 owns the full replay.",
-        "replaces": [],
-        "stage": "integration",
-        "required": false,
-        "owner": "capable host",
-        "candidate": null,
-        "duplicationReason": ""
-      },
-      {
-        "id": "T1073",
-        "scenario": "Match-report rating integration acceptance",
-        "steps": [
-          "Compare new and retained match reports with saved ratings, minutes, and own-box wins; check legacy reports and the E2E replacement."
-        ],
-        "expected": "Report values match saved facts; legacy reports show the unavailable-grade state.",
-        "observed": "Not run by this unit; handed off to the capable integration host.",
-        "evidence": [
-          "T1073 E2E replacement"
-        ],
-        "status": "not-run",
-        "reason": "Integration computer-use belongs to the host.",
-        "replaces": [
-          "T1073"
-        ],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable integration host",
-        "candidate": null,
-        "duplicationReason": "Reuses T1073's E2E replacement."
-      },
-      {
-        "id": "T1074",
-        "scenario": "Ballon d’Or rating integration acceptance",
-        "steps": [
-          "Compare new and retained podium order, points, and rating evidence with the archive, including legacy data, reload, and player sheet."
-        ],
-        "expected": "Displayed podium facts match the archive; legacy rating evidence remains unavailable.",
-        "observed": "Not run by this unit; handed off to the capable integration host.",
-        "evidence": [
-          "T1074 E2E replacement"
-        ],
-        "status": "not-run",
-        "reason": "Integration computer-use belongs to the host.",
-        "replaces": [
-          "T1074"
-        ],
-        "stage": "integration",
-        "required": true,
-        "owner": "capable integration host",
-        "candidate": null,
-        "duplicationReason": "Reuses T1074's E2E replacement."
-      }
-    ],
-    "rounds": [
-      {
-        "candidate": "f5b33963d1a0305181bed8e39e4e3bb3bdbcebd4",
-        "checks": [
-          {
-            "command": "verification-plan:scripts/verification-plan.json",
-            "schemaVersion": 1,
-            "ok": false,
-            "exitCode": 1,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 1340365,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "f5b33963d1a0305181bed8e39e4e3bb3bdbcebd4",
-            "tree": "262139d6b106889933ca1a43ec8346efdf3ae518",
-            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-441933b0-0baa-48fc-9505-79970cfc0e8a.log",
-            "tail": [
-              "     12|     });",
-              "     13| });",
-              "",
-              "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯",
-              "",
-              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":97910,\"started\":\"2026-11-30T17:24:22.449Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T17:45:47.832Z\",\"elapsedMs\":1285302,\"commandExitCode\":1,\"afterExitCode\":1}",
-              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/report.json\"}",
-              " ELIFECYCLE  Command failed with exit code 1."
-            ],
-            "failedTests": [
-              "× settles exactly the records and ledgers of the source before the optimisations 6751ms",
-              "× keeps full legal squads, unique identities and ordered division means across the war 7051ms",
-              "× takeover-and-commercial-decisions 8454ms",
-              "× french-redenomination 50884ms",
-              "× modern-european-season 57485ms",
-              "× current-responsibilities-and-manual-events 1661ms",
-              "FAIL  |integration| packages/engine/src/full-model-throughput.test.ts > complete-result throughput (T285) > settles exactly the records and ledgers of the source before the optimisations",
-              "FAIL  |integration| packages/engine/src/persisted-world.integration.test.ts > the persisted world from 1930 to 1970 > keeps full legal squads, unique identities and ordered division means across the war",
-              "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > takeover-and-commercial-decisions",
-              "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > french-redenomination",
-              "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > modern-european-season",
-              "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > current-responsibilities-and-manual-events"
-            ],
-            "plan": {
-              "source": "scripts/verification-plan.json",
-              "checks": [
-                "verify-batch"
-              ]
-            },
-            "checks": [
-              {
-                "id": "verify-batch",
-                "command": "pnpm run verify:batch",
-                "inputs": [
-                  "*.json",
-                  "*.mjs",
-                  "*.toml",
-                  "*.ts",
-                  "*.yaml",
-                  ".github",
-                  ".gitignore",
-                  ".node-version",
-                  ".prettierignore",
-                  "apps",
-                  "artifacts",
-                  "packages",
-                  "patches",
-                  "scripts",
-                  "tests"
-                ],
-                "inputFingerprint": "361c5386fee9229d658ec1bcf749558ce930db91bf1106bfad466f2fe5d4a1ff",
-                "executionFingerprint": "215dc8fae39561041abf48f387dd1d68f7d27408033c00b85b0c345b7a317e7e",
-                "ok": false,
-                "status": "failed",
-                "exitCode": 1,
-                "cached": false,
-                "timedOut": false,
-                "cancelled": false,
-                "stale": false,
-                "ms": 1339914,
-                "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-441933b0-0baa-48fc-9505-79970cfc0e8a.log",
-                "failedTests": [
-                  "× settles exactly the records and ledgers of the source before the optimisations 6751ms",
-                  "× keeps full legal squads, unique identities and ordered division means across the war 7051ms",
-                  "× takeover-and-commercial-decisions 8454ms",
-                  "× french-redenomination 50884ms",
-                  "× modern-european-season 57485ms",
-                  "× current-responsibilities-and-manual-events 1661ms",
-                  "FAIL  |integration| packages/engine/src/full-model-throughput.test.ts > complete-result throughput (T285) > settles exactly the records and ledgers of the source before the optimisations",
-                  "FAIL  |integration| packages/engine/src/persisted-world.integration.test.ts > the persisted world from 1930 to 1970 > keeps full legal squads, unique identities and ordered division means across the war",
-                  "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > takeover-and-commercial-decisions",
-                  "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > french-redenomination",
-                  "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > modern-european-season",
-                  "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > current-responsibilities-and-manual-events"
-                ],
-                "tail": [
-                  "     12|     });",
-                  "     13| });",
-                  "",
-                  "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯",
-                  "",
-                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":97910,\"started\":\"2026-11-30T17:24:22.449Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T17:45:47.832Z\",\"elapsedMs\":1285302,\"commandExitCode\":1,\"afterExitCode\":1}",
-                  "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/report.json\"}",
-                  " ELIFECYCLE  Command failed with exit code 1."
-                ],
-                "cleanup": {
-                  "scope": "process-group",
-                  "signalled": false,
-                  "escalated": false
-                }
-              }
-            ],
-            "failedCheckIds": [
-              "verify-batch"
-            ],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-11-30T17:45:49.350Z"
-      },
-      {
-        "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
-        "checks": [
-          {
-            "command": "verification-plan:scripts/verification-plan.json",
-            "schemaVersion": 1,
-            "ok": true,
-            "exitCode": 0,
-            "cached": false,
-            "timedOut": false,
-            "cancelled": false,
-            "stale": false,
-            "ms": 818157,
-            "scope": {
-              "TIER": "batch",
-              "DIFF_BASE": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
-              "TASK": "",
-              "TASKS": ""
-            },
-            "commit": "44a94cef602b60454a9b537d29f91f121360291f",
-            "tree": "0725738c2e1d7a4bf8165cd1d0f47cdd398d1f00",
-            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
-            "tail": [
-              " Test Files  564 passed (564)",
-              "      Tests  4646 passed | 3 skipped (4649)",
-              "   Start at  03:00:25",
-              "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
-              "",
-              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
-              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
-              "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
-            ],
-            "failedTests": [],
-            "plan": {
-              "source": "scripts/verification-plan.json",
-              "checks": [
-                "verify-batch"
-              ]
-            },
-            "checks": [
-              {
-                "id": "verify-batch",
-                "command": "pnpm run verify:batch",
-                "inputs": [
-                  "*.json",
-                  "*.mjs",
-                  "*.toml",
-                  "*.ts",
-                  "*.yaml",
-                  ".github",
-                  ".gitignore",
-                  ".node-version",
-                  ".prettierignore",
-                  "apps",
-                  "artifacts",
-                  "packages",
-                  "patches",
-                  "scripts",
-                  "tests"
-                ],
-                "inputFingerprint": "f96d5dd1a5aa940ddb3f3f12e53b286374a10d194132dba25ecf0506a9920ddc",
-                "executionFingerprint": "817c96530c336505789fb5a62a34181be1a809578ac4a1bf9cfb79b19d9010a8",
-                "ok": true,
-                "status": "passed",
-                "exitCode": 0,
-                "cached": false,
-                "timedOut": false,
-                "cancelled": false,
-                "stale": false,
-                "ms": 817532,
-                "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
-                "failedTests": [],
-                "tail": [
-                  " Test Files  564 passed (564)",
-                  "      Tests  4646 passed | 3 skipped (4649)",
-                  "   Start at  03:00:25",
-                  "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
-                  "",
-                  "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
-                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
-                  "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
-                ],
-                "cleanup": {
-                  "scope": "process-group",
-                  "signalled": false,
-                  "escalated": false
-                }
-              }
-            ],
-            "failedCheckIds": [],
-            "cleanup": {
-              "scope": "process-group",
-              "signalled": false,
-              "escalated": false
-            }
-          }
-        ],
-        "at": "2026-11-30T18:13:49.486Z"
-      }
-    ],
-    "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881",
-    "branch": "integration/e9f245d5-8682-450c-ab97-156c22db4881",
-    "version": {
-      "skipped": "manual",
-      "from": "0.8.30",
-      "to": "0.8.31"
-    },
-    "ciCommands": [
-      "pnpm exec tsx scripts/chromium-shard.ts 1/5 --run",
-      "pnpm exec tsx scripts/chromium-shard.ts 2/5 --run",
-      "pnpm exec tsx scripts/chromium-shard.ts 3/5 --run",
-      "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
-      "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
-    ]
-  },
+  "gate": null,
   "history": [
+    {
+      "token": "e9f245d5-8682-450c-ab97-156c22db4881",
+      "owner": "br03",
+      "via": "merge",
+      "executor": {
+        "host": "ihaelam-ui-MacBookPro.local",
+        "pid": 59408
+      },
+      "phase": "abandoned",
+      "land": "main",
+      "base": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
+      "cohort": [
+        {
+          "id": "6b65efbc4391c8397aaa4f57",
+          "tag": "mn30",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-mn30-dff58c5b",
+          "head": "530f5ca42adb9bd6c23b44dd28415146024f7aea",
+          "agentChecks": [
+            {
+              "id": "T1088-batch",
+              "scenario": "Engine integration tests, world warm-up and the rest of the batch gate on the candidate containing the portable pow change",
+              "steps": [
+                "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
+              ],
+              "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
+              "observed": "Not run in this unit; task-tier checks and test:contract passed locally",
+              "evidence": [
+                "spec/tasks/done/T1088.portable-pow.md result limits"
+              ],
+              "status": "not-run",
+              "reason": "Integration and full suites belong to the host's shared final gate (ARCH-30)",
+              "replaces": [],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": ""
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        },
+        {
+          "id": "49e41fadcdf19e8657a484ca",
+          "tag": "br03",
+          "host": "ihaelam-ui-MacBookPro",
+          "device": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-br03-0be39d3f",
+          "head": "4aba03ef81b1d9921f95d2514180d118999de642",
+          "agentChecks": [
+            {
+              "id": "match-report-rating",
+              "scenario": "Verify newly settled and retained match grades on the fixed integration candidate.",
+              "steps": [
+                "At phone width, reveal a newly settled own match and compare a player’s grade, minutes and own-box wins with the saved contribution.",
+                "Open an unwatched report, a report saved under the earlier formula and an ungraded legacy report."
+              ],
+              "expected": "New and retained grades agree with their saved records. Ungraded legacy reports show no rating.",
+              "observed": "Not run during planning.",
+              "evidence": [
+                "spec/tasks/done/T1073.show-own-match-ratings.md"
+              ],
+              "status": "not-run",
+              "reason": "The planning unit had no fixed integration candidate or computer-use session.",
+              "replaces": [
+                "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
+              ],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "Reuses T1073’s acceptance check and its existing E2E replacement."
+            },
+            {
+              "id": "ballon-dor-rating",
+              "scenario": "Verify rated and legacy Ballon d’Or podiums on the fixed integration candidate.",
+              "steps": [
+                "At phone width, open Club Records and compare a newly closed rated podium’s order, total points, average rating, rated minutes and rating points with the archive.",
+                "Open retained and ungraded awards, reload the view and open a podium player’s sheet."
+              ],
+              "expected": "Rated podiums show the archived evidence, retained podiums preserve their order and points, and ungraded awards show no rating evidence. The view remains usable after reload.",
+              "observed": "Not run during planning.",
+              "evidence": [
+                "spec/tasks/done/T1074.show-ballon-dor-rating-evidence.md"
+              ],
+              "status": "not-run",
+              "reason": "The planning unit had no fixed integration candidate or computer-use session.",
+              "replaces": [
+                "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
+              ],
+              "stage": "integration",
+              "required": true,
+              "owner": "host",
+              "candidate": null,
+              "duplicationReason": "Reuses T1074’s acceptance check and its existing E2E replacement."
+            },
+            {
+              "id": "T1123-full-replay",
+              "scenario": "Full-cohort rating and award integration validation",
+              "steps": [
+                "Run T1124's full replay on the fixed integration candidate."
+              ],
+              "expected": "Host reviews full-cohort rating ranges and award distribution.",
+              "observed": "Not run in this unit; T1124 owns the full replay.",
+              "evidence": [
+                "artifacts/benchmarks/rating-award-261201/README.md"
+              ],
+              "status": "not-run",
+              "reason": "Integration-stage coverage is deferred to the capable host; T1124 owns the full replay.",
+              "replaces": [],
+              "stage": "integration",
+              "required": false,
+              "owner": "capable host",
+              "candidate": null,
+              "duplicationReason": ""
+            },
+            {
+              "id": "T1073",
+              "scenario": "Match-report rating integration acceptance",
+              "steps": [
+                "Compare new and retained match reports with saved ratings, minutes, and own-box wins; check legacy reports and the E2E replacement."
+              ],
+              "expected": "Report values match saved facts; legacy reports show the unavailable-grade state.",
+              "observed": "Not run by this unit; handed off to the capable integration host.",
+              "evidence": [
+                "T1073 E2E replacement"
+              ],
+              "status": "not-run",
+              "reason": "Integration computer-use belongs to the host.",
+              "replaces": [
+                "T1073"
+              ],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable integration host",
+              "candidate": null,
+              "duplicationReason": "Reuses T1073's E2E replacement."
+            },
+            {
+              "id": "T1074",
+              "scenario": "Ballon d’Or rating integration acceptance",
+              "steps": [
+                "Compare new and retained podium order, points, and rating evidence with the archive, including legacy data, reload, and player sheet."
+              ],
+              "expected": "Displayed podium facts match the archive; legacy rating evidence remains unavailable.",
+              "observed": "Not run by this unit; handed off to the capable integration host.",
+              "evidence": [
+                "T1074 E2E replacement"
+              ],
+              "status": "not-run",
+              "reason": "Integration computer-use belongs to the host.",
+              "replaces": [
+                "T1074"
+              ],
+              "stage": "integration",
+              "required": true,
+              "owner": "capable integration host",
+              "candidate": null,
+              "duplicationReason": "Reuses T1074's E2E replacement."
+            }
+          ],
+          "verificationCommands": [],
+          "publication": "merge"
+        }
+      ],
+      "deferred": [
+        {
+          "id": "85b2d45965b2d07e73f2e8fb",
+          "tag": "np19",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+          "status": "paused",
+          "at": "2026-11-18T20:53:44.088Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "ea1a0db8eec814a3c131d34b",
+          "tag": "sv19",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-sv19-0cc2a73b",
+          "status": "paused",
+          "at": "2026-11-19T13:00:21.749Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "bdd614ebd62a8dd70a0866a2",
+          "tag": "facauto",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-facauto-7fb6ee3c",
+          "status": "paused",
+          "at": "2026-11-19T16:52:06.078Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "fb13eadd7bf9b51d38f9f565",
+          "tag": "ovr20",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-ovr20-f773a1bb",
+          "status": "paused",
+          "at": "2026-11-20T03:33:51.725Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "4cfd772b0e7dc044bcc22ca4",
+          "tag": "fs24h",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-fs24h-dbfd0a77",
+          "status": "paused",
+          "at": "2026-11-24T18:09:34.655Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "2b5da33895e04a910703597e",
+          "tag": "rate30",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-rate30-0a1dbf4e",
+          "status": "paused",
+          "at": "2026-11-30T02:55:38.477Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "0f884f5cb8b6c435d96eb549",
+          "tag": "st30",
+          "host": "hq-dev1-pve2-vm2",
+          "branch": "gusta-session-start-st30-f3d01c68",
+          "status": "paused",
+          "at": "2026-11-30T10:57:58.325Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "cc8af490f85e548b627d34e1",
+          "tag": "si01",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-self-improve-si01-d9be77fe",
+          "status": "working",
+          "at": "2026-11-30T15:38:03.781Z",
+          "reason": "no-signal"
+        },
+        {
+          "id": "b44355853018128fe699a846",
+          "tag": "br01",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-br01-c2cebb7d",
+          "status": "paused",
+          "at": "2026-11-30T15:57:25.806Z",
+          "reason": "session-ended"
+        },
+        {
+          "id": "dbfe5a1c866d89c1352072b3",
+          "tag": "br02",
+          "host": "ihaelam-ui-MacBookPro",
+          "branch": "gusta-session-start-br02-f56f6361",
+          "status": "paused",
+          "at": "2026-11-30T16:43:18.999Z",
+          "reason": "session-ended"
+        }
+      ],
+      "at": "2026-11-30T23:42:30.351Z",
+      "deadline": "2026-12-01T00:44:04.660Z",
+      "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
+      "checks": [
+        {
+          "command": "verification-plan:scripts/verification-plan.json",
+          "schemaVersion": 1,
+          "ok": true,
+          "exitCode": 0,
+          "cached": false,
+          "timedOut": false,
+          "cancelled": false,
+          "stale": false,
+          "ms": 818157,
+          "scope": {
+            "TIER": "batch",
+            "DIFF_BASE": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
+            "TASK": "",
+            "TASKS": ""
+          },
+          "commit": "44a94cef602b60454a9b537d29f91f121360291f",
+          "tree": "0725738c2e1d7a4bf8165cd1d0f47cdd398d1f00",
+          "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
+          "tail": [
+            " Test Files  564 passed (564)",
+            "      Tests  4646 passed | 3 skipped (4649)",
+            "   Start at  03:00:25",
+            "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
+            "",
+            "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
+            "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
+            "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
+          ],
+          "failedTests": [],
+          "plan": {
+            "source": "scripts/verification-plan.json",
+            "checks": [
+              "verify-batch"
+            ]
+          },
+          "checks": [
+            {
+              "id": "verify-batch",
+              "command": "pnpm run verify:batch",
+              "inputs": [
+                "*.json",
+                "*.mjs",
+                "*.toml",
+                "*.ts",
+                "*.yaml",
+                ".github",
+                ".gitignore",
+                ".node-version",
+                ".prettierignore",
+                "apps",
+                "artifacts",
+                "packages",
+                "patches",
+                "scripts",
+                "tests"
+              ],
+              "inputFingerprint": "f96d5dd1a5aa940ddb3f3f12e53b286374a10d194132dba25ecf0506a9920ddc",
+              "executionFingerprint": "817c96530c336505789fb5a62a34181be1a809578ac4a1bf9cfb79b19d9010a8",
+              "ok": true,
+              "status": "passed",
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 817532,
+              "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
+              "failedTests": [],
+              "tail": [
+                " Test Files  564 passed (564)",
+                "      Tests  4646 passed | 3 skipped (4649)",
+                "   Start at  03:00:25",
+                "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
+                "",
+                "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
+                "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
+                "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
+              ],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "failedCheckIds": [],
+          "cleanup": {
+            "scope": "process-group",
+            "signalled": false,
+            "escalated": false
+          }
+        }
+      ],
+      "agentChecks": [
+        {
+          "id": "T1088-batch",
+          "scenario": "Engine integration tests, world warm-up and the rest of the batch gate on the candidate containing the portable pow change",
+          "steps": [
+            "Host runs pnpm run verify:batch on the shared final candidate after preparing the release version (SAVE-10)"
+          ],
+          "expected": "All batch checks pass; seeded worlds refresh by fingerprint",
+          "observed": "pnpm run verify:batch (verification-plan batch tier) passed on the fixed candidate 44a94cef602b60454a9b537d29f91f121360291f in 818 s after the gate repair; the first round on f5b33963d failed only on rating goldens/digests and the stale HIST-25 retiree invariant, repaired in 44a94cef6.",
+          "evidence": [
+            "gate e9f245d5-8682-450c-ab97-156c22db4881 checks: verification-plan:scripts/verification-plan.json ok, commit 44a94cef602b60454a9b537d29f91f121360291f",
+            "spec/tasks/done/T1088.portable-pow.md result limits"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
+          "duplicationReason": ""
+        },
+        {
+          "id": "match-report-rating",
+          "scenario": "Verify newly settled and retained match grades on the fixed integration candidate.",
+          "steps": [
+            "At phone width, reveal a newly settled own match and compare a player’s grade, minutes and own-box wins with the saved contribution.",
+            "Open an unwatched report, a report saved under the earlier formula and an ungraded legacy report."
+          ],
+          "expected": "New and retained grades agree with their saved records. Ungraded legacy reports show no rating.",
+          "observed": "On a 390x844 phone viewport, 1960 ENG:0:0:8 late-season career (seed rating-acceptance-261201): before 결과 보기 the 경기 분석 리포트 region was absent; after it all 11 own lines showed grade, minutes and box wins equal to the exported save for 1960:ENG:0:0:37:2 (Ralph Carroll 9.0 … Jamie Stone 6.0). After the close, retained reports of the first (unwatched, lived in Node) and last league matches each equal exactly one saved record (1960:ENG:0:0:0:1, 1960:ENG:0:0:37:2). In a 1962 save with an ungraded 1961 report (ratings stripped) and a re-valued one (every grade one point lower), the ungraded report shows 이 경기의 평점은 기록되지 않았어요. with no grades and the re-valued one shows exactly the saved lower grades; a normal retained report equals its record.",
+          "evidence": [
+            "one-off Chromium acceptance on hq-dev1 (rebuilt tree 0725738c2, commit 02eaaf795): /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/observations-run2.json and observations.json, screenshots in /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/out-run1 and out"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [
+            "tests/e2e/analysis.spec.ts#reveals the recorded match report only after choosing the final result"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+          "duplicationReason": "Reuses T1073’s acceptance check and its existing E2E replacement."
+        },
+        {
+          "id": "ballon-dor-rating",
+          "scenario": "Verify rated and legacy Ballon d’Or podiums on the fixed integration candidate.",
+          "steps": [
+            "At phone width, open Club Records and compare a newly closed rated podium’s order, total points, average rating, rated minutes and rating points with the archive.",
+            "Open retained and ungraded awards, reload the view and open a podium player’s sheet."
+          ],
+          "expected": "Rated podiums show the archived evidence, retained podiums preserve their order and points, and ungraded awards show no rating evidence. The view remains usable after reload.",
+          "observed": "Closing 1960/61 through the UI gave a rated podium equal to the archive in order, points and rating evidence: Andrew Banks 726 (8.4, 4,505분, 214점), Paul Haase 512 (7.8, 4,035분, 161점), Corentin Richard 472 (7.5, 3,733분, 137점), rating explanation shown; unchanged after reload (7.4 s, same /history?view=ballonDor), winner sheet 발롱도르 수상 1회 (1960/61). In a 1962 save the rated 1961/62 podium matched its archive and the stepped legacy 1960/61 podium (rating removed) kept order and points 726/512/472 with 기록 없음 and the old points note, also after reload; the podium player sheet read 발롱도르 수상 1회 (1960/61) · 3위 1회 (1961/62) and settled opaque.",
+          "evidence": [
+            "one-off Chromium acceptance on hq-dev1 (rebuilt tree 0725738c2, commit 02eaaf795): /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/observations-run2.json and observations.json, screenshots in /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/out-run1 and out"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [
+            "tests/e2e/ballon-dor.spec.ts#browses the Ballon d’Or podium with our player marked and on his sheet (→WEB-111)"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+          "duplicationReason": "Reuses T1074’s acceptance check and its existing E2E replacement."
+        },
+        {
+          "id": "T1123-full-replay",
+          "scenario": "Full-cohort rating and award integration validation",
+          "steps": [
+            "Run T1124's full replay on the fixed integration candidate."
+          ],
+          "expected": "Host reviews full-cohort rating ranges and award distribution.",
+          "observed": "Optional full replay not rerun on hq-dev1; the batch on this tree passed and T1124 recorded its full-cohort replay in artifacts/benchmarks/rating-award-261201/README.md.",
+          "evidence": [
+            "artifacts/benchmarks/rating-award-261201/README.md"
+          ],
+          "status": "not-run",
+          "reason": "optional (required:false); covered by T1124 evidence",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "capable host",
+          "candidate": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1073",
+          "scenario": "Match-report rating integration acceptance",
+          "steps": [
+            "Compare new and retained match reports with saved ratings, minutes, and own-box wins; check legacy reports and the E2E replacement."
+          ],
+          "expected": "Report values match saved facts; legacy reports show the unavailable-grade state.",
+          "observed": "On a 390x844 phone viewport, 1960 ENG:0:0:8 late-season career (seed rating-acceptance-261201): before 결과 보기 the 경기 분석 리포트 region was absent; after it all 11 own lines showed grade, minutes and box wins equal to the exported save for 1960:ENG:0:0:37:2 (Ralph Carroll 9.0 … Jamie Stone 6.0). After the close, retained reports of the first (unwatched, lived in Node) and last league matches each equal exactly one saved record (1960:ENG:0:0:0:1, 1960:ENG:0:0:37:2). In a 1962 save with an ungraded 1961 report (ratings stripped) and a re-valued one (every grade one point lower), the ungraded report shows 이 경기의 평점은 기록되지 않았어요. with no grades and the re-valued one shows exactly the saved lower grades; a normal retained report equals its record.",
+          "evidence": [
+            "one-off Chromium acceptance on hq-dev1 (rebuilt tree 0725738c2, commit 02eaaf795): /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/observations-run2.json and observations.json, screenshots in /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/out-run1 and out"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [
+            "T1073"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable integration host",
+          "candidate": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+          "duplicationReason": "Reuses T1073's E2E replacement."
+        },
+        {
+          "id": "T1074",
+          "scenario": "Ballon d’Or rating integration acceptance",
+          "steps": [
+            "Compare new and retained podium order, points, and rating evidence with the archive, including legacy data, reload, and player sheet."
+          ],
+          "expected": "Displayed podium facts match the archive; legacy rating evidence remains unavailable.",
+          "observed": "Closing 1960/61 through the UI gave a rated podium equal to the archive in order, points and rating evidence: Andrew Banks 726 (8.4, 4,505분, 214점), Paul Haase 512 (7.8, 4,035분, 161점), Corentin Richard 472 (7.5, 3,733분, 137점), rating explanation shown; unchanged after reload (7.4 s, same /history?view=ballonDor), winner sheet 발롱도르 수상 1회 (1960/61). In a 1962 save the rated 1961/62 podium matched its archive and the stepped legacy 1960/61 podium (rating removed) kept order and points 726/512/472 with 기록 없음 and the old points note, also after reload; the podium player sheet read 발롱도르 수상 1회 (1960/61) · 3위 1회 (1961/62) and settled opaque.",
+          "evidence": [
+            "one-off Chromium acceptance on hq-dev1 (rebuilt tree 0725738c2, commit 02eaaf795): /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/observations-run2.json and observations.json, screenshots in /tmp/claude-2378/-home-deep-haeram-haeram-soccor/ee6a9484-331d-4593-b646-3fb48b631b48/scratchpad/accept/out-run1 and out"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [
+            "T1074"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "capable integration host",
+          "candidate": "02eaaf795e5a0065c37073869182ea35da92ed1b",
+          "duplicationReason": "Reuses T1074's E2E replacement."
+        }
+      ],
+      "rounds": [
+        {
+          "candidate": "f5b33963d1a0305181bed8e39e4e3bb3bdbcebd4",
+          "checks": [
+            {
+              "command": "verification-plan:scripts/verification-plan.json",
+              "schemaVersion": 1,
+              "ok": false,
+              "exitCode": 1,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 1340365,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "f5b33963d1a0305181bed8e39e4e3bb3bdbcebd4",
+              "tree": "262139d6b106889933ca1a43ec8346efdf3ae518",
+              "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-441933b0-0baa-48fc-9505-79970cfc0e8a.log",
+              "tail": [
+                "     12|     });",
+                "     13| });",
+                "",
+                "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯",
+                "",
+                "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":97910,\"started\":\"2026-11-30T17:24:22.449Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T17:45:47.832Z\",\"elapsedMs\":1285302,\"commandExitCode\":1,\"afterExitCode\":1}",
+                "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/report.json\"}",
+                " ELIFECYCLE  Command failed with exit code 1."
+              ],
+              "failedTests": [
+                "× settles exactly the records and ledgers of the source before the optimisations 6751ms",
+                "× keeps full legal squads, unique identities and ordered division means across the war 7051ms",
+                "× takeover-and-commercial-decisions 8454ms",
+                "× french-redenomination 50884ms",
+                "× modern-european-season 57485ms",
+                "× current-responsibilities-and-manual-events 1661ms",
+                "FAIL  |integration| packages/engine/src/full-model-throughput.test.ts > complete-result throughput (T285) > settles exactly the records and ledgers of the source before the optimisations",
+                "FAIL  |integration| packages/engine/src/persisted-world.integration.test.ts > the persisted world from 1930 to 1970 > keeps full legal squads, unique identities and ordered division means across the war",
+                "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > takeover-and-commercial-decisions",
+                "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > french-redenomination",
+                "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > modern-european-season",
+                "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > current-responsibilities-and-manual-events"
+              ],
+              "plan": {
+                "source": "scripts/verification-plan.json",
+                "checks": [
+                  "verify-batch"
+                ]
+              },
+              "checks": [
+                {
+                  "id": "verify-batch",
+                  "command": "pnpm run verify:batch",
+                  "inputs": [
+                    "*.json",
+                    "*.mjs",
+                    "*.toml",
+                    "*.ts",
+                    "*.yaml",
+                    ".github",
+                    ".gitignore",
+                    ".node-version",
+                    ".prettierignore",
+                    "apps",
+                    "artifacts",
+                    "packages",
+                    "patches",
+                    "scripts",
+                    "tests"
+                  ],
+                  "inputFingerprint": "361c5386fee9229d658ec1bcf749558ce930db91bf1106bfad466f2fe5d4a1ff",
+                  "executionFingerprint": "215dc8fae39561041abf48f387dd1d68f7d27408033c00b85b0c345b7a317e7e",
+                  "ok": false,
+                  "status": "failed",
+                  "exitCode": 1,
+                  "cached": false,
+                  "timedOut": false,
+                  "cancelled": false,
+                  "stale": false,
+                  "ms": 1339914,
+                  "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-441933b0-0baa-48fc-9505-79970cfc0e8a.log",
+                  "failedTests": [
+                    "× settles exactly the records and ledgers of the source before the optimisations 6751ms",
+                    "× keeps full legal squads, unique identities and ordered division means across the war 7051ms",
+                    "× takeover-and-commercial-decisions 8454ms",
+                    "× french-redenomination 50884ms",
+                    "× modern-european-season 57485ms",
+                    "× current-responsibilities-and-manual-events 1661ms",
+                    "FAIL  |integration| packages/engine/src/full-model-throughput.test.ts > complete-result throughput (T285) > settles exactly the records and ledgers of the source before the optimisations",
+                    "FAIL  |integration| packages/engine/src/persisted-world.integration.test.ts > the persisted world from 1930 to 1970 > keeps full legal squads, unique identities and ordered division means across the war",
+                    "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > takeover-and-commercial-decisions",
+                    "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > french-redenomination",
+                    "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > modern-european-season",
+                    "FAIL  |contract| tests/fixtures/portable.contract.test.ts > portable web and future Dart golden facts > current-responsibilities-and-manual-events"
+                  ],
+                  "tail": [
+                    "     12|     });",
+                    "     13| });",
+                    "",
+                    "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯",
+                    "",
+                    "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":97910,\"started\":\"2026-11-30T17:24:22.449Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T17:45:47.832Z\",\"elapsedMs\":1285302,\"commandExitCode\":1,\"afterExitCode\":1}",
+                    "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T17-23-28-456Z-95554/report.json\"}",
+                    " ELIFECYCLE  Command failed with exit code 1."
+                  ],
+                  "cleanup": {
+                    "scope": "process-group",
+                    "signalled": false,
+                    "escalated": false
+                  }
+                }
+              ],
+              "failedCheckIds": [
+                "verify-batch"
+              ],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-11-30T17:45:49.350Z"
+        },
+        {
+          "candidate": "44a94cef602b60454a9b537d29f91f121360291f",
+          "checks": [
+            {
+              "command": "verification-plan:scripts/verification-plan.json",
+              "schemaVersion": 1,
+              "ok": true,
+              "exitCode": 0,
+              "cached": false,
+              "timedOut": false,
+              "cancelled": false,
+              "stale": false,
+              "ms": 818157,
+              "scope": {
+                "TIER": "batch",
+                "DIFF_BASE": "491ac7ad2d8d68d4dd1eaac215ce9d650be32d11",
+                "TASK": "",
+                "TASKS": ""
+              },
+              "commit": "44a94cef602b60454a9b537d29f91f121360291f",
+              "tree": "0725738c2e1d7a4bf8165cd1d0f47cdd398d1f00",
+              "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
+              "tail": [
+                " Test Files  564 passed (564)",
+                "      Tests  4646 passed | 3 skipped (4649)",
+                "   Start at  03:00:25",
+                "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
+                "",
+                "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
+                "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
+                "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
+              ],
+              "failedTests": [],
+              "plan": {
+                "source": "scripts/verification-plan.json",
+                "checks": [
+                  "verify-batch"
+                ]
+              },
+              "checks": [
+                {
+                  "id": "verify-batch",
+                  "command": "pnpm run verify:batch",
+                  "inputs": [
+                    "*.json",
+                    "*.mjs",
+                    "*.toml",
+                    "*.ts",
+                    "*.yaml",
+                    ".github",
+                    ".gitignore",
+                    ".node-version",
+                    ".prettierignore",
+                    "apps",
+                    "artifacts",
+                    "packages",
+                    "patches",
+                    "scripts",
+                    "tests"
+                  ],
+                  "inputFingerprint": "f96d5dd1a5aa940ddb3f3f12e53b286374a10d194132dba25ecf0506a9920ddc",
+                  "executionFingerprint": "817c96530c336505789fb5a62a34181be1a809578ac4a1bf9cfb79b19d9010a8",
+                  "ok": true,
+                  "status": "passed",
+                  "exitCode": 0,
+                  "cached": false,
+                  "timedOut": false,
+                  "cancelled": false,
+                  "stale": false,
+                  "ms": 817532,
+                  "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-8e2fac46-a8d6-4d3c-b6f9-129ecc5b63ad.log",
+                  "failedTests": [],
+                  "tail": [
+                    " Test Files  564 passed (564)",
+                    "      Tests  4646 passed | 3 skipped (4649)",
+                    "   Start at  03:00:25",
+                    "   Duration  802.16s (tests 94%, import 5%, transform 1%)",
+                    "",
+                    "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/vitest-results.json",
+                    "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":62582,\"started\":\"2026-11-30T18:00:24.406Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-11-30T18:13:47.735Z\",\"elapsedMs\":803323,\"commandExitCode\":0,\"afterExitCode\":0}",
+                    "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881/.tmp/verification/2026-11-30T18-00-10-702Z-61896/report.json\"}"
+                  ],
+                  "cleanup": {
+                    "scope": "process-group",
+                    "signalled": false,
+                    "escalated": false
+                  }
+                }
+              ],
+              "failedCheckIds": [],
+              "cleanup": {
+                "scope": "process-group",
+                "signalled": false,
+                "escalated": false
+              }
+            }
+          ],
+          "at": "2026-11-30T18:13:49.486Z"
+        }
+      ],
+      "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-e9f245d5-8682-450c-ab97-156c22db4881",
+      "branch": "integration/e9f245d5-8682-450c-ab97-156c22db4881",
+      "version": {
+        "skipped": "manual",
+        "from": "0.8.30",
+        "to": "0.8.31"
+      },
+      "ciCommands": [
+        "pnpm exec tsx scripts/chromium-shard.ts 1/5 --run",
+        "pnpm exec tsx scripts/chromium-shard.ts 2/5 --run",
+        "pnpm exec tsx scripts/chromium-shard.ts 3/5 --run",
+        "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
+        "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
+      ],
+      "from": "waiting-agent",
+      "reason": "Executor host ihaelam-ui-MacBookPro shut down at waiting-agent; candidate 44a94cef6 never reached the remote. hq-dev1 rebuilt its exact tree 0725738c2 (f5b33963d + repair 4b3430a7f = 02eaaf795e5a0065c37073869182ea35da92ed1b), whose batch already passed in this gate (564 files, 4,646 tests), ran test:contract on Linux, observed the host checks in one-off Chromium (receipts below) and fast-forwarded main to 02eaaf795e5a0065c37073869182ea35da92ed1b under the owner rule. Receipts preserved here."
+    },
     {
       "token": "992a85d0-2b0c-4f40-b673-da216c7b24d4",
       "owner": "st30",
