@@ -36,5 +36,4 @@ export * from './match-model';
 export * from './manager-history';
 export * from './manager-history-view';
 
-export * from './hall-of-fame';
 export * from './versions';
