@@ -295,6 +295,7 @@
 | T1093 | mn30 | gusta-session-start-mn30-dff58c5b | 699e648f1 | 2026-11-30T15:19Z |
 
 ## log
+- 261130 gusta-create-task T1111 T1112 T1113: MATCH@73 and PLAYER@24; task-tier checks passed for the planning tree
 - 261130 gusta-create-task MATCH PLAYER start
 - 261130 gusta-update-ssot MATCH@73 PLAYER@24; T1093 references PLAYER-27 for podium record identity, so its active result must retain the podium writer contract when integrated
 - 261130 si01 gusta-self-improve start: WEB r236 MAX pace → T1114; scouts on progression speed and code structure
@@ -314,4 +315,3 @@
 - 261130 T1104 done
 - 261130 T1101 integrated
 - 261130 T1099 integrated
-- 261130 T1100 integrated
