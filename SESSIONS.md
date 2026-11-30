@@ -277,6 +277,7 @@
 - 261130 parked T1087: Locked benchmark run for T1087 is deferred past the 261130 20:30 KST deadline: the fix (a96c882bb, benchmark starts through the takeover flow) is committed and task-checked, but pnpm run benchmark needs about 3 h for 100 seasons on this shared host and would crowd out the remaining tasks and the final gate. Resume: rerun pnpm run benchmark on a quiet host (finished phases cache in .tmp/benchmark), then benchmark:browser, then close T1087.
 - 261130 decided T1106: Batch only the candidate IDs surviving cheap market eligibility checks. The SQLite adapter reads indexed keys in blocks of 256, with point fallback for stores without batches. The request-local scope preserves live/cold semantics and bounds indexed reads.
 - 261130 decided T1107: Keep the season phases in place and scope reads to the roster, free-agent pool, 256 closing lines or eight upcoming youth serials. Probe current registries by ID and reserve cold IDs from both tables.
+- 261130 decided T1087 T1109 T1110: 반복해서 끝나지 않은 T1087을 어디서 나눌까 → 인수 흐름과 작업 검사를 T1087에 두고, T1109의 저장 자료와 T1110의 브라우저 측정을 고정 후보에서 호스트가 한 번에 실행한다 (alt: 시간 제한 안에서 전체 실행을 재시도 | 부분 측정으로 완료 처리). 이전에 기록한 기준 실행은 2~3시간으로 예상됐고 현재 전체 명령은 저장된 단계도 다시 실행한다.
 
 ## unlanded
 | id | tag | branch | commit | at |
