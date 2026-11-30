@@ -2692,12 +2692,103 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-self-improve-ti30-7e7f78cb",
-      "head": "dbac784e62bd2ae11ec6e83a7d57948f6d071fba",
+      "head": "2be65132869a61997c10366c6349d2a6a9555362",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T05:05:21.530Z",
-      "agentChecks": [],
-      "verificationCommands": []
+      "at": "2026-11-30T06:05:19.240Z",
+      "agentChecks": [
+        {
+          "id": "T1100-ci-durations",
+          "scenario": "The two trimmed presentation journeys pass in CI Chromium and cost fewer worker-minutes than before",
+          "steps": [
+            "Run the next main CI Chromium shards containing tests/e2e/mobile-match-presentation.spec.ts and tests/e2e/presentation-settings.spec.ts",
+            "Read the public chromium-file-duration and failure annotations for both files"
+          ],
+          "expected": "Both files pass. Their worker-minutes are at or below 10.8 / 9.2 (mobile-match-presentation) and 11.7 / 10.3 (presentation-settings).",
+          "observed": "Not run: browser journeys run only in CI after the push (ARCH-30), and this unit has no CI candidate.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "This unit does not run Playwright locally and has no integration candidate. Only main CI can produce the duration annotations.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1099-task-checks",
+          "scenario": "Task-tier static and affected-unit checks on the spec edit",
+          "steps": [
+            "vibe check --tier task --diff-base 620690712c6bbe2d951d601346ea336c53f9acbf --task T1099"
+          ],
+          "expected": "typecheck, lint, format, i18n and affected units pass",
+          "observed": "All five checks passed, none from cache (tree 87cfe9bafa99f69385412c95e54e71c8e7a1e00f)",
+          "evidence": [
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-78aa8e82-bb6b-4a4a-b860-aab6c8120f20.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4c66969a-93ca-4305-82a3-6f4a0109f9a8.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-219265ea-f8c9-42ee-beed-a590d93e44de.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-5628dfe8-729d-4c83-8f4c-34c4e5a1c0b2.log",
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a12442a-9d0d-46a7-b99b-208f02dce1f3.log"
+          ],
+          "status": "pass",
+          "reason": "",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "task",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1099-ci-keeper-colours",
+          "scenario": "Chromium CI runs the phone-scale club-identity observation case on main",
+          "steps": [
+            "After the next main push, read the public Chromium check-run annotations for tests/e2e/club-identity-observation.spec.ts › 'the live Canvas wears the recorded stripes, checks and keeper colours at phone scale'",
+            "Classify the result as a pass, a failure in paintedWhistle's meta wait (staging did not finish in 60 s), or a failure at the keeper threshold after the frame was painted"
+          ],
+          "expected": "The case passes; a failure names its frame state",
+          "observed": "Not run: browser journeys run only in CI (ARCH-30), and no integration candidate was observed by this worker",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The browser journey belongs to CI on main, after the host commits and pushes this change",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1101-locale-exhaustive-collected",
+          "scenario": "The exhaustive locale case still renders every message of every registered locale at the same counts, collects failures and asserts once per locale, with readable failure output",
+          "steps": [
+            "Run pnpm exec vitest run --project unit apps/web/src/presentation/locale.test.ts three times before and three times after the edit",
+            "Temporarily set en-GB shell.menu to '{name} 설정' and run the case, then revert",
+            "Temporarily put Korean text in en-GB shell.menu and shell.help, add a test wrapper returning 'News {name}' for en-GB shell.gameSettings, run the case, then revert",
+            "Run vibe check --tier task --diff-base 620690712 --task T1101"
+          ],
+          "expected": "The case passes at the same render counts and finishes faster. A broken translation fails with the locale, message ID, count and rendered text, capped at 20 lines plus a count. Task-tier checks pass.",
+          "observed": "Case time went from 16.3/18.7/16.6 s to 4.5/3.5/4.2 s, with 31/31 tests passing each run. Edit (a) failed in validateLocalePack, naming shell.menu. Edit (b) failed with 'en-GB: expected [ …(21) ]', listing shell.menu and shell.help Korean-text lines and shell.gameSettings unresolved-parameter lines with counts and rendered text, then '… and 4 more'. The task-tier check passed: typecheck, lint, format, i18n and affected units 31/31.",
+          "evidence": [
+            "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-3e4f9cb3-01c0-43ce-9e0a-8eb16a0e033d.log",
+            "/tmp/claude-2378/-home-deep-haeram--gusta-worktrees-haeram-soccor-17cecd52-ti30-tests-T1101-930c3562/9f1da279-4df5-4855-902a-b52c0aed1318/scratchpad/proof-a.txt",
+            "/tmp/claude-2378/-home-deep-haeram--gusta-worktrees-haeram-soccor-17cecd52-ti30-tests-T1101-930c3562/9f1da279-4df5-4855-902a-b52c0aed1318/scratchpad/proof-b.txt",
+            "spec/tasks/T1101.locale-render-check-without-per-render-assertions.md result section"
+          ],
+          "status": "pass",
+          "reason": "Ran task-stage unit checks on this host",
+          "replaces": [],
+          "stage": "unit",
+          "required": true,
+          "owner": "task",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
+      "verificationCommands": [
+        "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n"
+      ]
     },
     "100e6b30d184208b3c131764": {
       "id": "100e6b30d184208b3c131764",
