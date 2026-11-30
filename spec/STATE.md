@@ -16,7 +16,7 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 56 | 56 | - | 1 |
-| WEB | 234 | 234 | - | 0 |
+| WEB | 235 | 235 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| test-time-261130 | converted@261130 |
 | verification-prerequisite-261116 | converted@261116 |
 | wartime-employment-261116 | converted@261116 |
 | generation-market-261116 | converted@261116 |
@@ -73,6 +74,11 @@
 | T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
 | T1087 | Fix the first-play benchmark's new-game start | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
+| T1099 | Read the keeper colours from the painted final-whistle frame | ARCH | - | todo |
+| T1100 | Drop setup the presentation journeys do not verify | ARCH | - | todo |
+| T1101 | Check every locale render without a Vitest assertion per render | ARCH | - | todo |
+| T1102 | Start the client without opening a game, and keep a corrupted switch's recovery offer | WEB SAVE | - | todo |
+| T1103 | Open no game behind the start address's slot screen | WEB SAVE | T1102 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -91,4 +97,5 @@
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
 - gusta-implement-task T1076 T1077 T1078
-- ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Host follow-up: read the first main run of the five Chromium jobs and refresh tests/e2e/shard-durations.json from their `chromium-file-duration` annotations.
+- ci30 (261130): T1095–T1097 landed (ARCH r56: five duration-balanced Chromium shards, test-level CI scheduling, per-file duration annotations, seeded season closes). Table refreshed from main run 46351352689 (longest shard 24.1 min, was 54.0); run 46354541062 passed all five in 14.4–19.6 min. club-identity-observation.spec.ts:80 failed once in 46351352689 (keeper colour 0 px at the whistle frame) and passed on the next run — watch it as a flake under test-level scheduling.
+- sl30 (261130, owner request): the start address's slot screen opens no game database (WEB r235 WEB-62); `gusta-implement-task T1102` then T1103. Making open-game itself faster is a separate perf follow-up.
