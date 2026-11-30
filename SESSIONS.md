@@ -244,6 +244,7 @@
 - 261124 suggest T1065 SAVE-3 ARCH-34: Save row skipping after T1065: a complete check of unchanged records costs what encoding them costs (1930 e2e start, 2,856 rows: JSON.stringify 60.1 ms, deep equality with committed copies 57.3 ms at best plus 254 ms to take the copies, 32-bit fingerprint 184.5 ms; artifacts/benchmarks/T1065), and the engine changes squads, people, npcSeason and playerRecords in place, so no row skipping is possible inside rowSaver/worldRows/host. Re-landing T1061 needs change marks at the engine write sites (a per-record touch passed to the host RowSaver), proven by a parity mode running the full diff beside it on the host, save-round-trip and long-career suites; host.saveRows.test.ts holds the two review cases as regression tests.
 - 261130 decided MATCH-41: 누구의 출전과 포지션을 평점에 반영할까요 → 실제 출전 시간이 양수인 선수 모두, 실제로 맡은 라인을 분 단위로 섞고 행동 수는 그대로 반영 (alt: 15분 이상만 평가 | 선수의 주 포지션 고정). 짧게 뛰어도 그 경기에서 만든 결정적 행동과 실제 배치를 반영합니다.
 - 261130 decided MATCH-42: 결정적인 수비를 어떤 사실로 읽을까요 → 정산에서 이긴 선수에게 귀속된 자기 페널티 박스 안 태클·가로채기를 가산 근거로 사용 (alt: 팀 무실점을 개인에게 배분 | 관전 장면에서 수비 행동을 추정). 공을 실제로 뺏은 선수에게 귀속되고 관전 여부에 따라 달라지지 않습니다.
+- 261130 decided MATCH-43: 행동 배점과 경기 평점 척도는 어떻게 둘까요 → 6.0 기준으로 볼 사용·수비·마무리·실수의 기여를 제한하고 실제 라인별 가중치를 적용한 뒤 1.0–10.0으로 소수 첫째 자리까지 표시 (alt: 모든 포지션에 같은 원시 합산 | 모든 행동을 90분당으로 환산). 포지션마다 중요한 역할을 반영하고 짧은 교체 출전의 한 행동이 과대 환산되는 일을 막습니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
