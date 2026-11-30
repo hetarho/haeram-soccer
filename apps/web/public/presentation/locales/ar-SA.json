@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "ar-SA",
   "messages": {
+    "award.rating.average": "متوسط التقييم",
+    "award.rating.sample": "{minutes} دقيقة مُقيّمة · {points} نقطة للجائزة",
+    "award.rating.explanation": "تجمع نقاط الموسم بين تقييم المباريات المرجّح بدقائق اللعب والأهداف والتمريرات الحاسمة والمستوى وإنجازات الفريق.",
     "match.rating.value": "التقييم {rating}",
     "match.rating.explanation": "يحدد المركز وزن المراوغات الناجحة وصناعة الفرص والعمل الدفاعي والتصديات. وتضيف قراءة اللعب مكافأة بسيطة للمساهمة من دون كرة.",
     "match.rating.noRecords": "لم تُسجَّل تقييمات للاعبين في هذه المباراة.",

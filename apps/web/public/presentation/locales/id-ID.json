@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "id-ID",
   "messages": {
+    "award.rating.average": "Nilai rata-rata",
+    "award.rating.sample": "{minutes} menit dinilai · {points} poin penghargaan",
+    "award.rating.explanation": "Poin musim menggabungkan nilai pertandingan berbobot menit bermain dengan gol, asis, kemampuan, dan prestasi tim.",
     "match.rating.value": "Nilai {rating}",
     "match.rating.explanation": "Posisi menentukan bobot keberhasilan melewati lawan, penciptaan peluang, aksi bertahan, dan penyelamatan. Kemampuan membaca permainan memberi sedikit nilai untuk kontribusi tanpa bola.",
     "match.rating.noRecords": "Nilai pemain untuk pertandingan ini tidak tercatat.",

@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "de-DE",
   "messages": {
+    "award.rating.average": "Durchschnittsnote",
+    "award.rating.sample": "{minutes} bewertete Min. · {points} Punkte für die Auszeichnung",
+    "award.rating.explanation": "Die Saisonpunkte ergeben sich aus der nach Einsatzzeit gewichteten Spielnote sowie aus Toren, Vorlagen, Spielstärke und Teamerfolgen.",
     "match.rating.value": "Spielnote {rating}",
     "match.rating.explanation": "Die Position bestimmt, wie stark erfolgreiche Dribblings, kreierte Chancen, Defensivaktionen und Paraden zählen. Gutes Spielverständnis bringt einen kleinen Bonus für die Arbeit ohne Ball.",
     "match.rating.noRecords": "Für dieses Spiel wurden keine Spielnoten gespeichert.",

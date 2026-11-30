@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "it-IT",
   "messages": {
+    "award.rating.average": "Voto medio",
+    "award.rating.sample": "{minutes} min valutati · {points} punti per il premio",
+    "award.rating.explanation": "I punti stagionali combinano il voto ponderato per i minuti giocati con gol, assist, abilità e risultati di squadra.",
     "match.rating.value": "Voto {rating}",
     "match.rating.explanation": "Il ruolo determina il peso di dribbling riusciti, occasioni create, interventi difensivi e parate. La lettura del gioco aggiunge un piccolo bonus per il lavoro senza palla.",
     "match.rating.noRecords": "Per questa partita non sono stati registrati i voti dei giocatori.",

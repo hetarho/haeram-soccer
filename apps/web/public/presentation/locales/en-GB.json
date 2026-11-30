@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "en-GB",
   "messages": {
+    "award.rating.average": "Average rating",
+    "award.rating.sample": "{minutes} rated min · {points} award points",
+    "award.rating.explanation": "Season points combine the minutes-weighted match rating with goals, assists, ability and team achievements.",
     "match.rating.value": "Rating {rating}",
     "match.rating.explanation": "Position determines how much weight successful take-ons, chance creation, defending and saves carry. Reading the play adds a small allowance for off-the-ball work.",
     "match.rating.noRecords": "No player ratings were recorded for this match.",

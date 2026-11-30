@@ -14,10 +14,15 @@
 .winner {
   color: var(--gold);
 }
-.honours {
+.honours,
+.ratingSample {
   display: block;
   color: var(--text-muted);
   font-size: 11px;
+}
+.ratingSample {
+  white-space: normal;
+  min-inline-size: 7em;
 }
 .winners {
   display: grid;

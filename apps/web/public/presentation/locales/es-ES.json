@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "es-ES",
   "messages": {
+    "award.rating.average": "Nota media",
+    "award.rating.sample": "{minutes} min valorados · {points} puntos para el premio",
+    "award.rating.explanation": "Los puntos de la temporada combinan la nota ponderada por minutos con los goles, las asistencias, la calidad y los logros del equipo.",
     "match.rating.value": "Nota {rating}",
     "match.rating.explanation": "La posición determina el peso de los regates completados, la creación de ocasiones, la defensa y las paradas. La lectura del juego añade un pequeño plus por el trabajo sin balón.",
     "match.rating.noRecords": "No se registraron notas de los jugadores en este partido.",

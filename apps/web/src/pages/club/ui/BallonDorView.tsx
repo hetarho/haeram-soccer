@@ -2,13 +2,14 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import type { BallonDorPlace, World } from '../../../../../../packages/contracts/src/types';
+import { MATCH_RATING_SCALE } from '../../../../../../packages/contracts/src/match-rating';
 import {
   BALLON_DOR_CONFIG,
   BALLON_DOR_HONOUR_LABEL,
 } from '../../../../../../packages/engine/src/ballon-dor';
 import { Panel } from '../../../shared/ui/Panel';
 import { ClubLink } from '../../../entities/club';
-import { seasonName } from '../../../presentation/format';
+import { decimal, number, seasonName } from '../../../presentation/format';
 import { PlayerLink } from '../../../entities/player';
 import { SeasonStepper } from '../../../shared/ui/SeasonStepper';
 import { useTaskState } from '../../../shared/routing/taskMemory';
@@ -127,7 +128,9 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
       </div>
       <Panel
         title={displayMessage('copy.BallonDorView.1c9671c423', { p0: seasonName(year) })}
-        note={sourceMessage('copy.BallonDorView.981c7be60a')}
+        note={richMessage(
+          season.podium[0]?.rating ? 'award.rating.explanation' : 'copy.BallonDorView.981c7be60a',
+        )}
       >
         <div className={s.tableWrap}>
           <table
@@ -143,6 +146,7 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
                 <th scope="col">{richMessage('copy.summary.68a6cf8ed8')}</th>
                 <th scope="col">{richMessage('copy.BallonDorView.8d901cc28d')}</th>
                 <th scope="col">{richMessage('copy.BallonDorView.b849877c07')}</th>
+                <th scope="col">{richMessage('award.rating.average')}</th>
                 <th scope="col">{richMessage('copy.BallonDorView.e5f25ab092')}</th>
               </tr>
             </thead>
@@ -186,6 +190,26 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
                     <td>{localizeValue(place.assists)}</td>
                     <td>{localizeValue(place.appearances)}</td>
                     <td>
+                      {place.rating ? (
+                        <>
+                          <b>
+                            {decimal(
+                              place.rating.averageTenths / MATCH_RATING_SCALE.tenthsPerPoint,
+                              1,
+                            )}
+                          </b>
+                          <small className={b.ratingSample}>
+                            {richMessage('award.rating.sample', {
+                              minutes: number(place.rating.ratedMinutes),
+                              points: number(place.rating.points),
+                            })}
+                          </small>
+                        </>
+                      ) : (
+                        richMessage('copy.SeasonReview.852bf68e8e')
+                      )}
+                    </td>
+                    <td>
                       <b>{localizeValue(place.points)}</b>
                     </td>
                   </tr>
@@ -194,18 +218,6 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
             </tbody>
           </table>
         </div>
-        <p className={s.muted}>
-          {richMessage('copy.BallonDorView.fa8334cbd3', {
-            p0: BALLON_DOR_CONFIG.goals,
-            p1: BALLON_DOR_CONFIG.assists,
-            p2: BALLON_DOR_CONFIG.honours.europe,
-            p3: BALLON_DOR_CONFIG.honours.league,
-            p4: BALLON_DOR_CONFIG.honours.cup,
-            p5: BALLON_DOR_CONFIG.classFrom,
-            p6: BALLON_DOR_CONFIG.classWeight,
-            p7: BALLON_DOR_CONFIG.appearances,
-          })}
-        </p>
       </Panel>
       <Panel
         title={displayMessage('copy.BallonDorView.44cae244aa')}

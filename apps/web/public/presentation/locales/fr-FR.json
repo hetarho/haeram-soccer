@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "fr-FR",
   "messages": {
+    "award.rating.average": "Note moyenne",
+    "award.rating.sample": "{minutes} min évaluées · {points} points pour le trophée",
+    "award.rating.explanation": "Les points de la saison combinent la note pondérée par le temps de jeu, les buts, les passes décisives, le niveau et les résultats de l’équipe.",
     "match.rating.value": "Note {rating}",
     "match.rating.explanation": "Le poste détermine le poids des dribbles réussis, des occasions créées, des actions défensives et des arrêts. La lecture du jeu apporte un léger bonus pour le travail sans ballon.",
     "match.rating.noRecords": "Aucune note de joueur n’a été enregistrée pour ce match.",

@@ -55,7 +55,33 @@ describe('the Ballon d’Or view (→WEB-111)', () => {
     expect(podium).toContain('우리 팀');
     for (const id of ['star', 'x']) expect(podium).toContain(`data-player="${id}"`);
     expect(podium).toContain('유럽 정상 · 리그 우승');
+    expect(podium).toContain('기록 없음');
     expect(html).toContain('aria-label="이전 발롱도르 시즌"');
+  });
+
+  it('shows the stored rating evidence and total for a rated podium', () => {
+    const history = world.history.map((season) =>
+      season.year === 1958
+        ? {
+            ...season,
+            ballonDor: [
+              {
+                ...place('star', 'ours', 390),
+                rating: { averageTenths: 76, ratedMinutes: 2700, points: 192 },
+              },
+              {
+                ...place('x', 'rival', 120),
+                rating: { averageTenths: 68, ratedMinutes: 2700, points: 96 },
+              },
+            ],
+          }
+        : season,
+    );
+    const html = render({ ...world, history });
+    expect(html).toContain('평균 평점');
+    expect(html).toContain('>7.6<');
+    expect(html).toContain('192점 반영');
+    expect(html).toContain('>390<');
   });
 
   it('lists winners newest first and counts wins by player and by club', () => {

@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "ja-JP",
   "messages": {
+    "award.rating.average": "平均評価点",
+    "award.rating.sample": "評価対象 {minutes}分・賞の得点に{points}点を加算",
+    "award.rating.explanation": "シーズン得点は、出場時間で重み付けした試合評価に、ゴール、アシスト、実力、チーム成績を加えて決まります。",
     "match.rating.value": "評価点 {rating}",
     "match.rating.explanation": "ドリブル突破、チャンスメイク、守備、セーブの比重はポジションごとに異なります。プレーを読む力によるオフザボールの貢献も少し加点します。",
     "match.rating.noRecords": "この試合の選手評価は記録されていません。",

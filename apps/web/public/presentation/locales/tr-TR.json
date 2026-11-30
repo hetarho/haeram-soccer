@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "tr-TR",
   "messages": {
+    "award.rating.average": "Ortalama maç puanı",
+    "award.rating.sample": "{minutes} dk değerlendirildi · ödüle {points} puan",
+    "award.rating.explanation": "Sezon puanı, süreye göre ağırlıklandırılan maç puanını goller, asistler, yetenek ve takım başarılarıyla birleştirir.",
     "match.rating.value": "Maç puanı {rating}",
     "match.rating.explanation": "Başarılı çalımların, yaratılan fırsatların, savunma hamlelerinin ve kurtarışların ağırlığı pozisyona göre değişir. Oyunu okuma becerisi, topsuz katkıya küçük bir ek puan sağlar.",
     "match.rating.noRecords": "Bu maçta oyuncu puanları kaydedilmedi.",

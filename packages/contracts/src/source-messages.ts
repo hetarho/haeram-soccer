@@ -1,5 +1,9 @@
 /** Canonical source-language message resource. Edit alongside every registered locale pack. */
 export const sourceMessages = {
+  'award.rating.average': '평균 평점',
+  'award.rating.sample': '평점 집계 {minutes}분 · {points}점 반영',
+  'award.rating.explanation':
+    '출전 시간으로 가중한 경기 평점과 골·도움, 기량, 팀 성과로 시즌 포인트를 매겨요.',
   'match.rating.value': '평점 {rating}',
   'match.rating.explanation':
     '포지션에 따라 드리블 돌파, 찬스 창출, 수비와 선방의 비중이 달라요. 축구 지능에 따른 오프더볼 기여도 소폭 반영해요.',

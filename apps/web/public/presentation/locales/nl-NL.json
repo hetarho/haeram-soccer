@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "id": "nl-NL",
   "messages": {
+    "award.rating.average": "Gemiddeld cijfer",
+    "award.rating.sample": "{minutes} beoordeelde min. · {points} punten voor de prijs",
+    "award.rating.explanation": "De seizoenspunten combineren het naar speelminuten gewogen cijfer met goals, assists, kwaliteit en teamprestaties.",
     "match.rating.value": "Cijfer {rating}",
     "match.rating.explanation": "De positie bepaalt het gewicht van geslaagde dribbels, gecreëerde kansen, verdedigende acties en reddingen. Spelinzicht levert een kleine bonus op voor werk zonder bal.",
     "match.rating.noRecords": "Voor deze wedstrijd zijn geen spelerscijfers vastgelegd.",
