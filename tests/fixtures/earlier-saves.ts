@@ -22,11 +22,14 @@ export function onPreviousRevision<T extends World>(w: T): T {
 
 /**
  * `w` as a writer before the full model's release saved it: no model metadata, season ledger or
- * record label, so a writer load records the model from its next unplayed day.
+ * record label or match rating, so a writer load records the model from its next unplayed day.
  */
 export function withoutMatchModel<T extends World>(w: T): T {
   delete w.matchModel;
   delete w.npcSeason;
-  for (const m of w.ownMatches) delete m.model;
+  for (const match of w.ownMatches) {
+    delete match.model;
+    for (const player of match.players) delete player.rating;
+  }
   return w;
 }
