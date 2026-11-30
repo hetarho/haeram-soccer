@@ -294,6 +294,7 @@
 | T1093 | mn30 | gusta-session-start-mn30-dff58c5b | 699e648f1 | 2026-11-30T15:19Z |
 
 ## log
+- 261130 si01 gusta-self-improve start: WEB r236 MAX pace → T1114; scouts on progression speed and code structure
 - 261130 gusta-update-ssot MATCH-43 PLAYER-27 start
 - 261130 T1093 done
 - 261130 T1078 done
@@ -313,4 +314,3 @@
 - 261130 T1100 integrated
 - 261130 T1084 done
 - 261130 T1103 done
-- 261130 T1102 done
