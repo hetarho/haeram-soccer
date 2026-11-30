@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T02:45Z | T1091 | gusta-session-start-st30-f3d01c68 | 33239992cbd0 | 0f884f5cb8b6c435d96eb549 |
+| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T02:46Z | - | gusta-session-start-st30-f3d01c68 | 33239992cbd0 | 0f884f5cb8b6c435d96eb549 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -254,7 +254,13 @@
 - 261130 decided MATCH-43 T1075: 두 2024/25 시즌에서 수비수 최고 평균이 공격수보다 0.56점과 0.62점 낮았음 → 수비 라인의 수비 가중치를 1.55로 높이고 기본 활동 차감을 0.50으로 조정. 시상 순위에 포지션 보너스를 따로 두는 대안보다 실제 태클·가로채기와 평점의 연결이 분명함. 같은 두 시드로 적용 후 비교.
 - 261130 decided PLAYER-27 T1094: T1090 동일 24시즌 비교에 따라 골·도움의 한계효용 공식은 전부 반영하고 평균 평점은 최대 240점을 더한다. 초기 가중치의 수비수 우승 2회에서 채택안은 1회로 줄었으며, 공격수 18회, 미드필더 5회, 골키퍼 0회다. 평점 240점 상한은 예외적으로 뛰어난 수비수나 골키퍼의 수상 가능성을 유지한다.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1091 | st30 | gusta-session-start-st30-f3d01c68 | 33239992cbd0 | 2026-11-30T02:46Z |
+
 ## log
+- 261130 T1091 done
 - 261130 plan o30 published to main (1a8cefc14) after rebase; T1093 base PLAYER@23; line refs refreshed
 - 261130 T1094 done
 - 261130 T1090 done
@@ -274,4 +280,3 @@
 - 261124 T1067 done
 - 261124 fix client: one 120 s engine silence limit; season-close next-event and the settings command after it failed the worker on a busy 2-core runner (main 45417944693)
 - 261124 T1066 done
-- 261124 T1065 done
