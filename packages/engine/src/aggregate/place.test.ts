@@ -334,3 +334,120 @@ describe('process place tables and shared placed weights (T941)', () => {
     expect(AC.place.iterations).toBeGreaterThan(0);
   });
 });
+
+/** Scratch of `fitBeforeT1122`, apart from the production fit's. */
+let BEFORE_SCRATCH = new Float64Array(0);
+
+/** `fitPlaceWeights` as it stood before T1122, verbatim apart from its names. */
+function fitBeforeT1122(groups: readonly PlaceGroup[]): number[][] {
+  if (groups.length === 0) return [];
+  const n = groups[0]!.weights.length;
+  const size = n * (groups.length + 3);
+  if (BEFORE_SCRATCH.length < size)
+    BEFORE_SCRATCH = new Float64Array(Math.max(size, 2 * BEFORE_SCRATCH.length));
+  const expected = BEFORE_SCRATCH.subarray(0, n).fill(0),
+    scale = BEFORE_SCRATCH.subarray(n, 2 * n),
+    actual = BEFORE_SCRATCH.subarray(2 * n, 3 * n);
+  for (const g of groups) {
+    const sum = g.weights.reduce((a, b) => a + b, 0);
+    if (sum > 0) for (let p = 0; p < n; p++) expected[p]! += (g.count * g.weights[p]!) / sum;
+  }
+  for (let p = 0; p < n; p++) scale[p] = expected[p]! > 0 ? 1 : 0;
+  for (let k = 0; k < groups.length; k++) {
+    const g = groups[k]!,
+      at = (3 + k) * n;
+    for (let p = 0; p < n; p++) BEFORE_SCRATCH[at + p] = g.count * g.placed[p]!;
+  }
+  for (let iteration = 0; iteration < AC.place.iterations; iteration++) {
+    actual.fill(0);
+    for (let k = 0; k < groups.length; k++) {
+      const placed = groups[k]!.placed;
+      let sum = 0;
+      for (let p = 0; p < n; p++) sum += placed[p]! * scale[p]!;
+      if (sum > 0) {
+        const at = (3 + k) * n;
+        for (let p = 0; p < n; p++) actual[p]! += (BEFORE_SCRATCH[at + p]! * scale[p]!) / sum;
+      }
+    }
+    let converged = true;
+    for (let p = 0; p < n; p++)
+      if (!(Math.abs(actual[p]! - expected[p]!) <= 1e-10 * Math.max(1, expected[p]!))) {
+        converged = false;
+        break;
+      }
+    if (converged) break;
+    for (let p = 0; p < n; p++)
+      scale[p] = actual[p]! > 0 ? (scale[p]! * expected[p]!) / actual[p]! : 0;
+  }
+  return groups.map((g) => g.placed.map((w, p) => w * scale[p]!));
+}
+
+describe('shared row sums in the place fit (T1122)', () => {
+  const same = (a: readonly (readonly number[])[], b: readonly (readonly number[])[]) => {
+    expect(a.length).toBe(b.length);
+    a.forEach((row, k) => {
+      expect(row.length).toBe(b[k]!.length);
+      row.forEach((w, p) => expect(Object.is(w, b[k]![p]!)).toBe(true));
+    });
+  };
+
+  it('fits bit for bit as before, shared and distinct placed and weights rows mixed', () => {
+    const vector = () =>
+      fc.array(fc.integer({ min: 0, max: 100 }), { minLength: 11, maxLength: 11 });
+    fc.assert(
+      fc.property(
+        fc.array(vector(), { minLength: 1, maxLength: 5 }),
+        fc.array(vector(), { minLength: 1, maxLength: 5 }),
+        fc.array(
+          fc.record({
+            count: fc.integer({ min: 1, max: 40 }),
+            weightsAt: fc.nat(),
+            placedAt: fc.nat(),
+            // A fresh copy of a shared row: equal values under another identity.
+            copyWeights: fc.boolean(),
+            copyPlaced: fc.boolean(),
+            own: vector(),
+          }),
+          { minLength: 1, maxLength: 40 },
+        ),
+        (weightRows, placedRows, rows) => {
+          const placedShared = placedRows.map((row) => row.map((x) => x / 7));
+          const groups = rows.map((row, i): PlaceGroup => {
+            const weights = weightRows[row.weightsAt % weightRows.length]!;
+            const placed =
+              i % 5 === 4
+                ? row.own.map((x) => x / 13)
+                : placedShared[row.placedAt % placedShared.length]!;
+            return {
+              count: row.count,
+              weights: row.copyWeights ? [...weights] : weights,
+              placed: row.copyPlaced ? [...placed] : placed,
+            };
+          });
+          const fitted = fitPlaceWeights(groups);
+          same(fitted, fitBeforeT1122(groups));
+          // Groups reading one placed array share one output row.
+          groups.forEach((g, k) =>
+            groups.forEach((h, j) => {
+              if (g.placed === h.placed) expect(fitted[k]).toBe(fitted[j]);
+            }),
+          );
+        },
+      ),
+      { seed: 1122, numRuns: 300 },
+    );
+  });
+
+  it('keeps the capped, zero-sum and empty cases as before', () => {
+    const shared = [1, 0.3, 0];
+    const zero = [0, 0, 0];
+    const groups: PlaceGroup[] = [
+      { count: 9, weights: [1, 1, 1], placed: shared },
+      { count: 5, weights: zero, placed: [0.2, 1.5, 0] },
+      { count: 7, weights: [1, 3, 2], placed: shared },
+      { count: 3, weights: [1, 3, 2], placed: zero },
+    ];
+    same(fitPlaceWeights(groups), fitBeforeT1122(groups));
+    expect(fitPlaceWeights([])).toEqual([]);
+  });
+});

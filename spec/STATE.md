@@ -82,7 +82,6 @@
 | T1119 | Keep the view identity while the clock runs | ARCH | - | todo |
 | T1120 | Request the next day before the shown day renders | ARCH WEB | T1114 | todo |
 | T1121 | Skip the progress post and yield on a step's last day | ARCH | - | todo |
-| T1122 | Share place-weight row sums across groups in one fit | ARCH | - | todo |
 | T1126 | Give the 30-second x10 run-ahead test a load-tolerant timeout | ARCH | T1120 | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
 | T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
@@ -102,7 +101,7 @@
 | xf18-market | 3 | 6 | 6 | 0 | 0 | 0 | 0 | 2026-11-17T22:03:36.102Z | [history](work/xf18-market.json) |
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
-| si01-improve | 2 | 9 | 2 | 7 | 2 | 0 | 2 | 2026-11-30T16:56:35.570Z | [history](work/si01-improve.json) |
+| si01-improve | 2 | 10 | 3 | 7 | 2 | 1 | 1 | 2026-11-30T17:31:04.440Z | [history](work/si01-improve.json) |
 
 ## next
 - inspect work board for remaining tasks

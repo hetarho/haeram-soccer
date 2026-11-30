@@ -115,35 +115,63 @@ let FIT_SCRATCH = new Float64Array(0);
  * One side, period and action class. Proportional fitting preserves each line's unplaced
  * expectation while the per-group normalisation preserves the group's count. Pins (shots and
  * their feeds) are excluded from both matrices, so their already drawn credits stay exact.
+ *
+ * Groups often share a `weights` or `placed` array (`weights` and `weightsAt` hand one array to
+ * every group of a role and cell): each distinct array's sum is taken once per call or iteration
+ * and each distinct `placed` array gets one output row, shared by the groups that read it (T1122).
+ * Every element runs the same operations in the same order as one sum per group.
  */
-export function fitPlaceWeights(groups: readonly PlaceGroup[]): number[][] {
-  if (groups.length === 0) return [];
+export function fitPlaceWeights(groups: readonly PlaceGroup[]): readonly (readonly number[])[] {
+  const count = groups.length;
+  if (count === 0) return [];
   const n = groups[0]!.weights.length;
-  const size = n * (groups.length + 3);
+  // Distinct rows by identity, in first-seen order, and each group's `placed` row.
+  const rows: (readonly number[])[] = [],
+    slot: number[] = [],
+    weightRows: (readonly number[])[] = [],
+    weightSums: number[] = [];
+  for (const g of groups) {
+    let at = rows.indexOf(g.placed);
+    if (at < 0) at = rows.push(g.placed) - 1;
+    slot.push(at);
+  }
+  const distinct = rows.length;
+  const size = n * (count + 3) + distinct;
   if (FIT_SCRATCH.length < size)
     FIT_SCRATCH = new Float64Array(Math.max(size, 2 * FIT_SCRATCH.length));
-  // `expected`, `scale` and `actual`, then each group's `counted` row at `(3 + k) * n`.
+  // `expected`, `scale` and `actual`, then each group's `counted` row at `(3 + k) * n`, then each
+  // distinct `placed` row's sum.
   const expected = FIT_SCRATCH.subarray(0, n).fill(0),
     scale = FIT_SCRATCH.subarray(n, 2 * n),
-    actual = FIT_SCRATCH.subarray(2 * n, 3 * n);
+    actual = FIT_SCRATCH.subarray(2 * n, 3 * n),
+    sums = FIT_SCRATCH.subarray(n * (count + 3), size);
   for (const g of groups) {
-    const sum = g.weights.reduce((a, b) => a + b, 0);
+    let at = weightRows.indexOf(g.weights);
+    if (at < 0) {
+      at = weightRows.push(g.weights) - 1;
+      weightSums.push(g.weights.reduce((a, b) => a + b, 0));
+    }
+    const sum = weightSums[at]!;
     if (sum > 0) for (let p = 0; p < n; p++) expected[p]! += (g.count * g.weights[p]!) / sum;
   }
   for (let p = 0; p < n; p++) scale[p] = expected[p]! > 0 ? 1 : 0;
   // Each group's `count * placed[p]`, the first product of `(count * placed * scale) / sum`,
   // computed once rather than in every iteration (T983): the same products in the same order.
-  for (let k = 0; k < groups.length; k++) {
+  for (let k = 0; k < count; k++) {
     const g = groups[k]!,
       at = (3 + k) * n;
     for (let p = 0; p < n; p++) FIT_SCRATCH[at + p] = g.count * g.placed[p]!;
   }
   for (let iteration = 0; iteration < AC.place.iterations; iteration++) {
     actual.fill(0);
-    for (let k = 0; k < groups.length; k++) {
-      const placed = groups[k]!.placed;
+    for (let r = 0; r < distinct; r++) {
+      const placed = rows[r]!;
       let sum = 0;
       for (let p = 0; p < n; p++) sum += placed[p]! * scale[p]!;
+      sums[r] = sum;
+    }
+    for (let k = 0; k < count; k++) {
+      const sum = sums[slot[k]!]!;
       if (sum > 0) {
         const at = (3 + k) * n;
         for (let p = 0; p < n; p++) actual[p]! += (FIT_SCRATCH[at + p]! * scale[p]!) / sum;
@@ -161,5 +189,6 @@ export function fitPlaceWeights(groups: readonly PlaceGroup[]): number[][] {
     for (let p = 0; p < n; p++)
       scale[p] = actual[p]! > 0 ? (scale[p]! * expected[p]!) / actual[p]! : 0;
   }
-  return groups.map((g) => g.placed.map((w, p) => w * scale[p]!));
+  const fitted = rows.map((placed) => placed.map((w, p) => w * scale[p]!));
+  return slot.map((at) => fitted[at]!);
 }
