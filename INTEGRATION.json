@@ -2725,10 +2725,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-sl30b-81c06d63",
-      "head": "a2888780041200902b1583ac3f6611f45f3ea0d9",
+      "head": "0ec9e54e59e423f463af5db0ac65449f68be15e3",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T05:26:30.041Z",
+      "at": "2026-11-30T05:38:38.402Z",
       "agentChecks": [],
       "verificationCommands": []
     }
