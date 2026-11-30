@@ -13,6 +13,18 @@ export interface BallonDorRating {
   points: number;
 }
 
+/** Add one covered sample to a reducer's own destination. */
+export function accumulateRatingTotal(
+  total: PlayerRatingTotal | undefined,
+  weightedTenths: number,
+  ratedMinutes: number,
+): PlayerRatingTotal {
+  if (!total) return [weightedTenths, ratedMinutes];
+  total[0] += weightedTenths;
+  total[1] += ratedMinutes;
+  return total;
+}
+
 /** Old records may be wholly ungraded. Rated records belong to the full result path. */
 export function matchRatingsConsistent(record: MatchRecord): boolean {
   if (!record.players.some(({ rating }) => rating !== undefined)) return true;

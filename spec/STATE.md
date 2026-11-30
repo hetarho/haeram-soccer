@@ -61,7 +61,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1071 | Accumulate rated minutes in season records | ARCH MATCH HIST SAVE | T1070 | todo |
+| T1071 | Accumulate rated minutes in season records | ARCH MATCH HIST SAVE | T1070 | doing@261130.rate30 |
 | T1072 | Use season ratings in the Ballon d'Or award | ARCH PLAYER HIST CLUB SAVE | T1071 | todo |
 | T1073 | Show ratings in the own-match report | ARCH WEB MATCH HIST SAVE | T1071 | todo |
 | T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |

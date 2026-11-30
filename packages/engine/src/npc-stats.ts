@@ -7,6 +7,7 @@ import { message as sourceMessage } from '../../contracts/src/messages';
  * (→WORLD-6/11): an ID, a name and a position, never a Player object or a match trace.
  */
 import { emptyPlayerDetail, emptyTeamDetail } from '../../contracts/src/detail';
+import { accumulateRatingTotal } from '../../contracts/src/match-rating';
 import {
   activeMatchModel,
   type FullMatchRecord,
@@ -54,12 +55,18 @@ export function npcCompetition(
 
 /** A participant's totals in one competition, his clubs' contributions summed; nothing changes. */
 export function playerTotals(player: NpcPlayerTotals): Omit<NpcContribution, 'club'> {
-  const total = { appearances: 0, starts: 0, metrics: zeroMetrics(), detail: emptyPlayerDetail() };
+  const total: Omit<NpcContribution, 'club'> = {
+    appearances: 0,
+    starts: 0,
+    metrics: zeroMetrics(),
+    detail: emptyPlayerDetail(),
+  };
   for (const part of player.clubs) {
     total.appearances += part.appearances;
     total.starts += part.starts;
     add(total.metrics, part.metrics);
     add(total.detail, part.detail);
+    if (part.rating) total.rating = accumulateRatingTotal(total.rating, ...part.rating);
   }
   return total;
 }
@@ -141,7 +148,11 @@ function add(into: Metrics, row: Metrics) {
  * absent, never zero (→HIST-17). Every participant is found before anything is added, so a record naming someone
  * outside the match squads throws with the ledger untouched.
  */
-export function settleNpcSeason(w: World, playback: MatchPlayback, resultsOnly = false): void {
+export function settleNpcSeason(
+  w: Pick<World, 'npcSeason'>,
+  playback: MatchPlayback,
+  resultsOnly = false,
+): void {
   const r = playback.record;
   const stats = w.npcSeason;
   if (!stats || stats.year !== r.year) return;
@@ -217,5 +228,9 @@ export function settleNpcSeason(w: World, playback: MatchPlayback, resultsOnly =
     if (!came.has(line.id)) part.starts++;
     add(part.metrics, line.metrics);
     if (line.detail) add(part.detail, line.detail);
+    if (line.rating) {
+      const minutes = line.metrics[M.minutes]!;
+      part.rating = accumulateRatingTotal(part.rating, line.rating[0] * minutes, minutes);
+    }
   }
 }
