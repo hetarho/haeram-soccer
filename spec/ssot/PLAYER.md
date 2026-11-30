@@ -1,5 +1,5 @@
 # PLAYER Player model
-> r21 | What a player is and how he grows: attributes, positions and roles, traits, OVR, adaptation to his club and manager, development and ageing.
+> r22 | What a player is and how he grows: attributes, positions and roles, traits, OVR, adaptation to his club and manager, development and ageing.
 
 ## decisions
 - PLAYER-1 [o] Every player in the world — the own club's, the academy's and other clubs' — carries the same model: 16 attributes, positions with levels, personality and play traits, potential. Every player of a playable association's club is a persisted person who develops and ages by the rules below wherever he plays (→WORLD-16); only representative clubs field squads generated each season (→WORLD-6). A player of a club nobody owns plays at his club's 조직력 (→LEAGUE-12) in place of his own adaptation; cross-role person continuity and retirement eligibility are →WORLD-10/11. ← one model means one OVR scale and one match engine for both sides (→MATCH-2)
@@ -195,6 +195,7 @@
 - PLAYER-27 [o] Each season close from 1955/56 awards the 발롱도르 to the world's best player of the season just played, with second and third places. ← the award fans argue about every year, earned by the season rather than by reputation
   - Individual points use the settled contributions across all competitions and clubs (→!HIST-17/24). Raw production = goals × 4 + assists × 3. Bounded production = round(120 × raw / (80 + raw)). Class = max(0, closing OVR − 70) × 2.
   - If each eligible player's appearances are fully covered by rated minutes, individual points = rating points + 0.25 × bounded production + 0.50 × class. Rating points = round(240 × clamp((minute-weighted rating − 6.0) / 2.0, 0, 1) × min(1, rated minutes / 1,350)). Read the weighted mean at its full precision. This makes sustained high ratings a route to the award at every position while retaining credit for production and honours.
+  - Calibrate the common scoring rule to make defenders an exceptional minority of winners and goalkeepers rarer still. A strong season can win at any position. Use settled match form, attacking production, individual class and team results to decide each year's order.
   - If any eligible player has an unrated contributing appearance, use bounded production plus class for the entire podium. This covers the results-only era before takeover and partial rating coverage in a supported career. Apply the same version of individual points to all eligible players in that season.
   - team honours add points, each only when he played for the winning club in that competition: the European Cup (and its successor) won +180, lost in its final +75; another continental competition won +90; a top-flight league title +120; a domestic cup +45.
   - the final top-flight league place adds 80/60/45/30/20/10 points for first through sixth, zero below. Use the settled table before promotion/relegation and credit only a club for which he made a top-flight league appearance; after a move, use his best eligible finish once. A club with no settled league appearance gives no finish points.
@@ -209,6 +210,7 @@
 - in a match: slot position and role → OVR (PLAYER-6) × level (PLAYER-4) × adaptation multiplier (PLAYER-10) = 실효 OVR; role and play traits shape his choices and runs (PLAYER-5, PLAYER-9); each choice and action reads its attributes (PLAYER-2)
 
 ## chg
+- r22 261130 PLAYER-27✎ rated all-position eligibility→also calibrate a small minority of defensive winners, goalkeepers rarer than outfield defenders
 - r21 261129 PLAYER-26✎ anticipation affects movement→its hidden component also gives a bounded off-ball rating allowance · PLAYER-27✎ production plus class in all awarded seasons→minute-weighted rating points and reduced production/class for fully rated fields, previous calculation for incomplete coverage
 - r20 261118 PLAYER-7✎ three personality traits→four (+충성심, a loyalty weight read by CLUB-53/54); PLAYER-17✎ one ageing table for every player→each player's own onset shift (−4 to +5 years) and decline rate (×0.6–1.8), drawn once
 - r19 261118 PLAYER-15✎ one growth rate for every player→+a prodigy (WORLD-18) grows ×3, with ×3 the season's limit, until 18
