@@ -254,21 +254,6 @@
 - 261130 decided MATCH-43 T1075: 두 2024/25 시즌에서 수비수 최고 평균이 공격수보다 0.56점과 0.62점 낮았음 → 수비 라인의 수비 가중치를 1.55로 높이고 기본 활동 차감을 0.50으로 조정. 시상 순위에 포지션 보너스를 따로 두는 대안보다 실제 태클·가로채기와 평점의 연결이 분명함. 같은 두 시드로 적용 후 비교.
 - 261130 decided PLAYER-27 T1094: T1090 동일 24시즌 비교에 따라 골·도움의 한계효용 공식은 전부 반영하고 평균 평점은 최대 240점을 더한다. 초기 가중치의 수비수 우승 2회에서 채택안은 1회로 줄었으며, 공격수 18회, 미드필더 5회, 골키퍼 0회다. 평점 240점 상한은 예외적으로 뛰어난 수비수나 골키퍼의 수상 가능성을 유지한다.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1067 | fs24h | gusta-session-start-fs24h-dbfd0a77 | 446c52baab93 | 2026-11-24T17:10Z |
-| T1068 | rate30 | gusta-session-start-rate30-0a1dbf4e | caf55fde1 | 2026-11-30T00:11Z |
-| T1069 | rate30 | gusta-session-start-rate30-0a1dbf4e | 359609648 | 2026-11-30T00:15Z |
-| T1070 | rate30 | gusta-session-start-rate30-0a1dbf4e | 3c0e25135 | 2026-11-30T00:20Z |
-| T1071 | rate30 | gusta-session-start-rate30-0a1dbf4e | 86f27ba79 | 2026-11-30T00:26Z |
-| T1072 | rate30 | gusta-session-start-rate30-0a1dbf4e | 4dfc1946c | 2026-11-30T00:31Z |
-| T1073 | rate30 | gusta-session-start-rate30-0a1dbf4e | e5679a856 | 2026-11-30T00:36Z |
-| T1075 | rate30 | gusta-session-start-rate30-0a1dbf4e | 28cbce5a3 | 2026-11-30T00:40Z |
-| T1074 | rate30 | gusta-session-start-rate30-0a1dbf4e | c57cb319d | 2026-11-30T00:46Z |
-| T1090 | rate30 | gusta-session-start-rate30-0a1dbf4e | 179d8a903 | 2026-11-30T01:01Z |
-| T1094 | rate30 | gusta-session-start-rate30-0a1dbf4e | ce9aa2ec6 | 2026-11-30T01:05Z |
-
 ## log
 - 261130 T1094 done
 - 261130 T1090 done
