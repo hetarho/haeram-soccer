@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { CHROMIUM_TEST_DIR } from './scripts/chromium-shard';
 import { browserTestPort } from './tests/config/browser-port';
 // The run's own free port unless BROWSER_TEST_PORT names one (dev reuse needs a named port).
 const port = browserTestPort();
@@ -15,21 +16,30 @@ const CI = !!process.env.CI;
  * former width) and schedules case by case, which no spec prevents: none runs serially or shares
  * `beforeAll`/`afterAll` state, and the world cache locks per entry. CI runs two workers, as many
  * as its four-core runners hold at two cores each (three stretched the 1950 generation journey
- * from 142–158 s past its 180 s; 261117), and file-level scheduling, so `--shard` still splits by
- * file.
+ * from 142–158 s past its 180 s; 261117), and also schedules test by test: each CI job runs only
+ * the spec files `scripts/chromium-shard.ts` assigns it by duration, not a `--shard` split.
  */
 const localChromiumWorkers = Math.max(1, Math.trunc(Number(process.env.E2E_WORKERS)) || 5);
 export default defineConfig({
-  testDir: 'tests/e2e',
+  testDir: CHROMIUM_TEST_DIR,
   // Sessions on a shared host take turns: one browser run at a time per clone.
   globalSetup: './tests/e2e/global-lock.ts',
   timeout: CI ? 150000 : 30000,
   expect: { timeout: CI ? 30000 : 5000 },
   workers: CI ? 2 : Math.max(3, localChromiumWorkers),
   // On CI each failing journey also becomes a check annotation, readable on the run page
-  // without the job log.
+  // without the job log (stock `github`, with its run summary), and so do the ten longest files
+  // over a minute, summed across workers (tests/config/chromium-annotations.ts), the source of the
+  // shard duration table. The stock slow-file report counts only files one worker ran, so it is off.
+  ...(CI ? { reportSlowTests: null } : {}),
   reporter: [
-    ...(CI ? ([['github'], ['dot']] as const) : ([['list']] as const)),
+    ...(CI
+      ? ([
+          ['github'],
+          ['dot'],
+          ['./tests/config/chromium-annotations.ts', { threshold: 60_000, max: 10 }],
+        ] as const)
+      : ([['list']] as const)),
     ['json', { outputFile: '.tmp/verification/e2e-results.json' }],
   ],
   // A local trace keeps DOM snapshots, network, console and sources but no screencast: filming
@@ -48,7 +58,8 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      ...(CI ? {} : { workers: localChromiumWorkers, fullyParallel: true }),
+      fullyParallel: true,
+      ...(CI ? {} : { workers: localChromiumWorkers }),
       use: { ...devices['Desktop Chrome'] },
     },
   ],
