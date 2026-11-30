@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "fr-FR",
   "messages": {
+    "match.rating.invalidRecord": "Le relevé des notes du match est invalide.",
     "fans.disposition.title": "Profil des supporters",
     "fans.disposition.results": "Attachés aux résultats {percent}% · Privilégient les résultats en championnat et les succès de la saison.",
     "fans.disposition.identity": "Attachés à l’identité {percent}% · Réagissent aux ventes de vedettes et de titulaires formés au club, ainsi qu’aux changements d’identité du club.",

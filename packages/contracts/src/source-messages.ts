@@ -1,5 +1,6 @@
 /** Canonical source-language message resource. Edit alongside every registered locale pack. */
 export const sourceMessages = {
+  'match.rating.invalidRecord': '경기 평점 기록이 올바르지 않습니다.',
   'progression.clockRunning.dimReason':
     '자동 진행 중에는 현재 날짜의 정보가 아직 계산되지 않아 이 영역을 볼 수 없습니다.',
   'fans.disposition.title': '팬 성향',

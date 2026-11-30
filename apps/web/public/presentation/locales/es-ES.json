@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "es-ES",
   "messages": {
+    "match.rating.invalidRecord": "El registro de valoraciones del partido no es válido.",
     "fans.disposition.title": "Perfil de la afición",
     "fans.disposition.results": "Resultadistas {percent}% · Valoran los resultados de liga y los logros de la temporada.",
     "fans.disposition.identity": "Defensores de la identidad {percent}% · Reaccionan a la venta de estrellas y titulares de la cantera y a los cambios de identidad del club.",

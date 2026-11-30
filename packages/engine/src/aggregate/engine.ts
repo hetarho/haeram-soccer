@@ -18,7 +18,11 @@ import type {
   World,
 } from '../../../contracts/src/types';
 import { injuryChance } from '../careers';
+import type { MatchPlayerRating } from '../../../contracts/src/match-rating';
+import type { Line } from '../../../contracts/src/player';
 import { subPolicyFor } from '../match/changes';
+import { calculateMatchRating } from '../match/rating';
+import { anticipationPersonality } from '../match/tendencies';
 import { aggregateAddedTime } from './count';
 export { aggregateAddedTime } from './count';
 import { PENALTY_CONFIG } from '../match/config';
@@ -452,13 +456,28 @@ export function aggregateRecord(
     ...f,
     score: { home: facts.score[0], away: facts.score[1] },
     metrics: [facts.sides[0].metrics, facts.sides[1].metrics],
-    players: players.sides.flatMap((lines, side) =>
-      lines.map((l) => ({
-        id: input.sides[side as AggregateSide].lines[l.line]!.id,
-        metrics: l.metrics,
-        detail: l.detail,
-      })),
-    ),
+    players: ([0, 1] as const).flatMap((side) => {
+      const { slots, lines } = input.sides[side];
+      const minutesByLine: Partial<Record<Line, number>>[] = [];
+      for (const stint of participation.stints[side]) {
+        const minutes = (minutesByLine[stint.line] ??= {});
+        const line = slots[stint.slot]!.line;
+        minutes[line] = (minutes[line] ?? 0) + stint.to - stint.from;
+      }
+      return players.sides[side].map(({ line, metrics, detail, boxDefensiveWins }) => {
+        const { id } = lines[line]!;
+        const tenths = calculateMatchRating(
+          metrics,
+          detail,
+          boxDefensiveWins,
+          minutesByLine[line] ?? {},
+          anticipationPersonality(id),
+        );
+        const rating: MatchPlayerRating | undefined =
+          tenths === undefined ? undefined : [tenths, boxDefensiveWins];
+        return { id, metrics, detail, ...(rating && { rating }) };
+      });
+    }),
     highlights,
     tactics: [input.sides[0].tactic, input.sides[1].tactic],
     xg: [facts.sides[0].xg / 100, facts.sides[1].xg / 100],

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { PD } from '../../../contracts/src/detail';
 import { M } from '../match/record';
+import { countPlayerFacts } from './count';
 import { deriveTeamFacts } from './ledger';
 import { attributePlayerFacts } from './players';
 import { attributionFixture } from './players.testkit';
@@ -35,7 +36,12 @@ describe('small, isolated player attribution', () => {
     ];
     const actual = Array.from({ length: 6 }, (_, index) => {
       const { players, trace } = attributed(index, false);
-      return createHash('sha256').update(JSON.stringify({ players, trace })).digest('hex');
+      const sides = players.sides.map((side) =>
+        side.map(({ line, metrics, detail }) => ({ line, metrics, detail })),
+      );
+      return createHash('sha256')
+        .update(JSON.stringify({ players: { sides, shots: players.shots }, trace }))
+        .digest('hex');
     });
     expect(actual).toEqual(expected);
   });
@@ -87,6 +93,41 @@ describe('small, isolated player attribution', () => {
       aggregateStreams(placed.input.seed, placed.input.fixture),
     );
     expect(noTrace).toEqual(placed.players);
+  });
+
+  it('counts the winning defender, using the pass destination and the take-on origin', () => {
+    const { input, plan, participation, facts } = attributionFixture();
+    const { ledger } = facts;
+    // Synthetic own-box take-on and an interception that starts in the box but ends wide.
+    const moves = ledger.sides[0].moves;
+    moves[7] = { ...moves[7]!, from: 32, to: 35 };
+    moves[1] = { ...moves[1]!, from: 32, to: 35, lineBreaking: 0 };
+    const factsWithBoxAction = deriveTeamFacts(ledger);
+    const trace: AggregateAttributionTrace = { moves: [[], []], fouls: [[], []] };
+    const players = attributePlayerFacts(
+      input,
+      plan,
+      participation,
+      factsWithBoxAction,
+      aggregateStreams(input.seed, input.fixture),
+      trace,
+    );
+    const recounted = countPlayerFacts(ledger, participation, trace, players.shots, [
+      input.sides[0].lines,
+      input.sides[1].lines,
+    ]);
+
+    const expected = [4, 5, 7].map((i) => trace.moves[0][i]!.won);
+    expect(expected.map((counts) => counts.reduce((sum, n) => sum + n, 0))).toEqual([2, 2, 3]);
+    for (const line of players.sides[1]) {
+      expect(line.boxDefensiveWins).toBe(
+        expected.reduce((sum, counts) => sum + counts[line.line]!, 0),
+      );
+      expect(line.boxDefensiveWins).toBeLessThanOrEqual(
+        line.metrics[M.tackles]! + line.metrics[M.interceptions]!,
+      );
+      expect(recounted.sides[1][line.line]!.boxDefensiveWins).toBe(line.boxDefensiveWins);
+    }
   });
 
   it('keeps a set-piece taker and the booked fouler while placing the other fouls', () => {

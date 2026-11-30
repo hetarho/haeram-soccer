@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "ar-SA",
   "messages": {
+    "match.rating.invalidRecord": "سجل تقييمات المباراة غير صالح.",
     "fans.disposition.title": "توجهات المشجعين",
     "fans.disposition.results": "المهتمون بالنتائج {percent}% · يهتمون بنتائج الدوري وإنجازات الموسم.",
     "fans.disposition.identity": "المتمسكون بالهوية {percent}% · يتأثرون ببيع النجوم والأساسيين من خريجي الأكاديمية وتغييرات هوية النادي.",

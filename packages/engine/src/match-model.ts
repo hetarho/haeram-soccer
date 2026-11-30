@@ -12,6 +12,7 @@ import {
   type FullMatchRecord,
 } from '../../contracts/src/match-model';
 import type { Incident, MatchRecord, Metrics, World } from '../../contracts/src/types';
+import { matchRatingsConsistent } from '../../contracts/src/match-rating';
 import { CURRENT_ENGINE_VERSION } from '../../contracts/src/versions';
 import { currentDay } from './calendar';
 import { M } from './match/record';
@@ -127,6 +128,7 @@ export function validateFullMatchRecord(r: MatchRecord): string[] {
   }
   if (full.lineCounts[0] + full.lineCounts[1] !== full.players.length)
     out.push(`line split ${full.lineCounts} ≠ ${full.players.length} lines`);
+  if (!matchRatingsConsistent(full)) out.push(sourceMessage('match.rating.invalidRecord'));
   if (out.length) return out;
   return [
     ...resultIssues(full),

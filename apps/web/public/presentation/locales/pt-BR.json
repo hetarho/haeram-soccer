@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "pt-BR",
   "messages": {
+    "match.rating.invalidRecord": "O registro das notas da partida é inválido.",
     "fans.disposition.title": "Perfil da torcida",
     "fans.disposition.results": "Foco em resultados {percent}% · Valorizam os resultados da liga e as conquistas da temporada.",
     "fans.disposition.identity": "Foco na identidade {percent}% · Reagem à venda de estrelas e titulares da base e às mudanças na identidade do clube.",

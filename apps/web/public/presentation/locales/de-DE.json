@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "de-DE",
   "messages": {
+    "match.rating.invalidRecord": "Die gespeicherten Spielnoten sind ungültig.",
     "fans.disposition.title": "Fan-Ausrichtung",
     "fans.disposition.results": "Erfolgsorientierte {percent}% · Legen Wert auf Ligaergebnisse und Saisonerfolge.",
     "fans.disposition.identity": "Identitätsbewusste {percent}% · Reagieren auf den Verkauf von Stars und Stammspielern aus der Jugend sowie auf Änderungen der Vereinsidentität.",

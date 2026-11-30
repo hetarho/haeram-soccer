@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "ja-JP",
   "messages": {
+    "match.rating.invalidRecord": "試合評価の記録が無効です。",
     "fans.disposition.title": "ファンの志向",
     "fans.disposition.results": "成績重視派 {percent}% · リーグ戦の結果とシーズンの成果を重視します。",
     "fans.disposition.identity": "伝統重視派 {percent}% · スターや下部組織出身の先発選手の売却、クラブのアイデンティティ変更に敏感です。",

@@ -102,8 +102,12 @@ function detailFor(m: ReturnType<typeof fixture>) {
   expect(detailIssues(detail)).toEqual([]);
   expect(validateFullMatchRecord(record)).toEqual([]);
   const rebuilt = recordOf(detail);
-  for (const key of ['metrics', 'detail', 'players', 'xg', 'incidents'] as const)
+  for (const key of ['metrics', 'detail', 'xg', 'incidents'] as const)
     expect(rebuilt[key], key).toEqual(record[key]);
+  expect(rebuilt.players).toEqual(
+    record.players.map(({ id, metrics, detail }) => ({ id, metrics, detail })),
+  );
+  expect(record.players.every(({ rating }) => rating !== undefined)).toBe(true);
   return { ...r, detail };
 }
 

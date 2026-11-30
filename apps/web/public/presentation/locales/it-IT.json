@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "it-IT",
   "messages": {
+    "match.rating.invalidRecord": "Il registro delle valutazioni della partita non è valido.",
     "fans.disposition.title": "Profilo dei tifosi",
     "fans.disposition.results": "Orientati ai risultati {percent}% · Danno peso ai risultati in campionato e ai traguardi stagionali.",
     "fans.disposition.identity": "Legati all’identità {percent}% · Reagiscono alla vendita di stelle e titolari del vivaio e ai cambiamenti dell’identità del club.",

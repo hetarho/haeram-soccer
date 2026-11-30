@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "id-ID",
   "messages": {
+    "match.rating.invalidRecord": "Catatan penilaian pertandingan tidak valid.",
     "fans.disposition.title": "Kecenderungan suporter",
     "fans.disposition.results": "Berorientasi hasil {percent}% · Mengutamakan hasil liga dan pencapaian musim.",
     "fans.disposition.identity": "Berorientasi identitas {percent}% · Bereaksi terhadap penjualan bintang dan pemain inti lulusan akademi serta perubahan identitas klub.",

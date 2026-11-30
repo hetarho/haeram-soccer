@@ -78,6 +78,7 @@ describe('revision 11 own matches on the result path', () => {
     expect(watched.record.xg).toHaveLength(2);
     expect(watched.record.detail).toHaveLength(2);
     expect(watched.record.incidents).toBeDefined();
+    expect(watched.record.players.every(({ rating }) => rating !== undefined)).toBe(true);
     expect(watched.staging).toHaveLength(2);
     expect(watched.staging!.map((s) => s.players.length)).toEqual(watched.record.lineCounts);
     const { material: _material, ...record } = watched.record;

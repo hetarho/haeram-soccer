@@ -322,6 +322,7 @@ export interface AggregateLine {
   line: number;
   metrics: Metrics;
   detail: Metrics;
+  boxDefensiveWins: number;
 }
 /** Who one shot of the ledger is credited to: shooter and, for a pass, the key passer. */
 export interface AggregateShotCredit {

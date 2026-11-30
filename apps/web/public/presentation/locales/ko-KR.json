@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "ko-KR",
   "messages": {
+    "match.rating.invalidRecord": "경기 평점 기록이 올바르지 않습니다.",
     "fans.disposition.title": "팬 성향",
     "fans.disposition.results": "성적파 {percent}% · 리그 경기 결과와 시즌 성과를 중시합니다.",
     "fans.disposition.identity": "정체성파 {percent}% · 스타와 유스 출신 주전의 매각, 구단 정체성 변화에 민감합니다.",

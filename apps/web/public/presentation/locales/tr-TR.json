@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "tr-TR",
   "messages": {
+    "match.rating.invalidRecord": "Maç puanı kaydı geçersiz.",
     "fans.disposition.title": "Taraftar eğilimleri",
     "fans.disposition.results": "Sonuç odaklılar {percent}% · Lig sonuçlarına ve sezon başarılarına önem verirler.",
     "fans.disposition.identity": "Kimlik odaklılar {percent}% · Yıldızların ve altyapıdan yetişen ilk 11 oyuncularının satışına ve kulüp kimliğindeki değişikliklere tepki verirler.",

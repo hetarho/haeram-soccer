@@ -72,18 +72,12 @@ const counted = (f: ReturnType<typeof fixture>) => {
     f.rosters,
     f.match,
   );
-  const keys = [
-    'score',
-    'metrics',
-    'detail',
-    'players',
-    'xg',
-    'incidents',
-    'regulation',
-    'shootout',
-  ] as const;
+  const keys = ['score', 'metrics', 'detail', 'xg', 'incidents', 'regulation', 'shootout'] as const;
   const rebuilt = recordOf(f.detail);
   for (const key of keys) expect(rebuilt[key], key).toEqual(record[key]);
+  expect(rebuilt.players).toEqual(
+    record.players.map(({ id, metrics, detail }) => ({ id, metrics, detail })),
+  );
   expect(detailIssues(f.detail)).toEqual([]);
   return rebuilt;
 };

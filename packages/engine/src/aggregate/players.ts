@@ -215,10 +215,7 @@ const TAKER: Record<TakerKey, readonly (readonly [AggregateAttribute, number])[]
   corner: [['crossing', 1]],
 };
 
-interface Row {
-  metrics: number[];
-  detail: number[];
-}
+type Row = Omit<AggregateLine, 'line'>;
 
 /** One side's lines, their exposures and cached weights while the match is attributed. */
 class SideLines {
@@ -269,6 +266,7 @@ class SideLines {
     this.rows = input.sides[side].lines.map(() => ({
       metrics: zeroMetrics(),
       detail: Array<number>(PLAYER_DETAIL_SIZE).fill(0),
+      boxDefensiveWins: 0,
     }));
     this.slotCount = input.sides[side].slots.length;
     this.slotLines = input.sides[side].slots.map((s) => LINE_INDEX[s.line]);
@@ -704,7 +702,7 @@ export function attributePlayerFacts(
     for (const line of recordLines(input, participation, side)) {
       const row = sides[side].rows[line]!;
       row.metrics[M.minutes] = minutes.get(line) ?? 0;
-      out[side].push({ line, metrics: row.metrics, detail: row.detail });
+      out[side].push({ line, ...row });
     }
   }
   return { sides: out, shots: credits.sort((a, b) => a.side - b.side || a.shot - b.shot) };
@@ -960,6 +958,7 @@ function attributeSide(
     const won = pass ? move.intercepted : move.attempts - move.completed;
     if (won > 0) {
       const at = pass ? traits.toBand : traits.fromBand;
+      const cell = pass ? move.to : move.from;
       const role = ROLES.defend(LAST_BAND - at, pass ? 'positioning' : 'tackling');
       const split = multinomialInto(
         r,
@@ -984,7 +983,7 @@ function attributeSide(
       for (let line = 0; line < split.length; line++) {
         const k = split[line]!;
         if (k === 0) continue;
-        creditWin(opp.rows[line]!, pass, at, k);
+        creditWin(opp.rows[line]!, pass, cell, k);
       }
     }
   }

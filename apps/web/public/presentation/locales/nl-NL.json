@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "id": "nl-NL",
   "messages": {
+    "match.rating.invalidRecord": "De wedstrijdbeoordelingen zijn ongeldig.",
     "fans.disposition.title": "Profiel van de supporters",
     "fans.disposition.results": "Resultaatgericht {percent}% · Hechten aan competitieresultaten en seizoensprestaties.",
     "fans.disposition.identity": "Identiteitsgericht {percent}% · Reageren op de verkoop van sterren en basisspelers uit de jeugd en op veranderingen van de clubidentiteit.",

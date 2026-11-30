@@ -21,10 +21,7 @@ import type {
   AggregateTeamFacts,
 } from './types';
 
-interface Row {
-  metrics: number[];
-  detail: number[];
-}
+type Row = Omit<AggregateLine, 'line'>;
 const FINAL_THIRD_BAND = COUNTER_ZONES.finalThird;
 const BIG_CHANCE = 30;
 /** What MATCH-13 reads of a move group's kind and cells, worked out once per group. */
@@ -127,10 +124,13 @@ export function creditShot(
   if (shot.outcome === 'save') keeper!.metrics[M.saves]!++;
 }
 
-/** A ball won from an opposing move, whose band is in the acting side's frame. */
-export function creditWin(row: Row, pass: boolean, band: number, count: number) {
+/** Credit the winner of a tackle or interception at the cell in the attacker's frame. */
+export function creditWin(row: Row, pass: boolean, cell: number, count: number) {
+  if (count === 0) return;
   row.metrics[pass ? M.interceptions : M.tackles]! += count;
-  if (mirrorBand(band) >= COUNTER_ZONES.highTurnover) row.detail[PD.highTurnovers]! += count;
+  if (mirrorBand(cellBand(cell)) >= COUNTER_ZONES.highTurnover)
+    row.detail[PD.highTurnovers]! += count;
+  if (inBoxCell(cell)) row.boxDefensiveWins += count;
 }
 export function creditCard(detail: number[], kind: Incident['kind']) {
   if (kind === 'yellow' || kind === 'secondYellow') detail[PD.yellowCards]!++;
@@ -161,6 +161,7 @@ export function countPlayerFacts(
     side.map((): Row => ({
       metrics: zeroMetrics(),
       detail: Array<number>(PLAYER_DETAIL_SIZE).fill(0),
+      boxDefensiveWins: 0,
     })),
   );
   for (const side of [0, 1] as const) {
@@ -180,12 +181,7 @@ export function countPlayerFacts(
         row.detail[PD.offsides]! += split.offside[line] ?? 0;
       });
       opp.forEach((row, line) => {
-        creditWin(
-          row,
-          traits.pass,
-          traits.pass ? traits.toBand : traits.fromBand,
-          split.won[line] ?? 0,
-        );
+        creditWin(row, traits.pass, traits.pass ? move.to : move.from, split.won[line] ?? 0);
         row.detail[PD.highTurnovers]! += split.recovered[line] ?? 0;
       });
     });

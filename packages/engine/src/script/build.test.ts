@@ -19,13 +19,15 @@ it('every row counts back to the record', () => {
       'score',
       'metrics',
       'detail',
-      'players',
       'xg',
       'incidents',
       'regulation',
       'shootout',
     ] as const)
       expect(rebuilt[key], `${detail.id}/${key}`).toEqual(record[key]);
+    expect(rebuilt.players, `${detail.id}/players`).toEqual(
+      record.players.map(({ id, metrics, detail }) => ({ id, metrics, detail })),
+    );
   }
   console.info(
     'T825 record recount',
