@@ -320,8 +320,10 @@
 | T1122 | work | gusta-session-self-improve-si01-d9be77fe | e7a582841648 | 2026-11-30T17:47Z |
 | T1121 | work | gusta-session-self-improve-si01-d9be77fe | 6cca51ea3257 | 2026-11-30T17:51Z |
 | T1119 | work | gusta-session-self-improve-si01-d9be77fe | 6f5bd8ea83e1 | 2026-11-30T17:57Z |
+| T1117 | work | gusta-session-self-improve-si01-d9be77fe | de0fba8a8d90 | 2026-11-30T18:15Z |
 
 ## log
+- 261130 T1117 integrated
 - 261130 T1119 integrated
 - 261130 T1115 integrated
 - 261130 T1121 integrated
@@ -341,4 +343,3 @@
 - 261130 T1115 done
 - 261130 T1111 done
 - 261130 T1079 done
-- 261130 gusta-create-task T1111 T1112 T1113: MATCH@73 and PLAYER@24; task-tier checks passed for the planning tree
