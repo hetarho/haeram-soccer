@@ -79,7 +79,6 @@
 | T1086 | Measure and cut the save after an owner decision | SAVE ARCH | T1079 | todo |
 | T1087 | Fix the first-play benchmark's new-game start | ARCH | - | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
-| T1096 | Publish Chromium file timings across workers | ARCH | - | todo |
 | T1097 | Balance five Chromium CI shards by spec duration | ARCH | T1095 T1096 | todo |
 
 ## work
