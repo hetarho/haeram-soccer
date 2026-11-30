@@ -61,7 +61,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1069 | Calculate position-weighted match ratings | ARCH MATCH PLAYER | T1068 | todo |
+| T1069 | Calculate position-weighted match ratings | ARCH MATCH PLAYER | T1068 | doing@261130.rate30 |
 | T1070 | Settle ratings with the full match record | ARCH MATCH PLAYER SAVE | T1069 | todo |
 | T1071 | Accumulate rated minutes in season records | ARCH MATCH HIST SAVE | T1070 | todo |
 | T1072 | Use season ratings in the Ballon d'Or award | ARCH PLAYER HIST CLUB SAVE | T1071 | todo |

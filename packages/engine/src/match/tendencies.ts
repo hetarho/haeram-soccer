@@ -115,6 +115,9 @@ function personality(id: string) {
   return { discipline: r(), pressing: r(), anticipation: r() };
 }
 
+/** The stable part of anticipation that is independent of trainable attributes (PLAYER-26). */
+export const anticipationPersonality = (id: string) => personality(id).anticipation;
+
 /**
  * A player's four tendencies under `manager` in `role`. Freedom reads 판단력 and none of the
  * others do, so T433 counts no attribute twice through it (→PLAYER-26).
