@@ -3628,8 +3628,8 @@
       "branch": "gusta-session-start-sd01-166fff23",
       "head": "f1720d1d5a36e026bc8ad28ac78bab55c57c7192",
       "land": "main",
-      "status": "working",
-      "at": "2026-11-30T23:58:27.451Z",
+      "status": "ready",
+      "at": "2026-11-30T23:58:33.908Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "session-ended"
