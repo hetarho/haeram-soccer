@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| agent-read-cost-261201 | converted@261201 |
 | x10-record-reads-261130 | converted@261130 |
 | test-time-261130 | converted@261130 |
 | verification-prerequisite-261116 | converted@261116 |
@@ -79,6 +80,10 @@
 | T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
 | T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
 | T1113 | Measure match ratings and award positions together | MATCH PLAYER | T1111 T1112 | todo |
+| T1115 | Split the signings module into cohesive files behind its entry | ARCH | - | todo |
+| T1116 | Move the fast Zod parser out of the schema module | ARCH | - | todo |
+| T1117 | Move squad spread and lineup selection out of the world module | ARCH | - | todo |
+| T1118 | Move NPC market top-level clusters into their own files | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -93,7 +98,6 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
-- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; scout proposals on progression speed and code structure pending approval
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
@@ -104,3 +108,4 @@
 - ti30 (261130, gusta-self-improve): review/test-time-261130 → T1099–T1101 landed (whistle-frame wait, presentation setup trims, locale render check 16.5 s → 4.1 s). Main run 46364409522 passed all five shards in 12.1–17.9 min (presentation-settings 9.5, mobile-match-presentation 9.8 worker-minutes); keep watching club-identity-observation.spec.ts:80. F3–F6, F8, F10 stay deferred and F5 parked for the owner.
 - sl30 (261130, owner request): T1102, T1103 and T1105 landed — the start address's slot screen opens no game database (WEB r235 WEB-62); a game opens from its slot's 이어하기. Pre-existing import/recovery edges found by the independent reviews are listed under limits in tasks/done/T1105. Making open-game itself faster is a separate perf follow-up (measured 261130 on hq-dev1 under load ~20–30: a 50-season career opens in ~6.7 s, a fresh 2000 takeover in ~12 s; validateWorld, rowsToWorld and saver.prime dominate).
 - gusta-implement-task T1111
+- si01 (261201, owner self-improve run until 09:00 KST): WEB r236 MAX pace → gusta-implement-task T1114; review/agent-read-cost-261201 F1–F4 → T1115–T1118 (F5 module map parked for the owner); progression speed proposals pending approval
