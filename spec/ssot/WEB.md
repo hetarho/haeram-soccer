@@ -1,5 +1,5 @@
 # WEB Browser game delivery
-> r235 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r236 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
 - WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Flutter is deferred and there is no game backend.
@@ -9,7 +9,7 @@
 - WEB-3 [x] Four difficulty levels set only the start: 쉬움 2×, 보통 1×, 어려움 0.5× and 최상 0.25× the founding annual operating budget in cash, and a starting XI at the league average plus 0, −2, −4 or −6 (→CLUB-1). Every rule, coefficient and chance is the same at every level (→LEAGUE-13), and a shared seed makes the same world. ← the start decides how hard a career is; the dice never change
 - WEB-4 [o] Home, match observation, Season, History, first-team, academy, coaching and owner-office workflows are playable views, with progress and actionable errors.
 - WEB-5 [o] Time progression has automatic and manual modes, with automatic selected for a new game. The owner can switch modes, subject to →WEB-76.
-  - automatic: paced day-by-day play at x1/x2/x5/x10 (→WEB-18), stopping for the configured events. 다음 이벤트 is unavailable in this mode.
+  - automatic: paced day-by-day play at x1/x2/x5/x10/MAX (→WEB-18), stopping for the configured events. 다음 이벤트 is unavailable in this mode.
   - manual: available with either match-eve setting, independently of business delegation (→WEB-76). Automatic play is off; 다음 이벤트 advances to the next configured stopping event or the next own fixture result under →WEB-76 and waits there. Resolving it never starts unattended play; another explicit progression action is needed.
   - both modes use the same business responsibilities and observation triggers (→WEB-45), live the same ordered days and retain the same facts (→LEAGUE-11). Mode selection is distinct from automatic play/pause.
   - preparation, watching and playing a match through remain available. Separate season-progression tools, including 한 라운드 진행, finish-season and multi-season jumps, are not public controls in either mode (→WEB-80). Saving/worker failures and critical blockers retain their existing protections.
@@ -74,9 +74,10 @@
   - the 결재함 button is always shown in the bottom control area, in both modes and while the clock runs: it carries the number of owner approvals waiting, marks the overdue ones in the theme's warning colour with their count (→!STAFF-48), and opens the owner office queue (→!WEB-100). With nothing waiting it reads 0 and stays enabled. ← approvals no longer stop the clock, so the place that holds them has to stay in sight
   - The match theatre has no season-progression transport; its presentation speed follows →WEB-32.
   - notifications/news (→WEB-51) lives in the HUD beside cash, separating global communication from progression controls; its counts and touch target remain readable without overlapping content.
-  - automatic mode keeps play/pause and one pace dropdown showing the selected x1/x2/x5/x10 value: one day per 1/0.5/0.2/0.1 seconds. The dropdown options explain each pace. Steps never wait for saving (→SAVE-8). While the page is shown every step is one day and a late step is waited for, never followed by owed days, so the visible calendar never skips a day; owed days are played only for hidden or away time (→WEB-64), and stopped time is never owed.
+  - automatic mode keeps play/pause and one pace dropdown showing the selected x1/x2/x5/x10/MAX value: one day per 1/0.5/0.2/0.1/0.01 seconds. The dropdown options explain each pace. Steps never wait for saving (→SAVE-8). While the page is shown every step is one day and a late step is waited for, never followed by owed days, so the visible calendar never skips a day; owed days are played only for hidden or away time (→WEB-64), and stopped time is never owed.
+  - MAX (x100) runs the calendar as fast as days are computed and shown, still one shown day per step; its option says so. ← the fastest pace is bound by the engine, not by the pace interval
   - automatic play has no match-day pause or animation: an own fixture day is shown at the pace like any other day.
-  - while the page is shown, the engine may compute days ahead of the shown date — at most 3 days at x1 and x2, 5 at x5 and 7 at x10 — and the calendar shows them one per pace interval; a day still computing when its turn comes is waited for. ← a slow match day is absorbed by the fast days before it without skipping a shown day (measured 261027, a 1950 ENG season at x10 with the result-identical speed-ups: 54 → about 10 visible stalls, 4.3 → about 8.9 days a second)
+  - while the page is shown, the engine may compute days ahead of the shown date — at most 3 days at x1 and x2, 5 at x5 and 7 at x10 and MAX — and the calendar shows them one per pace interval; a day still computing when its turn comes is waited for. ← a slow match day is absorbed by the fast days before it without skipping a shown day (measured 261027, a 1950 ENG season at x10 with the result-identical speed-ups: 54 → about 10 visible stalls, 4.3 → about 8.9 days a second)
     - nothing is computed past a day that will stop the clock — an observation event, a critical alert, a crisis stop (→WEB-56) or an own match eve that stops for observation — so every stop lands on the same day as it would without computing ahead, with the world on the shown date.
     - the owner's stop shows the computed days still ahead at the pace and then stops; management stays locked until they are shown (→WEB-97). Navigation between places follows the same progression rules.
     - a pace change applies to days computed from then on; days already computed are shown at the faster of the old and new pace.
@@ -643,6 +644,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r236 261201 WEB-5/18✎ paces x1/x2/x5/x10→x1/x2/x5/x10/MAX (MAX: one day per 0.01 s, as fast as days are computed and shown); compute-ahead 7 days at x10→at x10 and MAX
 - r235 261130 WEB-62✎ the start address opened the game in play behind the slot screen→the slot screen reads only the slot index and game-file list, a game opens only from its slot's 이어하기 (불러오는 중; corrupted → recovery path, the game left closed), 진행 중 marks the index's active slot, a slot-screen tab holds the playing-tab lock with no game open
 - r234 261130 WEB-1✎ Supabase and Flutter deferred→Flutter deferred, no game backend
 - r233 261129 WEB-22✎ report excludes synthetic ratings→shows settled ratings and defensive context in final and archived own-match contributions · WEB-89✎ complete settled comparison statistics→complete counters with ratings on their dedicated surfaces · WEB-111✎ podium with production, honours and points→also shows the rating sample and points used, or their absence
