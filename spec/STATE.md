@@ -65,7 +65,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1077 | Save automatic progression every 120 s | SAVE | - | todo |
-| T1084 | Extend playback by each staging reply's new frames only | MATCH WEB ARCH | - | doing@261130.st30 |
 | T1092 | Retire managers and coaches at an age drawn for each | STAFF HIST | - | todo |
 | T1078 | Store a never-clearing historic mark with every person | HIST SAVE ARCH | - | todo |
 | T1093 | Mark every person a retained record names | HIST PLAYER STAFF | T1078 | todo |
@@ -92,7 +91,7 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 
 ## next
-- gusta-implement-task T1084
+- gusta-implement-task T1085
 - gusta-implement-task T1077 T1078
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.
 - Owner-approved `/gusta-doc-review` for the wording drift listed under Chores in reports/261119-x10c; the other open items there were decided or closed on 261130 (see its next).
