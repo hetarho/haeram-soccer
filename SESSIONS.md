@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T06:08Z | T1085 | gusta-session-start-st30-f3d01c68 | 629db947526b | 0f884f5cb8b6c435d96eb549 |
+| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T06:37Z | - | gusta-session-start-st30-f3d01c68 | 629db947526b | 0f884f5cb8b6c435d96eb549 |
 | sl30b | hq-dev1-pve2-vm2 | pair | 2026-11-30T05:57Z | 2026-11-30T05:57Z | T1105 | gusta-session-start-sl30b-81c06d63 | 102a68375312 | a8b3528351bf7baf3bf3fcd0 |
 
 ## inbox
@@ -295,8 +295,10 @@
 | T1099 | work | gusta-session-self-improve-ti30-7e7f78cb | 4b9faa82b196 | 2026-11-30T06:01Z |
 | T1101 | work | gusta-session-self-improve-ti30-7e7f78cb | 2be65132869a | 2026-11-30T06:05Z |
 | T1104 | st30 | gusta-session-start-st30-f3d01c68 | a48d2de1e895 | 2026-11-30T06:08Z |
+| T1085 | st30 | gusta-session-start-st30-f3d01c68 | 629db947526b | 2026-11-30T06:37Z |
 
 ## log
+- 261130 T1085 done
 - 261130 T1104 done
 - 261130 T1101 integrated
 - 261130 T1099 integrated
@@ -316,4 +318,3 @@
 - 261130 gusta-create-task ARCH r56 T1095 T1096 T1097
 - 261130 gusta-create-task ARCH start
 - 261130 gusta-update-ssot ARCH r55 to r56; ARCH-23 CI files and season run-ins; ARCH-30 CI invocation
-- 261130 gusta-update-ssot ARCH-23 ARCH-30 start
