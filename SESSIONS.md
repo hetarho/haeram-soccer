@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | xr30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T08:32Z | 2026-11-30T10:03Z | - | gusta-session-start-xr30-966cc12e | 87faefb9c418 | 0a66fb8fa850b97972627776 |
-| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T10:02Z | 2026-11-30T10:38Z | T1108 | gusta-session-start-st30-f3d01c68 | 1034ea29c7b9 | 0f884f5cb8b6c435d96eb549 |
+| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T10:02Z | 2026-11-30T10:38Z | - | gusta-session-start-st30-f3d01c68 | 1034ea29c7b9 | 0f884f5cb8b6c435d96eb549 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -281,7 +281,13 @@
 - 261130 suggest T1081 T1085 T1084: Independent Codex read-only review of st30 (origin/main...79a22e02e, code only) found no P1 and four P2 follow-ups, landed as-is: (1) T1081 write.ts:1388 a valid 1-1 detail where both sides carry from cell 27 to 32 and score unassisted in minute 1 makes both sides yield until the step cap, so playback falls back to record-only (merge base wrote both goals); (2) T1085 world.ts:871 startersWithArrival reads a cached arrival base, so a starting outfielder injured in place after arrivalBase(w) can still be picked when previewing a fit keeper copy (merge base recomputed the XI); (3) T1084 Pitch.tsx:291 rendering the second staging reply while playback waits at 60 s mutates samples the previous draw callback still holds, which can read minute two's first sample with minute one's gait data (NaN gait distance); (4) T1084 playbackTimeline.ts:103 the endpoint check accepts [f0, correctedF1, f2, f3] after [f0, f1, f2] as an append and keeps stale f1 samples. Plan one fix task per finding with a reproducing unit test.
 - 261130 suggest T1080: T1080 closed without a change because no searched match reproduced it, but the path it names is still open: keeperChange in staging/participants.ts names a successor keeper only from a later scripted keeper credit or own goal kick, while the writer's keeperOf in script/write.ts reads the stints. A keeper who leaves with no later keeper action, followed by a corner, still reaches keeperOf's staging:input throw. Plan a small deterministic staging fixture (keeper sent off, no later keeper action, then a corner) and read the keeper from the script's stints as the one source.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1108 | st30 | gusta-session-start-st30-f3d01c68 | 1034ea29c7b9 | 2026-11-30T10:38Z |
+
 ## log
+- 261130 T1108 done
 - 261130 gusta-create-task T1087 split into T1087, T1109 and T1110
 - 261130 T1107 done
 - 261130 T1106 done
@@ -301,4 +307,3 @@
 - 261130 gusta-update-ssot WEB-62 start
 - 261130 T1082 done
 - 261130 T1098 done
-- 261130 T1081 done
