@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T02:50Z | T1076 | gusta-session-start-st30-f3d01c68 | 839b4edc7167 | 0f884f5cb8b6c435d96eb549 |
+| st30 | hq-dev1-pve2-vm2 | autopilot | 2026-11-30T02:45Z | 2026-11-30T02:50Z | - | gusta-session-start-st30-f3d01c68 | 839b4edc7167 | 0f884f5cb8b6c435d96eb549 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -258,8 +258,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T1091 | st30 | gusta-session-start-st30-f3d01c68 | 33239992cbd0 | 2026-11-30T02:46Z |
+| T1076 | st30 | gusta-session-start-st30-f3d01c68 | 839b4edc7167 | 2026-11-30T02:50Z |
 
 ## log
+- 261130 T1076 done
 - 261130 T1091 done
 - 261130 plan o30 published to main (1a8cefc14) after rebase; T1093 base PLAYER@23; line refs refreshed
 - 261130 T1094 done
@@ -279,4 +281,3 @@
 - 261129 ideation historical-era-rules kick-off-fresh-seed other-clubs-match-maps dropped by the owner (archived as converted)
 - 261124 T1067 done
 - 261124 fix client: one 120 s engine silence limit; season-close next-event and the settings command after it failed the worker on a busy 2-core runner (main 45417944693)
-- 261124 T1066 done
