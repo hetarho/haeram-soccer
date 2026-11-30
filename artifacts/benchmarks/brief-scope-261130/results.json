@@ -1,0 +1,243 @@
+[
+ {
+  "id": "T1076",
+  "bytes": 55106,
+  "briefChars": 29514,
+  "complete": true,
+  "decisions": 18,
+  "named": [
+   "ARCH-1",
+   "ARCH-19",
+   "ARCH-26"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1077",
+  "bytes": 718186,
+  "briefChars": 455753,
+  "complete": true,
+  "decisions": 322,
+  "named": [
+   "SAVE-3",
+   "SAVE-8",
+   "ARCH-5"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1078",
+  "bytes": 732612,
+  "briefChars": 461492,
+  "complete": true,
+  "decisions": 329,
+  "named": [
+   "HIST-23",
+   "HIST-25",
+   "SAVE-2",
+   "SAVE-5",
+   "SAVE-10",
+   "SAVE-11",
+   "SAVE-13",
+   "ARCH-36"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1079",
+  "bytes": 743087,
+  "briefChars": 468313,
+  "complete": true,
+  "decisions": 337,
+  "named": [
+   "ARCH-5",
+   "ARCH-13",
+   "HIST-8",
+   "HIST-14",
+   "HIST-23",
+   "HIST-25",
+   "SAVE-3",
+   "SAVE-5",
+   "SAVE-13",
+   "STAFF-16"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1080",
+  "bytes": 710947,
+  "briefChars": 451945,
+  "complete": true,
+  "decisions": 314,
+  "named": [
+   "MATCH-12",
+   "MATCH-20",
+   "MATCH-38",
+   "MATCH-39",
+   "WEB-23"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1081",
+  "bytes": 705651,
+  "briefChars": 448799,
+  "complete": true,
+  "decisions": 310,
+  "named": [
+   "MATCH-12",
+   "MATCH-38",
+   "MATCH-39",
+   "WEB-32",
+   "ARCH-34",
+   "ARCH-9"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1082",
+  "bytes": 705484,
+  "briefChars": 448807,
+  "complete": true,
+  "decisions": 311,
+  "named": [
+   "MATCH-12",
+   "MATCH-15",
+   "MATCH-38",
+   "MATCH-39"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1083",
+  "bytes": 712555,
+  "briefChars": 454704,
+  "complete": true,
+  "decisions": 315,
+  "named": [
+   "MATCH-11",
+   "MATCH-23",
+   "MATCH-38"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1084",
+  "bytes": 704245,
+  "briefChars": 448104,
+  "complete": true,
+  "decisions": 310,
+  "named": [
+   "MATCH-12",
+   "MATCH-37",
+   "MATCH-39",
+   "WEB-32",
+   "ARCH-7",
+   "ARCH-34"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1085",
+  "bytes": 702127,
+  "briefChars": 446771,
+  "complete": true,
+  "decisions": 309,
+  "named": [
+   "ARCH-5",
+   "ARCH-6",
+   "ARCH-33",
+   "ARCH-34",
+   "WORLD-16",
+   "STAFF-23"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1086",
+  "bytes": 720323,
+  "briefChars": 456909,
+  "complete": true,
+  "decisions": 322,
+  "named": [
+   "SAVE-3",
+   "SAVE-8",
+   "SAVE-32",
+   "ARCH-13",
+   "ARCH-34"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1087",
+  "bytes": 699725,
+  "briefChars": 446957,
+  "complete": true,
+  "decisions": 310,
+  "named": [
+   "ARCH-28"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1088",
+  "bytes": 713922,
+  "briefChars": 452419,
+  "complete": true,
+  "decisions": 317,
+  "named": [
+   "ARCH-5",
+   "ARCH-9",
+   "SAVE-10"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1091",
+  "bytes": 696003,
+  "briefChars": 444707,
+  "complete": true,
+  "decisions": 308,
+  "named": [
+   "ARCH-28"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1092",
+  "bytes": 717157,
+  "briefChars": 457533,
+  "complete": true,
+  "decisions": 320,
+  "named": [
+   "STAFF-16",
+   "STAFF-17",
+   "STAFF-23",
+   "STAFF-25",
+   "STAFF-35",
+   "HIST-14",
+   "HIST-18",
+   "ARCH-9"
+  ],
+  "missing": []
+ },
+ {
+  "id": "T1093",
+  "bytes": 733825,
+  "briefChars": 465805,
+  "complete": true,
+  "decisions": 329,
+  "named": [
+   "HIST-1",
+   "HIST-11",
+   "HIST-13",
+   "HIST-15",
+   "HIST-18",
+   "HIST-23",
+   "HIST-25",
+   "PLAYER-27",
+   "STAFF-44"
+  ],
+  "missing": []
+ }
+]
