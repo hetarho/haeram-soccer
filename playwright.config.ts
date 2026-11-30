@@ -28,12 +28,17 @@ export default defineConfig({
   expect: { timeout: CI ? 30000 : 5000 },
   workers: CI ? 2 : Math.max(3, localChromiumWorkers),
   // On CI each failing journey also becomes a check annotation, readable on the run page
-  // without the job log, and so do the ten longest files over a minute, summed across workers
-  // (tests/config/chromium-annotations.ts), the source of the shard duration table.
-  ...(CI ? { reportSlowTests: { threshold: 60_000, max: 10 } } : {}),
+  // without the job log (stock `github`, with its run summary), and so do the ten longest files
+  // over a minute, summed across workers (tests/config/chromium-annotations.ts), the source of the
+  // shard duration table. The stock slow-file report counts only files one worker ran, so it is off.
+  ...(CI ? { reportSlowTests: null } : {}),
   reporter: [
     ...(CI
-      ? ([['dot'], ['./tests/config/chromium-annotations.ts']] as const)
+      ? ([
+          ['github'],
+          ['dot'],
+          ['./tests/config/chromium-annotations.ts', { threshold: 60_000, max: 10 }],
+        ] as const)
       : ([['list']] as const)),
     ['json', { outputFile: '.tmp/verification/e2e-results.json' }],
   ],

@@ -1,34 +1,27 @@
 import path from 'node:path';
-import type {
-  FullConfig,
-  Reporter,
-  TestCase,
-  TestError,
-  TestResult,
-} from '@playwright/test/reporter';
+import type { FullConfig, Reporter, TestCase, TestResult } from '@playwright/test/reporter';
 
 /**
- * CI check-run annotations for the Chromium journeys, in place of Playwright's stock `github`
- * reporter (ARCH-23). Pinned Playwright 1.63 reports a slow file only while one worker ran all of
- * it, so a file whose tests spread over both workers (test-level scheduling, T1097) would go
- * unreported. This reporter sums each file's test durations across workers and publishes the
- * longest files over `reportSlowTests.threshold`, at most `reportSlowTests.max`, as warnings whose
- * message is JSON with a numeric `durationMs` (worker-milliseconds), the source the committed
- * shard duration table is refreshed from. Failures stay error annotations at their file and line
- * with Playwright's own error text.
+ * CI check-run warnings with each Chromium spec file's duration summed across workers (ARCH-23),
+ * beside Playwright's stock `github` reporter, which keeps the failure annotations and the run
+ * summary. Pinned Playwright 1.63 reports a slow file only while one worker ran all of it, so with
+ * test-level scheduling a heavy file that spreads over both workers would go unreported; CI turns
+ * the stock `reportSlowTests` off and this reporter publishes the longest files over `threshold`,
+ * at most `max`, as warnings whose message is JSON with a numeric `durationMs`
+ * (worker-milliseconds), the source the committed shard duration table is refreshed from.
  */
 
 export type SlowFileSettings = { threshold: number; max: number };
 export type FileDuration = { file: string; durationMs: number; workers: number };
 type Sample = { file: string; durationMs: number; workerIndex: number };
 
-/** Total duration per file, summed across every result and worker that ran its tests. */
+/** Total duration per file, summed across every result; tests never dispatched count no worker. */
 export function fileDurations(samples: Iterable<Sample>): FileDuration[] {
   const byFile = new Map<string, { durationMs: number; workers: Set<number> }>();
   for (const sample of samples) {
     const entry = byFile.get(sample.file) ?? { durationMs: 0, workers: new Set<number>() };
     entry.durationMs += sample.durationMs;
-    entry.workers.add(sample.workerIndex);
+    if (sample.workerIndex >= 0) entry.workers.add(sample.workerIndex);
     byFile.set(sample.file, entry);
   }
   return [...byFile].map(([file, { durationMs, workers }]) => ({
@@ -56,53 +49,24 @@ export function escapeProperty(value: string): string {
   return escapeData(value).replace(/:/g, '%3A').replace(/,/g, '%2C');
 }
 
-type Properties = { title?: string; file?: string; line?: number; col?: number };
-
-export function workflowCommand(
-  kind: 'error' | 'warning',
-  message: string,
-  properties: Properties,
-): string {
-  const props = Object.entries(properties)
-    .filter(([, value]) => value !== undefined && value !== '')
-    .map(([key, value]) => `${key}=${escapeProperty(String(value))}`)
-    .join(',');
-  return `::${kind}${props ? ` ${props}` : ''}::${escapeData(message)}`;
-}
-
-// ANSI colour sequences in Playwright's error text.
-const ANSI = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*[A-Za-z]`, 'g');
-const stripAnsi = (value: string) => value.replace(ANSI, '');
-
-/** Playwright's error text: message, source snippet and the stack frames after the message. */
-export function errorText(error: TestError): string {
-  const message = stripAnsi(error.message ?? error.value ?? '');
-  const parts = [message];
-  if (error.snippet) parts.push(stripAnsi(error.snippet));
-  const frames = stripAnsi(error.stack ?? '')
-    .split('\n')
-    .filter((line) => /^\s+at /.test(line));
-  if (frames.length) parts.push(frames.join('\n'));
-  return parts.filter((part) => part.length > 0).join('\n\n');
-}
-
 /** Repo-relative POSIX path of an absolute file, as check-run annotations name it. */
 export function repoPath(root: string, file: string): string {
   return path.relative(root, file).split(path.sep).join('/');
 }
 
 type Write = (chunk: string) => void;
+type Options = Partial<SlowFileSettings> & { write?: Write; env?: NodeJS.ProcessEnv };
 
-export default class ChromiumAnnotations implements Reporter {
+export default class ChromiumFileDurations implements Reporter {
   private readonly samples: Sample[] = [];
-  private settings: SlowFileSettings | null = null;
-  private root = process.cwd();
-
+  private readonly settings: SlowFileSettings;
   private readonly write: Write;
   private readonly env: NodeJS.ProcessEnv;
+  private root = process.cwd();
 
-  /** Playwright passes its reporter options; tests pass an output sink and environment. */
-  constructor(options: { write?: Write; env?: NodeJS.ProcessEnv } = {}) {
+  /** Playwright passes the reporter options from the config; tests also pass a sink and env. */
+  constructor(options: Options = {}) {
+    this.settings = { threshold: options.threshold ?? 60_000, max: options.max ?? 10 };
     this.write = options.write ?? ((chunk) => void process.stdout.write(chunk));
     this.env = options.env ?? process.env;
   }
@@ -112,7 +76,6 @@ export default class ChromiumAnnotations implements Reporter {
   }
 
   onBegin(config: FullConfig): void {
-    this.settings = config.reportSlowTests;
     this.root =
       this.env.GITHUB_WORKSPACE ||
       (config.configFile ? path.dirname(config.configFile) : config.rootDir);
@@ -124,57 +87,12 @@ export default class ChromiumAnnotations implements Reporter {
       durationMs: result.duration,
       workerIndex: result.workerIndex,
     });
-    if (test.outcome() === 'unexpected' && test.results.length <= test.retries) return;
-    if (!failed(test)) return;
-    const title = test.titlePath().filter(Boolean).join(' › ');
-    for (const [attempt, run] of test.results.entries())
-      for (const error of run.errors) {
-        const retry = attempt > 0 ? `retry #${attempt}\n` : '';
-        this.emit('error', `${title}\n${retry}\n${errorText(error)}`, {
-          title,
-          ...this.location(error, test.location.file),
-        });
-      }
-  }
-
-  onError(error: TestError): void {
-    this.emit('error', errorText(error), this.location(error));
   }
 
   onEnd(): void {
-    if (!this.settings) return;
-    for (const entry of slowFiles(fileDurations(this.samples), this.settings))
-      this.emit('warning', JSON.stringify(entry), {
-        title: 'chromium-file-duration',
-        file: entry.file,
-      });
-  }
-
-  private location(error: TestError, fallback?: string): Properties {
-    const file = error.location?.file ?? fallback;
-    return {
-      file: file ? repoPath(this.root, file) : undefined,
-      line: error.location?.line,
-      col: error.location?.column,
-    };
-  }
-
-  private emit(kind: 'error' | 'warning', message: string, properties: Properties) {
-    this.write(`\n${workflowCommand(kind, message, properties)}\n`);
-  }
-}
-
-/** As the stock reporter: final failures, flaky passes and interrupted cases that errored. */
-function failed(test: TestCase): boolean {
-  switch (test.outcome()) {
-    case 'unexpected':
-    case 'flaky':
-      return true;
-    case 'skipped':
-      return (
-        test.results.some((r) => r.status === 'interrupted') && test.results.some((r) => !!r.error)
-      );
-    default:
-      return false;
+    for (const entry of slowFiles(fileDurations(this.samples), this.settings)) {
+      const properties = `title=chromium-file-duration,file=${escapeProperty(entry.file)}`;
+      this.write(`\n::warning ${properties}::${escapeData(JSON.stringify(entry))}\n`);
+    }
   }
 }
