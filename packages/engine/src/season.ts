@@ -18,7 +18,7 @@ import { finishTerm, settleReputation } from './reputation';
 import { judgePromises } from './promises';
 import { qualifyManagers } from './manager-entry';
 import { refreshCoachingMarket, settleNpcCoaching } from './coaching-market';
-import { atCareerDate } from './person-careers';
+import { atCareerDate, deleteLeavers } from './person-careers';
 import { materializePeople, movePerson, returnLoan } from './npc-continuity';
 import { settleClubRounds, settleCohesion, settleStarts, settleSubs } from './adaptation';
 import { seasonTour } from './bases';
@@ -798,6 +798,8 @@ export function closeSeason(w: World, finishEurope?: (w: World) => void) {
   refreshStaffMarket(w);
   refreshFreeAgents(w);
   capFreeAgents(w);
+  // Every retirement of the close is settled: who left football without the mark leaves (→HIST-25).
+  deleteLeavers(w);
   // The new season's first day of club business opens the summer window.
   // NPC opening moves settle when this day is first advanced, after the legal opening snapshot.
   clubDay(w, false);
@@ -935,6 +937,7 @@ function closeWorldSeason(w: World, finishEurope?: (w: World) => void) {
   refreshStaffMarket(w);
   refreshFreeAgents(w);
   capFreeAgents(w);
+  deleteLeavers(w);
   clubDay(w, false);
 }
 /**

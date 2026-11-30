@@ -12,8 +12,10 @@ import type {
 } from '../../contracts/src/types';
 import { currentDay } from './calendar';
 import { retiredFromFootball } from './coaching';
-import { recordStoreOf } from '../../contracts/src/record-store';
+import { deleteRecords, isDeleted, recordStoreOf } from '../../contracts/src/record-store';
+import { deleteLeftPlayerRecords } from './player-records';
 import {
+  forgetColdPerson,
   hasPerson,
   markHistoric,
   peopleLists,
@@ -645,4 +647,57 @@ export function deriveHistoricMarks(w: World): number {
   restorePeople(w, unmarked);
   for (const id of unmarked) w.people![id]!.historic = true;
   return unmarked.length;
+}
+
+/**
+ * Whether a generated squad can derive person `id` again: a representative club's generated player
+ * or a vacancy refill (`${club}:vacancy:${slot}:${cohort}`), both named by seed, club and place
+ * (→WORLD-6). Such a person is never deleted, so a deleted ID can never be generated again; today
+ * he only gets a person by joining our club, which marks him anyway.
+ */
+function rederivable(w: World): (id: string) => boolean {
+  const prefixes = w.clubs.filter((c) => c.representative).map((c) => `${c.id}:`);
+  return (id) => id.includes(':vacancy:') || prefixes.some((prefix) => id.startsWith(prefix));
+}
+
+/**
+ * The season close's deletion by the mark (→HIST-25), run after its playing and staff
+ * retirements: everyone without the historic mark who has left football — no playing contract
+ * or free agency, no post, no open coaching or management career (`hasCurrentRole`) — leaves the
+ * game, in memory and as a cold row, with his player record, its moves and lines
+ * (`deleteLeftPlayerRecords`). A marked person stays whole (→HIST-14). Memory and cold rows are
+ * read alike, so a career deletes the same people whether or not it was saved in between
+ * (→ARCH-5); cold rows go at the next committed save (`deleteRecords`). Returns the deleted IDs.
+ */
+export function deleteLeavers(w: World): Set<string> {
+  const referenced = referencedPeople(w);
+  // A free-agent manager is in football, and the save validates that his person exists.
+  for (const free of w.managerMarket?.free ?? []) if (free.person) referenced.add(free.person);
+  const kept = rederivable(w);
+  const leaves = (person: PersonCareer) =>
+    !person.historic && !kept(person.id) && !hasCurrentRole(w, person, referenced);
+  const gone = new Set<string>();
+  for (const person of peopleOf(w)) if (leaves(person)) gone.add(person.id);
+  if (gone.size) releasePeople(w, gone);
+  const store = recordStoreOf(w);
+  if (store) {
+    const cold: string[] = [];
+    for (const row of store.rows('person', { cold: true })) {
+      // A marked person is kept whatever his role, so his text is not parsed.
+      if (
+        row.data.includes('"historic":true') ||
+        w.people?.[row.key] ||
+        isDeleted(w, 'person', row.key)
+      )
+        continue;
+      if (leaves(JSON.parse(row.data) as PersonCareer)) cold.push(row.key);
+    }
+    for (const id of cold) {
+      forgetColdPerson(w, id);
+      gone.add(id);
+    }
+    deleteRecords(w, 'person', cold);
+  }
+  deleteLeftPlayerRecords(w, gone);
+  return gone;
 }

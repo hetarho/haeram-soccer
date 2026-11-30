@@ -5,6 +5,7 @@
  */
 import { canonical } from '../../../../packages/contracts/src/index';
 import {
+  isDeleted,
   recordStoreOf,
   type RecordStore,
   type RowFilter,
@@ -158,7 +159,10 @@ export function worldFacts(w: World): string {
   for (const table of WORLD_TABLES) {
     const held = byTable.get(table) ?? [];
     const keys = new Set(held.map((stored) => stored.key));
-    const cold = store.rows(table, { cold: true }).filter((stored) => !keys.has(stored.key));
+    // A cold row the engine deleted and the next save removes is no fact (→HIST-25).
+    const cold = store
+      .rows(table, { cold: true })
+      .filter((stored) => !keys.has(stored.key) && !isDeleted(w, table, stored.key));
     if (cold.length) byTable.set(table, [...held, ...cold].sort(bySeq));
   }
   return canonical(assemble((table) => byTable.get(table) ?? [], true));

@@ -7,6 +7,8 @@
 import { ownMatchesFrom } from './own-matches';
 import { archiveSummaries } from './archives';
 import {
+  deleteRecords,
+  isDeleted,
   recordReader,
   recordStoreOf,
   type RecordReader,
@@ -32,7 +34,7 @@ const coldRecords = new WeakMap<World, Map<string, PlayerRecord>>();
 /** The cold row of `id` in `w`'s attached store, parsed once; rows memory holds are not read. */
 function coldRecord(w: World, id: string, stored?: StoredRow): PlayerRecord | undefined {
   const store = recordStoreOf(w);
-  if (!store) return undefined;
+  if (!store || isDeleted(w, 'player_record', id)) return undefined;
   let parsed = coldRecords.get(w);
   const hit = parsed?.get(id);
   if (hit) return hit;
@@ -53,6 +55,7 @@ export function playerRecordOf(w: World, id: string): PlayerRecord | undefined {
 /** Whether the world keeps a record of player `id`, in memory or as a cold row. */
 export function hasPlayerRecord(w: World, id: string, read?: RecordReader): boolean {
   if (w.playerRecords?.[id]) return true;
+  if (isDeleted(w, 'player_record', id)) return false;
   return !!(read ? read(id) : recordStoreOf(w)?.get('player_record', id))?.cold;
 }
 /** The last recorded move of player `id`, wherever his record is kept. */
@@ -75,7 +78,7 @@ export function restorePlayerRecord(
   if (held) return held;
   const store = recordStoreOf(w);
   const stored = read ? read(id) : store?.get('player_record', id);
-  if (!store || !stored?.cold) return undefined;
+  if (!store || !stored?.cold || isDeleted(w, 'player_record', id)) return undefined;
   const record = coldRecord(w, id, stored)!;
   coldRecords.get(w)?.delete(id);
   // Memory holds records in stored `seq` order, then those not saved yet, which came after it.
@@ -108,8 +111,8 @@ export function playerRecord(w: World, id: string, read?: RecordReader): PlayerR
  * squad, academy or free-agent pool holds him (`held`: a squad player below coaching grade 4 has
  * no person), and it holds no loan and no move of this season. Every scan of `w.playerRecords`
  * reads only loans or this season's moves, so moving the others out changes no outcome. It also
- * stays while it is neither linked nor retired, the records `settleAbsentPlayerRecords` and
- * `retirePlayerRecord` may still delete.
+ * stays while it is neither linked nor retired, the records `settleAbsentPlayerRecords` may still
+ * delete.
  */
 export function isColdPlayerRecord(
   w: World,
@@ -281,23 +284,47 @@ export function closePlayerLines(w: World) {
   if (batch.length) writeLines();
 }
 
-/** Snapshot before annual development changes the last season's player; own rows have their own lifetime. */
+/**
+ * Snapshot before annual development changes the last season's player (→HIST-23): every retiring
+ * player keeps his last profile until the close decides whether he stays (`deleteLeftPlayerRecords`,
+ * →HIST-25). Returns whether a retained record names him, the only players retirement news may
+ * name; own rows have their own lifetime.
+ */
 export function retirePlayerRecord(w: World, p: Player, club?: string): boolean {
-  // A retiring player is in play, so his record is in memory (`isColdPlayerRecord`); one brought
-  // back is linked or retired, so it is never deleted here.
-  const record = restorePlayerRecord(w, p.id);
-  if (!isHistoric(w, p.id, record) && !w.players.some((own) => own.id === p.id)) {
-    if (w.playerRecords) delete w.playerRecords[p.id];
-    return false;
-  }
-  const kept = record ?? playerRecord(w, p.id);
+  // A retiring player is in play, so his record is in memory (`isColdPlayerRecord`).
+  const kept = playerRecord(w, p.id);
   if (!kept.retired) {
     const profile = structuredClone(p);
     // A free agent extends Player for the pool; the retirement profile is the canonical Player.
     delete (profile as Player & { freeSince?: number }).freeSince;
     kept.retired = { year: w.year, ...(club ? { club } : {}), profile };
   }
-  return true;
+  return isHistoric(w, p.id, kept) || w.players.some((own) => own.id === p.id);
+}
+
+/**
+ * The close's one deletion by the mark (→HIST-25), for player records: a record goes with the
+ * person `gone` deletes, and the record of a retired player the world keeps no person for goes
+ * unless a retained record links him. Own players' rows and records of players still in play stay.
+ * Cold records are read from the store and deleted at the next save (`deleteRecords`).
+ */
+export function deleteLeftPlayerRecords(w: World, gone: ReadonlySet<string>) {
+  const own = new Set(w.players.map((p) => p.id));
+  const leaves = (id: string, record: PlayerRecord) =>
+    !own.has(id) && (gone.has(id) || (!!record.retired && !record.linked && !personOf(w, id)));
+  const records = w.playerRecords ?? {};
+  for (const [id, record] of Object.entries(records)) if (leaves(id, record)) delete records[id];
+  const store = recordStoreOf(w);
+  if (!store) return;
+  const cold: string[] = [];
+  for (const row of store.rows('player_record', { cold: true })) {
+    if (records[row.key] || isDeleted(w, 'player_record', row.key)) continue;
+    // A linked record is kept whoever he is, so its text is not parsed.
+    if (!gone.has(row.key) && row.data.includes('"linked":true')) continue;
+    if (leaves(row.key, JSON.parse(row.data) as PlayerRecord)) cold.push(row.key);
+  }
+  for (const id of cold) coldRecords.get(w)?.delete(id);
+  deleteRecords(w, 'player_record', cold);
 }
 
 /**

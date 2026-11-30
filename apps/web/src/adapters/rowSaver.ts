@@ -3,10 +3,12 @@
  * saver remembers what it last committed; a failed write leaves that memory, so the next save
  * writes the same changes again.
  */
-import type {
-  RecordStore,
-  StoredRow,
-  TableName,
+import {
+  deletionsSaved,
+  pendingDeletions,
+  type RecordStore,
+  type StoredRow,
+  type TableName,
 } from '../../../../packages/contracts/src/record-store';
 import type { World } from '../../../../packages/contracts/src/types';
 import { SAVE_SCHEMA_VERSION, type RecordTable } from './saveSchema';
@@ -150,7 +152,15 @@ export class RowSaver {
       if (this.cold.has(at)) put.push({ ...before, cold: true });
       else remove.push({ table: before.table, key: before.key });
     }
+    // Records the engine deleted (→HIST-25): a row memory no longer holds, cold ones included,
+    // which leave `written` once cold and so are not removed above.
+    const removed = new Set(remove.map(({ table, key }) => id(table, key)));
+    for (const gone of pendingDeletions(w)) {
+      const at = id(gone.table, gone.key);
+      if (!current.has(at) && !cooled.has(at) && !removed.has(at)) remove.push(gone);
+    }
     this.store.write({ put, delete: remove, meta: worldMeta(w) });
+    deletionsSaved(w);
     for (const stored of put) {
       const at = id(stored.table, stored.key);
       if (stored.cold) {

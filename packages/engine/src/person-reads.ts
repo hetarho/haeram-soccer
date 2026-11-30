@@ -5,7 +5,12 @@
  * player records and the UI's engine imports reach it without the career writers
  * (`person-careers.ts` re-exports it).
  */
-import { recordReader, recordStoreOf, type RecordReader } from '../../contracts/src/record-store';
+import {
+  isDeleted,
+  recordReader,
+  recordStoreOf,
+  type RecordReader,
+} from '../../contracts/src/record-store';
 import type { PersonCareer, World } from '../../contracts/src/types';
 
 /**
@@ -17,7 +22,7 @@ const coldPeople = new WeakMap<World, Map<string, PersonCareer>>();
 /** The cold row of `id` in `w`'s attached store, parsed once; rows still held in memory are not. */
 function coldPerson(w: World, id: string, read?: RecordReader): PersonCareer | undefined {
   const store = recordStoreOf(w);
-  if (!store) return undefined;
+  if (!store || isDeleted(w, 'person', id)) return undefined;
   let parsed = coldPeople.get(w);
   const hit = parsed?.get(id);
   if (hit) return hit;
@@ -52,6 +57,7 @@ export function personReader(w: World, ids: () => Iterable<string>) {
 /** Whether the world keeps a person `id`, in memory or as a cold row of its store. */
 export function hasPerson(w: World, id: string, read?: RecordReader): boolean {
   if (w.people?.[id]) return true;
+  if (isDeleted(w, 'person', id)) return false;
   return !!(read ? read(id) : recordStoreOf(w)?.get('person', id))?.cold;
 }
 /**
@@ -64,7 +70,7 @@ export function personIdsWithPrefix(w: World, prefix: string): Set<string> {
   const store = recordStoreOf(w);
   if (store)
     for (const id of store.keysWithPrefix('person', prefix))
-      if (!ids.has(id) && store.get('person', id)?.cold) ids.add(id);
+      if (!ids.has(id) && !isDeleted(w, 'person', id) && store.get('person', id)?.cold) ids.add(id);
   return ids;
 }
 
@@ -134,7 +140,7 @@ export function restorePerson(w: World, id: string): PersonCareer | undefined {
   if (held) return held;
   const store = recordStoreOf(w);
   const stored = store?.get('person', id);
-  if (!store || !stored?.cold) return undefined;
+  if (!store || !stored?.cold || isDeleted(w, 'person', id)) return undefined;
   const person = personOf(w, id)!;
   forgetColdPerson(w, id);
   // Memory holds people in stored `seq` order, then those not saved yet, who came after him.
@@ -167,7 +173,7 @@ export function restorePeople(w: World, ids: Iterable<string>) {
   for (const id of new Set(ids)) {
     if (w.people?.[id]) continue;
     const stored = store.get('person', id);
-    if (!stored?.cold) continue;
+    if (!stored?.cold || isDeleted(w, 'person', id)) continue;
     back.push({ id, seq: stored.seq, person: personOf(w, id)! });
     forgetColdPerson(w, id);
   }
