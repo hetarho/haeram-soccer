@@ -17,6 +17,7 @@ import {
   adoptDraft,
   commission,
   openDesign,
+  PITCH_CANVAS,
   pitchImage,
   savedWorld,
   visiblePitch,
@@ -50,6 +51,29 @@ const keeperPixels = (image: CanvasImage, colour: string) =>
   torsoShare(image, { pattern: 'plain', primary: colour }, colour) / 2;
 /** The visible pitch's current frame. */
 const frame = (page: Page) => pitchImage(visiblePitch(page));
+/**
+ * The painted final whistle: `watchToWhistle` returns once the result summary shows, while the
+ * page may still be staging the match (→MATCH-39) and the Canvas still drawing an earlier minute.
+ * The theatre's meta line gains its ` · 경기 종료` suffix only once the whole match is staged and
+ * its last sample presented (the pitch's `pictureEnded`); the frame loop then paints that sample
+ * on its next animation frame, so two frames later the Canvas holds the whistle's picture.
+ */
+async function paintedWhistle(page: Page) {
+  const theatre = page
+    .getByTestId('pitch-theatre')
+    .filter({ visible: true, has: page.locator(PITCH_CANVAS) })
+    .last();
+  await expect(theatre.locator('[data-ui="match-meta"] > span').first()).toHaveText(
+    /· 경기 종료$/,
+    { timeout: STAGING_TIMEOUT_MS },
+  );
+  await visiblePitch(page).evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  );
+}
 /** Figures wearing `shirt` on the visible pitch now, judged against its colours in other patterns. */
 const figures = async (page: Page, shirt: ShirtDesign) => wornFigures(await frame(page), shirt);
 
@@ -86,7 +110,8 @@ test('the live Canvas wears the recorded stripes, checks and keeper colours at p
   await importResponsibilityCareer(page, w);
   await watchToWhistle(page);
   await expect.poll(() => recorded(page, next.id)).toEqual(expected);
-  // The whistle's frame stands still: every check reads the same pixels.
+  // The whistle's frame stands still once painted: every check reads the same pixels.
+  await paintedWhistle(page);
   const image = await frame(page);
   expect(wornFigures(image, STRIPES)).toBeGreaterThanOrEqual(3);
   expect(wornFigures(image, CHECKS)).toBeGreaterThanOrEqual(3);
