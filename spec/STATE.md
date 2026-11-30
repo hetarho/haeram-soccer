@@ -61,7 +61,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1094 | Keep defensive Ballon d'Or winners exceptional | ARCH PLAYER | T1090 | doing@261130.rate30 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
