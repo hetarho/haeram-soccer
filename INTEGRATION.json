@@ -2725,11 +2725,33 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-sl30b-81c06d63",
-      "head": "66bf7e8a8382fe40e39fce52bfe09f0d7ed2f96e",
+      "head": "8034dab8720224d5112a64eb868d821a3970e20f",
       "land": "main",
       "status": "working",
-      "at": "2026-11-30T05:44:09.905Z",
-      "agentChecks": [],
+      "at": "2026-11-30T05:44:45.283Z",
+      "agentChecks": [
+        {
+          "id": "T1103-slot-screen-no-open",
+          "scenario": "With a long career (30 or more seasons) in slot 1 and another game in slot 2, open the start address in a new tab. The slot screen is usable once the listing answers. 이어하기 on slot 1 shows 불러오는 중 on that slot until home appears.",
+          "steps": [
+            "Prepare a career of at least 30 seasons in slot 1 and another game in slot 2.",
+            "Open `/` in a new tab.",
+            "Check that the slot buttons are usable within the listing time and that the active slot is marked 진행 중.",
+            "Click 이어하기 on slot 1 and watch its label until home appears."
+          ],
+          "expected": "Slot buttons are usable within the listing time, not after slot 1's database opens. Only slot 1 reads 불러오는 중 until home appears.",
+          "observed": "Not run. This unit has no computer-use tool, and ARCH-30 keeps browser journeys in CI.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "Integration-stage computer-use check, owned by the capable host on its fixed candidate. This unit has no such tool, and no e2e fallback was added.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "No existing journey measures slot-screen readiness against a long career's open time, so this check does not duplicate one."
+        }
+      ],
       "verificationCommands": []
     }
   },
