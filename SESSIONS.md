@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T15:59Z | T1086 | gusta-session-start-mn30-dff58c5b | f615c524d0df | 6b65efbc4391c8397aaa4f57 |
+| mn30 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T14:20Z | 2026-11-30T16:44Z | - | gusta-session-start-mn30-dff58c5b | 0185cd6fb | 6b65efbc4391c8397aaa4f57 |
 | br03 | ihaelam-ui-MacBookPro | autopilot | 2026-11-30T16:44Z | 2026-11-30T16:44Z | - | gusta-session-start-br03-0be39d3f | 8cdd5b242b12 | 49e41fadcdf19e8657a484ca |
 
 ## inbox
@@ -309,8 +309,10 @@
 | T1115 | mn30 | gusta-session-start-mn30-dff58c5b | 7b2871dd4a91 | 2026-11-30T15:58Z |
 | T1112 | br02 | gusta-session-start-br02-f56f6361 | 42f9c3c672fa | 2026-11-30T16:20Z |
 | T1113 | br02 | gusta-session-start-br02-f56f6361 | dd3bd4effacd | 2026-11-30T16:42Z |
+| T1086 | mn30 | gusta-session-start-mn30-dff58c5b | 0185cd6fb | 2026-11-30T16:44Z |
 
 ## log
+- 261130 T1086 done
 - 261130 T1113 done
 - 261130 T1112 done
 - 261130 T1115 done
@@ -330,4 +332,3 @@
 - 261130 T1107 done
 - 261130 T1106 done
 - 261130 gusta-create-task review/x10-record-reads-261130 converted to T1106 T1107. Plan published on main at 5e01a070f.
-- 261130 plan x10-record-reads-261130 start
