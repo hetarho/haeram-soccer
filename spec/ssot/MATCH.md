@@ -1,5 +1,5 @@
 # MATCH Observable match simulation
-> r71 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
+> r72 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
 
 ## decisions
 - MATCH-1 [o] Every match is settled once, as one joint probabilistic draw of its whole record (→!MATCH-22/26/27): two halves of 45 minutes plus added time, and extra time and a shoot-out where →MATCH-6 calls for them. The record is the only source of match facts; an own match's script and picture (→!MATCH-38/39) are made from it and never change it. ← one way of settling a match for every club, and a picture that cannot disagree with the record
@@ -366,7 +366,7 @@
   | line | ball use weight | defence weight | routine activity allowance |
   |---|---:|---:|---:|
   | GK | 0.40 | 1.15 | 0.50 |
-  | DF | 0.75 | 1.10 | 0.65 |
+  | DF | 0.75 | 1.55 | 0.50 |
   | MF | 1.00 | 0.80 | 0.70 |
   | FW | 1.00 | 0.60 | 0.45 |
   - Start at 6.0 and add the weighted ball use, weighted defence, finishing and off-ball allowance. Subtract errors and the routine activity allowance × min(1, minutes / 90). Use action totals as recorded in the player's stint so a late decisive contribution counts without extrapolating cameo statistics to 90 minutes. Clamp once to 1.0–10.0 and round to the nearest tenth, halves upward.
@@ -379,6 +379,7 @@
 - A career on an earlier match model moves to this one prospectively at its next safe boundary (→SAVE-23); its settled matches keep their records.
 
 ## chg
+- r72 261130 MATCH-43✎ DF defence weight 1.10→1.55 and routine activity allowance 0.65→0.50
 - r71 261129 MATCH-26✎ complete numerical result→also carries post-takeover match ratings · MATCH-41+ eligible appearances, actual slot weights and settlement parity · MATCH-42+ attributed own-box defensive wins · MATCH-43+ capped action scoring, position coefficients and off-ball allowance
 - r70 261119 MATCH-16✎ the place fit within 0.1% in other fixtures→exact in every fixture (measured 261119 after T983: the tolerance saved 1.2% of a non-match day and moved NPC per-90 role averages by up to 0.8%)
 - r69 261119 MATCH-5✎ each own player keeps a season heat map at the close→no season map; only watched matches keep material · MATCH-7✎ script and material written watched or not→only for a watched own match · MATCH-16✎ +the place fit is exact in the own match, within 0.1% in other fixtures · MATCH-25✎ heat maps, material for every own match→no heat maps, material only for a watched own match · MATCH-38✎ written at settlement watched or not→only for a watched match
