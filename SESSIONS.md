@@ -312,6 +312,7 @@
 | T1086 | mn30 | gusta-session-start-mn30-dff58c5b | 0185cd6fb | 2026-11-30T16:44Z |
 
 ## log
+- 261130 gusta-create-task MATCH start
 - 261130 gusta-update-ssot MATCH r74 MATCH-43 changed
 - 261130 gusta-update-ssot MATCH-43 start
 - 261130 T1086 done
@@ -331,4 +332,3 @@
 - 261130 T1092 done
 - 261130 T1108 done
 - 261130 gusta-create-task T1087 split into T1087, T1109 and T1110
-- 261130 T1107 done
