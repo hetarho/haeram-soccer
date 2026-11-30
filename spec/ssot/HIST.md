@@ -1,5 +1,5 @@
 # HIST Durable metrics and history
-> r30 | Define the browser-demo rules for durable metrics and history.
+> r31 | Define the browser-demo rules for durable metrics and history.
 
 ## decisions
 - HIST-1 [o] Always retain own-club season/career metrics, own settled match scores/player contributions/highlights, personnel tenures and meaningful commercial decisions.
@@ -36,6 +36,7 @@
   - our league's top 10 scorers (name, club, position, goals, appearances; ties as the live table), our rank after every league round, and the Club Elo spread at the close (world lowest/highest, our league lowest/highest).
   - our country's cup and every continental competition except the Super Cup as a bracket from the first round of 32 or fewer clubs (qualifiers skipped) to the final: each tie its two clubs, both legs and how it was decided (penalties, away goals).
   - the Ballon d'Or podium (→PLAYER-27): for each of the three places the player's stable identity, name, club, position, goals, assists, appearances and points, kept in the season itself so every view reads it without the archive request.
+  - A podium scored with ratings also keeps the season mean rounded to a tenth, the rated minutes and the awarded rating points for each place. Earlier podiums and podiums scored without ratings leave these values absent. Display uses those season-close facts.
   - season-long detail is written only when the season was tracked whole; seasons closed before rules 1.12.0 keep finals only. Scorers and brackets reach the screen through the season archive request, not every update.
   - before and after the takeover, keep the closing Club OVR (→=HIST-12) of every club in the archived domestic league standings, across every division and regional group in each implemented country (→!HIST-2). Capture it once per club at the archive write. Keep generation and season-close times within measurement noise of the baseline (→~ARCH-28).
   - serve the full table's ratings through the season archive request. Keep the own-club growth and generation champions reads supplied with their recorded values.
@@ -98,12 +99,18 @@
   - a record written after a player is removed never links him; news of a retirement names only a player kept by another link.
   - kept players stay within →SAVE-4/13's century limits without pruning.
 
+- HIST-24 [o] Match ratings and their sample sizes follow settled appearances (→!MATCH-41/42 →~HIST-1/2/17).
+  - The own club's retained match lines keep the settled rating and own-box defensive win count, including after material expires or the player leaves. Every club's rated lines add rating tenths × actual minutes and those same minutes once to its player's current-season contribution under the existing competition and club keys.
+  - Sum the two integers independently across the required scopes before dividing. Divide the sum of rating tenths × minutes by rated minutes and by ten for the mean. Unrated appearances add to ordinary minutes and appearances only. No rated minutes means no mean. Complete rating coverage means each positive appearance belongs to a fully rated contribution whose rated minutes equal its recorded minutes.
+  - The compact running accumulators replace individual NPC ratings after settlement. At season close keep the existing own-match lines and award facts (→=HIST-1/13). No further per-player rating archive or replay scan is required.
+
 ## flow
 
 - Career/mediation outcomes → retained person links and commitments → fact-backed profiles, decisions and derived news.
 
 
 ## chg
+- r31 261129 HIST-13✎ archived podium facts without ratings→optional season rating, rated minutes and awarded rating points · HIST-24+ retained own-match ratings and minute-weighted current-season aggregates
 - r30 261120 HIST-13✎ closing Club OVR for each domestic division or group champion→closing Club OVR for every archived domestic league club, with full ratings read on demand
 - r29 261120 HIST-12✎ own-club Elo and value archive→also own-club actual XI OVR at the archive write · HIST-13✎ closed league standings and champions→also the closing OVR of every archived domestic division or group champion
 - r28 261119 HIST-16✎ per-match material with heat maps, reduced at the close to one season heat map per own player→watched matches' shot maps, pass networks and tactical reports, deleted at the close with no season map

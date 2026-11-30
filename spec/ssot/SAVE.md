@@ -1,5 +1,5 @@
 # SAVE Game persistence and protocol
-> r76 | Define the game database, its saves, backups and portable files, shared by the web and the app.
+> r77 | Define the game database, its saves, backups and portable files, shared by the web and the app.
 
 ## decisions
 - SAVE-1 [o] Protocol and save schema start at version 1; engine/catalog versions and world revision are explicit and checked.
@@ -126,7 +126,12 @@
 
 - SAVE-33 [o] Facility continuation (→~ECON-43) is saved with the owned club. Each part's off, enabled without pending authorization and enabled awaiting funds states are distinct. The active work record stays separate. A supported save without a setting defaults to off for that part, preserving any work under way. Loading or reading a game does not start work or charge the club.
 
+- SAVE-34 [o] Match rating data is a compatible addition to existing record values (→=HIST-13/24). Store it in the existing match lines, current-season per-club contributions and season podiums. Preserve the SQLite schema, match-model revision, and the pre-existing counter widths and meanings.
+  - A supported career begins rating at the next unsettled full match under the compatible writer (→!SAVE-3/10/23). A queued or already settled ungraded record keeps its coverage. Opening, importing or upgrading a career keeps all earlier ratings, matches, counts and podium facts as recorded. Missing rating fields stay absent without backfill, replay, default scores or a reset of current-season totals.
+  - Validate rating bounds, actual minutes and credited defensive counts when the data is present (→!SAVE-5). Preserve the values and absence through cold-record reads, save/reopen and export/import within →!SAVE-4/13. Older-reader refusal for unsupported versions follows →=SAVE-11.
+
 ## chg
+- r77 261129 SAVE-34+ optional match, current-season and award rating values with prospective compatible activation and lossless retention
 - r76 261124 SAVE-3✎ changed-row writes→also allow selective encoding with full-diff row and byte parity on reopen · SAVE-5✎ schema and reference validation→faster validation allowed with every check and the same acceptance, parsed facts and error behavior
 - r75 261120 SAVE-27✎ optional own-club and champion OVR→optional full club snapshot keyed by club ID, six-column standings retained and earlier snapshots preserved without migration
 - r74 261120 SAVE-27✎ season archive row without closing Club OVR coverage→optional closing Club OVR with validated values, earlier absence preserved without migration

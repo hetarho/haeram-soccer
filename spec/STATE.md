@@ -14,20 +14,20 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 54 | 54 | - | 2 |
-| WEB | 232 | 232 | - | 0 |
+| WEB | 233 | 233 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 70 | 70 | - | 0 |
+| MATCH | 71 | 71 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 44 | 44 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
 | EURO | 4 | 4 | - | 0 |
-| HIST | 30 | 30 | - | 0 |
-| SAVE | 76 | 76 | - | 0 |
+| HIST | 31 | 31 | - | 0 |
+| SAVE | 77 | 77 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 20 | 20 | - | 0 |
+| PLAYER | 21 | 21 | - | 0 |
 
 ## review
 | id | st |
@@ -61,6 +61,13 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1068 | Define compatible match rating records | ARCH SAVE HIST MATCH | - | todo |
+| T1069 | Calculate position-weighted match ratings | ARCH MATCH PLAYER | T1068 | todo |
+| T1070 | Settle ratings with the full match record | ARCH MATCH PLAYER SAVE | T1069 | todo |
+| T1071 | Accumulate rated minutes in season records | ARCH MATCH HIST SAVE | T1070 | todo |
+| T1072 | Use season ratings in the Ballon d'Or award | ARCH PLAYER HIST CLUB SAVE | T1071 | todo |
+| T1073 | Show ratings in the own-match report | ARCH WEB MATCH HIST SAVE | T1071 | todo |
+| T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -87,3 +94,4 @@
 - T1039 Chromium follow-up: the 0.8.21 candidate includes fixes for the observed worker and fixture boundary failures. Check the post-push CI against this code. See reports/261120-lgux20.
 - gusta-implement-task T1045
 - ovr20b (261120): every archived domestic club's closing OVR (T1043) and the closed-table OVR column with a champion-row border instead of the badge (T1044) landed as 0.8.22 on unit checks only (owner); reports/261120-ovr20b.
+- `gusta-implement-task T1068`
