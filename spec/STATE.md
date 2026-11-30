@@ -21,7 +21,7 @@
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 72 | 72 | - | 0 |
+| MATCH | 73 | 73 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
@@ -29,7 +29,7 @@
 | HIST | 32 | 32 | - | 0 |
 | SAVE | 78 | 78 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 23 | 23 | - | 0 |
+| PLAYER | 24 | 24 | - | 0 |
 
 ## review
 | id | st |
@@ -75,6 +75,9 @@
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1088 | Raise to non-integer powers the same way on every platform | ARCH SAVE | T1079 T1085 | todo |
+| T1111 | Widen the upper range of settled match ratings | MATCH | - | todo |
+| T1112 | Give exceptional assist seasons more award credit | PLAYER | T1111 | todo |
+| T1113 | Measure match ratings and award positions together | MATCH PLAYER | T1111 T1112 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -89,6 +92,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 
 ## next
+- gusta-implement-task T1111
 - gusta-implement-task T1092
 - gusta-implement-task T1087 T1109 T1110
 - gusta-implement-task T1077 T1078
