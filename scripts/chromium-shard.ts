@@ -23,9 +23,9 @@ import { fileURLToPath } from 'node:url';
  * jobs read the public check-run annotations
  * (`GET /repos/<owner>/<repo>/check-runs/<job id>/annotations`); every warning
  * `tests/config/chromium-annotations.ts` published names a spec path and carries JSON with
- * `durationMs`. Set that file's entry to durationMs / 60,000 (one decimal) and keep the current
- * value of every file without a warning (the reporter publishes at most ten files over a minute
- * per job, so short files keep their estimates).
+ * `durationMs`. Set that file's entry to durationMs / 60,000 (one decimal). A job that published
+ * fewer than ten warnings ran each of its other files in a minute or less: cap those entries at 1.
+ * A job at the ten-warning cap says nothing about its other files, which keep their values.
  */
 
 export const CHROMIUM_TEST_DIR = 'tests/e2e';
