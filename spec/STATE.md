@@ -61,7 +61,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1072 | Use season ratings in the Ballon d'Or award | ARCH PLAYER HIST CLUB SAVE | T1071 | doing@261130.rate30 |
 | T1073 | Show ratings in the own-match report | ARCH WEB MATCH HIST SAVE | T1071 | todo |
 | T1074 | Show what match ratings contributed to the podium | ARCH WEB PLAYER HIST SAVE | T1072 T1073 | todo |
 
@@ -77,7 +76,7 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 
 ## next
-- gusta-implement-task T1072 T1073
+- gusta-implement-task T1073
 - `gusta-implement-task T1068`
 - fs24/fs24c (261124): 0.8.24 fixed main CI (T1039 and three journey test budgets/waits; first green run since 0.8.19 at 0211dd2a0), stad20 follow-ups T1053-T1057 and T1059, speed-up T1058 (다음 이벤트 x0.30-0.75, decisions x0.23-0.37). 0.8.25 adds T1062 (open/import x0.68-0.81). T1061 was reverted after an independent review found stale-row saves; T1065 re-lands it. reports/261124-fs24, reports/261124-fs24c. 0.8.26 (fs24f): T1066 unlocks management after a stop (catch-up in flight; a reopened match view), T1065 adds stale-row regression tests and keeps the full-diff save; reports/261124-fs24f.
 - ovr20 (261120): season-close Club OVR landed as 0.8.20 (T1040 archive, T1041 past tables, 구단 성장 and generation champions); reports/261120-ovr20.
