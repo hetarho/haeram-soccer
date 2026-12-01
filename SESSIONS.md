@@ -315,6 +315,7 @@
 - 261201 decided T1135: 추가 시장 보정 여부 → 현행 설정 유지 (alt: 개선 폭 상향 또는 영입 상한 축소). 후보에서 장기 재적과 전성기 이적이 함께 관측됐고 같은 창의 일반 재매각은 사라졌다. 연속 시즌 이동이 늘었으나 네 생성 표본과 인수 후 세 시즌만으로 적정 빈도를 정할 수 없다.
 - 261201 decided T1109 T1110 ARCH-23: run the century storage and first-play benchmarks now? → no, owner 261201: they wait until production has hundreds of players and deploys at most weekly; T1109 and T1110 closed unmeasured, benchmark report fix kept (alt: finish the ~6 h sequential run | run the three workloads in parallel)
 - 261201 decided T1135: 같은 네 세계에서 새 주전 영입 후보의 이적료와 3년 임금에 부여하는 기존 가치 점수를 0.50에서 0.75로 높인다. 8개 이상 구단을 거친 수상자가 15/77에서 6/73으로 줄고, 전성기에 이적한 구단에서 우승한 수상자가 16/77에서 23/73으로 늘었다. 5시즌 이상 장기 재적은 61/73, 복수 클럽 수상은 반복 수상자 12명 중 3명이다. 기존 WORLD-16 재정·선발 기준과 T1135 조정 범위 안의 수치다.
+- 261201 decided T1136: 트랜스퍼 변경 후 CI 46595373294의 일곱 장면은 기존 단언을 유지하고 정상 게임 시드로 다시 확정한다. 진행 중인 목표 장면 탐색 결과는 .tmp/tr01-goal-seeds.log에 있다. 코너와 실제 브라우저 검증은 T1136에 맡긴다.
 
 ## log
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
