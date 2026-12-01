@@ -3659,11 +3659,18 @@
       "branch": "gusta-session-start-fp01-54d300d1",
       "head": "137858d430ccbcc4f5e6cda641d0855f86b8a0cc",
       "land": "main",
-      "status": "paused",
-      "at": "2026-12-01T05:28:19.042Z",
+      "status": "landed",
+      "at": "2026-12-01T05:28:29.524Z",
       "agentChecks": [],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "session-ended",
+      "landed": "137858d430ccbcc4f5e6cda641d0855f86b8a0cc",
+      "reconciled": {
+        "at": "2026-12-01T05:28:29.524Z",
+        "from": "paused",
+        "reason": "fp01 landed on main 137858d43 by fast-forward; T1109/T1110 closed by owner decision",
+        "verified": false
+      }
     },
     "cf4ee309e7e0194c6efb6f6c": {
       "id": "cf4ee309e7e0194c6efb6f6c",
