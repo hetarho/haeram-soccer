@@ -315,6 +315,7 @@
 - 261201 decided T1144: 360px에서 실제 역제안을 취소·거절한 두 경우 모두 결재함을 최종적으로 닫으면 포커스가 본문으로 빠졌습니다. 원래 진입 버튼에 포커스를 복원하는 수정을 채택하고, 결재 결과와 다음 줄 이동은 유지합니다.
 - 261201 decided T1138 T1144: 구단 전략판의 재계약 기조 짠물이 11개 외국어 팩에서 소금물을 뜻하는 것으로 확인됐습니다. 기존 메시지 ID와 한국어 저장 문장을 보존하고 각 언어의 긴축 재계약 뜻으로 바로잡습니다. 360px 독일어 사무실 상단의 결재 버튼 행은 18px 넘쳤으므로 T1144에서 키보드 복귀와 함께 해당 진입 행을 줄바꿈해 표시합니다.
 - 261201 decided T1138: desk02 takeover 261201: desk01-board on hq-dev1 stopped at 18:55 KST (owner: credits ran out) with T1137/T1140/T1141/T1143 integrated and T1138/T1139/T1142/T1144 uncommitted to results. Fast-forwarded the session to the desk01 branch and merged its pushed worker branches (lane board-strategies for T1138+T1139, task T1142, task T1144) as the starting point instead of redoing them; units finish and verify each task from that code. Workers run on Claude (orchestrator provider, AGENTS.md) with a separate review session.
+- 261201 suggest T1144: de-DE translates 결재함 as 'Zahlungsbox' / short 'Bezahlt' (paid) and the count 건 as 'Gun' (copy.ApprovalButtons.db3f925b1f 'Zahlungsbox · Standby {p0}Gun {p1}' and the short office-menu label), already on main 4b22d3ef4 before desk01. Seen in the desk02 360px German walkthrough; the row fits, but the words are wrong. Worth a translation pass over the approval-queue labels in the 11 non-Korean packs (other languages may carry the same literal 건).
 
 ## log
 - 261201 T1144 done
