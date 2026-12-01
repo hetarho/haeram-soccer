@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| desk02 | ihaelam-ui-MacBookPro | autopilot | 2026-12-01T12:10Z | 2026-12-01T12:29Z | T1145 | gusta-session-start-desk02-510db7fd | e255d13080a2 | e1354cdee12bdce63ccfc8c8 |
+| desk02 | ihaelam-ui-MacBookPro | autopilot | 2026-12-01T12:10Z | 2026-12-01T12:33Z | - | gusta-session-start-desk02-510db7fd | bbf427778c5a | e1354cdee12bdce63ccfc8c8 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -331,8 +331,10 @@
 | T1138 | desk02 | gusta-session-start-desk02-510db7fd | 00fb1fb61 | 2026-12-01T12:18Z |
 | T1139 | desk02 | gusta-session-start-desk02-510db7fd | d37e5d22daa3 | 2026-12-01T12:23Z |
 | T1142 | desk02 | gusta-session-start-desk02-510db7fd | f6d6ffecf80c | 2026-12-01T12:27Z |
+| T1145 | desk02 | gusta-session-start-desk02-510db7fd | bbf427778c5a | 2026-12-01T12:33Z |
 
 ## log
+- 261201 T1145 done
 - 261201 T1142 done
 - 261201 T1139 done
 - 261201 T1138 done
@@ -352,4 +354,3 @@
 - 261201 Bounded host sensitivity check, scratch only: halving NPC_MARKET.valueWeight from 0.50 to 0.25 in tr01-a (1996–2015) increased winners with dated moves in successive seasons from 6/19 on the unchanged candidate to 10/16, with no cross-club repeat winner in either short sample. No award or transfer draws were overridden. Keep the measured settings; this variant would worsen the annual-mover tail.
 - 261201 T1135 host confirmed a natural cross-club repeat in the fixed award model. In tr01-c Maximilian Ziegler (GER:0:0:9:y:2005:0) won for Rouen Port B5 in 2012/13 and Pisa Ferro B4 in 2017/18. The full trail also reveals pull bids in 2007-13 and one fresh move every season in that stretch. The two micro cohorts a/b had at least one move in successive seasons for 4/37 old winners vs 13/38 after T1133 and at least three consecutive moving seasons for 1/37 vs 8/38. Evaluate both retention and mobility during calibration; award-trail-c.json contains this natural example.
 - 261201 T1134 done
-- 261201 T1135 host evidence on T1132+T1133: across matched 20-season a/b worlds one observed permanent club fell from 28/37 winners to 15/38. Check both tails. In tr01-a Joel Oliveira stayed at Faro for his 2005 win but went through 13 employers by end-2015. Most of his later moves were final-season, listed-down or from free agency. Mario Gaspar moved on four pull bids 1996-98 before a long spell and the 2001 award. Scratch trail-a.json and trail-c.json record dated moves and reasons. Distinguish repeated late-career listings from prime movement when evaluating bounded tuning.
