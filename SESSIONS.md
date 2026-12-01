@@ -329,6 +329,7 @@
 | T1146 | tr02 | gusta-session-start-tr02-01b5c45b | a8dd7ef6f | 2026-12-01T15:07Z |
 
 ## log
+- 261201 design strategy board: tiles open by ›, effects page, compact theme choice plates, delegated settings take back after a warning; clubhouse office entrance as one card
 - 261201 T1146 done
 - 261201 fix e2e: contract-talks/cups-and-club read the saved direct guide instead of the removed plan row (CI 46654850059)
 - 261201 T1144 done
@@ -348,4 +349,3 @@
 - 261201 Host age-band audit of the committed four generated phase career files. For each winner use distinct seasons of actual NPC permanent moves recorded at age 23-30, and count the longest consecutive run. Among 77 candidate winners, 40 had none, 26 a maximum of one, eight two, two three, and one six. Three of 77 moved in at least three consecutive prime-age seasons (baseline 0/75). The samples are censored. In the extended tr01-c world, Norbert Zeller spent 2010-2018 with one German club and later won at Lubeck in 2018 and Oviedo in 2019.
 - 261201 T1110 done
 - 261201 T1109 done
-- 261201 T1135 done
