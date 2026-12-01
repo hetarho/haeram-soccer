@@ -958,9 +958,10 @@ function report() {
   );
   const worstWorld = readFileSync(join(state, `worst-${worstPhase.phase}.world.json`), 'utf8');
   writeFileSync('.tmp/release-storage-worst-world.json', worstWorld);
+  // The phase keeps the worst checkpoint as the binary `.haeram-save` it wrote (→SAVE-9).
   writeFileSync(
-    '.tmp/release-storage-worst.haeram-save.json',
-    readFileSync(join(state, `worst-${worstPhase.phase}.haeram-save.json`), 'utf8'),
+    '.tmp/release-storage-worst.haeram-save',
+    readFileSync(join(state, `worst-${worstPhase.phase}.haeram-save`)),
   );
   const workloads = VARIANTS.map((variant) => {
     const { started, played, checked } = profiles[variant];
