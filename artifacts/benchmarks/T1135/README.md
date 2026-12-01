@@ -29,11 +29,19 @@ careers, including players still active or already senior when observation began
 In the production-founding world `tr01-lived`, `BEL:0:0:8:y:1962:2` won in
 1965/66 for his Belgian club. He moved for fees at ages 21 and 22 and won again
 in 1969/70 for `ENG:0:0:13`. The four `tuned-tr01-*.json` files retain the
-complete comparison and its acquisition histories. Their source label records
-the measured trial on `b2e52581e` with the value weight set to 0.75 before
-world creation. The replay command below uses the shipped weight when run on
-`6e071d0d8`. The earlier `candidate-*.json` files and findings below describe
-the first candidate at weight 0.50.
+complete comparison and its acquisition histories from the committed source
+`6e071d0d8`. All phase records, including the three owned seasons, matched the
+trial on `b2e52581e` with the one weight override. The earlier `candidate-*.json`
+files and findings below describe the first candidate at weight 0.50.
+
+A separate market sample used `scripts/market-seasons.ts`, fresh starts in 1965
+and 1995, two burn-in seasons, two measured seasons and seeds 0–1 in each era.
+At weights 0.50 and 0.75 the earlier era recorded 210 and 222 loans, respectively,
+and the later era recorded 399 and 438. Each recorded loan had a corresponding
+return. Among 3,612 lower-division top-three player observations per era, moves
+up a division changed from 147 to 171 and from 336 to 325. Both versions fell
+below the long-term WORLD-16 targets in this short sample. The largest transfer
+values relative to the record varied from 2.02 to 2.83 across these runs.
 
 
 T1135 measures the combined changes in T1132 (same-window resale protection), T1133
