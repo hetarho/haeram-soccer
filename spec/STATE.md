@@ -77,6 +77,7 @@
 | T1141 | Keep assignment choices in the delegation dialog | WEB | - | todo |
 | T1142 | Lead finance with current exposure and readable policy | WEB ECON | T1137 | todo |
 | T1143 | Point first-session help at real owner decisions | WEB ARCH | - | todo |
+| T1144 | Return keyboard focus to the approval queue opener | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
