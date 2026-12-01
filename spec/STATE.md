@@ -69,7 +69,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1146 | Correct mistranslations across the eleven translated packs | ARCH WEB | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -87,6 +86,7 @@
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 
 ## next
+- tr02 (261202, owner request): T1146 corrected the eleven machine-translated packs message by message against ko-KR (51–75% of each pack changed; independent sample review 2.6% residual, fixed). Branch cleanup the same night deleted every remote and local branch already reflected in main; kept main, gusta, gusta-integration and wip/natural-football (its untested pace work was deliberately left out of nf14). Follow-ups: the Korean particles 이/가/을/를/로/으로 are concatenated to names in packages/engine/src/match/commentary.ts:72 and apps/web/src/entities/match/lib/materialView.ts:66, so other locales cannot render those sentences correctly; that needs a code change, not a pack fix.
 - desk02 landed desk01-board as 0.8.37 (261201, MacBook takeover after hq-dev1 stopped at 18:55 KST when credits ran out): T1137/T1140/T1141/T1143 from desk01 plus T1138, T1139, T1142, T1144 and review fix T1145 finished from the merged worker progress by Claude units with separate reviews; batch gate passed on 30f23f61a, seven agent checks observed in a one-off Chromium walkthrough, main pushed. CI 46654850059 failed on two journeys still reading the removed direct-mode plan row; 9079d8912 fixed them and CI 46658471250 passed. The desk01-board row above is hq-dev1's last snapshot (its four doing tasks are done here). Remote desk01 branches are superseded; delete only with the owner's OK. Details: reports/261201-desk02.
 - br03 + mn30 landed as 0.8.31: hq-dev1 takeover 261201 (the MacBook executor of gate e9f245d5 shut down at waiting-agent; its candidate 44a94cef6 never reached the remote): rebuilt the exact verified tree 0725738c2 as 02eaaf795 (f5b33963d + repair 4b3430a7f), ran test:contract on Linux (47 passed), observed the host checks in one-off Chromium at 390x844 (match-report-rating/T1073 and ballon-dor-rating/T1074 pass: new, retained, re-valued and ungraded reports and rated/legacy podiums equal their saved records, reload and player sheet usable), fast-forwarded main to 02eaaf795 (0.8.31) and retired the gate into integration history (abandoned from waiting-agent, receipts kept).
 - si01 landed as 0.8.33 by the same hq-dev1 takeover: merged 0.8.31 (signings.ts import and STATE rows resolved) and then sd01’s 0.8.32 (T1129), release:prepare, verify:batch passed on this host (3baa5e1b3: 564 files, 4,663 tests), T1114 MAX pace observed in one-off Chromium (x1/x2/x5/x10/max, MAX 계산되는 만큼 빠르게, 최대 0.01초에 하루; 1930.08.01 → 08.07 in 3 s), main fast-forwarded. Owner decisions still parked: review/agent-read-cost-261201 F5, review/progression-speed-261201 F3/F6, game-runtime-speed F9 (reports/261201-si01).
