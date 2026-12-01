@@ -27,7 +27,7 @@ export function ApprovalButtons() {
         })}
         onClick={(event) => {
           event.currentTarget.focus();
-          openApprovalInbox();
+          openApprovalInbox(event.currentTarget);
         }}
       >
         <span>{richMessage('copy.ApprovalButtons.216a759610')}</span>

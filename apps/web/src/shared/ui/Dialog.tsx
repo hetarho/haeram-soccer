@@ -111,6 +111,7 @@ export function Dialog({
   label,
   children,
   onClose,
+  focusAfterDismiss,
   wide = false,
   fixed = false,
   picker = false,
@@ -120,6 +121,8 @@ export function Dialog({
   label: string;
   children: ReactNode;
   onClose: () => void;
+  /** For a multi-dialog workflow, restore its launcher only after an explicit dismissal. */
+  focusAfterDismiss?: () => HTMLElement | undefined;
   wide?: boolean;
   /**
    * One height whatever it shows, its body scrolling inside: for content that changes in place
@@ -138,7 +141,11 @@ export function Dialog({
   const backdrop = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
-  const requestClose = () => close.current();
+  const dismissed = useRef(false);
+  const requestClose = () => {
+    dismissed.current = true;
+    close.current();
+  };
   const labelId = useId();
   const content = Children.toArray(children);
   const actionsIndex = content.findLastIndex(
@@ -234,13 +241,15 @@ export function Dialog({
         ]).then(() => ghost.remove());
       }
       requestAnimationFrame(() => {
+        if (focusAfterDismiss && !dismissed.current) return;
+        const target = focusAfterDismiss ? focusAfterDismiss() : previous;
         if (
-          previous?.isConnected &&
-          !previous.closest('[inert]') &&
+          target?.isConnected &&
+          !target.closest('[inert]') &&
           (!document.querySelector('[role="dialog"][aria-modal="true"]') ||
-            previous.closest('[role="dialog"][aria-modal="true"]'))
+            target.closest('[role="dialog"][aria-modal="true"]'))
         )
-          previous.focus({ preventScroll: true });
+          target.focus({ preventScroll: true });
       });
     };
   }, []);

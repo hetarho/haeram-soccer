@@ -185,10 +185,11 @@ for (const theme of themeRegistry.entries) {
     );
 
     // The bottom controls' 결재함 opens the queue straight away (→WEB-18/39).
-    const inbox = page.getByTestId('approval-inbox');
+    const inbox = transport.getByTestId('approval-inbox');
     await expect(inbox).toHaveAccessibleName(new RegExp(`^결재함 · 대기 ${ids.length}건`));
     await expectTarget(inbox);
-    await inbox.click();
+    await inbox.focus();
+    await page.keyboard.press('Enter');
     await expect(officeTitle(page)).toHaveText('결재함');
     const rows = approvalRows(page);
     await expect(rows).toHaveCount(ids.length);
@@ -206,9 +207,19 @@ for (const theme of themeRegistry.entries) {
     await expect(first).toBeInViewport();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 
+    // Reading and returning keep both live requests and lead back to the exact launcher.
+    await first.focus();
+    await page.keyboard.press('Enter');
+    const request = approvalRequest(page);
+    await request.getByRole('button', { name: '결재함으로', exact: true }).click();
+    await expect(rows).toHaveCount(ids.length);
+    await expect(first).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(queue).toHaveCount(0);
+    await expect(inbox).toBeFocused();
+    await page.keyboard.press('Enter');
     // Review → decline → the refreshed queue, focused on the request now in its place (→WEB-100).
     await first.click();
-    const request = approvalRequest(page);
     await expect(request).toHaveAttribute('data-request-id', ids[0]!);
     // One heading with its 결재 기한, the actual target and one named return, within the phone's
     // width in this theme (→WEB-39/63/100).
@@ -233,6 +244,9 @@ for (const theme of themeRegistry.entries) {
     await expect(rows).toHaveCount(ids.length - 1);
     await expect(next).toBeFocused();
     await expect(inbox).toHaveAccessibleName(new RegExp(`^결재함 · 대기 ${ids.length - 1}건`));
+    await page.keyboard.press('Escape');
+    await expect(queue).toHaveCount(0);
+    await expect(inbox).toBeFocused();
 
     // The clubhouse's illustrated entrance reads what is left above the office's area cards; home
     // keeps no office menu, club summary or quick actions (→WEB-11).
@@ -293,11 +307,18 @@ for (const theme of themeRegistry.entries) {
     await expect(officePage(page).getByTestId('office-effects')).toBeVisible();
     await expect(officeMenu(page)).toHaveCount(1);
     await expectScenes(page, theme, []);
-    await officeMenu(page).getByTestId('approval-inbox').click();
+    const officeInbox = officeMenu(page).getByTestId('approval-inbox');
+    await officeInbox.focus();
+    await page.keyboard.press('Enter');
     await expect(rows).toHaveCount(ids.length - 1);
     await expect(reviewButton(page, ids[1]!)).toBeInViewport();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
-    await leaveOffice(page);
+    await reviewButton(page, ids[1]!).click();
+    await request.getByRole('button', { name: '결재함으로', exact: true }).click();
+    await expect(reviewButton(page, ids[1]!)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(queue).toHaveCount(0);
+    await expect(officeInbox).toBeFocused();
     // Back in 1군 through 팀, the roster under its room keeps its search (→WEB-74).
     await openSection(page, '1군');
     await expectScenes(page, theme, ['locker']);
