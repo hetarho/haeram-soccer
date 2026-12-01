@@ -433,7 +433,6 @@ const incident = z.strictObject({
 const materialRow = (max: number) => z.array(z.number().int().min(0).max(100000)).max(max);
 export const matchMaterialSchema = z.object({
   shots: materialRow(7 * 80),
-  network: materialRow(3 * 30 + 3 * 300),
   report: materialRow(60),
 });
 const scoreTenths = z

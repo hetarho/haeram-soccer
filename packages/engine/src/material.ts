@@ -1,12 +1,12 @@
 /**
  * Post-match material of an own match (→MATCH-25).
- * The grid and script material writers use the flat integer rows of `match/record.ts`; these helpers
+ * The script material writer uses the flat integer rows of `match/record.ts`; these helpers
  * decode them for the UI. MATERIAL_LAYOUT and REPORT_SLOTS below define the layouts.
  */
 import type { MatchRecord, SeasonArchive, World } from '../../contracts/src/types';
 
-/** Ints per shot, per network node, per network pair and report ints per side. */
-export const MATERIAL_LAYOUT = { shot: 7, node: 3, pair: 3, cells: 40, report: 30 } as const;
+/** Integers per shot and per side of the tactical report. */
+export const MATERIAL_LAYOUT = { shot: 7, report: 30 } as const;
 
 /** Where each tactical-report value sits within a side's 30 ints. */
 export const REPORT_SLOTS = {
@@ -46,29 +46,6 @@ export interface MaterialShot {
   xg: number;
   outcome: ShotResult;
   header: boolean;
-}
-
-export interface NetworkNode {
-  line: number;
-  player?: string;
-  /** Average position over his touches, metres in the own attack frame. */
-  x: number;
-  y: number;
-  touches: number;
-}
-
-export interface NetworkPair {
-  from: number;
-  to: number;
-  fromPlayer?: string;
-  toPlayer?: string;
-  /** Completed passes from `from` to `to`; earlier grid material may omit singleton pairs. */
-  completed: number;
-}
-
-export interface PassNetwork {
-  nodes: NetworkNode[];
-  pairs: NetworkPair[];
 }
 
 export interface WonOf {
@@ -145,47 +122,6 @@ export function shotMap(record: MatchRecord): MaterialShot[] {
     });
   }
   return shots;
-}
-
-export function passNetwork(
-  record: MatchRecord,
-  own: 0 | 1 | undefined = ownSideOf(record),
-): PassNetwork | undefined {
-  const m = record.material;
-  if (!m) return undefined;
-  const lines = own === undefined ? 0 : linesOf(record, own)[1];
-  const id = (line: number) => (own === undefined ? undefined : playerAt(record, own, line));
-  const nodes: NetworkNode[] = [];
-  for (let line = 0; line < lines; line++) {
-    const at = line * MATERIAL_LAYOUT.node;
-    const player = id(line);
-    nodes.push({
-      line,
-      ...(player ? { player } : {}),
-      x: m.network[at]! / 10,
-      y: m.network[at + 1]! / 10,
-      touches: m.network[at + 2]!,
-    });
-  }
-  const pairs: NetworkPair[] = [];
-  for (
-    let i = lines * MATERIAL_LAYOUT.node;
-    i + MATERIAL_LAYOUT.pair <= m.network.length;
-    i += MATERIAL_LAYOUT.pair
-  ) {
-    const from = m.network[i]!;
-    const to = m.network[i + 1]!;
-    const fromPlayer = id(from);
-    const toPlayer = id(to);
-    pairs.push({
-      from,
-      to,
-      ...(fromPlayer ? { fromPlayer } : {}),
-      ...(toPlayer ? { toPlayer } : {}),
-      completed: m.network[i + 2]!,
-    });
-  }
-  return { nodes, pairs };
 }
 
 /** One side's tactical report (side 0 home, 1 away). */

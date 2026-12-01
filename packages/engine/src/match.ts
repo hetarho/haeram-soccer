@@ -282,7 +282,6 @@ export function simulateMatch(
   return ownMatchPlayback(record, rosters, () => matchDetail(match, rosters, trace), {
     managers,
     seed: `${w.seed}:${f.id}`,
-    own: f.home === w.playerClub ? 0 : 1,
     observe,
   });
 }

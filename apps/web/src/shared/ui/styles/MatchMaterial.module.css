@@ -141,27 +141,6 @@
 .otherKey {
   background: var(--surface-grain, none) var(--cool);
 }
-.roster {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 2px 14px;
-  margin: 6px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--text-muted);
-  font-family: var(--display);
-}
-.roster li {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.roster b {
-  display: inline-block;
-  min-width: 18px;
-  color: var(--text);
-}
 .sentences {
   margin: 10px 0;
   padding: 0 0 0 18px;

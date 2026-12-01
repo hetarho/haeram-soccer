@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { careerReadsSchema, CAREER_READS_FORMAT } from './career-reads';
 import { matchMaterialSchema, seasonArchiveSchema } from './schema';
 
-describe('legacy heat in a saved record', () => {
-  it('loads and strips heat while preserving the other facts', () => {
-    const material = { shots: [1, 2], network: [3], report: [4] };
+describe('retired map data in a saved record', () => {
+  it('strips heat and pass networks while preserving the other facts', () => {
+    const material = { shots: [1, 2], report: [4] };
     const archive = {
       year: 1950,
       tier: 1,
@@ -53,7 +53,7 @@ describe('legacy heat in a saved record', () => {
     };
     const saved = JSON.parse(
       JSON.stringify({
-        material: { ...material, heat: [9, 8] },
+        material: { ...material, network: [3], heat: [9, 8] },
         archive: { ...archive, heat: { p: [7] } },
         career: { ...career, heatPlayers: ['p'], players: { p: { ...player, heat: [6] } } },
       }),

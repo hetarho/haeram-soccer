@@ -32,8 +32,6 @@ export {
   UNRECORDED_LOOK,
 } from './lib/matchAppearance';
 export {
-  networkView,
-  NETWORK_VIEW,
   missingMaterialMessageId,
   ownSide,
   px,

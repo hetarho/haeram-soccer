@@ -110,7 +110,6 @@ export function watchLabMatch(
       {
         managers: [lab.w.manager, lab.w.manager],
         seed: `${lab.w.seed}:${record.id}`,
-        own: 0,
         observe: true,
       },
     );

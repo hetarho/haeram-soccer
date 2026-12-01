@@ -12,7 +12,7 @@ import type { Beat, TeamId, Vec } from './types';
 export const unsupported = ['aerialsWon', 'aerials'] as const;
 const sides = [0, 1] as const;
 const report = (d: MatchDetail, beats: Beat[], side: TeamId) =>
-  scriptMaterial(d, materialScript(beats), side).report.slice(side * 30, (side + 1) * 30);
+  scriptMaterial(d, materialScript(beats)).report.slice(side * 30, (side + 1) * 30);
 /** Add one recorded action, expressed in its side's attacking direction. */
 function recorded(d: MatchDetail, side: TeamId, values: Partial<Beat> = {}): Beat {
   const b = materialBeat({

@@ -56,7 +56,7 @@ function fixture(detail: MatchDetail = smallDetail([[0, 0, 0, 0, 22, 27, 1, 0, 0
     added: detail.added,
     model: 'scripted-aggregate-11',
   };
-  const options = { managers, seed: 'playback-unit', own: 0 as const, observe: true };
+  const options = { managers, seed: 'playback-unit', observe: true };
   return { detail, squads, record, options };
 }
 
@@ -73,21 +73,13 @@ describe('own script playback boundary with synthetic rows', () => {
     expect(watched.script).toBeDefined();
     expect(watched.staging).toHaveLength(2);
     expect(compareRecord(f.detail, countScript(watched.script!, f.detail))).toEqual([]);
-    expect(watched.record.material).toEqual(scriptMaterial(f.detail, watched.script!, 0));
+    expect(watched.record.material).toEqual(scriptMaterial(f.detail, watched.script!));
     expect(skipped.record).toEqual(watched.record);
     expect(skipped.frames).toEqual([]);
     expect(skipped).not.toHaveProperty('script');
     expect(skipped).not.toHaveProperty('staging');
     expect(f.record).not.toHaveProperty('material');
     expect(watched.squads).toBe(f.squads);
-  });
-
-  it('an away own side keeps its own heat maps and network', () => {
-    const f = fixture();
-    const playback = ownMatchPlayback(f.record, f.squads, () => f.detail, { ...f.options, own: 1 });
-    expect(playback.problems).toBeUndefined();
-    expect(playback.record.material).toEqual(scriptMaterial(f.detail, playback.script!, 1));
-    expect(playback.record.material).not.toEqual(scriptMaterial(f.detail, playback.script!, 0));
   });
 
   it('uses record-line order and the actual entry slot and role for a substitute', () => {
