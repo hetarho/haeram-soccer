@@ -3681,10 +3681,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-self-improve-pg01-f9cccc7d",
-      "head": "18c33ea3c2b7422468d8a4f35aee19eae4dc9c57",
+      "head": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-01T03:57:16.553Z",
+      "status": "working",
+      "at": "2026-12-01T05:29:03.157Z",
       "agentChecks": [
         {
           "id": "T1131-watched-material",
