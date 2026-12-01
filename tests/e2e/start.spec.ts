@@ -207,13 +207,20 @@ test('the owner adds to the club’s opening cash, and the guide reads the takeo
   await openGuide();
   const guide = page.getByRole('dialog', { name: '클럽 키우기 가이드' });
   await expect(page.getByRole('dialog')).toHaveCount(1);
-  await expect(guide.getByRole('listitem')).toHaveCount(3);
-  await expect(guide).toContainText('구단의 운영 기준을 따르고');
+  const steps = guide.getByRole('listitem');
+  await expect(steps).toHaveCount(3);
+  await expect(steps).toContainText([
+    /NEXT MATCH.*상세 리포트.*감독이 고른 선발 11명.*유니폼/,
+    /하단.*위임 설정.*경기 전날 보고.*보고받기.*자동 모드.*▶.*수동 모드.*다음 이벤트.*NEXT MATCH.*관전하기/,
+    /팀.*1군과 유소년 선수.*감독과 코치.*구단주 사무실.*구단 전략판/,
+  ]);
+  await expect(guide.getByText('완료 ✓', { exact: true })).toHaveCount(0);
   const close = guide.getByRole('button', { name: '가이드 확인 마치기', exact: true });
   await settle(page);
   const bounds = await close.boundingBox();
   expect(bounds!.height).toBeGreaterThanOrEqual(44);
   expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(844);
   await close.click();
+  await expect(guide).toBeHidden();
   expect(await exportWorld(page)).toEqual(funded);
 });
