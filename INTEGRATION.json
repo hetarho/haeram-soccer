@@ -3783,9 +3783,9 @@
     "via": "merge",
     "executor": {
       "host": "hq-dev1-pve2-vm2",
-      "pid": 492478
+      "pid": 569525
     },
-    "phase": "failed",
+    "phase": "checking",
     "land": "main",
     "base": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
     "cohort": [
@@ -3908,7 +3908,7 @@
     ],
     "at": "2026-12-01T06:19:35.359Z",
     "deadline": "2026-12-01T10:50:43.216Z",
-    "candidate": "dcc3c5e4cdf286ea3bd48aefca03c0b07bce8f82",
+    "candidate": "58742ca45e0d4e81e602e6f07a30546a664a4ce3",
     "checks": [
       {
         "command": "verification-plan:scripts/verification-plan.json",
@@ -4028,31 +4028,7 @@
         }
       }
     ],
-    "agentChecks": [
-      {
-        "id": "tr01-award-club",
-        "scenario": "Verify award-club attribution for a mover and a repeat winner on the fixed candidate.",
-        "steps": [
-          "Open Ballon d’Or for a known mover and compare the selected podium, winner list, and club totals with each archived award.",
-          "Open the player’s sheet, reload, and verify both rows for a repeat winner."
-        ],
-        "expected": "Each award retains its club at the time of the award; the player’s two wins and each club’s total agree with the archived podiums after reload.",
-        "observed": "Not run in this tool-less unit; host observation is pending.",
-        "evidence": [
-          "T1134 unit regressions and task result in spec/tasks/done/T1134.award-club-at-close.md"
-        ],
-        "status": "not-run",
-        "reason": "Integration-stage computer-use acceptance belongs to the capable host on its fixed candidate.",
-        "replaces": [
-          "award-club-after-transfer browser case"
-        ],
-        "stage": "integration",
-        "required": true,
-        "owner": "host",
-        "candidate": null,
-        "duplicationReason": ""
-      }
-    ],
+    "agentChecks": [],
     "rounds": [
       {
         "candidate": "dcc3c5e4cdf286ea3bd48aefca03c0b07bce8f82",
@@ -4175,7 +4151,32 @@
             }
           }
         ],
-        "at": "2026-12-01T06:48:50.713Z"
+        "at": "2026-12-01T06:48:50.713Z",
+        "agentChecks": [
+          {
+            "id": "tr01-award-club",
+            "scenario": "Verify award-club attribution for a mover and a repeat winner on the fixed candidate.",
+            "steps": [
+              "Open Ballon d’Or for a known mover and compare the selected podium, winner list, and club totals with each archived award.",
+              "Open the player’s sheet, reload, and verify both rows for a repeat winner."
+            ],
+            "expected": "Each award retains its club at the time of the award; the player’s two wins and each club’s total agree with the archived podiums after reload.",
+            "observed": "Not run in this tool-less unit; host observation is pending.",
+            "evidence": [
+              "T1134 unit regressions and task result in spec/tasks/done/T1134.award-club-at-close.md"
+            ],
+            "status": "not-run",
+            "reason": "Integration-stage computer-use acceptance belongs to the capable host on its fixed candidate.",
+            "replaces": [
+              "award-club-after-transfer browser case"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ]
       }
     ],
     "path": "/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-b14a8c20-f32b-411c-9334-3c2e6ff6b2e9",
