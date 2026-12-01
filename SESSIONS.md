@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | fp01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T01:10Z | 2026-12-01T01:13Z | T1109 | gusta-session-start-fp01-54d300d1 | 45565f3c2263 | 5e4438b8a25c1febf56534c7 |
-| tr01 | hq-dev1-pve2-vm2 | autopilot | 2026-12-01T03:59Z | 2026-12-01T04:29Z | T1134 | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 5b6728e6d1a2c4272790c4d0 |
+| tr01 | hq-dev1-pve2-vm2 | autopilot | 2026-12-01T03:59Z | 2026-12-01T04:39Z | - | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 5b6728e6d1a2c4272790c4d0 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -348,8 +348,10 @@
 | T1130 | work | gusta-session-self-improve-pg01-f9cccc7d | 8a15237bda09 | 2026-12-01T02:35Z |
 | T1132 | tr01 | gusta-session-start-tr01-fdde41e7 | b3e9b949307d | 2026-12-01T03:55Z |
 | T1133 | tr01 | gusta-session-start-tr01-fdde41e7 | 7891a4e046d5 | 2026-12-01T04:13Z |
+| T1134 | tr01 | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 2026-12-01T04:39Z |
 
 ## log
+- 261201 T1134 done
 - 261201 T1135 host evidence on T1132+T1133: across matched 20-season a/b worlds one observed permanent club fell from 28/37 winners to 15/38. Check both tails. In tr01-a Joel Oliveira stayed at Faro for his 2005 win but went through 13 employers by end-2015. Most of his later moves were final-season, listed-down or from free agency. Mario Gaspar moved on four pull bids 1996-98 before a long spell and the 2001 award. Scratch trail-a.json and trail-c.json record dated moves and reasons. Distinguish repeated late-career listings from prime movement when evaluating bounded tuning.
 - 261201 T1133 done
 - 261201 Independent Claude review approved the complete T1132 change through 81acd4721, after the Codex review findings on b3e9b9493 were repaired.
@@ -369,4 +371,3 @@
 - 261130 T1129 done
 - 261130 gusta-create-task WEB@237 T1129
 - 261130 gusta-create-task WEB start
-- 261130 gusta-update-ssot WEB r237 WEB-62 in-place slot deletion
