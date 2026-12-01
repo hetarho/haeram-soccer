@@ -5,7 +5,7 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | tr01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T05:39Z | 2026-12-01T06:49Z | - | gusta-session-start-tr01-fdde41e7 | 58742ca45e0d | - |
-| tc01 | hq-dev1-pve2-vm2 | autopilot | 2026-12-01T07:24Z | 2026-12-01T07:25Z | T1136 | gusta-session-start-tc01-ecaa8034 | 66dcee653660 | 4dc11fdab4fa81b151c92765 |
+| tc01 | hq-dev1-pve2-vm2 | autopilot | 2026-12-01T07:24Z | 2026-12-01T07:33Z | - | gusta-session-start-tc01-ecaa8034 | 3d58f9f371e8 | 4dc11fdab4fa81b151c92765 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -318,7 +318,13 @@
 - 261201 decided T1135: 같은 네 세계에서 새 주전 영입 후보의 이적료와 3년 임금에 부여하는 기존 가치 점수를 0.50에서 0.75로 높인다. 8개 이상 구단을 거친 수상자가 15/77에서 6/73으로 줄고, 전성기에 이적한 구단에서 우승한 수상자가 16/77에서 23/73으로 늘었다. 5시즌 이상 장기 재적은 61/73, 복수 클럽 수상은 반복 수상자 12명 중 3명이다. 기존 WORLD-16 재정·선발 기준과 T1135 조정 범위 안의 수치다.
 - 261201 decided T1136: 트랜스퍼 변경 후 CI 46595373294의 일곱 장면은 기존 단언을 유지하고 정상 게임 시드로 다시 확정한다. 진행 중인 목표 장면 탐색 결과는 .tmp/tr01-goal-seeds.log에 있다. 코너와 실제 브라우저 검증은 T1136에 맡긴다.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1136 | tc01 | gusta-session-start-tc01-ecaa8034 | 3d58f9f371e8 | 2026-12-01T07:33Z |
+
 ## log
+- 261201 T1136 done
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
 - 261201 Host age-band audit of the committed four generated phase career files. For each winner use distinct seasons of actual NPC permanent moves recorded at age 23-30, and count the longest consecutive run. Among 77 candidate winners, 40 had none, 26 a maximum of one, eight two, two three, and one six. Three of 77 moved in at least three consecutive prime-age seasons (baseline 0/75). The samples are censored. In the extended tr01-c world, Norbert Zeller spent 2010-2018 with one German club and later won at Lubeck in 2018 and Oviedo in 2019.
 - 261201 T1110 done
@@ -338,4 +344,3 @@
 - 261201 WORLD r19 and HIST r34: funded permanent moves, window resale and the club at award time; no active task cites either changed decision.
 - 261201 gusta-update-ssot WORLD-16 HIST-13 start
 - 261201 T1130 integrated
-- 261201 T1131 integrated
