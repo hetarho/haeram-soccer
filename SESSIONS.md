@@ -347,6 +347,7 @@
 | T1130 | work | gusta-session-self-improve-pg01-f9cccc7d | 8a15237bda09 | 2026-12-01T02:35Z |
 
 ## log
+- 261201 T1132 T1133 T1134 T1135 planning committed 82578a67b53066e3fe04eb66ef32a40e0926996a. Task tier passed on its tree (no affected unit files). Publication parked: pg01 integration-frozen at checking. Host retry vibe plan-push --tag tr01 --commit 2b7de230a8db52d64948c9333dccbcd9bd00ce81 --commit 82578a67b53066e3fe04eb66ef32a40e0926996a after the gate.
 - 261201 gusta-create-task WORLD r19 HIST r34 -> T1132 T1133 T1134 T1135. GUSTA lint clean of errors. T1131 freshness warning refers to its HIST-16 pass-network task, outside this HIST-13 change.
 - 261201 gusta-create-task WORLD HIST start
 - 261201 WORLD r19 and HIST r34: funded permanent moves, window resale and the club at award time; no active task cites either changed decision.
@@ -366,4 +367,3 @@
 - 261130 T1128 integrated
 - 261130 T1126 integrated
 - 261130 T1120 integrated
-- 261130 T1118 integrated
