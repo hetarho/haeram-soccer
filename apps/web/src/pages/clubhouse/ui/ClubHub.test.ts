@@ -348,6 +348,11 @@ describe('home office entrance (→WEB-11/72)', () => {
     expect(markup).not.toContain('club-situation');
   });
 
+  it('uses the same waiting badge limit as the approval inbox', () => {
+    vi.mocked(approvalRequests).mockReturnValue(Array(100).fill({}));
+    expect(entrance()).toMatch(/결재 대기 <b data-ui="count"[^>]*>99\+<\/b>건/);
+  });
+
   it('reads 0 with nothing waiting and invents no work', () => {
     vi.mocked(approvalRequests).mockReturnValue([]);
     vi.mocked(overdueSummary).mockReturnValue({ overdue: 0, morale: 0 });
@@ -362,7 +367,9 @@ describe('home office entrance (→WEB-11/72)', () => {
     w.settings = defaultSettings();
     const standard = entrance(w);
     expect(standard).toContain('<dt>영입 기조</dt><dd><strong>균형</strong><span>직접 결정</span>');
-    expect(standard).toContain('<dt>데뷔 시점</dt><dd><strong>표준</strong><span>위임 중</span>');
+    expect(standard).toContain(
+      '<dt>데뷔 시점</dt><dd><strong>표준</strong><span>유스 디렉터 위임</span>',
+    );
     expect(standard).toContain('<dt>선수단 투자</dt><dd><strong>표준</strong>');
 
     w.settings.responsibilities.recruitment = 'delegated';
@@ -372,7 +379,7 @@ describe('home office entrance (→WEB-11/72)', () => {
     w.build = { market: 'selling' };
     const applied = entrance(w);
     expect(applied).toContain(
-      '<dt>영입 기조</dt><dd><strong>경험 위주</strong><span>위임 중</span>',
+      '<dt>영입 기조</dt><dd><strong>경험 위주</strong><span>단장 위임</span>',
     );
     expect(applied).toContain(
       '<dt>데뷔 시점</dt><dd><strong>빠른 데뷔</strong><span>직접 결정</span>',

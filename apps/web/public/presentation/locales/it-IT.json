@@ -6517,6 +6517,7 @@
     "office.area.note": "Solo l'effetto delle impostazioni qui sotto, sommato. I valori completi, con allenatore, staff, sinergie e altro, sono nell'ufficio del proprietario.",
     "office.area.all": "Vedi tutti gli effetti",
     "office.area.factor": "{effect} · {source}",
+    "home.strategy.delegatedTo": "Delega a {post}",
     "home.fixture.currentTactic": "Tattica attuale: {formation} · {tactic}",
     "home.areas.label": "Aree del club",
     "copy.free_agents.b9563581fa": "{p0} arriva a parametro zero",

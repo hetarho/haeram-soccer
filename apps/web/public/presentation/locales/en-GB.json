@@ -6514,6 +6514,7 @@
     "office.area.note": "Only what the settings below do, added up. The full values, with the manager, coaches, synergies and more, are in the owner's office.",
     "office.area.all": "See all effects",
     "office.area.factor": "{effect} · {source}",
+    "home.strategy.delegatedTo": "Delegated to {post}",
     "home.fixture.currentTactic": "Current tactics: {formation} · {tactic}",
     "home.areas.label": "Club areas",
     "copy.free_agents.b9563581fa": "{p0} joins on a free transfer",

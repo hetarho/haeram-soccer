@@ -115,16 +115,24 @@ function OfficePriorities({ w }: { w: World }) {
   const policy = policyOf(w);
   const build = buildOf(w);
   const card = BUILD_SLOTS.find((slot) => build[slot]);
+  const decisionMaker = (responsibility: 'recruitment' | 'academy') =>
+    isDelegated(w, responsibility)
+      ? displayMessage('home.strategy.delegatedTo', {
+          post: displayMessage(
+            responsibility === 'academy' ? 'staff.role.youth' : 'staff.role.director',
+          ),
+        })
+      : displayMessage('delegation.badge.direct');
   const rows = [
     {
       label: POLICY_INFO.recruitment.label,
       value: POLICY_INFO.recruitment.levels[policy.recruitment - 1].name,
-      delegated: isDelegated(w, 'recruitment'),
+      authority: decisionMaker('recruitment'),
     },
     {
       label: DIRECTION_INFO.debut.label,
       value: directionOption(w, 'debut').name,
-      delegated: isDelegated(w, 'academy'),
+      authority: decisionMaker('academy'),
     },
     card
       ? { label: BUILD_SLOT_INFO[card].label, value: cardOf(build, card).label }
@@ -135,16 +143,12 @@ function OfficePriorities({ w }: { w: World }) {
   ];
   return (
     <dl className={s.priorities} aria-label={displayMessage('copy.catalog.dd3b883de1')}>
-      {rows.map(({ label, value, delegated }) => (
+      {rows.map(({ label, value, authority }) => (
         <div key={label}>
           <dt>{localizeValue(label)}</dt>
           <dd>
             <strong>{localizeValue(value)}</strong>
-            {delegated !== undefined && (
-              <span>
-                {richMessage(delegated ? 'delegation.badge.delegated' : 'delegation.badge.direct')}
-              </span>
-            )}
+            {authority && <span>{authority}</span>}
           </dd>
         </div>
       ))}
@@ -171,7 +175,12 @@ export function OfficeEntrance({ w }: { w: World }) {
             <span data-testid="office-waiting">
               {richMessage('copy.ClubHub.a51a602b0a', {
                 p0: ' ',
-                p1: pending > 0 ? <b data-ui="count">{number(pending)}</b> : number(0),
+                p1:
+                  pending > 0 ? (
+                    <b data-ui="count">{pending > 99 ? '99+' : number(pending)}</b>
+                  ) : (
+                    number(0)
+                  ),
                 p2: overdue > 0 && (
                   <strong className={s.officeLate}>
                     {richMessage('copy.ApprovalButtons.51598323eb', { p0: number(overdue) })}

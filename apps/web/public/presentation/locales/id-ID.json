@@ -6511,6 +6511,7 @@
     "office.area.note": "Hanya efek dari pengaturan di bawah, dijumlahkan. Nilai lengkap, termasuk manajer, staf pelatih, sinergi, dan lainnya, ada di kantor pemilik.",
     "office.area.all": "Lihat semua efek",
     "office.area.factor": "{effect} · {source}",
+    "home.strategy.delegatedTo": "Ditangani oleh {post}",
     "home.fixture.currentTactic": "Taktik saat ini: {formation} · {tactic}",
     "home.areas.label": "Bidang klub",
     "copy.free_agents.b9563581fa": "{p0} bergabung dengan status bebas transfer",

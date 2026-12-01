@@ -6517,6 +6517,7 @@
     "office.area.note": "Só o que os ajustes abaixo fazem, somado. Os valores completos, com treinador, comissão técnica, sinergias e mais, estão no escritório do dono.",
     "office.area.all": "Ver todos os efeitos",
     "office.area.factor": "{effect} · {source}",
+    "home.strategy.delegatedTo": "Delegado a {post}",
     "home.fixture.currentTactic": "Tática atual: {formation} · {tactic}",
     "home.areas.label": "Áreas do clube",
     "copy.free_agents.b9563581fa": "{p0} chega como jogador livre",

@@ -6511,6 +6511,7 @@
     "office.area.note": "下の設定が生む効果だけを合計しています。監督・コーチ・シナジーなど他の要素も含めた全体の値はオーナー室で確認できます。",
     "office.area.all": "すべての効果を見る",
     "office.area.factor": "{effect}・{source}",
+    "home.strategy.delegatedTo": "{post}に委任",
     "home.fixture.currentTactic": "現在の戦術：{formation}・{tactic}",
     "home.areas.label": "クラブ運営の分野",
     "copy.free_agents.b9563581fa": "{p0}が自由契約で加入",
