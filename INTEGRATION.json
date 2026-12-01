@@ -3770,7 +3770,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 62784
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "7c1f45cc20b4667723d0804d56fca02ee4259476",
     "cohort": [
@@ -3908,38 +3908,33 @@
       {
         "command": "verification-plan:scripts/verification-plan.json",
         "schemaVersion": 1,
-        "ok": false,
-        "exitCode": 1,
+        "ok": true,
+        "exitCode": 0,
         "cached": false,
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 2609500,
+        "ms": 2441194,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "7c1f45cc20b4667723d0804d56fca02ee4259476",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "18c33ea3c2b7422468d8a4f35aee19eae4dc9c57",
-        "tree": "46d7f21a1cc4d8291ff2ba3e9db09781e1940735",
-        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-bcab40a4-794c-4061-a9ba-9551c13ab4ab.log",
+        "commit": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+        "tree": "25df855726d5176adf792181317c0303268859cf",
+        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4dabb138-16c5-4e84-9cc6-35b3c52abafb.log",
         "tail": [
-          "      Tests  2 failed | 4651 passed | 3 skipped (4656)",
-          "   Start at  12:59:17",
-          "   Duration  2509.88s (tests 95%, import 4%)",
+          " Test Files  564 passed (564)",
+          "      Tests  4653 passed | 3 skipped (4656)",
+          "   Start at  13:44:37",
+          "   Duration  2384.44s (tests 93%, import 6%, transform 1%)",
           "",
           "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/vitest-results.json",
-          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":4133184,\"started\":\"2026-12-01T03:59:16.348Z\",\"exitCode\":1,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T03-57-39-786Z-4128715/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T03-57-39-786Z-4128715/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T04:41:07.697Z\",\"elapsedMs\":2511353,\"commandExitCode\":1,\"afterExitCode\":1}",
-          "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T03-57-39-786Z-4128715/report.json\"}",
-          " ELIFECYCLE  Command failed with exit code 1."
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":66592,\"started\":\"2026-12-01T04:44:35.451Z\",\"exitCode\":0,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T05:24:22.238Z\",\"elapsedMs\":2386797,\"commandExitCode\":0,\"afterExitCode\":0}",
+          "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/report.json\"}"
         ],
-        "failedTests": [
-          "× matches the same season when the engine worker takes a share beside two helpers 309151ms",
-          "× keeps full match and progression operations, including helper callbacks, out of unit 1608ms",
-          "FAIL  |integration| apps/web/src/runtime/fixtureHelpers.integration.test.ts > incremental fixture helpers through campaign transitions > matches the same season when the engine worker takes a share beside two helpers",
-          "FAIL  |unit| tests/config/test-tiers.test.ts > keeps full match and progression operations, including helper callbacks, out of unit"
-        ],
+        "failedTests": [],
         "plan": {
           "source": "scripts/verification-plan.json",
           "checks": [
@@ -3967,32 +3962,27 @@
               "scripts",
               "tests"
             ],
-            "inputFingerprint": "15fed5be099545384e0635e2a8114e5084ea511f5f2b3a859939347fbead353e",
-            "executionFingerprint": "f4a1e13fd9210e2cd75eb978770458fa4ddfbfd1437443d75e0e19432b306d92",
-            "ok": false,
-            "status": "failed",
-            "exitCode": 1,
+            "inputFingerprint": "34edf404afbf06bb3c16b9a109d54101841c68e5859db1ca799e7c8653b027c6",
+            "executionFingerprint": "3fdfc57b0c1d972dc146a0be3bfdd08db2dea679f26aa26b39ec471583b20145",
+            "ok": true,
+            "status": "passed",
+            "exitCode": 0,
             "cached": false,
             "timedOut": false,
             "cancelled": false,
             "stale": false,
-            "ms": 2609106,
-            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-bcab40a4-794c-4061-a9ba-9551c13ab4ab.log",
-            "failedTests": [
-              "× matches the same season when the engine worker takes a share beside two helpers 309151ms",
-              "× keeps full match and progression operations, including helper callbacks, out of unit 1608ms",
-              "FAIL  |integration| apps/web/src/runtime/fixtureHelpers.integration.test.ts > incremental fixture helpers through campaign transitions > matches the same season when the engine worker takes a share beside two helpers",
-              "FAIL  |unit| tests/config/test-tiers.test.ts > keeps full match and progression operations, including helper callbacks, out of unit"
-            ],
+            "ms": 2440305,
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4dabb138-16c5-4e84-9cc6-35b3c52abafb.log",
+            "failedTests": [],
             "tail": [
-              "      Tests  2 failed | 4651 passed | 3 skipped (4656)",
-              "   Start at  12:59:17",
-              "   Duration  2509.88s (tests 95%, import 4%)",
+              " Test Files  564 passed (564)",
+              "      Tests  4653 passed | 3 skipped (4656)",
+              "   Start at  13:44:37",
+              "   Duration  2384.44s (tests 93%, import 6%, transform 1%)",
               "",
               "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/vitest-results.json",
-              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":4133184,\"started\":\"2026-12-01T03:59:16.348Z\",\"exitCode\":1,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T03-57-39-786Z-4128715/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T03-57-39-786Z-4128715/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T04:41:07.697Z\",\"elapsedMs\":2511353,\"commandExitCode\":1,\"afterExitCode\":1}",
-              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T03-57-39-786Z-4128715/report.json\"}",
-              " ELIFECYCLE  Command failed with exit code 1."
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":66592,\"started\":\"2026-12-01T04:44:35.451Z\",\"exitCode\":0,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T05:24:22.238Z\",\"elapsedMs\":2386797,\"commandExitCode\":0,\"afterExitCode\":0}",
+              "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/report.json\"}"
             ],
             "cleanup": {
               "scope": "process-group",
@@ -4001,9 +3991,7 @@
             }
           }
         ],
-        "failedCheckIds": [
-          "verify-batch"
-        ],
+        "failedCheckIds": [],
         "cleanup": {
           "scope": "process-group",
           "signalled": false,
@@ -4019,25 +4007,25 @@
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 51760,
+        "ms": 52988,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "7c1f45cc20b4667723d0804d56fca02ee4259476",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "18c33ea3c2b7422468d8a4f35aee19eae4dc9c57",
-        "tree": "46d7f21a1cc4d8291ff2ba3e9db09781e1940735",
-        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-2f8aab41-0b3d-4a93-9498-2338b5eacc95.log",
+        "commit": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+        "tree": "25df855726d5176adf792181317c0303268859cf",
+        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-05ac4ed9-c841-41f6-884b-a2c0a35704d5.log",
         "tail": [
           "Running 2 tests using 1 worker",
           "",
-          "(node:54950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+          "(node:172359) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
           "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "  ✓  1 [chromium] › tests/e2e/match-material.spec.ts:10:1 › opens an own match material from its report and from the fixture notebook (24.9s)",
-          "  ✓  2 [chromium] › tests/e2e/match-material.spec.ts:64:1 › explains missing maps for an own match settled by automatic play (14.6s)",
+          "  ✓  1 [chromium] › tests/e2e/match-material.spec.ts:10:1 › opens an own match material from its report and from the fixture notebook (28.8s)",
+          "  ✓  2 [chromium] › tests/e2e/match-material.spec.ts:64:1 › explains missing maps for an own match settled by automatic play (16.6s)",
           "",
-          "  2 passed (49.6s)"
+          "  2 passed (50.7s)"
         ],
         "failedTests": [],
         "cleanup": {
@@ -4049,33 +4037,35 @@
       {
         "command": "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts",
         "schemaVersion": 1,
-        "ok": true,
-        "exitCode": 0,
+        "ok": false,
+        "exitCode": 1,
         "cached": false,
         "timedOut": false,
         "cancelled": false,
         "stale": false,
-        "ms": 32627,
+        "ms": 22697,
         "scope": {
           "TIER": "batch",
           "DIFF_BASE": "7c1f45cc20b4667723d0804d56fca02ee4259476",
           "TASK": "",
           "TASKS": ""
         },
-        "commit": "18c33ea3c2b7422468d8a4f35aee19eae4dc9c57",
-        "tree": "46d7f21a1cc4d8291ff2ba3e9db09781e1940735",
-        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-25fe143c-72ff-40a3-9425-e81a4d265177.log",
+        "commit": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+        "tree": "25df855726d5176adf792181317c0303268859cf",
+        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-af63551b-80da-4d2a-86aa-15b2a5e792cd.log",
         "tail": [
+          "    Usage:",
           "",
-          "Running 1 test using 1 worker",
+          "        pnpm exec playwright show-trace test-results/scripted-match-stages-a-sc-c1acc-and-retains-the-Node-result-chromium/trace.zip",
           "",
-          "(node:57992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
-          "(Use `node --trace-warnings ...` to show where the warning was created)",
-          "  ✓  1 [chromium] › tests/e2e/scripted-match.spec.ts:26:1 › stages a scripted own match ahead of its theatre and retains the Node result (25.1s)",
+          "    ────────────────────────────────────────────────────────────────────────────────────────────────",
           "",
-          "  1 passed (30.5s)"
+          "  1 failed",
+          "    [chromium] › tests/e2e/scripted-match.spec.ts:26:1 › stages a scripted own match ahead of its theatre and retains the Node result"
         ],
-        "failedTests": [],
+        "failedTests": [
+          "1) [chromium] › tests/e2e/scripted-match.spec.ts:26:1 › stages a scripted own match ahead of its theatre and retains the Node result"
+        ],
         "cleanup": {
           "scope": "process-group",
           "signalled": false,
@@ -4287,6 +4277,179 @@
           }
         ],
         "at": "2026-12-01T04:42:35.886Z"
+      },
+      {
+        "candidate": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 2441194,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "7c1f45cc20b4667723d0804d56fca02ee4259476",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+            "tree": "25df855726d5176adf792181317c0303268859cf",
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4dabb138-16c5-4e84-9cc6-35b3c52abafb.log",
+            "tail": [
+              " Test Files  564 passed (564)",
+              "      Tests  4653 passed | 3 skipped (4656)",
+              "   Start at  13:44:37",
+              "   Duration  2384.44s (tests 93%, import 6%, transform 1%)",
+              "",
+              "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":66592,\"started\":\"2026-12-01T04:44:35.451Z\",\"exitCode\":0,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T05:24:22.238Z\",\"elapsedMs\":2386797,\"commandExitCode\":0,\"afterExitCode\":0}",
+              "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/report.json\"}"
+            ],
+            "failedTests": [],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "34edf404afbf06bb3c16b9a109d54101841c68e5859db1ca799e7c8653b027c6",
+                "executionFingerprint": "3fdfc57b0c1d972dc146a0be3bfdd08db2dea679f26aa26b39ec471583b20145",
+                "ok": true,
+                "status": "passed",
+                "exitCode": 0,
+                "cached": false,
+                "timedOut": false,
+                "cancelled": false,
+                "stale": false,
+                "ms": 2440305,
+                "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-4dabb138-16c5-4e84-9cc6-35b3c52abafb.log",
+                "failedTests": [],
+                "tail": [
+                  " Test Files  564 passed (564)",
+                  "      Tests  4653 passed | 3 skipped (4656)",
+                  "   Start at  13:44:37",
+                  "   Duration  2384.44s (tests 93%, import 6%, transform 1%)",
+                  "",
+                  "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/vitest-results.json",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":66592,\"started\":\"2026-12-01T04:44:35.451Z\",\"exitCode\":0,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T05:24:22.238Z\",\"elapsedMs\":2386797,\"commandExitCode\":0,\"afterExitCode\":0}",
+                  "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444/.tmp/verification/2026-12-01T04-43-43-912Z-64118/report.json\"}"
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": false,
+                  "escalated": false
+                }
+              }
+            ],
+            "failedCheckIds": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 52988,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "7c1f45cc20b4667723d0804d56fca02ee4259476",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+            "tree": "25df855726d5176adf792181317c0303268859cf",
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-05ac4ed9-c841-41f6-884b-a2c0a35704d5.log",
+            "tail": [
+              "Running 2 tests using 1 worker",
+              "",
+              "(node:172359) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.",
+              "(Use `node --trace-warnings ...` to show where the warning was created)",
+              "  ✓  1 [chromium] › tests/e2e/match-material.spec.ts:10:1 › opens an own match material from its report and from the fixture notebook (28.8s)",
+              "  ✓  2 [chromium] › tests/e2e/match-material.spec.ts:64:1 › explains missing maps for an own match settled by automatic play (16.6s)",
+              "",
+              "  2 passed (50.7s)"
+            ],
+            "failedTests": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          },
+          {
+            "command": "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 22697,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "7c1f45cc20b4667723d0804d56fca02ee4259476",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "6826702df2b6ef38c3e2d9002453d9367edadbfa",
+            "tree": "25df855726d5176adf792181317c0303268859cf",
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-af63551b-80da-4d2a-86aa-15b2a5e792cd.log",
+            "tail": [
+              "    Usage:",
+              "",
+              "        pnpm exec playwright show-trace test-results/scripted-match-stages-a-sc-c1acc-and-retains-the-Node-result-chromium/trace.zip",
+              "",
+              "    ────────────────────────────────────────────────────────────────────────────────────────────────",
+              "",
+              "  1 failed",
+              "    [chromium] › tests/e2e/scripted-match.spec.ts:26:1 › stages a scripted own match ahead of its theatre and retains the Node result"
+            ],
+            "failedTests": [
+              "1) [chromium] › tests/e2e/scripted-match.spec.ts:26:1 › stages a scripted own match ahead of its theatre and retains the Node result"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-01T05:25:42.229Z"
       }
     ],
     "path": "/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-ba0a00a1-e316-4c51-a704-28bd0a28c444",
