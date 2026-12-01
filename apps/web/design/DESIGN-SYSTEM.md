@@ -241,10 +241,12 @@ reference; apply the same order to other person, offer and facility details.
 
 ### Applied values and focused editing
 
-The club strategy board displays each group's current choices and decision authority beside
-its disclosure button. One group exposes its editors at a time. Area reports can link directly
-to a named setting, whose focused editor uses the existing themed control. Keep the compact
-applied values readable while the clock suspends the previews.
+The club strategy board shows decision ownership above a grid of topic buttons. Each button
+pairs the topic with one applied choice, giving changed choices priority. Keep the buttons at
+least 44px tall, using the theme's pressed treatment and an expanded-state cue for the selection.
+Place that topic's complete list of choices, ownership and editors below the grid. Area reports
+link directly to a named setting and regain focus on return. Applied values remain readable
+while the clock suspends the previews.
 
 ### Neutral material planes
 

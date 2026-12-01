@@ -6509,6 +6509,7 @@
     "office.value.target": "Ziel {target} · jetzt {current}",
     "office.value.percentPoint": "{value} Pp.",
     "office.effects.lead": "Die aktuell wirkenden Effekte. Tippe auf einen Wert, um zu sehen, woraus er besteht, und auf einen Faktor, um zu seiner Einstellung zu gelangen.",
+    "office.strategy.cardPreset": "Betriebskarten · {name}",
     "office.strategy.title": "Strategietafel des Vereins",
     "office.strategy.effects": "Aktive Effekte",
     "office.strategy.open": "{setting} auf der Strategietafel öffnen",

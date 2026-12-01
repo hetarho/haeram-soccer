@@ -6509,6 +6509,7 @@
     "office.value.target": "Target {target} · now {current}",
     "office.value.percentPoint": "{value} pts",
     "office.effects.lead": "The effects in force now. Tap a value to see what makes it, then tap a factor to go where it is set.",
+    "office.strategy.cardPreset": "Operating cards · {name}",
     "office.strategy.title": "Club strategy board",
     "office.strategy.effects": "Effects in force",
     "office.strategy.open": "Open {setting} on the strategy board",

@@ -705,7 +705,7 @@ export function beginTaskDetour(target: Page, address?: string) {
       prior.returning && isTaskDestination(prior.returning.target, page)
         ? [...prior.parents, prior.returning]
         : [],
-    returning: { page, address: taskAddress(), label, target },
+    returning: { page, address: taskAddress(), label, target, historyState: history.state },
   });
 }
 export function returnToTask() {
@@ -714,7 +714,7 @@ export function returnToTask() {
   rememberTask(useNavigation.getState().page);
   const parents = useTaskMemory.getState().parents;
   useTaskMemory.setState({ returning: parents.at(-1), parents: parents.slice(0, -1) });
-  history.pushState(null, '', task.address);
+  history.pushState(task.historyState ?? null, '', task.address);
   const route = routeOf(location.pathname, location.search);
   if (route.market) usePeopleView.getState().open('candidates');
   if (route.page === 'business')

@@ -6506,6 +6506,7 @@
     "office.value.target": "目標{target}・現在{current}",
     "office.value.percentPoint": "{value}ポイント",
     "office.effects.lead": "いま適用中の効果です。数値を押すとその値を作る要素が表示され、要素を押すと調整する場所へ移動します。",
+    "office.strategy.cardPreset": "運営カード構成 · {name}",
     "office.strategy.title": "クラブ戦略ボード",
     "office.strategy.effects": "適用中の効果",
     "office.strategy.open": "戦略ボードで{setting}を開く",

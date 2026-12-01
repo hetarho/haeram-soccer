@@ -19,7 +19,7 @@ test('reads the legacy direction in force on the board and its investment areas'
   await expect(areas.getByRole('heading', { level: 3 })).toHaveText('구단 방향 · 유스 순혈주의');
   const board = (await openOfficePage(page)).getByTestId('strategy-board');
   await expect(board.getByRole('heading', { name: '구단 전략판' })).toBeVisible();
-  await expect(board).toContainText('구단 방향 · 유스 순혈주의');
+  await expect(board).toContainText('운영 카드 조합 · 유스 순혈주의');
   // The areas continue to read the preset's saved levels.
   const community = await openArea(page, '팬 · 마케팅');
   for (const [key, level] of [

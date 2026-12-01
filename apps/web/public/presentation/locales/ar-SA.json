@@ -6521,6 +6521,7 @@
     "office.value.target": "الهدف {target} · الآن {current}",
     "office.value.percentPoint": "{value} نقطة مئوية",
     "office.effects.lead": "التأثيرات السارية الآن. اضغط على قيمة لترى ما يكوّنها، ثم على عامل للانتقال إلى مكان ضبطه.",
+    "office.strategy.cardPreset": "بطاقات الإدارة · {name}",
     "office.strategy.title": "لوحة استراتيجية النادي",
     "office.strategy.effects": "التأثيرات السارية",
     "office.strategy.open": "افتح إعداد {setting} في لوحة الاستراتيجية",

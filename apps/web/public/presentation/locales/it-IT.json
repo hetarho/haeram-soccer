@@ -6512,6 +6512,7 @@
     "office.value.target": "Obiettivo {target} · ora {current}",
     "office.value.percentPoint": "{value} p.p.",
     "office.effects.lead": "Gli effetti in vigore ora. Tocca un valore per vedere da cosa dipende, poi un fattore per andare dove si regola.",
+    "office.strategy.cardPreset": "Carte di gestione · {name}",
     "office.strategy.title": "Pannello strategico del club",
     "office.strategy.effects": "Effetti in vigore",
     "office.strategy.open": "Apri {setting} nel pannello strategico",

@@ -6512,6 +6512,7 @@
     "office.value.target": "Objetivo {target} · ahora {current}",
     "office.value.percentPoint": "{value} pts",
     "office.effects.lead": "Los efectos vigentes ahora. Toca un valor para ver qué lo compone y toca un factor para ir a donde se ajusta.",
+    "office.strategy.cardPreset": "Cartas de gestión · {name}",
     "office.strategy.title": "Panel de estrategia del club",
     "office.strategy.effects": "Efectos vigentes",
     "office.strategy.open": "Abrir {setting} en el panel de estrategia",

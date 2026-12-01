@@ -6509,6 +6509,7 @@
     "office.value.target": "Hedef {target} · şu an {current}",
     "office.value.percentPoint": "{value} puan",
     "office.effects.lead": "Şu an geçerli etkiler. Neyin oluşturduğunu görmek için bir değere, ayarlandığı yere gitmek için bir etkene dokunun.",
+    "office.strategy.cardPreset": "Yönetim kartları · {name}",
     "office.strategy.title": "Kulüp strateji panosu",
     "office.strategy.effects": "Geçerli etkiler",
     "office.strategy.open": "Strateji panosunda {setting} ayarını aç",

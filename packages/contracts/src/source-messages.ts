@@ -7133,6 +7133,7 @@ export const sourceMessages = {
   'office.value.percentPoint': '{value}%p',
   'office.effects.lead':
     '지금 적용 중인 효과예요. 수치를 누르면 그 값을 만드는 요소가 나오고, 요소를 누르면 조절하는 곳으로 이동해요.',
+  'office.strategy.cardPreset': '운영 카드 조합 · {name}',
   'office.strategy.title': '구단 전략판',
   'office.strategy.effects': '적용 중인 효과',
   'office.strategy.open': '전략판에서 {setting} 열기',

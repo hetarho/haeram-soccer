@@ -1,17 +1,27 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import type { PolicyKey, PolicyLevel, World } from '../../../../../../packages/contracts/src/types';
-import { buildLabel, buildOf } from '../../../../../../packages/engine/src/build';
+import { buildPreset, buildOf } from '../../../../../../packages/engine/src/build';
 import {
+  DEFAULT_REQUEST,
   delegateOf,
   requestLabel,
   requestOf,
   RESPONSIBILITY_NAMES,
 } from '../../../../../../packages/engine/src/delegation-info';
+import { DIRECTION_DEFAULT, directionOf } from '../../../../../../packages/engine/src/direction';
 import { roundShare } from '../../../../../../packages/engine/src/finance-read';
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
-import { POLICY_INFO, policyEffects, policyOf } from '../../../../../../packages/engine/src/policy';
-import { isDelegated } from '../../../../../../packages/engine/src/responsibilities';
+import {
+  POLICY_DEFAULTS,
+  POLICY_INFO,
+  policyEffects,
+  policyOf,
+} from '../../../../../../packages/engine/src/policy';
+import {
+  isDelegated,
+  RESPONSIBILITY_KEYS,
+} from '../../../../../../packages/engine/src/responsibilities';
 import {
   AREA_DELEGATIONS,
   AREA_DIRECTIONS,
@@ -25,6 +35,7 @@ import {
   TicketSetting,
   useClubSettingAction,
 } from '../../../entities/office';
+import { number } from '../../../presentation/format';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import type { GameClient } from '../../../runtime/client';
@@ -35,6 +46,7 @@ import { rowInForce } from '../../../shared/routing/areas';
 import { INVESTMENT_AREAS, type InvestmentArea } from '../../../shared/routing/investmentAreas';
 import { openStrategyBoard, strategySelection } from '../../../shared/routing/state';
 import { Card } from '../../../shared/ui/Card';
+import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { Money } from '../../../shared/ui/Money';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 import s from '../../../shared/ui/styles/InvestmentView.module.css';
@@ -222,26 +234,44 @@ function BudgetSetting({
 const GROUPS = INVESTMENT_AREAS.filter(({ id }) => id !== 'identity');
 
 function strategyChoices(w: World, area: InvestmentArea) {
+  const policy = policyOf(w);
   return [
     ...PASSIVE_POLICIES[area].map((key) => ({
       ...rowInForce(w, key),
       control: `policy:${key}`,
+      changed: policy[key] !== POLICY_DEFAULTS[key],
       owner: settingLock(w, { policy: key }),
     })),
     ...AREA_DIRECTIONS[area].map((key) => ({
       ...rowInForce(w, key),
       control: `direction:${key}`,
+      changed: directionOf(w, key) !== DIRECTION_DEFAULT[key],
       owner: settingLock(w, { direction: key }),
     })),
     ...PASSIVE_BUILDS[area].map((slot) => ({
       ...rowInForce(w, slot),
       control: `build:${slot}`,
+      changed: !!w.build?.[slot],
       owner: undefined,
     })),
     ...(area === 'stadium'
-      ? [{ ...rowInForce(w, 'ticket'), control: 'ticket', owner: undefined }]
+      ? [{ ...rowInForce(w, 'ticket'), control: 'ticket', owner: undefined, changed: true }]
       : []),
   ];
+}
+
+// Choose a distinctive applied choice to read on the topic button. A saved request also
+// distinguishes a topic when its ordinary settings still match their defaults.
+function topicPriority(w: World, area: InvestmentArea) {
+  const choices = strategyChoices(w, area);
+  const active = choices.find((choice) => choice.changed);
+  if (active) return active;
+  for (const key of AREA_DELEGATIONS[area]) {
+    const request = requestOf(w, key);
+    if (request !== DEFAULT_REQUEST)
+      return { label: RESPONSIBILITY_NAMES[key], value: requestLabel(key, request) };
+  }
+  return choices[0];
 }
 
 /** The same applied club choices read in the office and in their investment area. */
@@ -256,6 +286,18 @@ export function StrategyFacts({
 }) {
   useTextLocale();
   const choices = strategyChoices(w, area);
+  useEffect(() => {
+    if (!linked || history.state?.strategyAreaFocus?.world !== w.id) return;
+    const { id } = history.state.strategyAreaFocus;
+    const frame = requestAnimationFrame(() => {
+      const source = document.getElementById(id);
+      if (source) {
+        source.focus({ preventScroll: true });
+        source.scrollIntoView({ block: 'nearest' });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [linked, area, w.id]);
   if (!choices.length) return null;
   const director = delegateOf(w);
   return (
@@ -268,7 +310,17 @@ export function StrategyFacts({
                 type="button"
                 data-ui="link"
                 aria-label={displayMessage('office.strategy.open', { setting: label })}
-                onClick={() => openStrategyBoard(area, control)}
+                id={`strategy-fact-${control}`}
+                onClick={(event) => {
+                  history.replaceState(
+                    {
+                      ...history.state,
+                      strategyAreaFocus: { world: w.id, id: event.currentTarget.id },
+                    },
+                    '',
+                  );
+                  openStrategyBoard(area, control);
+                }}
               >
                 {localizeValue(label)}
               </button>
@@ -370,18 +422,31 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
     () => '',
   );
   const { group, control } = strategySelection(search);
+  const selectedTopic = GROUPS.find(({ id }) => id === group);
+  const delegatedCount = RESPONSIBILITY_KEYS.filter((key) => isDelegated(w, key)).length;
+  const preset = buildPreset(buildOf(w));
   const office = useOfficeRead(w);
   const running = useStoppedRead('running');
   const ready = !!office;
   const board = useRef<HTMLDivElement>(null);
   const focusedAddress = useRef<string | undefined>(undefined);
   const effects = useRef<HTMLElement>(null);
+  const openedTopic = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     if (!group) {
       focusedAddress.current = undefined;
-      return;
+      const previous = openedTopic.current;
+      openedTopic.current = undefined;
+      if (!previous || history.state?.strategyFactor) return;
+      const frame = requestAnimationFrame(() => {
+        const button = document.getElementById(`strategy-group-${previous}`);
+        button?.focus({ preventScroll: true });
+        button?.scrollIntoView({ block: 'nearest' });
+      });
+      return () => cancelAnimationFrame(frame);
     }
+    openedTopic.current = group;
     if (focusedAddress.current === search) return;
     const frame = requestAnimationFrame(() => {
       const panel = board.current?.querySelector<HTMLElement>(`#strategy-editor-${group}`);
@@ -389,22 +454,33 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
         control && panel && ready
           ? panel.querySelector<HTMLElement>(`[data-control="${CSS.escape(control)}"]`)
           : undefined;
-      const element =
-        target ?? board.current?.querySelector<HTMLElement>(`#strategy-group-${group}`);
+      const element = target ?? panel;
       if (!element) return;
       if (target || !control || ready) focusedAddress.current = search;
       if (target) target.tabIndex = -1;
       element.focus({ preventScroll: true });
-      element.scrollIntoView({ block: target ? 'center' : 'nearest' });
+      element.scrollIntoView({ block: target ? 'center' : 'start' });
     });
     return () => cancelAnimationFrame(frame);
   }, [group, control, ready, search]);
 
   return (
     <div ref={board} className={s.strategyBoard} data-testid="strategy-board">
-      <header className={s.title}>
-        <h2>{displayMessage('office.strategy.title')}</h2>
-        <p>{displayMessage('copy.DirectionFacts.4c534c68df', { p0: buildLabel(buildOf(w)) })}</p>
+      <header className={s.boardHeader}>
+        <div>
+          <h2>{displayMessage('office.strategy.title')}</h2>
+          {preset && <p>{displayMessage('office.strategy.cardPreset', { name: preset.label })}</p>}
+          <dl className={s.boardResponsibility}>
+            <div>
+              <dt>{displayMessage('delegation.badge.direct')}</dt>
+              <dd>{number(RESPONSIBILITY_KEYS.length - delegatedCount)}</dd>
+            </div>
+            <div>
+              <dt>{displayMessage('delegation.badge.delegated')}</dt>
+              <dd>{number(delegatedCount)}</dd>
+            </div>
+          </dl>
+        </div>
         <button
           type="button"
           data-ui="link"
@@ -419,46 +495,55 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
       <div className={s.strategyGroups}>
         {GROUPS.map(({ id, title }) => {
           const selected = group === id;
+          const priority = topicPriority(w, id);
           return (
-            <div key={id} className={s.strategyGroup} data-selected={selected || undefined}>
-              <h3>
-                <button
-                  id={`strategy-group-${id}`}
-                  type="button"
-                  data-ui={selected ? 'secondary' : 'link'}
-                  aria-expanded={selected}
-                  aria-controls={selected ? `strategy-editor-${id}` : undefined}
-                  onClick={() => {
-                    if (selected) openStrategyBoard();
-                    else openStrategyBoard(id);
-                  }}
-                >
-                  {localizeValue(title)}
-                </button>
-              </h3>
-              <StrategyFacts w={w} area={id} />
-              {selected && (
-                <div
-                  id={`strategy-editor-${id}`}
-                  role="region"
-                  aria-labelledby={`strategy-group-${id}`}
-                  className={s.details}
-                >
-                  <RunningDimmer>
-                    {office ? (
-                      <StrategyEditors area={id} client={client} office={office} w={w} />
-                    ) : (
-                      !running && (
-                        <p role="status">{displayMessage('copy.InvestmentView.d6008342de')}</p>
-                      )
-                    )}
-                  </RunningDimmer>
-                </div>
-              )}
-            </div>
+            <h3 key={id} className={s.strategyGroup}>
+              <button
+                id={`strategy-group-${id}`}
+                type="button"
+                data-ui={selected ? 'primary' : 'secondary'}
+                aria-expanded={selected}
+                aria-controls={selected ? `strategy-editor-${id}` : undefined}
+                onClick={() => openStrategyBoard(selected ? undefined : id)}
+              >
+                <span className={s.topicHead}>
+                  <strong>{localizeValue(title)}</strong>
+                  <PixelIcon name={selected ? 'chevronDown' : 'chevronRight'} size={16} />
+                </span>
+                {priority && (
+                  <span className={s.topicValue}>
+                    <small>{localizeValue(priority.label)}</small>
+                    <b>{localizeValue(priority.value)}</b>
+                  </span>
+                )}
+              </button>
+            </h3>
           );
         })}
       </div>
+      {selectedTopic && (
+        <section
+          id={`strategy-editor-${selectedTopic.id}`}
+          aria-labelledby={`strategy-title-${selectedTopic.id}`}
+          className={s.details}
+          tabIndex={-1}
+        >
+          <header className={s.topicTitle}>
+            <h3 id={`strategy-title-${selectedTopic.id}`}>{localizeValue(selectedTopic.title)}</h3>
+            <button data-ui="link" type="button" onClick={() => openStrategyBoard()}>
+              {displayMessage('copy.ClubListing.f9a249aaf3')}
+            </button>
+          </header>
+          <StrategyFacts w={w} area={selectedTopic.id} />
+          <RunningDimmer>
+            {office ? (
+              <StrategyEditors area={selectedTopic.id} client={client} office={office} w={w} />
+            ) : (
+              !running && <p role="status">{displayMessage('copy.InvestmentView.d6008342de')}</p>
+            )}
+          </RunningDimmer>
+        </section>
+      )}
       <section
         ref={effects}
         tabIndex={-1}

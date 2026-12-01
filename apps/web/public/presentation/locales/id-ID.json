@@ -6506,6 +6506,7 @@
     "office.value.target": "Target {target} · kini {current}",
     "office.value.percentPoint": "{value} poin",
     "office.effects.lead": "Efek yang berlaku sekarang. Ketuk sebuah nilai untuk melihat pembentuknya, lalu ketuk faktor untuk menuju tempat mengaturnya.",
+    "office.strategy.cardPreset": "Kartu pengelolaan · {name}",
     "office.strategy.title": "Papan strategi klub",
     "office.strategy.effects": "Efek yang berlaku",
     "office.strategy.open": "Buka {setting} di papan strategi",
