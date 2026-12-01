@@ -3703,6 +3703,22 @@
         "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
         "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
       ]
+    },
+    "5b6728e6d1a2c4272790c4d0": {
+      "id": "5b6728e6d1a2c4272790c4d0",
+      "owner": "f6b8b523-2bfb-456e-8327-c100ccba8731",
+      "tag": "tr01",
+      "kind": "start",
+      "publication": "merge",
+      "host": "hq-dev1-pve2-vm2",
+      "device": "hq-dev1-pve2-vm2",
+      "branch": "gusta-session-start-tr01-fdde41e7",
+      "head": "8e47501ff37aed435666e3c05698226c63718142",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-01T02:49:27.605Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": {
