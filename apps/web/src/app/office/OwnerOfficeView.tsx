@@ -9,14 +9,8 @@ import {
 } from '../../../../../packages/engine/src/responsibilities';
 import type { GameClient } from '../../runtime/client';
 import { useGameState } from '../../runtime/store';
-import {
-  AWAY_LIMITS,
-  useProgression,
-  type AwayLimit,
-  type ProgressionController,
-} from '../../runtime/progression';
+import type { ProgressionController } from '../../runtime/progression';
 import { Dialog } from '../../shared/ui/Dialog';
-import { Select } from '../../shared/ui/Select';
 import { FacilityArt } from '../../entities/office';
 import { AssigneeProfile } from './AssigneeProfile';
 import { modeSwitchBlocked } from '../../entities/office';
@@ -35,12 +29,9 @@ import {
 } from '../../entities/office';
 import { delegationCounts } from './officeSummary';
 import { delegationArea } from '../../entities/office';
-import { DelegationRequest } from './DelegationRequest';
-import { isBudgetResponsibility } from '../../../../../packages/engine/src/delegation-info';
 import { INVESTMENT_AREAS } from '../../shared/routing/investmentAreas';
 import { closeDecisionSettings, openInvestment } from '../../shared/routing/state';
 import { PendingHandover } from '../../features/approvals';
-import { RunningDimmer } from '../../shared/ui/RunningDimmer';
 import s from '../../shared/ui/styles/OwnerOffice.module.css';
 const ApprovalWorkbench = lazy(() =>
   import('../../pages/club/ui/Rich').then((module) => ({ default: module.ApprovalWorkbench })),
@@ -76,7 +67,7 @@ export function OfficeRow({
   assignee,
 }: {
   label: string;
-  detail: string;
+  detail?: string;
   delegated: boolean;
   blocked: boolean;
   onSelect: (delegated: boolean) => void;
@@ -86,46 +77,35 @@ export function OfficeRow({
   useTextLocale();
   return (
     <div className={`${s.row} ${s.responsibilityRow}`}>
-      <span>
+      <div className={s.rowLabel}>
         <b>{localizeValue(label)}</b>
-        <small>{localizeValue(detail)}</small>
-      </span>
-      <div className={s.rowControls}>
+        {detail && <small>{localizeValue(detail)}</small>}
+        {assignee && <div className={s.assignee}>{assignee}</div>}
+      </div>
+      <div className={s.choices} role="group" aria-label={localizeValue(label)} data-ui="choices">
         {localizeValue(
-          assignee && (
-            <div
-              className={s.assignee}
-              aria-label={displayMessage('copy.ApprovalQueue.1d27c18bbd')}
+          ([false, true] as const).map((value) => (
+            <button
+              key={String(value)}
+              data-ui={delegated === value ? 'secondary' : undefined}
+              aria-pressed={delegated === value}
+              disabled={blocked}
+              onClick={() => {
+                if (delegated !== value) onSelect(value);
+              }}
             >
-              {localizeValue(assignee)}
-            </div>
-          ),
+              {localizeValue(
+                observation
+                  ? value
+                    ? sourceMessage('copy.ApprovalQueue.e4b0c79fac')
+                    : sourceMessage('copy.OwnerOfficeView.1febc223bb')
+                  : value
+                    ? sourceMessage('copy.ControllerBackgrounds.ca7eb2ef0a')
+                    : sourceMessage('copy.ApprovalQueue.20c483bdda'),
+              )}
+            </button>
+          )),
         )}
-        <div className={s.choices} role="group" aria-label={localizeValue(label)} data-ui="choices">
-          {localizeValue(
-            ([false, true] as const).map((value) => (
-              <button
-                key={String(value)}
-                data-ui={delegated === value ? 'secondary' : undefined}
-                aria-pressed={delegated === value}
-                disabled={blocked}
-                onClick={() => {
-                  if (delegated !== value) onSelect(value);
-                }}
-              >
-                {localizeValue(
-                  observation
-                    ? value
-                      ? sourceMessage('copy.ApprovalQueue.e4b0c79fac')
-                      : sourceMessage('copy.OwnerOfficeView.1febc223bb')
-                    : value
-                      ? sourceMessage('copy.ControllerBackgrounds.ca7eb2ef0a')
-                      : sourceMessage('copy.ApprovalQueue.20c483bdda'),
-                )}
-              </button>
-            )),
-          )}
-        </div>
       </div>
     </div>
   );
@@ -145,7 +125,6 @@ export function OwnerOffice({
   const state = useGameState((state) => state),
     w = state.view!.world,
     settings = settingsOf(w);
-  const background = useProgression(controller, (state) => state.background);
   const [proposal, setProposal] = useState<OfficeProposal>();
   const [applying, setApplying] = useState(false);
   const [message, setMessage] = useState('');
@@ -269,7 +248,6 @@ export function OwnerOffice({
             })}
           </small>
         </div>
-        <p>{richMessage('delegation.page.lead')}</p>
         <div className={s.rows}>
           {localizeValue(
             !scope &&
@@ -286,84 +264,74 @@ export function OwnerOffice({
               )),
           )}
           {localizeValue(
-            (scope ?? RESPONSIBILITY_KEYS).map((key) => (
-              <article
-                key={key}
-                id={`office-decision-${key}`}
-                className={s.responsibility}
-                data-surface="inset"
-                aria-label={displayMessage('copy.OwnerOfficeView.27ab9d77e9', {
-                  p0: RESPONSIBILITY_LABELS[key],
-                })}
-              >
-                <OfficeRow
-                  label={localizeValue(RESPONSIBILITY_LABELS[key])}
-                  detail={DETAILS[key]}
-                  assignee={responsibilityAssignees(w, key).map(({ post, label }) => (
-                    <button
-                      key={post}
-                      type="button"
-                      data-ui="link"
-                      aria-haspopup="dialog"
-                      aria-label={displayMessage('copy.OwnerOfficeView.60ee64b3c8', { p0: label })}
-                      onClick={(event) => {
-                        event.currentTarget.focus();
-                        setAssigneePost(post);
-                      }}
-                    >
-                      {localizeValue(label)}
-                    </button>
-                  ))}
-                  delegated={settings.responsibilities[key] === 'delegated'}
-                  blocked={blocked}
-                  onSelect={(delegated) =>
-                    propose({ responsibilities: { [key]: delegated ? 'delegated' : 'direct' } })
-                  }
-                />
-                <div className={s.guidelines}>
-                  {localizeValue(
-                    settings.responsibilities[key] === 'delegated' ? (
-                      isBudgetResponsibility(key) ? (
-                        <RunningDimmer>
-                          <DelegationRequest w={w} client={client} responsibility={key} />
-                        </RunningDimmer>
-                      ) : (
-                        <p className={s.cardNote}>{richMessage('delegation.sponsors.note')}</p>
-                      )
-                    ) : (
-                      <p className={s.cardNote}>{richMessage('delegation.direct.note')}</p>
-                    ),
-                  )}
+            (scope ?? RESPONSIBILITY_KEYS).map((key) => {
+              const delegated = settings.responsibilities[key] === 'delegated';
+              const area = INVESTMENT_AREAS.find(({ id }) => id === delegationArea(key));
+              return (
+                <article
+                  key={key}
+                  id={`office-decision-${key}`}
+                  className={s.responsibility}
+                  data-surface="inset"
+                  aria-label={localizeValue(RESPONSIBILITY_LABELS[key])}
+                >
+                  <OfficeRow
+                    label={localizeValue(RESPONSIBILITY_LABELS[key])}
+                    assignee={
+                      delegated
+                        ? responsibilityAssignees(w, key).map(({ post, label, member }) => (
+                            <button
+                              key={post}
+                              type="button"
+                              data-ui="link"
+                              aria-haspopup="dialog"
+                              onClick={(event) => {
+                                event.currentTarget.focus();
+                                setAssigneePost(post);
+                              }}
+                            >
+                              {localizeValue(label)}{' '}
+                              <span>{member?.name ?? displayMessage('team.vacant')}</span>
+                            </button>
+                          ))
+                        : displayMessage('shell.owner')
+                    }
+                    delegated={delegated}
+                    blocked={blocked}
+                    onSelect={(delegated) =>
+                      propose({ responsibilities: { [key]: delegated ? 'delegated' : 'direct' } })
+                    }
+                  />
                   <div className={s.cardActions}>
                     {localizeValue(
-                      delegationArea(key) && (
+                      area && (
                         <button
                           type="button"
-                          data-ui="secondary"
+                          data-ui="link"
                           onClick={() => {
                             closeDecisionSettings();
-                            openInvestment(delegationArea(key));
+                            openInvestment(area.id);
                           }}
                         >
-                          {richMessage('delegation.details.open', {
-                            page: INVESTMENT_AREAS.find((area) => area.id === delegationArea(key))!
-                              .title,
-                          })}
+                          {richMessage('delegation.details.open', { page: area.title })}
                         </button>
                       ),
                     )}
                     <button
                       type="button"
-                      data-ui="secondary"
+                      data-ui="link"
                       aria-haspopup="dialog"
-                      onClick={() => setWorkbench(key)}
+                      onClick={(event) => {
+                        event.currentTarget.focus();
+                        setWorkbench(key);
+                      }}
                     >
                       {richMessage('copy.stories.a779e41652', { p0: WORKBENCH_LABELS[key] })}
                     </button>
                   </div>
-                </div>
-              </article>
-            )),
+                </article>
+              );
+            }),
           )}
         </div>
       </section>
@@ -385,70 +353,6 @@ export function OwnerOffice({
               />
             </Suspense>
           </Dialog>
-        ),
-      )}
-      {localizeValue(
-        !scope && settings.mode === 'automatic' && (
-          <section
-            data-surface="panel"
-            className={s.section}
-            aria-label={displayMessage('copy.OwnerOfficeView.0b17ee2b4f')}
-          >
-            <label className={s.check}>
-              {richMessage('copy.OwnerOfficeView.2576957358', {
-                p0: (
-                  <input
-                    type="checkbox"
-                    checked={background.resultNotice}
-                    disabled={blocked}
-                    onChange={(event) =>
-                      controller.setBackground({ resultNotice: event.target.checked })
-                    }
-                  />
-                ),
-              })}
-            </label>
-          </section>
-        ),
-      )}
-      {localizeValue(
-        !scope && settings.mode === 'automatic' && (
-          <section
-            data-surface="panel"
-            className={s.section}
-            aria-label={displayMessage('copy.OwnerOfficeView.80f971650a')}
-          >
-            <h3>{richMessage('copy.AwaySummary.5cb298a46d')}</h3>
-            <label className={s.check}>
-              {richMessage('copy.OwnerOfficeView.7578f9d7cc', {
-                p0: (
-                  <input
-                    type="checkbox"
-                    checked={background.hidden}
-                    disabled={blocked}
-                    onChange={(event) => controller.setBackground({ hidden: event.target.checked })}
-                  />
-                ),
-              })}
-            </label>
-            <label className={s.row}>
-              <b>{richMessage('copy.OwnerOfficeView.996d14a015')}</b>
-              <Select
-                aria-label={displayMessage('copy.OwnerOfficeView.8d7d7184d2')}
-                disabled={blocked}
-                value={background.away}
-                onValueChange={(value) => controller.setBackground({ away: value as AwayLimit })}
-              >
-                {localizeValue(
-                  Object.entries(AWAY_LIMITS).map(([value, label]) => (
-                    <option key={value} value={value}>
-                      {localizeValue(label)}
-                    </option>
-                  )),
-                )}
-              </Select>
-            </label>
-          </section>
         ),
       )}
       {localizeValue(

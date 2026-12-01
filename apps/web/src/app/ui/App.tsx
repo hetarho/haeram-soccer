@@ -767,7 +767,6 @@ export function App() {
       ?.querySelector('[aria-current="page"]')
       ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [page, screen]);
-  // One responsibility dialog for the clock, local task links and the main menu.
   const showNews = useNewsSheet((state) => state.show);
   const showGlossary = useGlossary((state) => state.show);
   const contentPage = useDeferredValue(page);
@@ -1265,6 +1264,7 @@ export function App() {
             onNews={() => showNews('notifications')}
             onGuide={() => setGuideOpen(true)}
             onGlossary={showGlossary}
+            controller={playing ? controller : undefined}
             saveTools={
               <>
                 <SaveStatus />

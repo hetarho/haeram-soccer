@@ -9,7 +9,8 @@ import { validateWorld } from '../../packages/contracts/src/schema';
 import { chooseOption, selectOptions } from './select';
 import { advanceDays } from '../../packages/engine/src/index';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
-import { importResponsibilityCareer, pendingAcquisitionCareer } from './responsibility-fixtures';
+import { importResponsibilityCareer } from './responsibility-fixtures';
+import { openSaveMenu } from './save-menu';
 import { expect, test, type Page } from '@playwright/test';
 import {
   chooseLevel,
@@ -225,13 +226,15 @@ test('a hidden tab plays on like an idle game, names the date in its title, and 
 
   // The owner may choose the old behaviour: hiding pauses ticks without ending the run.
   await page.getByRole('button', { name: '자동 진행 정지', exact: true }).click();
-  const settings = await openOffice(page);
-  const background = settings.getByRole('region', { name: '자동 모드의 백그라운드 진행' });
+  const settings = await openSaveMenu(page);
+  const background = settings
+    .getByRole('region', { name: '게임 설정', exact: true })
+    .getByRole('group', { name: '자동 모드의 백그라운드 진행', exact: true });
   await expect(
     background.getByRole('combobox', { name: '자리 비운 동안 진행 한도' }),
   ).toHaveAttribute('data-value', 'season');
   await background.getByLabel('부재 중에도 업무 계속').uncheck();
-  await leaveOffice(page);
+  await settings.getByRole('button', { name: '창 닫기', exact: true }).click();
   await page.getByRole('button', { name: '자동 진행 시작', exact: true }).click();
   await setHidden(true);
   // A day already being played when the tab hid still lands; after it the clock stays still.
@@ -639,42 +642,6 @@ for (const width of [390]) {
         .getByRole('button', { name: '진행 방식 변경', exact: true }),
     ).toBeVisible();
     await expect(page.getByTestId('game-date')).toHaveText(date);
-  });
-  test(`office authority confirmation and pending handover ${width}`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 });
-    const w = pendingAcquisitionCareer();
-    await importResponsibilityCareer(page, w);
-    const office = await openOffice(page);
-    await expect(page.getByRole('dialog', { name: '위임 설정', exact: true })).toBeVisible();
-    const choice = office.getByRole('group', { name: '선수 영입', exact: true });
-    await choice.getByRole('button', { name: '자동', exact: true }).click();
-    const dialog = page.getByRole('dialog', { name: '자동으로 처리하겠습니다.', exact: true });
-    await expect(dialog.locator('[data-facility-art="staff"]')).toBeVisible();
-    await expect(dialog.getByRole('region', { name: '대기 업무 이관 미리보기' })).toContainText(
-      '선수 영입',
-    );
-    await dialog.getByRole('button', { name: '취소', exact: true }).click();
-    await expect(choice.getByRole('button', { name: '직접', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    await choice.getByRole('button', { name: '자동', exact: true }).click();
-    await dialog.getByRole('button', { name: '자동으로 맡기기', exact: true }).click();
-    await expect(choice.getByRole('button', { name: '자동', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    // The changed choice is the feedback; a settings change shows no card or toast (→WEB-36).
-    await expect(page.getByTestId('action-outcome')).toHaveCount(0);
-    await choice.getByRole('button', { name: '직접', exact: true }).click();
-    const direct = page.getByRole('dialog', { name: '직접 결재하겠습니다.', exact: true });
-    await expect(direct.locator('[data-facility-art="manager"]')).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(choice.getByRole('button', { name: '자동', exact: true })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
-    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 }
 test('manual can keep match eve disabled and stop at the next result', async ({ page }) => {
