@@ -73,6 +73,7 @@
   color: var(--text-faint);
 }
 .preference {
+  --select-trigger-height: 44px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
