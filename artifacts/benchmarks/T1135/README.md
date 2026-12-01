@@ -139,6 +139,14 @@ Same-window NPC resale events fell from 14,068 of 72,239 paid moves to 4 of 163,
 All four remaining resales had the forced-sale or sell-down exception. There were
 no same-window paid resales among the 77 candidate winners.
 
+Five or more observed employers rose from 7/75 winners to 29/77. Eight or more
+rose from 1/75 to 15/77, with a maximum of 15 on the candidate. Each sample
+included 38 winners observed since youth intake. Within that group one employer
+fell from 30 to 6 and eight or more rose from 0 to 11. Careers still active at
+the boundary can acquire further employers. Using only permanent moves at ages
+24–30, 2/77 candidate winners moved in three or more consecutive seasons,
+compared with 0/75 on the baseline. One candidate winner moved in six.
+
 - In the production 1930–1970 history, `ITA:0:0:0:y:1954:2` played for one club
   throughout 5,844 observed days. `GER:0:0:5:y:1960:0` moved for a fee at age 25 in
   August 1967 from `GER:0:0:5` to `GER:0:0:12` and won there that season.
