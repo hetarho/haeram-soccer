@@ -1,5 +1,41 @@
 # Permanent careers before and after takeover
 
+## Final transfer ranking
+
+The shipped calibration is commit `6e071d0d8`. A club buying for a starting
+place weighs the fee and three seasons of wages more heavily when comparing the
+players it can afford. The existing value weight changed from 0.50 to 0.75.
+The same football and financial rules apply to every player.
+
+| Four generated histories, 105 closed seasons and 87 awards per version | Released baseline | First candidate | Final calibration |
+| --- | ---: | ---: | ---: |
+| Distinct winners | 75 | 77 | 73 |
+| One observed permanent employer | 53 | 22 | 15 |
+| Eight or more observed permanent employers | 1 | 15 | 6 |
+| At least one five-season spell | 71 | 66 | 61 |
+| Moves in successive seasons at any age | 13 | 37 | 31 |
+| Moves in at least three consecutive seasons at ages 24–30 | 0 | 2 | 2 |
+| Moved at ages 24–30 into a club where they won | 1 | 16 | 23 |
+| Won for multiple clubs / repeat winners | 0/6 | 1/10 | 3/12 |
+
+In the final calibration 15 winners had one observed employer, 11 had two and
+47 had three or more. The one same-window paid resale among 164,236 paid
+moves in generated history was a required financial sale. The three owned
+seasons at `POR:0:0:3` had three distinct winners, each with a five-season
+spell, and zero same-window resales among 3,927 NPC paid moves. Archived clubs
+matched all 261 generated and nine owned podium places. These are observed
+careers, including players still active or already senior when observation began.
+
+In the production-founding world `tr01-lived`, `BEL:0:0:8:y:1962:2` won in
+1965/66 for his Belgian club. He moved for fees at ages 21 and 22 and won again
+in 1969/70 for `ENG:0:0:13`. The four `tuned-tr01-*.json` files retain the
+complete comparison and its acquisition histories. Their source label records
+the measured trial on `b2e52581e` with the value weight set to 0.75 before
+world creation. The replay command below uses the shipped weight when run on
+`6e071d0d8`. The earlier `candidate-*.json` files and findings below describe
+the first candidate at weight 0.50.
+
+
 T1135 measures the combined changes in T1132 (same-window resale protection), T1133
 (funded starting-XI upgrades) and T1134 (award-time attribution). Each pair uses the same
 seed, era, closing season, released match-model selection and owner choices.
