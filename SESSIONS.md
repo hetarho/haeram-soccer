@@ -319,6 +319,7 @@
 - 261201 suggest T1144: desk02 walkthrough on 30f23f61a: in 1 of 13 one-off Chromium runs (the first run on a freshly started preview server, 1 worker) the reviewed row was not focused within 5 s after 결재함으로 returned to the queue; 10 consecutive repeats passed. That return focus predates T1144. If office-club-journeys.spec.ts or approval-requests.spec.ts flakes on toBeFocused after 결재함으로 in CI, look at the focus timing of the queue's re-render, not at T1144's close-to-launcher path.
 
 ## log
+- 261201 fix e2e: contract-talks/cups-and-club read the saved direct guide instead of the removed plan row (CI 46654850059)
 - 261201 T1144 done
 - 261201 T1145 done
 - 261201 T1142 done
@@ -338,4 +339,3 @@
 - 261201 T1109 done
 - 261201 T1135 done
 - 261201 Bounded host sensitivity check, scratch only: halving NPC_MARKET.valueWeight from 0.50 to 0.25 in tr01-a (1996–2015) increased winners with dated moves in successive seasons from 6/19 on the unchanged candidate to 10/16, with no cross-club repeat winner in either short sample. No award or transfer draws were overridden. Keep the measured settings; this variant would worsen the annual-mover tail.
-- 261201 T1135 host confirmed a natural cross-club repeat in the fixed award model. In tr01-c Maximilian Ziegler (GER:0:0:9:y:2005:0) won for Rouen Port B5 in 2012/13 and Pisa Ferro B4 in 2017/18. The full trail also reveals pull bids in 2007-13 and one fresh move every season in that stretch. The two micro cohorts a/b had at least one move in successive seasons for 4/37 old winners vs 13/38 after T1133 and at least three consecutive moving seasons for 1/37 vs 8/38. Evaluate both retention and mobility during calibration; award-trail-c.json contains this natural example.
