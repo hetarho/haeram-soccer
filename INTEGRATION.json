@@ -3785,7 +3785,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 569525
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
     "cohort": [
@@ -4013,19 +4013,23 @@
           "Open the player’s sheet, reload, and verify both rows for a repeat winner."
         ],
         "expected": "Each award retains its club at the time of the award; the player’s two wins and each club’s total agree with the archived podiums after reload.",
-        "observed": "Not run in this tool-less unit; host observation is pending.",
+        "observed": "On mobile Chromium, Lucas Michiels had two wins. Liege Haven B1 was credited in 1965/66 and Bristol Meadow B6 in 1969/70. Their club totals were two and one. His sheet showed both award seasons and his current Bristol team. A pre-change save still credited both Michel Laurent awards to Lubeck Wald A5 after his move to Dresden Kraft A3. On both saves, reloading reproduced each year, team, player win count and club totals.",
         "evidence": [
-          "T1134 unit regressions and task result in spec/tasks/done/T1134.award-club-at-close.md"
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tr01/58742ca45e0d4e81e602e6f07a30546a664a4ce3/natural.json",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tr01/58742ca45e0d4e81e602e6f07a30546a664a4ce3/natural-profile.png",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tr01/58742ca45e0d4e81e602e6f07a30546a664a4ce3/natural-reload.png",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tr01/58742ca45e0d4e81e602e6f07a30546a664a4ce3/legacy.json",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tr01/58742ca45e0d4e81e602e6f07a30546a664a4ce3/legacy-reload.png"
         ],
-        "status": "not-run",
-        "reason": "Integration-stage computer-use acceptance belongs to the capable host on its fixed candidate.",
+        "status": "pass",
+        "reason": "",
         "replaces": [
           "award-club-after-transfer browser case"
         ],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "58742ca45e0d4e81e602e6f07a30546a664a4ce3",
         "duplicationReason": ""
       }
     ],
