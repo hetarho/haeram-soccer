@@ -343,6 +343,7 @@
 | T1130 | work | gusta-session-self-improve-pg01-f9cccc7d | 8a15237bda09 | 2026-12-01T02:35Z |
 
 ## log
+- 261201 gusta-update-ssot WORLD-16 HIST-13 start
 - 261201 T1130 integrated
 - 261201 T1131 integrated
 - 261201 fix benchmark: report reads the binary worst-<phase>.haeram-save (T1009 left .json)
@@ -362,4 +363,3 @@
 - 261130 T1117 integrated
 - 261130 T1119 integrated
 - 261130 T1115 integrated
-- 261130 T1121 integrated
