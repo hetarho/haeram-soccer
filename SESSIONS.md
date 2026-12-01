@@ -324,11 +324,6 @@
 - 261201 suggest T1144: de-DE translates 결재함 as 'Zahlungsbox' / short 'Bezahlt' (paid) and the count 건 as 'Gun' (copy.ApprovalButtons.db3f925b1f 'Zahlungsbox · Standby {p0}Gun {p1}' and the short office-menu label), already on main 4b22d3ef4 before desk01. Seen in the desk02 360px German walkthrough; the row fits, but the words are wrong. Worth a translation pass over the approval-queue labels in the 11 non-Korean packs (other languages may carry the same literal 건).
 - 261201 suggest T1144: desk02 walkthrough on 30f23f61a: in 1 of 13 one-off Chromium runs (the first run on a freshly started preview server, 1 worker) the reviewed row was not focused within 5 s after 결재함으로 returned to the queue; 10 consecutive repeats passed. That return focus predates T1144. If office-club-journeys.spec.ts or approval-requests.spec.ts flakes on toBeFocused after 결재함으로 in CI, look at the focus timing of the queue's re-render, not at T1144's close-to-launcher path.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1146 | tr02 | gusta-session-start-tr02-01b5c45b | a8dd7ef6f | 2026-12-01T15:07Z |
-
 ## log
 - 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
