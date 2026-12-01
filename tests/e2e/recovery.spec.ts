@@ -204,7 +204,7 @@ test('a new game goes into another slot, both careers survive switching and back
   await expect(second.getByTestId('playing-elsewhere')).toBeVisible();
   await second.close();
 });
-test('deleting the game in play stays on the slot screen, even with every slot empty', async ({
+test('the page that deleted the game in play never lists it again when it leaves', async ({
   page,
 }) => {
   await found(page);
@@ -212,20 +212,24 @@ test('deleting the game in play stays on the slot screen, even with every slot e
   const slotScreen = page.getByTestId('game-slots');
   const slot = slotScreen.getByRole('listitem', { name: '슬롯 1' });
   await expect(slot).toContainText('진행 중');
+  // The deleting document itself leaves below; a reload would hand that to a fresh page (→WEB-62).
+  await page.evaluate(() => ((window as unknown as { deleting?: boolean }).deleting = true));
   await slot.getByText('관리', { exact: true }).click();
   await slot.getByRole('button', { name: '삭제', exact: true }).click();
-  // The page reloads without the game, back on the slots (→WEB-62).
-  const reloaded = page.waitForEvent('load');
   await page
     .getByRole('dialog', { name: '게임 삭제 확인' })
     .getByRole('button', { name: '삭제', exact: true })
     .click();
-  await reloaded;
-  const empty = slotScreen.getByRole('listitem', { name: '슬롯 1 · 빈 슬롯' });
-  await expect(empty).toBeVisible();
-  await expect(startFlow(page)).toHaveCount(0);
-  await empty.getByRole('button', { name: '새 게임' }).click();
-  await expect(startFlow(page)).toContainText('슬롯 1 · 새 게임');
+  await expect(slotScreen.getByRole('listitem', { name: '슬롯 1 · 빈 슬롯' })).toBeVisible();
+  const left = await page.evaluate(() => {
+    window.dispatchEvent(new Event('pagehide'));
+    return {
+      same: (window as unknown as { deleting?: boolean }).deleting === true,
+      index: JSON.parse(localStorage.getItem('haeram-soccor:games') ?? 'null'),
+    };
+  });
+  expect(left.same).toBe(true);
+  expect(left.index).toMatchObject({ active: null, slots: [null, null, null] });
 });
 test('a new game beside a parked game shows none of its club, cash or bands', async ({ page }) => {
   const fixture = careerWorld({ country: 'ENG', seed: 'parked-crisis' });

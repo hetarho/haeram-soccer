@@ -1233,7 +1233,7 @@ export class GameClient {
   }
   /**
    * Deletes a game's database (→SAVE-14, →WEB-62); the game in play leaves this page with it, and
-   * the app reloads into the slot screen after.
+   * the slot screen stays open without a reload.
    */
   deleteGame(gameId: string) {
     return this.enqueue(async () => {

@@ -120,7 +120,7 @@ const PlayingElsewhere = lazy(() =>
 
 /** Set while this tab is in a game, so a reload continues it instead of showing the slots. */
 const IN_GAME = 'haeram-soccor:in-game';
-/** Set by deleting the game in play: the page reloads onto the slot screen, even all empty. */
+/** Set by reloading a slot's failed-load view: the page reloads onto the slot screen. */
 const BACK_TO_SLOTS = 'haeram-soccor:back-to-slots';
 /** Read once per page load: a state initializer may run twice. */
 const backToSlots = (() => {
@@ -132,7 +132,7 @@ const backToSlots = (() => {
     return false;
   }
 })();
-/** Reloads the page away from a deleted game in play, back onto the slot screen (→WEB-62). */
+/** Reloads the page away from a slot's failed-load view, back onto the slot screen (→WEB-62). */
 function reloadToSlots() {
   try {
     sessionStorage.setItem(BACK_TO_SLOTS, '1');
@@ -1130,7 +1130,6 @@ export function App() {
                     onNew={startNew}
                     onRecovery={showRecovery}
                     onExport={saveFile}
-                    onRemovedInPlay={reloadToSlots}
                   />
                 </Suspense>
               ) : !w || replacing ? (

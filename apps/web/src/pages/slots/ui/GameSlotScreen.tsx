@@ -36,7 +36,6 @@ export function GameSlotScreen({
   onNew,
   onRecovery,
   onExport,
-  onRemovedInPlay,
 }: {
   slots: GameSlots;
   onEnter: () => void;
@@ -45,8 +44,6 @@ export function GameSlotScreen({
   /** A slot's game failed to open as corrupted: its recovery path opens (→WEB-8, →SAVE-31). */
   onRecovery: (slot: number) => void;
   onExport: (file: Uint8Array, label: string) => void;
-  /** The game in play was deleted: a fresh page reads what remains, on this screen. */
-  onRemovedInPlay: () => void;
 }) {
   useTextLocale();
   const { t } = useLocale();
@@ -347,8 +344,9 @@ export function GameSlotScreen({
                   setConfirm(undefined);
                   void run(kind === 'delete' ? 'slots.deleting' : 'slots.preparing', async () => {
                     if (kind === 'overwrite') return onNew(slot);
-                    // The game in play leaves with its checkpoints; the slot screen stays.
-                    if (await slots.remove(slot)) onRemovedInPlay();
+                    // The game in play leaves the page with its file; the cards refresh in place,
+                    // with no reload, even when every slot is empty (→WEB-62).
+                    await slots.remove(slot);
                   });
                 }}
               >
