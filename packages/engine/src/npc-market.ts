@@ -71,7 +71,7 @@ export const NPC_MARKET = {
    * The value rule's share of a slot target's score (→WORLD-16): 0 ranks by slot gain alone, 1 by
    * slot gain for what he would cost against what a regular's share of the budget buys.
    */
-  valueWeight: 0.5,
+  valueWeight: 0.75,
   /** Seasons of his wage a target's cost counts, beside the fee. */
   valueYears: 3,
   /** The seasons a club's cash above debt is spread over in its season wage budget. */

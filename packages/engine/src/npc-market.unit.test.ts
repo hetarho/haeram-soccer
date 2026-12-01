@@ -756,7 +756,7 @@ describe('targets by value, means from the wage budget, paid moves down (→WORL
   it('lets a cheaper target of slightly smaller gain outrank a dear one, by the weight', () => {
     const reference = 1000n;
     // A dear target costs twice the reference, a cheap one exactly it.
-    expect(npcValueScore(10, 2000n, reference)).toBe(10 * (0.5 + 0.25));
+    expect(npcValueScore(10, 2000n, reference)).toBe(6.25);
     expect(npcValueScore(9, 1000n, reference)).toBe(9);
     expect(npcValueScore(9, 1000n, reference)).toBeGreaterThan(npcValueScore(10, 2000n, reference));
     const weight = NPC_MARKET.valueWeight;
