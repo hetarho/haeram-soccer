@@ -119,14 +119,15 @@ describe('contextual home match access', () => {
     },
   );
 
-  it('formats the next fixture date in the display locale', () => {
+  it('formats the fixture date and current tactic in the display locale', () => {
     const registry = validateRegistry(localeRegistry, 'locale');
     setTextLocale(createLoadedLocale(registry, english as LocalePack, korean as LocalePack));
     try {
-      const markup = renderToStaticMarkup(
-        createElement(NextMatchCard, { w: world(), onPrepare: vi.fn() }),
-      );
+      const w = world();
+      w.tactic = 'press';
+      const markup = renderToStaticMarkup(createElement(NextMatchCard, { w, onPrepare: vi.fn() }));
       expect(markup).toContain('8 August 1950');
+      expect(markup).toContain('Current tactics: <bdi>4-2-3-1</bdi> · High press');
     } finally {
       setTextLocale();
     }
