@@ -4150,7 +4150,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 88145
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "c8e70db5b04407b6891432f6f947ce26c431776d",
     "cohort": [
@@ -4261,16 +4261,249 @@
     "at": "2026-12-01T15:08:50.511Z",
     "deadline": "2026-12-01T16:08:37.468Z",
     "candidate": "ab3fee755218d9fe3701c3e7ea37b2b0ed282f4f",
-    "checks": [],
+    "checks": [
+      {
+        "command": "verification-plan:scripts/verification-plan.json",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 1474366,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "c8e70db5b04407b6891432f6f947ce26c431776d",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "ab3fee755218d9fe3701c3e7ea37b2b0ed282f4f",
+        "tree": "8f7d1aae35926797a29a4509a6741e868a63832d",
+        "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-dc93aa93-cc6a-4103-9972-49d60f6e59ac.log",
+        "tail": [
+          "      Tests  3 failed | 4670 passed | 3 skipped (4676)",
+          "   Start at  00:09:47",
+          "   Duration  1434.64s (tests 96%, import 4%, transform 1%)",
+          "",
+          "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/vitest-results.json",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":92099,\"started\":\"2026-12-01T15:09:46.515Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T15:33:42.698Z\",\"elapsedMs\":1436187,\"commandExitCode\":1,\"afterExitCode\":1}",
+          "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/report.json\"}",
+          " ELIFECYCLE  Command failed with exit code 1."
+        ],
+        "failedTests": [
+          "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 30652ms",
+          "× at x10 an engine faster than the pace shows the same days either way 30569ms",
+          "× with days held a head-to-head read goes once they are shown at the pace 518ms",
+          "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX",
+          "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > at x10 an engine faster than the pace shows the same days either way",
+          "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > reads outside the command queue wait for the shown date (WEB-18) > with days held a head-to-head read goes once they are shown at the pace"
+        ],
+        "plan": {
+          "source": "scripts/verification-plan.json",
+          "checks": [
+            "verify-batch"
+          ]
+        },
+        "checks": [
+          {
+            "id": "verify-batch",
+            "command": "pnpm run verify:batch",
+            "inputs": [
+              "*.json",
+              "*.mjs",
+              "*.toml",
+              "*.ts",
+              "*.yaml",
+              ".github",
+              ".gitignore",
+              ".node-version",
+              ".prettierignore",
+              "apps",
+              "artifacts",
+              "packages",
+              "patches",
+              "scripts",
+              "tests"
+            ],
+            "inputFingerprint": "2ca445e62eff73283ccc66945fbcc2e957a4d405e7f2a69d3bee198c92bf8f31",
+            "executionFingerprint": "7c5402e4cd20b3cf7b52a3d3f23c274798acd7ccb90c1974e640c79b11ac342f",
+            "ok": false,
+            "status": "failed",
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1473413,
+            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-dc93aa93-cc6a-4103-9972-49d60f6e59ac.log",
+            "failedTests": [
+              "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 30652ms",
+              "× at x10 an engine faster than the pace shows the same days either way 30569ms",
+              "× with days held a head-to-head read goes once they are shown at the pace 518ms",
+              "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX",
+              "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > at x10 an engine faster than the pace shows the same days either way",
+              "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > reads outside the command queue wait for the shown date (WEB-18) > with days held a head-to-head read goes once they are shown at the pace"
+            ],
+            "tail": [
+              "      Tests  3 failed | 4670 passed | 3 skipped (4676)",
+              "   Start at  00:09:47",
+              "   Duration  1434.64s (tests 96%, import 4%, transform 1%)",
+              "",
+              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":92099,\"started\":\"2026-12-01T15:09:46.515Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T15:33:42.698Z\",\"elapsedMs\":1436187,\"commandExitCode\":1,\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/report.json\"}",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "failedCheckIds": [
+          "verify-batch"
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "ab3fee755218d9fe3701c3e7ea37b2b0ed282f4f",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1474366,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "c8e70db5b04407b6891432f6f947ce26c431776d",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "ab3fee755218d9fe3701c3e7ea37b2b0ed282f4f",
+            "tree": "8f7d1aae35926797a29a4509a6741e868a63832d",
+            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-dc93aa93-cc6a-4103-9972-49d60f6e59ac.log",
+            "tail": [
+              "      Tests  3 failed | 4670 passed | 3 skipped (4676)",
+              "   Start at  00:09:47",
+              "   Duration  1434.64s (tests 96%, import 4%, transform 1%)",
+              "",
+              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":92099,\"started\":\"2026-12-01T15:09:46.515Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T15:33:42.698Z\",\"elapsedMs\":1436187,\"commandExitCode\":1,\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/report.json\"}",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "failedTests": [
+              "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 30652ms",
+              "× at x10 an engine faster than the pace shows the same days either way 30569ms",
+              "× with days held a head-to-head read goes once they are shown at the pace 518ms",
+              "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX",
+              "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > at x10 an engine faster than the pace shows the same days either way",
+              "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > reads outside the command queue wait for the shown date (WEB-18) > with days held a head-to-head read goes once they are shown at the pace"
+            ],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "2ca445e62eff73283ccc66945fbcc2e957a4d405e7f2a69d3bee198c92bf8f31",
+                "executionFingerprint": "7c5402e4cd20b3cf7b52a3d3f23c274798acd7ccb90c1974e640c79b11ac342f",
+                "ok": false,
+                "status": "failed",
+                "exitCode": 1,
+                "cached": false,
+                "timedOut": false,
+                "cancelled": false,
+                "stale": false,
+                "ms": 1473413,
+                "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-dc93aa93-cc6a-4103-9972-49d60f6e59ac.log",
+                "failedTests": [
+                  "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 30652ms",
+                  "× at x10 an engine faster than the pace shows the same days either way 30569ms",
+                  "× with days held a head-to-head read goes once they are shown at the pace 518ms",
+                  "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX",
+                  "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > the next day is requested before the shown day renders (T1120, WEB-18) > at x10 an engine faster than the pace shows the same days either way",
+                  "FAIL  |unit| apps/web/src/runtime/progression.runahead.test.ts > reads outside the command queue wait for the shown date (WEB-18) > with days held a head-to-head read goes once they are shown at the pace"
+                ],
+                "tail": [
+                  "      Tests  3 failed | 4670 passed | 3 skipped (4676)",
+                  "   Start at  00:09:47",
+                  "   Duration  1434.64s (tests 96%, import 4%, transform 1%)",
+                  "",
+                  "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/vitest-results.json",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":92099,\"started\":\"2026-12-01T15:09:46.515Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-01T15:33:42.698Z\",\"elapsedMs\":1436187,\"commandExitCode\":1,\"afterExitCode\":1}",
+                  "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913/.tmp/verification/2026-12-01T15-09-09-876Z-90906/report.json\"}",
+                  " ELIFECYCLE  Command failed with exit code 1."
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": false,
+                  "escalated": false
+                }
+              }
+            ],
+            "failedCheckIds": [
+              "verify-batch"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-01T15:33:45.172Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-1a1f6891-a322-4173-8787-49ad6f1cc913",
     "branch": "integration/1a1f6891-a322-4173-8787-49ad6f1cc913",
     "version": {
       "skipped": "manual",
       "from": "0.8.37",
       "to": "0.8.38"
-    }
+    },
+    "ciCommands": [
+      "pnpm exec tsx scripts/chromium-shard.ts 1/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 2/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 3/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
+    ]
   },
   "history": [
     {
