@@ -17,8 +17,20 @@
 }
 .actions {
   display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
   margin-left: auto;
+}
+@media (max-width: 760px) {
+  .actions > button {
+    flex-basis: auto;
+    width: auto;
+    min-width: 44px;
+    max-width: 100%;
+    padding-inline: 8px;
+    overflow-wrap: anywhere;
+  }
 }

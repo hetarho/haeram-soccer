@@ -224,15 +224,17 @@ export function openOfficeLobby() {
   openInvestment();
 }
 export const APPROVAL_INBOX_OPEN = 'approval-inbox-open';
+export const APPROVAL_INBOX_OPENER = 'approval-inbox-opener';
 export const APPROVAL_DIALOG_REQUEST = 'approval-dialog-request';
 export function modalApproval() {
   return useTaskMemory.getState().values[APPROVAL_DIALOG_REQUEST] as ApprovalRequest | undefined;
 }
-export function openApprovalInbox() {
+export function openApprovalInbox(opener: HTMLButtonElement) {
   useTaskMemory.setState((memory) => ({
     values: {
       ...memory.values,
       [APPROVAL_INBOX_OPEN]: true,
+      [APPROVAL_INBOX_OPENER]: new WeakRef(opener),
       [APPROVAL_DIALOG_REQUEST]: undefined,
     },
   }));

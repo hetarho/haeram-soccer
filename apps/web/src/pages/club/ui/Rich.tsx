@@ -51,7 +51,7 @@ import { operatingCosts } from '../../../../../../packages/engine/src/finance';
 import { fixedCostRunway } from '../../../../../../packages/engine/src/investment';
 import { UNHAPPY_MORALE } from '../../../../../../packages/engine/src/morale';
 import { ratio } from '../../../../../../packages/engine/src/primitives';
-import { gameActionsBlocked, useGameState } from '../../../runtime/store';
+import { gameActionsBlocked, gameStore, useGameState } from '../../../runtime/store';
 import type { ClientState, GameClient } from '../../../runtime/client';
 import { Panel } from '../../../shared/ui/Panel';
 import { RecruitmentDesk } from './RecruitmentDesk';
@@ -91,6 +91,7 @@ import {
 import {
   useBusinessView,
   APPROVAL_INBOX_OPEN,
+  APPROVAL_INBOX_OPENER,
   APPROVAL_DIALOG_REQUEST,
   useContractTalk,
   returnApprovalHome,
@@ -1582,6 +1583,11 @@ export function ApprovalInbox({
   const state = useGameState((state) => state);
   const w = state.view!.world;
   const [open, setOpen] = useTaskState(w.id, APPROVAL_INBOX_OPEN, false);
+  const [opener, setOpener] = useTaskState<WeakRef<HTMLButtonElement> | undefined>(
+    w.id,
+    APPROVAL_INBOX_OPENER,
+    undefined,
+  );
   const [selected, setSelected] = useTaskState<ApprovalRequest | undefined>(
     w.id,
     APPROVAL_DIALOG_REQUEST,
@@ -1591,10 +1597,11 @@ export function ApprovalInbox({
     const close = () => {
       setOpen(false);
       setSelected(undefined);
+      setOpener(undefined);
     };
     window.addEventListener('popstate', close);
     return () => window.removeEventListener('popstate', close);
-  }, [setOpen, setSelected]);
+  }, [setOpen, setSelected, setOpener]);
   if (selected && selected.world === w.id) {
     return (
       <OperationsView
@@ -1621,7 +1628,14 @@ export function ApprovalInbox({
     <Dialog
       label={displayMessage('copy.ApprovalButtons.216a759610')}
       wide
-      onClose={() => setOpen(false)}
+      focusAfterDismiss={
+        opener &&
+        (() => (gameStore.getSnapshot().view?.world.id === w.id ? opener.deref() : undefined))
+      }
+      onClose={() => {
+        setOpen(false);
+        setOpener(undefined);
+      }}
     >
       <ApprovalQueue
         w={w}
