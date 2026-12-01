@@ -14,7 +14,13 @@ import { cachedWorld } from '../../../../tests/fixtures/cached-world';
 import { openedSaveFile, roundTrip } from '../../../../tests/fixtures/save-roundtrip';
 import { simulatedWorld } from '../../../../tests/fixtures/worlds';
 import { SaveCompatibilityError } from '../../../../packages/contracts/src/versions';
-import { input } from './host.testkit';
+import { simulateMatch } from '../../../../packages/engine/src/match';
+import { recordMatch } from '../../../../packages/engine/src/season';
+import { memoryGames, worldDatabase } from '../../../../tests/fixtures/save-file';
+import { decodeSaveFile } from '../adapters/saveFile';
+import { sqlRecordStore } from '../adapters/sqlRecordStore';
+import { Host } from './host';
+import { input, req, startedWorld } from './host.testkit';
 
 const features = () => cachedWorld('feature-state', () => featureState());
 
@@ -34,6 +40,42 @@ describe('a game saved into its database and opened again (→SAVE-2/3/5)', () =
     expect(restored.events.slice(count).filter((event) => event.kind === 'facility')).toMatchObject(
       [{ amount: next.cost }],
     );
+  });
+
+  it('removes a legacy watched pass network when the opened game is saved and exported', async () => {
+    const files = memoryGames();
+    const host = new Host(undefined, { openStore: files.open, databaseBytes: files.bytes });
+    const world = startedWorld('material');
+    const fixture = world.fixtures.find(
+      (f) => f.home === world.playerClub || f.away === world.playerClub,
+    )!;
+    recordMatch(world, simulateMatch(world, fixture, true));
+    const match = world.ownMatches.at(-1)!;
+    const expected = structuredClone(match);
+    expect(match.material?.shots.length).toBeGreaterThan(0);
+    const ownLines = match.lineCounts![fixture.home === world.playerClub ? 0 : 1];
+    const network = [...Array.from({ length: ownLines }, () => [500, 300, 20]).flat(), 0, 1, 4];
+    Object.assign(match.material!, { network });
+    await files.bytes.write('game', worldDatabase(world));
+    const stored = files.games.get('game')!.store.rows('own_match', { id: fixture.id })[0]!;
+    expect(JSON.parse(stored.data).material.network).toEqual(network);
+
+    const opened = await host.handle(req('open', -1, { type: 'open-game', gameId: 'game' }));
+    expect(opened.ok, opened.error).toBe(true);
+    expect(host.world!.ownMatches.at(-1)).toEqual(expected);
+    const saved = await host.handle(req('save', -1, { type: 'save' }));
+    expect(saved.ok, saved.error).toBe(true);
+    const exported = await host.handle(req('export', -1, { type: 'export-game', gameId: 'game' }));
+    expect(exported.ok, exported.error).toBe(true);
+    // Read the actual SQLite bytes, before any load-time schema validation could strip the field.
+    const { dbBytes } = await decodeSaveFile(exported.file!);
+    const scratch = await files.bytes.scratch(dbBytes);
+    try {
+      const row = sqlRecordStore(scratch.driver).get('own_match', stored.key)!;
+      expect(JSON.parse(row.data)).toEqual(expected);
+    } finally {
+      scratch.release();
+    }
   });
 
   it('refuses a newer game’s data as incompatible, never as corruption (→SAVE-11)', async () => {
