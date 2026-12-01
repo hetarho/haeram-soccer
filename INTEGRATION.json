@@ -3724,8 +3724,8 @@
       "branch": "gusta-session-start-tr01-fdde41e7",
       "head": "d58eb4c1cf1f962f1ea4ce60e970401d022b2213",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-01T05:31:30.074Z",
+      "status": "withdrawn",
+      "at": "2026-12-01T05:35:48.114Z",
       "agentChecks": [
         {
           "id": "tr01-award-club",
@@ -3752,7 +3752,11 @@
         }
       ],
       "verificationCommands": [],
-      "reason": "session-ended"
+      "reason": "Owner selected pg01 first. Keep tr01 branch and commits for the following integration.",
+      "withdrawn": {
+        "at": "2026-12-01T05:35:48.114Z",
+        "from": "ready"
+      }
     },
     "b2324e09b437c359764df794": {
       "id": "b2324e09b437c359764df794",
