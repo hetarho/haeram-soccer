@@ -3675,8 +3675,8 @@
       "branch": "gusta-session-self-improve-pg01-f9cccc7d",
       "head": "4aab75bc3c9d40a0051e86c1c298a47481f6c94b",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T03:46:18.516Z",
+      "status": "ready",
+      "at": "2026-12-01T03:46:31.910Z",
       "agentChecks": [
         {
           "id": "T1131-watched-material",
