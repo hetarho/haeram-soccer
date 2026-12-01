@@ -376,12 +376,15 @@ export function ClubBudget({
   titled = true,
   currentActions,
   currentDetails,
+  strategyFacts,
   onOpenStrategy,
 }: {
   w: World;
   titled?: boolean;
   currentActions?: ReactNode;
   currentDetails?: ReactNode;
+  /** The applied choices read from the world alone: shown whatever season or read is loaded. */
+  strategyFacts?: ReactNode;
   onOpenStrategy?: () => void;
 }) {
   useTextLocale();
@@ -396,6 +399,23 @@ export function ClubBudget({
   const current = !budget || budget.year === w.year;
   const code = clubOf(w).country;
   const money = (value: string) => <Money value={value} code={code} year={w.year} plain />;
+  // The applied choices and the board link need no office read, so they stay while the clock runs
+  // and while an earlier season is shown (→WEB-14).
+  const strategy = (
+    <>
+      {strategyFacts}
+      {onOpenStrategy && (
+        <button
+          type="button"
+          data-ui="secondary"
+          className={s.boardAction}
+          onClick={onOpenStrategy}
+        >
+          {richMessage('office.strategy.title')}
+        </button>
+      )}
+    </>
+  );
   return (
     <section
       className={s.budget}
@@ -451,30 +471,26 @@ export function ClubBudget({
       {budget && office ? (
         <>
           <SeasonHistory w={w} budget={budget} code={code} />
-          {current && (
+          {current ? (
             <>
               <SeasonPlan w={w} office={office} />
-              {onOpenStrategy && (
-                <button
-                  type="button"
-                  data-ui="secondary"
-                  className={s.boardAction}
-                  onClick={onOpenStrategy}
-                >
-                  {richMessage('office.strategy.title')}
-                </button>
-              )}
+              {strategy}
               <Forecast w={w} code={code} operating={office.costs} />
               {currentDetails}
             </>
+          ) : (
+            strategy
           )}
         </>
       ) : (
-        <p role="status">
-          {richMessage(
-            running ? 'progression.clockRunning.dimReason' : 'copy.InvestmentView.d6008342de',
-          )}
-        </p>
+        <>
+          <p role="status">
+            {richMessage(
+              running ? 'progression.clockRunning.dimReason' : 'copy.InvestmentView.d6008342de',
+            )}
+          </p>
+          {strategy}
+        </>
       )}
     </section>
   );

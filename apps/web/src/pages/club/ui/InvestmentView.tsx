@@ -538,15 +538,13 @@ function InvestmentDetails({
           w={w}
           titled={false}
           currentActions={<FinanceLedger state={state} />}
+          strategyFacts={<StrategyFacts w={w} area={area} linked />}
           onOpenStrategy={() => openStrategyBoard('finance')}
           currentDetails={
-            <>
-              <StrategyFacts w={w} area={area} linked />
-              <details className={s.financeDetails}>
-                <summary>{richMessage('office.strategy.effects')}</summary>
-                <InvestmentTotals w={w} area={area} />
-              </details>
-            </>
+            <details className={s.financeDetails}>
+              <summary>{richMessage('office.strategy.effects')}</summary>
+              <InvestmentTotals w={w} area={area} />
+            </details>
           }
         />
       </section>

@@ -345,8 +345,21 @@ describe('the season books the money sheet leads with', () => {
     w.delegationRequests = { contracts: 2, sales: 5 };
     const view = { world: w, office: officeRead(w), finance: financialBreakdown(w) } as View;
     gameStore.setState({ view });
-    const renderBudget = () => renderToStaticMarkup(createElement(ClubBudget, { w }));
+    // The finance area hands in its applied choices (world-only) and its office-derived effects.
+    const renderBudget = () =>
+      renderToStaticMarkup(
+        createElement(ClubBudget, {
+          w,
+          strategyFacts: createElement('span', { 'data-testid': 'applied-choices' }),
+          currentDetails: createElement('span', { 'data-testid': 'office-effects' }),
+          onOpenStrategy: () => {},
+        }),
+      );
+    const board = korean.messages['office.strategy.title'];
     const budget = renderBudget();
+    expect(budget).toContain('applied-choices');
+    expect(budget).toContain(board);
+    expect(budget).toContain('office-effects');
     expect(budget).not.toContain('<details');
     expect(budget).toContain('data-testid="season-result"');
     expect(budget).toContain('적자');
@@ -362,10 +375,25 @@ describe('the season books the money sheet leads with', () => {
     expect(running).toContain('다음 라운드 고정비');
     expect(running).toContain(korean.messages['progression.clockRunning.dimReason']);
     expect(running).not.toContain('data-budget-work');
+    // The applied choices and the board link read only the world, so they stay while the clock runs.
+    expect(running).toContain('applied-choices');
+    expect(running).toContain(board);
+    expect(running).not.toContain('office-effects');
     gameStore.setState({ clockRunning: false, view: { ...view, office: undefined } });
-    expect(renderBudget()).toContain(korean.messages['copy.InvestmentView.d6008342de']);
+    const loading = renderBudget();
+    expect(loading).toContain(korean.messages['copy.InvestmentView.d6008342de']);
+    expect(loading).toContain('applied-choices');
     gameStore.setState({ view });
     expect(renderBudget()).toContain('data-budget-work');
+    // An earlier season shown keeps the applied choices, without this season's details.
+    const office = view.office!;
+    const past = office.budgets.map((season) => ({ ...season, year: w.year - 1, closed: true }));
+    gameStore.setState({ view: { ...view, office: { ...office, budgets: past } } });
+    const earlier = renderBudget();
+    expect(earlier).toContain('applied-choices');
+    expect(earlier).toContain(board);
+    expect(earlier).not.toContain('office-effects');
+    gameStore.setState({ view });
     // The owner's sheet is his own money; the club's books live in 구단 예산.
     const sheet = renderToStaticMarkup(
       createElement(OwnerSheetBody, {
