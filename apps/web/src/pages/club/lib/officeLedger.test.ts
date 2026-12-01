@@ -3,7 +3,13 @@ import type { World } from '../../../../../../packages/contracts/src/types';
 import { careerWorld } from '../../../../../../packages/engine/src/career.testkit';
 import { effectLedger, type EffectId } from '../../../../../../packages/engine/src/effect-ledger';
 import { cachedWorld } from '../../../../../../tests/fixtures/cached-world';
-import { areaRows, effectDestination, effectValueText, type AreaRow } from './officeLedger';
+import {
+  areaRows,
+  effectDestination,
+  effectValueText,
+  youthDevelopmentSource,
+  type AreaRow,
+} from './officeLedger';
 
 /** A club whose U21 growth comes from coaches, the manager, the culture card and 빠른 데뷔. */
 function world(): World {
@@ -55,6 +61,8 @@ describe('the office ledger read (→WEB-116)', () => {
       area: 'scouting',
       control: 'policy:recruitment',
     });
+    expect(youthDevelopmentSource(world())).toEqual({ kind: 'build', slot: 'culture' });
+    expect(youthDevelopmentSource({})).toEqual({ kind: 'direction', key: 'debut' });
     expect(effectDestination({ kind: 'build', slot: 'culture' })).toEqual({
       kind: 'strategy',
       area: 'firstTeam',

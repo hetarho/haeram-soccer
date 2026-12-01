@@ -302,34 +302,36 @@ export function StrategyFacts({
   }, [linked, area, w.id]);
   if (!choices.length) return null;
   const director = delegateOf(w);
+  const linkedLabel = (control: string, label: string) => {
+    return linked ? (
+      <button
+        type="button"
+        data-ui="link"
+        aria-label={displayMessage('office.strategy.open', { setting: label })}
+        id={`strategy-fact-${control}`}
+        onClick={(event) => {
+          history.replaceState(
+            {
+              ...history.state,
+              strategyAreaFocus: { world: w.id, id: event.currentTarget.id },
+            },
+            '',
+          );
+          openStrategyBoard(area, control);
+        }}
+      >
+        {localizeValue(label)}
+      </button>
+    ) : (
+      localizeValue(label)
+    );
+  };
+
   return (
     <dl className={s.strategyFacts}>
       {choices.map(({ control, label, value, owner }) => (
         <div key={control} data-strategy-fact={control}>
-          <dt>
-            {linked ? (
-              <button
-                type="button"
-                data-ui="link"
-                aria-label={displayMessage('office.strategy.open', { setting: label })}
-                id={`strategy-fact-${control}`}
-                onClick={(event) => {
-                  history.replaceState(
-                    {
-                      ...history.state,
-                      strategyAreaFocus: { world: w.id, id: event.currentTarget.id },
-                    },
-                    '',
-                  );
-                  openStrategyBoard(area, control);
-                }}
-              >
-                {localizeValue(label)}
-              </button>
-            ) : (
-              localizeValue(label)
-            )}
-          </dt>
+          <dt>{linkedLabel(control, label)}</dt>
           <dd>
             <b>{localizeValue(value)}</b>
             {owner && <small>{localizeValue(owner)}</small>}
@@ -340,19 +342,7 @@ export function StrategyFacts({
         const delegated = isDelegated(w, key);
         return (
           <div key={key} data-strategy-responsibility={key}>
-            <dt>
-              {linked ? (
-                <button
-                  type="button"
-                  data-ui="link"
-                  onClick={() => openStrategyBoard(area, `request:${key}`)}
-                >
-                  {richMessage('office.strategy.open', { setting: RESPONSIBILITY_NAMES[key] })}
-                </button>
-              ) : (
-                localizeValue(RESPONSIBILITY_NAMES[key])
-              )}
-            </dt>
+            <dt>{linkedLabel(`request:${key}`, RESPONSIBILITY_NAMES[key])}</dt>
             <dd>
               <b>
                 {displayMessage(
