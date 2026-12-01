@@ -3788,8 +3788,8 @@
       "branch": "gusta-session-start-tc01-ecaa8034",
       "head": "870d6f0a154044b454aa0926792c9fc05629ab97",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T07:34:26.727Z",
+      "status": "paused",
+      "at": "2026-12-01T07:34:29.809Z",
       "agentChecks": [
         {
           "id": "T1136-AC1",
@@ -3884,7 +3884,8 @@
           "duplicationReason": ""
         }
       ],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": null,
