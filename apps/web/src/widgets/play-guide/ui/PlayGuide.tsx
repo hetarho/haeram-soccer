@@ -16,21 +16,17 @@ export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () =
         </button>
       }
     >
-      <div className={s.intro}>
-        <span>{richMessage('copy.PlayGuide.9c10f26482')}</span>
-        <h2>{richMessage('copy.PlayGuide.6569e91b3e')}</h2>
-        <p>{richMessage('copy.PlayGuide.5843e2d3b3')}</p>
-      </div>
       <ol className={s.steps}>
         <li>
           <b>01</b>
           <div>
-            <h3>
-              {richMessage('copy.PlayGuide.d6619eb2fb', {
-                p0: done('preparation') && <span>{richMessage('copy.PlayGuide.11b5ab8eb3')}</span>,
+            <h3>{richMessage('copy.PlayGuide.d6619eb2fb')}</h3>
+            <p>
+              {richMessage('copy.PlayGuide.703b11909e', {
+                nextMatch: displayMessage('copy.ClubHub.c0ee2913e3'),
+                preparationReport: displayMessage('copy.ClubHub.f2bef7802a'),
               })}
-            </h3>
-            <p>{richMessage('copy.PlayGuide.703b11909e')}</p>
+            </p>
           </div>
         </li>
         <li>
@@ -41,7 +37,16 @@ export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () =
                 p0: done('debut') && <span>{richMessage('copy.PlayGuide.11b5ab8eb3')}</span>,
               })}
             </h3>
-            <p>{richMessage('copy.PlayGuide.f4e9df43a5')}</p>
+            <p>
+              {richMessage('copy.PlayGuide.f4e9df43a5', {
+                delegation: displayMessage('copy.ApprovalButtons.df74662f55'),
+                matchEveReport: displayMessage('copy.OwnerOfficeView.281583de02'),
+                receiveReport: displayMessage('copy.OwnerOfficeView.1febc223bb'),
+                nextEvent: displayMessage('copy.ProgressControls.dde292aa5d', { p0: '' }),
+                nextMatch: displayMessage('copy.ClubHub.c0ee2913e3'),
+                watch: displayMessage('copy.EventCenter.b451a320e0'),
+              })}
+            </p>
           </div>
         </li>
         <li>
@@ -54,7 +59,12 @@ export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () =
                 ),
               })}
             </h3>
-            <p>{richMessage('copy.PlayGuide.79cff096ac')}</p>
+            <p>
+              {richMessage('copy.PlayGuide.79cff096ac', {
+                team: displayMessage('navigation.team'),
+                office: displayMessage('copy.catalog.9a8019d09c'),
+              })}
+            </p>
           </div>
         </li>
       </ol>

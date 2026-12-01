@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-01T09:20:14.578Z",
-  "sourceCommit": "d893241943c7fc90738e8070e70b775292b175b6",
+  "snapshotAt": "2026-12-01T09:20:35.283Z",
+  "sourceCommit": "d7ee7f3799a54aba2ca345a8713cc0d2c2f4e032",
   "group": {
     "id": "desk01-board",
     "branch": "gusta-session-self-improve-desk01-8be49c97",
@@ -39,6 +39,13 @@
     ],
     "push": "gusta-session-self-improve-desk01-8be49c97",
     "review": "all",
+    "pushed": {
+      "commit": "d7ee7f3799a54aba2ca345a8713cc0d2c2f4e032",
+      "branch": "gusta-session-self-improve-desk01-8be49c97",
+      "requestedTarget": "gusta-session-self-improve-desk01-8be49c97",
+      "remote": "origin",
+      "at": "2026-12-01T09:20:18.474Z"
+    },
     "taskScope": [
       "T1137",
       "T1138",
@@ -46,7 +53,8 @@
       "T1140",
       "T1141",
       "T1142",
-      "T1143"
+      "T1143",
+      "T1144"
     ],
     "lastRun": {
       "id": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
@@ -93,13 +101,13 @@
     }
   },
   "summary": {
-    "total": 7,
-    "completed": 0,
+    "total": 8,
+    "completed": 1,
     "remaining": 7,
     "running": 3,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 4
   },
   "tasks": [
     {
@@ -145,10 +153,10 @@
       "status": "todo"
     },
     {
-      "id": "T1143",
-      "title": "Point first-session help at real owner decisions",
+      "id": "T1144",
+      "title": "Return keyboard focus to the approval queue opener",
       "dep": [],
-      "status": "approved"
+      "status": "todo"
     }
   ],
   "attempts": [
@@ -255,8 +263,8 @@
       "contributors": [
         "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1"
       ],
-      "status": "approved",
-      "reason": "검증 실패: git diff --check HEAD^ HEAD",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-01T08:27:57.185Z",
       "startCommit": "d6b3d1cac024035b4e16860c173cea2e095cbcea",
       "verifiedCommit": "66154b79be2058312fb63c419a1505d21e6a4043",
@@ -1848,6 +1856,56 @@
       "status": "verifying",
       "changes": {
         "status": "verifying"
+      }
+    },
+    {
+      "sequence": 808,
+      "at": "2026-12-01T09:20:16.832Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1137",
+          "T1138",
+          "T1139",
+          "T1140",
+          "T1141",
+          "T1142",
+          "T1143",
+          "T1144"
+        ]
+      }
+    },
+    {
+      "sequence": 809,
+      "at": "2026-12-01T09:20:18.511Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "pushed": {
+          "commit": "d7ee7f3799a54aba2ca345a8713cc0d2c2f4e032",
+          "branch": "gusta-session-self-improve-desk01-8be49c97",
+          "requestedTarget": "gusta-session-self-improve-desk01-8be49c97",
+          "remote": "origin",
+          "at": "2026-12-01T09:20:18.474Z"
+        }
+      }
+    },
+    {
+      "sequence": 810,
+      "at": "2026-12-01T09:20:28.412Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
