@@ -2,10 +2,9 @@
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
 ## active
-| tag | host | mode | since | at | doing | branch | commit |
-|---|---|---|---|---|---|---|---|
-| mn30 | ihaelam-ui-MacBookPro | pair | 2026-11-30T17:57Z | 2026-11-30T17:57Z | - | gusta-session-start-mn30-dff58c5b | a21da02a9f89 |
-| br03 | ihaelam-ui-MacBookPro | pair | 2026-11-30T18:15Z | 2026-11-30T18:15Z | - | gusta-session-start-br03-0be39d3f | 4b3430a7fc8a |
+| tag | host | mode | since | at | doing | branch | commit | session |
+|---|---|---|---|---|---|---|---|---|
+| tc01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T07:35Z | 2026-12-01T08:27Z | - | gusta-session-start-tc01-ecaa8034 | f17aa5b35433 | - |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -301,54 +300,52 @@
 - 261130 parked T1073 T1074 T1123: br03 공동 통합 e9f245d5 후보 44a94cef6: verify:batch 통과, T1088-batch 수락. 남은 필수 화면 검수 match-report-rating·ballon-dor-rating·T1073·T1074는 Browser MCP 확장 허용(사용자 클릭)이 필요해 미실행. 재개: 빌드된 후보를 PORT=4183 node scripts/preview.mjs로 띄워 휴대폰 너비에서 관측 → vibe integration accept --file → vibe integration finish --tag br03
 - 261130 decided review/progression-speed-261201 T1127: si01 round 2: nextOwnFixture single pass approved as result-identical (147/147 same objects, A/B ratios 0.885–0.985); publish stringify floor and club identity cut left to game-runtime-speed F9 owner decision (alt: compare content instead of stringify, measured no gain)
 - 261130 decided review/agent-read-cost-261201 T1128: si01 round 2: world validation split out of schema.ts approved now; the waiting mn30 and br03 branches touch only personCareer (line 981) there (alt: wait for them to land)
+- 261130 decided WEB-62: 슬롯 불러오기가 실패한 화면의 다시 시도는 어떻게 동작할까요 → 현재대로 페이지를 다시 로드해 슬롯 목록으로 돌아갑니다 (alt: 현재 문서에서 슬롯 목록으로 전환). 기존 복구 동작을 유지한 채 삭제 경로만 바꿀 수 있습니다.
+- 261130 decided WEB-62: 재로딩 없는 삭제와 저장 회귀의 검증 범위를 어떻게 나눌까요 → 고정 후보에서 호스트가 삭제 뒤 화면 흐름을 확인하고, 기존 recovery 브라우저 검사는 페이지를 떠날 때 삭제된 슬롯이 되살아나지 않는 검사로 좁힙니다 (alt: 브라우저 검증을 모두 호스트에 위임). T117의 저장 회귀를 CI가 감시하면서 화면 흐름의 중복 검증을 없앱니다.
+- 261130 parked WEB-62 T1129: WEB-62 r237과 T1129를 담은 기획 커밋 bfca233b3를 보존했습니다. main의 공유 통합이 waiting-agent 상태라 plan-push가 보류됐습니다. br03의 통합이 끝나면 같은 커밋과 태스크 ID로 vibe plan-push를 다시 실행한 뒤 구현을 시작합니다.
+- 261201 parked ARCH-30 T1129: Gate d4cc0698-2cc3-40d4-9bee-df0a893871fc (owner sd01) is in phase conflict: vibe push for sd01 pulled ready si01 (d18589654) into the cohort, and si01 conflicts with main 02eaaf795 in packages/engine/src/signings.ts and spec/STATE.md (not with sd01's change). sd01 then landed by fast-forward (f1720d1d5, T1129, 0.8.32). Abandoning the gate was refused by this host's auto-permission classifier, so it needs the owner: run `vibe integration abandon --token d4cc0698-2cc3-40d4-9bee-df0a893871fc`, then `vibe integration withdraw --participant d6b3f0a2b29942087979e757`; si01 must merge main before its own finish.
+- 261201 decided T1130 T1131: Preserve every result and the live script. Use strict SIMD with scalar fallback and remove only post-match pass network material. Measure player-first independently.
+- 261201 suggest review/result-preserving-progression-261201: 관전하지 않은 경기에서 출전 시간이 겹치는 짝을 증명해 정산을 생략하는 후속안. 280경기 결과 일치, 1950년·2020년 정산 CPU 3.9%·4.4% 단축. 채택 전 SIMD 적용 후 실제 자동 진행과 교체·퇴장·연장·관전 동등성 검증이 필요하다.
+- 261201 decided WORLD-16 T1132: 이적 직후의 재매각 범위 → 유상 영입과 같은 창의 일반 NPC 유상 재매각을 막고 기존 의무 매각은 허용한다. 대안은 한 시즌 전체를 막는 것이나 같은 창에서 관측된 연쇄 매매만 제한하면 다음 창의 정당한 이동은 가능하다.
+- 261201 decided WORLD-16 T1133: 상위권 영입 수요를 읽는 기준 → 실제 선발 자리의 개선 폭을 보고 1부 영구 영입은 보통 선수 한 명의 예산 기준을 넘더라도 이적료와 급여를 감당하는 거래를 검토한다. 대안은 전체 구단의 제안 횟수를 늘리는 것이나 이번 측정에서 확인된 문제는 예산 내 보강 후보가 수요에서 빠지는 경우다.
+- 261201 decided HIST-13 T1134: 시상 시점의 특수 소속 → 마감 정산 직전 실제 선수단(임대 중이면 임차 구단)을 기록한다. 무소속이면 그 시즌 리그 출전이 가장 많은 실제 팀, 동률이면 안정된 구단 ID 순으로 귀속한다. 집계 배열의 마지막 팀을 쓰는 대안은 같은 기록을 읽는 순서에 따라 팀이 뒤집힌다.
+- 261201 decided WORLD-16 T1135: 잦은 이동과 안정성을 재는 방법 → 같은 창의 유상 재매각, 연속 두 시즌의 영구 이적, 같은 팀에 5시즌 이상 재적한 관측 구간을 각각 센다. 평균 클럽 수 하나로 합치는 대안은 오랜 재적과 짧은 연속 이동을 구분하지 못한다.
+- 261201 decided T1132: T1132 runs on claude/sonnet@high instead of codex/gpt-6.1-terra@high: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
+- 261201 decided T1132 T1133: Independent Codex review of b3e9b9493 reproduced a protected non-loan surplus player consuming the only surplus listing before the resale guard. Apply protection before allocating the listing, retain required-sale and loan exceptions, and cover a lower-division alternate bidder. Read positive fees numerically (a supported saved "00" is free). Resolve both before integration. Evidence /tmp/gusta-tr01-qIwVnPYk/T1132-codex-review.log.
+- 261201 decided T1135: 추가 시장 보정 여부 → 현행 설정 유지 (alt: 개선 폭 상향 또는 영입 상한 축소). 후보에서 장기 재적과 전성기 이적이 함께 관측됐고 같은 창의 일반 재매각은 사라졌다. 연속 시즌 이동이 늘었으나 네 생성 표본과 인수 후 세 시즌만으로 적정 빈도를 정할 수 없다.
+- 261201 decided T1109 T1110 ARCH-23: run the century storage and first-play benchmarks now? → no, owner 261201: they wait until production has hundreds of players and deploys at most weekly; T1109 and T1110 closed unmeasured, benchmark report fix kept (alt: finish the ~6 h sequential run | run the three workloads in parallel)
+- 261201 decided T1135: 같은 네 세계에서 새 주전 영입 후보의 이적료와 3년 임금에 부여하는 기존 가치 점수를 0.50에서 0.75로 높인다. 8개 이상 구단을 거친 수상자가 15/77에서 6/73으로 줄고, 전성기에 이적한 구단에서 우승한 수상자가 16/77에서 23/73으로 늘었다. 5시즌 이상 장기 재적은 61/73, 복수 클럽 수상은 반복 수상자 12명 중 3명이다. 기존 WORLD-16 재정·선발 기준과 T1135 조정 범위 안의 수치다.
+- 261201 decided T1136: 트랜스퍼 변경 후 CI 46595373294의 일곱 장면은 기존 단언을 유지하고 정상 게임 시드로 다시 확정한다. 진행 중인 목표 장면 탐색 결과는 .tmp/tr01-goal-seeds.log에 있다. 코너와 실제 브라우저 검증은 T1136에 맡긴다.
+- 261201 decided review/owner-strategy-261201: 구단 전략판을 유일한 반복 전략 편집점으로 채택했습니다. 직접 결정에는 저장된 기준을 안내하고 위임에는 단장의 실제 계획을 표시합니다. 기존 자금 투입·공사·계약·결재와 저장 형식은 보존합니다. 인디 게임의 사전 의도 표시와 재정 내역 탐색을 참고했으며 현지 21:00까지 사용성을 개선하고 검증합니다.
+- 261201 decided T1144: 360px에서 실제 역제안을 취소·거절한 두 경우 모두 결재함을 최종적으로 닫으면 포커스가 본문으로 빠졌습니다. 원래 진입 버튼에 포커스를 복원하는 수정을 채택하고, 결재 결과와 다음 줄 이동은 유지합니다.
+- 261201 decided T1138 T1144: 구단 전략판의 재계약 기조 짠물이 11개 외국어 팩에서 소금물을 뜻하는 것으로 확인됐습니다. 기존 메시지 ID와 한국어 저장 문장을 보존하고 각 언어의 긴축 재계약 뜻으로 바로잡습니다. 360px 독일어 사무실 상단의 결재 버튼 행은 18px 넘쳤으므로 T1144에서 키보드 복귀와 함께 해당 진입 행을 줄바꿈해 표시합니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
-| T1108 | st30 | gusta-session-start-st30-f3d01c68 | 1034ea29c7b9 | 2026-11-30T10:38Z |
-| T1092 | mn30 | gusta-session-start-mn30-dff58c5b | e08e82aae5f3 | 2026-11-30T14:33Z |
-| T1077 | mn30 | gusta-session-start-mn30-dff58c5b | 2c05f54415ca | 2026-11-30T14:34Z |
-| T1078 | mn30 | gusta-session-start-mn30-dff58c5b | e7ccd5dc5 | 2026-11-30T14:49Z |
-| T1093 | mn30 | gusta-session-start-mn30-dff58c5b | 699e648f1 | 2026-11-30T15:19Z |
-| T1079 | mn30 | gusta-session-start-mn30-dff58c5b | b897ea3fc | 2026-11-30T15:49Z |
-| T1111 | br01 | gusta-session-start-br01-c2cebb7d | 9aac8bb986b8 | 2026-11-30T15:56Z |
-| T1115 | work | gusta-session-self-improve-si01-d9be77fe | 1ef367665ab9 | 2026-11-30T17:53Z |
-| T1112 | br02 | gusta-session-start-br02-f56f6361 | 42f9c3c672fa | 2026-11-30T16:20Z |
-| T1113 | br02 | gusta-session-start-br02-f56f6361 | dd3bd4effacd | 2026-11-30T16:42Z |
-| T1086 | mn30 | gusta-session-start-mn30-dff58c5b | 0185cd6fb | 2026-11-30T16:44Z |
-| T1114 | work | gusta-session-self-improve-si01-d9be77fe | bb635fe649de | 2026-11-30T16:50Z |
-| T1116 | work | gusta-session-self-improve-si01-d9be77fe | 01fc31b74953 | 2026-11-30T16:58Z |
-| T1088 | mn30 | gusta-session-start-mn30-dff58c5b | 6ef63d7eba2a | 2026-11-30T17:07Z |
-| T1123 | br03 | gusta-session-start-br03-0be39d3f | af787471ff16 | 2026-11-30T17:11Z |
-| T1124 | br03 | gusta-session-start-br03-0be39d3f | ee20e8b0d460 | 2026-11-30T17:21Z |
-| T1122 | work | gusta-session-self-improve-si01-d9be77fe | e7a582841648 | 2026-11-30T17:47Z |
-| T1121 | work | gusta-session-self-improve-si01-d9be77fe | 6cca51ea3257 | 2026-11-30T17:51Z |
-| T1119 | work | gusta-session-self-improve-si01-d9be77fe | 6f5bd8ea83e1 | 2026-11-30T17:57Z |
-| T1117 | work | gusta-session-self-improve-si01-d9be77fe | de0fba8a8d90 | 2026-11-30T18:15Z |
-| T1118 | work | gusta-session-self-improve-si01-d9be77fe | d91c064e13fb | 2026-11-30T18:26Z |
-| T1120 | work | gusta-session-self-improve-si01-d9be77fe | 49691cec6703 | 2026-11-30T18:27Z |
-| T1126 | work | gusta-session-self-improve-si01-d9be77fe | 4fde5af313e2 | 2026-11-30T18:32Z |
-| T1128 | work | gusta-session-self-improve-si01-d9be77fe | 082fd0c61911 | 2026-11-30T19:07Z |
-| T1127 | work | gusta-session-self-improve-si01-d9be77fe | 7d635bfe39ee | 2026-11-30T19:12Z |
+| T1143 | work | gusta-session-self-improve-desk01-8be49c97 | 02a619a5c86d | 2026-12-01T09:20Z |
+| T1137 | work | gusta-session-self-improve-desk01-8be49c97 | 9764a56da09b | 2026-12-01T09:44Z |
+| T1141 | work | gusta-session-self-improve-desk01-8be49c97 | 8e6c71133e7b | 2026-12-01T09:47Z |
+| T1140 | work | gusta-session-self-improve-desk01-8be49c97 | 35efe2b84eab | 2026-12-01T09:53Z |
 
 ## log
-- 261130 si01 close: 12 units integrated and ready on gusta-session-self-improve-si01-d9be77fe; land waits for br03 waiting-agent gate (reports/261201-si01)
-- 261130 T1127 integrated
-- 261130 T1128 integrated
-- 261130 T1126 integrated
-- 261130 T1120 integrated
-- 261130 T1118 integrated
-- 261130 T1117 integrated
-- 261130 T1119 integrated
-- 261130 T1115 integrated
-- 261130 T1121 integrated
-- 261130 T1122 integrated
-- 261130 T1124 done
-- 261130 T1123 done
-- 261130 T1088 done
-- 261130 T1116 integrated
-- 261130 T1114 integrated
-- 261130 gusta-create-task MATCH r74 T1123 T1124
-- 261130 gusta-create-task MATCH start
-- 261130 gusta-update-ssot MATCH r74 MATCH-43 changed
-- 261130 gusta-update-ssot MATCH-43 start
+- 261201 T1140 integrated
+- 261201 T1136 complete. Five Chromium shards passed on f17aa5b35, all seven restored browser journeys passed, and production returned the matching 0.8.36 assets.
+- 261201 T1132–T1135 complete. Verified 0.8.36 on main and the public Netlify site, including a repeat Ballon d’Or winner at two clubs and persistence on reload. See spec/reports/261201-tr01.md.
+- 261201 T1141 integrated
+- 261201 T1137 integrated
+- 261201 T1143 integrated
+- 261201 gusta-update-ssot WEB ECON and gusta-create-task: owner strategy board, finance and decision guidance, scouts at b4ecc26b2
+- 261201 T1136 done
+- 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
+- 261201 Host age-band audit of the committed four generated phase career files. For each winner use distinct seasons of actual NPC permanent moves recorded at age 23-30, and count the longest consecutive run. Among 77 candidate winners, 40 had none, 26 a maximum of one, eight two, two three, and one six. Three of 77 moved in at least three consecutive prime-age seasons (baseline 0/75). The samples are censored. In the extended tr01-c world, Norbert Zeller spent 2010-2018 with one German club and later won at Lubeck in 2018 and Oviedo in 2019.
+- 261201 T1110 done
+- 261201 T1109 done
+- 261201 T1135 done
+- 261201 Bounded host sensitivity check, scratch only: halving NPC_MARKET.valueWeight from 0.50 to 0.25 in tr01-a (1996–2015) increased winners with dated moves in successive seasons from 6/19 on the unchanged candidate to 10/16, with no cross-club repeat winner in either short sample. No award or transfer draws were overridden. Keep the measured settings; this variant would worsen the annual-mover tail.
+- 261201 T1135 host confirmed a natural cross-club repeat in the fixed award model. In tr01-c Maximilian Ziegler (GER:0:0:9:y:2005:0) won for Rouen Port B5 in 2012/13 and Pisa Ferro B4 in 2017/18. The full trail also reveals pull bids in 2007-13 and one fresh move every season in that stretch. The two micro cohorts a/b had at least one move in successive seasons for 4/37 old winners vs 13/38 after T1133 and at least three consecutive moving seasons for 1/37 vs 8/38. Evaluate both retention and mobility during calibration; award-trail-c.json contains this natural example.
+- 261201 T1134 done
+- 261201 T1135 host evidence on T1132+T1133: across matched 20-season a/b worlds one observed permanent club fell from 28/37 winners to 15/38. Check both tails. In tr01-a Joel Oliveira stayed at Faro for his 2005 win but went through 13 employers by end-2015. Most of his later moves were final-season, listed-down or from free agency. Mario Gaspar moved on four pull bids 1996-98 before a long spell and the 2001 award. Scratch trail-a.json and trail-c.json record dated moves and reasons. Distinguish repeated late-career listings from prime movement when evaluating bounded tuning.
+- 261201 T1133 done
+- 261201 Independent Claude review approved the complete T1132 change through 81acd4721, after the Codex review findings on b3e9b9493 were repaired.
+- 261201 T1132 review repair: keep a protected adult from consuming the surplus listing and treat any numeric zero fee as free. 37 market units, typecheck, lint and validate:i18n passed.
