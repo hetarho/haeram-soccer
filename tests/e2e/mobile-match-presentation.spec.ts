@@ -158,10 +158,9 @@ test('mobile result-only continuation preserves the exiting card position', asyn
 
 /** An early home goal for presentation checks; later goals follow the current model. */
 function goalWorld() {
-  // The current seeded record opens with a home goal at 5′ and holds six goals, each with its full
-  // staged build-up (re-found for 0.8.13's world); scripts/find-goal-seeds.ts verifies the same
-  // opening/footage/pause criteria.
-  const world = careerWorld({ country: 'ENG', seed: 'goal-feedback-473' });
+  // The seeded record opens with a home goal at 4′ and holds five goals with full staged build-ups.
+  // scripts/find-goal-seeds.ts verifies the same scene as goal-replay.spec.ts.
+  const world = careerWorld({ country: 'ENG', seed: 'goal-feedback-8' });
   world.settings!.responsibilities.sales = 'delegated';
   return world;
 }

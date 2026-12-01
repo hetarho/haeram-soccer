@@ -105,11 +105,11 @@ function recordedScene(seed: string) {
 /**
  * The first of a few seeded careers whose reference match has such a corner: the scene, not the
  * seed, is what this journey checks. Each reference match costs seconds to stage, so the search
- * starts at set-piece-defence-6, whose 22′ corner is walked in for 33 s on the released model
- * (T854: seeds 1–3 hold none, seeds 4 and 8 a 20–25 s one); the rest follow after a model change.
+ * starts at set-piece-defence-12, whose 36′ corner has 21.1 s of preparation on the released world.
  */
 export function sceneCareer() {
   const seeds = [
+    'set-piece-defence-12',
     'set-piece-defence-6',
     'set-piece-defence',
     ...[2, 3, 4, 5, 7, 8, 9, 10].map((n) => `set-piece-defence-${n}`),
