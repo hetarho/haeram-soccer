@@ -3683,8 +3683,8 @@
       "branch": "gusta-session-self-improve-pg01-f9cccc7d",
       "head": "bf7ef26be045ff156b16325db2598871a2b1898e",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T06:34:32.711Z",
+      "status": "paused",
+      "at": "2026-12-01T06:34:36.282Z",
       "agentChecks": [
         {
           "id": "T1131-watched-material",
@@ -3712,7 +3712,8 @@
         "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts",
         "node -e 'const { cpus } = require(\"node:os\");\nconst { setTimeout: wait } = require(\"node:timers/promises\");\nfunction sample() {\n  const sum = { idle: 0, total: 0 };\n  for (const { times } of cpus()) {\n    sum.idle += times.idle;\n    for (const value of Object.values(times)) sum.total += value;\n  }\n  return sum;\n}\n(async () => {\n  let previous = sample();\n  let quiet = 0;\n  for (let i = 0; i < 180 && quiet < 3; i++) {\n    await wait(5000);\n    const current = sample();\n    const idle = (current.idle - previous.idle) / Math.max(1, current.total - previous.total);\n    quiet = idle >= 0.60 ? quiet + 1 : 0;\n    previous = current;\n  }\n  console.log(\"Starting the local latency check. Consecutive quiet samples:\", quiet);\n})().catch(error => { console.error(error); process.exitCode = 1; });' && PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
       ],
-      "landed": "9cc8c50f2460bea0613089104aeb6efa0f8b5166"
+      "landed": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
+      "reason": "session-ended"
     },
     "5b6728e6d1a2c4272790c4d0": {
       "id": "5b6728e6d1a2c4272790c4d0",
