@@ -4,7 +4,6 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| sd01 | hq-dev1-pve2-vm2 | pair | 2026-11-30T23:38Z | 2026-11-30T23:45Z | - | gusta-session-start-sd01-166fff23 | f67a29691ad2 | d6b3f0a2b29942087979e757 |
 | fp01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T01:10Z | 2026-12-01T01:13Z | T1109 | gusta-session-start-fp01-54d300d1 | 45565f3c2263 | 5e4438b8a25c1febf56534c7 |
 
 ## inbox
@@ -305,6 +304,7 @@
 - 261130 decided WEB-62: 재로딩 없는 삭제와 저장 회귀의 검증 범위를 어떻게 나눌까요 → 고정 후보에서 호스트가 삭제 뒤 화면 흐름을 확인하고, 기존 recovery 브라우저 검사는 페이지를 떠날 때 삭제된 슬롯이 되살아나지 않는 검사로 좁힙니다 (alt: 브라우저 검증을 모두 호스트에 위임). T117의 저장 회귀를 CI가 감시하면서 화면 흐름의 중복 검증을 없앱니다.
 - 261130 parked WEB-62 T1129: WEB-62 r237과 T1129를 담은 기획 커밋 bfca233b3를 보존했습니다. main의 공유 통합이 waiting-agent 상태라 plan-push가 보류됐습니다. br03의 통합이 끝나면 같은 커밋과 태스크 ID로 vibe plan-push를 다시 실행한 뒤 구현을 시작합니다.
 - 261201 parked ARCH-30 T1129: Gate d4cc0698-2cc3-40d4-9bee-df0a893871fc (owner sd01) is in phase conflict: vibe push for sd01 pulled ready si01 (d18589654) into the cohort, and si01 conflicts with main 02eaaf795 in packages/engine/src/signings.ts and spec/STATE.md (not with sd01's change). sd01 then landed by fast-forward (f1720d1d5, T1129, 0.8.32). Abandoning the gate was refused by this host's auto-permission classifier, so it needs the owner: run `vibe integration abandon --token d4cc0698-2cc3-40d4-9bee-df0a893871fc`, then `vibe integration withdraw --participant d6b3f0a2b29942087979e757`; si01 must merge main before its own finish.
+- 261201 decided T1130 T1131: Preserve every result and the live script. Use strict SIMD with scalar fallback and remove only post-match pass network material. Measure player-first independently.
 
 ## unlanded
 | id | tag | branch | commit | at |
