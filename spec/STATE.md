@@ -68,8 +68,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1130 | Accelerate exact place fitting on supporting devices | ARCH MATCH | - | todo |
-| T1131 | Remove the watched match pass network | MATCH HIST WEB | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -83,9 +81,9 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
+| pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 
 ## next
-- gusta-implement-task T1130 T1131
 - br03 + mn30 landed as 0.8.31: hq-dev1 takeover 261201 (the MacBook executor of gate e9f245d5 shut down at waiting-agent; its candidate 44a94cef6 never reached the remote): rebuilt the exact verified tree 0725738c2 as 02eaaf795 (f5b33963d + repair 4b3430a7f), ran test:contract on Linux (47 passed), observed the host checks in one-off Chromium at 390x844 (match-report-rating/T1073 and ballon-dor-rating/T1074 pass: new, retained, re-valued and ungraded reports and rated/legacy podiums equal their saved records, reload and player sheet usable), fast-forwarded main to 02eaaf795 (0.8.31) and retired the gate into integration history (abandoned from waiting-agent, receipts kept).
 - si01 landed as 0.8.33 by the same hq-dev1 takeover: merged 0.8.31 (signings.ts import and STATE rows resolved) and then sd01’s 0.8.32 (T1129), release:prepare, verify:batch passed on this host (3baa5e1b3: 564 files, 4,663 tests), T1114 MAX pace observed in one-off Chromium (x1/x2/x5/x10/max, MAX 계산되는 만큼 빠르게, 최대 0.01초에 하루; 1930.08.01 → 08.07 in 3 s), main fast-forwarded. Owner decisions still parked: review/agent-read-cost-261201 F5, review/progression-speed-261201 F3/F6, game-runtime-speed F9 (reports/261201-si01).
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.

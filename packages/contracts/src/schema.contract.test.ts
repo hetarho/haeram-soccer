@@ -292,7 +292,6 @@ describe('rules 4 match facts (→MATCH-13, →MATCH-19, →HIST-16)', () => {
     m.shootout = { home: 4, away: 3 };
     m.material = {
       shots: [side, 0, 820, 340, 12, 1, 0],
-      network: [500, 300, 20, 0, 1, 4],
       report: Array<number>(60).fill(2),
     };
     booked.detail![PD.yellowCards] = 1;
@@ -316,7 +315,10 @@ describe('rules 4 match facts (→MATCH-13, →MATCH-19, →HIST-16)', () => {
       out: [{ player: 'synthetic:opponent', club: m.away, until: { year: w.year, day: 40 } }],
     };
     const legacy = structuredClone(w);
-    Object.assign(legacy.ownMatches.at(-1)!.material!, { heat: [1, 2] });
+    Object.assign(legacy.ownMatches.at(-1)!.material!, {
+      heat: [1, 2],
+      network: [500, 300, 20, 0, 1, 4],
+    });
     Object.assign(legacy.history[0], { heat: { [booked.id]: [3] } });
     expect(canonical(validateWorld(legacy))).toBe(canonical(w));
     const loose = structuredClone(w);

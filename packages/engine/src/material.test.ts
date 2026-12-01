@@ -10,9 +10,8 @@ import { closeSeason, simulateMatch } from './index';
 import { careerWorld, CAREER_YEAR } from './career.testkit';
 import { ranked } from './season';
 import { clubOf } from './world';
-import { ownSideOf, passNetwork, shotMap, tacticalReport, type MaterialShot } from './material';
+import { ownSideOf, shotMap, tacticalReport, type MaterialShot } from './material';
 
-const XI = Array.from({ length: 11 }, (_, i) => i);
 /** A record around `material` with both sides' lines: home `h0…`, away `a0…`. */
 const recordOf = (material: MatchMaterial, lines: [number, number] = [11, 11]) =>
   ({
@@ -42,9 +41,7 @@ describe('post-match material', () => {
     expect(play(ownFixture, false).material).toBeUndefined();
 
     const m = own.material!;
-    const side = ownSideOf(own, w.playerClub)!;
-    const lines = own.lineCounts![side];
-    expect(m).not.toHaveProperty('heat');
+    expect(Object.keys(m).sort()).toEqual(['report', 'shots']);
     expect(m.report).toHaveLength(60);
     // Every shot of both sides is on the map, at the shooter's line.
     const shots = shotMap(own);
@@ -56,9 +53,6 @@ describe('post-match material', () => {
       expect(s.player).toBe(line.id);
       expect(line.metrics[4]).toBeGreaterThan(0);
     }
-    const network = passNetwork(own, side)!;
-    expect(network.nodes).toHaveLength(lines);
-    expect(m.network.length).toBe(lines * 3 + network.pairs.length * 3);
     for (const s of [0, 1] as const) {
       const report = tacticalReport(own, s)!;
       expect(report.crosses).toBe(own.detail![s][TD.crosses]);
@@ -66,47 +60,6 @@ describe('post-match material', () => {
       expect(report.takeOns.won).toBe(own.metrics[s][8]);
       expect(report.tackles.won).toBe(own.metrics[s][6]);
     }
-  });
-
-  it('counts touches for average positions', () => {
-    const t = new MaterialTally(0, 14);
-    // Home attacks toward x = 105: its frame is the engine frame.
-    t.touch(0, 3, [60, 30], 'progression');
-    t.touch(0, 3, [61, 31], 'progression');
-    t.received(0, 3, 9, [95, 34]);
-    // Away's frame is mirrored: engine (10, 30) is (95, 38) for it.
-    t.touch(1, 4, [10, 30], 'finalThird');
-    const m = t.finish([XI, XI]);
-    const r = recordOf(m);
-    expect(passNetwork(r, 0)!.nodes[3]).toEqual({
-      line: 3,
-      player: 'h3',
-      x: 60.5,
-      y: 30.5,
-      touches: 2,
-    });
-  });
-
-  it('keeps the pass network pairs that happened at least twice', () => {
-    const t = new MaterialTally(1, 16);
-    t.received(1, 2, 5, [50, 30]);
-    t.received(1, 2, 5, [52, 30]);
-    t.received(1, 2, 5, [54, 30]);
-    t.received(1, 5, 2, [40, 30]);
-    // A substitute (roster 14) came on for roster 7: he is the twelfth line.
-    t.received(1, 14, 9, [30, 20]);
-    t.received(1, 14, 9, [30, 22]);
-    // The opponent's passes are not the own network.
-    t.received(0, 2, 5, [50, 30]);
-    t.received(0, 2, 5, [50, 30]);
-    const m = t.finish([XI, [...XI, 14]]);
-    const r = recordOf(m, [11, 12]);
-    const network = passNetwork(r, 1)!;
-    expect(network.nodes).toHaveLength(12);
-    expect(network.pairs).toEqual([
-      { from: 2, to: 5, fromPlayer: 'a2', toPlayer: 'a5', completed: 3 },
-      { from: 11, to: 9, fromPlayer: 'a11', toPlayer: 'a9', completed: 2 },
-    ]);
   });
 
   it('deletes material at the close', () => {
@@ -148,7 +101,7 @@ describe('post-match material', () => {
     expect(season.length).toBeGreaterThan(0);
     // Automatic matches keep no material; exercise retention with one watched result.
     expect(season.every((m) => !m.material)).toBe(true);
-    season[0]!.material = new MaterialTally(0, 11).finish([XI, XI]);
+    season[0]!.material = new MaterialTally().finish();
     const year = w.year;
 
     closeSeason(w);
@@ -201,11 +154,11 @@ describe('post-match material', () => {
   });
 
   it('decodes what it encodes', () => {
-    const t = new MaterialTally(0, 11);
-    t.touch(0, 9, [80, 34], 'settled');
+    const t = new MaterialTally();
+    t.possessionAt(0, 'settled');
     t.shot(0, 9, 'goal', { x: 96.24, y: 33.96, xg: 0.314, header: false, setPiece: true });
     t.shot(1, 6, 'save', { x: 90, y: 40, xg: 0.08, header: true, setPiece: false });
-    t.touch(1, 2, [80, 34], 'counter');
+    t.possessionAt(1, 'counter');
     t.shot(1, 2, 'block', { x: 82.5, y: 20, xg: 0.05, header: false, setPiece: false });
     t.regain(0, [75, 10]);
     t.regain(1, [20, 10]);
@@ -218,7 +171,7 @@ describe('post-match material', () => {
     t.pass(0, 'cross');
     t.pass(0, 'through');
     t.pass(1, 'cutBack');
-    const r = recordOf(t.finish([XI, XI]));
+    const r = recordOf(t.finish());
     const shots: MaterialShot[] = shotMap(r);
     expect(shots).toEqual([
       {
@@ -238,7 +191,6 @@ describe('post-match material', () => {
     const saved = recordOf(r.material!, [11, 0]);
     expect(shotMap(saved)[1]).not.toHaveProperty('player');
     expect(ownSideOf(saved)).toBe(0);
-    expect(passNetwork(saved)!.nodes[9]!.touches).toBe(1);
 
     expect(tacticalReport(r, 0)).toEqual({
       finalThirdEntries: [0, 0, 1, 0, 0],
