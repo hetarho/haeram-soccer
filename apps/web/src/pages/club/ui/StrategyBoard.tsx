@@ -1,15 +1,29 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
-import type { PolicyKey, PolicyLevel, World } from '../../../../../../packages/contracts/src/types';
-import { buildPreset, buildOf } from '../../../../../../packages/engine/src/build';
+import type {
+  Command,
+  DirectionKey,
+  PolicyKey,
+  PolicyLevel,
+  SpendRequest,
+  World,
+} from '../../../../../../packages/contracts/src/types';
+import { BUILD_SLOT_INFO, buildPreset, buildOf } from '../../../../../../packages/engine/src/build';
 import {
-  DEFAULT_REQUEST,
+  decisionGuideTitle,
   delegateOf,
   requestLabel,
   requestOf,
   RESPONSIBILITY_NAMES,
+  settingDelegate,
+  settingPerson,
+  SPEND_REQUESTS,
 } from '../../../../../../packages/engine/src/delegation-info';
-import { DIRECTION_DEFAULT, directionOf } from '../../../../../../packages/engine/src/direction';
+import {
+  DIRECTION_DEFAULT,
+  DIRECTION_INFO,
+  directionOf,
+} from '../../../../../../packages/engine/src/direction';
 import { roundShare } from '../../../../../../packages/engine/src/finance-read';
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
 import {
@@ -21,18 +35,24 @@ import {
 import {
   isDelegated,
   RESPONSIBILITY_KEYS,
+  settingsOf,
 } from '../../../../../../packages/engine/src/responsibilities';
+import { takeBackPreferences } from '../../../adapters/progressionPreferences';
 import {
   AREA_DELEGATIONS,
   AREA_DIRECTIONS,
+  buildChoices,
   BuildSetting,
   DeskStats,
+  directionChoices,
   DirectionSetting,
+  directionSteps,
   InvestmentSlider,
   OwnerFunds,
   StrategyRequest,
   PASSIVE_BUILDS,
   PASSIVE_POLICIES,
+  SettingRadioGroup,
   settingLock,
   TicketSetting,
   useClubSettingAction,
@@ -46,8 +66,10 @@ import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
 import { useStoppedRead } from '../../../shared/lib/useStoppedRead';
 import { rowInForce } from '../../../shared/routing/areas';
 import { INVESTMENT_AREAS, type InvestmentArea } from '../../../shared/routing/investmentAreas';
+import { TICKET_LEVELS } from '../../../shared/routing/ticketLevels';
 import { openStrategyBoard, strategySelection } from '../../../shared/routing/state';
 import { Card } from '../../../shared/ui/Card';
+import { Dialog } from '../../../shared/ui/Dialog';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { Money } from '../../../shared/ui/Money';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
@@ -269,18 +291,16 @@ function strategyChoices(w: World, area: InvestmentArea) {
   ];
 }
 
-// Choose a distinctive applied choice to read on the topic button. A saved request also
-// distinguishes a topic when its ordinary settings still match their defaults.
-function topicPriority(w: World, area: InvestmentArea) {
-  const choices = strategyChoices(w, area);
-  const active = choices.find((choice) => choice.changed);
-  if (active) return active;
-  for (const key of AREA_DELEGATIONS[area]) {
-    const request = requestOf(w, key);
-    if (request !== DEFAULT_REQUEST)
-      return { label: RESPONSIBILITY_NAMES[key], value: requestLabel(key, request) };
-  }
-  return choices[0];
+/** Who decides a responsibility: the owner's own choices in accent, delegated ones dashed gold. */
+function AuthorityChip({ delegated, count }: { delegated: boolean; count?: number }) {
+  useTextLocale();
+  return (
+    <span className={s.authority} data-authority={delegated ? 'delegated' : 'direct'}>
+      <PixelIcon name={delegated ? 'people' : 'check'} size={12} />
+      {displayMessage(delegated ? 'delegation.badge.delegated' : 'delegation.badge.direct')}
+      {count !== undefined && <b>{number(count)}</b>}
+    </span>
+  );
 }
 
 /** The same applied club choices read in the office and in their investment area. */
@@ -351,11 +371,7 @@ export function StrategyFacts({
           <div key={key} data-strategy-responsibility={key}>
             <dt>{linkedLabel(`request:${key}`, RESPONSIBILITY_NAMES[key])}</dt>
             <dd>
-              <b>
-                {displayMessage(
-                  delegated ? 'delegation.badge.delegated' : 'delegation.badge.direct',
-                )}
-              </b>
+              <AuthorityChip delegated={delegated} />
               {delegated && (
                 <small>
                   {displayMessage('delegation.locked', {
@@ -442,6 +458,376 @@ function subscribeAddress(change: () => void) {
   };
 }
 
+type ControlValue = string | number;
+/** One owner control as its topic card shows it: a row that opens just its slider or choices. */
+interface CardControl {
+  id: string;
+  label: string;
+  /** The control's own name for its slider, when it differs from the row's label. */
+  detail?: string;
+  /** Steps on one scale (a slider); otherwise named alternatives (choice buttons). */
+  steps: boolean;
+  options: readonly { value: ControlValue; name: string }[];
+  value: ControlValue;
+  /** Whether the owner or the delegated person decides this work (requests only). */
+  delegated?: boolean;
+  /** Who sets it while delegated. */
+  lock?: string;
+  /** While delegated, the work a change takes back from its person, and how (→WEB-116). */
+  takeBack?: TakeBack;
+  command: (value: ControlValue) => Command;
+  success: (value: ControlValue, name: string) => string;
+}
+
+/** A delegated dial or row's work: changing it takes that work back to the owner. */
+interface TakeBack {
+  area: string;
+  post: string;
+  name: string;
+  command: Command;
+}
+function takeBackOf(
+  w: World,
+  setting: { policy: PolicyKey } | { direction: DirectionKey },
+): TakeBack | undefined {
+  const key = settingDelegate(w, setting);
+  if (!key) return undefined;
+  const person = settingPerson(w, setting);
+  const settings = settingsOf(w);
+  return {
+    area: RESPONSIBILITY_NAMES[key],
+    post: person.postLabel,
+    name: person.name,
+    command: {
+      type: 'settings',
+      settings: {
+        ...settings,
+        responsibilities: { ...settings.responsibilities, [key]: 'direct' },
+      },
+    },
+  };
+}
+
+/** Every control a topic holds, in the card's order: budgets, rules, tickets, cards, requests. */
+function cardControls(w: World, area: InvestmentArea): CardControl[] {
+  const policy = policyOf(w);
+  const changed = (label: string) => (_: ControlValue, name: string) =>
+    sourceMessage('copy.ClubSettingControl.a37d577f75', { p0: label, p1: name });
+  const ticketLabel = sourceMessage('copy.ClubSettingControl.9cf728a837');
+  return [
+    ...PASSIVE_POLICIES[area].map((key): CardControl => {
+      const info = POLICY_INFO[key];
+      return {
+        id: `policy:${key}`,
+        label: info.label,
+        steps: true,
+        options: info.levels.map((one) => ({ value: one.level, name: one.name })),
+        value: policy[key],
+        lock: settingLock(w, { policy: key }),
+        takeBack: takeBackOf(w, { policy: key }),
+        command: (level) => ({ type: 'club-policy', key, level: level as PolicyLevel }),
+        success: () => sourceMessage('copy.InvestmentView.3d07a90bf0', { p0: info.label }),
+      };
+    }),
+    ...AREA_DIRECTIONS[area].map((key): CardControl => ({
+      id: `direction:${key}`,
+      label: DIRECTION_INFO[key].label,
+      steps: directionSteps(key),
+      options: directionChoices(key).map((option) => ({ value: option.id, name: option.name })),
+      value: directionOf(w, key),
+      lock: settingLock(w, { direction: key }),
+      takeBack: takeBackOf(w, { direction: key }),
+      command: (choice) => ({ type: 'club-direction', key, choice: String(choice) }),
+      success: changed(DIRECTION_INFO[key].label),
+    })),
+    ...(area === 'stadium'
+      ? [
+          {
+            id: 'ticket',
+            label: ticketLabel,
+            steps: true,
+            options: [
+              ...(TICKET_LEVELS.some((option) => option.price === w.ticket)
+                ? []
+                : [{ value: w.ticket, name: sourceMessage('copy.ClubSettingControl.7b764778e0') }]),
+              ...TICKET_LEVELS.map((option) => ({ value: option.price, name: option.name })),
+            ],
+            value: w.ticket,
+            command: (price: ControlValue): Command => ({
+              type: 'club-ticket',
+              price: Number(price),
+            }),
+            success: changed(ticketLabel),
+          } satisfies CardControl,
+        ]
+      : []),
+    ...PASSIVE_BUILDS[area].map((slot): CardControl => ({
+      id: `build:${slot}`,
+      label: BUILD_SLOT_INFO[slot].label,
+      steps: false,
+      options: buildChoices(slot).map(({ value, name }) => ({ value, name })),
+      value: w.build?.[slot] ?? 'standard',
+      command: (choice) => ({ type: 'club-build', slot, choice: String(choice) }),
+      success: changed(BUILD_SLOT_INFO[slot].label),
+    })),
+    ...AREA_DELEGATIONS[area].map((key): CardControl => {
+      const delegated = isDelegated(w, key);
+      const sales = key === 'sales';
+      return {
+        id: `request:${key}`,
+        label: RESPONSIBILITY_NAMES[key],
+        detail: sourceMessage(
+          delegated
+            ? sales
+              ? 'delegation.request.labelSales'
+              : 'delegation.request.label'
+            : sales
+              ? 'office.strategy.salesGuide'
+              : 'office.strategy.spendingGuide',
+        ),
+        steps: true,
+        options: SPEND_REQUESTS.map((level) => ({ value: level, name: requestLabel(key, level) })),
+        value: requestOf(w, key),
+        delegated,
+        command: (level) => ({
+          type: 'delegation-request',
+          responsibility: key,
+          level: level as SpendRequest,
+        }),
+        success: (level) =>
+          delegated
+            ? sourceMessage('delegation.request.sent', {
+                area: RESPONSIBILITY_NAMES[key],
+                request: requestLabel(key, level as SpendRequest),
+              })
+            : decisionGuideTitle(key, level as SpendRequest),
+      };
+    }),
+  ];
+}
+
+/**
+ * A control's row on its topic card: its step (or its choice) reads at a glance, and pressing it
+ * opens only its slider or choices in a popover beside the card (→ ControlEditor).
+ */
+function CardControlRow({ client, control }: { client: GameClient; control: CardControl }) {
+  useTextLocale();
+  const [open, setOpen] = useState(false);
+  const [align, setAlign] = useState<'start' | 'end'>('start');
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (!open) return;
+    // A dialog the popover raised (its take-back warning) sits outside it and owns those keys.
+    const modal = () => !!document.querySelector('[aria-modal="true"]');
+    const outside = (event: PointerEvent) => {
+      if (!modal() && !root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape' || modal()) return;
+      setOpen(false);
+      trigger.current?.focus();
+    };
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+  const index = Math.max(
+    0,
+    control.options.findIndex((option) => option.value === control.value),
+  );
+  return (
+    <div ref={root} className={s.requestControl} data-card-control={control.id}>
+      <button
+        ref={trigger}
+        type="button"
+        className={s.requestButton}
+        aria-expanded={open}
+        aria-controls={open ? id : undefined}
+        onClick={(event) => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          setAlign(rect.left + rect.width / 2 > window.innerWidth / 2 ? 'end' : 'start');
+          setOpen(!open);
+        }}
+      >
+        <span className={s.requestName}>{localizeValue(control.label)}</span>
+        {control.delegated !== undefined ? (
+          <AuthorityChip delegated={control.delegated} />
+        ) : (
+          control.lock && <AuthorityChip delegated />
+        )}
+        <span className={s.requestLevel}>
+          {control.steps ? (
+            <>
+              <span className={s.pips} aria-hidden="true">
+                {control.options.map((option, step) => (
+                  <i key={option.value} data-on={step <= index || undefined} />
+                ))}
+              </span>
+              <b>{number(index + 1)}</b>
+            </>
+          ) : (
+            <strong>{localizeValue(control.options[index]?.name)}</strong>
+          )}
+        </span>
+      </button>
+      {open && (
+        <div
+          id={id}
+          className={s.requestPopover}
+          data-align={align}
+          role="group"
+          aria-label={localizeValue(control.label)}
+        >
+          <ControlEditor client={client} control={control} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * The popover's one control. A step is sent as soon as a drag or key settles on it, a choice as
+ * soon as it is pressed; a change made while one is still being sent follows it. A delegated
+ * control's change first takes its work back, after a warning the owner can turn off. The
+ * control's full page stays behind the card's details.
+ */
+function ControlEditor({ client, control }: { client: GameClient; control: CardControl }) {
+  useTextLocale();
+  const [draft, setDraft] = useState(control.value);
+  useEffect(() => setDraft(control.value), [control.value]);
+  const [asking, setAsking] = useState<{ value: ControlValue; takeBack: TakeBack }>();
+  const [remember, setRemember] = useState(false);
+  const action = useClubSettingAction(client);
+  const latest = useRef(control);
+  latest.current = control;
+  const sending = useRef(false);
+  const queued = useRef<ControlValue | undefined>(undefined);
+  const send = async (value: ControlValue) => {
+    if (sending.current) {
+      queued.current = value;
+      return;
+    }
+    if (value === latest.current.value) return;
+    sending.current = true;
+    const name = control.options.find((option) => option.value === value)?.name ?? '';
+    try {
+      await action.apply(control.command(value), control.success(value, name), { quiet: true });
+    } finally {
+      sending.current = false;
+    }
+    const next = queued.current;
+    queued.current = undefined;
+    if (next !== undefined) void send(next);
+  };
+  const takeBack = async (value: ControlValue, release: TakeBack) => {
+    if (await action.apply(release.command, '', { quiet: true })) await send(value);
+    else setDraft(latest.current.value);
+  };
+  const change = (value: ControlValue) => {
+    const release = latest.current.takeBack;
+    if (value === latest.current.value || !release) return void send(value);
+    if (takeBackPreferences.skipExplanation()) return void takeBack(value, release);
+    setRemember(false);
+    setAsking({ value, takeBack: release });
+  };
+  const cancel = () => {
+    setAsking(undefined);
+    setDraft(latest.current.value);
+  };
+  // Its own send keeps the control live; only another hold (the clock) disables it.
+  const disabled = action.blocked && !action.busy;
+  const label = control.detail ?? control.label;
+  return (
+    <div className={s.requestSlider}>
+      <span className={s.requestSliderHead}>
+        <b>{localizeValue(control.label)}</b>
+        {control.detail && <small>{localizeValue(control.detail)}</small>}
+      </span>
+      {control.steps ? (
+        <InvestmentSlider
+          label={localizeValue(label)}
+          options={control.options}
+          value={draft}
+          disabled={disabled}
+          onChange={setDraft}
+          onCommit={change}
+        />
+      ) : (
+        <div className={s.popoverChoices}>
+          <SettingRadioGroup
+            label={localizeValue(label)}
+            options={control.options}
+            value={draft}
+            disabled={disabled}
+            onChange={(value) => {
+              setDraft(value);
+              change(value);
+            }}
+          />
+        </div>
+      )}
+      {control.lock && (
+        <p className={s.popoverLock}>
+          <AuthorityChip delegated />
+          <span>{localizeValue(control.lock)}</span>
+        </p>
+      )}
+      {localizeValue(action.error && <p role="alert">{localizeValue(action.error)}</p>)}
+      {asking && (
+        <Dialog
+          label={displayMessage('delegation.takeBack.title')}
+          onClose={cancel}
+          actions={
+            <>
+              <button type="button" onClick={cancel}>
+                {displayMessage('common.cancel')}
+              </button>
+              <button
+                type="button"
+                data-ui="primary"
+                disabled={action.blocked}
+                onClick={() => {
+                  if (remember) takeBackPreferences.remember();
+                  setAsking(undefined);
+                  void takeBack(asking.value, asking.takeBack);
+                }}
+              >
+                {displayMessage('delegation.takeBack.confirm')}
+              </button>
+            </>
+          }
+        >
+          <p className={s.takeBackNote}>
+            {localizeValue(
+              sourceMessage('delegation.takeBack.body', {
+                post: asking.takeBack.post,
+                name: asking.takeBack.name,
+                area: asking.takeBack.area,
+              }),
+            )}
+          </p>
+          <label className={s.takeBackRemember}>
+            {richMessage('copy.ProgressModeSwitch.17b0b8c9bc', {
+              p0: (
+                <input
+                  type="checkbox"
+                  checked={remember}
+                  onChange={(event) => setRemember(event.target.checked)}
+                />
+              ),
+            })}
+          </label>
+        </Dialog>
+      )}
+    </div>
+  );
+}
+
 export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
   useTextLocale();
   const search = useSyncExternalStore(
@@ -449,7 +835,7 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
     () => location.search,
     () => '',
   );
-  const { group, control } = strategySelection(search);
+  const { group, control, effects: effectsPage } = strategySelection(search);
   const groups = strategyGroups(w);
   const selectedTopic = groups.find(({ id }) => id === group);
   const delegatedCount = RESPONSIBILITY_KEYS.filter((key) => isDelegated(w, key)).length;
@@ -461,15 +847,29 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
   const focusedAddress = useRef<string | undefined>(undefined);
   const effects = useRef<HTMLElement>(null);
   const openedTopic = useRef<string | undefined>(undefined);
+  const [effectsInfo, setEffectsInfo] = useState(false);
+  const effectsLead = useId();
 
   useEffect(() => {
+    // The effects page opens at its title; a factor's way back reopens its breakdown instead.
+    if (effectsPage) {
+      openedTopic.current = 'effects';
+      if (history.state?.strategyFactor) return;
+      const frame = requestAnimationFrame(() => {
+        effects.current?.focus({ preventScroll: true });
+        effects.current?.scrollIntoView({ block: 'start' });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
     if (!group) {
       focusedAddress.current = undefined;
       const previous = openedTopic.current;
       openedTopic.current = undefined;
       if (!previous || history.state?.strategyFactor) return;
       const frame = requestAnimationFrame(() => {
-        const button = document.getElementById(`strategy-group-${previous}`);
+        const button = document.getElementById(
+          previous === 'effects' ? 'strategy-effects-open' : `strategy-group-${previous}`,
+        );
         button?.focus({ preventScroll: true });
         button?.scrollIntoView({ block: 'nearest' });
       });
@@ -491,99 +891,73 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
       element.scrollIntoView({ block: target ? 'center' : 'start' });
     });
     return () => cancelAnimationFrame(frame);
-  }, [group, control, ready, search]);
+  }, [group, control, ready, search, effectsPage]);
 
-  return (
-    <div ref={board} className={s.strategyBoard} data-testid="strategy-board">
-      <header className={s.boardHeader}>
-        <div>
-          <h2>{displayMessage('office.strategy.title')}</h2>
-          {preset && <p>{displayMessage('office.strategy.cardPreset', { name: preset.label })}</p>}
-          <dl className={s.boardResponsibility}>
-            <div>
-              <dt>{displayMessage('delegation.badge.direct')}</dt>
-              <dd>{number(RESPONSIBILITY_KEYS.length - delegatedCount)}</dd>
-            </div>
-            <div>
-              <dt>{displayMessage('delegation.badge.delegated')}</dt>
-              <dd>{number(delegatedCount)}</dd>
-            </div>
-          </dl>
-        </div>
-        <button
-          type="button"
-          data-ui="link"
-          onClick={() => {
-            effects.current?.focus({ preventScroll: true });
-            effects.current?.scrollIntoView({ block: 'start' });
-          }}
+  // Every effect in force reads on its own page over the board, never under the cards.
+  if (effectsPage)
+    return (
+      <div ref={board} className={s.strategyBoard} data-testid="strategy-board">
+        <section
+          ref={effects}
+          tabIndex={-1}
+          aria-labelledby="strategy-effects-title"
+          className={s.details}
         >
-          {displayMessage('office.area.all')}
-        </button>
-      </header>
-      <div className={s.strategyGroups}>
-        {groups.map(({ id, title }) => {
-          const selected = group === id;
-          const priority =
-            id === 'owner'
-              ? w.owner!.stake === 0 && w.owner!.dividendShare > 0
-                ? {
-                    label: sourceMessage('copy.influences.9ecab69458'),
-                    value: percent(w.owner!.dividendShare, 100),
-                  }
-                : {
-                    label: sourceMessage('copy.influences.db4838080d'),
-                    value: percent(w.owner!.stake, 100),
-                  }
-              : topicPriority(w, id);
-          const responsibilities = id === 'owner' ? [] : AREA_DELEGATIONS[id];
-          const authority = [
-            ...new Set(
-              responsibilities.map((key) =>
-                displayMessage(
-                  isDelegated(w, key) ? 'delegation.badge.delegated' : 'delegation.badge.direct',
-                ),
-              ),
-            ),
-          ].join(' · ');
-          return (
-            <h3 key={id} className={s.strategyGroup}>
-              <button
-                id={`strategy-group-${id}`}
-                type="button"
-                data-ui={selected ? 'primary' : 'secondary'}
-                aria-expanded={selected}
-                aria-controls={selected ? `strategy-editor-${id}` : undefined}
-                onClick={() => openStrategyBoard(selected ? undefined : id)}
-              >
-                <span className={s.topicHead}>
-                  <strong>{localizeValue(title)}</strong>
-                  <PixelIcon name={selected ? 'chevronDown' : 'chevronRight'} size={16} />
-                </span>
-                {authority && <span className={s.topicAuthority}>{localizeValue(authority)}</span>}
-                {priority && (
-                  <span className={s.topicValue}>
-                    <small>{localizeValue(priority.label)}</small>
-                    <b>{localizeValue(priority.value)}</b>
-                  </span>
-                )}
-              </button>
-            </h3>
-          );
-        })}
+          <header className={s.topicPageHead}>
+            <button
+              type="button"
+              data-ui="link"
+              className={s.topicBack}
+              onClick={() => openStrategyBoard()}
+            >
+              <PixelIcon name="chevronLeft" size={16} />
+              {displayMessage('office.strategy.title')}
+            </button>
+            <div className={s.effectsHead}>
+              <h2 id="strategy-effects-title">{displayMessage('office.strategy.effects')}</h2>
+              {office && (
+                <button
+                  type="button"
+                  className={s.infoButton}
+                  aria-expanded={effectsInfo}
+                  aria-controls={effectsLead}
+                  aria-label={displayMessage('copy.managerHistoryView.a072ebb77d')}
+                  onClick={() => setEffectsInfo(!effectsInfo)}
+                />
+              )}
+            </div>
+          </header>
+          {office && (
+            <p id={effectsLead} className={s.note} hidden={!effectsInfo}>
+              {displayMessage('office.effects.lead')}
+            </p>
+          )}
+          <RunningDimmer>{!running && <OfficeEffects w={w} />}</RunningDimmer>
+        </section>
       </div>
-      {selectedTopic && (
+    );
+
+  // A topic opens as its own page over the board; back returns to the cards.
+  if (selectedTopic)
+    return (
+      <div ref={board} className={s.strategyBoard} data-testid="strategy-board">
         <section
           id={`strategy-editor-${selectedTopic.id}`}
           aria-labelledby={`strategy-title-${selectedTopic.id}`}
           className={s.details}
           tabIndex={-1}
         >
-          <header className={s.topicTitle}>
-            <h3 id={`strategy-title-${selectedTopic.id}`}>{localizeValue(selectedTopic.title)}</h3>
-            <button data-ui="link" type="button" onClick={() => openStrategyBoard()}>
-              {displayMessage('copy.ClubListing.f9a249aaf3')}
+          <header className={s.topicPageHead}>
+            <button
+              type="button"
+              data-ui="link"
+              className={s.topicBack}
+              onClick={() => openStrategyBoard()}
+            >
+              <PixelIcon name="chevronLeft" size={16} />
+              {displayMessage('office.strategy.title')}
             </button>
+            <h2 id={`strategy-title-${selectedTopic.id}`}>{localizeValue(selectedTopic.title)}</h2>
           </header>
           {selectedTopic.id === 'owner' ? (
             <OwnerFunds key={w.id} client={client} strategy />
@@ -602,19 +976,73 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
             </>
           )}
         </section>
-      )}
-      <section
-        ref={effects}
-        tabIndex={-1}
-        aria-label={displayMessage('office.strategy.effects')}
-        className={s.details}
-      >
-        <header className={s.title}>
-          <h3>{displayMessage('office.strategy.effects')}</h3>
-          {office && <p>{displayMessage('office.effects.lead')}</p>}
-        </header>
-        <RunningDimmer>{!running && <OfficeEffects w={w} />}</RunningDimmer>
-      </section>
+      </div>
+    );
+
+  return (
+    <div ref={board} className={s.strategyBoard} data-testid="strategy-board">
+      <header className={s.boardHeader}>
+        <div>
+          <h2>{displayMessage('office.strategy.title')}</h2>
+          {preset && <p>{displayMessage('office.strategy.cardPreset', { name: preset.label })}</p>}
+        </div>
+        <div className={s.boardResponsibility}>
+          <AuthorityChip delegated={false} count={RESPONSIBILITY_KEYS.length - delegatedCount} />
+          <AuthorityChip delegated count={delegatedCount} />
+          <button
+            id="strategy-effects-open"
+            type="button"
+            data-ui="link"
+            onClick={() => openStrategyBoard('effects')}
+          >
+            {displayMessage('office.area.all')}
+          </button>
+        </div>
+      </header>
+      <div className={s.strategyGroups}>
+        {groups.map(({ id, title }) => {
+          const owner =
+            id === 'owner'
+              ? w.owner!.stake === 0 && w.owner!.dividendShare > 0
+                ? {
+                    label: sourceMessage('copy.influences.9ecab69458'),
+                    value: percent(w.owner!.dividendShare, 100),
+                  }
+                : {
+                    label: sourceMessage('copy.influences.db4838080d'),
+                    value: percent(w.owner!.stake, 100),
+                  }
+              : undefined;
+          const controls = id === 'owner' ? [] : cardControls(w, id);
+          return (
+            <div key={id} className={s.strategyGroup} data-surface="tile">
+              {/* Only the › opens the topic's page; the rest of the card is its reading. */}
+              <h3 className={s.topicHead}>
+                <strong id={`strategy-group-${id}-title`}>{localizeValue(title)}</strong>
+                <button
+                  id={`strategy-group-${id}`}
+                  type="button"
+                  data-ui="secondary"
+                  className={s.topicOpen}
+                  aria-labelledby={`strategy-group-${id}-title`}
+                  onClick={() => openStrategyBoard(id)}
+                >
+                  <PixelIcon name="chevronRight" size={16} />
+                </button>
+              </h3>
+              {controls.map((item) => (
+                <CardControlRow key={item.id} client={client} control={item} />
+              ))}
+              {owner && (
+                <span className={s.topicValue}>
+                  <small>{localizeValue(owner.label)}</small>
+                  <b>{localizeValue(owner.value)}</b>
+                </span>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

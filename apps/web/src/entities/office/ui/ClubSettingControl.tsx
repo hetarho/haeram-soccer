@@ -37,14 +37,15 @@ export function useClubSettingAction(client: GameClient) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const apply = async (command: Command, success: string) => {
+  /** `quiet`: the change shows where it was made, so no outcome card reports it. */
+  const apply = async (command: Command, success: string, options: { quiet?: boolean } = {}) => {
     if (blocked || pending.current) return false;
     pending.current = true;
     setBusy(true);
     setError('');
     setMessage('');
     try {
-      const reply = await client.command(command, { background: true });
+      const reply = await client.command(command, { background: true, quiet: options.quiet });
       if (!reply?.ok)
         throw new Error(client.state.error || sourceMessage('copy.ClubSettingControl.4a3f0ec1a8'));
       setMessage(success);
@@ -66,50 +67,72 @@ export function InvestmentSlider<T extends string | number>({
   value,
   disabled,
   onChange,
+  onCommit,
 }: {
   label: string;
   options: readonly { value: T; name: string }[];
   value: T;
   disabled: boolean;
   onChange: (value: T) => void;
+  /** Called once a drag or key press settles on a step (the range's native change). */
+  onCommit?: (value: T) => void;
 }) {
   useTextLocale();
+  const input = useRef<HTMLInputElement>(null);
+  const commit = useRef(onCommit);
+  commit.current = onCommit;
+  const choices = useRef(options);
+  choices.current = options;
+  useEffect(() => {
+    const node = input.current;
+    if (!node) return;
+    const settle = () => commit.current?.(choices.current[Number(node.value)].value);
+    node.addEventListener('change', settle);
+    return () => node.removeEventListener('change', settle);
+  }, []);
   const index = Math.max(
     0,
     options.findIndex((option) => option.value === value),
   );
   const selected = options[index];
+  const stops = Math.max(1, options.length - 1);
   return (
-    <label className={s.slider}>
-      <b>{localizeValue(selected.name)}</b>
-      <input
-        type="range"
-        min={0}
-        max={options.length - 1}
-        step={1}
-        value={index}
-        aria-label={localizeValue(label)}
-        aria-valuetext={localizeValue(selected.name)}
-        disabled={disabled}
-        onChange={(event) => onChange(options[Number(event.currentTarget.value)].value)}
-      />
-      <span
-        className={s.names}
-        data-many={options.length > 6 || undefined}
-        style={{ '--stops': Math.max(1, options.length - 1) } as CSSProperties}
-        aria-hidden="true"
-      >
-        {localizeValue(
-          options.map((option, stop) => (
-            <span
+    <label className={s.slider} data-disabled={disabled || undefined}>
+      <span className={s.sliderHead}>
+        <b key={String(selected.value)} className={s.sliderValue}>
+          {localizeValue(selected.name)}
+        </b>
+        <small className={s.sliderStep}>
+          {number(index + 1)}/{number(options.length)}
+        </small>
+      </span>
+      <span className={s.rail} style={{ '--at': index / stops } as CSSProperties}>
+        <input
+          ref={input}
+          className={s.rangeInput}
+          type="range"
+          min={0}
+          max={options.length - 1}
+          step={1}
+          value={index}
+          aria-label={localizeValue(label)}
+          aria-valuetext={localizeValue(selected.name)}
+          disabled={disabled}
+          onChange={(event) => onChange(options[Number(event.currentTarget.value)].value)}
+        />
+        <span className={s.lane} aria-hidden="true">
+          <span className={s.track} />
+          <span className={s.fill} />
+          {options.map((option, stop) => (
+            <i
               key={option.value}
-              data-selected={value === option.value || undefined}
-              style={{ '--stop': stop } as CSSProperties}
-            >
-              {localizeValue(option.name)}
-            </span>
-          )),
-        )}
+              className={s.stop}
+              data-on={stop <= index || undefined}
+              style={{ '--stop': stop / stops } as CSSProperties}
+            />
+          ))}
+          <span className={s.thumb} />
+        </span>
       </span>
     </label>
   );
@@ -322,6 +345,35 @@ export function settingLock(
   return sourceMessage('delegation.locked', { post: person.postLabel, name: person.name });
 }
 
+/** A direction's choices in the order they read: the debut timing runs from earliest to latest. */
+export function directionChoices(directionKey: DirectionKey) {
+  const info = DIRECTION_INFO[directionKey];
+  return directionKey === 'debut'
+    ? ['early', 'standard', 'ready', 'late'].map((id) =>
+        info.options.find((option) => option.id === id)!,
+      )
+    : info.options;
+}
+/** Directions whose choices are steps on one scale, set on a slider. */
+export const directionSteps = (directionKey: DirectionKey) =>
+  directionKey === 'coaches' || directionKey === 'debut';
+
+/** A build slot's cards after the standard one, each with its label. */
+export function buildChoices(slot: BuildSlot) {
+  const cards = BUILD_CARDS[slot] as Record<
+    string,
+    { label: string; effects: Partial<BuildEffects> }
+  >;
+  return [
+    { value: 'standard', name: sourceMessage('copy.ClubSettingControl.54af05f0bf'), effects: {} },
+    ...BUILD_OPTIONS[slot].map((value) => ({
+      value,
+      name: cards[value].label,
+      effects: cards[value].effects,
+    })),
+  ];
+}
+
 export function DirectionSetting({
   w,
   client,
@@ -333,12 +385,7 @@ export function DirectionSetting({
 }) {
   useTextLocale();
   const info = DIRECTION_INFO[directionKey];
-  const options =
-    directionKey === 'debut'
-      ? ['early', 'standard', 'ready', 'late'].map((id) =>
-          info.options.find((option) => option.id === id)!,
-        )
-      : info.options;
+  const options = directionChoices(directionKey);
   return (
     <ChoiceSetting
       id={`direction:${directionKey}`}
@@ -346,7 +393,7 @@ export function DirectionSetting({
       current={directionOf(w, directionKey)}
       client={client}
       lock={settingLock(w, { direction: directionKey })}
-      sequential={directionKey === 'coaches' || directionKey === 'debut'}
+      sequential={directionSteps(directionKey)}
       options={options.map((option) => ({
         value: option.id,
         name: option.name,
@@ -424,22 +471,11 @@ export function BuildSetting({
   slot: BuildSlot;
 }) {
   useTextLocale();
-  const cards = BUILD_CARDS[slot] as Record<
-    string,
-    { label: string; effects: Partial<BuildEffects> }
-  >;
-  const options = [
-    {
-      value: 'standard',
-      name: sourceMessage('copy.ClubSettingControl.54af05f0bf'),
-      summary: effectsSummary({}),
-    },
-    ...BUILD_OPTIONS[slot].map((value) => ({
-      value,
-      name: cards[value].label,
-      summary: effectsSummary(cards[value].effects),
-    })),
-  ];
+  const options = buildChoices(slot).map(({ value, name, effects }) => ({
+    value,
+    name,
+    summary: effectsSummary(effects),
+  }));
   return (
     <ChoiceSetting
       id={`build:${slot}`}

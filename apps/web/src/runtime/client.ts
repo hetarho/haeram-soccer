@@ -858,9 +858,13 @@ export class GameClient {
   /**
    * `automatic` marks clock ticks, whose days are held until `reveal` shows them; every other
    * command is an owner decision and reports its outcome. Neither waits for its save: a decision
-   * asks for one at once, automatic days within AUTOSAVE_MS (→SAVE-8).
+   * asks for one at once, automatic days within AUTOSAVE_MS (→SAVE-8). A `quiet` decision shows
+   * where it was made, so it reports no outcome.
    */
-  command(command: Command, options: { background?: boolean; automatic?: boolean } = {}) {
+  command(
+    command: Command,
+    options: { background?: boolean; automatic?: boolean; quiet?: boolean } = {},
+  ) {
     if (
       !options.automatic &&
       command.type !== 'read-inbox' &&
@@ -888,7 +892,7 @@ export class GameClient {
           else this.saveSoon();
         }
       }
-      if (reply?.ok && before && !options.automatic)
+      if (reply?.ok && before && !options.automatic && !options.quiet)
         this.state.lastAction = { id: ++this.actionSerial, command, before };
       return reply;
     }, options);

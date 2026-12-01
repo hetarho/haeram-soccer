@@ -49,9 +49,13 @@ export {
 export { modeSwitchBlocked, switchProgressMode } from './lib/progressMode';
 export { ClubBudget } from './ui/ClubBudget';
 export {
+  buildChoices,
   BuildSetting,
+  directionChoices,
   DirectionSetting,
+  directionSteps,
   InvestmentSlider,
+  SettingRadioGroup,
   settingLock,
   TicketSetting,
   useClubSettingAction,

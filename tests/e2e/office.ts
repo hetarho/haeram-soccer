@@ -98,11 +98,11 @@ async function uncover(page: Page) {
 const closeOf = (dialog: Locator) =>
   dialog.locator('[data-ui="dialog-header"]').getByRole('button', { name: '창 닫기', exact: true });
 
-/** The 들어가기 of the clubhouse's illustrated office entrance (→WEB-11). */
+/** The clubhouse's illustrated office entrance, one card opening the office (→WEB-11). */
 export const officeEntrance = (page: Page) =>
   page
     .getByRole('region', { name: OFFICE, exact: true })
-    .getByRole('button', { name: '들어가기', exact: true });
+    .getByRole('button', { name: new RegExp(`^${OFFICE}`) });
 
 /** One of the bottom controls, from the clubhouse when the page has none (a match). */
 async function transportButton(page: Page, button: Locator) {
@@ -244,6 +244,15 @@ export async function openOfficePage(page: Page) {
     (url) => url.pathname === '/club-operations' && !url.searchParams.has('area'),
   );
   await expect(office.getByTestId('strategy-board')).toBeVisible();
+  return office;
+}
+
+/** The effects in force (→WEB-116): their own page, opened from the strategy board's header. */
+export async function openOfficeEffects(page: Page) {
+  const office = await openOfficePage(page);
+  if (new URL(page.url()).searchParams.get('strategy') !== 'effects')
+    await office.getByRole('button', { name: '전체 효과 보기', exact: true }).click();
+  await expect(page).toHaveURL((url) => url.searchParams.get('strategy') === 'effects');
   return office;
 }
 
@@ -402,7 +411,7 @@ export async function openTeamWork(
 export async function openTraining(page: Page) {
   const focus = page.getByTestId('training-focus');
   if (new URL(page.url()).pathname === '/training' && (await focus.isVisible())) return;
-  const office = await openOfficePage(page);
+  const office = await openOfficeEffects(page);
   const growth = office.locator('[data-effect="growth"]');
   if (await growth.isVisible()) {
     await growth.click();

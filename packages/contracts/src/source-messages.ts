@@ -7240,6 +7240,10 @@ export const sourceMessages = {
   'delegation.badge.delegated': '위임 중',
   'delegation.badge.direct': '직접 결정',
   'delegation.locked': '{post} {name} 담당',
+  'delegation.takeBack.title': '위임을 풀고 직접 정할까요?',
+  'delegation.takeBack.body':
+    '{post} {name}에게 맡긴 {area} 업무예요. 직접 바꾸면 위임이 풀리고, 앞으로 {area} 결정은 구단주가 직접 결재해요.',
+  'delegation.takeBack.confirm': '위임 풀고 바꾸기',
   'delegation.choices.title': '담당자가 정하는 항목',
   'delegation.plan.heading': '담당자 판단',
   'delegation.fact.plan': '위임 요청',
