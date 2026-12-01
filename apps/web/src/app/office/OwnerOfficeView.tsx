@@ -278,23 +278,23 @@ export function OwnerOffice({
                   <OfficeRow
                     label={localizeValue(RESPONSIBILITY_LABELS[key])}
                     assignee={
-                      delegated
-                        ? responsibilityAssignees(w, key).map(({ post, label, member }) => (
-                            <button
-                              key={post}
-                              type="button"
-                              data-ui="link"
-                              aria-haspopup="dialog"
-                              onClick={(event) => {
-                                event.currentTarget.focus();
-                                setAssigneePost(post);
-                              }}
-                            >
-                              {localizeValue(label)}{' '}
-                              <span>{member?.name ?? displayMessage('team.vacant')}</span>
-                            </button>
-                          ))
-                        : displayMessage('shell.owner')
+                      <>
+                        {!delegated && <span>{displayMessage('shell.owner')}</span>}
+                        {responsibilityAssignees(w, key).map(({ post, label, name }) => (
+                          <button
+                            key={post}
+                            type="button"
+                            data-ui="link"
+                            aria-haspopup="dialog"
+                            onClick={(event) => {
+                              event.currentTarget.focus();
+                              setAssigneePost(post);
+                            }}
+                          >
+                            {localizeValue(label)} <span>{localizeValue(name)}</span>
+                          </button>
+                        ))}
+                      </>
                     }
                     delegated={delegated}
                     blocked={blocked}

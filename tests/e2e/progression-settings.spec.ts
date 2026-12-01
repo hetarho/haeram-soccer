@@ -9,7 +9,7 @@ import { validateWorld } from '../../packages/contracts/src/schema';
 import { chooseOption, selectOptions } from './select';
 import { advanceDays } from '../../packages/engine/src/index';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
-import { importResponsibilityCareer } from './responsibility-fixtures';
+import { importResponsibilityCareer, pendingAcquisitionCareer } from './responsibility-fixtures';
 import { openSaveMenu } from './save-menu';
 import { expect, test, type Page } from '@playwright/test';
 import {
@@ -642,6 +642,48 @@ for (const width of [390]) {
         .getByRole('button', { name: '진행 방식 변경', exact: true }),
     ).toBeVisible();
     await expect(page.getByTestId('game-date')).toHaveText(date);
+  });
+  test(`office authority confirmation and pending handover ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const w = pendingAcquisitionCareer();
+    await importResponsibilityCareer(page, w);
+    const office = await openOffice(page);
+    await expect(page.getByRole('dialog', { name: '위임 설정', exact: true })).toBeVisible();
+    const recruitment = office.getByRole('article', { name: '선수 영입', exact: true });
+    const director = recruitment.getByRole('button', { name: /^단장 / });
+    await director.click();
+    await expect(page.getByRole('dialog', { name: '현재 단장', exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(director).toBeFocused();
+    const choice = office.getByRole('group', { name: '선수 영입', exact: true });
+    await choice.getByRole('button', { name: '자동', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: '자동으로 처리하겠습니다.', exact: true });
+    await expect(dialog.locator('[data-facility-art="staff"]')).toBeVisible();
+    await expect(dialog.getByRole('region', { name: '대기 업무 이관 미리보기' })).toContainText(
+      '선수 영입',
+    );
+    await dialog.getByRole('button', { name: '취소', exact: true }).click();
+    await expect(choice.getByRole('button', { name: '직접', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await choice.getByRole('button', { name: '자동', exact: true }).click();
+    await dialog.getByRole('button', { name: '자동으로 맡기기', exact: true }).click();
+    await expect(choice.getByRole('button', { name: '자동', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    // The changed choice is the feedback; a settings change shows no card or toast (→WEB-36).
+    await expect(page.getByTestId('action-outcome')).toHaveCount(0);
+    await choice.getByRole('button', { name: '직접', exact: true }).click();
+    const direct = page.getByRole('dialog', { name: '직접 결재하겠습니다.', exact: true });
+    await expect(direct.locator('[data-facility-art="manager"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(choice.getByRole('button', { name: '자동', exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 }
 test('manual can keep match eve disabled and stop at the next result', async ({ page }) => {

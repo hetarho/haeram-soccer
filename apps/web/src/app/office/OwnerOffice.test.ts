@@ -116,6 +116,17 @@ describe('owner office page', () => {
     expect(markup).not.toContain('자동 모드의 백그라운드 진행');
     expect(markup).not.toContain('경기 결과 알림');
   });
+  it('keeps the owner and both staff profile links on a direct recruitment row', () => {
+    const w = gameStore.getState().view!.world;
+    w.settings = officeSettings(w, officeBulkChange(w, 'direct')!);
+    const recruitment = renderToStaticMarkup(
+      createElement(OwnerOffice, { client: {} as GameClient, controller, scope: ['recruitment'] }),
+    );
+    expect(recruitment).toMatch(/aria-pressed="true"[^>]*>직접/);
+    expect(recruitment).toContain('구단주');
+    expect(recruitment).toMatch(/aria-haspopup="dialog">단장 <span>Ari Park<\/span><\/button>/);
+    expect(recruitment).toMatch(/aria-haspopup="dialog">감독 <span>공석<\/span><\/button>/);
+  });
   it('allows manual with match eve off', () => {
     const settings = gameStore.getState().view!.world.settings!;
     settings.mode = 'manual';
