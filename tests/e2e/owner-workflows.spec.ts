@@ -77,7 +77,7 @@ test('market info reads the 영입 direction and restores the candidate work', a
   await closeMarketPanel(page, '영입 필터');
 });
 
-test('the academy reads its investment and 유입 방식 as its office area sets them', async ({
+test('the academy reads its investment and 유입 방식 as the strategy board sets them', async ({
   page,
 }) => {
   await takeClubOver(page);
@@ -88,12 +88,10 @@ test('the academy reads its investment and 유입 방식 as its office area sets
   await expect(line).toContainText('기본 운영 · 표준');
   await expect(page.getByRole('button', { name: /^유소년 투자 · 유입 방식/ })).toHaveCount(0);
   await expect(page.getByRole('dialog', { name: '유소년 업무 기준', exact: true })).toHaveCount(0);
-  // The office's 유소년 sets both: the dial and the card in force (→WEB-14/117).
+  // The office's 유소년 reads both applied choices (→WEB-14/117).
   const youth = await openArea(page, '유소년');
-  await expect(youth.locator('[data-control="policy:academy"]')).toContainText(
-    '현재 적용 · 기본 운영',
-  );
-  await expect(youth.locator('[data-control="build:youth"]')).toContainText('현재 · 표준');
+  await expect(youth.locator('[data-strategy-fact="policy:academy"]')).toContainText('기본 운영');
+  await expect(youth.locator('[data-strategy-fact="build:youth"]')).toContainText('표준');
 });
 
 // No CSS rule falls between 360 and 390 px or 740 and 844 px on this screen, so a fit at 360x740

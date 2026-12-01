@@ -9,6 +9,8 @@ export interface TaskReturn {
   address: string;
   label: string;
   target: Page;
+  /** Restore the source history entry when returning via the named detour control. */
+  historyState?: unknown;
 }
 /** A competition visit stays the same detour while its sibling tabs change. */
 export function isTaskDestination(target: Page, page: Page) {

@@ -69,7 +69,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1137 | Bring club direction controls into the owner office | WEB ECON | - | todo |
 | T1138 | Show spending intent and actual decision ownership | WEB ECON | T1137 | todo |
 | T1139 | Centralize the owner’s recurring financial policies | WEB OWNER | T1138 | todo |
 | T1140 | Read today’s strategy and upcoming fixture from home | WEB | - | todo |
@@ -90,7 +89,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
-| desk01-board | 3 | 8 | 1 | 7 | 3 | 0 | 0 | 2026-12-01T09:20:35.283Z | [history](work/desk01-board.json) |
+| desk01-board | 3 | 8 | 2 | 6 | 1 | 1 | 0 | 2026-12-01T09:44:20.896Z | [history](work/desk01-board.json) |
 
 ## next
 - inspect work board for remaining tasks

@@ -7,9 +7,8 @@ import type {
 } from '../../../../../../packages/contracts/src/types';
 
 /**
- * Every club setting has one editing home, an investment area's page (→WEB-14): its dials, build
- * cards and direction rows. A row or dial a delegated person sets (`DELEGATE_CONTROLS`) shows
- * there read only while its work is delegated; who decides is chosen on the delegation page only.
+ * The investment areas read these applied choices and the office strategy board edits them.
+ * The settings a delegated person owns stay read-only while their responsibility is delegated.
  */
 export const PASSIVE_POLICIES = {
   firstTeam: ['support'],
@@ -53,7 +52,7 @@ export const AREA_DELEGATIONS = {
   identity: [],
 } as const satisfies Record<string, readonly BudgetResponsibility[]>;
 export type ControlArea = keyof typeof AREA_DELEGATIONS;
-/** The page where a work's details are read and, while the owner decides, set. */
+/** The investment area and strategy group for a spending responsibility. */
 export function delegationArea(key: ResponsibilityKey): ControlArea | undefined {
   return (Object.keys(AREA_DELEGATIONS) as ControlArea[]).find((area) =>
     (AREA_DELEGATIONS[area] as readonly ResponsibilityKey[]).includes(key),

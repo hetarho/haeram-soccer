@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import type {
   EffectFactor,
@@ -46,10 +46,27 @@ function EffectValue({ w, effect }: { w: World; effect: LedgerEffect }) {
 export function OfficeEffects({ w }: { w: World }) {
   useTextLocale();
   const office = useOfficeRead(w);
-  const [open, setOpen] = useState<EffectId>();
+  const [open, setOpen] = useState<{ id: EffectId; factor?: number }>();
+  useEffect(() => {
+    const restore = () => {
+      const saved = history.state?.strategyFactor;
+      if (saved?.world === w.id) setOpen({ id: saved.id, factor: saved.index });
+    };
+    restore();
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, [w.id]);
+  function close() {
+    if (history.state?.strategyFactor) {
+      const state = { ...history.state };
+      delete state.strategyFactor;
+      history.replaceState(state, '');
+    }
+    setOpen(undefined);
+  }
   if (!office) return <p role="status">{displayMessage('office.effects.loading')}</p>;
   const { effects } = office.effects;
-  const shown = effects.find((effect) => effect.id === open);
+  const shown = effects.find((effect) => effect.id === open?.id);
   return (
     <div className={s.effects} data-testid="office-effects">
       {effectGroups(effects).map((group) => (
@@ -69,7 +86,7 @@ export function OfficeEffects({ w }: { w: World }) {
                     className={s.row}
                     aria-haspopup="dialog"
                     data-effect={effect.id}
-                    onClick={() => setOpen(effect.id)}
+                    onClick={() => setOpen({ id: effect.id })}
                   >
                     <span>{displayMessage(EFFECT_NAMES[effect.id])}</span>
                     <b>
@@ -87,7 +104,15 @@ export function OfficeEffects({ w }: { w: World }) {
           w={w}
           read={office.effects}
           effect={shown}
-          onClose={() => setOpen(undefined)}
+          focusIndex={open?.factor}
+          onClose={close}
+          onNavigate={(index) => {
+            history.replaceState(
+              { ...history.state, strategyFactor: { world: w.id, id: shown.id, index } },
+              '',
+            );
+            setOpen(undefined);
+          }}
         />
       )}
     </div>
@@ -100,13 +125,25 @@ function EffectBreakdown({
   read,
   effect,
   onClose,
+  onNavigate,
+  focusIndex,
 }: {
   w: World;
   read: OfficeEffectsRead;
   effect: LedgerEffect;
   onClose: () => void;
+  onNavigate: (index: number) => void;
+  focusIndex?: number;
 }) {
   useTextLocale();
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (focusIndex === undefined) return;
+    const frame = requestAnimationFrame(() => {
+      list.current?.children[focusIndex]?.querySelector('button')?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusIndex]);
   return (
     <Dialog
       label={displayMessage(EFFECT_NAMES[effect.id])}
@@ -121,7 +158,7 @@ function EffectBreakdown({
       }
     >
       <h3 className={s.factorsTitle}>{displayMessage('office.effects.factors')}</h3>
-      <ul className={s.factors} data-testid="effect-factors">
+      <ul ref={list} className={s.factors} data-testid="effect-factors">
         {effect.factors.map((factor, index) => (
           <FactorRow
             key={index}
@@ -129,7 +166,7 @@ function EffectBreakdown({
             read={read}
             effect={effect}
             factor={factor}
-            onLeave={onClose}
+            onLeave={() => onNavigate(index)}
           />
         ))}
       </ul>

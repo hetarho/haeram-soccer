@@ -239,6 +239,15 @@ reference; apply the same order to other person, offer and facility details.
    tone marks only what blocks an action. The dialog's close icon is its only close control.
 7. **Money in weeks or months.** Runway reads through `runwayText`, never in rounds.
 
+### Applied values and focused editing
+
+The club strategy board shows decision ownership above a grid of topic buttons. Each button
+pairs the topic with one applied choice, giving changed choices priority. Keep the buttons at
+least 44px tall, using the theme's pressed treatment and an expanded-state cue for the selection.
+Place that topic's complete list of choices, ownership and editors below the grid. Area reports
+link directly to a named setting and regain focus on return. Applied values remain readable
+while the clock suspends the previews.
+
 ### Neutral material planes
 
 Separate neutral content with three reusable material levels before adding outlines:

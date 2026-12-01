@@ -40,10 +40,9 @@ test('operates a club, reads a season and exports/imports the actual save', asyn
   await localSponsor.getByRole('button', { name: '지역 후원 계약', exact: true }).first().click();
   await expect(localSponsor.getByTestId('sponsor-contract-local')).toBeVisible();
   await expect(page.getByRole('button', { name: '지역 후원 계약', exact: true })).toHaveCount(0);
-  // Campaigns are no more: the club spends on the town or abroad by the dials of 팬 · 마케팅,
-  // each showing the level in force (→ECON-16, WEB-14).
+  // 팬 · 마케팅 reads the level in force and links to the board (→ECON-16, WEB-14).
   const community = await openArea(page, '팬 · 마케팅');
-  await expect(community.locator('[data-control="policy:globalMarketing"]')).toContainText(
+  await expect(community.locator('[data-strategy-fact="policy:globalMarketing"]')).toContainText(
     '입소문',
   );
   // The market is a primary entry, a view of the first team (→WEB-10).

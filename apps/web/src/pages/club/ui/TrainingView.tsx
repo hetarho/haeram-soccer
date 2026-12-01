@@ -36,7 +36,13 @@ import {
 import type { ClientState, GameClient } from '../../../runtime/client';
 import { PlaceActivities } from './PlaceActivities';
 import { PlayerLink } from '../../../entities/player';
-import { openHome, openStaff, type TrainingTab } from '../../../shared/routing/state';
+import {
+  openFacility,
+  openHome,
+  openStaff,
+  openStrategyBoard,
+  type TrainingTab,
+} from '../../../shared/routing/state';
 import { callLine, playerCallLine } from '../../../entities/player';
 import { multiplierLabel } from '../../../entities/player';
 import { ATTRIBUTES } from '../../../../../../packages/contracts/src/player';
@@ -391,7 +397,7 @@ interface DriverRow {
 }
 const homeName: Record<DevelopmentHome, string> = {
   'training/training': sourceMessage('copy.TrainingView.6e539568cb'),
-  'business/strategy': sourceMessage('copy.TrainingView.9e820c8111'),
+  'business/strategy': sourceMessage('office.strategy.title'),
   'people/manager': sourceMessage('staff.role.manager'),
   'people/coaches': sourceMessage('copy.ClubStaff.64c4586f7b'),
   'business/facility': sourceMessage('copy.BusinessWorkbench.af2559470c'),
@@ -406,10 +412,20 @@ const termText = (term: DevelopmentFactor) =>
   `${term.applies === 'u21' ? sourceMessage('copy.TrainingView.84430e12dd') : ''}${times(term.value)}`;
 
 /**
- * Opens where a term is set or read (→WEB-71): the focus above, on this tab; the direction's
- * investment and cards in 재정·투자, where they read as founded (→WEB-14).
+ * Each development factor opens its source: a coach, training focus, facility or strategy topic.
  */
-function openDriver(home: DevelopmentHome) {
+function openDriver(row: DriverRow) {
+  const { home } = row;
+  if (home === 'business/strategy') {
+    if (row.terms.some((term) => term.key === 'investment'))
+      openStrategyBoard('firstTeam', 'policy:support');
+    else openStrategyBoard('youth');
+    return;
+  }
+  if (home === 'business/facility') {
+    openFacility('training');
+    return;
+  }
   if (home === 'training/training') {
     document
       .getElementById('training-focus')
@@ -469,7 +485,7 @@ function DevelopmentDrivers({ outlook: { factors, skills } }: { outlook: Outlook
                       p1: shown.map(termText).join(' · '),
                       p2: homeName[row.home],
                     })}
-                    onClick={() => openDriver(row.home)}
+                    onClick={() => openDriver(row)}
                   >
                     <span className={s.driverText}>
                       <b>{localizeValue(row.label)}</b>

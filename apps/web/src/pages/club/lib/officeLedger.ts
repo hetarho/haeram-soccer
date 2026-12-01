@@ -32,6 +32,7 @@ import {
   openControl,
   openDecisionSettings,
   openInvestment,
+  openStrategyBoard,
   openTeam,
   openTraining,
 } from '../../../shared/routing/state';
@@ -348,7 +349,7 @@ function homeOf<K extends string, H extends string>(
 ): H | undefined {
   return (Object.keys(table) as H[]).find((home) => table[home].includes(key));
 }
-/** The investment area whose controls set a source, if one does. */
+/** The investment area whose totals include this source. */
 export function areaOfSource(source: EffectSource): InvestmentArea | undefined {
   switch (source.kind) {
     case 'policy':
@@ -368,8 +369,9 @@ export function areaOfSource(source: EffectSource): InvestmentArea | undefined {
   }
 }
 
-/** Where the owner changes a source: an investment control, a decision rule or a squad list. */
+/** Where the owner reads or changes a factor. */
 export type EffectDestination =
+  | { kind: 'strategy'; area: InvestmentArea; control: string }
   | { kind: 'investment'; area: InvestmentArea; control?: string }
   | { kind: 'decision'; key: ResponsibilityKey }
   | { kind: 'team' }
@@ -378,15 +380,15 @@ export function effectDestination(source: EffectSource): EffectDestination | und
   switch (source.kind) {
     case 'policy': {
       const area = areaOfSource(source);
-      return area && { kind: 'investment', area, control: `policy:${source.key}` };
+      return area && { kind: 'strategy', area, control: `policy:${source.key}` };
     }
     case 'build': {
       const area = areaOfSource(source);
-      return area && { kind: 'investment', area, control: `build:${source.slot}` };
+      return area && { kind: 'strategy', area, control: `build:${source.slot}` };
     }
     case 'direction': {
       const area = homeOf<string, InvestmentArea>(AREA_DIRECTIONS, source.key);
-      return area && { kind: 'investment', area, control: `direction:${source.key}` };
+      return area && { kind: 'strategy', area, control: `direction:${source.key}` };
     }
     case 'facility':
       return {
@@ -395,14 +397,14 @@ export function effectDestination(source: EffectSource): EffectDestination | und
         control: `investment-facility-${source.part}`,
       };
     case 'ticket':
-      return { kind: 'investment', area: 'stadium', control: 'ticket' };
+      return { kind: 'strategy', area: 'stadium', control: 'ticket' };
     case 'staff':
       return { kind: 'investment', area: 'coaches' };
     case 'manager':
       return { kind: 'decision', key: 'manager' };
     case 'base':
       return {
-        kind: 'investment',
+        kind: 'strategy',
         area: 'community',
         control: source.which === 'local' ? 'policy:localInvest' : 'policy:globalMarketing',
       };
@@ -429,6 +431,9 @@ export function effectDestination(source: EffectSource): EffectDestination | und
 }
 export function openEffectDestination(destination: EffectDestination) {
   switch (destination.kind) {
+    case 'strategy':
+      openStrategyBoard(destination.area, destination.control);
+      return;
     case 'investment':
       if (destination.control) openControl(destination.area, destination.control);
       else openInvestment(destination.area);

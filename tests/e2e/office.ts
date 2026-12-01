@@ -215,7 +215,7 @@ export async function openDecisionSettings(page: Page) {
  */
 export const officeMenu = (page: Page) =>
   page.getByRole('group', { name: '사무실 메뉴', exact: true });
-/** 구단주 사무실's page (→WEB-39/116): the effects in force. */
+/** 구단주 사무실's page (→WEB-39/116): the strategy board and effects in force. */
 export const officePage = (page: Page) => page.getByRole('region', { name: OFFICE, exact: true });
 
 /** Goes to the clubhouse's briefing, once it shows. */
@@ -243,13 +243,7 @@ export async function openOfficePage(page: Page) {
   await expect(page).toHaveURL(
     (url) => url.pathname === '/club-operations' && !url.searchParams.has('area'),
   );
-  // While the calendar runs the office's previews wait for a stopped clock (→WEB-119): the
-  // effects show once it stops, their loading line while it runs.
-  await expect(
-    office
-      .getByTestId('office-effects')
-      .or(office.getByText('효과를 불러오는 중…', { exact: true })),
-  ).toBeVisible();
+  await expect(office.getByTestId('strategy-board')).toBeVisible();
   return office;
 }
 

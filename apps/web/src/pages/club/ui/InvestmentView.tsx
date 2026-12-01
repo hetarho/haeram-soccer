@@ -2,14 +2,7 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useEffect, useId, useState } from 'react';
-import type {
-  DirectionKey,
-  FacilityPart,
-  PolicyKey,
-  PolicyLevel,
-  World,
-} from '../../../../../../packages/contracts/src/types';
-import { POLICY_INFO, policyEffects, policyOf } from '../../../../../../packages/engine/src/policy';
+import type { FacilityPart, World } from '../../../../../../packages/contracts/src/types';
 import {
   ACADEMY_FACILITY,
   FACILITY_PART_LABEL,
@@ -19,7 +12,6 @@ import {
   partLevel,
   partTop,
 } from '../../../../../../packages/engine/src/facilities';
-import { roundShare } from '../../../../../../packages/engine/src/finance-read';
 import type { OfficeRead } from '../../../runtime/officeRead';
 import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
@@ -43,28 +35,19 @@ import {
   INVESTMENT_PAGES,
   type InvestmentArea,
 } from '../../../shared/routing/investmentAreas';
-import { useControlRequest, useFacilityRequest } from '../../../shared/routing/state';
+import { openStaff, useControlRequest, useFacilityRequest } from '../../../shared/routing/state';
 import { BusinessWorkbench } from './BusinessWorkbench';
 import { InvestmentTotals } from './InvestmentTotals';
-import { OfficeEffects } from './OfficeEffects';
+import { StrategyBoard, StrategyFacts } from './StrategyBoard';
 import { TaskReturn } from './TaskReturn';
 import { YouthCoach } from './YouthCoach';
 import {
-  BuildSetting,
+  AREA_DELEGATIONS,
   ClubBudget,
   DelegationNote,
-  DirectionSetting,
-  InvestmentSlider,
-  settingLock,
-  TicketSetting,
   useClubSettingAction as useInvestmentAction,
 } from '../../../entities/office';
-import {
-  AREA_DELEGATIONS,
-  AREA_DIRECTIONS,
-  PASSIVE_BUILDS,
-  PASSIVE_POLICIES,
-} from '../../../entities/office';
+import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 import { FixtureKitSelector } from '../../../features/match-prep';
 import s from '../../../shared/ui/styles/InvestmentView.module.css';
 
@@ -79,181 +62,6 @@ function Amount({
 }) {
   useTextLocale();
   return <Money value={value} code={clubOf(w).country} year={w.year} plain={plain} />;
-}
-
-function BudgetSetting({
-  w,
-  client,
-  policyKey,
-  office,
-}: {
-  w: World;
-  client: GameClient;
-  policyKey: PolicyKey;
-  office: OfficeRead;
-}) {
-  useTextLocale();
-  const policy = policyOf(w);
-  const current = policy[policyKey];
-  const [selected, setSelected] = useState<PolicyLevel>(current);
-  useEffect(() => setSelected(current), [current]);
-  const action = useInvestmentAction(client);
-  const lock = settingLock(w, { policy: policyKey });
-  const level = lock ? current : selected;
-  const info = POLICY_INFO[policyKey];
-  const option = info.levels.find((one) => one.level === level)!;
-  const effects = policyEffects({ ...policy, [policyKey]: level });
-  const preview = office.policyCosts[policyKey][level]!;
-  const base = office.policyCosts[policyKey][1]!;
-  const annual =
-    policyKey === 'support'
-      ? preview.expenses
-      : policyKey === 'academy'
-        ? preview.academy
-        : policyKey === 'recruitment' || policyKey === 'tour'
-          ? undefined
-          : (BigInt(preview.annual) - BigInt(base.annual)).toString();
-  return (
-    <Card
-      surface="sheet"
-      title={localizeValue(info.label)}
-      meta={
-        policyKey === 'tour'
-          ? sourceMessage('copy.InvestmentView.bd55bc0e4f')
-          : sourceMessage('copy.InvestmentView.09710fcbef')
-      }
-      className={s.panel}
-      data-control={`policy:${policyKey}`}
-      data-locked={lock ? '' : undefined}
-    >
-      <p className={s.note}>
-        {richMessage('copy.InvestmentTotals.4cc8a528aa', {
-          p0: info.levels.find((level) => level.level === current)!.name,
-        })}
-      </p>
-      <InvestmentSlider
-        label={displayMessage('copy.InvestmentView.8740e5b543', { p0: info.label })}
-        options={info.levels.map((one) => ({ value: one.level, name: one.name }))}
-        value={level}
-        disabled={action.blocked || !!lock}
-        onChange={setSelected}
-      />
-      <div className={s.selection} data-surface="inset">
-        {localizeValue(
-          policyKey === 'support' ? (
-            <dl className={s.supportFacts}>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.d9eefc91be')}</dt>
-                <dd>
-                  <Amount w={w} value={preview.expenses} />
-                </dd>
-              </div>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.4d46fe50b9')}</dt>
-                <dd>
-                  {localizeValue(effects.goodwill > 0 ? '+' : '')}
-                  {localizeValue(effects.goodwill)}%
-                </dd>
-              </div>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.f5d5d839bb')}</dt>
-                <dd>×{localizeValue(effects.developmentMultiplier)}</dd>
-              </div>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.2aa2ff71ea')}</dt>
-                <dd>
-                  {localizeValue(effects.recoveryBonus > 0 ? '+' : '')}
-                  {localizeValue(effects.recoveryBonus)}
-                </dd>
-              </div>
-            </dl>
-          ) : (
-            <>
-              <b>{localizeValue(option.name)}</b>
-              <p>{localizeValue(option.summary)}</p>
-              {localizeValue(
-                annual !== undefined && (
-                  <DeskStats
-                    label={displayMessage('copy.InvestmentView.767f615ef4', { p0: info.label })}
-                    stats={[
-                      {
-                        label: sourceMessage('copy.InvestmentView.0cdfeb52d0'),
-                        value: <Amount w={w} value={annual} />,
-                      },
-                      {
-                        label: sourceMessage('copy.InvestmentView.131f0bd98f'),
-                        value: (
-                          <Amount
-                            w={w}
-                            value={roundShare(annual, w.round >= 46 ? 0 : w.round + 1)}
-                          />
-                        ),
-                      },
-                      {
-                        label: sourceMessage('copy.InvestmentView.d0bc06a2f8'),
-                        value: <Amount w={w} value={preview.annual} />,
-                      },
-                    ]}
-                  />
-                ),
-              )}
-            </>
-          ),
-        )}
-      </div>
-      {localizeValue(
-        lock ? (
-          <p className={s.locked}>
-            <span data-ui="badge" data-compact="">
-              {richMessage('delegation.badge.delegated')}
-            </span>
-            <span>{localizeValue(lock)}</span>
-          </p>
-        ) : (
-          <div className={s.apply}>
-            <p className={s.note}>
-              {localizeValue(
-                policyKey === 'recruitment'
-                  ? sourceMessage('copy.InvestmentView.3e9d654214')
-                  : policyKey === 'support'
-                    ? sourceMessage('copy.InvestmentView.a480936d6c')
-                    : policyKey === 'tour'
-                      ? sourceMessage('copy.InvestmentView.afb698d0e3')
-                      : sourceMessage('copy.InvestmentView.fc0aadef44'),
-              )}
-            </p>
-            <button
-              type="button"
-              data-ui="primary"
-              disabled={action.blocked || selected === current}
-              onClick={() =>
-                void action.apply(
-                  { type: 'club-policy', key: policyKey, level: selected },
-                  sourceMessage('copy.InvestmentView.3d07a90bf0', { p0: info.label }),
-                )
-              }
-            >
-              {localizeValue(
-                action.busy
-                  ? sourceMessage('copy.ClubSettingControl.304d48a5d2')
-                  : policyKey === 'tour'
-                    ? sourceMessage('copy.InvestmentView.5ce3a5c330')
-                    : sourceMessage('copy.InvestmentView.235d04c236'),
-              )}
-            </button>
-          </div>
-        ),
-      )}
-      {localizeValue(action.error && <p role="alert">{localizeValue(action.error)}</p>)}
-      {localizeValue(
-        action.message && (
-          <p role="status" className={s.note}>
-            {localizeValue(action.message)}
-          </p>
-        ),
-      )}
-    </Card>
-  );
 }
 
 function facilityEffect(part: FacilityPart, level: number) {
@@ -674,7 +482,11 @@ function CoachingInvestment({ w, office }: { w: World; office: OfficeRead }) {
               const member = staffMember(w, post);
               return (
                 <div key={post}>
-                  <dt>{localizeValue(STAFF_INFO[post].label)}</dt>
+                  <dt>
+                    <button type="button" data-ui="link" onClick={() => openStaff(post)}>
+                      {localizeValue(STAFF_INFO[post].label)}
+                    </button>
+                  </dt>
                   <dd>
                     {localizeValue(
                       member ? (
@@ -714,83 +526,41 @@ function InvestmentDetails({
   const w = state.view!.world;
   const blocked = useGameState(gameActionsBlocked);
   const office = useOfficeRead(w);
-  if (!office) return <p role="status">{richMessage('copy.InvestmentView.d6008342de')}</p>;
-  const directions: readonly DirectionKey[] = AREA_DIRECTIONS[area];
   return (
     <>
-      {localizeValue(
-        AREA_DELEGATIONS[area].map((key) => (
-          <DelegationNote key={key} w={w} responsibility={key} />
-        )),
+      {office && (
+        <>
+          {AREA_DELEGATIONS[area].map((key) => (
+            <DelegationNote key={key} w={w} responsibility={key} />
+          ))}
+          {area === 'youth' && <YouthCoach w={w} office={office} />}
+        </>
       )}
-      {localizeValue(area === 'youth' && <YouthCoach w={w} office={office} />)}
-      {localizeValue(
-        area === 'finance' && (
-          <Card surface="sheet" className={s.panel}>
-            <ClubBudget w={w} titled={false} />
-          </Card>
-        ),
-      )}
-      {localizeValue(
-        PASSIVE_POLICIES[area].map((key) => (
-          <BudgetSetting key={key} w={w} client={client} policyKey={key} office={office} />
-        )),
-      )}
-      {localizeValue(
-        directions.length > 0 && (
-          <Card
-            surface="sheet"
-            title={displayMessage('delegation.rules.title')}
-            meta={displayMessage('delegation.rules.meta')}
-            className={s.panel}
-          >
-            {localizeValue(
-              directions.map((key) => (
-                <DirectionSetting key={key} w={w} client={client} directionKey={key} />
-              )),
-            )}
-          </Card>
-        ),
-      )}
-      {localizeValue(
-        PASSIVE_BUILDS[area].map((slot) => (
-          <Card
-            key={slot}
-            surface="sheet"
-            title={displayMessage('copy.InvestmentView.2155a52da0')}
-            className={s.panel}
-          >
-            <BuildSetting w={w} client={client} slot={slot} />
-          </Card>
-        )),
-      )}
-      {localizeValue(
-        area === 'firstTeam' && (
-          <FacilityUpgrade w={w} client={client} part="training" office={office} />
-        ),
-      )}
-      {localizeValue(
-        area === 'youth' && (
-          <FacilityUpgrade w={w} client={client} part="academy" office={office} />
-        ),
-      )}
-      {localizeValue(
-        area === 'stadium' && (
-          <>
-            <Card
-              surface="sheet"
-              title={displayMessage('copy.InvestmentView.e2b01b5f19')}
-              className={s.panel}
-            >
-              <TicketSetting w={w} client={client} />
+      {office ? (
+        <>
+          {area === 'finance' && (
+            <Card surface="sheet" className={s.panel}>
+              <ClubBudget w={w} titled={false} />
             </Card>
+          )}
+          {area === 'firstTeam' && (
+            <FacilityUpgrade w={w} client={client} part="training" office={office} />
+          )}
+          {area === 'youth' && (
+            <FacilityUpgrade w={w} client={client} part="academy" office={office} />
+          )}
+          {area === 'stadium' && (
             <FacilityUpgrade w={w} client={client} part="stadium" office={office} />
-          </>
-        ),
-      )}
-      {localizeValue(area === 'coaches' && <CoachingInvestment w={w} office={office} />)}
-      {localizeValue(
-        area === 'finance' && <BusinessWorkbench state={state} client={client} part="finance" />,
+          )}
+          {area === 'coaches' && <CoachingInvestment w={w} office={office} />}
+          {area === 'finance' && <BusinessWorkbench state={state} client={client} part="finance" />}
+        </>
+      ) : (
+        <RunningDimmer>
+          {!state.clockRunning && (
+            <p role="status">{richMessage('copy.InvestmentView.d6008342de')}</p>
+          )}
+        </RunningDimmer>
       )}
       {localizeValue(
         area === 'identity' && (
@@ -826,38 +596,22 @@ export function InvestmentView({ state, client }: { state: ClientState; client: 
   });
   const selected = INVESTMENT_AREAS.find((item) => item.id === area);
   const request = useFacilityRequest((store) => store.request);
-  useEffect(() => {
-    if (!request || !selected) return;
-    useFacilityRequest.getState().take();
-    const frame = requestAnimationFrame(() =>
-      document
-        .getElementById(`investment-facility-${request}`)
-        ?.scrollIntoView({ block: 'start', behavior: 'smooth' }),
-    );
-    return () => cancelAnimationFrame(frame);
-  }, [request, selected]);
-  // A factor the office opened (→WEB-116): its control comes into view and marks itself once.
   const control = useControlRequest((store) => store.request);
+  const ready = !!useOfficeRead(w);
   useEffect(() => {
-    if (!control || !selected) return;
+    const id = control ?? (request ? `investment-facility-${request}` : undefined);
+    if (!id || !selected || !ready) return;
     const frame = requestAnimationFrame(() => {
-      useControlRequest.getState().take();
-      const element =
-        document.getElementById(control) ??
-        document.querySelector(`[data-control="${CSS.escape(control)}"]`);
+      if (control) useControlRequest.getState().take();
+      if (request) useFacilityRequest.getState().take();
+      const element = document.getElementById(id);
       if (!element) return;
-      element.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      element.setAttribute('data-control-focus', '');
-      element.addEventListener(
-        'animationend',
-        () => element.removeAttribute('data-control-focus'),
-        {
-          once: true,
-        },
-      );
+      element.tabIndex = -1;
+      element.focus({ preventScroll: true });
+      element.scrollIntoView({ block: 'center' });
     });
     return () => cancelAnimationFrame(frame);
-  }, [control, selected]);
+  }, [control, request, selected, ready]);
   // A detour from another task (a facility opened from its people page) names its way back (→WEB-74).
   if (view !== 'investment')
     return (
@@ -884,6 +638,7 @@ export function InvestmentView({ state, client }: { state: ClientState; client: 
               <p>{localizeValue(selected.description)}</p>
             </header>
             <InvestmentTotals w={w} area={selected.id} />
+            <StrategyFacts w={w} area={selected.id} linked />
             {localizeValue(
               selected.id !== 'firstTeam' &&
                 selected.id !== 'youth' &&
@@ -901,13 +656,7 @@ export function InvestmentView({ state, client }: { state: ClientState; client: 
             </div>
           </>
         ) : (
-          <>
-            <header className={s.title}>
-              <h2>{richMessage('copy.catalog.9a8019d09c')}</h2>
-              <p>{displayMessage('office.effects.lead')}</p>
-            </header>
-            <OfficeEffects w={w} />
-          </>
+          <StrategyBoard key={w.id} w={w} client={client} />
         ),
       )}
     </section>

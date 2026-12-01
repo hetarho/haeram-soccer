@@ -16,7 +16,7 @@ import {
 } from './competitionNavigation';
 import { deskDestination, OFFICE_DESKS, resolveOffice, type WorkDesk } from './officeDesks';
 import { operationsAddress, operationsRoute, type OperationsView } from './clubSections';
-import type { InvestmentArea } from './investmentAreas';
+import { INVESTMENT_AREAS, type InvestmentArea } from './investmentAreas';
 import { teamAddress, teamRoute, type TeamView } from './teamNavigation';
 import { isTaskDestination, rememberTask, taskAddress, useTaskMemory } from './taskMemory';
 import { create } from 'zustand';
@@ -210,7 +210,7 @@ export const usePeopleView = oneShot<'candidates'>();
 if (arrival?.market) usePeopleView.getState().open('candidates');
 /** An office view asked for while the office is showing; from elsewhere the address carries it. */
 export const useBusinessView = oneShot<OfficeView>();
-/** The office entrance opens the investment directory; summaries and approvals use dialogs. */
+/** The office entrance opens the strategy board; summaries and approvals use dialogs. */
 export function openOfficeLobby() {
   useTaskMemory.setState((memory) => ({
     values: {
@@ -312,9 +312,39 @@ export function openInvestment(area?: InvestmentArea, from?: 'home') {
   }));
   visit(`${operationsAddress('investment')}${area ? `&area=${area}` : ''}`);
 }
+export type StrategyGroup = InvestmentArea | 'owner';
+
+export function strategySelection(search: string) {
+  const params = new URLSearchParams(search);
+  const group = params.get('strategy');
+  const area = INVESTMENT_AREAS.find(({ id }) => id === group)?.id;
+  return {
+    group: group === 'owner' ? group : area,
+    control: group === 'owner' || area ? (params.get('control') ?? undefined) : undefined,
+  };
+}
+
+/** Opens the strategy board, optionally on the editor for an applied club choice. */
+export function openStrategyBoard(group?: StrategyGroup, control?: string) {
+  const params = new URLSearchParams();
+  if (group) {
+    params.set('strategy', group);
+    if (control) params.set('control', control);
+  }
+  const address = operationsAddress('investment') + (group ? `&${params}` : '');
+  const current = new URLSearchParams(location.search);
+  if (
+    group &&
+    useNavigation.getState().page === 'operations' &&
+    current.get('view') === 'investment' &&
+    current.has('area')
+  )
+    beginTaskDetour('operations', address);
+  visit(address);
+}
+
 /**
- * Opens an investment area on one of its controls (→WEB-116): `control` is the control's id or
- * `data-control`, which the area scrolls to and marks once it shows.
+ * Opens the local facility control an investment effect links to (→WEB-116).
  */
 export function openControl(area: InvestmentArea, control: string) {
   useControlRequest.getState().open(control);
@@ -378,6 +408,7 @@ export function activateTaskWorld(world: string) {
     useCupRequest.getState().take();
     useLeagueSeason.getState().take();
     useFacilityRequest.getState().take();
+    useControlRequest.getState().take();
     useAcademyReview.getState().take();
   }
   useTaskMemory.getState().activate(world);
@@ -644,7 +675,8 @@ export function beginTaskDetour(target: Page, address?: string) {
   )
     return;
   rememberTask(page);
-  const view = new URLSearchParams(location.search).get('view');
+  const params = new URLSearchParams(location.search);
+  const view = params.get('view');
   const label =
     page === 'team'
       ? sourceMessage('navigation.team')
@@ -659,7 +691,8 @@ export function beginTaskDetour(target: Page, address?: string) {
             : page === 'academy'
               ? sourceMessage('team.view.academy')
               : page === 'operations'
-                ? sourceMessage('club.operations.title')
+                ? (INVESTMENT_AREAS.find(({ id }) => id === params.get('area'))?.title ??
+                  sourceMessage('club.operations.title'))
                 : page === 'history'
                   ? sourceMessage('copy.state.5abcab3c02')
                   : page === 'league' || page === 'leagueHistory'
@@ -672,7 +705,7 @@ export function beginTaskDetour(target: Page, address?: string) {
       prior.returning && isTaskDestination(prior.returning.target, page)
         ? [...prior.parents, prior.returning]
         : [],
-    returning: { page, address: taskAddress(), label, target },
+    returning: { page, address: taskAddress(), label, target, historyState: history.state },
   });
 }
 export function returnToTask() {
@@ -681,7 +714,7 @@ export function returnToTask() {
   rememberTask(useNavigation.getState().page);
   const parents = useTaskMemory.getState().parents;
   useTaskMemory.setState({ returning: parents.at(-1), parents: parents.slice(0, -1) });
-  history.pushState(null, '', task.address);
+  history.pushState(task.historyState ?? null, '', task.address);
   const route = routeOf(location.pathname, location.search);
   if (route.market) usePeopleView.getState().open('candidates');
   if (route.page === 'business')
@@ -707,7 +740,7 @@ export function openAcademyProspect(id: string) {
   openPersonnel({ page: 'academy' });
 }
 export const useFacilityRequest = oneShot<'stadium' | 'training' | 'academy'>();
-/** A control an investment area shows first: its element id or `data-control`. */
+/** A local facility control the investment area brings into view by element ID. */
 export const useControlRequest = oneShot<string>();
 export function openFacility(part: 'stadium' | 'training' | 'academy') {
   beginTaskDetour('operations', operationsAddress('investment'));
