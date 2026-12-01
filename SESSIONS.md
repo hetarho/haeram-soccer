@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| fp01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T01:10Z | 2026-12-01T01:13Z | T1109 | gusta-session-start-fp01-54d300d1 | 45565f3c2263 | 5e4438b8a25c1febf56534c7 |
+| fp01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T01:10Z | 2026-12-01T05:02Z | - | gusta-session-start-fp01-54d300d1 | bff2804a6fe9 | 5e4438b8a25c1febf56534c7 |
 | tr01 | hq-dev1-pve2-vm2 | autopilot | 2026-12-01T03:59Z | 2026-12-01T04:59Z | - | gusta-session-start-tr01-fdde41e7 | b2e52581ef36 | 5b6728e6d1a2c4272790c4d0 |
 
 ## inbox
@@ -351,8 +351,10 @@
 | T1133 | tr01 | gusta-session-start-tr01-fdde41e7 | 7891a4e046d5 | 2026-12-01T04:13Z |
 | T1134 | tr01 | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 2026-12-01T04:39Z |
 | T1135 | tr01 | gusta-session-start-tr01-fdde41e7 | 4f9d58d3822b | 2026-12-01T04:58Z |
+| T1109 | fp01 | gusta-session-start-fp01-54d300d1 | bff2804a6fe9 | 2026-12-01T05:02Z |
 
 ## log
+- 261201 T1109 done
 - 261201 T1135 done
 - 261201 Bounded host sensitivity check, scratch only: halving NPC_MARKET.valueWeight from 0.50 to 0.25 in tr01-a (1996–2015) increased winners with dated moves in successive seasons from 6/19 on the unchanged candidate to 10/16, with no cross-club repeat winner in either short sample. No award or transfer draws were overridden. Keep the measured settings; this variant would worsen the annual-mover tail.
 - 261201 T1135 host confirmed a natural cross-club repeat in the fixed award model. In tr01-c Maximilian Ziegler (GER:0:0:9:y:2005:0) won for Rouen Port B5 in 2012/13 and Pisa Ferro B4 in 2017/18. The full trail also reveals pull bids in 2007-13 and one fresh move every season in that stretch. The two micro cohorts a/b had at least one move in successive seasons for 4/37 old winners vs 13/38 after T1133 and at least three consecutive moving seasons for 1/37 vs 8/38. Evaluate both retention and mobility during calibration; award-trail-c.json contains this natural example.
@@ -372,4 +374,3 @@
 - 261201 fix benchmark: report reads the binary worst-<phase>.haeram-save (T1009 left .json)
 - 261201 T1087 done
 - 261201 gusta-review-code low-end-progression-261201 measured on 0.8.33, findings and gameplay alternatives open for owner triage
-- 261201 gusta-review-code low-end-progression-261201 start
