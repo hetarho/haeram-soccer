@@ -21,6 +21,8 @@ import {
   ACADEMY_AIM,
   actedLevel,
   BUDGET_RESPONSIBILITIES,
+  decisionGuide,
+  decisionGuideTitle,
   delegateOf,
   personOf,
   RECRUITMENT_LOOKS,
@@ -749,6 +751,10 @@ export function setDelegationRequest(w: World, key: BudgetResponsibility, level:
   else requests[key] = level;
   if (Object.keys(requests).length) w.delegationRequests = requests;
   else delete w.delegationRequests;
+  if (!isDelegated(w, key)) {
+    addEvent(w, 'delegation-request', decisionGuideTitle(key, level), decisionGuide(key, level));
+    return;
+  }
   addEvent(
     w,
     'delegation-request',

@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+import { DialogContextNote } from '../../../shared/ui/Dialog';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
@@ -15,9 +17,12 @@ import {
   delegateOf,
   requestLabel,
   requestOf,
+  RESPONSIBILITY_NAMES,
   TEMPERAMENT_INFO,
 } from '../../../../../../packages/engine/src/delegation-info';
 import { isDelegated } from '../../../../../../packages/engine/src/responsibilities';
+import { SavedDecisionGuide, delegationArea } from '../../../entities/office';
+import { openStrategyBoard } from '../../../shared/routing/state';
 import s from './DirectionFacts.module.css';
 
 /**
@@ -34,34 +39,51 @@ export function DirectionFacts({
   responsibility?: BudgetResponsibility;
 }) {
   useTextLocale();
+  const inForm = useContext(DialogContextNote) !== undefined;
   const lines = rows.map((row) => ({ row: row as string, ...rowInForce(w, row) }));
   // The person's plan behind the delegated work: the owner's request as he acts on it.
-  if (responsibility) {
+  const delegated = responsibility && isDelegated(w, responsibility);
+  if (responsibility && delegated) {
     const person = delegateOf(w),
       request = requestOf(w, responsibility);
     lines.push({
       row: 'plan',
       label: sourceMessage('delegation.fact.plan'),
-      value: isDelegated(w, responsibility)
-        ? sourceMessage('delegation.fact.planValue', {
-            request: requestLabel(responsibility, request),
-            level: requestLabel(responsibility, actedLevel(request, person.temperament)),
-            temperament: TEMPERAMENT_INFO[person.temperament].label,
-          })
-        : sourceMessage('delegation.badge.direct'),
+      value: sourceMessage('delegation.fact.planValue', {
+        request: requestLabel(responsibility, request),
+        level: requestLabel(responsibility, actedLevel(request, person.temperament)),
+        temperament: TEMPERAMENT_INFO[person.temperament].label,
+      }),
     });
   }
   return (
-    <dl className={s.lines}>
-      {localizeValue(
-        lines.map(({ row, label, value }) => (
-          <div key={row} className={s.line} data-row={row}>
-            <dt>{localizeValue(label)}</dt>
-            <dd>{localizeValue(value)}</dd>
-          </div>
-        )),
-      )}
-    </dl>
+    <>
+      <dl className={s.lines}>
+        {localizeValue(
+          lines.map(({ row, label, value }) => (
+            <div key={row} className={s.line} data-row={row}>
+              <dt>{localizeValue(label)}</dt>
+              <dd>{localizeValue(value)}</dd>
+            </div>
+          )),
+        )}
+      </dl>
+      {responsibility &&
+        !inForm &&
+        (delegated ? (
+          <button
+            type="button"
+            data-ui="link"
+            onClick={() =>
+              openStrategyBoard(delegationArea(responsibility), `request:${responsibility}`)
+            }
+          >
+            {richMessage('office.strategy.open', { setting: RESPONSIBILITY_NAMES[responsibility] })}
+          </button>
+        ) : (
+          <SavedDecisionGuide w={w} responsibility={responsibility} linked />
+        ))}
+    </>
   );
 }
 

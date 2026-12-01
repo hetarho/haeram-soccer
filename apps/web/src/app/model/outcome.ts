@@ -13,6 +13,8 @@ import { tacticLabel } from '../../../../../packages/engine/src/tactics';
 import { leaguePoints } from '../../../../../packages/engine/src/league-fixtures';
 import { compactMoney, number } from '../../presentation/format';
 import { orderIds, ownLeagueIds } from '../../entities/league';
+import { isDelegated } from '../../../../../packages/engine/src/responsibilities';
+import { decisionGuideTitle } from '../../../../../packages/engine/src/delegation-info';
 import { STADIUM_STEPS } from '../../../../../packages/engine/src/facilities';
 
 export interface OutcomeChange {
@@ -295,7 +297,9 @@ export function describeOutcome(
     title:
       command.type === 'club-policy' && command.key === 'recruitment'
         ? sourceMessage('copy.outcome.2abc47fae7')
-        : titles[command.type],
+        : command.type === 'delegation-request' && !isDelegated(after, command.responsibility)
+          ? decisionGuideTitle(command.responsibility, command.level)
+          : titles[command.type],
     changes,
     events: shown.map(({ title, detail }) => ({ title, detail })),
     hiddenEvents: records.length - shown.length,

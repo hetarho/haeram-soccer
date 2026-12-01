@@ -1,3 +1,4 @@
+import { BUILD_SLOTS } from '../../../../../../packages/contracts/src/build';
 import type { SourceMessageId } from '../../../../../../packages/contracts/src/messages';
 import type {
   FacilityPart,
@@ -367,6 +368,13 @@ export function areaOfSource(source: EffectSource): InvestmentArea | undefined {
     default:
       return undefined;
   }
+}
+
+/** The same first active card as the training report's list, or the youth debut policy. */
+export function youthDevelopmentSource(w: Pick<World, 'build'>): EffectSource {
+  const build = buildOf(w);
+  const slot = BUILD_SLOTS.find((slot) => cardOf(build, slot).effects.youthGrowth !== undefined);
+  return slot ? { kind: 'build', slot } : { kind: 'direction', key: 'debut' };
 }
 
 /** Where the owner reads or changes a factor. */

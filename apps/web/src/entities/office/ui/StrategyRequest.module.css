@@ -1,9 +1,9 @@
-/* The request sent with a delegation: the scale, the person's judgement of it, then sending. */
+/* The selected responsibility, its draft, and the saved guidance beside a live decision. */
 .request {
   display: grid;
   gap: 10px;
   min-width: 0;
-  padding-top: 14px;
+  padding: 14px;
 }
 .head {
   display: flex;
@@ -54,4 +54,19 @@
 }
 .footer > button {
   margin-left: auto;
+}
+
+.guide {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.guide p,
+.judgement > p {
+  margin: 0;
+}
+.guide button {
+  justify-self: start;
 }

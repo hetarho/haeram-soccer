@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { decisionGuide } from '../../packages/engine/src/delegation-info';
+import { exportedCareer } from './career-fixtures';
+import { dismissFeedback } from './feedback';
+import { pendingAcquisitionCareer, importResponsibilityCareer } from './responsibility-fixtures';
 import { horizontalOverflow } from './layout';
 import { openArea, openOfficePage } from './office';
 import { openPersonnel } from './personnel-navigation';
@@ -62,3 +66,41 @@ for (const viewport of [
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 }
+
+test('saved direct guidance and delegated spending use the same board without answering pending work', async ({
+  page,
+}) => {
+  const w = pendingAcquisitionCareer();
+  w.settings!.mode = 'manual';
+  w.delegationRequests = { recruitment: 1, sales: 5 };
+  await importResponsibilityCareer(page, w);
+  const area = await openArea(page, '스카우팅');
+  const bridge = area.locator('[data-strategy-responsibility="recruitment"]').getByRole('button');
+  await expect(area.locator('[data-strategy-guide="recruitment"]')).toContainText(
+    decisionGuide('recruitment', 1),
+  );
+  await bridge.click();
+  const request = page.getByTestId('delegation-request-recruitment');
+  await expect(request).toBeFocused();
+  await expect(request.getByTestId('delegation-plan-recruitment')).toHaveCount(0);
+  const slider = request.getByRole('slider');
+  await slider.fill('3');
+  await expect(request).toContainText(decisionGuide('recruitment', 4));
+  await request.getByRole('button', { name: '지침 적용' }).click();
+  await dismissFeedback(page);
+  await page.goBack();
+  await expect(bridge).toBeFocused();
+  await expect(area.locator('[data-strategy-guide="recruitment"]')).toContainText(
+    decisionGuide('recruitment', 4),
+  );
+  const office = await openOfficePage(page);
+  await office.locator('#strategy-group-firstTeam').click();
+  const sales = office.getByTestId('delegation-request-sales');
+  await expect(sales.getByRole('slider')).toHaveValue('4');
+  await expect(sales.getByTestId('delegation-plan-sales')).toBeVisible();
+  const after = await exportedCareer(page);
+  expect(after.delegationRequests).toEqual({ recruitment: 4, sales: 5 });
+  expect(after.cash).toBe(w.cash);
+  expect(after.bids).toEqual(w.bids);
+  expect(after.calendar).toEqual(w.calendar);
+});

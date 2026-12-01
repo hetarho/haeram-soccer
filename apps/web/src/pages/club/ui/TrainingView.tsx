@@ -1,6 +1,11 @@
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
+import {
+  effectDestination,
+  openEffectDestination,
+  youthDevelopmentSource,
+} from '../lib/officeLedger';
 import { developmentDestination } from '../../../shared/routing/personnelNavigation';
 import { useTaskState } from '../../../shared/routing/taskMemory';
 import { FacilityOverview } from './FacilityOverview';
@@ -36,13 +41,7 @@ import {
 import type { ClientState, GameClient } from '../../../runtime/client';
 import { PlaceActivities } from './PlaceActivities';
 import { PlayerLink } from '../../../entities/player';
-import {
-  openFacility,
-  openHome,
-  openStaff,
-  openStrategyBoard,
-  type TrainingTab,
-} from '../../../shared/routing/state';
+import { openFacility, openHome, openStaff, type TrainingTab } from '../../../shared/routing/state';
 import { callLine, playerCallLine } from '../../../entities/player';
 import { multiplierLabel } from '../../../entities/player';
 import { ATTRIBUTES } from '../../../../../../packages/contracts/src/player';
@@ -108,7 +107,7 @@ export function FirstTeamTraining({ state }: { state: ClientState }) {
       </FacilityOverview>
       <div className={`${s.stack} ${s.pair}`}>
         <TrainingFocusPanel w={w} outlook={outlook} />
-        <DevelopmentDrivers outlook={outlook} />
+        <DevelopmentDrivers outlook={outlook} w={w} />
         <PlayerTraining w={w} />
       </div>
     </>
@@ -414,12 +413,15 @@ const termText = (term: DevelopmentFactor) =>
 /**
  * Each development factor opens its source: a coach, training focus, facility or strategy topic.
  */
-function openDriver(row: DriverRow) {
+function openDriver(row: DriverRow, w: World) {
   const { home } = row;
   if (home === 'business/strategy') {
-    if (row.terms.some((term) => term.key === 'investment'))
-      openStrategyBoard('firstTeam', 'policy:support');
-    else openStrategyBoard('youth');
+    const destination = effectDestination(
+      row.terms.some((term) => term.key === 'investment')
+        ? { kind: 'policy', key: 'support' }
+        : youthDevelopmentSource(w),
+    );
+    if (destination) openEffectDestination(destination);
     return;
   }
   if (home === 'business/facility') {
@@ -439,7 +441,7 @@ function openDriver(row: DriverRow) {
  * What drives development now (→WEB-70): every term a settled round multiplies a young player's
  * growth by, with its value, each opening the place it is set.
  */
-function DevelopmentDrivers({ outlook: { factors, skills } }: { outlook: Outlook }) {
+function DevelopmentDrivers({ outlook: { factors, skills }, w }: { outlook: Outlook; w: World }) {
   useTextLocale();
   const rows: DriverRow[] = [];
   for (const factor of factors) {
@@ -485,7 +487,7 @@ function DevelopmentDrivers({ outlook: { factors, skills } }: { outlook: Outlook
                       p1: shown.map(termText).join(' · '),
                       p2: homeName[row.home],
                     })}
-                    onClick={() => openDriver(row)}
+                    onClick={() => openDriver(row, w)}
                   >
                     <span className={s.driverText}>
                       <b>{localizeValue(row.label)}</b>

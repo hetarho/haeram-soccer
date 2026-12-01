@@ -56,7 +56,14 @@ export {
   TicketSetting,
   useClubSettingAction,
 } from './ui/ClubSettingControl';
+export { StrategyRequest } from './ui/StrategyRequest';
+export { SavedDecisionGuide } from './ui/SavedDecisionGuide';
 export { DelegationNote, PlanPreview } from './ui/DelegationPlan';
 export { FacilityArt } from './ui/FacilityArt';
 export { DeskBody, DeskSettings, type DeskStat, DeskStats } from './ui/OfficeDesk';
-export { OwnerFunds, OwnerSheetBody } from './ui/OwnerSheet';
+export {
+  OwnerFunds,
+  OwnerSheetBody,
+  OwnerStrategyBody,
+  type OwnerStrategyControl,
+} from './ui/OwnerSheet';

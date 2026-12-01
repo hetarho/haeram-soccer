@@ -29,13 +29,15 @@ import {
   DeskStats,
   DirectionSetting,
   InvestmentSlider,
+  OwnerFunds,
+  StrategyRequest,
   PASSIVE_BUILDS,
   PASSIVE_POLICIES,
   settingLock,
   TicketSetting,
   useClubSettingAction,
 } from '../../../entities/office';
-import { number } from '../../../presentation/format';
+import { number, percent } from '../../../presentation/format';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import type { GameClient } from '../../../runtime/client';
@@ -300,34 +302,36 @@ export function StrategyFacts({
   }, [linked, area, w.id]);
   if (!choices.length) return null;
   const director = delegateOf(w);
+  const linkedLabel = (control: string, label: string) => {
+    return linked ? (
+      <button
+        type="button"
+        data-ui="link"
+        aria-label={displayMessage('office.strategy.open', { setting: label })}
+        id={`strategy-fact-${control}`}
+        onClick={(event) => {
+          history.replaceState(
+            {
+              ...history.state,
+              strategyAreaFocus: { world: w.id, id: event.currentTarget.id },
+            },
+            '',
+          );
+          openStrategyBoard(area, control);
+        }}
+      >
+        {localizeValue(label)}
+      </button>
+    ) : (
+      localizeValue(label)
+    );
+  };
+
   return (
     <dl className={s.strategyFacts}>
       {choices.map(({ control, label, value, owner }) => (
         <div key={control} data-strategy-fact={control}>
-          <dt>
-            {linked ? (
-              <button
-                type="button"
-                data-ui="link"
-                aria-label={displayMessage('office.strategy.open', { setting: label })}
-                id={`strategy-fact-${control}`}
-                onClick={(event) => {
-                  history.replaceState(
-                    {
-                      ...history.state,
-                      strategyAreaFocus: { world: w.id, id: event.currentTarget.id },
-                    },
-                    '',
-                  );
-                  openStrategyBoard(area, control);
-                }}
-              >
-                {localizeValue(label)}
-              </button>
-            ) : (
-              localizeValue(label)
-            )}
-          </dt>
+          <dt>{linkedLabel(control, label)}</dt>
           <dd>
             <b>{localizeValue(value)}</b>
             {owner && <small>{localizeValue(owner)}</small>}
@@ -338,7 +342,7 @@ export function StrategyFacts({
         const delegated = isDelegated(w, key);
         return (
           <div key={key} data-strategy-responsibility={key}>
-            <dt>{localizeValue(RESPONSIBILITY_NAMES[key])}</dt>
+            <dt>{linkedLabel(`request:${key}`, RESPONSIBILITY_NAMES[key])}</dt>
             <dd>
               <b>
                 {displayMessage(
@@ -354,8 +358,8 @@ export function StrategyFacts({
                 </small>
               )}
               <small>
-                {displayMessage('delegation.request.current', {
-                  request: requestLabel(key, requestOf(w, key)),
+                {displayMessage('copy.InvestmentTotals.4cc8a528aa', {
+                  p0: requestLabel(key, requestOf(w, key)),
                 })}
               </small>
             </dd>
@@ -377,27 +381,44 @@ function StrategyEditors({
   office: OfficeRead;
   w: World;
 }) {
+  useTextLocale();
   return (
     <>
+      {AREA_DELEGATIONS[area].map((key) => (
+        <StrategyRequest key={key} responsibility={key} w={w} client={client} />
+      ))}
       {PASSIVE_POLICIES[area].map((key) => (
         <BudgetSetting key={key} w={w} client={client} policyKey={key} office={office} />
       ))}
       {AREA_DIRECTIONS[area].length > 0 && (
-        <Card surface="sheet" className={s.panel}>
+        <Card
+          surface="sheet"
+          className={s.panel}
+          title={displayMessage('delegation.rules.title')}
+          meta={displayMessage('delegation.rules.meta')}
+        >
           {AREA_DIRECTIONS[area].map((key) => (
             <DirectionSetting key={key} w={w} client={client} directionKey={key} />
           ))}
         </Card>
       )}
       {PASSIVE_BUILDS[area].length > 0 && (
-        <Card surface="sheet" className={s.panel}>
+        <Card
+          surface="sheet"
+          className={s.panel}
+          title={displayMessage('copy.InvestmentView.2155a52da0')}
+        >
           {PASSIVE_BUILDS[area].map((slot) => (
             <BuildSetting key={slot} w={w} client={client} slot={slot} />
           ))}
         </Card>
       )}
       {area === 'stadium' && (
-        <Card surface="sheet" className={s.panel}>
+        <Card
+          surface="sheet"
+          className={s.panel}
+          title={displayMessage('copy.InvestmentView.e2b01b5f19')}
+        >
           <TicketSetting w={w} client={client} />
         </Card>
       )}
@@ -422,12 +443,15 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
     () => '',
   );
   const { group, control } = strategySelection(search);
-  const selectedTopic = GROUPS.find(({ id }) => id === group);
+  const groups = w.owner
+    ? [...GROUPS, { id: 'owner' as const, title: sourceMessage('owner.money.title') }]
+    : GROUPS;
+  const selectedTopic = groups.find(({ id }) => id === group);
   const delegatedCount = RESPONSIBILITY_KEYS.filter((key) => isDelegated(w, key)).length;
   const preset = buildPreset(buildOf(w));
   const office = useOfficeRead(w);
   const running = useStoppedRead('running');
-  const ready = !!office;
+  const ready = group === 'owner' || !!office;
   const board = useRef<HTMLDivElement>(null);
   const focusedAddress = useRef<string | undefined>(undefined);
   const effects = useRef<HTMLElement>(null);
@@ -493,9 +517,30 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
         </button>
       </header>
       <div className={s.strategyGroups}>
-        {GROUPS.map(({ id, title }) => {
+        {groups.map(({ id, title }) => {
           const selected = group === id;
-          const priority = topicPriority(w, id);
+          const priority =
+            id === 'owner'
+              ? w.owner!.stake === 0 && w.owner!.dividendShare > 0
+                ? {
+                    label: sourceMessage('copy.influences.9ecab69458'),
+                    value: percent(w.owner!.dividendShare, 100),
+                  }
+                : {
+                    label: sourceMessage('copy.influences.db4838080d'),
+                    value: percent(w.owner!.stake, 100),
+                  }
+              : topicPriority(w, id);
+          const responsibilities = id === 'owner' ? [] : AREA_DELEGATIONS[id];
+          const authority = [
+            ...new Set(
+              responsibilities.map((key) =>
+                displayMessage(
+                  isDelegated(w, key) ? 'delegation.badge.delegated' : 'delegation.badge.direct',
+                ),
+              ),
+            ),
+          ].join(' · ');
           return (
             <h3 key={id} className={s.strategyGroup}>
               <button
@@ -510,6 +555,7 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
                   <strong>{localizeValue(title)}</strong>
                   <PixelIcon name={selected ? 'chevronDown' : 'chevronRight'} size={16} />
                 </span>
+                {authority && <span className={s.topicAuthority}>{localizeValue(authority)}</span>}
                 {priority && (
                   <span className={s.topicValue}>
                     <small>{localizeValue(priority.label)}</small>
@@ -534,14 +580,22 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
               {displayMessage('copy.ClubListing.f9a249aaf3')}
             </button>
           </header>
-          <StrategyFacts w={w} area={selectedTopic.id} />
-          <RunningDimmer>
-            {office ? (
-              <StrategyEditors area={selectedTopic.id} client={client} office={office} w={w} />
-            ) : (
-              !running && <p role="status">{displayMessage('copy.InvestmentView.d6008342de')}</p>
-            )}
-          </RunningDimmer>
+          {selectedTopic.id === 'owner' ? (
+            <OwnerFunds key={w.id} client={client} strategy />
+          ) : (
+            <>
+              <StrategyFacts w={w} area={selectedTopic.id} />
+              <RunningDimmer>
+                {office ? (
+                  <StrategyEditors area={selectedTopic.id} client={client} office={office} w={w} />
+                ) : (
+                  !running && (
+                    <p role="status">{displayMessage('copy.InvestmentView.d6008342de')}</p>
+                  )
+                )}
+              </RunningDimmer>
+            </>
+          )}
         </section>
       )}
       <section

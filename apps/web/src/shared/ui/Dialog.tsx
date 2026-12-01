@@ -47,6 +47,8 @@ const layers: HTMLElement[] = [];
  * opened inside a review stays above it and keeps the focus.
  */
 const DialogDepth = createContext(0);
+/** Context to retain in secondary sheets opened inside a decision form. */
+export const DialogContextNote = createContext<ReactNode>(undefined);
 const depths = new WeakMap<HTMLElement, number>();
 const inertBefore = new Map<HTMLElement, boolean>();
 let unlockBody: (() => void) | undefined;
@@ -137,6 +139,7 @@ export function Dialog({
 }) {
   useTextLocale();
   const depth = useContext(DialogDepth);
+  const contextNote = useContext(DialogContextNote);
   const element = useRef<HTMLElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const close = useRef(onClose);
@@ -287,6 +290,7 @@ export function Dialog({
           </header>
           {localizeValue(summary && <div className={s.modalSummary}>{localizeValue(summary)}</div>)}
           <div className={s.modalBody} data-ui="dialog-body">
+            {contextNote}
             {localizeValue(content)}
           </div>
           {localizeValue(

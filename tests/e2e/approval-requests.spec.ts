@@ -3,6 +3,7 @@ import { contractLine } from '../../apps/web/src/presentation/format';
 import { approvalDeadline } from '../../packages/engine/src/approvals';
 import { POSITION_LABEL } from '../../packages/engine/src/player';
 import { overall } from '../../packages/engine/src/player-state';
+import { decisionGuide, decisionGuideTitle } from '../../packages/engine/src/delegation-info';
 import { pendingDecisions } from '../../packages/engine/src/stopping';
 import { pendingAcquisitionCareer, importResponsibilityCareer } from './responsibility-fixtures';
 import { eventCard } from './events';
@@ -43,6 +44,7 @@ for (const width of [390, 1280]) {
   }) => {
     await page.setViewportSize({ width, height: 844 });
     const w = pendingAcquisitionCareer();
+    w.delegationRequests = { recruitment: 4 };
     w.settings!.mode = 'manual';
     w.settings!.observations = { matchEve: false, windowOpen: false };
     const ids = approvalOrder(w);
@@ -86,6 +88,9 @@ for (const width of [390, 1280]) {
     await expect(opened.getByTestId('approval-deadline')).toHaveText(
       left > 0 ? `D-${left}` : `지연 ${1 - left}일`,
     );
+    const guide = opened.locator('[data-strategy-guide="recruitment"]');
+    await expect(guide).toContainText(decisionGuideTitle('recruitment', 4));
+    await expect(guide).toContainText(decisionGuide('recruitment', 4));
     const facts = opened.getByTestId('bid-facts');
     await expect(facts).toContainText(target.name);
     await expect(facts).toContainText(
