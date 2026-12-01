@@ -329,6 +329,7 @@
 | T1146 | tr02 | gusta-session-start-tr02-01b5c45b | a8dd7ef6f | 2026-12-01T15:07Z |
 
 ## log
+- 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
 - 261201 design strategy board: tiles open by ›, effects page, compact theme choice plates, delegated settings take back after a warning; clubhouse office entrance as one card
 - 261201 T1146 done
@@ -348,4 +349,3 @@
 - 261201 T1136 done
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
 - 261201 Host age-band audit of the committed four generated phase career files. For each winner use distinct seasons of actual NPC permanent moves recorded at age 23-30, and count the longest consecutive run. Among 77 candidate winners, 40 had none, 26 a maximum of one, eight two, two three, and one six. Three of 77 moved in at least three consecutive prime-age seasons (baseline 0/75). The samples are censored. In the extended tr01-c world, Norbert Zeller spent 2010-2018 with one German club and later won at Lubeck in 2018 and Oviedo in 2019.
-- 261201 T1110 done
