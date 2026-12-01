@@ -72,7 +72,7 @@
 | T1136 | Recover the observed goal and corner fixtures after the market change | ARCH WEB MATCH | T1135 | todo |
 | T1137 | Bring club direction controls into the owner office | WEB ECON | - | todo |
 | T1138 | Show spending intent and actual decision ownership | WEB ECON | T1137 | todo |
-| T1139 | Centralize the owner’s recurring financial policies | WEB OWNER | T1137 | todo |
+| T1139 | Centralize the owner’s recurring financial policies | WEB OWNER | T1138 | todo |
 | T1140 | Read today’s strategy and upcoming fixture from home | WEB | - | todo |
 | T1141 | Keep assignment choices in the delegation dialog | WEB | - | todo |
 | T1142 | Lead finance with current exposure and readable policy | WEB ECON | T1137 | todo |
