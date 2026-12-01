@@ -351,6 +351,7 @@
 | T1134 | tr01 | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 2026-12-01T04:39Z |
 
 ## log
+- 261201 T1135 host confirmed a natural cross-club repeat in the fixed award model. In tr01-c Maximilian Ziegler (GER:0:0:9:y:2005:0) won for Rouen Port B5 in 2012/13 and Pisa Ferro B4 in 2017/18. The full trail also reveals pull bids in 2007-13 and one fresh move every season in that stretch. The two micro cohorts a/b had at least one move in successive seasons for 4/37 old winners vs 13/38 after T1133 and at least three consecutive moving seasons for 1/37 vs 8/38. Evaluate both retention and mobility during calibration; award-trail-c.json contains this natural example.
 - 261201 T1134 done
 - 261201 T1135 host evidence on T1132+T1133: across matched 20-season a/b worlds one observed permanent club fell from 28/37 winners to 15/38. Check both tails. In tr01-a Joel Oliveira stayed at Faro for his 2005 win but went through 13 employers by end-2015. Most of his later moves were final-season, listed-down or from free agency. Mario Gaspar moved on four pull bids 1996-98 before a long spell and the 2001 award. Scratch trail-a.json and trail-c.json record dated moves and reasons. Distinguish repeated late-career listings from prime movement when evaluating bounded tuning.
 - 261201 T1133 done
@@ -370,4 +371,3 @@
 - 261201 gusta-review-code low-end-progression-261201 start
 - 261130 T1129 done
 - 261130 gusta-create-task WEB@237 T1129
-- 261130 gusta-create-task WEB start
