@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| desk02 | ihaelam-ui-MacBookPro | autopilot | 2026-12-01T12:10Z | 2026-12-01T12:17Z | T1138 | gusta-session-start-desk02-510db7fd | 56bad6411f1a | e1354cdee12bdce63ccfc8c8 |
+| desk02 | ihaelam-ui-MacBookPro | autopilot | 2026-12-01T12:10Z | 2026-12-01T12:18Z | - | gusta-session-start-desk02-510db7fd | 00fb1fb61 | e1354cdee12bdce63ccfc8c8 |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -328,8 +328,10 @@
 | T1137 | work | gusta-session-self-improve-desk01-8be49c97 | 9764a56da09b | 2026-12-01T09:44Z |
 | T1141 | work | gusta-session-self-improve-desk01-8be49c97 | 8e6c71133e7b | 2026-12-01T09:47Z |
 | T1140 | work | gusta-session-self-improve-desk01-8be49c97 | 35efe2b84eab | 2026-12-01T09:53Z |
+| T1138 | desk02 | gusta-session-start-desk02-510db7fd | 00fb1fb61 | 2026-12-01T12:18Z |
 
 ## log
+- 261201 T1138 done
 - 261201 T1140 integrated
 - 261201 T1136 complete. Five Chromium shards passed on f17aa5b35, all seven restored browser journeys passed, and production returned the matching 0.8.36 assets.
 - 261201 T1132–T1135 complete. Verified 0.8.36 on main and the public Netlify site, including a repeat Ballon d’Or winner at two clubs and persistence on reload. See spec/reports/261201-tr01.md.
@@ -349,4 +351,3 @@
 - 261201 T1135 host evidence on T1132+T1133: across matched 20-season a/b worlds one observed permanent club fell from 28/37 winners to 15/38. Check both tails. In tr01-a Joel Oliveira stayed at Faro for his 2005 win but went through 13 employers by end-2015. Most of his later moves were final-season, listed-down or from free agency. Mario Gaspar moved on four pull bids 1996-98 before a long spell and the 2001 award. Scratch trail-a.json and trail-c.json record dated moves and reasons. Distinguish repeated late-career listings from prime movement when evaluating bounded tuning.
 - 261201 T1133 done
 - 261201 Independent Claude review approved the complete T1132 change through 81acd4721, after the Codex review findings on b3e9b9493 were repaired.
-- 261201 T1132 review repair: keep a protected adult from consuming the surplus listing and treat any numeric zero fee as free. 37 market units, typecheck, lint and validate:i18n passed.
