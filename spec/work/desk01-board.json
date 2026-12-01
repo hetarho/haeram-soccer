@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-01T09:44:20.896Z",
-  "sourceCommit": "d62e9fefe1bdf9fdc04d354d187a83210a3c8cb9",
+  "snapshotAt": "2026-12-01T09:47:20.015Z",
+  "sourceCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
   "group": {
     "id": "desk01-board",
     "branch": "gusta-session-self-improve-desk01-8be49c97",
@@ -40,11 +40,11 @@
     "push": "gusta-session-self-improve-desk01-8be49c97",
     "review": "all",
     "pushed": {
-      "commit": "02a619a5c86d3385f1cb68bb9a574ac56887a115",
+      "commit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
       "branch": "gusta-session-self-improve-desk01-8be49c97",
       "requestedTarget": "gusta-session-self-improve-desk01-8be49c97",
       "remote": "origin",
-      "at": "2026-12-01T09:20:42.628Z"
+      "at": "2026-12-01T09:44:27.499Z"
     },
     "taskScope": [
       "T1137",
@@ -102,12 +102,12 @@
   },
   "summary": {
     "total": 8,
-    "completed": 2,
-    "remaining": 6,
-    "running": 1,
-    "review": 1,
+    "completed": 3,
+    "remaining": 5,
+    "running": 4,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 4
+    "unassigned": 1
   },
   "tasks": [
     {
@@ -117,7 +117,7 @@
         "T1137"
       ],
       "lane": "board-strategies",
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1139",
@@ -126,7 +126,7 @@
         "T1138"
       ],
       "lane": "board-strategies",
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1140",
@@ -135,18 +135,12 @@
       "status": "doing"
     },
     {
-      "id": "T1141",
-      "title": "Keep assignment choices in the delegation dialog",
-      "dep": [],
-      "status": "ready"
-    },
-    {
       "id": "T1142",
       "title": "Lead finance with current exposure and readable policy",
       "dep": [
         "T1137"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1144",
@@ -178,6 +172,8 @@
       "submittedBase": "d62e9fefe1bdf9fdc04d354d187a83210a3c8cb9",
       "submissionId": "1aa00703-32d6-4c4e-9e4d-e4eb92682d0c",
       "submittedAt": "2026-12-01T09:40:08.187Z",
+      "integratedCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+      "integratedAt": "2026-12-01T09:44:24.877Z",
       "risk": null,
       "dispatch": {
         "id": "dfaedf18-0c72-457b-b502-10c94f714aec",
@@ -278,6 +274,13 @@
           "command": "/tmp/desk01-task-verify",
           "startedAt": "2026-12-01T09:40:05.745Z",
           "finishedAt": "2026-12-01T09:40:07.971Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check HEAD^ HEAD",
+          "startedAt": "2026-12-01T09:44:24.205Z",
+          "finishedAt": "2026-12-01T09:44:24.333Z"
         }
       ]
     },
@@ -383,7 +386,7 @@
         "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-3",
         "codex-desk01-play"
       ],
-      "status": "ready",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-01T08:12:01.981Z",
       "startCommit": "46d6b6936d6d674ef5418ec5605d3ea4fad8243e",
@@ -404,6 +407,30 @@
         "finishedAt": "2026-12-01T08:27:46.565Z",
         "error": "adapter exited 1: codex 실행 실패 (interrupted)",
         "summary": null
+      },
+      "review": {
+        "id": "13c66526-59f6-4338-b802-5f89aa8fda3a",
+        "owner": "claude-desk01-t1141",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1141 at a427fb93e fixes the earlier P2. In OwnerOfficeView.tsx:279-297, every row shows its assignee buttons for opening AssigneeProfile, whether the row is direct or delegated. Direct rows also show 구단주 as the decider. The new unit test checks that a recruitment row set to 전체 직접 still shows the 단장 and 감독 buttons. Both earlier P3s are also done. The vacant-post label now comes only from the helper's `name` through `localizeValue`. The 390 journey 'office authority confirmation and pending handover' is back in the new layout and adds a check that the director profile returns focus after Escape. The rest of the diff against the base meets both acceptance lines and WEB-27. The dialog no longer has the request editor or the paragraph-length notes. Each row keeps the seven choices, the two observation choices, the bulk switches, the pending-handover confirmation and the existing locks, plus quiet links to its investment area and workbench. The background, away-limit and result-notice preferences moved into the shared AppMenu under 게임 설정. They appear only in automatic mode, use the same controller.setBackground commands and the modeSwitchBlocked lock, and check world/mode/lock again when a value is written. App.tsx passes the controller only while a game is in progress. The new message settings.background.suspension and the canonical shell.gameSettings are in source-messages, and all 12 locale packs are updated. The old 'News' and '소식' values for shell.gameSettings were fixed to 'Game settings' and '게임 설정'. I did not rerun the tests because this worktree has no node_modules. The worker reports passing typecheck, lint, format:check and validate:i18n, the affected unit tests, and the restored 390×844 Chromium journey. The host-owned agent AC (T1141-delegation-and-game-settings) and the shared verify:batch and CI runs are left to the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1141 apps/web/src/app/office/DelegationRequest.tsx (now unmounted)",
+            "message": "Removing the request editor from the dialog is intended (T1138 says 'T1141 owns removing the old app-level mount'). But after T1141 the `delegation-request` command has no place in the UI until T1137/T1138 mount the shared editor on the strategy board. The component file is still there and has no callers, as T1138 asks. The coordinator should land T1141 in the same candidate as T1137/T1138, or after them, so a main push does not ship a build where players cannot set a spending request."
+          },
+          {
+            "priority": "P3",
+            "where": "T1141 spec/tasks/T1141.delegation-only.md agent-acceptance",
+            "message": "The updated host observation now includes '전략판의 역할 구분'. The strategy board belongs to T1137, so this check can only be done on a combined candidate. State that dependency when the coordinator pins the candidate, so the AC is not recorded as observed on a T1141-only tree."
+          }
+        ],
+        "commit": "a427fb93ec941f7f6ee0e7649b506935283ea703",
+        "baseCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+        "submissionId": "971c9d41-c584-45c8-aac1-fd243cb72ea7",
+        "createdAt": "2026-12-01T09:44:49.166Z",
+        "finishedAt": "2026-12-01T09:45:49.093Z"
       },
       "reviewHistory": [
         {
@@ -578,6 +605,39 @@
           "finishedAt": "2026-12-01T09:20:39.808Z"
         }
       ]
+    },
+    {
+      "id": "e17d33f5-9387-4cb4-abfc-2a0000504a1c",
+      "group": "desk01-board",
+      "taskId": "T1138",
+      "tasks": [
+        "T1138",
+        "T1139"
+      ],
+      "lane": "board-strategies",
+      "owner": "codex-desk01-policy",
+      "contributors": [
+        "codex-desk01-policy"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-01T09:44:34.034Z",
+      "startCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de"
+    },
+    {
+      "id": "17ad4b58-e6ba-4c05-ae56-20d5df69b3b0",
+      "group": "desk01-board",
+      "taskId": "T1142",
+      "tasks": [
+        "T1142"
+      ],
+      "lane": null,
+      "owner": "codex-desk01-finance",
+      "contributors": [
+        "codex-desk01-finance"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-01T09:44:40.705Z",
+      "startCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de"
     }
   ],
   "history": [
@@ -2861,6 +2921,216 @@
       "group": "desk01-board",
       "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
       "taskId": "T1137",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 835,
+      "at": "2026-12-01T09:44:24.505Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check HEAD^ HEAD",
+            "startedAt": "2026-12-01T09:44:24.205Z",
+            "finishedAt": "2026-12-01T09:44:24.333Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 836,
+      "at": "2026-12-01T09:44:24.877Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+        "integratedAt": "2026-12-01T09:44:24.877Z"
+      }
+    },
+    {
+      "sequence": 837,
+      "at": "2026-12-01T09:44:27.523Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "pushed": {
+          "commit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+          "branch": "gusta-session-self-improve-desk01-8be49c97",
+          "requestedTarget": "gusta-session-self-improve-desk01-8be49c97",
+          "remote": "origin",
+          "at": "2026-12-01T09:44:27.499Z"
+        }
+      }
+    },
+    {
+      "sequence": 838,
+      "at": "2026-12-01T09:44:34.034Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "e17d33f5-9387-4cb4-abfc-2a0000504a1c",
+      "taskId": "T1138",
+      "tasks": [
+        "T1138",
+        "T1139"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e17d33f5-9387-4cb4-abfc-2a0000504a1c",
+        "group": "desk01-board",
+        "taskId": "T1138",
+        "tasks": [
+          "T1138",
+          "T1139"
+        ],
+        "lane": "board-strategies",
+        "owner": "codex-desk01-policy",
+        "contributors": [
+          "codex-desk01-policy"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-01T09:44:34.034Z",
+        "startCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de"
+      }
+    },
+    {
+      "sequence": 839,
+      "at": "2026-12-01T09:44:40.298Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "e17d33f5-9387-4cb4-abfc-2a0000504a1c",
+      "taskId": "T1138",
+      "tasks": [
+        "T1138",
+        "T1139"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 840,
+      "at": "2026-12-01T09:44:40.705Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "17ad4b58-e6ba-4c05-ae56-20d5df69b3b0",
+      "taskId": "T1142",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "17ad4b58-e6ba-4c05-ae56-20d5df69b3b0",
+        "group": "desk01-board",
+        "taskId": "T1142",
+        "tasks": [
+          "T1142"
+        ],
+        "lane": null,
+        "owner": "codex-desk01-finance",
+        "contributors": [
+          "codex-desk01-finance"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-01T09:44:40.705Z",
+        "startCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de"
+      }
+    },
+    {
+      "sequence": 841,
+      "at": "2026-12-01T09:44:48.179Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "17ad4b58-e6ba-4c05-ae56-20d5df69b3b0",
+      "taskId": "T1142",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 842,
+      "at": "2026-12-01T09:44:49.167Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "13c66526-59f6-4338-b802-5f89aa8fda3a",
+          "owner": "claude-desk01-t1141",
+          "status": "reviewing",
+          "commit": "a427fb93ec941f7f6ee0e7649b506935283ea703",
+          "baseCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+          "submissionId": "971c9d41-c584-45c8-aac1-fd243cb72ea7",
+          "createdAt": "2026-12-01T09:44:49.166Z"
+        }
+      }
+    },
+    {
+      "sequence": 843,
+      "at": "2026-12-01T09:45:49.094Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "13c66526-59f6-4338-b802-5f89aa8fda3a",
+          "owner": "claude-desk01-t1141",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1141 at a427fb93e fixes the earlier P2. In OwnerOfficeView.tsx:279-297, every row shows its assignee buttons for opening AssigneeProfile, whether the row is direct or delegated. Direct rows also show 구단주 as the decider. The new unit test checks that a recruitment row set to 전체 직접 still shows the 단장 and 감독 buttons. Both earlier P3s are also done. The vacant-post label now comes only from the helper's `name` through `localizeValue`. The 390 journey 'office authority confirmation and pending handover' is back in the new layout and adds a check that the director profile returns focus after Escape. The rest of the diff against the base meets both acceptance lines and WEB-27. The dialog no longer has the request editor or the paragraph-length notes. Each row keeps the seven choices, the two observation choices, the bulk switches, the pending-handover confirmation and the existing locks, plus quiet links to its investment area and workbench. The background, away-limit and result-notice preferences moved into the shared AppMenu under 게임 설정. They appear only in automatic mode, use the same controller.setBackground commands and the modeSwitchBlocked lock, and check world/mode/lock again when a value is written. App.tsx passes the controller only while a game is in progress. The new message settings.background.suspension and the canonical shell.gameSettings are in source-messages, and all 12 locale packs are updated. The old 'News' and '소식' values for shell.gameSettings were fixed to 'Game settings' and '게임 설정'. I did not rerun the tests because this worktree has no node_modules. The worker reports passing typecheck, lint, format:check and validate:i18n, the affected unit tests, and the restored 390×844 Chromium journey. The host-owned agent AC (T1141-delegation-and-game-settings) and the shared verify:batch and CI runs are left to the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1141 apps/web/src/app/office/DelegationRequest.tsx (now unmounted)",
+              "message": "Removing the request editor from the dialog is intended (T1138 says 'T1141 owns removing the old app-level mount'). But after T1141 the `delegation-request` command has no place in the UI until T1137/T1138 mount the shared editor on the strategy board. The component file is still there and has no callers, as T1138 asks. The coordinator should land T1141 in the same candidate as T1137/T1138, or after them, so a main push does not ship a build where players cannot set a spending request."
+            },
+            {
+              "priority": "P3",
+              "where": "T1141 spec/tasks/T1141.delegation-only.md agent-acceptance",
+              "message": "The updated host observation now includes '전략판의 역할 구분'. The strategy board belongs to T1137, so this check can only be done on a combined candidate. State that dependency when the coordinator pins the candidate, so the AC is not recorded as observed on a T1141-only tree."
+            }
+          ],
+          "commit": "a427fb93ec941f7f6ee0e7649b506935283ea703",
+          "baseCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+          "submissionId": "971c9d41-c584-45c8-aac1-fd243cb72ea7",
+          "createdAt": "2026-12-01T09:44:49.166Z",
+          "finishedAt": "2026-12-01T09:45:49.093Z"
+        }
+      }
+    },
+    {
+      "sequence": 844,
+      "at": "2026-12-01T09:47:14.064Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

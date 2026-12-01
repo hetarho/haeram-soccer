@@ -72,7 +72,6 @@
 | T1138 | Show spending intent and actual decision ownership | WEB ECON | T1137 | todo |
 | T1139 | Centralize the owner’s recurring financial policies | WEB OWNER | T1138 | todo |
 | T1140 | Read today’s strategy and upcoming fixture from home | WEB | - | todo |
-| T1141 | Keep assignment choices in the delegation dialog | WEB | - | todo |
 | T1142 | Lead finance with current exposure and readable policy | WEB ECON | T1137 | todo |
 | T1144 | Return keyboard focus to the approval queue opener | ARCH | - | todo |
 
@@ -89,7 +88,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
-| desk01-board | 3 | 8 | 2 | 6 | 1 | 1 | 0 | 2026-12-01T09:44:20.896Z | [history](work/desk01-board.json) |
+| desk01-board | 3 | 8 | 3 | 5 | 4 | 0 | 0 | 2026-12-01T09:47:20.015Z | [history](work/desk01-board.json) |
 
 ## next
 - inspect work board for remaining tasks

@@ -1,10 +1,9 @@
 import { captureRender } from '../../shared/lib/render.testkit';
-import { createElement } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'zustand/vanilla';
-import { careerWorld } from '../../../../../packages/engine/src/career.testkit';
-import { officeRead } from '../../runtime/officeRead';
+import type { World } from '../../../../../packages/contracts/src/types';
 import { defaultSettings } from '../../../../../packages/engine/src/responsibilities';
 import type { ClientState, GameClient } from '../../runtime/client';
 import type { ProgressionController } from '../../runtime/progression';
@@ -16,6 +15,21 @@ import { OfficeRow, OwnerOffice } from './OwnerOfficeView';
 import { PendingHandover } from '../../features/approvals';
 import { DESK_RESPONSIBILITIES } from '../../shared/routing/officeDesks';
 import { officeBulkChange, officeProposal, officeSettings } from '../../entities/office';
+import { AppMenu } from '../ui/AppMenu';
+vi.mock('../../presentation/react', async (original) => ({
+  ...(await original<typeof import('../../presentation/react')>()),
+  useLocale: () => ({ t: (id: string) => id }),
+  usePresentation: () => ({
+    themeRegistry: { entries: [] },
+    theme: { id: 'theme' },
+    localeRegistry: { entries: [] },
+    locale: { id: 'locale' },
+  }),
+  usePresentationSettings: () => ({ show: vi.fn() }),
+}));
+vi.mock('../../shared/ui/Dialog', () => ({
+  Dialog: ({ children }: { children: ReactNode }) => children,
+}));
 vi.mock('../../runtime/store', async (original) => ({
   ...(await original<typeof import('../../runtime/store')>()),
   useGameState: (selector: (state: ClientState) => unknown) => selector(gameStore.getState()),
@@ -31,11 +45,21 @@ vi.mock('../../entities/office/ui/FacilityArt', () => ({
   FacilityArt: ({ kind }: { kind: string }) => createElement('img', { 'data-facility-art': kind }),
 }));
 const controller = {
-  store: createStore(() => ({ background: { hidden: true, away: 'season', resultNotice: false } })),
+  store: createStore(() => ({ background: { hidden: false, away: 'month', resultNotice: true } })),
 } as unknown as ProgressionController;
 const render = () =>
   renderToStaticMarkup(createElement(OwnerOffice, { client: {} as GameClient, controller }));
-const baseWorld = careerWorld({ country: 'ENG', seed: 'office-settings' });
+const renderMenu = () =>
+  renderToStaticMarkup(
+    createElement(AppMenu, {
+      controller,
+      onClose: vi.fn(),
+      onNews: vi.fn(),
+      onGuide: vi.fn(),
+      onGlossary: vi.fn(),
+      saveTools: null,
+    }),
+  );
 beforeEach(() =>
   gameStore.setState(
     {
@@ -43,8 +67,11 @@ beforeEach(() =>
       busy: false,
       processing: false,
       view: {
-        world: { ...baseWorld, settings: defaultSettings() },
-        office: officeRead(baseWorld),
+        world: {
+          id: 'office-settings',
+          settings: defaultSettings(),
+          staff: [{ role: 'director', name: 'Ari Park' }],
+        } as World,
       } as View,
     },
     true,
@@ -52,24 +79,20 @@ beforeEach(() =>
 );
 afterEach(() => gameStore.setState(initialClientState, true));
 describe('owner office page', () => {
-  it('keeps every report/delegation/background edit disabled across automatic day calculations', () => {
+  it('keeps every report and delegation edit disabled across automatic day calculations', () => {
     for (const processing of [false, true, false]) {
       gameStore.setState({ clockRunning: true, processing });
       const markup = render();
       const buttons = [...markup.matchAll(/<button([^>]*aria-pressed[^>]*)>/g)];
       expect(buttons).toHaveLength(20);
       expect(buttons.every(([, attributes]) => attributes.includes('disabled=""'))).toBe(true);
-      expect(markup).toMatch(/<input[^>]*disabled=""/);
-      // Withhold the stale plan while keeping a localized reason in its place.
-      expect(markup).toContain('data-running="true"');
-      expect(markup).not.toContain('data-testid="delegation-request-staff"');
+      expect(markup).toContain('Ari Park');
     }
     gameStore.setState({ clockRunning: false, processing: true });
     expect(render()).toMatch(/<button[^>]*disabled=""/);
     gameStore.setState({ processing: false });
     const stopped = render();
     expect(stopped).toMatch(/aria-pressed="true"(?![^>]*disabled)/);
-    expect(stopped).toContain('data-testid="delegation-request-staff"');
   });
   it('renders applied authority pairs with no enclosing dialog or global apply footer', () => {
     const markup = render();
@@ -85,16 +108,26 @@ describe('owner office page', () => {
     expect(markup).toMatch(/aria-pressed="false"[^>]*>전체 직접/);
     expect(markup).toMatch(/aria-pressed="false"[^>]*>전체 자동/);
     expect(markup).not.toContain('role="dialog"');
-    // Delegation asks for a request only: no 재정 기조, wage caps or detailed rows here.
-    expect(markup).toContain('요청 보내기');
-    expect(markup).not.toContain('재정 기조');
-    expect(markup).not.toContain('연봉 한도');
-    expect(markup).not.toContain('role="radiogroup"');
-    // The result notice preference sits on its own, above the 자리를 비운 동안 section.
-    expect(markup).toMatch(/<input type="checkbox"[^>]*\/>경기 결과 알림/);
-    expect(markup.indexOf('경기 결과 알림')).toBeLessThan(markup.indexOf('자리를 비운 동안'));
+    expect(markup).toContain('구단주');
+    expect(markup).toContain('Ari Park');
+    expect(markup).toContain('스태프 채용·계약 관리 열기');
+    expect(markup).not.toContain('요청 보내기');
+    expect(markup).not.toContain('data-testid="delegation-request-');
+    expect(markup).not.toContain('자동 모드의 백그라운드 진행');
+    expect(markup).not.toContain('경기 결과 알림');
   });
-  it('allows manual with match eve off and hides only background controls', () => {
+  it('keeps the owner and both staff profile links on a direct recruitment row', () => {
+    const w = gameStore.getState().view!.world;
+    w.settings = officeSettings(w, officeBulkChange(w, 'direct')!);
+    const recruitment = renderToStaticMarkup(
+      createElement(OwnerOffice, { client: {} as GameClient, controller, scope: ['recruitment'] }),
+    );
+    expect(recruitment).toMatch(/aria-pressed="true"[^>]*>직접/);
+    expect(recruitment).toContain('구단주');
+    expect(recruitment).toMatch(/aria-haspopup="dialog">단장 <span>Ari Park<\/span><\/button>/);
+    expect(recruitment).toMatch(/aria-haspopup="dialog">감독 <span>공석<\/span><\/button>/);
+  });
+  it('allows manual with match eve off', () => {
     const settings = gameStore.getState().view!.world.settings!;
     settings.mode = 'manual';
     settings.observations.matchEve = false;
@@ -180,7 +213,7 @@ describe('owner office page', () => {
         onSelect: select,
       }),
     );
-    const choices = row.props.children[1].props.children[1].props.children;
+    const choices = row.props.children[1].props.children;
     expect(choices[1].props['data-ui']).toBe('secondary');
     expect(choices[0].props['data-ui']).toBeUndefined();
     choices[1].props.onClick();
@@ -200,7 +233,7 @@ describe('owner office page', () => {
           onSelect: vi.fn(),
         }),
       );
-      const buttons = row.props.children[1].props.children[1].props.children;
+      const buttons = row.props.children[1].props.children;
       expect(buttons[Number(!delegated)].props['data-ui']).toBeUndefined();
       expect(buttons[Number(delegated)].props['aria-pressed']).toBe(true);
     }
@@ -210,6 +243,34 @@ describe('owner office page', () => {
     w.settings!.responsibilities.recruitment = 'delegated';
     const markup = render();
     expect(markup).not.toMatch(/data-ui="secondary" aria-pressed="true"[^>]*>전체 (직접|자동)/);
+  });
+});
+
+describe('game menu progression preferences', () => {
+  it('shows the controller preferences and applies the management lock only in automatic mode', () => {
+    const enabled = renderMenu();
+    expect(enabled).toContain('게임 설정');
+    expect(enabled).toMatch(/<input[^>]*checked=""[^>]*\/>경기 결과 알림/);
+    expect(enabled).toMatch(/<input type="checkbox"\/>부재 중에도 업무 계속/);
+    expect(enabled).toMatch(/<button[^>]*role="combobox"[^>]*data-value="month"/);
+    expect(enabled).not.toContain('disabled=""');
+
+    for (const [clockRunning, processing] of [
+      [true, false],
+      [true, true],
+      [false, true],
+    ]) {
+      gameStore.setState({ clockRunning, processing });
+      const locked = renderMenu();
+      expect(locked.match(/<input[^>]*disabled=""/g)).toHaveLength(2);
+      expect(locked).toMatch(/<button[^>]*disabled=""[^>]*role="combobox"/);
+    }
+
+    gameStore.getState().view!.world.settings!.mode = 'manual';
+    const manual = renderMenu();
+    expect(manual).not.toContain('경기 결과 알림');
+    expect(manual).not.toContain('부재 중에도 업무 계속');
+    expect(manual).not.toContain('자리 비운 동안 진행 한도');
   });
 });
 

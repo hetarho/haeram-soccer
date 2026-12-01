@@ -10,6 +10,7 @@ import { chooseOption, selectOptions } from './select';
 import { advanceDays } from '../../packages/engine/src/index';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
 import { importResponsibilityCareer, pendingAcquisitionCareer } from './responsibility-fixtures';
+import { openSaveMenu } from './save-menu';
 import { expect, test, type Page } from '@playwright/test';
 import {
   chooseLevel,
@@ -225,13 +226,15 @@ test('a hidden tab plays on like an idle game, names the date in its title, and 
 
   // The owner may choose the old behaviour: hiding pauses ticks without ending the run.
   await page.getByRole('button', { name: '자동 진행 정지', exact: true }).click();
-  const settings = await openOffice(page);
-  const background = settings.getByRole('region', { name: '자동 모드의 백그라운드 진행' });
+  const settings = await openSaveMenu(page);
+  const background = settings
+    .getByRole('region', { name: '게임 설정', exact: true })
+    .getByRole('group', { name: '자동 모드의 백그라운드 진행', exact: true });
   await expect(
     background.getByRole('combobox', { name: '자리 비운 동안 진행 한도' }),
   ).toHaveAttribute('data-value', 'season');
   await background.getByLabel('부재 중에도 업무 계속').uncheck();
-  await leaveOffice(page);
+  await settings.getByRole('button', { name: '창 닫기', exact: true }).click();
   await page.getByRole('button', { name: '자동 진행 시작', exact: true }).click();
   await setHidden(true);
   // A day already being played when the tab hid still lands; after it the clock stays still.
@@ -646,6 +649,12 @@ for (const width of [390]) {
     await importResponsibilityCareer(page, w);
     const office = await openOffice(page);
     await expect(page.getByRole('dialog', { name: '위임 설정', exact: true })).toBeVisible();
+    const recruitment = office.getByRole('article', { name: '선수 영입', exact: true });
+    const director = recruitment.getByRole('button', { name: /^단장 / });
+    await director.click();
+    await expect(page.getByRole('dialog', { name: '현재 단장', exact: true })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(director).toBeFocused();
     const choice = office.getByRole('group', { name: '선수 영입', exact: true });
     await choice.getByRole('button', { name: '자동', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: '자동으로 처리하겠습니다.', exact: true });

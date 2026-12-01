@@ -3728,6 +3728,8 @@ export const sourceMessages = {
   'copy.OwnerOfficeView.7578f9d7cc': '{p0}부재 중에도 업무 계속',
   'copy.OwnerOfficeView.996d14a015': '부재 중 업무 진행 한도',
   'copy.OwnerOfficeView.8d7d7184d2': '자리 비운 동안 진행 한도',
+  'settings.background.suspension':
+    '휴대전화나 절전 모드에서는 브라우저가 백그라운드 탭을 멈출 수 있어요. 돌아오면 설정한 한도까지 자리를 비운 동안의 일정이 진행돼요.',
   'copy.OwnerOfficeView.1c0244d4e4': '자동으로 맡기기',
   'copy.OwnerOfficeView.4c91111c2d': '담당 스태프에게 판단과 실행을 맡깁니다.',
   'copy.OwnerOfficeView.75dfb5ad23': '보고를 받고 필요한 사안은 제가 승인하겠습니다.',
@@ -4543,6 +4545,7 @@ export const sourceMessages = {
   'copy.SeasonStepper.0caa3d74a6': '이전 {p0}',
   'copy.SeasonStepper.af5ed0b7a4': '다음 {p0}',
   'copy.Select.33ae896788': '선택하세요',
+  'shell.gameSettings': '게임 설정',
   'shell.owner': '구단주',
   'copy.StartFlow.1f014f03f3': '특성',
   'copy.StartFlow.0ba34ab95f': '시대',

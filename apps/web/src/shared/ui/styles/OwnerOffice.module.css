@@ -1,49 +1,30 @@
 .office {
   min-width: 0;
 }
-.guidance,
 .responsibility {
-  padding: 16px;
+  padding: 10px 12px;
   min-width: 0;
-}
-.guidance h3 {
-  margin: 0;
-  font-size: 16px;
-}
-.guidance > p {
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.7;
 }
 .rows {
   display: grid;
-  gap: 14px;
+  gap: 8px;
 }
 .responsibility .responsibilityRow {
-  padding-top: 0;
-  padding-bottom: 14px;
-}
-.guidelines {
-  display: grid;
-  gap: 12px;
-  border-top: 1px solid var(--line);
-}
-.cardNote {
-  margin: 14px 0 0;
-  color: var(--text-muted);
-  font-size: 12px;
-  line-height: 1.7;
+  padding: 0;
 }
 .cardActions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
+  column-gap: 12px;
 }
-@media (max-width: 600px) {
-  .cardActions > button {
-    flex: 1 1 100%;
-  }
+.cardActions > button,
+.assignee > button {
+  min-height: 44px;
+  padding-inline: 0;
+  font-size: 12px;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .hero {
   display: block;
@@ -53,9 +34,6 @@
 }
 .section {
   padding: 20px 0;
-}
-.section + .section {
-  border-top: 1px solid var(--popover-edge);
 }
 .sectionHead {
   display: flex;
@@ -68,7 +46,6 @@
   margin: 0;
   font-size: 16px;
 }
-.section p,
 .row small,
 .sectionHead small {
   font-size: 12px;
@@ -76,14 +53,7 @@
   color: var(--text-muted);
   line-height: 1.7;
 }
-.section p {
-  margin: 12px 0 0;
-}
 .row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
   min-width: 0;
   padding: 12px 0;
 }
@@ -92,11 +62,13 @@
 }
 .responsibilityRow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) min(200px, 48%);
+  align-items: center;
+  gap: 8px 12px;
 }
-.row > span {
-  flex: 1;
+.rowLabel {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .row b {
   display: block;
@@ -107,49 +79,27 @@
   display: block;
   margin-top: 4px;
 }
-.rowControls {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
-  min-width: 0;
-  flex-shrink: 0;
-}
 .assignee {
   display: flex;
-  flex: none;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  color: var(--text);
+  column-gap: 10px;
+  color: var(--text-muted);
   font-size: 12px;
-}
-.assignee button {
-  padding-inline: 0;
-  font-size: inherit;
-  white-space: nowrap;
 }
 .choices {
   composes: choices from './ChoiceGroup.module.css';
-  flex: none;
+}
+.responsibilityRow .choices > button {
+  flex-basis: 0;
+  min-width: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .bulkActions {
   composes: choices from './ChoiceGroup.module.css';
   flex-wrap: wrap;
   margin-bottom: 20px;
-}
-.check {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 48px;
-  margin-top: 16px;
-  font-size: 13px;
-}
-.check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
 }
 .confirmation > p {
   color: var(--text-muted);
@@ -191,44 +141,6 @@
     margin-bottom: 8px;
   }
 }
-@media (max-width: 600px) {
-  .guidance,
-  .responsibility {
-    padding: 12px;
-  }
-  .row {
-    flex-wrap: wrap;
-    gap: var(--control-gap);
-  }
-  .row > span,
-  .row > b {
-    flex-basis: 100%;
-  }
-  .rowControls {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .assignee {
-    margin-left: auto;
-    justify-content: flex-end;
-  }
-  .choices {
-    margin-left: auto;
-  }
-  .responsibilityRow {
-    gap: 8px;
-  }
-  .responsibilityRow > span {
-    flex-basis: 0;
-  }
-  .responsibilityRow .rowControls {
-    width: auto;
-    max-width: none;
-    justify-content: flex-end;
-    gap: 8px;
-  }
-}
-
 .actions {
   display: flex;
   justify-content: flex-end;
