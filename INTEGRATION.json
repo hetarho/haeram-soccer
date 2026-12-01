@@ -3713,10 +3713,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-tr01-fdde41e7",
-      "head": "89bd5cea845a8bd0eaa2499fb51be2efafa0c867",
+      "head": "bcf607eb1e4ec7ba3c05f46a8b208e807ac2ba3e",
       "land": "main",
       "status": "working",
-      "at": "2026-12-01T03:46:13.122Z",
+      "at": "2026-12-01T03:46:22.209Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "session-ended"
