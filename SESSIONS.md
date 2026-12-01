@@ -314,6 +314,7 @@
 - 261201 decided T1132 T1133: Independent Codex review of b3e9b9493 reproduced a protected non-loan surplus player consuming the only surplus listing before the resale guard. Apply protection before allocating the listing, retain required-sale and loan exceptions, and cover a lower-division alternate bidder. Read positive fees numerically (a supported saved "00" is free). Resolve both before integration. Evidence /tmp/gusta-tr01-qIwVnPYk/T1132-codex-review.log.
 - 261201 decided T1135: 추가 시장 보정 여부 → 현행 설정 유지 (alt: 개선 폭 상향 또는 영입 상한 축소). 후보에서 장기 재적과 전성기 이적이 함께 관측됐고 같은 창의 일반 재매각은 사라졌다. 연속 시즌 이동이 늘었으나 네 생성 표본과 인수 후 세 시즌만으로 적정 빈도를 정할 수 없다.
 - 261201 decided T1109 T1110 ARCH-23: run the century storage and first-play benchmarks now? → no, owner 261201: they wait until production has hundreds of players and deploys at most weekly; T1109 and T1110 closed unmeasured, benchmark report fix kept (alt: finish the ~6 h sequential run | run the three workloads in parallel)
+- 261201 decided T1135: 같은 네 세계에서 새 주전 영입 후보의 이적료와 3년 임금에 부여하는 기존 가치 점수를 0.50에서 0.75로 높인다. 8개 이상 구단을 거친 수상자가 15/77에서 6/73으로 줄고, 전성기에 이적한 구단에서 우승한 수상자가 16/77에서 23/73으로 늘었다. 5시즌 이상 장기 재적은 61/73, 복수 클럽 수상은 반복 수상자 12명 중 3명이다. 기존 WORLD-16 재정·선발 기준과 T1135 조정 범위 안의 수치다.
 
 ## unlanded
 | id | tag | branch | commit | at |
