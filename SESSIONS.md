@@ -309,6 +309,7 @@
 - 261201 decided T1130 T1131: Preserve every result and the live script. Use strict SIMD with scalar fallback and remove only post-match pass network material. Measure player-first independently.
 - 261201 suggest review/result-preserving-progression-261201: 관전하지 않은 경기에서 출전 시간이 겹치는 짝을 증명해 정산을 생략하는 후속안. 280경기 결과 일치, 1950년·2020년 정산 CPU 3.9%·4.4% 단축. 채택 전 SIMD 적용 후 실제 자동 진행과 교체·퇴장·연장·관전 동등성 검증이 필요하다.
 - 261201 decided WORLD-16 T1132: 이적 직후의 재매각 범위 → 유상 영입과 같은 창의 일반 NPC 유상 재매각을 막고 기존 의무 매각은 허용한다. 대안은 한 시즌 전체를 막는 것이나 같은 창에서 관측된 연쇄 매매만 제한하면 다음 창의 정당한 이동은 가능하다.
+- 261201 decided WORLD-16 T1133: 상위권 영입 수요를 읽는 기준 → 실제 선발 자리의 개선 폭을 보고 1부 영구 영입은 보통 선수 한 명의 예산 기준을 넘더라도 이적료와 급여를 감당하는 거래를 검토한다. 대안은 전체 구단의 제안 횟수를 늘리는 것이나 이번 측정에서 확인된 문제는 예산 내 보강 후보가 수요에서 빠지는 경우다.
 
 ## unlanded
 | id | tag | branch | commit | at |
