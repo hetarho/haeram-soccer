@@ -306,6 +306,7 @@
 - 261130 parked WEB-62 T1129: WEB-62 r237과 T1129를 담은 기획 커밋 bfca233b3를 보존했습니다. main의 공유 통합이 waiting-agent 상태라 plan-push가 보류됐습니다. br03의 통합이 끝나면 같은 커밋과 태스크 ID로 vibe plan-push를 다시 실행한 뒤 구현을 시작합니다.
 - 261201 parked ARCH-30 T1129: Gate d4cc0698-2cc3-40d4-9bee-df0a893871fc (owner sd01) is in phase conflict: vibe push for sd01 pulled ready si01 (d18589654) into the cohort, and si01 conflicts with main 02eaaf795 in packages/engine/src/signings.ts and spec/STATE.md (not with sd01's change). sd01 then landed by fast-forward (f1720d1d5, T1129, 0.8.32). Abandoning the gate was refused by this host's auto-permission classifier, so it needs the owner: run `vibe integration abandon --token d4cc0698-2cc3-40d4-9bee-df0a893871fc`, then `vibe integration withdraw --participant d6b3f0a2b29942087979e757`; si01 must merge main before its own finish.
 - 261201 decided T1130 T1131: Preserve every result and the live script. Use strict SIMD with scalar fallback and remove only post-match pass network material. Measure player-first independently.
+- 261201 suggest review/result-preserving-progression-261201: 관전하지 않은 경기에서 출전 시간이 겹치는 짝을 증명해 정산을 생략하는 후속안. 280경기 결과 일치, 1950년·2020년 정산 CPU 3.9%·4.4% 단축. 채택 전 SIMD 적용 후 실제 자동 진행과 교체·퇴장·연장·관전 동등성 검증이 필요하다.
 
 ## unlanded
 | id | tag | branch | commit | at |
