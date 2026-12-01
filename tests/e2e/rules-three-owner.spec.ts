@@ -34,7 +34,7 @@ test('rules three retains a joint career and promise through handover and portab
   await importResponsibilityCareer(page, w);
   // The direction reads as saved: 구단 예산's revenue model in force (→ECON-25, WEB-14).
   await operations(page);
-  await expect(page.locator('[data-control="build:revenue"]')).toContainText('현재 · 표준');
+  await expect(page.locator('[data-strategy-fact="build:revenue"] dd')).toHaveText('표준');
   await leaveOffice(page);
   const office = await openOffice(page);
   await office

@@ -412,7 +412,7 @@ export const INFLUENCE_GROUPS: InfluenceGroup[] = [
           ),
           direct(
             sourceMessage('copy.influences.26e6d97008'),
-            sourceMessage('copy.influences.9e4e7498c5'),
+            sourceMessage('office.strategy.feeInfluence'),
           ),
         ],
         [
@@ -1019,7 +1019,7 @@ export const INFLUENCE_GROUPS: InfluenceGroup[] = [
             sourceMessage('copy.influences.4c077a24d3'),
           ),
           direct(
-            sourceMessage('copy.influences.7762acf4c2'),
+            sourceMessage('office.strategy.debutInfluence'),
             sourceMessage('copy.influences.29e6efd9fa'),
           ),
         ],

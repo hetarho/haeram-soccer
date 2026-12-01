@@ -677,11 +677,11 @@ test('unseen routed locale and theme change actual resources while game facts, t
   const date = await page.getByTestId('calendar').innerText();
   const sent = await commands(page);
   const marketing = (await openArea(page, '팬 · 마케팅')).locator(
-    '[data-control="policy:globalMarketing"]',
+    '[data-strategy-fact="policy:globalMarketing"] dd',
   );
-  await expect(marketing).toContainText('현재 적용');
+  await expect(marketing).toHaveText('입소문');
   const address = page.url();
-  // The area and its Korean dials remain across a settings detour (→WEB-39).
+  // The area and its applied values remain across a settings detour (→WEB-39).
   await leaveOffice(page);
   await openSettings(page, 'locale');
   await chooseOption(page.getByTestId('presentation-locale'), fixture.locale.id);
@@ -695,7 +695,7 @@ test('unseen routed locale and theme change actual resources while game facts, t
   await expect(page.getByTestId('hud-cash')).toContainText('Budget de test');
   await openArea(page, '팬 · 마케팅');
   expect(page.url()).toBe(address);
-  await expect(marketing).toContainText('현재 적용');
+  await expect(marketing).toHaveText('입소문');
   expect(await commands(page)).toBe(sent);
   expect(await savedFacts(page)).toBe(raw);
   await leaveOffice(page);

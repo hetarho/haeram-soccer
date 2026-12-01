@@ -512,22 +512,75 @@
   }
 }
 
-/* A control the office sent the owner to marks itself once (→WEB-116). */
-.details [data-control-focus] {
-  animation: control-focus 1.6s ease-out 1;
+.strategyBoard,
+.strategyGroups {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
 }
-@keyframes control-focus {
-  0%,
-  40% {
-    box-shadow: 0 0 0 3px var(--focus);
-  }
-  100% {
-    box-shadow: 0 0 0 3px transparent;
-  }
+.strategyGroups {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
 }
-@media (prefers-reduced-motion: reduce) {
-  .details [data-control-focus] {
-    animation: none;
+.strategyGroup {
+  min-width: 0;
+  border-block-start: 1px solid var(--line);
+}
+.strategyGroup > h3,
+.strategyBoard .title > h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.strategyGroup > h3 > button {
+  min-height: 44px;
+}
+.strategyGroup[data-selected] {
+  grid-column: 1 / -1;
+}
+.strategyGroup > .details {
+  margin-block: 12px;
+}
+.strategyFacts {
+  display: grid;
+  gap: 4px 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.strategyFacts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+.strategyFacts dt,
+.strategyFacts small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.strategyFacts dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.strategyFacts button,
+.staff button {
+  min-height: 44px;
+  max-width: 100%;
+  text-align: start;
+  white-space: normal;
+}
+.strategyBoard [data-control]:focus,
+.details [id^='investment-facility-']:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+  .strategyGroups {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

@@ -288,7 +288,7 @@ for (const theme of themeRegistry.entries) {
     const entrance = officeEntrance(page);
     await expectTarget(entrance);
     await entrance.click();
-    // The office opens on its effects in force under its menu, with no room scene (→WEB-39/116);
+    // The office opens on the strategy board under its menu, with no room scene (→WEB-39/116);
     // the menu's 결재함 holds the same queue.
     await expect(officePage(page).getByTestId('office-effects')).toBeVisible();
     await expect(officeMenu(page)).toHaveCount(1);

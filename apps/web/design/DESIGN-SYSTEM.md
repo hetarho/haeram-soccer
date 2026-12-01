@@ -239,6 +239,13 @@ reference; apply the same order to other person, offer and facility details.
    tone marks only what blocks an action. The dialog's close icon is its only close control.
 7. **Money in weeks or months.** Runway reads through `runwayText`, never in rounds.
 
+### Applied values and focused editing
+
+The club strategy board displays each group's current choices and decision authority beside
+its disclosure button. One group exposes its editors at a time. Area reports can link directly
+to a named setting, whose focused editor uses the existing themed control. Keep the compact
+applied values readable while the clock suspends the previews.
+
 ### Neutral material planes
 
 Separate neutral content with three reusable material levels before adding outlines:

@@ -28,6 +28,9 @@ import {
   HOME_AREA_ORIGIN,
   openInvestment,
   openControl,
+  openStrategyBoard,
+  routeOf,
+  strategySelection,
   useControlRequest,
 } from './state';
 import { useTaskMemory } from './taskMemory';
@@ -268,7 +271,7 @@ describe("a home area card's way back (→WEB-10/11)", () => {
     browser();
     const openers = [
       () => openInvestment(),
-      () => openControl('youth', 'academy'),
+      () => openControl('youth', 'investment-facility-academy'),
       () => openFacility('academy'),
     ];
     for (const open of openers) {
@@ -289,7 +292,7 @@ describe("a home area card's way back (→WEB-10/11)", () => {
 });
 
 describe('primary office entry', () => {
-  it('opens the investment directory and leaves an earlier detour behind', () => {
+  it('opens the strategy board and leaves an earlier detour behind', () => {
     browser();
     openTraining('training');
     beginTaskDetour('business');
@@ -300,4 +303,33 @@ describe('primary office entry', () => {
     expect(useNavigation.getState().page).toBe('operations');
     expect(useTaskMemory.getState().returning).toBeUndefined();
   });
+});
+
+it('links an area fact to a reloadable strategy editor and remembers the originating area', () => {
+  const entries = browser();
+  const at = () => location.pathname + location.search;
+  openInvestment('youth', 'home');
+  const detail = '/club-operations?view=investment&area=youth';
+  openStrategyBoard('youth', 'direction:debut');
+  const editor = '/club-operations?view=investment&strategy=youth&control=direction%3Adebut';
+  expect(at()).toBe(editor);
+  expect(entries).toEqual([detail, editor]);
+  expect(routeOf(location.pathname, location.search)).toMatchObject({
+    page: 'operations',
+    view: 'investment',
+  });
+  expect(strategySelection(location.search)).toEqual({
+    group: 'youth',
+    control: 'direction:debut',
+  });
+  expect(strategySelection('?strategy=owner&control=dividend')).toEqual({
+    group: 'owner',
+    control: 'dividend',
+  });
+  expect(strategySelection('?strategy=unknown&control=ticket').group).toBeUndefined();
+  returnToTask();
+  expect(at()).toBe(detail);
+  expect(useTaskMemory.getState().values[HOME_AREA_ORIGIN]).toBe('youth');
+  openStrategyBoard();
+  expect(at()).toBe('/club-operations?view=investment');
 });

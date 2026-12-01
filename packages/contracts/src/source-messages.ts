@@ -7133,6 +7133,12 @@ export const sourceMessages = {
   'office.value.percentPoint': '{value}%p',
   'office.effects.lead':
     '지금 적용 중인 효과예요. 수치를 누르면 그 값을 만드는 요소가 나오고, 요소를 누르면 조절하는 곳으로 이동해요.',
+  'office.strategy.title': '구단 전략판',
+  'office.strategy.effects': '적용 중인 효과',
+  'office.strategy.open': '전략판에서 {setting} 열기',
+  'office.strategy.debutInfluence': '전략판의 데뷔 시점',
+  'office.strategy.feeInfluence':
+    '전략판의 스카우팅 방식과 매각 기조가 작용합니다. 영입 기조 자체는 이적료를 할증하거나 할인하지 않습니다.',
   'office.effects.loading': '효과를 불러오는 중…',
   'office.effects.factors': '이 값을 만드는 요소',
   'office.area.note':

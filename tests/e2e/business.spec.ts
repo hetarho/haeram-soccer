@@ -255,8 +255,8 @@ test('builds 지역 기반 over real rounds from the 지역 investment taken ove
   // (→WEB-14), and the office reads the 지역 기반 it builds, none at the takeover (→ECON-34, WEB-116).
   await found(page, 'local-base-ui', 'local-pride');
   const community = await openArea(page, '팬 · 마케팅');
-  await expect(community.locator('[data-control="policy:localInvest"]')).toContainText(
-    '현재 적용 · 지역 상권 투자',
+  await expect(community.locator('[data-strategy-fact="policy:localInvest"]')).toContainText(
+    '지역 상권 투자',
   );
   const local = (await openOfficePage(page)).locator('[data-effect="localBase"]');
   await expect(local).toContainText('현재 0');
@@ -278,15 +278,13 @@ test('builds 지역 기반 over real rounds from the 지역 investment taken ove
 
 test('reads the ticket price taken over with before any matchday gate', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  // 상업 제국 sets the ticket at 비싸게 (→ECON-17), which 경기장 marks among its presets (→WEB-14).
+  // 상업 제국 sets the ticket at 비싸게 (→ECON-17), which 경기장 reads as applied (→WEB-14).
   // The matchday gate's arithmetic is the settlement unit's; its visible flow is the host's (→ECON-9).
   await found(page, 'ticket-draft-ui', 'commercial');
   const before = await exportWorld(page);
   expect(before.ticket).toBe(0.08);
   const stadium = await openArea(page, '경기장');
-  await expect(stadium.getByRole('region', { name: '티켓 가격', exact: true })).toContainText(
-    '현재 · 비싸게',
-  );
+  await expect(stadium.locator('[data-strategy-fact="ticket"] dd')).toHaveText('비싸게');
 });
 
 test.describe('negative operating balance', () => {

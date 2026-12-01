@@ -27,8 +27,8 @@ export interface DirectionArea {
 /**
  * The club's direction by the decisions it steers (→ECON-25): each area's card says how the club
  * goes about it, its dials how much it puts in and its direction rows how the delegated staff
- * choose. Editing now lives in office detail pages or approval settings. The training focus is
- * no row: the coaches set it (→CLUB-13).
+ * choose. The strategy board is the editing home. The coaches set the separate training focus
+ * (→CLUB-13).
  */
 export const DIRECTION_AREAS: readonly DirectionArea[] = [
   { key: 'squad', label: sourceMessage('copy.areas.f33435e513'), card: 'culture', rows: [] },

@@ -46,29 +46,39 @@ describe('the office ledger read (→WEB-116)', () => {
 
   it('sends each factor to the control that sets it, and reads facts in place', () => {
     expect(effectDestination({ kind: 'policy', key: 'support' })).toEqual({
-      kind: 'investment',
+      kind: 'strategy',
       area: 'firstTeam',
       control: 'policy:support',
     });
     expect(effectDestination({ kind: 'policy', key: 'recruitment' })).toEqual({
-      kind: 'investment',
+      kind: 'strategy',
       area: 'scouting',
       control: 'policy:recruitment',
     });
     expect(effectDestination({ kind: 'build', slot: 'culture' })).toEqual({
-      kind: 'investment',
+      kind: 'strategy',
       area: 'firstTeam',
       control: 'build:culture',
     });
     expect(effectDestination({ kind: 'build', slot: 'market' })).toEqual({
-      kind: 'investment',
+      kind: 'strategy',
       area: 'firstTeam',
       control: 'build:market',
     });
     expect(effectDestination({ kind: 'direction', key: 'debut' })).toEqual({
-      kind: 'investment',
+      kind: 'strategy',
       area: 'youth',
       control: 'direction:debut',
+    });
+    expect(effectDestination({ kind: 'ticket' })).toEqual({
+      kind: 'strategy',
+      area: 'stadium',
+      control: 'ticket',
+    });
+    expect(effectDestination({ kind: 'base', which: 'global' })).toEqual({
+      kind: 'strategy',
+      area: 'community',
+      control: 'policy:globalMarketing',
     });
     expect(effectDestination({ kind: 'facility', part: 'training' })).toEqual({
       kind: 'investment',
