@@ -3912,7 +3912,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 867740
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "b4ecc26b2e5d8db7f7cf947a6dcee2d79c9c7211",
     "cohort": [
@@ -4226,10 +4226,15 @@
           "At 360×740, continue to full time and compare the goal cues and final score with the match record."
         ],
         "expected": "The scoreboard follows the side on the ball in its kit colour and the carrier is marked. The GOAL cue holds the minute, emphasizes 1–0, and remains inside the pitch. Reduced motion retains the hold and uses static emphasis. The replay action is reachable below the tactics and all controls fit. At 360×740 both sides have possession, five goal cues appear, and the match ends 3–2.",
-        "observed": "Browser observation pending. The Node fixture finder confirmed an early home goal and five staged goals.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+        "observed": "Live Chromium passed at widths 360, 390 and 1280. At 360 the first home goal was shown at 4 minutes, both sides held possession, and the five goal cues and 3–2 result agreed with the reference. The reduced-motion phone and pixel desktop passed their control layout, cue and timing checks.",
+        "evidence": [
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/browser-results.json",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/mobile-match-presentation--a1cef-p-in-the-normal-view-at-360-chromium/trace.zip",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/mobile-match-presentation--5eca1-p-in-the-normal-view-at-390-chromium/trace.zip",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/mobile-match-presentation--370b3--in-the-normal-view-at-1280-chromium/trace.zip"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [
           "pre-land:tests/e2e/mobile-match-presentation.spec.ts::goal cue and ball ownership in the normal view at 360",
           "pre-land:tests/e2e/mobile-match-presentation.spec.ts::goal cue and ball ownership in the normal view at 390",
@@ -4238,7 +4243,7 @@
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5",
         "duplicationReason": ""
       },
       {
@@ -4251,17 +4256,20 @@
           "Open the same match in the records room and select the second goal from the replay picker. Compare game date, score, and saved state across the corresponding clip and seek transitions."
         ],
         "expected": "The first available choice is the seen goal, with its retained order, minute, scorer, and 1–0 score. The clip opens at 1×, shows the actual build-up and cue, and restores the exact original instant, speed, and running or paused state. The last goal replays after completion without another completion. Clip transitions preserve the save and calendar. The record-only replay offers the retained moments, marks footage unavailable, and seeks paused to 41′.",
-        "observed": "Browser observation pending. The Node fixture finder confirmed complete footage and build-up for all five goals and a paused seek between the first two.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+        "observed": "Chromium replayed the seen opening goal, returned to the viewing instant in its original playing or paused state, then replayed the final goal of the completed record. The record-only picker and seek, retained score, calendar and save checks passed.",
+        "evidence": [
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/browser-results.json",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/goal-replay-a-seen-goal-re-cde0e-rns-to-the-original-viewing-chromium/trace.zip"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [
           "pre-land:tests/e2e/goal-replay.spec.ts::a seen goal replays its build-up and returns to the original viewing"
         ],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5",
         "duplicationReason": ""
       },
       {
@@ -4273,17 +4281,20 @@
           "Seek back to sample 18, close details, and resume through the 20′ goal."
         ],
         "expected": "The first traversal shows the named scorer and 0–1. The cue remains visible while paused and clears when resumed. The end seek shows 2–3 without celebrating skipped goals. From sample 18 playback crosses the second goal, shows 0–2, and emphasizes the away tally.",
-        "observed": "Browser observation pending. The Node checks confirmed goals at 2′, 20′, 27′, 58′ and 89′, with pre-goal seek samples 0 and 18 and the final score at sample 88.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+        "observed": "Chromium showed the opening away goal, held the pause through the goal cue, skipped later goals on a seek, and showed the second away goal after playing from sample 18.",
+        "evidence": [
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/browser-results.json",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/match-core-an-archived-rep-d247e-nd-skips-what-a-seek-passes-chromium/trace.zip"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [
           "pre-land:tests/e2e/match-core.spec.ts::an archived replay holds each goal it crosses, keeps a pause and skips what a seek passes"
         ],
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5",
         "duplicationReason": ""
       },
       {
@@ -4295,10 +4306,14 @@
           "At 390×844, seek a few match seconds before the ball goes dead at 35:10 and resume at 1×. Observe the movement, still beat, and kick."
         ],
         "expected": "Both viewports show the settled corner without horizontal overflow and each figure opens the correct inspector with its staged action. Three attackers stay back, one defender stays up, and all four eligible box runners are marked goal-side. On the phone, about 21.1 match seconds of preparation appear as continuous movement through a roughly 1.5-second rush and a one-second still beat before the kick.",
-        "observed": "Browser observation pending. The Node reference confirmed sample 2126, all five inspector targets, the two sides’ positions, and the rush and still-beat timings.",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+        "observed": "Chromium at 390 and 1280 displayed the 36-minute corner, all five inspectors and the expected marking. The phone crossed the compressed preparation, still beat and kick. The staged reference counted three back, one outlet and four marked box runners.",
+        "evidence": [
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/browser-results.json",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/set-piece-defence-shows-both-sides-through-a-corner-on-phone-chromium/trace.zip",
+          "/home/deep/haeram/haeram-soccor/.git/gusta/v1/evidence/tc01/f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5/playwright/set-piece-defence-shows-bo-c40c4-through-a-corner-on-desktop-chromium/trace.zip"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [
           "pre-land:tests/e2e/set-piece-defence.spec.ts::shows both sides through a corner on phone",
           "pre-land:tests/e2e/set-piece-defence.spec.ts::shows both sides through a corner on desktop"
@@ -4306,7 +4321,7 @@
         "stage": "integration",
         "required": true,
         "owner": "host",
-        "candidate": null,
+        "candidate": "f17aa5b35433bb9e4f2ba6c2811afb1e6765fef5",
         "duplicationReason": ""
       }
     ],
