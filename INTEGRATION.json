@@ -3715,10 +3715,11 @@
       "branch": "gusta-session-start-tr01-fdde41e7",
       "head": "a186639513347974cfa0d34900a0cc0630091c3d",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T03:11:24.073Z",
+      "status": "paused",
+      "at": "2026-12-01T03:11:27.754Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [],
+      "reason": "session-ended"
     }
   },
   "gate": {
