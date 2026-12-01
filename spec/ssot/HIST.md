@@ -1,5 +1,5 @@
 # HIST Durable metrics and history
-> r33 | Define the browser-demo rules for durable metrics and history.
+> r34 | Define the browser-demo rules for durable metrics and history.
 
 ## decisions
 - HIST-1 [o] Always retain own-club season/career metrics, own settled match scores/player contributions/highlights, personnel tenures and meaningful commercial decisions.
@@ -36,6 +36,8 @@
   - our league's top 10 scorers (name, club, position, goals, appearances; ties as the live table), our rank after every league round, and the Club Elo spread at the close (world lowest/highest, our league lowest/highest).
   - our country's cup and every continental competition except the Super Cup as a bracket from the first round of 32 or fewer clubs (qualifiers skipped) to the final: each tie its two clubs, both legs and how it was decided (penalties, away goals).
   - the Ballon d'Or podium (→PLAYER-27): for each of the three places the player's stable identity, name, club, position, goals, assists, appearances and points, kept in the season itself so every view reads it without the archive request.
+  - In a newly closed season the award club is the first team holding the player at the instant of the award, before loan returns, departures and next-season business. A loanee represents his borrowing club. For an eligible player without a current team, credit the club for which he made the most league appearances that season, breaking ties by stable club ID.
+  - Each podium keeps that season's attribution through later moves, retirement and reload. Count wins by player identity and by each award's own club (→~WEB-111). Podiums already archived in a supported save keep their recorded clubs and scores.
   - A podium scored with ratings also keeps the season mean rounded to a tenth, the rated minutes and the awarded rating points for each place. Earlier podiums and podiums scored without ratings leave these values absent. Display uses those season-close facts.
   - season-long detail is written only when the season was tracked whole; seasons closed before rules 1.12.0 keep finals only. Scorers and brackets reach the screen through the season archive request, not every update.
   - before and after the takeover, keep the closing Club OVR (→=HIST-12) of every club in the archived domestic league standings, across every division and regional group in each implemented country (→!HIST-2). Capture it once per club at the archive write. Keep generation and season-close times within measurement noise of the baseline (→~ARCH-28).
@@ -116,6 +118,7 @@
 
 
 ## chg
+- r34 261201 HIST-13✎ podium club unspecified across a move→playing club at the award, with actual league appearances resolving an unattached player's credit
 - r33 261201 HIST-16✎ current-season watched material includes pass networks→shot maps and tactical reports
 - r32 261130 HIST-25+ historic mark on every person a retained record names, an unmarked person deleted when he leaves football · HIST-23✎ kept at retirement when a podium, news item, own match record or transfer fact links him, else removed→kept or deleted by HIST-25 once he leaves football · HIST-8✎ +a person no record names leaves by HIST-25 · HIST-14✎ +kept or deleted by HIST-25
 - r31 261129 HIST-13✎ archived podium facts without ratings→optional season rating, rated minutes and awarded rating points · HIST-24+ retained own-match ratings and minute-weighted current-season aggregates
