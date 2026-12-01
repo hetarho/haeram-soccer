@@ -982,6 +982,95 @@ describe('a young target’s expected gain (→WORLD-16)', () => {
   );
 });
 
+describe('a paid signing stays through his transfer window (→WORLD-16)', () => {
+  /** The seller's keeper is bought on the window's first day; the seller then needs one back. */
+  function boughtOnFirstDay() {
+    const { w, seller, buyer } = fixture();
+    const p = target(w, seller);
+    const [summer, winter] = npcMarketDays(w.year);
+    draws.sale = 1;
+    settle(w, [summer![0]!]);
+    expect(at(w, p.id)).toEqual([buyer.id]);
+    // His new club keeps other keepers, so it can sell him even after the seller takes one; they
+    // rate below him.
+    for (const id of ['spare-keeper-a', 'spare-keeper-b', 'spare-keeper-c']) {
+      const spare = { ...structuredClone(p), id };
+      for (const a of ATTRIBUTES) spare.attrs[a] = 55;
+      spare.potential = 55;
+      w.squads![buyer.id]!.push(spare);
+    }
+    buyer.books!.openingIncome = npcWageBill(w, buyer).toString();
+    invalidateNpcSquad(w, buyer.id);
+    // The seller now has no keeper at all: a short line, which reaches the player he sold.
+    w.squads![seller.id] = w.squads![seller.id]!.filter((q) => q.position !== 'GK');
+    invalidateNpcSquad(w, seller.id);
+    return { w, seller, buyer, p, summer: summer!, winter: winter! };
+  }
+  const bidsFor = (w: World, club: Club, p: Player, act: () => void) =>
+    observeBids(act).filter((b) => b.to.id === club.id && b.playerId === p.id);
+
+  it('lets the seller bid him back once the protection is gone, so the cases below are real', () => {
+    const { w, seller, p, summer } = boughtOnFirstDay();
+    // Nothing records the purchase, as on a supported save without the earlier move facts.
+    delete w.playerRecords![p.id];
+    expect(bidsFor(w, seller, p, () => settle(w, [summer[1]!]))).toHaveLength(1);
+  });
+
+  it('refuses an ordinary resale on later days of the window, reload included, then permits the next window', () => {
+    const { w, seller, buyer, p, summer, winter } = boughtOnFirstDay();
+    const moves = (x: World) => x.playerRecords![p.id]!.moves;
+    expect(moves(w)).toHaveLength(1);
+    expect(moves(w)[0]).toMatchObject({ from: seller.id, to: buyer.id });
+    expect(moves(w)[0]!.fee).not.toBe('0');
+    const reloaded = JSON.parse(JSON.stringify(w)) as World;
+    for (const [x, day] of [
+      [w, summer[1]!],
+      [reloaded, summer[2]!],
+    ] as const) {
+      const bids = bidsFor(
+        x,
+        x.clubs.find((c) => c.id === seller.id)!,
+        p,
+        () => settle(x, [day]),
+      );
+      expect(bids).toEqual([]);
+      expect(at(x, p.id)).toEqual([buyer.id]);
+    }
+    // The next window's settlement meets the usual rules: a genuine bid is placed.
+    draws.sale = 1;
+    const back = bidsFor(
+      reloaded,
+      reloaded.clubs.find((c) => c.id === seller.id)!,
+      p,
+      () => settle(reloaded, [winter[0]!]),
+    );
+    expect(back).toHaveLength(1);
+  });
+
+  it('turns the same need to a real bid instead, leaving the protected player and his terms alone', () => {
+    const { w, seller, buyer, p, summer } = boughtOnFirstDay();
+    const held = JSON.stringify(w.squads![buyer.id]!.find((q) => q.id === p.id));
+    const seen = observe(() => settle(w, [summer[1]!]));
+    // The seller still signs a keeper, but a spare one: the protected player displaced no bid.
+    expect(seen.map((m) => m.id)).toEqual(['spare-keeper-a']);
+    expect(at(w, p.id)).toEqual([buyer.id]);
+    expect(JSON.stringify(w.squads![buyer.id]!.find((q) => q.id === p.id))).toBe(held);
+    expect(w.playerRecords![p.id]!.moves).toHaveLength(1);
+    expect(seller.id).not.toBe(buyer.id);
+  });
+
+  it('still settles a forced sale listing of the new club in the same window', () => {
+    const { w, seller, buyer, p, summer } = boughtOnFirstDay();
+    buyer.books!.distress = { stage: 2 };
+    buyer.books!.cash = '0';
+    buyer.books!.debt = (npcFixedCosts(w, buyer) * 2n).toString();
+    buyer.books!.openingIncome = '999999999999';
+    const moves = observe(() => settle(w, [summer[1]!]));
+    expect(moves.find((m) => m.id === p.id)?.reason).toBe('forced-sale');
+    expect(at(w, p.id)).toEqual([seller.id]);
+  });
+});
+
 describe('distress on the real NPC market path', () => {
   it('lists its most valuable player under forced sales even within the funded envelope', () => {
     const { w, seller, buyer } = fixture();

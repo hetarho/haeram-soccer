@@ -1,7 +1,7 @@
 import { recordRenewalBid } from './renewal-bids';
 import { forcedSales } from './distress';
 /** Settled, need-led business between persisted clubs (→WORLD-11/16/17). */
-import type { Club, Line, Player, World } from '../../contracts/src/types';
+import type { Club, Line, Player, PlayerMove, World } from '../../contracts/src/types';
 import { currentDay } from './calendar';
 import { fromPounds, inPounds } from './club-value';
 import { npcCanPay, npcWageBudget } from './books';
@@ -334,22 +334,26 @@ function firstAtMost(list: readonly Candidate[], top: number) {
 /** Moves recorded in a window's settlement days that the market made: no loan returns, no free signings. */
 function windowMoves(w: World, days: readonly number[]) {
   const buys = new Map<string, number>(),
-    sales = new Map<string, number>();
+    sales = new Map<string, number>(),
+    /** Player id → the club he joined for a fee, by his latest move this window (→WORLD-16). */
+    signed = new Map<string, string>();
   const first = days[0]!,
     last = days.at(-1)!;
   // Memory holds every record with a move this season (`isColdPlayerRecord`, →SAVE-32).
-  for (const record of Object.values(w.playerRecords ?? {}))
+  for (const [id, record] of Object.entries(w.playerRecords ?? {})) {
+    let latest: PlayerMove | undefined;
     for (const move of record.moves)
-      if (
-        move.year === w.year &&
-        move.day >= first &&
-        move.day <= last &&
-        (move.loan || move.fee !== '0')
-      ) {
-        buys.set(move.to, (buys.get(move.to) ?? 0) + 1);
-        sales.set(move.from, (sales.get(move.from) ?? 0) + 1);
+      if (move.year === w.year && move.day >= first && move.day <= last) {
+        latest = move;
+        if (move.loan || move.fee !== '0') {
+          buys.set(move.to, (buys.get(move.to) ?? 0) + 1);
+          sales.set(move.from, (sales.get(move.from) ?? 0) + 1);
+        }
       }
-  return { buys, sales };
+    // A loan, a return or a free signing after the purchase is no longer his paid arrival.
+    if (latest && !latest.loan && latest.fee !== '0') signed.set(id, latest.to);
+  }
+  return { buys, sales, signed };
 }
 
 /** A window's bids spread over its settlement days, so the days together keep its cap. */
@@ -414,7 +418,7 @@ export function npcMarket(w: World) {
           record.loan.club,
           (settlement.returns.get(record.loan.club) ?? 0) + 1,
         );
-    const { buys, sales } = windowMoves(w, days);
+    const { buys, sales, signed } = windowMoves(w, days);
     const listed = listings(w, clubs, settlement);
     const ties = new Map<string, number>();
     const tieOf = (id: string) => {
@@ -675,6 +679,16 @@ export function npcMarket(w: World) {
             continue;
           const listing = listed.get(cand.player.id),
             loan = listing?.loan ?? false;
+          // A paid signing keeps playing for his buyer through the window (→WORLD-16): only a
+          // loan or a required sale (sell-down, forced sale) releases him sooner.
+          if (
+            signed.get(cand.player.id) === cand.club.id &&
+            !(
+              listing &&
+              (listing.loan || listing.reason === 'sell-down' || listing.reason === 'forced-sale')
+            )
+          )
+            continue;
           const rated = need.slot ? rating(cand.player, settlement, need.slot) : cand.ovr;
           if (rated < bound()) continue;
           const price = priceOf(buyer, cand, loan);
