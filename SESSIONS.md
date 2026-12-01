@@ -319,41 +319,10 @@
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
-| T1108 | st30 | gusta-session-start-st30-f3d01c68 | 1034ea29c7b9 | 2026-11-30T10:38Z |
-| T1092 | mn30 | gusta-session-start-mn30-dff58c5b | e08e82aae5f3 | 2026-11-30T14:33Z |
-| T1077 | mn30 | gusta-session-start-mn30-dff58c5b | 2c05f54415ca | 2026-11-30T14:34Z |
-| T1078 | mn30 | gusta-session-start-mn30-dff58c5b | e7ccd5dc5 | 2026-11-30T14:49Z |
-| T1093 | mn30 | gusta-session-start-mn30-dff58c5b | 699e648f1 | 2026-11-30T15:19Z |
-| T1079 | mn30 | gusta-session-start-mn30-dff58c5b | b897ea3fc | 2026-11-30T15:49Z |
-| T1111 | br01 | gusta-session-start-br01-c2cebb7d | 9aac8bb986b8 | 2026-11-30T15:56Z |
-| T1115 | work | gusta-session-self-improve-si01-d9be77fe | 1ef367665ab9 | 2026-11-30T17:53Z |
-| T1112 | br02 | gusta-session-start-br02-f56f6361 | 42f9c3c672fa | 2026-11-30T16:20Z |
-| T1113 | br02 | gusta-session-start-br02-f56f6361 | dd3bd4effacd | 2026-11-30T16:42Z |
-| T1086 | mn30 | gusta-session-start-mn30-dff58c5b | 0185cd6fb | 2026-11-30T16:44Z |
-| T1114 | work | gusta-session-self-improve-si01-d9be77fe | bb635fe649de | 2026-11-30T16:50Z |
-| T1116 | work | gusta-session-self-improve-si01-d9be77fe | 01fc31b74953 | 2026-11-30T16:58Z |
-| T1088 | mn30 | gusta-session-start-mn30-dff58c5b | 6ef63d7eba2a | 2026-11-30T17:07Z |
-| T1123 | br03 | gusta-session-start-br03-0be39d3f | af787471ff16 | 2026-11-30T17:11Z |
-| T1124 | br03 | gusta-session-start-br03-0be39d3f | ee20e8b0d460 | 2026-11-30T17:21Z |
-| T1122 | work | gusta-session-self-improve-si01-d9be77fe | e7a582841648 | 2026-11-30T17:47Z |
-| T1121 | work | gusta-session-self-improve-si01-d9be77fe | 6cca51ea3257 | 2026-11-30T17:51Z |
-| T1119 | work | gusta-session-self-improve-si01-d9be77fe | 6f5bd8ea83e1 | 2026-11-30T17:57Z |
-| T1117 | work | gusta-session-self-improve-si01-d9be77fe | de0fba8a8d90 | 2026-11-30T18:15Z |
-| T1118 | work | gusta-session-self-improve-si01-d9be77fe | d91c064e13fb | 2026-11-30T18:26Z |
-| T1120 | work | gusta-session-self-improve-si01-d9be77fe | 49691cec6703 | 2026-11-30T18:27Z |
-| T1126 | work | gusta-session-self-improve-si01-d9be77fe | 4fde5af313e2 | 2026-11-30T18:32Z |
-| T1128 | work | gusta-session-self-improve-si01-d9be77fe | 082fd0c61911 | 2026-11-30T19:07Z |
-| T1127 | work | gusta-session-self-improve-si01-d9be77fe | 7d635bfe39ee | 2026-11-30T19:12Z |
-| T1129 | sd01 | gusta-session-start-sd01-166fff23 | e9f42f9d9 | 2026-11-30T23:45Z |
-| T1087 | fp01 | gusta-session-start-fp01-54d300d1 | a96c882bbd88 | 2026-12-01T01:13Z |
-| T1131 | work | gusta-session-self-improve-pg01-f9cccc7d | 585417fec8f2 | 2026-12-01T02:29Z |
-| T1130 | work | gusta-session-self-improve-pg01-f9cccc7d | 8a15237bda09 | 2026-12-01T02:35Z |
 | T1132 | tr01 | gusta-session-start-tr01-fdde41e7 | b3e9b949307d | 2026-12-01T03:55Z |
 | T1133 | tr01 | gusta-session-start-tr01-fdde41e7 | 7891a4e046d5 | 2026-12-01T04:13Z |
 | T1134 | tr01 | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 2026-12-01T04:39Z |
 | T1135 | tr01 | gusta-session-start-tr01-fdde41e7 | 4f9d58d3822b | 2026-12-01T04:58Z |
-| T1109 | fp01 | gusta-session-start-fp01-54d300d1 | bff2804a6fe9 | 2026-12-01T05:02Z |
-| T1110 | fp01 | gusta-session-start-fp01-54d300d1 | bff2804a6fe9 | 2026-12-01T05:02Z |
 
 ## log
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
