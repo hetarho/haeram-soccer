@@ -324,7 +324,6 @@
 ## unlanded
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
-| T1136 | tc01 | gusta-session-start-tc01-ecaa8034 | 3d58f9f371e8 | 2026-12-01T07:33Z |
 | T1143 | work | gusta-session-self-improve-desk01-8be49c97 | 02a619a5c86d | 2026-12-01T09:20Z |
 
 ## log
