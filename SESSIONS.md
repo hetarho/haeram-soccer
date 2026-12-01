@@ -326,8 +326,10 @@
 | T1143 | work | gusta-session-self-improve-desk01-8be49c97 | 02a619a5c86d | 2026-12-01T09:20Z |
 | T1137 | work | gusta-session-self-improve-desk01-8be49c97 | 9764a56da09b | 2026-12-01T09:44Z |
 | T1141 | work | gusta-session-self-improve-desk01-8be49c97 | 8e6c71133e7b | 2026-12-01T09:47Z |
+| T1140 | work | gusta-session-self-improve-desk01-8be49c97 | 35efe2b84eab | 2026-12-01T09:53Z |
 
 ## log
+- 261201 T1140 integrated
 - 261201 T1136 complete. Five Chromium shards passed on f17aa5b35, all seven restored browser journeys passed, and production returned the matching 0.8.36 assets.
 - 261201 T1132–T1135 complete. Verified 0.8.36 on main and the public Netlify site, including a repeat Ballon d’Or winner at two clubs and persistence on reload. See spec/reports/261201-tr01.md.
 - 261201 T1141 integrated
@@ -347,4 +349,3 @@
 - 261201 T1133 done
 - 261201 Independent Claude review approved the complete T1132 change through 81acd4721, after the Codex review findings on b3e9b9493 were repaired.
 - 261201 T1132 review repair: keep a protected adult from consuming the surplus listing and treat any numeric zero fee as free. 37 market units, typecheck, lint and validate:i18n passed.
-- 261201 T1132 done
