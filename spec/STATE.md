@@ -71,7 +71,6 @@
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
-| T1130 | Accelerate exact place fitting on supporting devices | ARCH MATCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -85,7 +84,7 @@
 | np19-perf | 2 | 7 | 7 | 0 | 0 | 0 | 0 | 2026-11-18T19:20:21.325Z | [history](work/np19-perf.json) |
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
-| pg01-match | 2 | 2 | 1 | 1 | 1 | 0 | 0 | 2026-12-01T02:26:04.805Z | [history](work/pg01-match.json) |
+| pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:32:23.589Z | [history](work/pg01-match.json) |
 
 ## next
 - inspect work board for remaining tasks

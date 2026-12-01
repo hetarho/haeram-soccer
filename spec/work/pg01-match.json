@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-01T02:26:04.805Z",
-  "sourceCommit": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+  "snapshotAt": "2026-12-01T02:32:23.589Z",
+  "sourceCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
   "group": {
     "id": "pg01-match",
     "branch": "gusta-session-self-improve-pg01-f9cccc7d",
@@ -21,21 +21,14 @@
   },
   "summary": {
     "total": 2,
-    "completed": 1,
-    "remaining": 1,
-    "running": 1,
+    "completed": 2,
+    "remaining": 0,
+    "running": 0,
     "review": 0,
     "blocked": 0,
     "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T1130",
-      "title": "Accelerate exact place fitting on supporting devices",
-      "dep": [],
-      "status": "doing"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "82fd551b-a77e-47e6-952e-bd81e743b924",
@@ -49,9 +42,60 @@
       "contributors": [
         "codex-exact"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-01T01:26:10.713Z",
-      "startCommit": "d26ac9fabe20641349bad8cf2f36ca81bb60bab1"
+      "startCommit": "d26ac9fabe20641349bad8cf2f36ca81bb60bab1",
+      "verifiedCommit": "3bdef5b83d425109148280835a1543632362557d",
+      "submittedBase": "585417fec8f2ab1857dc027179e64a727efcba9b",
+      "submissionId": "8f8170dc-b3e4-4bef-87f4-15218497b225",
+      "submittedAt": "2026-12-01T02:30:47.230Z",
+      "risk": null,
+      "review": {
+        "id": "cc767cad-8b3b-492b-a3ef-105752fae341",
+        "owner": "claude-pg01-exact-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "I found no P1 or P2 issues in T1130. The kernel does the same floating-point operations in the same order as the scalar fit, and every unsupported case falls back to the existing scalar path. I did not run the unit suite, because `node_modules` isn't installed in this checkout. I also did not re-run the browser or performance measurements, or rebuild the wasm from the `.wat`, because `wat2wasm` isn't installed here. I decoded the shipped base64 and got 603 bytes with SHA-256 fe954da7…e355dee3, matching the result file's claim. I also ran my own differential test: 3,000 random cases, comparing the shipped wasm to a copy of the scalar loop. The cases had 1–12 players, shared and distinct rows, zero and negative weights, zero counts and caps from 1 to 200. All results matched by `Object.is`, including after memory growth.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/place-fit.ts:1",
+            "message": "The JSON import has no `with { type: 'json' }` attribute, unlike `packages/engine/src/match/baselines.ts:3`. It works under Vite, Vitest and tsx, but a plain Node ESM import of the engine would fail with ERR_IMPORT_ATTRIBUTE_MISSING. I found no such consumer in the repo. Optional: add the attribute to match the existing convention, if the typecheck configuration allows it."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/place-fit.ts:21",
+            "message": "A failed first load is cached as `null`, so a realm that has once failed to compile never retries. This is intended and documented. The SIMD fit path is only covered end to end by the actual-engine tests when the test host supports WebAssembly SIMD. CI Node and Chromium do, and the fallback tests cover the other case."
+          }
+        ],
+        "commit": "3bdef5b83d425109148280835a1543632362557d",
+        "baseCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
+        "submissionId": "8f8170dc-b3e4-4bef-87f4-15218497b225",
+        "createdAt": "2026-12-01T02:30:47.582Z",
+        "finishedAt": "2026-12-01T02:32:18.676Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1130",
+          "commit": "3bdef5b83d425109148280835a1543632362557d",
+          "at": "2026-12-01T02:30:47.197Z",
+          "verification": [
+            {
+              "command": "pnpm exec vitest run --project unit packages/engine/src/aggregate/place.test.ts",
+              "startedAt": "2026-12-01T02:30:41.190Z",
+              "finishedAt": "2026-12-01T02:30:47.014Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm exec vitest run --project unit packages/engine/src/aggregate/place.test.ts",
+          "startedAt": "2026-12-01T02:30:41.190Z",
+          "finishedAt": "2026-12-01T02:30:47.014Z"
+        }
+      ]
     },
     {
       "id": "5de78d02-251b-44fe-8501-5c823317966a",
@@ -73,6 +117,8 @@
       "submittedBase": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
       "submissionId": "2f20b7d8-cdef-4c44-acef-de878660ed01",
       "submittedAt": "2026-12-01T02:24:18.567Z",
+      "integratedCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
+      "integratedAt": "2026-12-01T02:29:37.052Z",
       "risk": null,
       "review": {
         "id": "f3d3e746-4a47-4c64-bf27-d6e34d3cf903",
@@ -117,6 +163,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-12-01T02:17:22.922Z",
           "finishedAt": "2026-12-01T02:24:18.381Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-12-01T02:26:08.753Z",
+          "finishedAt": "2026-12-01T02:29:36.546Z"
         }
       ]
     }
@@ -382,6 +435,165 @@
       "group": "pg01-match",
       "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
       "taskId": "T1131",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 724,
+      "at": "2026-12-01T02:29:36.698Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-12-01T02:26:08.753Z",
+            "finishedAt": "2026-12-01T02:29:36.546Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 725,
+      "at": "2026-12-01T02:29:37.052Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
+        "integratedAt": "2026-12-01T02:29:37.052Z"
+      }
+    },
+    {
+      "sequence": 726,
+      "at": "2026-12-01T02:30:41.024Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 727,
+      "at": "2026-12-01T02:30:47.230Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "3bdef5b83d425109148280835a1543632362557d",
+        "submittedBase": "585417fec8f2ab1857dc027179e64a727efcba9b",
+        "submissionId": "8f8170dc-b3e4-4bef-87f4-15218497b225",
+        "submittedAt": "2026-12-01T02:30:47.230Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1130",
+            "commit": "3bdef5b83d425109148280835a1543632362557d",
+            "at": "2026-12-01T02:30:47.197Z",
+            "verification": [
+              {
+                "command": "pnpm exec vitest run --project unit packages/engine/src/aggregate/place.test.ts",
+                "startedAt": "2026-12-01T02:30:41.190Z",
+                "finishedAt": "2026-12-01T02:30:47.014Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm exec vitest run --project unit packages/engine/src/aggregate/place.test.ts",
+            "startedAt": "2026-12-01T02:30:41.190Z",
+            "finishedAt": "2026-12-01T02:30:47.014Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 728,
+      "at": "2026-12-01T02:30:47.583Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cc767cad-8b3b-492b-a3ef-105752fae341",
+          "owner": "claude-pg01-exact-review",
+          "status": "reviewing",
+          "commit": "3bdef5b83d425109148280835a1543632362557d",
+          "baseCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
+          "submissionId": "8f8170dc-b3e4-4bef-87f4-15218497b225",
+          "createdAt": "2026-12-01T02:30:47.582Z"
+        }
+      }
+    },
+    {
+      "sequence": 729,
+      "at": "2026-12-01T02:32:18.676Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "cc767cad-8b3b-492b-a3ef-105752fae341",
+          "owner": "claude-pg01-exact-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "I found no P1 or P2 issues in T1130. The kernel does the same floating-point operations in the same order as the scalar fit, and every unsupported case falls back to the existing scalar path. I did not run the unit suite, because `node_modules` isn't installed in this checkout. I also did not re-run the browser or performance measurements, or rebuild the wasm from the `.wat`, because `wat2wasm` isn't installed here. I decoded the shipped base64 and got 603 bytes with SHA-256 fe954da7…e355dee3, matching the result file's claim. I also ran my own differential test: 3,000 random cases, comparing the shipped wasm to a copy of the scalar loop. The cases had 1–12 players, shared and distinct rows, zero and negative weights, zero counts and caps from 1 to 200. All results matched by `Object.is`, including after memory growth.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/place-fit.ts:1",
+              "message": "The JSON import has no `with { type: 'json' }` attribute, unlike `packages/engine/src/match/baselines.ts:3`. It works under Vite, Vitest and tsx, but a plain Node ESM import of the engine would fail with ERR_IMPORT_ATTRIBUTE_MISSING. I found no such consumer in the repo. Optional: add the attribute to match the existing convention, if the typecheck configuration allows it."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/place-fit.ts:21",
+              "message": "A failed first load is cached as `null`, so a realm that has once failed to compile never retries. This is intended and documented. The SIMD fit path is only covered end to end by the actual-engine tests when the test host supports WebAssembly SIMD. CI Node and Chromium do, and the fallback tests cover the other case."
+            }
+          ],
+          "commit": "3bdef5b83d425109148280835a1543632362557d",
+          "baseCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
+          "submissionId": "8f8170dc-b3e4-4bef-87f4-15218497b225",
+          "createdAt": "2026-12-01T02:30:47.582Z",
+          "finishedAt": "2026-12-01T02:32:18.676Z"
+        }
+      }
+    },
+    {
+      "sequence": 730,
+      "at": "2026-12-01T02:32:18.941Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
