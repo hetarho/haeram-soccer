@@ -3659,11 +3659,31 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-self-improve-pg01-f9cccc7d",
-      "head": "b6512f618fbe2fda8b23f9908f377ad397b1f798",
+      "head": "ee5e7a240c01db694a2c09a802aff29923ec6023",
       "land": "main",
       "status": "working",
-      "at": "2026-12-01T02:35:34.851Z",
-      "agentChecks": [],
+      "at": "2026-12-01T02:35:49.268Z",
+      "agentChecks": [
+        {
+          "id": "T1131-watched-material",
+          "scenario": "A seeded watched game on a narrow mobile screen exposes both retained match materials.",
+          "steps": [
+            "Open the final report for the watched fixture and switch from its shot map to its tactical report.",
+            "Inspect the rendered pitch, shot markers, tab labels and tactical content in the Chromium run."
+          ],
+          "expected": "Both retained tabs have readable content in the mobile viewport. The pass network tab is absent.",
+          "observed": "",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "The coordinator will inspect the Chromium trace on the fixed integrated candidate.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "pg01",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": [
         "pnpm run verify:batch",
         "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
