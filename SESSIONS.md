@@ -324,6 +324,7 @@
 - 261201 suggest T1144: desk02 walkthrough on 30f23f61a: in 1 of 13 one-off Chromium runs (the first run on a freshly started preview server, 1 worker) the reviewed row was not focused within 5 s after 결재함으로 returned to the queue; 10 consecutive repeats passed. That return focus predates T1144. If office-club-journeys.spec.ts or approval-requests.spec.ts flakes on toBeFocused after 결재함으로 in CI, look at the focus timing of the queue's re-render, not at T1144's close-to-launcher path.
 
 ## log
+- 261201 chd01 landed with tr02 T1146 as 0.8.38 (a127038bf, verify:batch passed); CI 46690311704 failed one journey reading effects on the board, f61698b2b fixed it, CI 46694047204 green
 - 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
 - 261201 design strategy board: tiles open by ›, effects page, compact theme choice plates, delegated settings take back after a warning; clubhouse office entrance as one card
@@ -343,4 +344,3 @@
 - 261201 gusta-update-ssot WEB ECON and gusta-create-task: owner strategy board, finance and decision guidance, scouts at b4ecc26b2
 - 261201 T1136 done
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
-- 261201 Host age-band audit of the committed four generated phase career files. For each winner use distinct seasons of actual NPC permanent moves recorded at age 23-30, and count the longest consecutive run. Among 77 candidate winners, 40 had none, 26 a maximum of one, eight two, two three, and one six. Three of 77 moved in at least three consecutive prime-age seasons (baseline 0/75). The samples are censored. In the extended tr01-c world, Norbert Zeller spent 2010-2018 with one German club and later won at Lubeck in 2018 and Oviedo in 2019.
