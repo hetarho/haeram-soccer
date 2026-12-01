@@ -327,6 +327,21 @@
     font-size: 20px;
   }
 }
+/* Let a long opponent use the card width; the report shares the next row with its facts. */
+@media (max-width: 460px) {
+  .fixtureDetail {
+    display: contents;
+  }
+  .fixtureDetail h3 {
+    grid-column: 1 / -1;
+  }
+  .fixtureRow {
+    row-gap: 4px;
+  }
+  .fixtureRow > .prepare {
+    grid-column: 2;
+  }
+}
 /* Short phones: secondary lines stay one tap away (goal sheet, season detail). */
 @media (max-width: 760px) and (max-height: 780px) {
   .hub {
