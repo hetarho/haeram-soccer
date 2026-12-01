@@ -3,7 +3,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
-import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
 import type { ClientState } from '../../../runtime/client';
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
@@ -338,14 +337,17 @@ describe('home office entrance (→WEB-11/72)', () => {
     vi.mocked(overdueSummary).mockReturnValue({ overdue: 1, morale: 1 });
     const markup = entrance();
     expect(markup).toContain('aria-label="구단주 사무실"');
-    expect(markup).toContain('<h2>구단주 사무실</h2>');
+    // The whole illustrated card is the one way in, named by its title and waiting count.
+    expect(markup.match(/<button/g)).toHaveLength(1);
+    expect(markup).toMatch(/<button[^>]*aria-labelledby="([^" ]+)-title \1-waiting"/);
+    expect(markup).toMatch(/<b id="[^"]+-title">구단주 사무실<\/b>/);
     expect(markup.match(/data-facility-art="[^"]+"/g)).toEqual(['data-facility-art="manager"']);
     expect(markup.indexOf('data-facility-art')).toBeLessThan(markup.indexOf('결재 대기'));
     expect(markup).toMatch(/결재 대기 <b data-ui="count"[^>]*>3<\/b>건/);
     expect(markup).toContain('지연 1건');
-    expect(markup).toContain('>들어가기</button>');
-    // The office holds the team summary, not its entrance.
+    // The office holds the team summary and its priorities, not its entrance.
     expect(markup).not.toContain('club-situation');
+    expect(markup).not.toContain('<dl');
   });
 
   it('uses the same waiting badge limit as the approval inbox', () => {
@@ -360,32 +362,6 @@ describe('home office entrance (→WEB-11/72)', () => {
     expect(markup).toContain('결재 대기 0건');
     expect(markup).not.toContain('data-ui="count"');
     expect(markup).not.toContain('지연');
-  });
-
-  it('shows default priorities and the saved values of a mixed-control club', () => {
-    const w = world();
-    w.settings = defaultSettings();
-    const standard = entrance(w);
-    expect(standard).toContain('<dt>영입 기조</dt><dd><strong>균형</strong><span>직접 결정</span>');
-    expect(standard).toContain(
-      '<dt>데뷔 시점</dt><dd><strong>표준</strong><span>유스 디렉터 위임</span>',
-    );
-    expect(standard).toContain('<dt>선수단 투자</dt><dd><strong>표준</strong>');
-
-    w.settings.responsibilities.recruitment = 'delegated';
-    w.settings.responsibilities.academy = 'direct';
-    w.policy = { support: 3, recruitment: 4 };
-    w.direction = { debut: 'early' };
-    w.build = { market: 'selling' };
-    const applied = entrance(w);
-    expect(applied).toContain(
-      '<dt>영입 기조</dt><dd><strong>경험 위주</strong><span>단장 위임</span>',
-    );
-    expect(applied).toContain(
-      '<dt>데뷔 시점</dt><dd><strong>빠른 데뷔</strong><span>직접 결정</span>',
-    );
-    expect(applied).toContain('<dt>매각 기조</dt><dd><strong>셀링 클럽</strong>');
-    expect(applied.match(/<button/g)).toHaveLength(1);
   });
 });
 

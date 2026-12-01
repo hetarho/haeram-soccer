@@ -321,12 +321,20 @@ it('links an area fact to a reloadable strategy editor and remembers the origina
   expect(strategySelection(location.search)).toEqual({
     group: 'youth',
     control: 'direction:debut',
+    effects: false,
   });
   expect(strategySelection('?strategy=owner&control=dividend')).toEqual({
     group: 'owner',
     control: 'dividend',
+    effects: false,
   });
   expect(strategySelection('?strategy=unknown&control=ticket').group).toBeUndefined();
+  // The effects in force are a board page of their own, with no group or control.
+  expect(strategySelection('?strategy=effects&control=ticket')).toEqual({
+    group: undefined,
+    control: undefined,
+    effects: true,
+  });
   returnToTask();
   expect(at()).toBe(detail);
   expect(useTaskMemory.getState().values[HOME_AREA_ORIGIN]).toBe('youth');

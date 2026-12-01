@@ -22,6 +22,7 @@ import {
   officePage,
   openArea,
   openOfficeArea,
+  openOfficeEffects,
   openOfficePage,
   outsideOffice,
   type Area,
@@ -92,7 +93,7 @@ test('older office and operations addresses open where their work lives now', as
     await expect(officeDialog(page)).toHaveCount(0);
   }
   await page.goto('/direction');
-  await expect(officePage(page).getByTestId('office-effects')).toBeVisible();
+  await expect(officePage(page).getByTestId('strategy-board')).toBeVisible();
   await expect(page.getByRole('region', { name: '캠페인', exact: true })).toHaveCount(0);
   // Campaigns are no more (→ECON-7): 구단 예산 shows none to start.
   await openArea(page, '구단 예산');
@@ -265,7 +266,7 @@ test('builds 지역 기반 over real rounds from the 지역 investment taken ove
   await expect(community.locator('[data-strategy-fact="policy:localInvest"]')).toContainText(
     '지역 상권 투자',
   );
-  const local = (await openOfficePage(page)).locator('[data-effect="localBase"]');
+  const local = (await openOfficeEffects(page)).locator('[data-effect="localBase"]');
   await expect(local).toContainText('현재 0');
   const founded = await exportWorld(page);
   expect(founded.policy?.localInvest).toBe(3);

@@ -263,7 +263,7 @@ for (const theme of themeRegistry.entries) {
     await expectTarget(phoneEntrance);
     await phoneEntrance.click();
     await expect(hub).toBeHidden();
-    await expect(officePage(page).getByTestId('office-effects')).toBeVisible();
+    await expect(officePage(page).getByTestId('strategy-board')).toBeVisible();
 
     // 1군, through 팀, is the actual roster under its locker room, found by a fixture player's
     // name (→WEB-43/112).
@@ -304,7 +304,7 @@ for (const theme of themeRegistry.entries) {
     await entrance.click();
     // The office opens on the strategy board under its menu, with no room scene (→WEB-39/116);
     // the menu's 결재함 holds the same queue.
-    await expect(officePage(page).getByTestId('office-effects')).toBeVisible();
+    await expect(officePage(page).getByTestId('strategy-board')).toBeVisible();
     await expect(officeMenu(page)).toHaveCount(1);
     await expectScenes(page, theme, []);
     const officeInbox = officeMenu(page).getByTestId('approval-inbox');

@@ -316,6 +316,8 @@ export function openInvestment(area?: InvestmentArea, from?: 'home') {
   visit(`${operationsAddress('investment')}${area ? `&area=${area}` : ''}`);
 }
 export type StrategyGroup = InvestmentArea | 'owner';
+/** The board's own pages: one group's editor, or every effect in force (→WEB-116). */
+export type StrategyPage = StrategyGroup | 'effects';
 
 export function strategySelection(search: string) {
   const params = new URLSearchParams(search);
@@ -324,11 +326,15 @@ export function strategySelection(search: string) {
   return {
     group: group === 'owner' ? group : area,
     control: group === 'owner' || area ? (params.get('control') ?? undefined) : undefined,
+    effects: group === 'effects',
   };
 }
 
-/** Opens the strategy board, optionally on the editor for an applied club choice. */
-export function openStrategyBoard(group?: StrategyGroup, control?: string) {
+/**
+ * Opens the strategy board, optionally on the editor for an applied club choice or on the page of
+ * every effect in force.
+ */
+export function openStrategyBoard(group?: StrategyPage, control?: string) {
   const params = new URLSearchParams();
   if (group) {
     params.set('strategy', group);

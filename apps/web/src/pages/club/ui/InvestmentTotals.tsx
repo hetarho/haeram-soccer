@@ -27,7 +27,7 @@ import {
   sourceText,
   type AreaRow,
 } from '../lib/officeLedger';
-import { openOfficeLobby } from '../../../shared/routing/state';
+import { openStrategyBoard } from '../../../shared/routing/state';
 import s from '../../../shared/ui/styles/InvestmentView.module.css';
 
 type Row = [string, ReactNode];
@@ -275,7 +275,7 @@ export function InvestmentTotals({ w, area }: { w: World; area: InvestmentArea }
       ) : (
         <div className={s.totalsNote}>
           <p className={s.note}>{displayMessage('office.area.note')}</p>
-          <button type="button" data-ui="secondary" onClick={openOfficeLobby}>
+          <button type="button" data-ui="secondary" onClick={() => openStrategyBoard('effects')}>
             {displayMessage('office.area.all')}
           </button>
         </div>

@@ -13,8 +13,6 @@ import { tacticLabel } from '../../../../../packages/engine/src/tactics';
 import { leaguePoints } from '../../../../../packages/engine/src/league-fixtures';
 import { compactMoney, number } from '../../presentation/format';
 import { orderIds, ownLeagueIds } from '../../entities/league';
-import { isDelegated } from '../../../../../packages/engine/src/responsibilities';
-import { decisionGuideTitle } from '../../../../../packages/engine/src/delegation-info';
 import { STADIUM_STEPS } from '../../../../../packages/engine/src/facilities';
 
 export interface OutcomeChange {
@@ -153,13 +151,14 @@ export function describeOutcome(
   after: World,
   limit = 3,
 ): Outcome | undefined {
-  // Reading news decides nothing, a settings change shows on screen itself, live playback
-  // reveals a watched result, the season review reports a closed season and the design screen
-  // itself shows a designer's drafts and what became of them.
+  // Reading news decides nothing, a settings change and a delegation request show on screen
+  // themselves, live playback reveals a watched result, the season review reports a closed
+  // season and the design screen itself shows a designer's drafts and what became of them.
   if (
     before.id !== after.id ||
     before.year !== after.year ||
     command.type === 'settings' ||
+    command.type === 'delegation-request' ||
     command.type === 'next-match' ||
     command.type === 'next-event' ||
     command.type === 'advance-days' ||
@@ -297,9 +296,7 @@ export function describeOutcome(
     title:
       command.type === 'club-policy' && command.key === 'recruitment'
         ? sourceMessage('copy.outcome.2abc47fae7')
-        : command.type === 'delegation-request' && !isDelegated(after, command.responsibility)
-          ? decisionGuideTitle(command.responsibility, command.level)
-          : titles[command.type],
+        : titles[command.type],
     changes,
     events: shown.map(({ title, detail }) => ({ title, detail })),
     hiddenEvents: records.length - shown.length,

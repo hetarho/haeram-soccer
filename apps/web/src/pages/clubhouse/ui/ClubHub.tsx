@@ -1,20 +1,15 @@
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
-import { useEffect, useState } from 'react';
-import { BUILD_SLOTS } from '../../../../../../packages/contracts/src/build';
+import { useEffect, useId, useState } from 'react';
 import type { World } from '../../../../../../packages/contracts/src/types';
-import { BUILD_SLOT_INFO, buildOf, cardOf } from '../../../../../../packages/engine/src/build';
 import {
   fixtureDate,
   fixtureDay,
   nextOwnFixture,
   seasonDayUtc,
 } from '../../../../../../packages/engine/src/calendar';
-import { DIRECTION_INFO, directionOption } from '../../../../../../packages/engine/src/direction';
 import { FORMATIONS } from '../../../../../../packages/engine/src/formations';
 import { leaguePoints } from '../../../../../../packages/engine/src/league-fixtures';
-import { POLICY_INFO, policyOf } from '../../../../../../packages/engine/src/policy';
-import { isDelegated } from '../../../../../../packages/engine/src/responsibilities';
 import { tacticLabel } from '../../../../../../packages/engine/src/tactics';
 import {
   orderIds,
@@ -36,6 +31,7 @@ import { ClubLink } from '../../../entities/club';
 import { StrategyPanel } from '../../../features/match-prep';
 import { Dialog } from '../../../shared/ui/Dialog';
 import s from './ClubHub.module.css';
+import g from '../../../shared/ui/styles/InvestmentView.module.css';
 import { FacilityArt } from '../../../entities/office';
 import { InvestmentGallery } from './InvestmentGallery';
 import { Card } from '../../../shared/ui/Card';
@@ -109,55 +105,10 @@ export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => voi
   );
 }
 
-/** Applied football choices beside the illustrated route to the board (→WEB-11/116). */
-function OfficePriorities({ w }: { w: World }) {
-  useTextLocale();
-  const policy = policyOf(w);
-  const build = buildOf(w);
-  const card = BUILD_SLOTS.find((slot) => build[slot]);
-  const decisionMaker = (responsibility: 'recruitment' | 'academy') =>
-    isDelegated(w, responsibility)
-      ? displayMessage('home.strategy.delegatedTo', {
-          post: displayMessage(
-            responsibility === 'academy' ? 'staff.role.youth' : 'staff.role.director',
-          ),
-        })
-      : displayMessage('delegation.badge.direct');
-  const rows = [
-    {
-      label: POLICY_INFO.recruitment.label,
-      value: POLICY_INFO.recruitment.levels[policy.recruitment - 1].name,
-      authority: decisionMaker('recruitment'),
-    },
-    {
-      label: DIRECTION_INFO.debut.label,
-      value: directionOption(w, 'debut').name,
-      authority: decisionMaker('academy'),
-    },
-    card
-      ? { label: BUILD_SLOT_INFO[card].label, value: cardOf(build, card).label }
-      : {
-          label: POLICY_INFO.support.label,
-          value: POLICY_INFO.support.levels[policy.support - 1].name,
-        },
-  ];
-  return (
-    <dl className={s.priorities} aria-label={displayMessage('copy.catalog.dd3b883de1')}>
-      {rows.map(({ label, value, authority }) => (
-        <div key={label}>
-          <dt>{localizeValue(label)}</dt>
-          <dd>
-            <strong>{localizeValue(value)}</strong>
-            {authority && <span>{authority}</span>}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
+/** The illustrated route to the board (→WEB-11/116): the whole card opens the office. */
 export function OfficeEntrance({ w }: { w: World }) {
   useTextLocale();
+  const id = useId();
   const requests = approvalRequests(w);
   const pending = requests.length,
     overdue = overdueSummary(w, requests).overdue;
@@ -167,39 +118,36 @@ export function OfficeEntrance({ w }: { w: World }) {
       data-home-part="office"
       aria-label={displayMessage('copy.catalog.9a8019d09c')}
     >
-      <FacilityArt kind="manager" world={w} className={s.officeArt} />
-      <div className={s.officeCaption}>
-        <div className={s.officeHead}>
-          <div>
-            <h2>{richMessage('copy.catalog.9a8019d09c')}</h2>
-            <span data-testid="office-waiting">
-              {richMessage('copy.ClubHub.a51a602b0a', {
-                p0: ' ',
-                p1:
-                  pending > 0 ? (
-                    <b data-ui="count">{pending > 99 ? '99+' : number(pending)}</b>
-                  ) : (
-                    number(0)
-                  ),
-                p2: overdue > 0 && (
-                  <strong className={s.officeLate}>
-                    {richMessage('copy.ApprovalButtons.51598323eb', { p0: number(overdue) })}
-                  </strong>
+      <button
+        type="button"
+        className={`${g.destination} ${s.officeCard}`}
+        aria-labelledby={`${id}-title ${id}-waiting`}
+        onClick={() => openPrimary('business')}
+      >
+        <FacilityArt kind="manager" world={w} className={g.art} />
+        <span className={`${g.overlay} ${s.officeOverlay}`}>
+          <b id={`${id}-title`}>{richMessage('copy.catalog.9a8019d09c')}</b>
+          <span id={`${id}-waiting`} data-testid="office-waiting">
+            {richMessage('copy.ClubHub.a51a602b0a', {
+              p0: ' ',
+              p1:
+                pending > 0 ? (
+                  <b data-ui="count">{pending > 99 ? '99+' : number(pending)}</b>
+                ) : (
+                  number(0)
                 ),
-              })}
-            </span>
-          </div>
-          <button
-            type="button"
-            data-ui="primary"
-            className={s.officeEnter}
-            onClick={() => openPrimary('business')}
-          >
-            {richMessage('copy.ClubHub.851ea8409a')}
-          </button>
-        </div>
-        <OfficePriorities w={w} />
-      </div>
+              p2: overdue > 0 && (
+                <strong className={s.officeLate}>
+                  {richMessage('copy.ApprovalButtons.51598323eb', { p0: number(overdue) })}
+                </strong>
+              ),
+            })}
+          </span>
+        </span>
+        <span className={g.enter} aria-hidden="true">
+          <PixelIcon name="chevronRight" size={24} />
+        </span>
+      </button>
     </section>
   );
 }

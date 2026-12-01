@@ -7,6 +7,7 @@ import { progressionPreferences } from '../../../adapters/progressionPreferences
 import type { GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
 import { useGameState } from '../../../runtime/store';
+import { useSteadyQueue } from '../../../shared/lib/useSteadyFlag';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { modeSwitchBlocked, switchProgressMode } from '../../../entities/office';
 import s from '../../../shared/ui/styles/ProgressControls.module.css';
@@ -20,6 +21,7 @@ export function ProgressModeSwitch({
 }) {
   useTextLocale();
   const state = useGameState((state) => state);
+  const shown = useSteadyQueue(state);
   const w = state.view!.world;
   const mode = settingsOf(w).mode;
   const [request, setRequest] = useState<{ id: string; mode: typeof mode }>();
@@ -73,7 +75,7 @@ export function ProgressModeSwitch({
         data-progress-mode
         aria-label={displayMessage('copy.ProgressModeSwitch.2154238879')}
         aria-haspopup={progressionPreferences.skipExplanation() ? undefined : 'dialog'}
-        disabled={applying || modeSwitchBlocked(state)}
+        disabled={applying || modeSwitchBlocked(shown)}
         title={localizeValue(
           state.clockRunning ? sourceMessage('copy.ProgressModeSwitch.7150e07f7e') : undefined,
         )}

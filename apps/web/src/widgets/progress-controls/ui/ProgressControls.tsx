@@ -8,6 +8,7 @@ import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { currentDay, seasonLength } from '../../../../../../packages/engine/src/calendar';
 import { lazy, memo, Suspense, useEffect, useRef, useState } from 'react';
 import { gameActionsBlocked, useGameState } from '../../../runtime/store';
+import { useSteadyQueue } from '../../../shared/lib/useSteadyFlag';
 import {
   useProgression,
   type Pace,
@@ -102,6 +103,8 @@ export const ProgressControls = memo(function ProgressControls({
 }) {
   useTextLocale();
   const state = useGameState((state) => state);
+  // A setting sent in the background leaves the transport steady instead of flashing it disabled.
+  const shown = useSteadyQueue(state);
   const { running, pace, resultNotice } = useProgression(controller, (state) => state);
   const [report, setReport] = useState<string>();
   // When the clock stops itself (e.g. at a match eve) the toggle flips from stop to start; a
@@ -129,7 +132,7 @@ export const ProgressControls = memo(function ProgressControls({
       <button
         data-ui="link"
         className={p.nextEvent}
-        disabled={gameActionsBlocked(state) || blocked}
+        disabled={gameActionsBlocked(shown) || blocked}
         onClick={() => {
           const place = nextEventPlace(useNavigation.getState().page);
           if (place) openPrimary(place);
@@ -155,7 +158,7 @@ export const ProgressControls = memo(function ProgressControls({
             ? sourceMessage('copy.ProgressControls.c174b33064')
             : sourceMessage('copy.ProgressControls.53fa045696'),
         )}
-        disabled={!running && (blocked || gameActionsBlocked(state))}
+        disabled={!running && (blocked || gameActionsBlocked(shown))}
         onClick={() => {
           if (running) {
             userStop.current = true;
@@ -170,7 +173,7 @@ export const ProgressControls = memo(function ProgressControls({
         hintLayout="inline"
         aria-label={displayMessage('copy.ProgressControls.3aa0bc205e')}
         value={pace}
-        disabled={blocked || (!running && state.processing)}
+        disabled={blocked || (!running && shown.processing)}
         onValueChange={(value) => controller.setPace(value as Pace)}
       >
         {localizeValue(

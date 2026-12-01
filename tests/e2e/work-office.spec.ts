@@ -12,6 +12,7 @@ import {
   officeDialog,
   officeMenu,
   openArea,
+  openOfficeEffects,
   openOfficePage,
   openSponsors,
 } from './office';
@@ -67,8 +68,8 @@ for (const width of [360]) {
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     await page.getByRole('button', { name: '클럽하우스 홈으로', exact: true }).click();
     await expect(page.getByTestId('club-hub')).toBeVisible();
-    // The office itself still reads the effects in force.
-    await openOfficePage(page);
+    // The office still reads the effects in force, on their own page.
+    await openOfficeEffects(page);
     await expect(office.getByTestId('office-effects')).toBeVisible();
     // Each 구단 운영 address opens from itself and again after a reload, as the static deployment
     // serves it (→ARCH-23, →WEB-110); an older desk address lands on the same page.
