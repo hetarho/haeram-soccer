@@ -34,6 +34,15 @@ complete comparison and its acquisition histories from the committed source
 trial on `b2e52581e` with the one weight override. The earlier `candidate-*.json`
 files and findings below describe the first candidate at weight 0.50.
 
+A fifth world, `tr01-held-out`, was run after selecting the weight. From the
+normal 1930 founding through the opening of 1985 it closed 48 seasons and
+awarded 30 trophies in each version. The baseline had 16 of 22 winners with one
+observed employer and zero of seven repeat winners with multiple award clubs.
+The selected calibration had eight of 23 with one employer, 22 of 23 with a
+five-season spell and one of six repeat winners with multiple award clubs.
+Three of its winners had at least eight employers.
+`held-out-baseline.json` and `held-out-final.json` preserve both replays.
+
 A separate market sample used `scripts/market-seasons.ts`, fresh starts in 1965
 and 1995, two burn-in seasons, two measured seasons and seeds 0–1 in each era.
 At weights 0.50 and 0.75 the earlier era recorded 210 and 222 loans, respectively,

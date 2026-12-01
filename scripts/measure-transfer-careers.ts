@@ -68,6 +68,7 @@ const samples = {
   'tr01-b': { start: 1966, target: 1986 },
   'tr01-c': { start: 1986, target: 2018 },
   'tr01-lived': { start: 1930, target: 1970, owned: 3 },
+  'tr01-held-out': { start: 1930, target: 1985 },
 };
 const [seed, output, archivedSource] = process.argv.slice(2);
 const sample = samples[seed as keyof typeof samples];
