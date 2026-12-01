@@ -319,6 +319,7 @@
 - 261201 decided review/owner-strategy-261201: 구단 전략판을 유일한 반복 전략 편집점으로 채택했습니다. 직접 결정에는 저장된 기준을 안내하고 위임에는 단장의 실제 계획을 표시합니다. 기존 자금 투입·공사·계약·결재와 저장 형식은 보존합니다. 인디 게임의 사전 의도 표시와 재정 내역 탐색을 참고했으며 현지 21:00까지 사용성을 개선하고 검증합니다.
 - 261201 decided T1144: 360px에서 실제 역제안을 취소·거절한 두 경우 모두 결재함을 최종적으로 닫으면 포커스가 본문으로 빠졌습니다. 원래 진입 버튼에 포커스를 복원하는 수정을 채택하고, 결재 결과와 다음 줄 이동은 유지합니다.
 - 261201 decided T1138 T1144: 구단 전략판의 재계약 기조 짠물이 11개 외국어 팩에서 소금물을 뜻하는 것으로 확인됐습니다. 기존 메시지 ID와 한국어 저장 문장을 보존하고 각 언어의 긴축 재계약 뜻으로 바로잡습니다. 360px 독일어 사무실 상단의 결재 버튼 행은 18px 넘쳤으므로 T1144에서 키보드 복귀와 함께 해당 진입 행을 줄바꿈해 표시합니다.
+- 261201 decided T1138: desk02 takeover 261201: desk01-board on hq-dev1 stopped at 18:55 KST (owner: credits ran out) with T1137/T1140/T1141/T1143 integrated and T1138/T1139/T1142/T1144 uncommitted to results. Fast-forwarded the session to the desk01 branch and merged its pushed worker branches (lane board-strategies for T1138+T1139, task T1142, task T1144) as the starting point instead of redoing them; units finish and verify each task from that code. Workers run on Claude (orchestrator provider, AGENTS.md) with a separate review session.
 
 ## unlanded
 | id | tag | branch | commit | at |
