@@ -3,6 +3,7 @@ import { horizontalOverflow } from './layout';
 import { openArea, openOfficePage } from './office';
 import { openPersonnel } from './personnel-navigation';
 import { importLegacyDirection } from './legacy-direction';
+import { startCareer } from './start';
 
 test('reads the legacy direction in force on the board and its investment areas', async ({
   page,
@@ -36,3 +37,28 @@ test('reads the legacy direction in force on the board and its investment areas'
   ).toContainText('기본 운영');
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 });
+
+for (const viewport of [
+  { width: 360, height: 740 },
+  { width: 1280, height: 800 },
+]) {
+  test(`keeps the direction in force readable at ${viewport.width}x${viewport.height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await startCareer(page);
+    await openPersonnel(page, 'players');
+    const areas = page.getByTestId('direction-areas');
+    await expect(areas.getByRole('heading', { level: 3 })).toHaveText('구단 방향 · 기본 방향');
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+
+    const stadium = await openArea(page, '경기장');
+    await expect(stadium.locator('[data-strategy-fact="ticket"] dd')).toHaveText('보통');
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+
+    const board = (await openOfficePage(page)).getByTestId('strategy-board');
+    await expect(board.getByRole('heading', { name: '구단 전략판' })).toBeVisible();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  });
+}
