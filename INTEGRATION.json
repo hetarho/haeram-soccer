@@ -3776,7 +3776,142 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "b14a8c20-f32b-411c-9334-3c2e6ff6b2e9",
+    "owner": "tr01",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 492478
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
+    "cohort": [
+      {
+        "id": "5b6728e6d1a2c4272790c4d0",
+        "tag": "tr01",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-tr01-fdde41e7",
+        "head": "dcc3c5e4cdf286ea3bd48aefca03c0b07bce8f82",
+        "agentChecks": [
+          {
+            "id": "tr01-award-club",
+            "scenario": "Verify award-club attribution for a mover and a repeat winner on the fixed candidate.",
+            "steps": [
+              "Open Ballon d’Or for a known mover and compare the selected podium, winner list, and club totals with each archived award.",
+              "Open the player’s sheet, reload, and verify both rows for a repeat winner."
+            ],
+            "expected": "Each award retains its club at the time of the award; the player’s two wins and each club’s total agree with the archived podiums after reload.",
+            "observed": "Not run in this tool-less unit; host observation is pending.",
+            "evidence": [
+              "T1134 unit regressions and task result in spec/tasks/done/T1134.award-club-at-close.md"
+            ],
+            "status": "not-run",
+            "reason": "Integration-stage computer-use acceptance belongs to the capable host on its fixed candidate.",
+            "replaces": [
+              "award-club-after-transfer browser case"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "85b2d45965b2d07e73f2e8fb",
+        "tag": "np19",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+        "status": "paused",
+        "at": "2026-11-18T20:53:44.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "ea1a0db8eec814a3c131d34b",
+        "tag": "sv19",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-sv19-0cc2a73b",
+        "status": "paused",
+        "at": "2026-11-19T13:00:21.749Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bdd614ebd62a8dd70a0866a2",
+        "tag": "facauto",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-facauto-7fb6ee3c",
+        "status": "paused",
+        "at": "2026-11-19T16:52:06.078Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "fb13eadd7bf9b51d38f9f565",
+        "tag": "ovr20",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-ovr20-f773a1bb",
+        "status": "paused",
+        "at": "2026-11-20T03:33:51.725Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "4cfd772b0e7dc044bcc22ca4",
+        "tag": "fs24h",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fs24h-dbfd0a77",
+        "status": "paused",
+        "at": "2026-11-24T18:09:34.655Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2b5da33895e04a910703597e",
+        "tag": "rate30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rate30-0a1dbf4e",
+        "status": "paused",
+        "at": "2026-11-30T02:55:38.477Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "0f884f5cb8b6c435d96eb549",
+        "tag": "st30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-st30-f3d01c68",
+        "status": "paused",
+        "at": "2026-11-30T10:57:58.325Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "b2324e09b437c359764df794",
+        "tag": "land01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-land01-2643e347",
+        "status": "working",
+        "at": "2026-12-01T03:13:37.049Z",
+        "reason": "no-signal"
+      },
+      {
+        "tag": "tr01",
+        "branch": "gusta-session-start-tr01-fdde41e7",
+        "host": "hq-dev1-pve2-vm2",
+        "status": "no matching participant",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-01T06:19:35.359Z",
+    "deadline": "2026-12-01T10:50:43.216Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "01bdfe6a-80d5-4ec2-8e6f-b763fc42fedf",
