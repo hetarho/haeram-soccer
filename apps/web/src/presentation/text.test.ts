@@ -105,9 +105,9 @@ describe('source prose and display translation', () => {
         '새 구단주와 대규모 투자로 앞으로 몇 시즌 동안 전력이 크게 오를 전망이에요. 지금 전력 64.',
     });
     select(english.messages);
-    expect(localizeText(saved.title)).toBe('인수 attracts large investments');
+    expect(localizeText(saved.title)).toBe('인수 attracts major investment');
     expect(localizeText(saved.detail)).toBe(
-      "With a new owner and large-scale investment, the team's power is expected to rise significantly over the next few seasons. Now power 64.",
+      "A new owner and heavy investment should lift the team's strength considerably over the next few seasons. Current strength 64.",
     );
     for (const entry of registry.entries) {
       const pack: LocalePack = JSON.parse(readFileSync(new URL(entry.resource, directory), 'utf8'));
