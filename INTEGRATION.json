@@ -3738,7 +3738,152 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "ba0a00a1-e316-4c51-a704-28bd0a28c444",
+    "owner": "pg01",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 4126738
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "7c1f45cc20b4667723d0804d56fca02ee4259476",
+    "cohort": [
+      {
+        "id": "cf4ee309e7e0194c6efb6f6c",
+        "tag": "pg01",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-self-improve-pg01-f9cccc7d",
+        "head": "18c33ea3c2b7422468d8a4f35aee19eae4dc9c57",
+        "agentChecks": [
+          {
+            "id": "T1131-watched-material",
+            "scenario": "A seeded watched game on a narrow mobile screen exposes both retained match materials.",
+            "steps": [
+              "Open the final report for the watched fixture and switch from its shot map to its tactical report.",
+              "Inspect the rendered pitch, shot markers, tab labels and tactical content in the Chromium run."
+            ],
+            "expected": "Both retained tabs have readable content in the mobile viewport. The pass network tab is absent.",
+            "observed": "",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The coordinator will inspect the Chromium trace on the fixed integrated candidate.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "pg01",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [
+          "pnpm run verify:batch",
+          "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
+          "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
+        ],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "85b2d45965b2d07e73f2e8fb",
+        "tag": "np19",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+        "status": "paused",
+        "at": "2026-11-18T20:53:44.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "ea1a0db8eec814a3c131d34b",
+        "tag": "sv19",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-sv19-0cc2a73b",
+        "status": "paused",
+        "at": "2026-11-19T13:00:21.749Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bdd614ebd62a8dd70a0866a2",
+        "tag": "facauto",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-facauto-7fb6ee3c",
+        "status": "paused",
+        "at": "2026-11-19T16:52:06.078Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "fb13eadd7bf9b51d38f9f565",
+        "tag": "ovr20",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-ovr20-f773a1bb",
+        "status": "paused",
+        "at": "2026-11-20T03:33:51.725Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "4cfd772b0e7dc044bcc22ca4",
+        "tag": "fs24h",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fs24h-dbfd0a77",
+        "status": "paused",
+        "at": "2026-11-24T18:09:34.655Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2b5da33895e04a910703597e",
+        "tag": "rate30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rate30-0a1dbf4e",
+        "status": "paused",
+        "at": "2026-11-30T02:55:38.477Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "0f884f5cb8b6c435d96eb549",
+        "tag": "st30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-st30-f3d01c68",
+        "status": "paused",
+        "at": "2026-11-30T10:57:58.325Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "5e4438b8a25c1febf56534c7",
+        "tag": "fp01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fp01-54d300d1",
+        "status": "working",
+        "at": "2026-12-01T01:13:40.804Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "5b6728e6d1a2c4272790c4d0",
+        "tag": "tr01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-tr01-fdde41e7",
+        "status": "paused",
+        "at": "2026-12-01T03:56:45.776Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "b2324e09b437c359764df794",
+        "tag": "land01",
+        "branch": "gusta-session-start-land01-2643e347",
+        "host": "hq-dev1-pve2-vm2",
+        "status": "working",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-01T03:57:21.607Z",
+    "deadline": "2026-12-01T06:57:09.762Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "8c5ef85b-6005-428c-8467-3077af497db3",
