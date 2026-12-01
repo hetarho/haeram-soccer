@@ -16,17 +16,17 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 56 | 56 | - | 1 |
-| WEB | 237 | 237 | - | 0 |
+| WEB | 238 | 238 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 18 | 18 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 74 | 74 | - | 0 |
+| MATCH | 75 | 75 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
 | EURO | 4 | 4 | - | 0 |
-| HIST | 32 | 32 | - | 0 |
+| HIST | 33 | 33 | - | 0 |
 | SAVE | 78 | 78 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
 | PLAYER | 24 | 24 | - | 0 |
@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| result-preserving-progression-261201 | converted@261201 |
 | progression-speed-261201 | converted@261201 |
 | agent-read-cost-261201 | converted@261201 |
 | x10-record-reads-261130 | converted@261130 |
@@ -70,6 +71,8 @@
 | T1087 | Fix the first-play benchmark's new-game start | ARCH WEB | - | todo |
 | T1109 | Prepare first-play storage benchmark evidence | ARCH | T1087 | todo |
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
+| T1130 | Accelerate exact place fitting on supporting devices | ARCH MATCH | - | todo |
+| T1131 | Remove the watched match pass network | MATCH HIST WEB | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

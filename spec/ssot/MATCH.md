@@ -1,5 +1,5 @@
 # MATCH Observable match simulation
-> r74 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
+> r75 | Define one complete, calibrated probabilistic result for every match and, for the own club's matches, a script and a staged picture drawn from that result.
 
 ## decisions
 - MATCH-1 [o] Every match is settled once, as one joint probabilistic draw of its whole record (→!MATCH-22/26/27): two halves of 45 minutes plus added time, and extra time and a shoot-out where →MATCH-6 calls for them. The record is the only source of match facts; an own match's script and picture (→!MATCH-38/39) are made from it and never change it. ← one way of settling a match for every club, and a picture that cannot disagree with the record
@@ -201,8 +201,8 @@
     - a club's top-scorer share divides his league goals by the club's recorded league goals; it takes no allowance for own goals, which no record holds (→!MATCH-27). ← an estimated allowance would loosen the band without a measured fact
   - every band in this decision is a real-football range, not the window a row must hit: a row holds within 25% of its range's mean either side, never narrower than the range itself, and a row bounded at 0 (an at-most row) holds up to 25% above its cap. →MATCH-30's counters hold the same way. ← play that reads right is judged against real averages with room, not tuned into a narrow window at the cost of sensible choices
 - MATCH-24 [o] The live event line narrates notable actions with their cell and what the record and script state of them (→!MATCH-15) in Korean football media's terms (하프스페이스, 뒷공간, 아크 정면, 컷백, 니어/파 포스트, 세컨드 볼, 라인 브레이킹, 역습 and the like); it never changes outcomes, uses no invented zone names and never states a pressure, a body orientation or a relational space.
-- MATCH-25 [o] After an own match the owner watched, its post-match material is shown and kept as →MATCH-5 allows: a shot map (place, xG, outcome, header or foot), a pass network (average positions and passes between pairs) and a tactical report — where attacks came from by lane and band, entries, where the ball was won and lost, set pieces and decisive duels. ← it gives the owner grounds for manager and signing decisions
-  - all of it is read from the match's record and script (→!MATCH-38), never from the picture: a player's average position is the mean of his scripted touches, and a pair's passes the completed passes the script plays between them. ← the map and the match seen cannot disagree
+- MATCH-25 [o] After an own match the owner watched, its post-match material is shown and kept as →MATCH-5 allows: a shot map (place, xG, outcome, header or foot) and a tactical report — where attacks came from by lane and band, entries, where the ball was won and lost, set pieces and decisive duels. ← it gives the owner grounds for manager and signing decisions
+  - the shot map and tactical report read the match record and script (→!MATCH-38). Passer-to-receiver counts and average touch positions are never accumulated or retained as post-match material. A completed pass still names its participants during playback.
   - an own match the owner does not watch has no script and no post-match material; its record, statistics and final analysis stay (→WEB-22). ← writing them cost about 13% of an automatic-play week (measured 261119)
   - no heat map is drawn or kept — per match, per player or per season. ← material exists only for watched matches, so a season map would describe part of a season
 - MATCH-26 [o] Every match's record is the complete numerical result contract, with one meaning and unit for each value (→MATCH-3/4/13/27).
@@ -383,6 +383,7 @@
 - A career on an earlier match model moves to this one prospectively at its next safe boundary (→SAVE-23); its settled matches keep their records.
 
 ## chg
+- r75 261201 MATCH-25✎ watched shot map, pass network and tactical report→watched shot map and tactical report
 - r74 261201 MATCH-43✎ fixed r73 base/defence/routine/lift coefficients→calibrated coefficients for a higher ordinary level, wider upper range and stronger elite DF/GK credit · seeded grade targets→also allow exceptional seasons around 8.5–8.8 and check the coupled award anchor
 - r73 261201 MATCH-43✎ finishing cap/goal/assist 2.40/0.80/0.45→3.50/0.95/0.55 plus 0.40 for each goal after the first; uniform post-finishing scale→bounded role-weighted lift above 6.8 with seeded season targets and prospective settlement
 - r72 261130 MATCH-43✎ DF defence weight 1.10→1.55 and routine activity allowance 0.65→0.50

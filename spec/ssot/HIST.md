@@ -1,5 +1,5 @@
 # HIST Durable metrics and history
-> r32 | Define the browser-demo rules for durable metrics and history.
+> r33 | Define the browser-demo rules for durable metrics and history.
 
 ## decisions
 - HIST-1 [o] Always retain own-club season/career metrics, own settled match scores/player contributions/highlights, personnel tenures and meaningful commercial decisions.
@@ -57,7 +57,7 @@
 
 - HIST-16 [o] Own players keep season and career totals of the spatial counters and discipline — box entries, front-of-box entries, line-breaking passes, xT added, cut-backs, crosses, through balls, progressive carries, yellow and red cards, bans served (→MATCH-13, →MATCH-19). ← fans compare these across a career
   - Yellow/red career and season contributions belong to the club on the incident's recorded match side, including earlier own-club contributions from players who later leave. An opposing-side incident never adds to our club totals; league discipline still counts both sides under →=LEAGUE-15.
-  - per-match shot maps, pass networks and tactical reports of watched matches (→MATCH-25) live for the current season only and are deleted at the season close (→MATCH-5); no season map is kept.
+  - per-match shot maps and tactical reports of watched matches (→MATCH-25) live for the current season only and are deleted at the season close (→MATCH-5); no season map is kept.
   - other leagues' discipline tables are current-season facts (→LEAGUE-15); a closed season keeps none for players of clubs nobody owns.
 
 - HIST-17 [o] Every settled match's complete numerical result (→MATCH-26/27) enters the same world records and current-season comparison system.
@@ -116,6 +116,7 @@
 
 
 ## chg
+- r33 261201 HIST-16✎ current-season watched material includes pass networks→shot maps and tactical reports
 - r32 261130 HIST-25+ historic mark on every person a retained record names, an unmarked person deleted when he leaves football · HIST-23✎ kept at retirement when a podium, news item, own match record or transfer fact links him, else removed→kept or deleted by HIST-25 once he leaves football · HIST-8✎ +a person no record names leaves by HIST-25 · HIST-14✎ +kept or deleted by HIST-25
 - r31 261129 HIST-13✎ archived podium facts without ratings→optional season rating, rated minutes and awarded rating points · HIST-24+ retained own-match ratings and minute-weighted current-season aggregates
 - r30 261120 HIST-13✎ closing Club OVR for each domestic division or group champion→closing Club OVR for every archived domestic league club, with full ratings read on demand
