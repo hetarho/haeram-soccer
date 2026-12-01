@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| tr02 | ihaelam-ui-MacBookPro | pair | 2026-12-01T15:07Z | 2026-12-01T15:07Z | T1146 | gusta-session-start-tr02-01b5c45b | a8dd7ef6f874 | 99c508ff26a79a2c992dff9a |
+| tr02 | ihaelam-ui-MacBookPro | pair | 2026-12-01T15:07Z | 2026-12-01T15:07Z | - | gusta-session-start-tr02-01b5c45b | a8dd7ef6f | 99c508ff26a79a2c992dff9a |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -323,7 +323,13 @@
 - 261201 suggest T1144: de-DE translates 결재함 as 'Zahlungsbox' / short 'Bezahlt' (paid) and the count 건 as 'Gun' (copy.ApprovalButtons.db3f925b1f 'Zahlungsbox · Standby {p0}Gun {p1}' and the short office-menu label), already on main 4b22d3ef4 before desk01. Seen in the desk02 360px German walkthrough; the row fits, but the words are wrong. Worth a translation pass over the approval-queue labels in the 11 non-Korean packs (other languages may carry the same literal 건).
 - 261201 suggest T1144: desk02 walkthrough on 30f23f61a: in 1 of 13 one-off Chromium runs (the first run on a freshly started preview server, 1 worker) the reviewed row was not focused within 5 s after 결재함으로 returned to the queue; 10 consecutive repeats passed. That return focus predates T1144. If office-club-journeys.spec.ts or approval-requests.spec.ts flakes on toBeFocused after 결재함으로 in CI, look at the focus timing of the queue's re-render, not at T1144's close-to-launcher path.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1146 | tr02 | gusta-session-start-tr02-01b5c45b | a8dd7ef6f | 2026-12-01T15:07Z |
+
 ## log
+- 261201 T1146 done
 - 261201 fix e2e: contract-talks/cups-and-club read the saved direct guide instead of the removed plan row (CI 46654850059)
 - 261201 T1144 done
 - 261201 T1145 done
@@ -343,4 +349,3 @@
 - 261201 T1110 done
 - 261201 T1109 done
 - 261201 T1135 done
-- 261201 Bounded host sensitivity check, scratch only: halving NPC_MARKET.valueWeight from 0.50 to 0.25 in tr01-a (1996–2015) increased winners with dated moves in successive seasons from 6/19 on the unchanged candidate to 10/16, with no cross-club repeat winner in either short sample. No award or transfer draws were overridden. Keep the measured settings; this variant would worsen the annual-mover tail.
