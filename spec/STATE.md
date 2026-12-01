@@ -73,7 +73,6 @@
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1130 | Accelerate exact place fitting on supporting devices | ARCH MATCH | - | todo |
 | T1131 | Remove the watched match pass network | MATCH HIST WEB | - | todo |
-| T1135 | Calibrate permanent careers before and after takeover | WORLD HIST | T1132 T1133 T1134 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -89,7 +88,6 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 
 ## next
-- gusta-implement-task T1135
 - gusta-implement-task T1130 T1131
 - br03 + mn30 landed as 0.8.31: hq-dev1 takeover 261201 (the MacBook executor of gate e9f245d5 shut down at waiting-agent; its candidate 44a94cef6 never reached the remote): rebuilt the exact verified tree 0725738c2 as 02eaaf795 (f5b33963d + repair 4b3430a7f), ran test:contract on Linux (47 passed), observed the host checks in one-off Chromium at 390x844 (match-report-rating/T1073 and ballon-dor-rating/T1074 pass: new, retained, re-valued and ungraded reports and rated/legacy podiums equal their saved records, reload and player sheet usable), fast-forwarded main to 02eaaf795 (0.8.31) and retired the gate into integration history (abandoned from waiting-agent, receipts kept).
 - si01 landed as 0.8.33 by the same hq-dev1 takeover: merged 0.8.31 (signings.ts import and STATE rows resolved) and then sd01’s 0.8.32 (T1129), release:prepare, verify:batch passed on this host (3baa5e1b3: 564 files, 4,663 tests), T1114 MAX pace observed in one-off Chromium (x1/x2/x5/x10/max, MAX 계산되는 만큼 빠르게, 최대 0.01초에 하루; 1930.08.01 → 08.07 in 3 s), main fast-forwarded. Owner decisions still parked: review/agent-read-cost-261201 F5, review/progression-speed-261201 F3/F6, game-runtime-speed F9 (reports/261201-si01).
