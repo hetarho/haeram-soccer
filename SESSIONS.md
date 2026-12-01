@@ -311,6 +311,7 @@
 - 261201 decided WORLD-16 T1133: 상위권 영입 수요를 읽는 기준 → 실제 선발 자리의 개선 폭을 보고 1부 영구 영입은 보통 선수 한 명의 예산 기준을 넘더라도 이적료와 급여를 감당하는 거래를 검토한다. 대안은 전체 구단의 제안 횟수를 늘리는 것이나 이번 측정에서 확인된 문제는 예산 내 보강 후보가 수요에서 빠지는 경우다.
 - 261201 decided HIST-13 T1134: 시상 시점의 특수 소속 → 마감 정산 직전 실제 선수단(임대 중이면 임차 구단)을 기록한다. 무소속이면 그 시즌 리그 출전이 가장 많은 실제 팀, 동률이면 안정된 구단 ID 순으로 귀속한다. 집계 배열의 마지막 팀을 쓰는 대안은 같은 기록을 읽는 순서에 따라 팀이 뒤집힌다.
 - 261201 decided WORLD-16 T1135: 잦은 이동과 안정성을 재는 방법 → 같은 창의 유상 재매각, 연속 두 시즌의 영구 이적, 같은 팀에 5시즌 이상 재적한 관측 구간을 각각 센다. 평균 클럽 수 하나로 합치는 대안은 오랜 재적과 짧은 연속 이동을 구분하지 못한다.
+- 261201 decided T1132: T1132 runs on claude/sonnet@high instead of codex/gpt-6.1-terra@high: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 
 ## unlanded
 | id | tag | branch | commit | at |
