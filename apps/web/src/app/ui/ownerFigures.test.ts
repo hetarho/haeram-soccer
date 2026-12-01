@@ -2,6 +2,7 @@ import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Event, SeasonArchive, World } from '../../../../../packages/contracts/src/types';
+import { financialBreakdown } from '../../../../../packages/engine/src/finance';
 import { careerWorld } from '../../../../../packages/engine/src/career.testkit';
 import { SEASON_END_DAY, seasonDayOf } from '../../../../../packages/engine/src/calendar';
 import {
@@ -337,16 +338,34 @@ describe('the season books the money sheet leads with', () => {
     expect(seasonBooks(w)).toEqual({ income: '1000', expense: '600', result: '400' });
     expect(dividendOutlook(w, 50)).toMatchObject({ result: '400', amount: '200' });
   });
-  it("shows the club's result and runway in 구단 예산, and 팬 민심 only in the team overview", () => {
+  it('leads 구단 예산 with cash and fixed spending and keeps 팬 민심 in the team overview', () => {
     const w = owned();
     w.income = '1000';
     w.expense = '1600';
-    gameStore.setState({ view: { world: w, office: officeRead(w) } as View });
-    const budget = renderToStaticMarkup(createElement(ClubBudget, { w }));
+    w.delegationRequests = { contracts: 2, sales: 5 };
+    const view = { world: w, office: officeRead(w), finance: financialBreakdown(w) } as View;
+    gameStore.setState({ view });
+    const renderBudget = () => renderToStaticMarkup(createElement(ClubBudget, { w }));
+    const budget = renderBudget();
     expect(budget).not.toContain('<details');
     expect(budget).toContain('data-testid="season-result"');
     expect(budget).toContain('적자');
-    expect(budget.indexOf('season-result')).toBeLessThan(budget.indexOf('지금 현금'));
+    expect(budget.indexOf('보유 현금')).toBeLessThan(budget.indexOf('season-result'));
+    expect(budget.indexOf('다음 라운드 고정비')).toBeLessThan(budget.indexOf('season-result'));
+    expect(budget).toContain('지출 기준 · 아껴서');
+    expect(budget).toContain('매각 기준 · 끝까지 지키기');
+    expect(budget).toContain('적용 중 ·');
+    // The published cash summary is live while the office projection is withheld. It recovers on stop.
+    gameStore.setState({ clockRunning: true, view: { ...view, office: undefined } });
+    const running = renderBudget();
+    expect(running).toContain('보유 현금');
+    expect(running).toContain('다음 라운드 고정비');
+    expect(running).toContain(korean.messages['progression.clockRunning.dimReason']);
+    expect(running).not.toContain('data-budget-work');
+    gameStore.setState({ clockRunning: false, view: { ...view, office: undefined } });
+    expect(renderBudget()).toContain(korean.messages['copy.InvestmentView.d6008342de']);
+    gameStore.setState({ view });
+    expect(renderBudget()).toContain('data-budget-work');
     // The owner's sheet is his own money; the club's books live in 구단 예산.
     const sheet = renderToStaticMarkup(
       createElement(OwnerSheetBody, {

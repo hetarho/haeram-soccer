@@ -150,7 +150,14 @@ for (const viewport of [{ width: 360, height: 740 }]) {
     }
     // The books carry the work (→WEB-14).
     await openArea(page, '구단 예산');
-    await page.getByRole('button', { name: '수입·지출 장부', exact: true }).click();
+    const exposure = page.getByTestId('budget-exposure');
+    await expect(exposure).toContainText('보유 현금');
+    await expect(exposure).toContainText('다음 라운드 고정비');
+    const ledgerButton = page.getByRole('button', { name: '수입·지출 장부', exact: true });
+    expect((await ledgerButton.boundingBox())!.y).toBeLessThan(
+      (await page.getByTestId('budget-flow').boundingBox())!.y,
+    );
+    await ledgerButton.click();
     await expect(page.getByRole('region', { name: '수입과 지출 장부' })).toContainText('시설 공사');
     await page.getByRole('button', { name: '장부 확인 마치기', exact: true }).click();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);

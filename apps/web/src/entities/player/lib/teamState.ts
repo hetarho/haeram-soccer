@@ -113,8 +113,7 @@ export function strengthPlace(ratings: readonly number[], own: number) {
  * The HUD cash sheet's facts (→WEB-44): the next round's fixed costs and a year's by kind, the
  * players' wages always and the other kinds only while they cost anything.
  */
-export function fixedCosts(w: World) {
-  const costs = operatingCosts(w);
+export function fixedCosts(costs: ReturnType<typeof operatingCosts>) {
   const kinds = (
     [
       [sourceMessage('copy.FinancialBreakdown.4bdab1482a'), costs.playerWages],

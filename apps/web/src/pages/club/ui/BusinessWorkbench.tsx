@@ -142,6 +142,42 @@ function SponsorContractCard({
   );
 }
 
+export function FinanceLedger({ state }: { state: ClientState }) {
+  useTextLocale();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        data-ui="secondary"
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          event.currentTarget.focus();
+          setOpen(true);
+        }}
+      >
+        {richMessage('copy.BusinessWorkbench.d851b471fd')}
+      </button>
+      {open && (
+        <Dialog
+          label={displayMessage('copy.BusinessWorkbench.70849d271d')}
+          onClose={() => setOpen(false)}
+          wide
+          actions={
+            <div className={s.close}>
+              <button onClick={() => setOpen(false)}>
+                {richMessage('copy.BusinessWorkbench.03f0b3fcee')}
+              </button>
+            </div>
+          }
+        >
+          <FinancialBreakdown w={state.view!.world} breakdown={state.view!.finance} />
+        </Dialog>
+      )}
+    </>
+  );
+}
+
 export function BusinessWorkbench({
   state,
   client,
@@ -204,7 +240,7 @@ function MoneyWorkbench({
   const sponsorViews = state.view!.sponsors.filter(
     (view) => !selectedSlot || view.slot === selectedSlot,
   );
-  const [sheet, setSheet] = useState<'ledger' | 'legacy'>();
+  const [sheet, setSheet] = useState<'legacy'>();
   const [message, setMessage] = useState('');
   const games = Math.max(
     1,
@@ -275,14 +311,7 @@ function MoneyWorkbench({
             </div>
             <p className={s.note}>{richMessage('copy.BusinessWorkbench.e706f1ff91')}</p>
             <div className={s.detailActions}>
-              <button
-                onClick={(event) => {
-                  event.currentTarget.focus();
-                  setSheet('ledger');
-                }}
-              >
-                {richMessage('copy.BusinessWorkbench.d851b471fd')}
-              </button>
+              <FinanceLedger state={state} />
               {localizeValue(
                 legacy && (
                   <button
@@ -508,22 +537,7 @@ function MoneyWorkbench({
         ),
       )}
       {localizeValue(
-        sheet === 'ledger' ? (
-          <Dialog
-            label={displayMessage('copy.BusinessWorkbench.70849d271d')}
-            onClose={() => setSheet(undefined)}
-            wide
-            actions={
-              <div className={s.close}>
-                <button onClick={() => setSheet(undefined)}>
-                  {richMessage('copy.BusinessWorkbench.03f0b3fcee')}
-                </button>
-              </div>
-            }
-          >
-            <FinancialBreakdown w={w} breakdown={finance} />
-          </Dialog>
-        ) : sheet === 'legacy' && legacy ? (
+        sheet === 'legacy' && legacy ? (
           <Dialog
             label={displayMessage('copy.BusinessWorkbench.32f99e0fd9')}
             onClose={() => setSheet(undefined)}
