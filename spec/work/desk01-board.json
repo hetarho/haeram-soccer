@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-01T08:27:51.374Z",
-  "sourceCommit": "46d6b6936d6d674ef5418ec5605d3ea4fad8243e",
+  "snapshotAt": "2026-12-01T09:20:14.578Z",
+  "sourceCommit": "d893241943c7fc90738e8070e70b775292b175b6",
   "group": {
     "id": "desk01-board",
     "branch": "gusta-session-self-improve-desk01-8be49c97",
@@ -12,7 +12,32 @@
       "reviewers": 2,
       "maxPending": 8
     },
-    "push": null,
+    "agentChecks": [
+      {
+        "id": "T1143-first-career-guide",
+        "scenario": "통합 후보에서 새 구단주가 도움말의 세 단계를 따라 경기 준비, 관전, 선수 육성 정책에 접근한다.",
+        "steps": [
+          "390×844 화면에서 새 커리어의 설정 메뉴로 도움말을 연다. 세 단계의 문구를 읽고 초기 완료 표시를 확인한다.",
+          "클럽하우스의 NEXT MATCH에서 상세 리포트를 열어 감독의 선발 11명과 유니폼 선택을 확인한다. 팀에서 선수와 스태프를 찾고 구단주 사무실의 구단 전략판에서 선수단 투자 항목을 찾는다.",
+          "하단 위임 설정에서 경기 전날 보고를 보고받기로 설정한다. 자동 모드의 재생과 수동 모드의 다음 이벤트를 각각 사용해 경기 전날 보고에 도달하고 관전하기를 누른다.",
+          "첫 경기와 선수 성장이 기록된 뒤 데스크톱에서 키보드로 도움말을 다시 열고 완료 표시를 확인한 다음 Escape로 닫는다."
+        ],
+        "expected": "도움말의 조작 이름이 실제 화면과 일치한다. 상세 리포트에서 감독이 고른 선발과 선택 가능한 유니폼을 확인할 수 있다. 두 모드의 하단 버튼으로 설정된 경기 전날 보고에 도달하고 관전하기로 경기를 연다. 팀과 구단 전략판에 접근할 수 있고, 도움말을 다시 열면 실제 경기와 성장 기록에 맞춰 완료 표시가 나타난다.",
+        "observed": "워커에서 브라우저 관찰을 수행하지 않았습니다.",
+        "evidence": [],
+        "status": "not-run",
+        "reason": "이 워커에는 컴퓨터 사용 도구가 없습니다. 호스트가 고정된 통합 후보에서 확인합니다.",
+        "replaces": [
+          "e2e:first-career-guide-live-actions-and-milestones"
+        ],
+        "stage": "integration",
+        "required": true,
+        "owner": "host",
+        "candidate": null,
+        "duplicationReason": "기존 start.spec.ts는 문구, 초기 완료 상태, 닫기 버튼 크기와 닫은 뒤의 저장 데이터 일치를 확인합니다. 호스트 체크는 실제 게임 동선과 기록 획득 후의 완료 표시를 확인합니다."
+      }
+    ],
+    "push": "gusta-session-self-improve-desk01-8be49c97",
     "review": "all",
     "taskScope": [
       "T1137",
@@ -24,7 +49,7 @@
       "T1143"
     ],
     "lastRun": {
-      "id": "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76",
+      "id": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
       "adapter": "builtin",
       "providers": {
         "worker": {
@@ -45,40 +70,22 @@
           "version": "codex-cli 0.172.0"
         }
       ],
-      "startedAt": "2026-12-01T08:11:30.271Z",
-      "stoppedAt": "2026-12-01T08:27:46.701Z",
-      "dispatched": 6,
+      "startedAt": "2026-12-01T08:27:56.943Z",
+      "stoppedAt": "2026-12-01T09:20:09.714Z",
+      "dispatched": 2,
       "outcome": "interrupted",
       "failures": [
         {
           "attempt": "7a88539e-f619-48fa-90fa-67a91fe0874e",
           "role": "worker",
-          "error": "adapter timeout"
+          "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
         },
         {
-          "attempt": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
-          "role": "worker",
-          "error": "adapter timeout"
-        },
-        {
-          "attempt": "dcda4cda-909f-464a-a931-08e634e95ffc",
-          "role": "worker",
-          "error": "adapter timeout"
-        },
-        {
-          "attempt": "7a88539e-f619-48fa-90fa-67a91fe0874e",
-          "role": "worker",
-          "error": "adapter exited 1: codex 실행 실패 (interrupted)"
-        },
-        {
-          "attempt": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
-          "role": "worker",
-          "error": "adapter exited 1: codex 실행 실패 (interrupted)"
-        },
-        {
-          "attempt": "dcda4cda-909f-464a-a931-08e634e95ffc",
-          "role": "worker",
-          "error": "adapter exited 1: codex 실행 실패 (interrupted)"
+          "attempt": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+          "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+          "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+          "role": "integration",
+          "error": "통합을 완료하지 못했습니다. 후보 작업 공간을 보존했습니다. work status/recover로 확인하세요."
         }
       ],
       "autopilot": true,
@@ -89,17 +96,17 @@
     "total": 7,
     "completed": 0,
     "remaining": 7,
-    "running": 0,
-    "review": 0,
-    "blocked": 3,
-    "unassigned": 4
+    "running": 3,
+    "review": 1,
+    "blocked": 0,
+    "unassigned": 3
   },
   "tasks": [
     {
       "id": "T1137",
       "title": "Bring club direction controls into the owner office",
       "dep": [],
-      "status": "blocked"
+      "status": "doing"
     },
     {
       "id": "T1138",
@@ -121,13 +128,13 @@
       "id": "T1140",
       "title": "Read today’s strategy and upcoming fixture from home",
       "dep": [],
-      "status": "blocked"
+      "status": "doing"
     },
     {
       "id": "T1141",
       "title": "Keep assignment choices in the delegation dialog",
       "dep": [],
-      "status": "blocked"
+      "status": "verifying"
     },
     {
       "id": "T1142",
@@ -141,7 +148,7 @@
       "id": "T1143",
       "title": "Point first-session help at real owner decisions",
       "dep": [],
-      "status": "todo"
+      "status": "approved"
     }
   ],
   "attempts": [
@@ -153,12 +160,13 @@
         "T1137"
       ],
       "lane": null,
-      "owner": "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-1",
+      "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1",
       "contributors": [
-        "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-1"
+        "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-1",
+        "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1"
       ],
-      "status": "blocked",
-      "reason": "adapter exited 1: codex 실행 실패 (interrupted)",
+      "status": "doing",
+      "reason": null,
       "createdAt": "2026-12-01T08:11:30.822Z",
       "startCommit": "46d6b6936d6d674ef5418ec5605d3ea4fad8243e",
       "dispatch": {
@@ -187,8 +195,8 @@
       "contributors": [
         "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-2"
       ],
-      "status": "blocked",
-      "reason": "adapter exited 1: codex 실행 실패 (interrupted)",
+      "status": "doing",
+      "reason": null,
       "createdAt": "2026-12-01T08:11:48.131Z",
       "startCommit": "46d6b6936d6d674ef5418ec5605d3ea4fad8243e",
       "dispatch": {
@@ -217,8 +225,8 @@
       "contributors": [
         "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-3"
       ],
-      "status": "blocked",
-      "reason": "adapter exited 1: codex 실행 실패 (interrupted)",
+      "status": "verifying",
+      "reason": null,
       "createdAt": "2026-12-01T08:12:01.981Z",
       "startCommit": "46d6b6936d6d674ef5418ec5605d3ea4fad8243e",
       "dispatch": {
@@ -234,6 +242,116 @@
         "error": "adapter exited 1: codex 실행 실패 (interrupted)",
         "summary": null
       }
+    },
+    {
+      "id": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "group": "desk01-board",
+      "taskId": "T1143",
+      "tasks": [
+        "T1143"
+      ],
+      "lane": null,
+      "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1",
+      "contributors": [
+        "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1"
+      ],
+      "status": "approved",
+      "reason": "검증 실패: git diff --check HEAD^ HEAD",
+      "createdAt": "2026-12-01T08:27:57.185Z",
+      "startCommit": "d6b3d1cac024035b4e16860c173cea2e095cbcea",
+      "verifiedCommit": "66154b79be2058312fb63c419a1505d21e6a4043",
+      "submittedBase": "d893241943c7fc90738e8070e70b775292b175b6",
+      "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+      "submittedAt": "2026-12-01T08:48:34.000Z",
+      "risk": null,
+      "agentChecks": [
+        {
+          "id": "T1143-first-career-guide",
+          "scenario": "통합 후보에서 새 구단주가 도움말의 세 단계를 따라 경기 준비, 관전, 선수 육성 정책에 접근한다.",
+          "steps": [
+            "390×844 화면에서 새 커리어의 설정 메뉴로 도움말을 연다. 세 단계의 문구를 읽고 초기 완료 표시를 확인한다.",
+            "클럽하우스의 NEXT MATCH에서 상세 리포트를 열어 감독의 선발 11명과 유니폼 선택을 확인한다. 팀에서 선수와 스태프를 찾고 구단주 사무실의 구단 전략판에서 선수단 투자 항목을 찾는다.",
+            "하단 위임 설정에서 경기 전날 보고를 보고받기로 설정한다. 자동 모드의 재생과 수동 모드의 다음 이벤트를 각각 사용해 경기 전날 보고에 도달하고 관전하기를 누른다.",
+            "첫 경기와 선수 성장이 기록된 뒤 데스크톱에서 키보드로 도움말을 다시 열고 완료 표시를 확인한 다음 Escape로 닫는다."
+          ],
+          "expected": "도움말의 조작 이름이 실제 화면과 일치한다. 상세 리포트에서 감독이 고른 선발과 선택 가능한 유니폼을 확인할 수 있다. 두 모드의 하단 버튼으로 설정된 경기 전날 보고에 도달하고 관전하기로 경기를 연다. 팀과 구단 전략판에 접근할 수 있고, 도움말을 다시 열면 실제 경기와 성장 기록에 맞춰 완료 표시가 나타난다.",
+          "observed": "워커에서 브라우저 관찰을 수행하지 않았습니다.",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "이 워커에는 컴퓨터 사용 도구가 없습니다. 호스트가 고정된 통합 후보에서 확인합니다.",
+          "replaces": [
+            "e2e:first-career-guide-live-actions-and-milestones"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "기존 start.spec.ts는 문구, 초기 완료 상태, 닫기 버튼 크기와 닫은 뒤의 저장 데이터 일치를 확인합니다. 호스트 체크는 실제 게임 동선과 기록 획득 후의 완료 표시를 확인합니다."
+        }
+      ],
+      "dispatch": {
+        "id": "ec9fa3db-8e08-41e7-aced-9d3072c2d44f",
+        "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-01T08:48:39.042Z",
+        "finishedAt": "2026-12-01T08:50:02.884Z",
+        "error": null,
+        "summary": "T1143 (commit 66154b79b against d89324194) meets both acceptance items and WEB-16. All three guide steps now point to controls that actually exist. Step 1 sends the owner to the home NEXT MATCH card and its 상세 리포트 button to check the manager's XI, with an optional fixture kit. Step 2 uses the bottom 위임 설정 button (ApprovalButtons in ProgressControls). That opens the office modal, whose matchEve row offers 보고받기. Step 2 also covers ▶ in auto mode and 다음 이벤트 in manual mode, then 관전하기 ▶ on the match-eve card. Step 3 points to 팀 and to the 구단 전략판 in 구단주 사무실. Every label is reused from an existing message ID through displayMessage. The parameters are named and all 12 locale packs are translated as whole sentences. The guide reads no game state and writes no records. The debut and player-growth marks still come from the live goals. Dropping done('preparation') is safe because the engine never publishes a 'preparation' goal. The start.spec assertions now check the new gameplay wording per step, that no completion mark shows at first, the close button's hit target and viewport bounds, that the dialog hides on close, and that the exported world is unchanged. The worker reports that the task-tier check passed, including i18n validation across 12 locales. Browser e2e and the agent walkthrough are honestly handed to the host and CI. Only optional P3 notes remain."
+      },
+      "review": {
+        "id": "acd47c9d-3faf-4c43-9138-8454ab3cad89",
+        "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1143 (commit 66154b79b against d89324194) meets both acceptance items and WEB-16. All three guide steps now point to controls that actually exist. Step 1 sends the owner to the home NEXT MATCH card and its 상세 리포트 button to check the manager's XI, with an optional fixture kit. Step 2 uses the bottom 위임 설정 button (ApprovalButtons in ProgressControls). That opens the office modal, whose matchEve row offers 보고받기. Step 2 also covers ▶ in auto mode and 다음 이벤트 in manual mode, then 관전하기 ▶ on the match-eve card. Step 3 points to 팀 and to the 구단 전략판 in 구단주 사무실. Every label is reused from an existing message ID through displayMessage. The parameters are named and all 12 locale packs are translated as whole sentences. The guide reads no game state and writes no records. The debut and player-growth marks still come from the live goals. Dropping done('preparation') is safe because the engine never publishes a 'preparation' goal. The start.spec assertions now check the new gameplay wording per step, that no completion mark shows at first, the close button's hit target and viewport bounds, that the dialog hides on close, and that the exported world is unchanged. The worker reports that the task-tier check passed, including i18n validation across 12 locales. Browser e2e and the agent walkthrough are honestly handed to the host and CI. Only optional P3 notes remain.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/contracts/src/source-messages.ts:3895",
+            "message": "T1143 removed the promotional intro from PlayGuide.tsx. Its three messages (copy.PlayGuide.9c10f26482, 6569e91b3e, 5843e2d3b3) are no longer referenced by any code but remain in the source resource and all 12 locale packs. Consider deleting them so translators don't keep maintaining dead copy."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.module.css:1",
+            "message": "T1143: the .intro selectors (.intro > span, .intro h2, .intro p) no longer match any element now that the intro block is gone. They could be removed, keeping the .note rule they share a block with."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:46",
+            "message": "T1143 step 2 puts ‘NEXT MATCH’ in quotes as the name of the match-eve report. WEB-83 does call it the NEXT MATCH report, but the card itself is labelled 'MATCH · 내일 경기' (copy.MatchReportCard.937d98b3d5), and NEXT MATCH is the heading on the home fixture card. A new owner may look for a label that isn't on the card. Consider quoting the card's real label, or describing the report without quotes."
+          }
+        ],
+        "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+        "baseCommit": "d893241943c7fc90738e8070e70b775292b175b6",
+        "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+        "createdAt": "2026-12-01T08:48:34.728Z",
+        "finishedAt": "2026-12-01T08:50:02.834Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1143",
+          "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+          "at": "2026-12-01T08:48:33.964Z",
+          "verification": [
+            {
+              "command": "/home/deep/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task",
+              "startedAt": "2026-12-01T08:41:17.632Z",
+              "finishedAt": "2026-12-01T08:48:33.817Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/home/deep/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task",
+          "startedAt": "2026-12-01T08:41:17.632Z",
+          "finishedAt": "2026-12-01T08:48:33.817Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -1041,6 +1159,695 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 775,
+      "at": "2026-12-01T08:27:56.971Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "codex",
+              "model": "gpt-6.2-sol",
+              "version": "codex-cli 0.172.0"
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.333 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "codex",
+              "model": "gpt-6.2-sol",
+              "version": "codex-cli 0.172.0"
+            }
+          ],
+          "startedAt": "2026-12-01T08:27:56.943Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 776,
+      "at": "2026-12-01T08:27:57.185Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+        "group": "desk01-board",
+        "taskId": "T1143",
+        "tasks": [
+          "T1143"
+        ],
+        "lane": null,
+        "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1",
+        "contributors": [
+          "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-01T08:27:57.185Z",
+        "startCommit": "d6b3d1cac024035b4e16860c173cea2e095cbcea"
+      }
+    },
+    {
+      "sequence": 777,
+      "at": "2026-12-01T08:28:03.615Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 778,
+      "at": "2026-12-01T08:28:04.597Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "b5597598-3007-48ef-b742-3ae8af2ccb0a",
+          "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-01T08:28:04.597Z"
+        }
+      }
+    },
+    {
+      "sequence": 779,
+      "at": "2026-12-01T08:28:04.912Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "b5597598-3007-48ef-b742-3ae8af2ccb0a",
+          "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-01T08:28:04.597Z"
+        }
+      }
+    },
+    {
+      "sequence": 780,
+      "at": "2026-12-01T08:28:20.152Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 781,
+      "at": "2026-12-01T08:28:20.516Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 782,
+      "at": "2026-12-01T08:30:58.282Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "push": "gusta-session-self-improve-desk01-8be49c97"
+      }
+    },
+    {
+      "sequence": 783,
+      "at": "2026-12-01T08:41:16.862Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "agentChecks": [
+          {
+            "id": "T1143-first-career-guide",
+            "scenario": "통합 후보에서 새 구단주가 도움말의 세 단계를 따라 경기 준비, 관전, 선수 육성 정책에 접근한다.",
+            "steps": [
+              "390×844 화면에서 새 커리어의 설정 메뉴로 도움말을 연다. 세 단계의 문구를 읽고 초기 완료 표시를 확인한다.",
+              "클럽하우스의 NEXT MATCH에서 상세 리포트를 열어 감독의 선발 11명과 유니폼 선택을 확인한다. 팀에서 선수와 스태프를 찾고 구단주 사무실의 구단 전략판에서 선수단 투자 항목을 찾는다.",
+              "하단 위임 설정에서 경기 전날 보고를 보고받기로 설정한다. 자동 모드의 재생과 수동 모드의 다음 이벤트를 각각 사용해 경기 전날 보고에 도달하고 관전하기를 누른다.",
+              "첫 경기와 선수 성장이 기록된 뒤 데스크톱에서 키보드로 도움말을 다시 열고 완료 표시를 확인한 다음 Escape로 닫는다."
+            ],
+            "expected": "도움말의 조작 이름이 실제 화면과 일치한다. 상세 리포트에서 감독이 고른 선발과 선택 가능한 유니폼을 확인할 수 있다. 두 모드의 하단 버튼으로 설정된 경기 전날 보고에 도달하고 관전하기로 경기를 연다. 팀과 구단 전략판에 접근할 수 있고, 도움말을 다시 열면 실제 경기와 성장 기록에 맞춰 완료 표시가 나타난다.",
+            "observed": "워커에서 브라우저 관찰을 수행하지 않았습니다.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "이 워커에는 컴퓨터 사용 도구가 없습니다. 호스트가 고정된 통합 후보에서 확인합니다.",
+            "replaces": [
+              "e2e:first-career-guide-live-actions-and-milestones"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "기존 start.spec.ts는 문구, 초기 완료 상태, 닫기 버튼 크기와 닫은 뒤의 저장 데이터 일치를 확인합니다. 호스트 체크는 실제 게임 동선과 기록 획득 후의 완료 표시를 확인합니다."
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 784,
+      "at": "2026-12-01T08:41:16.862Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "agentChecks": [
+          {
+            "id": "T1143-first-career-guide",
+            "scenario": "통합 후보에서 새 구단주가 도움말의 세 단계를 따라 경기 준비, 관전, 선수 육성 정책에 접근한다.",
+            "steps": [
+              "390×844 화면에서 새 커리어의 설정 메뉴로 도움말을 연다. 세 단계의 문구를 읽고 초기 완료 표시를 확인한다.",
+              "클럽하우스의 NEXT MATCH에서 상세 리포트를 열어 감독의 선발 11명과 유니폼 선택을 확인한다. 팀에서 선수와 스태프를 찾고 구단주 사무실의 구단 전략판에서 선수단 투자 항목을 찾는다.",
+              "하단 위임 설정에서 경기 전날 보고를 보고받기로 설정한다. 자동 모드의 재생과 수동 모드의 다음 이벤트를 각각 사용해 경기 전날 보고에 도달하고 관전하기를 누른다.",
+              "첫 경기와 선수 성장이 기록된 뒤 데스크톱에서 키보드로 도움말을 다시 열고 완료 표시를 확인한 다음 Escape로 닫는다."
+            ],
+            "expected": "도움말의 조작 이름이 실제 화면과 일치한다. 상세 리포트에서 감독이 고른 선발과 선택 가능한 유니폼을 확인할 수 있다. 두 모드의 하단 버튼으로 설정된 경기 전날 보고에 도달하고 관전하기로 경기를 연다. 팀과 구단 전략판에 접근할 수 있고, 도움말을 다시 열면 실제 경기와 성장 기록에 맞춰 완료 표시가 나타난다.",
+            "observed": "워커에서 브라우저 관찰을 수행하지 않았습니다.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "이 워커에는 컴퓨터 사용 도구가 없습니다. 호스트가 고정된 통합 후보에서 확인합니다.",
+            "replaces": [
+              "e2e:first-career-guide-live-actions-and-milestones"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": "기존 start.spec.ts는 문구, 초기 완료 상태, 닫기 버튼 크기와 닫은 뒤의 저장 데이터 일치를 확인합니다. 호스트 체크는 실제 게임 동선과 기록 획득 후의 완료 표시를 확인합니다."
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 785,
+      "at": "2026-12-01T08:41:16.945Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 786,
+      "at": "2026-12-01T08:41:17.435Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 787,
+      "at": "2026-12-01T08:41:17.492Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 788,
+      "at": "2026-12-01T08:48:34.000Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "66154b79be2058312fb63c419a1505d21e6a4043",
+        "submittedBase": "d893241943c7fc90738e8070e70b775292b175b6",
+        "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+        "submittedAt": "2026-12-01T08:48:34.000Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1143",
+            "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+            "at": "2026-12-01T08:48:33.964Z",
+            "verification": [
+              {
+                "command": "/home/deep/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task",
+                "startedAt": "2026-12-01T08:41:17.632Z",
+                "finishedAt": "2026-12-01T08:48:33.817Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/home/deep/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task",
+            "startedAt": "2026-12-01T08:41:17.632Z",
+            "finishedAt": "2026-12-01T08:48:33.817Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 789,
+      "at": "2026-12-01T08:48:34.062Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "b5597598-3007-48ef-b742-3ae8af2ccb0a",
+          "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-01T08:28:04.597Z",
+          "finishedAt": "2026-12-01T08:48:34.062Z",
+          "error": null,
+          "summary": "T1143의 첫 도움말을 12개 언어에서 갱신했습니다. 감독이 고른 선발 11명과 선택 가능한 유니폼, 하단 진행 버튼에서 경기 전날 보고를 거쳐 관전하는 방법, 팀과 구단 전략판으로 가는 경로를 안내합니다. 홍보 문구와 실제 기록에 연결되지 않은 준비 완료 표시를 제거했고, 첫 경기와 선수 성장의 완료 표시는 기존 기록을 따릅니다. 기존 브라우저 테스트의 문구 검증을 갱신했습니다. 작업 단계의 타입 검사, 린트, 포맷, 번역 검증과 영향 단위 테스트 3,057개가 통과했습니다. 브라우저 테스트는 Chromium CI에, 실제 플레이 확인과 공동 검증은 호스트에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 790,
+      "at": "2026-12-01T08:48:34.135Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1",
+        "contributors": [
+          "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-1",
+          "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 791,
+      "at": "2026-12-01T08:48:34.239Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+      }
+    },
+    {
+      "sequence": 792,
+      "at": "2026-12-01T08:48:34.728Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "acd47c9d-3faf-4c43-9138-8454ab3cad89",
+          "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/reviewer-1",
+          "status": "reviewing",
+          "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+          "baseCommit": "d893241943c7fc90738e8070e70b775292b175b6",
+          "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+          "createdAt": "2026-12-01T08:48:34.728Z"
+        }
+      }
+    },
+    {
+      "sequence": 793,
+      "at": "2026-12-01T08:48:39.042Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "ec9fa3db-8e08-41e7-aced-9d3072c2d44f",
+          "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-01T08:48:39.042Z"
+        }
+      }
+    },
+    {
+      "sequence": 794,
+      "at": "2026-12-01T08:48:39.094Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "ec9fa3db-8e08-41e7-aced-9d3072c2d44f",
+          "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-01T08:48:39.042Z"
+        }
+      }
+    },
+    {
+      "sequence": 795,
+      "at": "2026-12-01T08:48:41.129Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 796,
+      "at": "2026-12-01T08:49:12.291Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "reason": "Checkpoint the existing interrupted worker changes before clean runner resumption; original dispatch has exited."
+      }
+    },
+    {
+      "sequence": 797,
+      "at": "2026-12-01T08:49:12.594Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "Checkpoint the existing interrupted worker changes before clean runner resumption; original dispatch has exited."
+      }
+    },
+    {
+      "sequence": 798,
+      "at": "2026-12-01T08:49:12.862Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "Checkpoint the existing interrupted worker changes before clean runner resumption; original dispatch has exited."
+      }
+    },
+    {
+      "sequence": 799,
+      "at": "2026-12-01T08:49:49.299Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 800,
+      "at": "2026-12-01T08:50:00.158Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+      "taskId": "T1137",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 801,
+      "at": "2026-12-01T08:50:02.834Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "acd47c9d-3faf-4c43-9138-8454ab3cad89",
+          "owner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1143 (commit 66154b79b against d89324194) meets both acceptance items and WEB-16. All three guide steps now point to controls that actually exist. Step 1 sends the owner to the home NEXT MATCH card and its 상세 리포트 button to check the manager's XI, with an optional fixture kit. Step 2 uses the bottom 위임 설정 button (ApprovalButtons in ProgressControls). That opens the office modal, whose matchEve row offers 보고받기. Step 2 also covers ▶ in auto mode and 다음 이벤트 in manual mode, then 관전하기 ▶ on the match-eve card. Step 3 points to 팀 and to the 구단 전략판 in 구단주 사무실. Every label is reused from an existing message ID through displayMessage. The parameters are named and all 12 locale packs are translated as whole sentences. The guide reads no game state and writes no records. The debut and player-growth marks still come from the live goals. Dropping done('preparation') is safe because the engine never publishes a 'preparation' goal. The start.spec assertions now check the new gameplay wording per step, that no completion mark shows at first, the close button's hit target and viewport bounds, that the dialog hides on close, and that the exported world is unchanged. The worker reports that the task-tier check passed, including i18n validation across 12 locales. Browser e2e and the agent walkthrough are honestly handed to the host and CI. Only optional P3 notes remain.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/contracts/src/source-messages.ts:3895",
+              "message": "T1143 removed the promotional intro from PlayGuide.tsx. Its three messages (copy.PlayGuide.9c10f26482, 6569e91b3e, 5843e2d3b3) are no longer referenced by any code but remain in the source resource and all 12 locale packs. Consider deleting them so translators don't keep maintaining dead copy."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.module.css:1",
+              "message": "T1143: the .intro selectors (.intro > span, .intro h2, .intro p) no longer match any element now that the intro block is gone. They could be removed, keeping the .note rule they share a block with."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:46",
+              "message": "T1143 step 2 puts ‘NEXT MATCH’ in quotes as the name of the match-eve report. WEB-83 does call it the NEXT MATCH report, but the card itself is labelled 'MATCH · 내일 경기' (copy.MatchReportCard.937d98b3d5), and NEXT MATCH is the heading on the home fixture card. A new owner may look for a label that isn't on the card. Consider quoting the card's real label, or describing the report without quotes."
+            }
+          ],
+          "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+          "baseCommit": "d893241943c7fc90738e8070e70b775292b175b6",
+          "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+          "createdAt": "2026-12-01T08:48:34.728Z",
+          "finishedAt": "2026-12-01T08:50:02.834Z"
+        }
+      }
+    },
+    {
+      "sequence": 802,
+      "at": "2026-12-01T08:50:02.884Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "ec9fa3db-8e08-41e7-aced-9d3072c2d44f",
+          "runner": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-01T08:48:39.042Z",
+          "finishedAt": "2026-12-01T08:50:02.884Z",
+          "error": null,
+          "summary": "T1143 (commit 66154b79b against d89324194) meets both acceptance items and WEB-16. All three guide steps now point to controls that actually exist. Step 1 sends the owner to the home NEXT MATCH card and its 상세 리포트 button to check the manager's XI, with an optional fixture kit. Step 2 uses the bottom 위임 설정 button (ApprovalButtons in ProgressControls). That opens the office modal, whose matchEve row offers 보고받기. Step 2 also covers ▶ in auto mode and 다음 이벤트 in manual mode, then 관전하기 ▶ on the match-eve card. Step 3 points to 팀 and to the 구단 전략판 in 구단주 사무실. Every label is reused from an existing message ID through displayMessage. The parameters are named and all 12 locale packs are translated as whole sentences. The guide reads no game state and writes no records. The debut and player-growth marks still come from the live goals. Dropping done('preparation') is safe because the engine never publishes a 'preparation' goal. The start.spec assertions now check the new gameplay wording per step, that no completion mark shows at first, the close button's hit target and viewport bounds, that the dialog hides on close, and that the exported world is unchanged. The worker reports that the task-tier check passed, including i18n validation across 12 locales. Browser e2e and the agent walkthrough are honestly handed to the host and CI. Only optional P3 notes remain."
+        }
+      }
+    },
+    {
+      "sequence": 803,
+      "at": "2026-12-01T08:50:03.003Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 804,
+      "at": "2026-12-01T08:50:09.288Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 805,
+      "at": "2026-12-01T09:20:09.540Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+      "taskId": "T1143",
+      "previousStatus": "integrating",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "reason": "검증 실패: git diff --check HEAD^ HEAD"
+      }
+    },
+    {
+      "sequence": 806,
+      "at": "2026-12-01T09:20:09.715Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "72f6006a-74a3-4e7c-a3bb-0fa346eb15f2",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "codex",
+              "model": "gpt-6.2-sol",
+              "version": "codex-cli 0.172.0"
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.333 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "codex",
+              "model": "gpt-6.2-sol",
+              "version": "codex-cli 0.172.0"
+            }
+          ],
+          "startedAt": "2026-12-01T08:27:56.943Z",
+          "stoppedAt": "2026-12-01T09:20:09.714Z",
+          "dispatched": 2,
+          "outcome": "interrupted",
+          "failures": [
+            {
+              "attempt": "7a88539e-f619-48fa-90fa-67a91fe0874e",
+              "role": "worker",
+              "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+            },
+            {
+              "attempt": "1abf4db7-3098-4b76-b304-c226e8b6825b",
+              "submissionId": "9f847ec1-4d9b-4544-8637-6a0ac9df7d80",
+              "commit": "66154b79be2058312fb63c419a1505d21e6a4043",
+              "role": "integration",
+              "error": "통합을 완료하지 못했습니다. 후보 작업 공간을 보존했습니다. work status/recover로 확인하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 807,
+      "at": "2026-12-01T09:20:11.195Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
       }
     }
   ]
