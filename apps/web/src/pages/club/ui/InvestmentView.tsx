@@ -35,8 +35,13 @@ import {
   INVESTMENT_PAGES,
   type InvestmentArea,
 } from '../../../shared/routing/investmentAreas';
-import { openStaff, useControlRequest, useFacilityRequest } from '../../../shared/routing/state';
-import { BusinessWorkbench } from './BusinessWorkbench';
+import {
+  openStaff,
+  openStrategyBoard,
+  useControlRequest,
+  useFacilityRequest,
+} from '../../../shared/routing/state';
+import { BusinessWorkbench, FinanceLedger } from './BusinessWorkbench';
 import { InvestmentTotals } from './InvestmentTotals';
 import { StrategyBoard, StrategyFacts } from './StrategyBoard';
 import { TaskReturn } from './TaskReturn';
@@ -526,6 +531,27 @@ function InvestmentDetails({
   const w = state.view!.world;
   const blocked = useGameState(gameActionsBlocked);
   const office = useOfficeRead(w);
+  if (area === 'finance') {
+    return (
+      <section aria-label={displayMessage('copy.BusinessWorkbench.0bfdd0eaa8')}>
+        <ClubBudget
+          w={w}
+          titled={false}
+          currentActions={<FinanceLedger state={state} />}
+          onOpenStrategy={() => openStrategyBoard('finance')}
+          currentDetails={
+            <>
+              <StrategyFacts w={w} area={area} linked />
+              <details className={s.financeDetails}>
+                <summary>{richMessage('office.strategy.effects')}</summary>
+                <InvestmentTotals w={w} area={area} />
+              </details>
+            </>
+          }
+        />
+      </section>
+    );
+  }
   return (
     <>
       {office && (
@@ -538,11 +564,6 @@ function InvestmentDetails({
       )}
       {office ? (
         <>
-          {area === 'finance' && (
-            <Card surface="sheet" className={s.panel}>
-              <ClubBudget w={w} titled={false} />
-            </Card>
-          )}
           {area === 'firstTeam' && (
             <FacilityUpgrade w={w} client={client} part="training" office={office} />
           )}
@@ -553,7 +574,6 @@ function InvestmentDetails({
             <FacilityUpgrade w={w} client={client} part="stadium" office={office} />
           )}
           {area === 'coaches' && <CoachingInvestment w={w} office={office} />}
-          {area === 'finance' && <BusinessWorkbench state={state} client={client} part="finance" />}
         </>
       ) : (
         <RunningDimmer>
@@ -637,10 +657,15 @@ export function InvestmentView({ state, client }: { state: ClientState; client: 
               <h2>{localizeValue(selected.title)}</h2>
               <p>{localizeValue(selected.description)}</p>
             </header>
-            <InvestmentTotals w={w} area={selected.id} />
-            <StrategyFacts w={w} area={selected.id} linked />
+            {selected.id !== 'finance' && (
+              <>
+                <InvestmentTotals w={w} area={selected.id} />
+                <StrategyFacts w={w} area={selected.id} linked />
+              </>
+            )}
             {localizeValue(
-              selected.id !== 'firstTeam' &&
+              selected.id !== 'finance' &&
+                selected.id !== 'firstTeam' &&
                 selected.id !== 'youth' &&
                 selected.id !== 'stadium' && (
                   <div className={s.hero}>

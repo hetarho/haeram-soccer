@@ -7259,6 +7259,13 @@ export const sourceMessages = {
   'delegation.detail.recruitment': '선수 영입·영입 협상과 영입 기조·단장·감독 지원',
   'delegation.detail.academy': '유소년 투자·유스 디렉터 급여와 육성 방침',
   'budget.title': '구단 예산',
+  'finance.nextRound': '다음 라운드 고정비',
+  'finance.policy.title': '이번 시즌 운영 기준',
+  'finance.policy.lead':
+    '직접 맡은 업무에서는 저장한 기준을 참고해 결정하세요. 위임한 업무에서는 요청과 담당자가 정한 계획을 볼 수 있어요.',
+  'finance.guide.spend': '지출 기준 · {step}',
+  'finance.guide.sales': '매각 기준 · {step}',
+  'finance.policy.applied': '적용 중 · {step}',
   'budget.lead': '시즌마다 돈이 어디서 들어와 어디로 나갔는지, 단장이 무엇에 썼는지 봐요.',
   'budget.meta.closed': '{season} · {rank}위로 마감',
   'budget.meta.open': '{season} · 진행 중 · {round}라운드까지',

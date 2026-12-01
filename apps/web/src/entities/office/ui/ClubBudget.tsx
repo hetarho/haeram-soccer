@@ -7,6 +7,7 @@ import type { BudgetLine, SeasonBudget } from '../../../../../../packages/engine
 import {
   BUDGET_RESPONSIBILITIES,
   requestLabel,
+  requestOf,
   RESPONSIBILITY_NAMES,
 } from '../../../../../../packages/engine/src/delegation-info';
 import { POLICY_INFO } from '../../../../../../packages/engine/src/policy';
@@ -14,7 +15,7 @@ import { isDelegated } from '../../../../../../packages/engine/src/responsibilit
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
 import type { OfficeRead } from '../../../runtime/officeRead';
 import { useStoppedRead } from '../../../shared/lib/useStoppedRead';
-import { openDecisionSettings } from '../../../shared/routing/state';
+import { useGameState } from '../../../runtime/store';
 import { Card } from '../../../shared/ui/Card';
 import { Money } from '../../../shared/ui/Money';
 import { SeasonStepper } from '../../../shared/ui/SeasonStepper';
@@ -228,7 +229,6 @@ function planSummary(w: World, plan: DelegatePlan) {
     money = (value: string) => compactMoney(value, code, w.year);
   switch (plan.key) {
     case 'recruitment':
-      return localizeValue(floorLine(w, plan));
     case 'contracts':
     case 'sales':
       return localizeValue(floorLine(w, plan));
@@ -248,18 +248,55 @@ function planSummary(w: World, plan: DelegatePlan) {
 
 /**
  * The 단장's plan for this season (→`delegatePlan`): for each money work he holds, his income →
- * capital → budget → committed → left steps, then every work with who decides it and his plan in a few words.
- * Read only; who decides and the request change on the delegation page.
+ * capital → budget → committed → left steps. The six decision rows lead with the owner's saved guide
+ * or the delegate's actual step and plan. The strategy board owns edits.
  */
 function SeasonPlan({ w, office }: { w: World; office: OfficeRead }) {
   useTextLocale();
   const shown = (['recruitment', 'academy'] as const).filter((key) => isDelegated(w, key));
   return (
-    <section className={s.plans} aria-label={displayMessage('budget.plans.title')}>
+    <section className={s.plans} aria-label={displayMessage('finance.policy.title')}>
       <header className={s.groupHead}>
-        <h4>{richMessage('budget.plans.title')}</h4>
-        <small>{richMessage('budget.plans.lead')}</small>
+        <h4>{richMessage('finance.policy.title')}</h4>
+        <small>{richMessage('finance.policy.lead')}</small>
       </header>
+      <ul className={s.planList}>
+        {localizeValue(
+          BUDGET_RESPONSIBILITIES.map((key) => {
+            const { plan } = office.delegation[key],
+              delegated = isDelegated(w, key);
+            return (
+              <li key={key} data-budget-work={key} data-delegated={delegated || undefined}>
+                <span className={s.label}>{localizeValue(RESPONSIBILITY_NAMES[key])}</span>
+                <span className={s.who}>
+                  {localizeValue(
+                    delegated
+                      ? displayMessage('budget.plans.delegated', {
+                          post: plan.delegate.postLabel,
+                          request: requestLabel(key, plan.request),
+                        })
+                      : displayMessage('budget.plans.direct'),
+                  )}
+                </span>
+                <div className={s.guidance}>
+                  <strong>
+                    {richMessage(
+                      delegated
+                        ? 'finance.policy.applied'
+                        : key === 'sales'
+                          ? 'finance.guide.sales'
+                          : 'finance.guide.spend',
+                      { step: requestLabel(key, delegated ? plan.level : requestOf(w, key)) },
+                    )}
+                  </strong>
+                  {delegated && <small>{planSummary(w, plan)}</small>}
+                </div>
+              </li>
+            );
+          }),
+        )}
+      </ul>
+      {shown.length > 0 && <h4 className={s.planHeading}>{richMessage('budget.plans.title')}</h4>}
       {localizeValue(
         shown.map((key) => {
           const plan = office.delegation[key].plan;
@@ -276,48 +313,22 @@ function SeasonPlan({ w, office }: { w: World; office: OfficeRead }) {
           );
         }),
       )}
-      <ul className={s.planList}>
-        {localizeValue(
-          BUDGET_RESPONSIBILITIES.map((key) => {
-            const { plan } = office.delegation[key],
-              delegated = isDelegated(w, key);
-            return (
-              <li key={key} data-delegated={delegated || undefined}>
-                <span className={s.label}>{localizeValue(RESPONSIBILITY_NAMES[key])}</span>
-                <span className={s.who}>
-                  {localizeValue(
-                    delegated
-                      ? displayMessage('budget.plans.delegated', {
-                          post: plan.delegate.postLabel,
-                          request: requestLabel(key, plan.request),
-                        })
-                      : displayMessage('budget.plans.direct'),
-                  )}
-                </span>
-                <b className={s.amount}>{localizeValue(delegated ? planSummary(w, plan) : '')}</b>
-              </li>
-            );
-          }),
-        )}
-      </ul>
-      <div className={s.planActions}>
-        <button
-          type="button"
-          data-ui="secondary"
-          aria-haspopup="dialog"
-          onClick={() => openDecisionSettings('recruitment')}
-        >
-          {richMessage('delegation.note.open')}
-        </button>
-      </div>
     </section>
   );
 }
 
 /** This year's fixed costs at today's contracts, one line each with its share as a quiet bar. */
-function Forecast({ w, code }: { w: World; code: string }) {
+function Forecast({
+  w,
+  code,
+  operating,
+}: {
+  w: World;
+  code: string;
+  operating: OfficeRead['costs'];
+}) {
   useTextLocale();
-  const costs = fixedCosts(w),
+  const costs = fixedCosts(operating),
     annual = BigInt(costs.annual);
   return (
     <section className={s.forecast} aria-label={displayMessage('budget.forecast.title')}>
@@ -360,18 +371,31 @@ function Forecast({ w, code }: { w: World; code: string }) {
  * kept — with that season's transfers. The season in progress adds the 단장's plan in his terms and
  * this year's fixed costs. `titled` is false under a tab that already names it.
  */
-export function ClubBudget({ w, titled = true }: { w: World; titled?: boolean }) {
+export function ClubBudget({
+  w,
+  titled = true,
+  currentActions,
+  currentDetails,
+  onOpenStrategy,
+}: {
+  w: World;
+  titled?: boolean;
+  currentActions?: ReactNode;
+  currentDetails?: ReactNode;
+  onOpenStrategy?: () => void;
+}) {
   useTextLocale();
-  const office = useStoppedRead('office');
-  const [chosen, setYear] = useState(w.year);
-  if (!office) return <p role="status">{richMessage('copy.InvestmentView.d6008342de')}</p>;
-  const years = office.budgets.map((season) => season.year),
-    budget = office.budgets.find((season) => season.year === chosen) ?? office.budgets.at(-1)!,
-    year = budget.year;
-  const code = clubOf(w).country,
-    result = BigInt(budget.income) - BigInt(budget.expense),
-    current = year === w.year,
-    net = BigInt(budget.transfers.outFees) - BigInt(budget.transfers.inFees);
+  const office = useStoppedRead('office', w.id);
+  const running = useStoppedRead('running');
+  const costs = useGameState((state) =>
+    state.view?.world.id === w.id ? state.view.finance?.costs : undefined,
+  );
+  const [chosen, setYear] = useState<number>();
+  const budget =
+    office?.budgets.find((season) => season.year === (chosen ?? w.year)) ?? office?.budgets.at(-1);
+  const current = !budget || budget.year === w.year;
+  const code = clubOf(w).country;
+  const money = (value: string) => <Money value={value} code={code} year={w.year} plain />;
   return (
     <section
       className={s.budget}
@@ -379,71 +403,140 @@ export function ClubBudget({ w, titled = true }: { w: World; titled?: boolean })
       data-testid="club-budget"
     >
       <header className={s.head}>
-        <div>
-          {localizeValue(titled && <h3>{richMessage('budget.title')}</h3>)}
-          <small>{richMessage('budget.lead')}</small>
-        </div>
-        <SeasonStepper years={years} value={year} current={w.year} onChange={setYear} />
+        {titled && <h3>{richMessage('budget.title')}</h3>}
+        {!budget && (
+          <small>
+            {richMessage('budget.meta.open', { season: seasonName(w.year), round: w.round })}
+          </small>
+        )}
+        {budget && office && (
+          <SeasonStepper
+            years={office.budgets.map((season) => season.year)}
+            value={budget.year}
+            current={w.year}
+            onChange={(year) => setYear(year === w.year ? undefined : year)}
+          />
+        )}
       </header>
-      <Card
-        as="div"
-        surface="ticket"
-        className={s.verdict}
-        meta={
-          budget.closed
-            ? displayMessage('budget.meta.closed', {
-                season: seasonName(year),
-                rank: number(budget.rank ?? 0),
-              })
-            : displayMessage('budget.meta.open', { season: seasonName(year), round: w.round })
-        }
-        title={
-          <span className={s.result}>
-            <span
-              className={result > 0n ? s.up : result < 0n ? s.down : undefined}
-              data-testid="season-result"
-            >
-              {localizeValue(
-                result === 0n
-                  ? displayMessage('budget.result.even')
-                  : displayMessage(
-                      result > 0n ? 'budget.result.surplus' : 'budget.result.deficit',
-                      {
-                        amount: compactMoney(
-                          (result < 0n ? -result : result).toString(),
-                          code,
-                          year,
-                        ),
-                      },
-                    ),
+      {current && (
+        <>
+          <dl
+            className={s.exposure}
+            data-testid="budget-exposure"
+            aria-label={displayMessage('budget.meta.open', {
+              season: seasonName(w.year),
+              round: w.round,
+            })}
+          >
+            <div>
+              <dt>{richMessage('copy.ClubCashSummary.861779d896')}</dt>
+              <dd>{money(w.cash)}</dd>
+            </div>
+            {costs && (
+              <>
+                <div>
+                  <dt>{richMessage('finance.nextRound')}</dt>
+                  <dd>{money(costs.nextRound)}</dd>
+                </div>
+                <div>
+                  <dt>{richMessage('copy.BusinessWorkbench.d69ab3db74')}</dt>
+                  <dd>{money(costs.annual)}</dd>
+                </div>
+              </>
+            )}
+          </dl>
+          {currentActions}
+        </>
+      )}
+      {budget && office ? (
+        <>
+          <SeasonHistory w={w} budget={budget} code={code} />
+          {current && (
+            <>
+              <SeasonPlan w={w} office={office} />
+              {onOpenStrategy && (
+                <button
+                  type="button"
+                  data-ui="secondary"
+                  className={s.boardAction}
+                  onClick={onOpenStrategy}
+                >
+                  {richMessage('office.strategy.title')}
+                </button>
               )}
-            </span>
+              <Forecast w={w} code={code} operating={office.costs} />
+              {currentDetails}
+            </>
+          )}
+        </>
+      ) : (
+        <p role="status">
+          {richMessage(
+            running ? 'progression.clockRunning.dimReason' : 'copy.InvestmentView.d6008342de',
+          )}
+        </p>
+      )}
+    </section>
+  );
+}
+
+function SeasonHistory({ w, budget, code }: { w: World; budget: SeasonBudget; code: string }) {
+  useTextLocale();
+  const year = budget.year,
+    result = BigInt(budget.income) - BigInt(budget.expense),
+    net = BigInt(budget.transfers.outFees) - BigInt(budget.transfers.inFees);
+  return (
+    <Card
+      as="div"
+      surface="ticket"
+      className={s.verdict}
+      meta={
+        budget.closed
+          ? displayMessage('budget.meta.closed', {
+              season: seasonName(year),
+              rank: number(budget.rank ?? 0),
+            })
+          : displayMessage('budget.meta.open', { season: seasonName(year), round: w.round })
+      }
+      title={
+        <span className={s.result}>
+          <span
+            className={result > 0n ? s.up : result < 0n ? s.down : undefined}
+            data-testid="season-result"
+          >
+            {localizeValue(
+              result === 0n
+                ? displayMessage('budget.result.even')
+                : displayMessage(result > 0n ? 'budget.result.surplus' : 'budget.result.deficit', {
+                    amount: compactMoney((result < 0n ? -result : result).toString(), code, year),
+                  }),
+            )}
+          </span>
+          {budget.closed && (
             <small className={s.cash}>
-              {richMessage(budget.closed ? 'budget.cash.closed' : 'budget.cash.now', {
+              {richMessage('budget.cash.closed', {
                 cash: <Money value={budget.cash} code={code} year={year} plain />,
               })}
             </small>
-          </span>
-        }
-      >
-        <MoneyFlow budget={budget} code={code} />
-        <p className={s.transfers}>
-          {richMessage('budget.transfers', {
-            in: number(budget.transfers.in),
-            inFees: compactMoney(budget.transfers.inFees, code, year),
-            out: number(budget.transfers.out),
-            outFees: compactMoney(budget.transfers.outFees, code, year),
-          })}{' '}
-          {localizeValue(
-            net !== 0n &&
-              displayMessage(net > 0n ? 'budget.transfers.netGain' : 'budget.transfers.netSpend', {
-                net: compactMoney((net < 0n ? -net : net).toString(), code, year),
-              }),
           )}
-        </p>
-      </Card>
-      {localizeValue(current && <SeasonPlan w={w} office={office} />)}
-      {localizeValue(current && <Forecast w={w} code={code} />)}
-    </section>
+        </span>
+      }
+    >
+      <MoneyFlow budget={budget} code={code} />
+      <p className={s.transfers}>
+        {richMessage('budget.transfers', {
+          in: number(budget.transfers.in),
+          inFees: compactMoney(budget.transfers.inFees, code, year),
+          out: number(budget.transfers.out),
+          outFees: compactMoney(budget.transfers.outFees, code, year),
+        })}{' '}
+        {localizeValue(
+          net !== 0n &&
+            displayMessage(net > 0n ? 'budget.transfers.netGain' : 'budget.transfers.netSpend', {
+              net: compactMoney((net < 0n ? -net : net).toString(), code, year),
+            }),
+        )}
+      </p>
+    </Card>
   );
 }
