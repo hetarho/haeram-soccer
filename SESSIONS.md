@@ -316,19 +316,6 @@
 - 261201 decided T1138 T1144: 구단 전략판의 재계약 기조 짠물이 11개 외국어 팩에서 소금물을 뜻하는 것으로 확인됐습니다. 기존 메시지 ID와 한국어 저장 문장을 보존하고 각 언어의 긴축 재계약 뜻으로 바로잡습니다. 360px 독일어 사무실 상단의 결재 버튼 행은 18px 넘쳤으므로 T1144에서 키보드 복귀와 함께 해당 진입 행을 줄바꿈해 표시합니다.
 - 261201 decided T1138: desk02 takeover 261201: desk01-board on hq-dev1 stopped at 18:55 KST (owner: credits ran out) with T1137/T1140/T1141/T1143 integrated and T1138/T1139/T1142/T1144 uncommitted to results. Fast-forwarded the session to the desk01 branch and merged its pushed worker branches (lane board-strategies for T1138+T1139, task T1142, task T1144) as the starting point instead of redoing them; units finish and verify each task from that code. Workers run on Claude (orchestrator provider, AGENTS.md) with a separate review session.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1143 | work | gusta-session-self-improve-desk01-8be49c97 | 02a619a5c86d | 2026-12-01T09:20Z |
-| T1137 | work | gusta-session-self-improve-desk01-8be49c97 | 9764a56da09b | 2026-12-01T09:44Z |
-| T1141 | work | gusta-session-self-improve-desk01-8be49c97 | 8e6c71133e7b | 2026-12-01T09:47Z |
-| T1140 | work | gusta-session-self-improve-desk01-8be49c97 | 35efe2b84eab | 2026-12-01T09:53Z |
-| T1138 | desk02 | gusta-session-start-desk02-510db7fd | 00fb1fb61 | 2026-12-01T12:18Z |
-| T1139 | desk02 | gusta-session-start-desk02-510db7fd | d37e5d22daa3 | 2026-12-01T12:23Z |
-| T1142 | desk02 | gusta-session-start-desk02-510db7fd | f6d6ffecf80c | 2026-12-01T12:27Z |
-| T1145 | desk02 | gusta-session-start-desk02-510db7fd | bbf427778c5a | 2026-12-01T12:33Z |
-| T1144 | desk02 | gusta-session-start-desk02-510db7fd | 5cb30a179361 | 2026-12-01T12:41Z |
-
 ## log
 - 261201 T1144 done
 - 261201 T1145 done
