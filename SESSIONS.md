@@ -325,8 +325,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T1136 | tc01 | gusta-session-start-tc01-ecaa8034 | 3d58f9f371e8 | 2026-12-01T07:33Z |
+| T1143 | work | gusta-session-self-improve-desk01-8be49c97 | 02a619a5c86d | 2026-12-01T09:20Z |
 
 ## log
+- 261201 T1143 integrated
 - 261201 gusta-update-ssot WEB ECON and gusta-create-task: owner strategy board, finance and decision guidance, scouts at b4ecc26b2
 - 261201 T1136 done
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
@@ -346,4 +348,3 @@
 - 261201 gusta-create-task WORLD r19 HIST r34 -> T1132 T1133 T1134 T1135. GUSTA lint clean of errors. T1131 freshness warning refers to its HIST-16 pass-network task, outside this HIST-13 change.
 - 261201 gusta-create-task WORLD HIST start
 - 261201 WORLD r19 and HIST r34: funded permanent moves, window resale and the club at award time; no active task cites either changed decision.
-- 261201 gusta-update-ssot WORLD-16 HIST-13 start
