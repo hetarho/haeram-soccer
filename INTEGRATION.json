@@ -3716,8 +3716,32 @@
       "head": "113eec25683ee7b85311b17eaea30eb92216e3f6",
       "land": "main",
       "status": "ready",
-      "at": "2026-12-01T05:14:25.866Z",
-      "agentChecks": [],
+      "at": "2026-12-01T05:14:46.553Z",
+      "agentChecks": [
+        {
+          "id": "tr01-award-club",
+          "scenario": "Verify award-club attribution for a mover and a repeat winner on the fixed candidate.",
+          "steps": [
+            "Open Ballon d’Or for a known mover and compare the selected podium, winner list, and club totals with each archived award.",
+            "Open the player’s sheet, reload, and verify both rows for a repeat winner."
+          ],
+          "expected": "Each award retains its club at the time of the award; the player’s two wins and each club’s total agree with the archived podiums after reload.",
+          "observed": "Not run in this tool-less unit; host observation is pending.",
+          "evidence": [
+            "T1134 unit regressions and task result in spec/tasks/done/T1134.award-club-at-close.md"
+          ],
+          "status": "not-run",
+          "reason": "Integration-stage computer-use acceptance belongs to the capable host on its fixed candidate.",
+          "replaces": [
+            "award-club-after-transfer browser case"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        }
+      ],
       "verificationCommands": [],
       "reason": "session-ended"
     },
