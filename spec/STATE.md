@@ -91,6 +91,7 @@
 | ti30-tests | 2 | 3 | 3 | 0 | 0 | 0 | 0 | 2026-11-30T06:05:26.775Z | [history](work/ti30-tests.json) |
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
+| desk01-board | 3 | 7 | 0 | 7 | 0 | 0 | 3 | 2026-12-01T08:27:51.374Z | [history](work/desk01-board.json) |
 
 ## next
 - gusta-implement-task T1137 (owner strategy board, desk01).
