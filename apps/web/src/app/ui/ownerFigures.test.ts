@@ -24,7 +24,7 @@ import { CashAlarm } from '../../widgets/cash-alarm';
 import { ClubOverview } from '../../widgets/club-overview';
 import { GameOver } from '../../pages/game-over';
 import { HudCash } from './HudCash';
-import { ClubBudget, OwnerSheetBody } from '../../entities/office';
+import { ClubBudget, OwnerSheetBody, OwnerStrategyBody } from '../../entities/office';
 import { seasonBooks } from '../../entities/player';
 import {
   businessChance,
@@ -502,11 +502,33 @@ describe('the HUD and the 구단주 sheet (→WEB-114, WEB-97)', () => {
         onCommand: async () => true,
       }),
     );
-    for (const heading of ['내 돈이 오가는 곳', '시즌별 내 자산', '사업 투자', '자금 투입', '배당'])
+    for (const heading of [
+      '내 돈이 오가는 곳',
+      '시즌별 내 자산',
+      '사업 투자 비중',
+      '자금 투입',
+      '배당 비율',
+    ])
       expect(markup).toContain(heading);
     expect(markup).toContain('data-testid="owner-lock"');
     const primaries = [...markup.matchAll(/<button([^>]*data-ui="primary"[^>]*)>/g)];
-    expect(primaries.length).toBe(3);
+    expect(primaries.length).toBe(1);
+    const board = renderToStaticMarkup(
+      createElement(OwnerStrategyBody, {
+        w,
+        lock,
+        sending: false,
+        message: '',
+        onCommand: async () => true,
+      }),
+    );
+    const policyButtons = [...board.matchAll(/<button([^>]*data-ui="primary"[^>]*)>/g)];
+    expect(policyButtons).toHaveLength(2);
+    expect(policyButtons.every(([, attributes]) => attributes.includes('disabled=""'))).toBe(true);
+    expect(board).toContain('data-control="stake"');
+    expect(board).toContain('data-control="dividend"');
+    expect(board).not.toContain('자금 투입 금액');
+    expect(markup).not.toContain('data-control="stake"');
     expect(primaries.every(([, attributes]) => attributes.includes('disabled=""'))).toBe(true);
     // The slider is a draft: it previews while the clock runs.
     expect(/<input[^>]*type="range"[^>]*>/.exec(markup)![0]).not.toContain('disabled');

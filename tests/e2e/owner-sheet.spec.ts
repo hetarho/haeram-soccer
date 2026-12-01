@@ -6,6 +6,7 @@ import type { World } from '../../packages/contracts/src/types';
 import { acknowledgeEvents } from './events';
 import { horizontalOverflow, settle } from './layout';
 import { startFlow } from './start';
+import { openOfficePage } from './office';
 
 /** Imports a career that has an owner beside its club (→WEB-114) and opens it. */
 async function importCareer(page: Page, w: World) {
@@ -57,20 +58,37 @@ for (const viewport of [{ width: 360, height: 740 }]) {
     await sheet.getByRole('tab', { name: '내 자산', exact: true }).click();
     for (const section of ['내 돈이 오가는 곳', '시즌별 내 자산', '사업 투자', '자금 투입', '배당'])
       await expect(sheet).toContainText(section);
-    // The stake slider previews its odds before anything applies (→OWNER-7, WEB-36).
-    await sheet.getByRole('slider', { name: /사업에 걸기/ }).fill('40');
-    await expect(sheet).toContainText('자금의 40%를 사업에 걸기');
-    await expect(sheet).toContainText('성공 60%');
-    // It settles monthly, winning or losing 5% of what is staked (→OWNER-7).
-    await expect(sheet).toContainText('정산마다 투자금의 5%를 벌거나 잃어요');
+    await expect(sheet.getByRole('slider')).toHaveCount(1);
+    const injection = sheet.getByRole('slider', { name: '자금 투입 금액' });
+    await injection.fill('7');
     await settle(page);
     const sheetBox = (await sheet.boundingBox())!;
     expect(sheetBox.x).toBeGreaterThanOrEqual(0);
     expect(sheetBox.x + sheetBox.width).toBeLessThanOrEqual(viewport.width);
-    // The last section is reachable inside the sheet.
-    const dividend = sheet.getByRole('slider', { name: '배당 비율', exact: true });
-    await dividend.scrollIntoViewIfNeeded();
-    await expect(dividend).toBeInViewport();
+    // Recurring policy opens on its exact board control; reading or drafting spends nothing.
+    const stakeLink = sheet.locator('[data-owner-strategy="stake"]');
+    await stakeLink.click();
+    await expect(sheet).toHaveCount(0);
+    const strategy = page.getByTestId('owner-strategy');
+    const stake = strategy.locator('[data-control="stake"]');
+    await expect(stake).toBeFocused();
+    await expect(strategy.getByRole('slider')).toHaveCount(2);
+    await stake.getByRole('slider', { name: /사업에 걸기/ }).fill('40');
+    await expect(stake).toContainText('자금의 40%를 사업에 걸기');
+    await expect(stake).toContainText('성공 60%');
+    await expect(stake).toContainText('정산마다 투자금의 5%를 벌거나 잃어요');
+    await page.goBack();
+    await expect(stakeLink).toBeFocused();
+    await expect(injection).toHaveValue('7');
+    const dividendLink = sheet.locator('[data-owner-strategy="dividend"]');
+    await dividendLink.click();
+    await expect(sheet).toHaveCount(0);
+    const dividend = strategy.locator('[data-control="dividend"]');
+    await expect(dividend).toBeFocused();
+    await page.reload();
+    await expect(dividend).toBeFocused();
+    await expect(dividend.getByRole('slider', { name: '배당 비율', exact: true })).toBeInViewport();
+    expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 }
 
@@ -83,4 +101,6 @@ test('a career without owner state keeps the cash alone in the HUD', async ({ pa
   await expect(page.getByTestId('hud-cash')).toBeVisible();
   await expect(page.getByTestId('hud-cash')).not.toContainText('사업자금');
   await expect(page.getByTestId('hud-cash')).toHaveAccessibleName(/^구단 자금 .+ · 자금 관리$/);
+  const board = (await openOfficePage(page)).getByTestId('strategy-board');
+  await expect(board.locator('#strategy-group-owner')).toHaveCount(0);
 });

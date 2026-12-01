@@ -302,3 +302,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.ownerStrategy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.ownerStrategy > section {
+  padding: clamp(12px, 2vw, 20px);
+  scroll-margin-block: 24px;
+}

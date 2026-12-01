@@ -29,6 +29,7 @@ import {
   DeskStats,
   DirectionSetting,
   InvestmentSlider,
+  OwnerFunds,
   StrategyRequest,
   PASSIVE_BUILDS,
   PASSIVE_POLICIES,
@@ -36,7 +37,7 @@ import {
   TicketSetting,
   useClubSettingAction,
 } from '../../../entities/office';
-import { number } from '../../../presentation/format';
+import { number, percent } from '../../../presentation/format';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import type { GameClient } from '../../../runtime/client';
@@ -452,12 +453,15 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
     () => '',
   );
   const { group, control } = strategySelection(search);
-  const selectedTopic = GROUPS.find(({ id }) => id === group);
+  const groups = w.owner
+    ? [...GROUPS, { id: 'owner' as const, title: sourceMessage('owner.money.title') }]
+    : GROUPS;
+  const selectedTopic = groups.find(({ id }) => id === group);
   const delegatedCount = RESPONSIBILITY_KEYS.filter((key) => isDelegated(w, key)).length;
   const preset = buildPreset(buildOf(w));
   const office = useOfficeRead(w);
   const running = useStoppedRead('running');
-  const ready = !!office;
+  const ready = group === 'owner' || !!office;
   const board = useRef<HTMLDivElement>(null);
   const focusedAddress = useRef<string | undefined>(undefined);
   const effects = useRef<HTMLElement>(null);
@@ -523,10 +527,21 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
         </button>
       </header>
       <div className={s.strategyGroups}>
-        {GROUPS.map(({ id, title }) => {
+        {groups.map(({ id, title }) => {
           const selected = group === id;
-          const priority = topicPriority(w, id);
-          const responsibilities = AREA_DELEGATIONS[id];
+          const priority =
+            id === 'owner'
+              ? w.owner!.stake === 0 && w.owner!.dividendShare > 0
+                ? {
+                    label: sourceMessage('copy.influences.9ecab69458'),
+                    value: percent(w.owner!.dividendShare, 100),
+                  }
+                : {
+                    label: sourceMessage('copy.influences.db4838080d'),
+                    value: percent(w.owner!.stake, 100),
+                  }
+              : topicPriority(w, id);
+          const responsibilities = id === 'owner' ? [] : AREA_DELEGATIONS[id];
           const authority = [
             ...new Set(
               responsibilities.map((key) =>
@@ -575,14 +590,22 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
               {displayMessage('copy.ClubListing.f9a249aaf3')}
             </button>
           </header>
-          <StrategyFacts w={w} area={selectedTopic.id} />
-          <RunningDimmer>
-            {office ? (
-              <StrategyEditors area={selectedTopic.id} client={client} office={office} w={w} />
-            ) : (
-              !running && <p role="status">{displayMessage('copy.InvestmentView.d6008342de')}</p>
-            )}
-          </RunningDimmer>
+          {selectedTopic.id === 'owner' ? (
+            <OwnerFunds key={w.id} client={client} strategy />
+          ) : (
+            <>
+              <StrategyFacts w={w} area={selectedTopic.id} />
+              <RunningDimmer>
+                {office ? (
+                  <StrategyEditors area={selectedTopic.id} client={client} office={office} w={w} />
+                ) : (
+                  !running && (
+                    <p role="status">{displayMessage('copy.InvestmentView.d6008342de')}</p>
+                  )
+                )}
+              </RunningDimmer>
+            </>
+          )}
         </section>
       )}
       <section
