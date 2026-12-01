@@ -134,9 +134,13 @@ test('the talk rule shows under 선수 as the club was taken over', async ({ pag
   const talks = page.getByRole('region', { name: '계약 협상 위임' });
   await expect(talks.getByRole('checkbox')).toHaveCount(0);
   await expect(talks.getByTestId('decision-owner-contracts')).toContainText('직접');
-  // The rows read as taken over; no line opens an editor (→STAFF-26, ECON-25).
+  // The rows read as taken over; no line opens an editor (→STAFF-26, ECON-25). Direct work reads
+  // the owner's saved guide in place of the delegate's plan (→WEB-14, ECON-39).
   await expect(talks.locator('[data-row="renewal"]')).toContainText('짠물');
-  await expect(talks.locator('[data-row="plan"]')).toContainText('직접 결정');
+  await expect(talks.locator('[data-row="plan"]')).toHaveCount(0);
+  await expect(talks.locator('[data-strategy-guide="contracts"]')).toContainText(
+    '선수 계약 직접 결정 기준',
+  );
   await expect(talks.getByRole('button', { name: /^재계약 기조/ })).toHaveCount(0);
   await expect(talks).toContainText('시장가까지만');
   await expect(talks).toContainText('32세부터 1시즌');
