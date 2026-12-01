@@ -4133,7 +4133,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 91206
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "4b22d3ef4af5751c68f409c1fc174059ef468118",
     "cohort": [
@@ -4553,17 +4553,21 @@
           "Open the recruitment desk and follow the guide link to the scouting board group"
         ],
         "expected": "The guide matches decisionGuideTitle/decisionGuide for the saved step. Inside a form, no link navigates away. The board opens at request:recruitment, and the terms are unchanged.",
-        "observed": "Not observed: browser journeys run only in CI, and the coordinator owns the combined walkthrough.",
+        "observed": "At 390x844 and 1280x900, recruitment direct with the saved request at 넉넉히: the 결재함 review of a real counteroffer shows '선수 영입 직접 결정 기준 · 넉넉히' and decisionGuide(recruitment,4) inside the form, with no link or button in the guide block (no navigation away). The 스카우팅 desk shows the same guide; its bridge opens the board with delegation-request-recruitment focused at that step. Bids, fees and cash were unchanged after reading and editing (exported career compared with the imported world).",
         "evidence": [
-          "tests/e2e/approval-requests.spec.ts guide assertions (CI)"
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1138-390-review-guide.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1138-1280-review-guide.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1138-*-board-recruitment-direct.png",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
         ],
-        "status": "not-run",
+        "status": "pass",
         "reason": "Playwright journeys are CI-only (ARCH-30); the coordinator owns the integration walkthrough",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "host",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       },
       {
@@ -4575,17 +4579,21 @@
           "Open a direct approval and its management work view; check the guide and unchanged terms; check sponsorship has no request"
         ],
         "expected": "Saved step persists; delegated shows staff, temperament, budget/plan and read-only settings; direct shows the request-specific guide only; news truthful; no sponsor request",
-        "observed": "Not observed in this unit; task-tier checks passed (typecheck, lint, format, i18n, 340 unit files / 3065 tests)",
+        "observed": "At 390 and 1280: the board's recruitment request changed 넉넉히→아껴서 with 지침 적용 in direct mode (guide follows the step, nothing answered). Delegated 선수 매각 shows 단장 Terence Richards · 공격형, his interpretation, budget figures and plan; no delegation-request-sponsorship exists. Switching 선수 영입 to delegated kept 아껴서, showed the 단장's plan and survived a reload; switching back to direct showed the 아껴서 guide on the desk again and the export kept delegationRequests.recruitment=2. The mode-switch confirmation handed the two pending counteroffers to the delegate, who rejected them; that handover copy and behaviour predate desk01 (same message on main 4b22d3ef4).",
         "evidence": [
-          "vibe check --tier task --diff-base c94f19185336595c2c53ceff1dc52d0a23a6343b --task T1138 passed on 56bad6411"
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1138-*-board-sales-delegated.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1138-*-board-recruitment-delegated-reloaded.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/observations.jsonl t1138-*-persisted",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
         ],
-        "status": "not-run",
+        "status": "pass",
         "reason": "Coordinator owns the combined mobile/desktop, mixed-mode, persistence and keyboard walkthrough on the integration candidate; browser journeys run only in CI",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "coordinator (capable host)",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       },
       {
@@ -4600,17 +4608,21 @@
           "Import a career without owner state and check that the board has no #strategy-group-owner"
         ],
         "expected": "Every step holds with no horizontal overflow (tests/e2e/owner-sheet.spec.ts)",
-        "observed": "Not run locally: browser journeys run only in CI Chromium shards (ARCH-30)",
+        "observed": "At 360x740 (and 1280): HUD money → 내 자산, injection draft 7, the stake link (keyboard Enter) closes the sheet and focuses the board stake control; the 40% preview reads '자금의 40%를 사업에 걸기'. Back reopens the sheet with the stake link focused and the draft still 7. The dividend link focuses the dividend control, which stays focused and in view after reload, with no horizontal overflow. A career without owner state has no #strategy-group-owner on the board.",
         "evidence": [
-          "tests/e2e/owner-sheet.spec.ts and tests/e2e/strategy.spec.ts updated by b96ef6fc6/94ed63b93"
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1139-360-sheet.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1139-360-board-stake.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/observations.jsonl t1139-ownerless",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
         ],
-        "status": "not-run",
+        "status": "pass",
         "reason": "Browser journeys are CI-only under ARCH-30; there was no integration candidate in this unit",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "host",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       },
       {
@@ -4621,15 +4633,21 @@
           "Check keyboard focus, Back, reload and the persisted stake/dividend after applying them"
         ],
         "expected": "Locked while running, previews stay open, applied values persist across reload, and focus returns coherently",
-        "observed": "Not run in this unit",
-        "evidence": [],
-        "status": "not-run",
+        "observed": "At 360 and 1280: a dividend applied on the board (0%→50%) shows '지금 50%', survives reload and exports owner.dividendShare=50; a stake applied at 1280 exported owner.stake=40. With the clock running, the board stays open and both apply buttons are disabled (locked) while the previews remain readable; stopping restores them. An earlier run that reloaded before the command answered lost that command; once the board shows the value in force, 8/8 immediate reloads kept it.",
+        "evidence": [
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1139-*-board-running.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/observations.jsonl t1139-*-applied / t1139-*-running",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-persist/observations.jsonl",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
+        ],
+        "status": "pass",
         "reason": "The coordinator owns the combined walkthrough and shared release verification (task impl notes)",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "host",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       },
       {
@@ -4642,18 +4660,23 @@
           "Start automatic play; confirm the stopped-clock reason while cash figures and navigation stay usable; stop and confirm the rows return"
         ],
         "expected": "Exposure figures appear before the season result in both entries. The ledger opens from the area. Historical seasons show no present-day plan. The running clock shows its reason, and the read recovers when the clock stops.",
-        "observed": "Not run in this unit. The unit has no browser or computer-use tool, and its assignment says it must not run playwright journeys.",
+        "observed": "At 360 and 1280 on a second-season career: the HUD 구단 예산 and the 구단 예산 area both lead with 보유 현금, 다음 라운드 고정비 and 연간 고정 지출 before the season result; the 수입·지출 장부 button sits above the money flow with no duplicate hero; decision rows show 지출 기준 for direct work and 단장 위임 · 요청 · 적용 중 for delegated. Stepping to 1950/51 shows only that season's result and flows, no current plan. Automatic play shows '자동 진행 중에는 현재 날짜의 정보가 아직 계산되지 않아 이 영역을 볼 수 없습니다.' while cash figures, the HUD money button and navigation stay usable; on stop '이번 시즌 운영 기준' returns.",
         "evidence": [
-          "ownerFigures.test.ts covers exposure before the result, the saved guides and running/stop recovery (unit, passed in vibe check --tier task)",
-          "tests/e2e/business.spec.ts was updated for exposure and ledger order; it runs in the CI Chromium shards"
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-hud-budget.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-area-current.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-area-earlier.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-area-running.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-area-stopped.png",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
         ],
-        "status": "not-run",
+        "status": "pass",
         "reason": "Integration-stage walkthrough owned by the capable host or coordinator. This unit has no browser and must not run playwright journeys.",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "host",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       },
       {
@@ -4665,18 +4688,20 @@
           "Stop, step to an earlier season with the ‹ season › stepper and check again"
         ],
         "expected": "Applied choices and board button visible in all three states; only the office-derived effects details are withheld while running or for an earlier season",
-        "observed": "Not observed in a browser by this unit; the unit test ownerFigures.test.ts covers the same states at the component level and passed",
+        "observed": "In the same walkthrough the applied 수익 모델 choice and the 구단 전략판 button stay visible while automatic play runs and on the earlier season 1950/51; only the office-derived figures are withheld.",
         "evidence": [
-          "apps/web/src/app/ui/ownerFigures.test.ts '구단 예산' case",
-          "vibe check --tier task passed at tree 8e839e93"
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-area-running.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1142-*-area-earlier.png",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
         ],
-        "status": "not-run",
+        "status": "pass",
         "reason": "browser observation belongs to the shared final gate / CI Chromium journeys; this unit runs no browser",
         "replaces": [],
         "stage": "integration",
         "required": false,
-        "owner": "capable host",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       },
       {
@@ -4691,19 +4716,22 @@
           "Switch to de-DE and inspect the office action row at 360px"
         ],
         "expected": "Each true close focuses the exact launcher that opened the queue; review return focuses the reviewed or next row; pending counts unchanged when only reading; a changed world or detached launcher reclaims no focus and runs no transaction; the German office action row wraps with complete, reachable 44px controls and no horizontal overflow.",
-        "observed": "Not observed: this unit has no browser and local Playwright journeys are excluded. Covered deterministically by the approvalNavigation launcher unit test; the extended office-club-journeys.spec.ts journey runs in the CI Chromium shards.",
+        "observed": "At 360x740 with two real counteroffers: the controller 결재함 opened by Enter; reading a review and returning focused the reviewed row with 대기 2건 unchanged; Escape focused the controller 결재함. Reopening, rejecting one and Escape focused it again with 대기 1건. From the office menu 결재함 the same read/return/Escape focused the office-menu launcher. In de-DE at 360px the office row wraps with no horizontal overflow and 44px-high Übersicht/Bezahlt/Delegation buttons. One cold first run in 13 missed the review-return row focus within 5 s (pre-existing behaviour, kept as is); 10 consecutive repeats passed. The changed-world/detached-launcher case was not driven in the browser; approvalNavigation.test.ts covers it.",
         "evidence": [
-          "commit 5cb30a1793611b2276d6a8c5ac1fa87f48e9b6a9",
-          "vibe check --tier task passed on tree 320267f9 (affected units 31 files / 330 tests)",
-          "spec/tasks/done/T1144.return-approval-focus.md result"
+          "One-off Chromium walkthrough on a PREVIEW_BUILD of the exact candidate 30f23f61a (detached worktree, 8 scenarios, all passed in /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2.log)",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1144-controller-closed.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-final2/t1144-de-DE-office-360.png",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-run5.log",
+          "/private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/obs-run6.log",
+          "observation script /private/tmp/claude-501/-Users-ihaelam-project-haeram-soccer/3c92366d-8394-4fb2-bfc5-025cc07dc0da/scratchpad/zz-desk02-observe.spec.ts"
         ],
-        "status": "not-run",
+        "status": "pass",
         "reason": "No computer-use tool in this unit and browser journeys run only in CI (ARCH-30); host/integration-stage observation belongs to the capable host.",
         "replaces": [],
         "stage": "integration",
         "required": true,
-        "owner": "capable host",
-        "candidate": null,
+        "owner": "coordinator desk02 (MacBook, Chromium)",
+        "candidate": "30f23f61a06273efdc37f67339724c496334769f",
         "duplicationReason": ""
       }
     ],
