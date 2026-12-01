@@ -3724,8 +3724,8 @@
       "branch": "gusta-session-start-tr01-fdde41e7",
       "head": "d58eb4c1cf1f962f1ea4ce60e970401d022b2213",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T05:30:52.536Z",
+      "status": "ready",
+      "at": "2026-12-01T05:31:09.529Z",
       "agentChecks": [
         {
           "id": "tr01-award-club",
