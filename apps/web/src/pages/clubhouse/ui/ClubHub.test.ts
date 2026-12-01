@@ -347,7 +347,7 @@ describe('home office entrance (→WEB-11/72)', () => {
 
     w.settings.responsibilities.recruitment = 'delegated';
     w.settings.responsibilities.academy = 'direct';
-    w.policy = { recruitment: 4 };
+    w.policy = { support: 3, recruitment: 4 };
     w.direction = { debut: 'early' };
     w.build = { market: 'selling' };
     const applied = entrance(w);
