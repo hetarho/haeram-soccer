@@ -7,7 +7,6 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
 import {
   ownSideOf,
-  passNetwork,
   shotMap,
   tacticalReport,
   type ShotResult,
@@ -133,93 +132,6 @@ export function cellRect(cell: number) {
   const x = px(BAND_EDGES[band]!),
     y = py(LANE_EDGES[lane]!);
   return { x, y, width: px(BAND_EDGES[band + 1]!) - x, height: py(LANE_EDGES[lane + 1]!) - y };
-}
-
-/** Sizes in pitch-width fractions and CSS px at the reference drawing width, scaled by SVG. */
-export const NETWORK_VIEW = {
-  radius: { min: 0.018, max: 0.045 },
-  line: { min: 1, max: 9 },
-  minPasses: 3,
-  referenceWidth: 760,
-} as const;
-
-/**
- * The own side's recorded average positions. A circle counts all of his outgoing completed
- * passes, including pairs too quiet to draw. His number is his retained line + 1, as in playback.
- */
-export function networkView(record: MatchRecord, w: Pick<World, 'players' | 'playerClub'>) {
-  const network = passNetwork(record, ownSide(record, w));
-  if (!network) return undefined;
-  const present = network.nodes.filter((n) => n.touches > 0);
-  const at = new Map(present.map((n) => [n.line, n]));
-  const outgoing = new Map<number, number>();
-  // Stable endpoints retain each direction even if the first stored row runs backwards.
-  const joined = new Map<
-    string,
-    { from: number; to: number; forward: number; backward: number; passes: number }
-  >();
-  for (const pair of network.pairs) {
-    if (!at.has(pair.from) || !at.has(pair.to) || pair.from === pair.to || pair.completed <= 0)
-      continue;
-    outgoing.set(pair.from, (outgoing.get(pair.from) ?? 0) + pair.completed);
-    const from = Math.min(pair.from, pair.to),
-      to = Math.max(pair.from, pair.to);
-    const key = `${from}-${to}`;
-    const link = joined.get(key) ?? { from, to, forward: 0, backward: 0, passes: 0 };
-    link[pair.from === from ? 'forward' : 'backward'] += pair.completed;
-    link.passes += pair.completed;
-    joined.set(key, link);
-  }
-  const mostPasses = Math.max(1, ...outgoing.values());
-  const nodes = present.map((n) => {
-    const passes = outgoing.get(n.line) ?? 0;
-    return {
-      line: n.line,
-      number: n.line + 1,
-      name: nameOf(w, n.player),
-      cx: px(n.x),
-      cy: py(n.y),
-      r:
-        FIELD_W *
-        (NETWORK_VIEW.radius.min +
-          (NETWORK_VIEW.radius.max - NETWORK_VIEW.radius.min) * Math.sqrt(passes / mostPasses)),
-      passes,
-      touches: n.touches,
-    };
-  });
-  const circles = new Map(nodes.map((n) => [n.line, n]));
-  const pairs = [...joined.values()].filter((l) => l.passes >= NETWORK_VIEW.minPasses);
-  const mostJoined = Math.max(1, ...pairs.map((l) => l.passes));
-  const links = pairs
-    // Thin first; stable ties also make the busiest-five summary reproducible.
-    .sort((a, b) => a.passes - b.passes || a.from - b.from || a.to - b.to)
-    .map((l) => {
-      const from = circles.get(l.from)!,
-        to = circles.get(l.to)!;
-      const dx = to.cx - from.cx,
-        dy = to.cy - from.cy;
-      const distance = Math.hypot(dx, dy);
-      // Stop at the circles so the arrow tips stay visible above the links and below the nodes.
-      const scale = Math.min(1, distance / (from.r + to.r));
-      const start = distance ? (from.r * scale) / distance : 0;
-      const end = distance ? (to.r * scale) / distance : 0;
-      return {
-        ...l,
-        key: `${l.from}-${l.to}`,
-        x1: from.cx + dx * start,
-        y1: from.cy + dy * start,
-        x2: to.cx - dx * end,
-        y2: to.cy - dy * end,
-        width:
-          ((NETWORK_VIEW.line.min +
-            ((NETWORK_VIEW.line.max - NETWORK_VIEW.line.min) * l.passes) / mostJoined) *
-            VIEW.width) /
-          NETWORK_VIEW.referenceWidth,
-        arrowStart: l.backward > 0,
-        arrowEnd: l.forward > 0,
-      };
-    });
-  return { nodes, links, busiest: links.toReversed().slice(0, 5) };
 }
 
 export interface ReportView {

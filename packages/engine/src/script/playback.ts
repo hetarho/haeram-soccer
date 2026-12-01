@@ -1,4 +1,4 @@
-import type { ScriptSide, StagingSide } from '../../../contracts/src/match-script';
+import type { StagingSide } from '../../../contracts/src/match-script';
 import type { MatchPlayback, MatchRecord, Player } from '../../../contracts/src/types';
 import { playerTendencies, type TendencyManager } from '../match/tendencies';
 import { escapeOf } from '../staging/release';
@@ -47,13 +47,11 @@ export function ownMatchPlayback(
   {
     managers,
     seed,
-    own,
     observe,
     writer = writeScript,
   }: {
     managers: readonly TendencyManager[];
     seed: string;
-    own: ScriptSide;
     observe: boolean;
     writer?: typeof writeScript;
   },
@@ -76,7 +74,7 @@ export function ownMatchPlayback(
             ...compareRecord(detail, countScript(script, detail), record),
           ];
     if (problems.length) return { ...playback, problems };
-    const material = scriptMaterial(detail, script, own);
+    const material = scriptMaterial(detail, script);
     return {
       ...playback,
       record: { ...record, material },

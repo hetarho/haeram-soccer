@@ -1,15 +1,6 @@
 import { MATERIAL_LAYOUT, REPORT_SLOTS, SHOT_OUTCOMES } from '../material';
 import type { MatchMaterial } from '../../../contracts/src/types';
-import {
-  attackFrame,
-  BAND_EDGES,
-  cellBand,
-  cellLane,
-  inBox,
-  laneOf,
-  PITCH,
-  type Point,
-} from './pitch';
+import { BAND_EDGES, cellBand, cellLane, inBox, laneOf, PITCH, type Point } from './pitch';
 
 /**
  * What both result paths and the script count by (→MATCH-11, MATCH-13, MATCH-25): the record's
@@ -58,79 +49,37 @@ export { M } from '../../../contracts/src/detail';
 const FINAL_THIRD = BAND_EDGES[COUNTER_ZONES.finalThird];
 const PRESS_FROM = BAND_EDGES[COUNTER_ZONES.press];
 
-/** The schema's caps on a match's material rows: shots and network pairs. */
+/** Maximum shots retained by the save schema. */
 const MAX_SHOTS = 80;
-const MAX_PAIRS = 300;
 const RS = MATERIAL_LAYOUT.report;
 
-/**
- * Post-match material of an own match (→MATCH-25), counted into typed arrays sized at
- * kick-off so a touch allocates nothing. Players are roster indexes until `finish` maps them to lines.
- */
+/** The watched match's shot map and tactical report in record-line order (MATCH-25). */
 export class MaterialTally {
-  private readonly size: number;
-  /** Own players' summed touch positions (x, y) and touch counts. */
-  private readonly sum: Float64Array;
-  private readonly touches: Uint16Array;
-  /** Own completed passes, passer roster index × receiver roster index. */
-  private readonly pairs: Uint16Array;
   private readonly report = new Uint32Array(2 * RS);
-  /** Per shot: side, roster index, x10, y10, xG100, outcome, header. */
+  /** Per shot: side, record line, x10, y10, xG100, outcome, header. */
   private readonly shots: number[] = [];
   private possession: 0 | 1 | undefined;
   private counter = false;
-
-  constructor(
-    private readonly own: 0 | 1,
-    roster: number,
-  ) {
-    this.size = roster;
-    this.sum = new Float64Array(roster * 2);
-    this.touches = new Uint16Array(roster);
-    this.pairs = new Uint16Array(roster * roster);
-  }
 
   private bump(side: 0 | 1, slot: number, n = 1) {
     this.report[side * RS + slot]! += n;
   }
 
-  /** A touch at `p` in the player's attack frame. */
-  private touchAt(side: 0 | 1, idx: number, p: Point) {
-    if (side !== this.own) return;
-    this.sum[idx * 2]! += p[0];
-    this.sum[idx * 2 + 1]! += p[1];
-    this.touches[idx]!++;
-  }
-
-  /**
-   * An action start by `(side, idx)` at `at` (engine frame). `phase` is the carrier's tag in open play,
-   * absent for a restart; a restart or a change of side starts a possession. A script can supply
-   * its explicit possession boundary even when its restart carries a phase.
-   */
-  touch(side: 0 | 1, idx: number, at: Point, phase?: PlayPhase, newPossession = false): void {
-    this.touchAt(side, idx, attackFrame(side, at));
+  /** A restart or a change of side begins a possession. Scripts also mark explicit boundaries. */
+  possessionAt(side: 0 | 1, phase?: PlayPhase, newPossession = false): void {
     if (!newPossession && phase !== undefined && side === this.possession) return;
     this.possession = side;
     this.counter = phase === 'counter';
     if (this.counter) this.bump(side, REPORT_SLOTS.counterAttacks);
   }
 
-  /** A completed delivery received at `at` (engine frame); connective deliveries credit no pair. */
-  received(side: 0 | 1, passer: number, receiver: number, at: Point, counted = true): void {
-    this.touchAt(side, receiver, attackFrame(side, at));
-    if (counted && side === this.own) this.pairs[passer * this.size + receiver]!++;
-  }
-
   /** A shot: `d` holds its point (attack frame), xG, header and set-piece flag. */
   shot(
     side: 0 | 1,
-    idx: number,
+    line: number,
     result: (typeof SHOT_OUTCOMES)[number],
     d: { x: number; y: number; xg: number; header: boolean; setPiece: boolean },
-    touchCounted = false,
   ): void {
-    // A header is the header taker's touch unless the caller already counted its action start.
-    if (d.header && !touchCounted) this.touchAt(side, idx, [d.x, d.y]);
     if (d.setPiece) {
       this.bump(side, REPORT_SLOTS.setPieceShots);
       if (result === 'goal') this.bump(side, REPORT_SLOTS.setPieceGoals);
@@ -139,7 +88,7 @@ export class MaterialTally {
     if (this.shots.length >= MAX_SHOTS * MATERIAL_LAYOUT.shot) return;
     this.shots.push(
       side,
-      idx,
+      line,
       Math.round(Math.min(PITCH.length, Math.max(0, d.x)) * 10),
       Math.round(Math.min(PITCH.width, Math.max(0, d.y)) * 10),
       Math.round(d.xg * 100),
@@ -192,32 +141,7 @@ export class MaterialTally {
     this.bump(side, REPORT_SLOTS.tackles);
   }
 
-  /** The rows in record order. The grid filters single passes; scripts retain them with minimumPair=1. */
-  finish(played: number[][], minimumPair: 1 | 2 = 2): MatchMaterial {
-    const lineOf = played.map((idxs) => {
-      const map = new Map<number, number>();
-      idxs.forEach((idx, line) => map.set(idx, line));
-      return map;
-    });
-    const shots = this.shots.slice();
-    for (let i = 0; i < shots.length; i += MATERIAL_LAYOUT.shot)
-      shots[i + 1] = lineOf[shots[i]!]!.get(shots[i + 1]!) ?? 0;
-    const own = played[this.own]!;
-    const network: number[] = [];
-    for (const idx of own) {
-      const n = this.touches[idx]!;
-      network.push(
-        n ? Math.round((this.sum[idx * 2]! / n) * 10) : 0,
-        n ? Math.round((this.sum[idx * 2 + 1]! / n) * 10) : 0,
-        n,
-      );
-    }
-    let kept = 0;
-    for (let a = 0; a < own.length; a++)
-      for (let b = 0; b < own.length; b++) {
-        const n = this.pairs[own[a]! * this.size + own[b]!]!;
-        if (n >= minimumPair && kept++ < MAX_PAIRS) network.push(a, b, n);
-      }
-    return { shots, network, report: Array.from(this.report) };
+  finish(): MatchMaterial {
+    return { shots: this.shots.slice(), report: Array.from(this.report) };
   }
 }

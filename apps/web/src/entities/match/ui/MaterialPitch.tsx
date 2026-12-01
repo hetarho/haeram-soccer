@@ -62,29 +62,22 @@ export function MaterialPitch({
   label,
   children,
   describe,
-  describeMark,
   legend,
 }: {
   label: string;
   children?: ReactNode;
   /** What a tap on a cell says beyond its name. */
   describe?: (cell: number) => string;
-  /** Interactive diagrams expose their marked buttons and resolve selection in the current locale. */
-  describeMark?: (key: string) => string;
   legend?: ReactNode;
 }) {
   useTextLocale();
-  const [note, setNote] = useState<{ cell?: number; mark?: string; text: string }>();
+  const [note, setNote] = useState<{ cell?: number; text: string }>();
   const groundId = useId();
   const pitch = useRef<SVGSVGElement>(null);
   const skin = usePitchSkin(pitch);
   const tap = (event: MouseEvent<SVGSVGElement>) => {
     const marked = (event.target as Element).closest('[data-label]');
-    if (marked)
-      return setNote({
-        mark: marked.getAttribute('data-mark') ?? undefined,
-        text: marked.getAttribute('data-label')!,
-      });
+    if (marked) return setNote({ text: marked.getAttribute('data-label')! });
     const box = event.currentTarget.getBoundingClientRect();
     if (!box.width || !box.height) return;
     const cell = cellAt(
@@ -100,16 +93,9 @@ export function MaterialPitch({
         ref={pitch}
         className={s.pitch}
         viewBox={`0 0 ${VIEW.width} ${VIEW.height}`}
-        role={describeMark ? 'group' : 'img'}
+        role="img"
         aria-label={localizeValue(label)}
         onClick={tap}
-        onKeyDown={(event) => {
-          if (!describeMark || (event.key !== 'Enter' && event.key !== ' ')) return;
-          const marked = (event.target as Element).closest('[data-mark][role="button"]');
-          if (!marked) return;
-          event.preventDefault();
-          setNote({ mark: marked.getAttribute('data-mark')!, text: '' });
-        }}
         data-testid="material-pitch"
         data-ui="analysis-pitch"
       >
@@ -167,7 +153,7 @@ export function MaterialPitch({
         )}
       </svg>
       <figcaption className={s.caption} aria-live="polite">
-        {note?.mark && describeMark ? describeMark(note.mark) : localizeValue(note?.text ?? '')}
+        {localizeValue(note?.text ?? '')}
       </figcaption>
       {localizeValue(legend)}
     </figure>

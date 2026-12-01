@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-01T02:26:04.805Z",
+  "sourceCommit": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+  "group": {
+    "id": "pg01-match",
+    "branch": "gusta-session-self-improve-pg01-f9cccc7d",
+    "status": "active",
+    "createdAt": "2026-12-01T01:25:49.678Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1130",
+      "T1131"
+    ]
+  },
+  "summary": {
+    "total": 2,
+    "completed": 1,
+    "remaining": 1,
+    "running": 1,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T1130",
+      "title": "Accelerate exact place fitting on supporting devices",
+      "dep": [],
+      "status": "doing"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "group": "pg01-match",
+      "taskId": "T1130",
+      "tasks": [
+        "T1130"
+      ],
+      "lane": null,
+      "owner": "codex-exact",
+      "contributors": [
+        "codex-exact"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-01T01:26:10.713Z",
+      "startCommit": "d26ac9fabe20641349bad8cf2f36ca81bb60bab1"
+    },
+    {
+      "id": "5de78d02-251b-44fe-8501-5c823317966a",
+      "group": "pg01-match",
+      "taskId": "T1131",
+      "tasks": [
+        "T1131"
+      ],
+      "lane": null,
+      "owner": "codex-material",
+      "contributors": [
+        "codex-material"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-01T01:26:16.945Z",
+      "startCommit": "d26ac9fabe20641349bad8cf2f36ca81bb60bab1",
+      "verifiedCommit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+      "submittedBase": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+      "submissionId": "2f20b7d8-cdef-4c44-acef-de878660ed01",
+      "submittedAt": "2026-12-01T02:24:18.567Z",
+      "risk": null,
+      "review": {
+        "id": "f3d3e746-4a47-4c64-bf27-d6e34d3cf903",
+        "owner": "claude-pg01-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1131 looks correct and complete by static review. I found no P1 or P2 issues. I read the full diff and the surrounding code but ran no tests, because this checkout has no node_modules. The Host/SQLite save-path test was read, not run.\n\n- **Engine:** `MaterialTally` now keeps only shots and the tactical report. `possessionAt` preserves the old `touch` possession and counter logic, so report counters are unchanged.\n- **Shot lines:** `shot()` takes the record line directly. The old `finish()` mapped lines through an identity table for scripts, so the shot rows are unchanged.\n- **Removed option:** the `own` option is gone from `ownMatchPlayback`, `simulateMatch` and the lab. No remaining caller passes it.\n- **Schema and old saves:** `matchMaterialSchema` is a non-strict `z.object`, so `network` is stripped on read, as `heat` already is. The contract tests now put `network` and `heat` on legacy input and expect the cleaned world to match.\n- **Save path:** `RowSaver.prime` finds stored `own_match` rows that still hold `material.network` and primes the saver with those stored rows. The next save then sees a diff and rewrites the row without the field. Cold rows are not touched. That is fine, because season close already drops material before past matches go cold. The Host DB test checks the actual exported SQLite row.\n- **UI and i18n:** the tab, `networkView`, CSS, `describeMark`, the source messages and all 12 locale entries are removed together. Nothing in the repo still refers to the removed message IDs, apart from the `message-parameters.ts` entries in the first P3 below. The `MaterialPitch` simplification keeps the shot-map and report tap behaviour.\n- **Tests and e2e:** assertions for the retired screen are removed. The e2e now expects two tabs, and the 1.9:1 aspect and overflow checks run on the surviving pitch.\n- **Measurement:** the recorded payload and unchanged-content comparison is a one-off outside this diff. Orchestrator should confirm it. The result block gives 1,182 to 575 bytes, with matching shot, report and script hashes.\n- **Left to orchestrator:** the browser acceptance of both surviving tabs and the watched playback.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/contracts/src/message-parameters.ts:103-104",
+            "message": "`verbatimParameters` still lists the removed IDs `copy.materialView.38aeab08e9` and `copy.materialView.9e20aac524`. They are dead entries. Delete them in a follow-up if the i18n validator does not already flag them."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/design/DESIGN-SYSTEM.md:517, apps/web/design/analysis-print/README.md:34",
+            "message": "Both design docs still describe the pass-network look. Mark them retired or trim them. This does not affect behaviour."
+          }
+        ],
+        "commit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+        "baseCommit": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+        "submissionId": "2f20b7d8-cdef-4c44-acef-de878660ed01",
+        "createdAt": "2026-12-01T02:24:20.547Z",
+        "finishedAt": "2026-12-01T02:25:53.895Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1131",
+          "commit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+          "at": "2026-12-01T02:24:18.538Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-12-01T02:17:22.922Z",
+              "finishedAt": "2026-12-01T02:24:18.381Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-01T02:17:22.922Z",
+          "finishedAt": "2026-12-01T02:24:18.381Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 711,
+      "at": "2026-12-01T01:25:49.726Z",
+      "type": "group",
+      "group": "pg01-match",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "pg01-match",
+        "branch": "gusta-session-self-improve-pg01-f9cccc7d",
+        "status": "preparing",
+        "createdAt": "2026-12-01T01:25:49.678Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1130",
+          "T1131"
+        ]
+      }
+    },
+    {
+      "sequence": 712,
+      "at": "2026-12-01T01:25:49.799Z",
+      "type": "group",
+      "group": "pg01-match",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 713,
+      "at": "2026-12-01T01:26:10.713Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "82fd551b-a77e-47e6-952e-bd81e743b924",
+        "group": "pg01-match",
+        "taskId": "T1130",
+        "tasks": [
+          "T1130"
+        ],
+        "lane": null,
+        "owner": "codex-exact",
+        "contributors": [
+          "codex-exact"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-01T01:26:10.713Z",
+        "startCommit": "d26ac9fabe20641349bad8cf2f36ca81bb60bab1"
+      }
+    },
+    {
+      "sequence": 714,
+      "at": "2026-12-01T01:26:16.627Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 715,
+      "at": "2026-12-01T01:26:16.945Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "5de78d02-251b-44fe-8501-5c823317966a",
+        "group": "pg01-match",
+        "taskId": "T1131",
+        "tasks": [
+          "T1131"
+        ],
+        "lane": null,
+        "owner": "codex-material",
+        "contributors": [
+          "codex-material"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-01T01:26:16.945Z",
+        "startCommit": "d26ac9fabe20641349bad8cf2f36ca81bb60bab1"
+      }
+    },
+    {
+      "sequence": 716,
+      "at": "2026-12-01T01:26:22.662Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 717,
+      "at": "2026-12-01T02:07:29.095Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 718,
+      "at": "2026-12-01T02:16:06.582Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "verifying",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "검증 실패: pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests"
+      }
+    },
+    {
+      "sequence": 719,
+      "at": "2026-12-01T02:17:22.757Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "blocked",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 720,
+      "at": "2026-12-01T02:24:18.567Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+        "submittedBase": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+        "submissionId": "2f20b7d8-cdef-4c44-acef-de878660ed01",
+        "submittedAt": "2026-12-01T02:24:18.567Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1131",
+            "commit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+            "at": "2026-12-01T02:24:18.538Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-01T02:17:22.922Z",
+                "finishedAt": "2026-12-01T02:24:18.381Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-01T02:17:22.922Z",
+            "finishedAt": "2026-12-01T02:24:18.381Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 721,
+      "at": "2026-12-01T02:24:20.547Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f3d3e746-4a47-4c64-bf27-d6e34d3cf903",
+          "owner": "claude-pg01-review",
+          "status": "reviewing",
+          "commit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+          "baseCommit": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+          "submissionId": "2f20b7d8-cdef-4c44-acef-de878660ed01",
+          "createdAt": "2026-12-01T02:24:20.547Z"
+        }
+      }
+    },
+    {
+      "sequence": 722,
+      "at": "2026-12-01T02:25:53.895Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "f3d3e746-4a47-4c64-bf27-d6e34d3cf903",
+          "owner": "claude-pg01-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1131 looks correct and complete by static review. I found no P1 or P2 issues. I read the full diff and the surrounding code but ran no tests, because this checkout has no node_modules. The Host/SQLite save-path test was read, not run.\n\n- **Engine:** `MaterialTally` now keeps only shots and the tactical report. `possessionAt` preserves the old `touch` possession and counter logic, so report counters are unchanged.\n- **Shot lines:** `shot()` takes the record line directly. The old `finish()` mapped lines through an identity table for scripts, so the shot rows are unchanged.\n- **Removed option:** the `own` option is gone from `ownMatchPlayback`, `simulateMatch` and the lab. No remaining caller passes it.\n- **Schema and old saves:** `matchMaterialSchema` is a non-strict `z.object`, so `network` is stripped on read, as `heat` already is. The contract tests now put `network` and `heat` on legacy input and expect the cleaned world to match.\n- **Save path:** `RowSaver.prime` finds stored `own_match` rows that still hold `material.network` and primes the saver with those stored rows. The next save then sees a diff and rewrites the row without the field. Cold rows are not touched. That is fine, because season close already drops material before past matches go cold. The Host DB test checks the actual exported SQLite row.\n- **UI and i18n:** the tab, `networkView`, CSS, `describeMark`, the source messages and all 12 locale entries are removed together. Nothing in the repo still refers to the removed message IDs, apart from the `message-parameters.ts` entries in the first P3 below. The `MaterialPitch` simplification keeps the shot-map and report tap behaviour.\n- **Tests and e2e:** assertions for the retired screen are removed. The e2e now expects two tabs, and the 1.9:1 aspect and overflow checks run on the surviving pitch.\n- **Measurement:** the recorded payload and unchanged-content comparison is a one-off outside this diff. Orchestrator should confirm it. The result block gives 1,182 to 575 bytes, with matching shot, report and script hashes.\n- **Left to orchestrator:** the browser acceptance of both surviving tabs and the watched playback.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/contracts/src/message-parameters.ts:103-104",
+              "message": "`verbatimParameters` still lists the removed IDs `copy.materialView.38aeab08e9` and `copy.materialView.9e20aac524`. They are dead entries. Delete them in a follow-up if the i18n validator does not already flag them."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/design/DESIGN-SYSTEM.md:517, apps/web/design/analysis-print/README.md:34",
+              "message": "Both design docs still describe the pass-network look. Mark them retired or trim them. This does not affect behaviour."
+            }
+          ],
+          "commit": "87cfee33778e27a091740884893c1ec0e1a000d4",
+          "baseCommit": "10412d5bdf9834d78ee920d924907a4808aa9ad0",
+          "submissionId": "2f20b7d8-cdef-4c44-acef-de878660ed01",
+          "createdAt": "2026-12-01T02:24:20.547Z",
+          "finishedAt": "2026-12-01T02:25:53.895Z"
+        }
+      }
+    },
+    {
+      "sequence": 723,
+      "at": "2026-12-01T02:25:59.965Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "5de78d02-251b-44fe-8501-5c823317966a",
+      "taskId": "T1131",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

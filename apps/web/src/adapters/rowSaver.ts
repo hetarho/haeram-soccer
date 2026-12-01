@@ -81,16 +81,25 @@ export class RowSaver {
    */
   prime(w: World): void {
     const seqs: ByTable<Map<string, number>> = new Map();
+    const legacyMatches: StoredRow[] = [];
     for (const table of WORLD_TABLES) {
       const held = new Map<string, number>();
-      for (const stored of this.store.rows(table, { cold: false }))
+      for (const stored of this.store.rows(table, { cold: false })) {
         held.set(stored.key, stored.seq);
+        if (table === 'own_match' && stored.data.includes('"network"')) {
+          const { material } = JSON.parse(stored.data) as World['ownMatches'][number];
+          if (material && Object.hasOwn(material, 'network')) legacyMatches.push(stored);
+        }
+      }
       seqs.set(table, held);
     }
     for (const stored of worldToRows(w)) {
       const seq = seqs.get(stored.table)?.get(stored.key);
       if (seq !== undefined) this.heldIn(stored.table).set(stored.key, { ...stored, seq });
     }
+    // Validation removed the retired pass network. Compare against its stored row so the next
+    // successful write also removes it from the database that a normal export copies.
+    for (const row of legacyMatches) this.heldIn('own_match').set(row.key, row);
   }
 
   /**
