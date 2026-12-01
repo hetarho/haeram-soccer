@@ -1,4 +1,4 @@
-import binary from './place-fit.wasm.json';
+import binary from './place-fit.wasm.json' with { type: 'json' };
 
 interface FitExports {
   memory: WebAssembly.Memory;
