@@ -1016,6 +1016,37 @@ describe('a paid signing stays through his transfer window (→WORLD-16)', () =>
     expect(bidsFor(w, seller, p, () => settle(w, [summer[1]!]))).toHaveLength(1);
   });
 
+  it('does not treat a saved zero fee as a paid signing', () => {
+    const { w, seller, p, summer } = boughtOnFirstDay();
+    w.playerRecords![p.id]!.moves[0]!.fee = '00';
+    expect(bidsFor(w, seller, p, () => settle(w, [summer[1]!]))).toHaveLength(1);
+  });
+
+  it('offers the next surplus player to a lower division when the first cannot be resold', () => {
+    const { w, seller, buyer } = fixture();
+    buyer.tier = 1;
+    const protectedKeeper = target(w, seller, {}, 61);
+    const available = w.squads![seller.id]!.find(
+      (p) => p.position === 'GK' && p !== protectedKeeper,
+    )!;
+    delete available.retiring;
+    for (const a of ATTRIBUTES) available.attrs[a] = 63;
+    available.potential = 63;
+    recordPlayerMove(w, protectedKeeper.id, {
+      year: w.year,
+      day: 0,
+      from: w.playerClub,
+      to: seller.id,
+      fee: '500',
+    });
+    const moved = observe(() => settle(w, [npcMarketDays(w.year)[0]![1]!]));
+    expect(moved).toContainEqual(
+      expect.objectContaining({ id: available.id, reason: 'listed-down' }),
+    );
+    expect(at(w, available.id)).toEqual([buyer.id]);
+    expect(at(w, protectedKeeper.id)).toEqual([seller.id]);
+  });
+
   it('refuses an ordinary resale on later days of the window, reload included, then permits the next window', () => {
     const { w, seller, buyer, p, summer, winter } = boughtOnFirstDay();
     const moves = (x: World) => x.playerRecords![p.id]!.moves;

@@ -51,7 +51,12 @@ export function compareSellDown(a: SellDownRow, b: SellDownRow) {
 }
 
 /** Players a club offers before anyone asks, by id: its sell-down, surplus, blocked and expiring. */
-export function listings(w: World, clubs: Club[], settlement: Settlement) {
+export function listings(
+  w: World,
+  clubs: Club[],
+  settlement: Settlement,
+  signed: ReadonlyMap<string, string>,
+) {
   const listed = new Map<string, Listing>();
   for (const c of clubs) {
     const players = w.squads![c.id]!;
@@ -123,14 +128,13 @@ export function listings(w: World, clubs: Club[], settlement: Settlement) {
       const blocked = above >= LINE_MINIMUM[line];
       if (!isForced && (sellDown ? bill <= limit! : !(surplus > 0 || blocked || p.until <= w.year)))
         continue;
+      const loan =
+        !isForced && !sellDown && (blocked || surplus > 0) && w.year - p.born <= NPC_MARKET.loanAge;
+      if (signed.get(p.id) === c.id && !loan && !sellDown && !isForced) continue;
       listed.set(p.id, {
         club: c,
         player: p,
-        loan:
-          !isForced &&
-          !sellDown &&
-          (blocked || surplus > 0) &&
-          w.year - p.born <= NPC_MARKET.loanAge,
+        loan,
         reason: isForced
           ? 'forced-sale'
           : sellDown

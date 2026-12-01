@@ -1,7 +1,7 @@
 import { recordRenewalBid } from './renewal-bids';
 import { forcedSales } from './distress';
 /** Settled, need-led business between persisted clubs (→WORLD-11/16/17). */
-import type { Club, Line, Player, PlayerMove, World } from '../../contracts/src/types';
+import type { Club, Line, Player, World } from '../../contracts/src/types';
 import { currentDay } from './calendar';
 import { fromPounds, inPounds } from './club-value';
 import { npcCanPay, npcWageBudget } from './books';
@@ -341,17 +341,18 @@ function windowMoves(w: World, days: readonly number[]) {
     last = days.at(-1)!;
   // Memory holds every record with a move this season (`isColdPlayerRecord`, →SAVE-32).
   for (const [id, record] of Object.entries(w.playerRecords ?? {})) {
-    let latest: PlayerMove | undefined;
+    let paidArrival: string | undefined;
     for (const move of record.moves)
       if (move.year === w.year && move.day >= first && move.day <= last) {
-        latest = move;
-        if (move.loan || move.fee !== '0') {
+        const paid = BigInt(move.fee) > 0n;
+        paidArrival = paid && !move.loan ? move.to : undefined;
+        if (move.loan || paid) {
           buys.set(move.to, (buys.get(move.to) ?? 0) + 1);
           sales.set(move.from, (sales.get(move.from) ?? 0) + 1);
         }
       }
     // A loan, a return or a free signing after the purchase is no longer his paid arrival.
-    if (latest && !latest.loan && latest.fee !== '0') signed.set(id, latest.to);
+    if (paidArrival) signed.set(id, paidArrival);
   }
   return { buys, sales, signed };
 }
@@ -419,7 +420,7 @@ export function npcMarket(w: World) {
           (settlement.returns.get(record.loan.club) ?? 0) + 1,
         );
     const { buys, sales, signed } = windowMoves(w, days);
-    const listed = listings(w, clubs, settlement);
+    const listed = listings(w, clubs, settlement, signed);
     const ties = new Map<string, number>();
     const tieOf = (id: string) => {
       let tie = ties.get(id);
@@ -679,16 +680,8 @@ export function npcMarket(w: World) {
             continue;
           const listing = listed.get(cand.player.id),
             loan = listing?.loan ?? false;
-          // A paid signing keeps playing for his buyer through the window (→WORLD-16): only a
-          // loan or a required sale (sell-down, forced sale) releases him sooner.
-          if (
-            signed.get(cand.player.id) === cand.club.id &&
-            !(
-              listing &&
-              (listing.loan || listing.reason === 'sell-down' || listing.reason === 'forced-sale')
-            )
-          )
-            continue;
+          // Protected players can only be listed for a loan or a required sale.
+          if (signed.get(cand.player.id) === cand.club.id && !listing) continue;
           const rated = need.slot ? rating(cand.player, settlement, need.slot) : cand.ovr;
           if (rated < bound()) continue;
           const price = priceOf(buyer, cand, loan);
