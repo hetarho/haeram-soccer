@@ -339,8 +339,10 @@
 | T1129 | sd01 | gusta-session-start-sd01-166fff23 | e9f42f9d9 | 2026-11-30T23:45Z |
 | T1087 | fp01 | gusta-session-start-fp01-54d300d1 | a96c882bbd88 | 2026-12-01T01:13Z |
 | T1131 | work | gusta-session-self-improve-pg01-f9cccc7d | 585417fec8f2 | 2026-12-01T02:29Z |
+| T1130 | work | gusta-session-self-improve-pg01-f9cccc7d | 8a15237bda09 | 2026-12-01T02:35Z |
 
 ## log
+- 261201 T1130 integrated
 - 261201 T1131 integrated
 - 261201 fix benchmark: report reads the binary worst-<phase>.haeram-save (T1009 left .json)
 - 261201 T1087 done
@@ -360,4 +362,3 @@
 - 261130 T1119 integrated
 - 261130 T1115 integrated
 - 261130 T1121 integrated
-- 261130 T1122 integrated
