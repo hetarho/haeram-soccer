@@ -336,6 +336,7 @@
 | T1129 | sd01 | gusta-session-start-sd01-166fff23 | e9f42f9d9 | 2026-11-30T23:45Z |
 
 ## log
+- 261201 gusta-review-code low-end-progression-261201 measured on 0.8.33, findings and gameplay alternatives open for owner triage
 - 261201 gusta-review-code low-end-progression-261201 start
 - 261130 T1129 done
 - 261130 gusta-create-task WEB@237 T1129
@@ -355,4 +356,3 @@
 - 261130 T1124 done
 - 261130 T1123 done
 - 261130 T1088 done
-- 261130 T1116 integrated
