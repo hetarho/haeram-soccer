@@ -2,6 +2,7 @@ import { BAND_EDGES, LANE_EDGES, cellBand, cellLane, toEngine } from '../match/p
 import { exp } from '../portable-math';
 import { placeFor, type ShapeSide } from '../staging/shape';
 import { AGGREGATE_ATTRIBUTION_CONFIG as AC } from './config';
+import { preparePlaceFit } from './place-fit';
 
 /** Distance in metres, in the engine frame on both sides (→MATCH-16). */
 export function placeDistance(
@@ -137,14 +138,14 @@ export function fitPlaceWeights(groups: readonly PlaceGroup[]): readonly (readon
   }
   const distinct = rows.length;
   const size = n * (count + 3) + distinct;
-  if (FIT_SCRATCH.length < size)
-    FIT_SCRATCH = new Float64Array(Math.max(size, 2 * FIT_SCRATCH.length));
-  // `expected`, `scale` and `actual`, then each group's `counted` row at `(3 + k) * n`, then each
-  // distinct `placed` row's sum.
-  const expected = FIT_SCRATCH.subarray(0, n).fill(0),
-    scale = FIT_SCRATCH.subarray(n, 2 * n),
-    actual = FIT_SCRATCH.subarray(2 * n, 3 * n),
-    sums = FIT_SCRATCH.subarray(n * (count + 3), size);
+  const iterations = AC.place.iterations;
+  const kernel = preparePlaceFit(n, size, rows, slot, iterations);
+  let scratch = kernel?.scratch ?? FIT_SCRATCH;
+  if (scratch.length < size)
+    scratch = FIT_SCRATCH = new Float64Array(Math.max(size, 2 * FIT_SCRATCH.length));
+  // Expected, scale and actual, then each group's counted row and each distinct row's sum.
+  const expected = scratch.subarray(0, n).fill(0),
+    scale = scratch.subarray(n, 2 * n);
   for (const g of groups) {
     let at = weightRows.indexOf(g.weights);
     if (at < 0) {
@@ -160,34 +161,39 @@ export function fitPlaceWeights(groups: readonly PlaceGroup[]): readonly (readon
   for (let k = 0; k < count; k++) {
     const g = groups[k]!,
       at = (3 + k) * n;
-    for (let p = 0; p < n; p++) FIT_SCRATCH[at + p] = g.count * g.placed[p]!;
+    for (let p = 0; p < n; p++) scratch[at + p] = g.count * g.placed[p]!;
   }
-  for (let iteration = 0; iteration < AC.place.iterations; iteration++) {
-    actual.fill(0);
-    for (let r = 0; r < distinct; r++) {
-      const placed = rows[r]!;
-      let sum = 0;
-      for (let p = 0; p < n; p++) sum += placed[p]! * scale[p]!;
-      sums[r] = sum;
-    }
-    for (let k = 0; k < count; k++) {
-      const sum = sums[slot[k]!]!;
-      if (sum > 0) {
-        const at = (3 + k) * n;
-        for (let p = 0; p < n; p++) actual[p]! += (FIT_SCRATCH[at + p]! * scale[p]!) / sum;
+  if (kernel) kernel.fit(n, count, distinct, iterations);
+  else {
+    const actual = scratch.subarray(2 * n, 3 * n),
+      sums = scratch.subarray(n * (count + 3), size);
+    for (let iteration = 0; iteration < iterations; iteration++) {
+      actual.fill(0);
+      for (let r = 0; r < distinct; r++) {
+        const placed = rows[r]!;
+        let sum = 0;
+        for (let p = 0; p < n; p++) sum += placed[p]! * scale[p]!;
+        sums[r] = sum;
       }
-    }
-    // Stop on numerical convergence, not after a small fixed count that leaves a systematic
-    // bias in asymmetric classes. The configured iteration count remains the bounded cap.
-    let converged = true;
-    for (let p = 0; p < n; p++)
-      if (!(Math.abs(actual[p]! - expected[p]!) <= 1e-10 * Math.max(1, expected[p]!))) {
-        converged = false;
-        break;
+      for (let k = 0; k < count; k++) {
+        const sum = sums[slot[k]!]!;
+        if (sum > 0) {
+          const at = (3 + k) * n;
+          for (let p = 0; p < n; p++) actual[p]! += (scratch[at + p]! * scale[p]!) / sum;
+        }
       }
-    if (converged) break;
-    for (let p = 0; p < n; p++)
-      scale[p] = actual[p]! > 0 ? (scale[p]! * expected[p]!) / actual[p]! : 0;
+      // Stop on numerical convergence, not after a small fixed count that leaves a systematic
+      // bias in asymmetric classes. The configured iteration count remains the bounded cap.
+      let converged = true;
+      for (let p = 0; p < n; p++)
+        if (!(Math.abs(actual[p]! - expected[p]!) <= 1e-10 * Math.max(1, expected[p]!))) {
+          converged = false;
+          break;
+        }
+      if (converged) break;
+      for (let p = 0; p < n; p++)
+        scale[p] = actual[p]! > 0 ? (scale[p]! * expected[p]!) / actual[p]! : 0;
+    }
   }
   const fitted = rows.map((placed) => placed.map((w, p) => w * scale[p]!));
   return slot.map((at) => fitted[at]!);

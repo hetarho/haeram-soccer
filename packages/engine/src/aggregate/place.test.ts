@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import fc from 'fast-check';
 import { MATCH_MODEL_REVISION, MATCH_MODEL_REVISIONS } from '../../../contracts/src/match-model';
 import type { Tactic } from '../../../contracts/src/types';
@@ -19,6 +19,7 @@ import {
   placeTerm,
   type PlaceGroup,
 } from './place';
+import { preparePlaceFit } from './place-fit';
 import { attributePlayerFacts } from './players';
 import { attributionFixture } from './players.testkit';
 import { aggregateStreams } from './team';
@@ -382,7 +383,7 @@ function fitBeforeT1122(groups: readonly PlaceGroup[]): number[][] {
   return groups.map((g) => g.placed.map((w, p) => w * scale[p]!));
 }
 
-describe('shared row sums in the place fit (T1122)', () => {
+describe('bit-exact place fitting (T1122, T1130)', () => {
   const same = (a: readonly (readonly number[])[], b: readonly (readonly number[])[]) => {
     expect(a.length).toBe(b.length);
     a.forEach((row, k) => {
@@ -449,5 +450,100 @@ describe('shared row sums in the place fit (T1122)', () => {
     ];
     same(fitPlaceWeights(groups), fitBeforeT1122(groups));
     expect(fitPlaceWeights([])).toEqual([]);
+  });
+
+  describe('optional SIMD kernel', () => {
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+      restoreDefaults();
+    });
+
+    const groupsOf = (width: number, count = 4): PlaceGroup[] => {
+      const weights = Array.from({ length: width }, (_, p) => 1 + (p % 5) / 9);
+      const left = Float64Array.from(
+        weights,
+        (w, p) => w * (1 + (p % 3)),
+      ) as unknown as readonly number[];
+      const right = weights.map((w, p) => w * (1 + ((p + 1) % 3)));
+      return Array.from({ length: count }, (_, k) => ({
+        count: 1 + (k % 3),
+        weights,
+        placed: k % 2 ? left : right,
+      }));
+    };
+    // Observe the actual instantiated export through the same workspace the entry point obtains.
+    const smallKernel = () => preparePlaceFit(1, 5, [[1]], [0], 1)!;
+
+    it('runs the native fit on odd and even rows, before and after growing its memory', () => {
+      const kernel = smallKernel();
+      const fit = vi.spyOn(kernel, 'fit');
+      const oldCapacity = kernel.scratch.length;
+      for (const groups of [
+        groupsOf(3),
+        groupsOf(4),
+        groupsOf(7, Math.ceil(oldCapacity / 7)),
+        groupsOf(3),
+      ]) {
+        const fitted = fitPlaceWeights(groups);
+        same(fitted, fitBeforeT1122(groups));
+        expect(fitted[0]).toBe(fitted[2]);
+      }
+      expect(fit.mock.calls.map(([width]) => width)).toEqual([3, 4, 7, 3]);
+      expect(kernel.scratch.length).toBeGreaterThan(oldCapacity);
+    });
+
+    it('uses scalar scratch if growing memory fails and reuses the native workspace for a later fit', () => {
+      const kernel = smallKernel();
+      const fit = vi.spyOn(kernel, 'fit');
+      const grow = vi.spyOn(kernel.memory, 'grow').mockImplementationOnce(() => {
+        throw new RangeError();
+      });
+      const large = groupsOf(32, Math.ceil(kernel.scratch.length / 32));
+      same(fitPlaceWeights(large), fitBeforeT1122(large));
+      expect(grow).toHaveBeenCalledOnce();
+      expect(fit).not.toHaveBeenCalled();
+      const small = groupsOf(3);
+      same(fitPlaceWeights(small), fitBeforeT1122(small));
+      expect(fit).toHaveBeenCalledOnce();
+    });
+
+    it('keeps lab iteration semantics and accepts empty or unequal placed rows', () => {
+      const fit = vi.spyOn(smallKernel(), 'fit');
+      const groups = groupsOf(4);
+      for (const iterations of [-1, 0, 2.5, 3]) {
+        applyOverrides({ 'AGGREGATE_ATTRIBUTION_CONFIG.place.iterations': iterations });
+        same(fitPlaceWeights(groups), fitBeforeT1122(groups));
+      }
+      // This case converges on its first iteration, even for a cap outside the binary's u32 range.
+      applyOverrides({ 'AGGREGATE_ATTRIBUTION_CONFIG.place.iterations': 2 ** 32 });
+      const simple = [{ count: 4, weights: [1, 1], placed: [1, 1] }];
+      same(fitPlaceWeights(simple), fitBeforeT1122(simple));
+      restoreDefaults();
+      for (const odd of [
+        [{ count: 0, weights: [], placed: [] }],
+        [{ count: 4, weights: [1, 1, 1], placed: [2, 1] }],
+        [{ count: 4, weights: [1], placed: [2, 1] }],
+      ])
+        same(fitPlaceWeights(odd), fitBeforeT1122(odd));
+      expect(fit.mock.calls.map(([, , , cap]) => cap)).toEqual([3]);
+    });
+
+    it.each(['unavailable', 'blocked'])(
+      'continues scalar fitting with WebAssembly %s',
+      async (support) => {
+        const blocked = vi.fn(function BlockedModule() {
+          throw new EvalError();
+        });
+        vi.stubGlobal('WebAssembly', support === 'unavailable' ? undefined : { Module: blocked });
+        vi.resetModules();
+        const fresh = await import('./place');
+        for (const width of [3, 4]) {
+          const groups = groupsOf(width);
+          same(fresh.fitPlaceWeights(groups), fitBeforeT1122(groups));
+        }
+        expect(blocked).toHaveBeenCalledTimes(support === 'blocked' ? 1 : 0);
+      },
+    );
   });
 });
