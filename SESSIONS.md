@@ -350,6 +350,7 @@
 | T1133 | tr01 | gusta-session-start-tr01-fdde41e7 | 7891a4e046d5 | 2026-12-01T04:13Z |
 
 ## log
+- 261201 T1135 host evidence on T1132+T1133: across matched 20-season a/b worlds one observed permanent club fell from 28/37 winners to 15/38. Check both tails. In tr01-a Joel Oliveira stayed at Faro for his 2005 win but went through 13 employers by end-2015. Most of his later moves were final-season, listed-down or from free agency. Mario Gaspar moved on four pull bids 1996-98 before a long spell and the 2001 award. Scratch trail-a.json and trail-c.json record dated moves and reasons. Distinguish repeated late-career listings from prime movement when evaluating bounded tuning.
 - 261201 T1133 done
 - 261201 Independent Claude review approved the complete T1132 change through 81acd4721, after the Codex review findings on b3e9b9493 were repaired.
 - 261201 T1132 review repair: keep a protected adult from consuming the surplus listing and treat any numeric zero fee as free. 37 market units, typecheck, lint and validate:i18n passed.
@@ -369,4 +370,3 @@
 - 261130 gusta-create-task WEB@237 T1129
 - 261130 gusta-create-task WEB start
 - 261130 gusta-update-ssot WEB r237 WEB-62 in-place slot deletion
-- 261130 gusta-update-ssot WEB start
