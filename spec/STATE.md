@@ -16,17 +16,17 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 56 | 56 | - | 1 |
-| WEB | 237 | 237 | - | 0 |
+| WEB | 238 | 238 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
-| WORLD | 18 | 18 | - | 0 |
+| WORLD | 19 | 19 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
 | CLUB | 84 | 84 | - | 0 |
-| MATCH | 74 | 74 | - | 0 |
+| MATCH | 75 | 75 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
 | STAFF | 45 | 45 | - | 0 |
 | ECON | 69 | 69 | - | 0 |
 | EURO | 4 | 4 | - | 0 |
-| HIST | 32 | 32 | - | 0 |
+| HIST | 34 | 34 | - | 0 |
 | SAVE | 78 | 78 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
 | PLAYER | 24 | 24 | - | 0 |
@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| result-preserving-progression-261201 | converted@261201 |
 | progression-speed-261201 | converted@261201 |
 | agent-read-cost-261201 | converted@261201 |
 | x10-record-reads-261130 | converted@261130 |
@@ -67,6 +68,12 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1130 | Accelerate exact place fitting on supporting devices | ARCH MATCH | - | todo |
+| T1131 | Remove the watched match pass network | MATCH HIST WEB | - | todo |
+| T1132 | Keep paid NPC signings through their transfer window | WORLD | - | todo |
+| T1133 | Let funded NPC clubs recruit for their actual starting XI | WORLD | T1132 | todo |
+| T1134 | Archive the club a player represents at award time | HIST PLAYER | - | todo |
+| T1135 | Calibrate permanent careers before and after takeover | WORLD HIST | T1132 T1133 T1134 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -82,6 +89,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 
 ## next
+- gusta-implement-task T1132
 - br03 + mn30 landed as 0.8.31: hq-dev1 takeover 261201 (the MacBook executor of gate e9f245d5 shut down at waiting-agent; its candidate 44a94cef6 never reached the remote): rebuilt the exact verified tree 0725738c2 as 02eaaf795 (f5b33963d + repair 4b3430a7f), ran test:contract on Linux (47 passed), observed the host checks in one-off Chromium at 390x844 (match-report-rating/T1073 and ballon-dor-rating/T1074 pass: new, retained, re-valued and ungraded reports and rated/legacy podiums equal their saved records, reload and player sheet usable), fast-forwarded main to 02eaaf795 (0.8.31) and retired the gate into integration history (abandoned from waiting-agent, receipts kept).
 - si01 landed as 0.8.33 by the same hq-dev1 takeover: merged 0.8.31 (signings.ts import and STATE rows resolved) and then sd01’s 0.8.32 (T1129), release:prepare, verify:batch passed on this host (3baa5e1b3: 564 files, 4,663 tests), T1114 MAX pace observed in one-off Chromium (x1/x2/x5/x10/max, MAX 계산되는 만큼 빠르게, 최대 0.01초에 하루; 1930.08.01 → 08.07 in 3 s), main fast-forwarded. Owner decisions still parked: review/agent-read-cost-261201 F5, review/progression-speed-261201 F3/F6, game-runtime-speed F9 (reports/261201-si01).
 - o30 (261130, owner planning): open ideation dropped; hall of fame dropped (ARCH r55, ARCH-27 waits for a custom domain); autosave 120 s (SAVE r78); historic mark with deletion of unmarked people who leave football (HIST r32) and drawn staff retirement ages (STAFF r45); review/gusta-self-improve-261109 converted as cfg `brief: cited`. Tasks T1076–T1088 and T1091–T1093; start with `gusta-implement-task T1091` so a citation gap surfaces before the rest.

@@ -1,5 +1,5 @@
 # WEB Browser game delivery
-> r237 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r238 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
 - WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Flutter is deferred and there is no game backend.
@@ -455,8 +455,7 @@
   - In manual mode, a dismissed match-eve report has no persistent NEXT MATCH · 보고 확인 launcher; 다음 이벤트 reopens it. Approvals keep their 결재함 access and counts. Automatic mode retains its report-reopen access.
   - approvals waiting never hold the next advance. Resolving the group leaves manual progression stopped until another explicit progression action (→WEB-5/42).
 
-- WEB-84 [o] An own match of the current season the owner watched opens its post-match material (→MATCH-25) from the final analysis and from the fixture lists: shot map, pass network and tactical report, each on the 1.9:1 pitch with the cells' names on touch. An own match he did not watch says it has no maps because it was not watched; after the season close every match says its maps are not kept. ← grounds for manager and signing decisions without filling the save
-  - the pass network shows one side at a time as football media draw it: a numbered circle for each player at his average position, sized by his passes; a line between two players as wide as the passes played between them, with an arrowhead for each direction played; touching a circle or a line names the players and the counts.
+- WEB-84 [o] An own match of the current season the owner watched opens its post-match material (→MATCH-25) from the final analysis and from the fixture lists: shot map and tactical report, each on the 1.9:1 pitch with the cells' names on touch. An own match he did not watch says it has no maps because it was not watched; after the season close every match says its maps are not kept. ← grounds for manager and signing decisions without filling the save
 - WEB-99 [x] Every heat map — a match's by player or side and a player's season map (→WEB-59) — reads as a broadcast heat map: the 40-cell shares (→MATCH-14) drawn as smooth overlapping blobs over the pitch lines, coloured on one continuous cold-to-hot ramp (transparent where nothing happened, blue through green and yellow to red at the most touched area) and scaled to the map's own maximum. ← separate shaded cells read as a spreadsheet, not as where a player lived
   - drawn by the browser's own 2D canvas inside the lazily loaded screens that show it (→ARCH-28), with no new runtime dependency; the same input always draws the same picture.
   - cell names on touch, the pitch's 1.9:1 ratio, a text summary for assistive technology and every theme's pitch colours stay (→WEB-17/38/91); reduced motion draws without animation.
@@ -646,6 +645,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r238 261201 WEB-84✎ watched material has a pass-network tab→shot map and tactical report
 - r237 261201 WEB-62✎ deleting the game in play reloaded onto the slot screen→deleting any game updates the slot cards in place without a page reload, even with every slot empty
 - r236 261201 WEB-5/18✎ paces x1/x2/x5/x10→x1/x2/x5/x10/MAX (MAX: one day per 0.01 s, as fast as days are computed and shown); compute-ahead 7 days at x10→at x10 and MAX
 - r235 261130 WEB-62✎ the start address opened the game in play behind the slot screen→the slot screen reads only the slot index and game-file list, a game opens only from its slot's 이어하기 (불러오는 중; corrupted → recovery path, the game left closed), 진행 중 marks the index's active slot, a slot-screen tab holds the playing-tab lock with no game open
