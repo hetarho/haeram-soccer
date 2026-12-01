@@ -195,9 +195,11 @@ const facts = (w: World) => ({
 // MATCH-43 r73/r74 (T1111, T1123) regrade every settled match line; the portable golden facts move
 // in their ratings alone, so both digests move with the grades. 97b7a52281992ccb and
 // 7f9961e30e48193e before.
+// T1132/T1133/T1135 change which players move in the opening window. Replaying the two rounds
+// with the preceding market recovers 2e8b03f9addc8e4d. The 40 pre-window match records keep their digest.
 const BEFORE = {
   aggregateRecords: 'f0452be8164f4b3a',
-  candidateRounds: '2e8b03f9addc8e4d',
+  candidateRounds: '14528e7702116700',
 };
 
 describe('complete-result throughput (T285)', () => {

@@ -57,6 +57,20 @@ T1135 measures the combined changes in T1132 (same-window resale protection), T1
 (funded starting-XI upgrades) and T1134 (award-time attribution). Each pair uses the same
 seed, era, closing season, released match-model selection and owner choices.
 
+## Effect on recorded career fixtures
+
+In the 2024 `season-archive` test, the preceding release and the changed market
+start with identical player registrations. After the first round, 418 and 553
+players respectively had switched from one club to another. The 40 matches
+sampled before the window produced the same record digest, `f0452be8164f4b3a`.
+The first two played rounds produced `2e8b03f9addc8e4d` on the preceding
+release and `14528e7702116700` on the changed market.
+
+Restoring only `npc-market.ts` and `npc-listings.ts` from `9cc8c50f2` on
+candidate `dcc3c5e4c` reproduced the previous registrations, two-round digest
+and all six preceding portable fixtures. The canonical fixture recorder on the
+changed market updated four expected outputs. The six scenario inputs were identical.
+
 ## Replay
 
 Run from this checkout with dependencies already prepared. Use the same Node and tsx
