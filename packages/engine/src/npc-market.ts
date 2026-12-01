@@ -92,7 +92,7 @@ export function npcMarketDays(year: number) {
   );
 }
 
-type Need = { line: Line; slot?: Slot; best: number; rank: number };
+type Need = { line: Line; slot?: Slot; best: number; rank: number; loan?: boolean };
 const lines = Object.keys(LINE_MINIMUM) as Line[];
 export const compareMoney = (a: bigint, b: bigint) => (a > b ? -1 : a < b ? 1 : 0);
 const convertFee = (w: World, from: Club, to: Club, fee: string) =>
@@ -145,6 +145,18 @@ function levelAtAge(w: World, c: Club, sample: Player, budget: bigint, age: numb
   return low;
 }
 
+const withinRegularBudget = (best: number, level: number) => best <= level - NPC_MARKET.upgrade;
+const slotNeed = (slot: Slot, best: number, level: number) => ({
+  line: lineOf(slot.position),
+  slot,
+  best,
+  rank: 1 + best - level,
+});
+
+function starterRating(p: Player | undefined, slot: Slot, settlement?: Settlement) {
+  return p ? rating(p, settlement, slot) : 0;
+}
+
 /** A club's needs, missing lines first (exported for the lazy reading's equivalence test). */
 export { needs as npcNeeds };
 function needs(w: World, c: Club, settlement?: Settlement): Need[] {
@@ -161,55 +173,53 @@ function needs(w: World, c: Club, settlement?: Settlement): Need[] {
   }
   const level = affordableLevel(w, c, players);
   const slots = formationOf(clubStyle(c));
-  // An open settlement reads each player's ratings row once for every slot (`bests`).
-  const bests = settlement?.ratings.bests(players, slots);
+  const xi = startingSquad(w, c);
+  // Loans still need to beat the squad's cover. Permanent upgrades compare to the selected XI.
+  const loanBests = settlement?.ratings.bests(players, slots);
   for (let s = 0; s < slots.length; s++) {
     const slot = slots[s]!;
-    const best = bests
-      ? bests[s]!
-      : Math.max(0, ...players.map((p) => rating(p, settlement, slot)));
-    if (best <= level - NPC_MARKET.upgrade)
-      result.push({ line: lineOf(slot.position), slot, best, rank: 1 + best - level });
+    const starter = starterRating(xi[s], slot, settlement);
+    const cover = loanBests?.[s] ?? Math.max(0, ...players.map((p) => rating(p, undefined, slot)));
+    const loan = withinRegularBudget(cover, level);
+    if (c.tier === 0 || withinRegularBudget(starter, level)) {
+      const need = slotNeed(slot, starter, level);
+      result.push(loan && starter === cover ? need : { ...need, loan: false });
+    }
+    if (loan && starter !== cover) result.push({ ...slotNeed(slot, cover, level), loan: true });
   }
   // Missing lines first, then the weakest slot relative to the affordable level.
   return result.sort((a, b) => Number(!!a.slot) - Number(!!b.slot) || a.rank - b.rank);
 }
 
-const fills = (p: Player, need: Need, settlement?: Settlement) =>
+const matchesDeal = (need: Need, loan: boolean) => need.loan === undefined || need.loan === loan;
+
+const fills = (p: Player, need: Need, loan: boolean, settlement?: Settlement) =>
   lineOf(p.position) === need.line &&
+  matchesDeal(need, loan) &&
   (!need.slot || rating(p, settlement, need.slot) >= need.best + NPC_MARKET.upgrade);
 
-/**
- * Exactly `needs(w, c).some((need) => fills(p, need))` outside a settlement, reading only his
- * line: a short line or the refill's line, else a slot of his line whose best is within the
- * affordable level and whom he beats by the upgrade. A squad player rated within the upgrade of
- * him already bars a slot (its best is at least that rating), so its scan stops there.
- */
-function fillsNeed(w: World, c: Club, p: Player): boolean {
+/** Read the same needs for a single outside offer, checking only its line and deal type. */
+function fillsNeed(w: World, c: Club, p: Player, loan: boolean, settlement?: Settlement): boolean {
   const players = w.squads?.[c.id] ?? [];
   const line = lineOf(p.position);
+  const style = clubStyle(c);
   let count = 0;
   for (const q of players) if (lineOf(q.position) === line) count++;
   if (count < LINE_MINIMUM[line]) return true;
-  if (players.length < NPC_SQUAD.size && lineOf(refillPlace(clubStyle(c), players)) === line)
-    return true;
+  if (players.length < NPC_SQUAD.size && lineOf(refillPlace(style, players)) === line) return true;
+  const slots = formationOf(style);
+  const xi = loan ? [] : startingSquad(w, c);
+  const aboveRegularBudget = !loan && c.tier === 0;
   let level: number | undefined;
-  for (const slot of formationOf(clubStyle(c))) {
+  for (const [i, slot] of slots.entries()) {
     if (lineOf(slot.position) !== line) continue;
-    const own = rating(p, undefined, slot);
-    let best = 0,
-      barred = false;
-    for (const q of players) {
-      const value = rating(q, undefined, slot);
-      if (!(own >= value + NPC_MARKET.upgrade)) {
-        barred = true;
-        break;
-      }
-      best = Math.max(best, value);
-    }
-    if (barred) continue;
+    const best = loan
+      ? Math.max(0, ...players.map((q) => rating(q, settlement, slot)))
+      : starterRating(xi[i], slot, settlement);
+    if (!(rating(p, settlement, slot) >= best + NPC_MARKET.upgrade)) continue;
+    if (aboveRegularBudget) return true;
     level ??= affordableLevel(w, c, players);
-    if (best <= level - NPC_MARKET.upgrade && own >= best + NPC_MARKET.upgrade) return true;
+    if (withinRegularBudget(best, level)) return true;
   }
   return false;
 }
@@ -276,10 +286,8 @@ export function npcOffer(
     !w.squads?.[buyer.id] ||
     buyer.id === seller.id ||
     !(wanted
-      ? wanted.some((n) => fills(p, n, settlement))
-      : settlement
-        ? needs(w, buyer).some((n) => fills(p, n, settlement))
-        : fillsNeed(w, buyer, p)) ||
+      ? wanted.some((n) => fills(p, n, loan, settlement))
+      : fillsNeed(w, buyer, p, loan, settlement)) ||
     !canRegister(w, buyer, p, loan, settlement)
   )
     return undefined;
@@ -645,7 +653,7 @@ export function npcMarket(w: World) {
      * stands at most `searchSlack` above his main OVR. Valued targets keep no such bound, since a
      * cheaper player below the kept ones can outscore them.
      */
-    const targetsFor = (buyer: Club, need: Need) => {
+    const targetsFor = (buyer: Club, need: Need, reachable: ReturnType<typeof reach>) => {
       if (forcedSales(buyer.books?.distress)) return [];
       const threshold = need.slot ? need.best + NPC_MARKET.upgrade : -Infinity,
         slack = need.slot ? NPC_MARKET.searchSlack : 0,
@@ -658,7 +666,7 @@ export function npcMarket(w: World) {
           ? threshold
           : Math.max(threshold, scores.length >= keep ? scores[keep - 1]! : -Infinity);
       const asked = triedBy(buyer);
-      for (const { country, tier, listedOnly } of reach(buyer)) {
+      for (const { country, tier, listedOnly } of reachable) {
         // A higher division is read over its listed players only (→WORLD-16); the skipped players
         // change neither the bound nor anything else, so the break falls where it would.
         const key = indexKey(country, tier, need.line),
@@ -680,6 +688,7 @@ export function npcMarket(w: World) {
             continue;
           const listing = listed.get(cand.player.id),
             loan = listing?.loan ?? false;
+          if (!matchesDeal(need, loan)) continue;
           // Protected players can only be listed for a loan or a required sale.
           if (signed.get(cand.player.id) === cand.club.id && !listing) continue;
           const rated = need.slot ? rating(cand.player, settlement, need.slot) : cand.ovr;
@@ -715,7 +724,7 @@ export function npcMarket(w: World) {
       return slots.some(
         (slot, i) =>
           lineOf(slot.position) === line &&
-          (!xi[i] || rating(p, settlement, slot) > rating(xi[i]!, settlement, slot)),
+          (!xi[i] || rating(p, settlement, slot) > starterRating(xi[i], slot, settlement)),
       );
     };
     /** A bidder's bid and its offer: its fee, and whether its envelope holds the asking fee thrice. */
@@ -877,6 +886,7 @@ export function npcMarket(w: World) {
     };
 
     for (const buyer of buyers) {
+      let reachable: ReturnType<typeof reach> | undefined;
       for (;;) {
         if (bidsLeft(buyer) <= 0 || buysLeft(buyer) <= 0) break;
         // Such a buyer would settle nothing; its offers are refused on its own facts.
@@ -884,7 +894,7 @@ export function npcMarket(w: World) {
         let settled = false;
         for (const need of wanted.get(buyer.id)!) {
           let picked = 0;
-          for (const { cand } of targetsFor(buyer, need)) {
+          for (const { cand } of targetsFor(buyer, need, (reachable ??= reach(buyer)))) {
             if (picked >= NPC_MARKET.targetsPerNeed || bidsLeft(buyer) <= 0) break;
             const result = attempt(buyer, cand);
             if (result === 'skipped') continue;

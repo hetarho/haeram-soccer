@@ -73,7 +73,7 @@
 | T1110 | Measure first-play transfers on the fixed candidate | ARCH | T1087 T1109 | todo |
 | T1130 | Accelerate exact place fitting on supporting devices | ARCH MATCH | - | todo |
 | T1131 | Remove the watched match pass network | MATCH HIST WEB | - | todo |
-| T1133 | Let funded NPC clubs recruit for their actual starting XI | WORLD | T1132 | todo |
+| T1133 | Let funded NPC clubs recruit for their actual starting XI | WORLD | T1132 | doing@261201.tr01 |
 | T1134 | Archive the club a player represents at award time | HIST PLAYER | - | todo |
 | T1135 | Calibrate permanent careers before and after takeover | WORLD HIST | T1132 T1133 T1134 | todo |
 

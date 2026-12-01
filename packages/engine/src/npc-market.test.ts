@@ -3,20 +3,22 @@ import type { Club, MatchPlayback, World } from '../../contracts/src/types';
 import { ATTRIBUTES } from '../../contracts/src/player';
 import { MATCH_MODEL_REVISION } from '../../contracts/src/match-model';
 import {
+  affordableLevel,
   npcCanSell,
   npcMarket,
   npcMarketDays,
   npcNeeds,
   npcOffer,
+  NPC_BID_FLOW,
   NPC_MARKET,
   npcBidFee,
   returnNpcLoans,
   SettlementRatings,
 } from './npc-market';
-import { FORMATIONS, lineOf, mainOvr } from './player';
+import { FORMATIONS, LINE_MINIMUM, lineOf, mainOvr } from './player';
 import { closeNpcSummer, closeNpcWindow, intakeNpcYouth } from './npc-careers';
 import { foundSquads } from './persisted-squads';
-import { clubStyle, generatedPlayer, invalidateNpcSquad, stature } from './world';
+import { clubStyle, generatedPlayer, invalidateNpcSquad, startingSquad, stature } from './world';
 import { formationOf, freshSlotOvr, slotOvr, withSlotRatings } from './player-state';
 import { compareIds, random } from './primitives';
 import { worldMarketFixture } from './world-market.testkit';
@@ -153,18 +155,138 @@ describe('isolated NPC transfer windows', () => {
     });
     let offered = 0,
       refused = 0;
-    for (const buyer of clubs)
+    for (const buyer of clubs) {
+      const needs = npcNeeds(w, buyer);
       for (const p of [...players, ...stars]) {
         const seller = clubs.find((c) => c !== buyer)!;
-        const lazy = npcOffer(w, buyer, p, seller, '1');
-        expect(lazy, `${buyer.id} ${p.id}`).toEqual(
-          npcOffer(w, buyer, p, seller, '1', false, npcNeeds(w, buyer)),
-        );
-        if (lazy) offered++;
-        else refused++;
+        for (const loan of [false, true]) {
+          const lazy = npcOffer(w, buyer, p, seller, '1', loan);
+          expect(lazy, `${buyer.id} ${p.id} loan=${loan}`).toEqual(
+            npcOffer(w, buyer, p, seller, '1', loan, needs),
+          );
+          if (lazy) offered++;
+          else refused++;
+        }
       }
+    }
     expect(offered).toBeGreaterThan(0);
     expect(refused).toBeGreaterThan(0);
+  });
+
+  it('buys a permanent upgrade for the second centre-back slot above the regular budget', () => {
+    const { w, seller, buyer, other } = fixture(1998);
+    for (const c of [buyer, other]) {
+      const squad = w.squads![c.id]!;
+      const first = squad.find((p) => p.position === 'CB');
+      for (const p of squad) {
+        const ability = c === buyer && p.position === 'CB' && p !== first ? 74 : 85;
+        // Keep both buyers' players off the market so the two candidates compete for one slot.
+        p.retiring = w.year;
+        p.positions = { [p.position]: 3 };
+        for (const a of ATTRIBUTES) p.attrs[a] = ability;
+      }
+      invalidateNpcSquad(w, c.id);
+    }
+    const slots = formationOf(clubStyle(buyer));
+    const xi = startingSquad(w, buyer);
+    const centres = slots.flatMap((slot, i) => (slot.position === 'CB' ? [i] : []));
+    const [first, second] = centres;
+    expect(xi).toHaveLength(11);
+    expect(npcNeeds(w, buyer).every((need) => need.slot)).toBe(true);
+    const strong = xi[first!]!;
+    const slot = slots[second!]!;
+    const starter = slotOvr(xi[second!]!, slot);
+    expect(slotOvr(strong, slot)).toBe(85);
+    expect(starter).toBe(74);
+
+    const stock = w.squads![seller.id]!;
+    for (const q of stock) q.retiring = w.year;
+    const targets = ['prime-centre-a', 'prime-centre-b'].map((id) => {
+      const p = generatedPlayer('ENG', w.seed, id, w.year, 78, 'CB', 27, 0);
+      p.positions = { CB: 3 };
+      p.potential = 78;
+      p.until = w.year + 3;
+      for (const a of ATTRIBUTES) p.attrs[a] = 78;
+      p.wage = marketWageAt('ENG', w.year, seller.tier, p);
+      return p;
+    });
+    stock.push(...targets);
+    expect(stock.filter((p) => lineOf(p.position) === 'DF').length).toBeGreaterThanOrEqual(
+      LINE_MINIMUM.DF + targets.length,
+    );
+    invalidateNpcSquad(w, seller.id);
+    seller.books!.openingIncome = '0';
+    seller.books!.cash = (
+      npcWageBill(w, seller) + BigInt(operatingExpensesAt('ENG', w.year, seller.tier))
+    ).toString();
+    const target = targets[0]!;
+    const fee = marketValueAt('ENG', w.year, seller.tier, target);
+    const wage = marketWageAt('ENG', w.year, buyer.tier, target);
+    expect(slotOvr(target, slot) - starter).toBe(NPC_MARKET.upgrade);
+    const cost = BigInt(fee) + BigInt(wage);
+    for (const c of [buyer, other]) {
+      c.books!.openingIncome = '0';
+      c.books!.cash = (
+        npcWageBill(w, c) +
+        BigInt(operatingExpensesAt('ENG', w.year, c.tier)) +
+        2n * cost
+      ).toString();
+    }
+    expect(starter + NPC_MARKET.upgrade).toBeGreaterThan(
+      affordableLevel(w, buyer, w.squads![buyer.id]!),
+    );
+    expect(npcOffer(w, other, target, seller, fee)).toBeUndefined();
+    const quoted = npcOffer(w, buyer, target, seller, fee);
+    expect(quoted).toMatchObject({ wage, paid: fee });
+    expect(npcOffer(w, buyer, target, seller, fee, false, npcNeeds(w, buyer))).toEqual(quoted);
+    expect(npcOffer(w, buyer, target, seller, fee, true)).toBeUndefined();
+
+    const unfunded = structuredClone(w);
+    unfunded.clubs.find((c) => c.id === buyer.id)!.books!.debt = (
+      2n * cost -
+      BigInt(wage) -
+      BigInt(npcBidFee(fee, false, 0)) +
+      1n
+    ).toString();
+    npcMarket(unfunded);
+    for (const p of targets) expect(locations(unfunded, p.id)).toEqual([seller.id]);
+
+    const bids = vi.fn<NonNullable<typeof NPC_BID_FLOW.observe>>();
+    const observe = NPC_BID_FLOW.observe;
+    NPC_BID_FLOW.observe = bids;
+    try {
+      npcMarket(w);
+    } finally {
+      NPC_BID_FLOW.observe = observe;
+    }
+    const [signed] = targets.filter((p) => locations(w, p.id).includes(buyer.id));
+    expect(signed, JSON.stringify(bids.mock.calls)).toBeDefined();
+    expect(bids).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ playerId: signed!.id, outcome: 'completed' }),
+    );
+    const unsigned = targets.find((p) => p !== signed)!;
+    expect(locations(w, signed!.id)).toEqual([buyer.id]);
+    expect(locations(w, unsigned.id)).toEqual([seller.id]);
+    expect(startingSquad(w, buyer).some((p) => p.id === signed!.id)).toBe(true);
+    expect(npcCanSell(w, seller, unsigned)).toBe(true);
+    expect(npcWageLimit(w, buyer)! - npcWageBill(w, buyer)).toBeGreaterThanOrEqual(cost);
+    expect(npcOffer(w, buyer, unsigned, seller, fee)).toBeUndefined();
+    const [move] = w.playerRecords![signed!.id]!.moves;
+    expect(move).toEqual({
+      year: w.year,
+      day: currentDay(w),
+      from: seller.id,
+      to: buyer.id,
+      fee: seller.books!.transfersReceived,
+    });
+    expect(BigInt(move!.fee)).toBeGreaterThan(0n);
+    expect(buyer.books!.transfersPaid).toBe(move!.fee);
+    expect(w.squads![buyer.id]!.find((p) => p.id === signed!.id)).toMatchObject({
+      name: signed!.name,
+      born: signed!.born,
+      attrs: signed!.attrs,
+      wage,
+    });
   });
 
   it('keeps one settlement rating per slot object, main OVR apart, and a slot outside the formations', () => {
