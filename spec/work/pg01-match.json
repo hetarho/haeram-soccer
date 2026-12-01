@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-01T02:32:23.589Z",
-  "sourceCommit": "585417fec8f2ab1857dc027179e64a727efcba9b",
+  "snapshotAt": "2026-12-01T02:35:41.053Z",
+  "sourceCommit": "b6512f618fbe2fda8b23f9908f377ad397b1f798",
   "group": {
     "id": "pg01-match",
     "branch": "gusta-session-self-improve-pg01-f9cccc7d",
@@ -11,6 +11,27 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "b6512f618fbe2fda8b23f9908f377ad397b1f798",
+      "at": "2026-12-01T02:35:36.787Z",
+      "verified": false,
+      "owner": {
+        "tag": "pg01",
+        "branch": "gusta-session-self-improve-pg01-f9cccc7d"
+      },
+      "checks": [
+        "pnpm run verify:batch",
+        "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
+        "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -50,6 +71,8 @@
       "submittedBase": "585417fec8f2ab1857dc027179e64a727efcba9b",
       "submissionId": "8f8170dc-b3e4-4bef-87f4-15218497b225",
       "submittedAt": "2026-12-01T02:30:47.230Z",
+      "integratedCommit": "8a15237bda094895db7747aa3178a023f488eba0",
+      "integratedAt": "2026-12-01T02:35:18.211Z",
       "risk": null,
       "review": {
         "id": "cc767cad-8b3b-492b-a3ef-105752fae341",
@@ -94,6 +117,13 @@
           "command": "pnpm exec vitest run --project unit packages/engine/src/aggregate/place.test.ts",
           "startedAt": "2026-12-01T02:30:41.190Z",
           "finishedAt": "2026-12-01T02:30:47.014Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+          "startedAt": "2026-12-01T02:32:26.619Z",
+          "finishedAt": "2026-12-01T02:35:17.853Z"
         }
       ]
     },
@@ -598,6 +628,71 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 731,
+      "at": "2026-12-01T02:35:18.004Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n",
+            "startedAt": "2026-12-01T02:32:26.619Z",
+            "finishedAt": "2026-12-01T02:35:17.853Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 732,
+      "at": "2026-12-01T02:35:18.211Z",
+      "type": "attempt",
+      "group": "pg01-match",
+      "attemptId": "82fd551b-a77e-47e6-952e-bd81e743b924",
+      "taskId": "T1130",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "8a15237bda094895db7747aa3178a023f488eba0",
+        "integratedAt": "2026-12-01T02:35:18.211Z"
+      }
+    },
+    {
+      "sequence": 733,
+      "at": "2026-12-01T02:35:36.812Z",
+      "type": "group",
+      "group": "pg01-match",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "b6512f618fbe2fda8b23f9908f377ad397b1f798",
+          "at": "2026-12-01T02:35:36.787Z",
+          "verified": false,
+          "owner": {
+            "tag": "pg01",
+            "branch": "gusta-session-self-improve-pg01-f9cccc7d"
+          },
+          "checks": [
+            "pnpm run verify:batch",
+            "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
+            "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
