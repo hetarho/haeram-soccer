@@ -308,6 +308,7 @@
 - 261201 parked ARCH-30 T1129: Gate d4cc0698-2cc3-40d4-9bee-df0a893871fc (owner sd01) is in phase conflict: vibe push for sd01 pulled ready si01 (d18589654) into the cohort, and si01 conflicts with main 02eaaf795 in packages/engine/src/signings.ts and spec/STATE.md (not with sd01's change). sd01 then landed by fast-forward (f1720d1d5, T1129, 0.8.32). Abandoning the gate was refused by this host's auto-permission classifier, so it needs the owner: run `vibe integration abandon --token d4cc0698-2cc3-40d4-9bee-df0a893871fc`, then `vibe integration withdraw --participant d6b3f0a2b29942087979e757`; si01 must merge main before its own finish.
 - 261201 decided T1130 T1131: Preserve every result and the live script. Use strict SIMD with scalar fallback and remove only post-match pass network material. Measure player-first independently.
 - 261201 suggest review/result-preserving-progression-261201: 관전하지 않은 경기에서 출전 시간이 겹치는 짝을 증명해 정산을 생략하는 후속안. 280경기 결과 일치, 1950년·2020년 정산 CPU 3.9%·4.4% 단축. 채택 전 SIMD 적용 후 실제 자동 진행과 교체·퇴장·연장·관전 동등성 검증이 필요하다.
+- 261201 decided WORLD-16 T1132: 이적 직후의 재매각 범위 → 유상 영입과 같은 창의 일반 NPC 유상 재매각을 막고 기존 의무 매각은 허용한다. 대안은 한 시즌 전체를 막는 것이나 같은 창에서 관측된 연쇄 매매만 제한하면 다음 창의 정당한 이동은 가능하다.
 
 ## unlanded
 | id | tag | branch | commit | at |
