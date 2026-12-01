@@ -3715,8 +3715,8 @@
       "branch": "gusta-session-start-tr01-fdde41e7",
       "head": "b2e52581ef3641c98ce31b20de781132adeba603",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T05:12:55.027Z",
+      "status": "paused",
+      "at": "2026-12-01T05:12:58.169Z",
       "agentChecks": [],
       "verificationCommands": [],
       "reason": "session-ended"
