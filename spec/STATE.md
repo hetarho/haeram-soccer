@@ -69,7 +69,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1144 | Return keyboard focus to the approval queue opener | ARCH | - | todo |
+| T1144 | Return keyboard focus to the approval queue opener | ARCH | - | doing@261201.desk02 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

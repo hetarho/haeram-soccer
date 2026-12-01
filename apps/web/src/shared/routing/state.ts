@@ -216,6 +216,7 @@ export function openOfficeLobby() {
     values: {
       ...memory.values,
       [APPROVAL_INBOX_OPEN]: false,
+      [APPROVAL_INBOX_OPENER]: undefined,
       [APPROVAL_DIALOG_REQUEST]: undefined,
       'office-overview': false,
       'club-summary-open': false,
@@ -426,6 +427,11 @@ export function openApprovalRequest(world: string, item: StopReason) {
       ...memory.values,
       [APPROVAL_DIALOG_REQUEST]: request,
       [APPROVAL_INBOX_OPEN]: false,
+      // A review entered from the open queue returns to it and keeps its launcher; one entered
+      // from elsewhere has no launcher to go back to.
+      [APPROVAL_INBOX_OPENER]: memory.values[APPROVAL_INBOX_OPEN]
+        ? memory.values[APPROVAL_INBOX_OPENER]
+        : undefined,
     },
   }));
 }

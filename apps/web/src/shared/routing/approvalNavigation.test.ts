@@ -1,8 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StopReason } from '../../../../../packages/engine/src/stopping';
 import {
+  APPROVAL_INBOX_OPEN,
+  APPROVAL_INBOX_OPENER,
   approvalId,
   activateTaskWorld,
+  openApprovalInbox,
   openApprovalRequest,
   returnApprovalHome,
   routeOf,
@@ -124,5 +127,29 @@ describe('world-scoped approval navigation', () => {
     activateTaskWorld('another-world');
     expect(location.pathname).toBe('/journal');
     expect(approvalId()).toBeUndefined();
+  });
+});
+describe('approval queue launcher', () => {
+  const launcher = () => ({}) as HTMLButtonElement;
+  const opener = () =>
+    (
+      useTaskMemory.getState().values[APPROVAL_INBOX_OPENER] as WeakRef<HTMLElement> | undefined
+    )?.deref();
+  it('keeps the launcher through a review and its return, and drops it for outside reviews', () => {
+    useTaskMemory.getState().activate('world');
+    const button = launcher();
+    openApprovalInbox(button);
+    openApprovalRequest('world', first);
+    expect(useTaskMemory.getState().values[APPROVAL_INBOX_OPEN]).toBe(false);
+    expect(opener()).toBe(button);
+    returnApprovalHome();
+    expect(useTaskMemory.getState().values[APPROVAL_INBOX_OPEN]).toBe(true);
+    expect(opener()).toBe(button);
+    // A review opened while the queue is closed has no launcher to return to.
+    useTaskMemory.setState((memory) => ({
+      values: { ...memory.values, [APPROVAL_INBOX_OPEN]: false },
+    }));
+    openApprovalRequest('world', second);
+    expect(opener()).toBeUndefined();
   });
 });
