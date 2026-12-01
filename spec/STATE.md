@@ -68,7 +68,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1136 | Recover the observed goal and corner fixtures after the market change | ARCH WEB MATCH | T1135 | todo |
+| T1136 | Recover the observed goal and corner fixtures after the market change | ARCH WEB MATCH | T1135 | doing@261201.tc01 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

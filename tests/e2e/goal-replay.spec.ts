@@ -23,10 +23,9 @@ import {
 
 /** The mobile presentation journey's fixture: an early home goal, then more on the current model. */
 function goalWorld() {
-  // The current seeded record opens with a home goal at 5′, then goals at 24′, 29′, 32′, 48′ and
-  // 69′ (re-found for 0.8.13's world). scripts/find-goal-seeds.ts verifies all footage, full
-  // build-ups and space before the second cue.
-  const world = careerWorld({ country: 'ENG', seed: 'goal-feedback-473' });
+  // The seeded record opens with a home goal at 4′, then goals at 41′, 68′, 85′ and 88′.
+  // scripts/find-goal-seeds.ts verifies full footage and build-ups, and room before the second goal.
+  const world = careerWorld({ country: 'ENG', seed: 'goal-feedback-8' });
   world.settings!.responsibilities.sales = 'delegated';
   return world;
 }
@@ -205,7 +204,7 @@ test('a seen goal replays its build-up and returns to the original viewing', asy
   expect(await savedRaw(page)).toBe(settled);
   await expect(theatre.getByTestId('game-date')).toHaveText(date);
 
-  // A final-minute goal of the completed match replays without completing it again.
+  // The last goal of the completed match replays without completing it again.
   await page.getByTestId('match-next-action').click();
   await expect(page.getByTestId('match-next-action')).toHaveAccessibleName('홈으로');
   const finished = await savedRaw(page);
