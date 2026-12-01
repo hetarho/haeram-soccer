@@ -4125,7 +4125,333 @@
       "verificationCommands": []
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "24357159-ea85-4e04-a594-de02d49f1fcc",
+    "owner": "desk02",
+    "via": "merge",
+    "executor": {
+      "host": "ihaelam-ui-MacBookPro.local",
+      "pid": 63888
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "4b22d3ef4af5751c68f409c1fc174059ef468118",
+    "cohort": [
+      {
+        "id": "e1354cdee12bdce63ccfc8c8",
+        "tag": "desk02",
+        "host": "ihaelam-ui-MacBookPro",
+        "device": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-desk02-510db7fd",
+        "head": "09d204930396aacb98f60045abbe0be387039795",
+        "agentChecks": [
+          {
+            "id": "T1138-direct-guide-journey",
+            "scenario": "A direct approval and its corresponding management work show the saved spending guide. The guide links to the matching board group and adds no limits.",
+            "steps": [
+              "Open a pending recruitment approval in the 결재함 with recruitment direct and the request at 넉넉히",
+              "Check that the saved guide title and text appear inside the review form",
+              "Open the recruitment desk and follow the guide link to the scouting board group"
+            ],
+            "expected": "The guide matches decisionGuideTitle/decisionGuide for the saved step. Inside a form, no link navigates away. The board opens at request:recruitment, and the terms are unchanged.",
+            "observed": "Not observed: browser journeys run only in CI, and the coordinator owns the combined walkthrough.",
+            "evidence": [
+              "tests/e2e/approval-requests.spec.ts guide assertions (CI)"
+            ],
+            "status": "not-run",
+            "reason": "Playwright journeys are CI-only (ARCH-30); the coordinator owns the integration walkthrough",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1138-board-strategy-ownership",
+            "scenario": "Board spending strategies keep the saved five-step request across direct/delegated switches and reload, show the 단장's interpretation while delegated and a step-specific guide in direct approvals and work views without changing terms; no sponsor spending request.",
+            "steps": [
+              "On the fixed integration candidate open the office strategy board at mobile and desktop widths",
+              "Switch a spending responsibility between direct and delegated, change its step, reload",
+              "Open a direct approval and its management work view; check the guide and unchanged terms; check sponsorship has no request"
+            ],
+            "expected": "Saved step persists; delegated shows staff, temperament, budget/plan and read-only settings; direct shows the request-specific guide only; news truthful; no sponsor request",
+            "observed": "Not observed in this unit; task-tier checks passed (typecheck, lint, format, i18n, 340 unit files / 3065 tests)",
+            "evidence": [
+              "vibe check --tier task --diff-base c94f19185336595c2c53ceff1dc52d0a23a6343b --task T1138 passed on 56bad6411"
+            ],
+            "status": "not-run",
+            "reason": "Coordinator owns the combined mobile/desktop, mixed-mode, persistence and keyboard walkthrough on the integration candidate; browser journeys run only in CI",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "coordinator (capable host)",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1139-unit-board-groups",
+            "scenario": "The owner-finance group (구단주 자금) appears on the strategy board only in a career with an owner",
+            "steps": [
+              "Run the unit test strategyGroups.test.ts against strategyGroups({owner: undefined}) and strategyGroups({owner: {...}})"
+            ],
+            "expected": "A legacy career with no owner has no 'owner' group; an owner career has the investment groups followed by 'owner'",
+            "observed": "1 test passed",
+            "evidence": [
+              "pnpm exec vitest run --project unit apps/web/src/pages/club/ui/strategyGroups.test.ts: 1 passed",
+              "vibe check --tier task (typecheck, lint, format, i18n, affected units 7 files/42 tests) passed on tree 6171523f"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1139-unit-owner-sheet",
+            "scenario": "The money sheet keeps the injection draft and reports the applied policies; the board edits the stake and dividend under the WEB-97 lock, with no injection on the board",
+            "steps": [
+              "Run ownerFigures.test.ts and personnelNavigation.test.ts in the unit project"
+            ],
+            "expected": "The money sheet has one primary (injection) and no stake control; the board has two locked primaries, data-control stake/dividend, no injection slider; strategySelection accepts owner and its control",
+            "observed": "46 tests passed",
+            "evidence": [
+              "pnpm exec vitest run --project unit apps/web/src/app/ui/ownerFigures.test.ts apps/web/src/shared/routing/personnelNavigation.test.ts: 46 passed"
+            ],
+            "status": "pass",
+            "reason": "",
+            "replaces": [],
+            "stage": "unit",
+            "required": true,
+            "owner": "worker",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1139-journey-money-board",
+            "scenario": "A money-sheet board link closes the sheet, focuses the board control, and Back/reload return coherently. A career without an owner has no owner group",
+            "steps": [
+              "Open the HUD money dialog's 내 자산 tab at 360x740",
+              "Set the injection draft to 7%, then open the stake link",
+              "Check that the sheet closes and the board stake control is focused, then drag the stake slider and read its preview",
+              "Go Back: the sheet reopens with its stake link focused and the draft still at 7",
+              "Open the dividend link, reload, and check that the dividend control is focused and in view",
+              "Import a career without owner state and check that the board has no #strategy-group-owner"
+            ],
+            "expected": "Every step holds with no horizontal overflow (tests/e2e/owner-sheet.spec.ts)",
+            "observed": "Not run locally: browser journeys run only in CI Chromium shards (ARCH-30)",
+            "evidence": [
+              "tests/e2e/owner-sheet.spec.ts and tests/e2e/strategy.spec.ts updated by b96ef6fc6/94ed63b93"
+            ],
+            "status": "not-run",
+            "reason": "Browser journeys are CI-only under ARCH-30; there was no integration candidate in this unit",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1139-coordinator-walkthrough",
+            "scenario": "Coordinator walkthrough of money sheet ↔ owner-finance board on mobile and desktop, with mixed mode, persistence and keyboard",
+            "steps": [
+              "On the shared final candidate, open the money sheet and the board links at 360x740 and desktop width, with the clock running and stopped",
+              "Check keyboard focus, Back, reload and the persisted stake/dividend after applying them"
+            ],
+            "expected": "Locked while running, previews stay open, applied values persist across reload, and focus returns coherently",
+            "observed": "Not run in this unit",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "The coordinator owns the combined walkthrough and shared release verification (task impl notes)",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1142-budget-walkthrough",
+            "scenario": "An owner opens the money dialog's 구단 예산 and the 구단 운영 › 재정·투자 구단 예산 area at 360px and on desktop. The current season leads with cash, the next round's fixed costs and this year's fixed costs. The 수입·지출 장부 sits directly under those figures. The decision rows show each saved guide or the delegated plan in force. An earlier season shows only its own result and flows.",
+            "steps": [
+              "Open the HUD money control and read 구단 예산",
+              "Open the 구단 예산 investment area; confirm the ledger button sits above the money flow and there is no duplicate hero",
+              "Step to an earlier season and confirm no current plan rows appear",
+              "Start automatic play; confirm the stopped-clock reason while cash figures and navigation stay usable; stop and confirm the rows return"
+            ],
+            "expected": "Exposure figures appear before the season result in both entries. The ledger opens from the area. Historical seasons show no present-day plan. The running clock shows its reason, and the read recovers when the clock stops.",
+            "observed": "Not run in this unit. The unit has no browser or computer-use tool, and its assignment says it must not run playwright journeys.",
+            "evidence": [
+              "ownerFigures.test.ts covers exposure before the result, the saved guides and running/stop recovery (unit, passed in vibe check --tier task)",
+              "tests/e2e/business.spec.ts was updated for exposure and ledger order; it runs in the CI Chromium shards"
+            ],
+            "status": "not-run",
+            "reason": "Integration-stage walkthrough owned by the capable host or coordinator. This unit has no browser and must not run playwright journeys.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1145-finance-choices-running",
+            "scenario": "구단 운영 › 구단 예산: while automatic play runs, and while an earlier season is shown, the applied 선수단 투자 / 재계약 기조 / 수익 모델 choices with their board links and the 구단 전략판 button stay visible",
+            "steps": [
+              "Open 구단 운영 › 구단 예산 in a career",
+              "Start automatic play and check the applied choices and the 구단 전략판 button",
+              "Stop, step to an earlier season with the ‹ season › stepper and check again"
+            ],
+            "expected": "Applied choices and board button visible in all three states; only the office-derived effects details are withheld while running or for an earlier season",
+            "observed": "Not observed in a browser by this unit; the unit test ownerFigures.test.ts covers the same states at the component level and passed",
+            "evidence": [
+              "apps/web/src/app/ui/ownerFigures.test.ts '구단 예산' case",
+              "vibe check --tier task passed at tree 8e839e93"
+            ],
+            "status": "not-run",
+            "reason": "browser observation belongs to the shared final gate / CI Chromium journeys; this unit runs no browser",
+            "replaces": [],
+            "stage": "integration",
+            "required": false,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1144-host-opener-focus",
+            "scenario": "Narrow phone (360x740) with two genuine counteroffers: open the 결재함 by keyboard from the bottom controller and the office menu, cancel one review, close the queue, reopen, reject one offer, close the queue; German locale office action row at 360px.",
+            "steps": [
+              "Load a career with two pending counteroffers at 360x740",
+              "Focus the bottom controller 결재함 and press Enter",
+              "Review one request and return with 결재함으로; press Escape",
+              "Reopen, reject one offer, press Escape",
+              "Repeat from the office menu 결재함",
+              "Switch to de-DE and inspect the office action row at 360px"
+            ],
+            "expected": "Each true close focuses the exact launcher that opened the queue; review return focuses the reviewed or next row; pending counts unchanged when only reading; a changed world or detached launcher reclaims no focus and runs no transaction; the German office action row wraps with complete, reachable 44px controls and no horizontal overflow.",
+            "observed": "Not observed: this unit has no browser and local Playwright journeys are excluded. Covered deterministically by the approvalNavigation launcher unit test; the extended office-club-journeys.spec.ts journey runs in the CI Chromium shards.",
+            "evidence": [
+              "commit 5cb30a1793611b2276d6a8c5ac1fa87f48e9b6a9",
+              "vibe check --tier task passed on tree 320267f9 (affected units 31 files / 330 tests)",
+              "spec/tasks/done/T1144.return-approval-focus.md result"
+            ],
+            "status": "not-run",
+            "reason": "No computer-use tool in this unit and browser journeys run only in CI (ARCH-30); host/integration-stage observation belongs to the capable host.",
+            "replaces": [],
+            "stage": "integration",
+            "required": true,
+            "owner": "capable host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "85b2d45965b2d07e73f2e8fb",
+        "tag": "np19",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+        "status": "paused",
+        "at": "2026-11-18T20:53:44.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "ea1a0db8eec814a3c131d34b",
+        "tag": "sv19",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-sv19-0cc2a73b",
+        "status": "paused",
+        "at": "2026-11-19T13:00:21.749Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bdd614ebd62a8dd70a0866a2",
+        "tag": "facauto",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-facauto-7fb6ee3c",
+        "status": "paused",
+        "at": "2026-11-19T16:52:06.078Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "fb13eadd7bf9b51d38f9f565",
+        "tag": "ovr20",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-ovr20-f773a1bb",
+        "status": "paused",
+        "at": "2026-11-20T03:33:51.725Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "4cfd772b0e7dc044bcc22ca4",
+        "tag": "fs24h",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fs24h-dbfd0a77",
+        "status": "paused",
+        "at": "2026-11-24T18:09:34.655Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2b5da33895e04a910703597e",
+        "tag": "rate30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rate30-0a1dbf4e",
+        "status": "paused",
+        "at": "2026-11-30T02:55:38.477Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "0f884f5cb8b6c435d96eb549",
+        "tag": "st30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-st30-f3d01c68",
+        "status": "paused",
+        "at": "2026-11-30T10:57:58.325Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "cf4ee309e7e0194c6efb6f6c",
+        "tag": "pg01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-self-improve-pg01-f9cccc7d",
+        "status": "paused",
+        "at": "2026-12-01T06:34:36.282Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "b2324e09b437c359764df794",
+        "tag": "land01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-land01-2643e347",
+        "status": "working",
+        "at": "2026-12-01T03:13:37.049Z",
+        "reason": "no-signal"
+      },
+      {
+        "id": "148d8baa289b815aa1c267bb",
+        "tag": "desk01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-self-improve-desk01-8be49c97",
+        "status": "working",
+        "at": "2026-12-01T08:04:44.326Z",
+        "reason": "no-signal"
+      }
+    ],
+    "at": "2026-12-01T12:43:21.990Z",
+    "deadline": "2026-12-01T20:13:11.113Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "65fbb087-ebcc-4836-b140-f9d51e0b621a",
