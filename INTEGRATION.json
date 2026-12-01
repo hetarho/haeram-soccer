@@ -4152,8 +4152,8 @@
       "branch": "design/chd01",
       "head": "febcc50793cce5a00047ed14e46cfd13c154d24e",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-01T15:49:46.888Z",
+      "status": "ready",
+      "at": "2026-12-01T15:49:54.054Z",
       "agentChecks": [],
       "verificationCommands": []
     }
