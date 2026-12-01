@@ -3783,7 +3783,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 216779
     },
-    "phase": "waiting-agent",
+    "phase": "verified",
     "land": "main",
     "base": "137858d430ccbcc4f5e6cda641d0855f86b8a0cc",
     "cohort": [
@@ -4113,15 +4113,21 @@
           "Inspect the rendered pitch, shot markers, tab labels and tactical content in the Chromium run."
         ],
         "expected": "Both retained tabs have readable content in the mobile viewport. The pass network tab is absent.",
-        "observed": "",
-        "evidence": [],
-        "status": "not-run",
-        "reason": "The coordinator will inspect the Chromium trace on the fixed integrated candidate.",
+        "observed": "390×844 Chromium. Norwich Mill C1 4–2 Bristol Borough C4. The final report had exactly two tabs, 슛 지도 and 전술 해설. The pitch showed 24 shot markers (8 and 16). The tactical table displayed recoveries 16/19/5 and losses 5/13/12. Both snapshots had zero horizontal overflow. Material was also accessible from the completed fixture notebook.",
+        "evidence": [
+          "/home/deep/haeram/haeram-soccor/.tmp/handoff/pg01/completion/final-watched-shots.png",
+          "/home/deep/haeram/haeram-soccor/.tmp/handoff/pg01/completion/final-watched-tactics.png",
+          "/home/deep/haeram/haeram-soccor/.tmp/handoff/pg01/completion/final-watched.json",
+          "/home/deep/haeram/haeram-soccor/.tmp/handoff/pg01/completion/final-watched-trace.zip",
+          "/home/deep/haeram/haeram-soccor/.tmp/handoff/pg01/completion/final-material.log"
+        ],
+        "status": "pass",
+        "reason": "",
         "replaces": [],
         "stage": "integration",
         "required": true,
         "owner": "pg01",
-        "candidate": null,
+        "candidate": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
         "duplicationReason": ""
       }
     ],
