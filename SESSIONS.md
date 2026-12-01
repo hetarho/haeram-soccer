@@ -5,7 +5,6 @@
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
 | tc01 | hq-dev1-pve2-vm2 | pair | 2026-12-01T07:35Z | 2026-12-01T08:27Z | - | gusta-session-start-tc01-ecaa8034 | f17aa5b35433 | - |
-| desk01 | hq-dev1-pve2-vm2 | autopilot | 2026-12-01T08:04Z | 2026-12-01T08:04Z | - | gusta-session-self-improve-desk01-8be49c97 | b4ecc26b2e5d | 148d8baa289b815aa1c267bb |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -329,6 +328,7 @@
 | T1141 | work | gusta-session-self-improve-desk01-8be49c97 | 8e6c71133e7b | 2026-12-01T09:47Z |
 
 ## log
+- 261201 T1132–T1135 complete. Verified 0.8.36 on main and the public Netlify site, including a repeat Ballon d’Or winner at two clubs and persistence on reload. See spec/reports/261201-tr01.md.
 - 261201 T1141 integrated
 - 261201 T1137 integrated
 - 261201 T1143 integrated
@@ -348,4 +348,3 @@
 - 261201 T1132 review repair: keep a protected adult from consuming the surplus listing and treat any numeric zero fee as free. 37 market units, typecheck, lint and validate:i18n passed.
 - 261201 T1132 done
 - 261201 T1132 T1133 T1134 T1135 planning committed 82578a67b53066e3fe04eb66ef32a40e0926996a. Task tier passed on its tree (no affected unit files). Publication parked: pg01 integration-frozen at checking. Host retry vibe plan-push --tag tr01 --commit 2b7de230a8db52d64948c9333dccbcd9bd00ce81 --commit 82578a67b53066e3fe04eb66ef32a40e0926996a after the gate.
-- 261201 gusta-create-task WORLD r19 HIST r34 -> T1132 T1133 T1134 T1135. GUSTA lint clean of errors. T1131 freshness warning refers to its HIST-16 pass-network task, outside this HIST-13 change.
