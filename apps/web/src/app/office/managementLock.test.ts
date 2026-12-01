@@ -42,7 +42,9 @@ vi.mock('../../shared/routing/taskMemory', async (original) => ({
   ],
 }));
 // Exercise dialog contents without a DOM or a portal implementation.
-vi.mock('../../shared/ui/Dialog', () => ({
+vi.mock('../../shared/ui/Dialog', async () => ({
+  // The decision-form context the guides read stays the real context object.
+  DialogContextNote: (await import('react')).createContext<ReactNode>(undefined),
   Dialog: ({ children, actions }: { children: ReactNode; actions?: ReactNode }) =>
     createElement('section', { role: 'dialog' }, children, actions),
 }));
