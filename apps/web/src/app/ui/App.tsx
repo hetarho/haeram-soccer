@@ -217,6 +217,7 @@ const selectContentWorld = worldSelector([
   'clubs',
   'tables',
   'fixtures',
+  'cups',
   'rankHistory',
   'scorerSeason',
   'players',
@@ -238,8 +239,10 @@ const selectContentWorld = worldSelector([
   'sponsors',
   'europe',
   'critical',
-  // Staff, settings and bid decisions can change only these keys; the direction's cards, dials,
-  // ticket price and rows stay as founded (→ECON-16/17/22/25).
+  // The home briefing reads the direction in force, including changes applied on the board.
+  'policy',
+  'direction',
+  'build',
   'staff',
   'academy',
   'settings',

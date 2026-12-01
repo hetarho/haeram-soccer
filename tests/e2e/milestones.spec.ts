@@ -75,9 +75,21 @@ for (const viewport of [
           element.previousElementSibling?.getAttribute('data-home-part') === 'season-card',
       ),
     ).toBe(true);
-    expect(prepareBox.x).toBeGreaterThanOrEqual(titleBox.x + titleBox.width);
-    expect(prepareBox.y).toBeLessThan(titleBox.y + titleBox.height);
-    expect(prepareBox.y + prepareBox.height).toBeGreaterThan(titleBox.y);
+    if (viewport.width <= 460) {
+      // The opponent can use the full width. Date and tactics sit beside the report below it.
+      const facts = (await nextCard.getByRole('paragraph').boundingBox())!;
+      expect(titleBox.x + titleBox.width).toBeGreaterThanOrEqual(
+        prepareBox.x + prepareBox.width - 1,
+      );
+      expect(prepareBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
+      expect(prepareBox.x).toBeGreaterThanOrEqual(facts.x + facts.width);
+      expect(prepareBox.y).toBeLessThan(facts.y + facts.height);
+      expect(prepareBox.y + prepareBox.height).toBeGreaterThan(facts.y);
+    } else {
+      expect(prepareBox.x).toBeGreaterThanOrEqual(titleBox.x + titleBox.width);
+      expect(prepareBox.y).toBeLessThan(titleBox.y + titleBox.height);
+      expect(prepareBox.y + prepareBox.height).toBeGreaterThan(titleBox.y);
+    }
     // Firefox's protocol rounds 44px at fractional positions below 44; read the DOM size itself.
     expect(
       await prepare.evaluate((element) => element.getBoundingClientRect().height),

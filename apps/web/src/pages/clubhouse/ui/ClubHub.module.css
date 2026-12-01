@@ -55,73 +55,88 @@
   font-family: var(--display);
 }
 
-/* The office entrance: the manager-room art fills a reserved slot under a light shade, so loading
-   it never moves the way in; the live caption sits over its top edge. */
-/* The office's working areas follow its entrance (→WEB-11/116). */
 .areas {
   grid-area: areas;
 }
 .office {
   grid-area: state;
-  position: relative;
-  min-height: clamp(168px, 22vw, 280px);
-  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid var(--line);
   border-radius: var(--scene-radius, var(--card-radius));
   background: var(--surface-grain, none) var(--surface-deep);
 }
 .office > .officeArt {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  min-width: 0;
+  min-height: 168px;
+  border-radius: var(--scene-radius, var(--card-radius));
 }
-.officeShade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(12 15 16 / 0.62), rgb(12 15 16 / 0.16) 58%, transparent);
-}
-/* One row on every width: the office's name, what waits there, the way in. */
 .officeCaption {
-  position: absolute;
-  inset: 10px 12px auto;
-  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
+  font-family: var(--display);
+  overflow-wrap: anywhere;
+}
+.officeHead {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  min-width: 0;
-  color: #fff;
-  font-family: var(--display);
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
 }
-.officeCaption b {
+.officeHead h2 {
+  margin: 0;
   font-size: 15px;
-  font-weight: 800;
 }
-.officeCaption span {
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
+.officeHead span {
   font-size: 12px;
-  white-space: nowrap;
+  color: var(--text-muted);
 }
-.officeCount {
-  font-size: 12px;
-  text-shadow: none;
-}
-/* Over the shaded art every theme reads light text, so the warning keeps a light warm tone. */
 .officeLate {
-  color: #ffcf70;
-  font-style: normal;
-  font-weight: 700;
+  color: var(--gold);
 }
 .officeEnter.officeEnter {
-  flex-shrink: 0;
+  max-inline-size: 42%;
   min-height: 44px;
   padding: 2px 14px;
   font-size: 12px;
-  text-shadow: none;
+  white-space: normal;
+}
+.priorities {
+  margin: 0;
+  padding-block-start: 6px;
+  border-block-start: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.priorities > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px;
+}
+.priorities :is(dt, dd > span) {
+  color: var(--text-muted);
+}
+.priorities dd {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .office {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .office > .officeArt {
+    block-size: clamp(110px, 32vw, 168px);
+    min-height: 0;
+  }
 }
 
 /* The office's team content under its queue: the read-only club summary. */
@@ -239,34 +254,28 @@
 }
 .fixtureHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   min-width: 0;
 }
 .fixtureRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(42%);
   align-items: center;
   gap: 10px;
   min-width: 0;
 }
 .fixtureTag {
-  flex: 0 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font-family: var(--display);
   font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
 }
-.fixtureRow > .prepare {
-  flex: none;
-  margin-left: auto;
-}
 .fixtureInfo h3 {
   display: flex;
-  flex: 0 1 auto;
   align-items: center;
   gap: 8px;
   min-width: 0;
@@ -274,25 +283,22 @@
   font-size: 20px;
   line-height: 1.3;
   font-weight: 700;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
-/* The opponent's name gives way before the card does. */
-.fixtureInfo h3 > span {
+.fixtureDetail h3:has(button) {
+  padding-block: 6px;
+  overflow-wrap: normal;
+}
+.fixtureDetail h3 button {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
-.fixtureInfo h3 button > span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.fixtureInfo h3 i {
-  flex: 0 0 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.6);
-}
-.fixtureInfo p {
+.fixtureFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
   margin: 2px 0 0;
   font-size: 12px;
   line-height: 1.4;
@@ -301,10 +307,15 @@
   overflow-wrap: anywhere;
   font-family: var(--display);
 }
+.fixtureFacts > span {
+  font-size: max(12px, 1em);
+}
 /* The report is the card's primary action; the shared skin draws it. */
 .hub .fixture .prepare {
   min-height: 44px;
-  white-space: nowrap;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
   .hub {
@@ -314,6 +325,21 @@
   }
   .resources b {
     font-size: 20px;
+  }
+}
+/* Let a long opponent use the card width; the report shares the next row with its facts. */
+@media (max-width: 460px) {
+  .fixtureDetail {
+    display: contents;
+  }
+  .fixtureDetail h3 {
+    grid-column: 1 / -1;
+  }
+  .fixtureRow {
+    row-gap: 4px;
+  }
+  .fixtureRow > .prepare {
+    grid-column: 2;
   }
 }
 /* Short phones: secondary lines stay one tap away (goal sheet, season detail). */

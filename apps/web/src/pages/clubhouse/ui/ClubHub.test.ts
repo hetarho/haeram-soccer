@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
+import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
 import type { ClientState } from '../../../runtime/client';
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
@@ -18,6 +19,12 @@ import {
 } from './ClubHub';
 import type { GameClient } from '../../../runtime/client';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
+import english from '../../../../public/presentation/locales/en-GB.json';
+import localeRegistry from '../../../../public/presentation/locales/index.json';
+import type { LocalePack } from '../../../presentation/contracts';
+import { createLoadedLocale } from '../../../presentation/locale';
+import { validateRegistry } from '../../../presentation/registry';
+import { setTextLocale } from '../../../presentation/text';
 import { clubSituation, type SituationFact } from '../../../entities/player';
 import { openCupSeason } from '../../../shared/routing/state';
 import { ownLeagueProgress } from '../../../entities/league';
@@ -103,12 +110,56 @@ describe('contextual home match access', () => {
       );
       expect(markup).toContain('NEXT MATCH');
       expect(markup).toContain('A Very Long Opponent Athletic Club');
+      expect(markup).toContain('1950년 8월 8일');
+      expect(markup).toContain('현재 전술 <bdi>3-5-2</bdi> · 균형');
       expect(markup).not.toContain('hub-preparation');
       expect(markup).toContain('상세 리포트</button>');
       expect(markup).not.toContain('data-testid="home-watch"');
       expect(markup).not.toContain('경기로 돌아가기');
     },
   );
+
+  it('formats the fixture date and current tactic in the display locale', () => {
+    const registry = validateRegistry(localeRegistry, 'locale');
+    setTextLocale(createLoadedLocale(registry, english as LocalePack, korean as LocalePack));
+    try {
+      const w = world();
+      w.tactic = 'press';
+      const markup = renderToStaticMarkup(createElement(NextMatchCard, { w, onPrepare: vi.fn() }));
+      expect(markup).toContain('8 August 1950');
+      expect(markup).toContain('Current tactics: <bdi>4-2-3-1</bdi> · High press');
+    } finally {
+      setTextLocale();
+    }
+  });
+
+  it('shows the earlier midweek cup date and the current tactic after a previous match', () => {
+    const w = world();
+    w.tactic = 'press';
+    w.calendar = { day: 2 } as World['calendar'];
+    w.ownMatches = [{ tactics: ['counter', 'balanced'] }] as World['ownMatches'];
+    w.cups = [
+      {
+        country: 'ENG',
+        name: 'Domestic Cup',
+        fixtures: [
+          {
+            ...w.fixtures[0],
+            id: 'cup',
+            kind: 'cup',
+            groupKey: 'cup:ENG',
+            home: 'opponent',
+            away: 'own',
+          },
+        ],
+      },
+    ] as World['cups'];
+    const markup = renderToStaticMarkup(createElement(NextMatchCard, { w, onPrepare: vi.fn() }));
+    expect(markup).toContain('Domestic Cup');
+    expect(markup).toContain('1950년 8월 5일');
+    expect(markup).toContain('현재 전술 <bdi>4-2-3-1</bdi> · 전방 압박');
+    expect(markup).not.toContain('4-4-2');
+  });
 
   it('keeps preparation for an empty schedule and preserves critical-state protection', () => {
     const w = world();
@@ -121,6 +172,8 @@ describe('contextual home match access', () => {
       }),
     );
     expect(markup).toContain('다음 시즌을 준비해요');
+    expect(markup).not.toContain('현재 전술');
+    expect(markup).not.toContain('1950년');
     expect(markup).toMatch(/<button[^>]*disabled=""[^>]*>상세 리포트<\/button>/);
   });
 
@@ -274,9 +327,9 @@ describe('the office current-club summary (→WEB-44)', () => {
 });
 
 describe('home office entrance (→WEB-11/72)', () => {
-  const entrance = () => renderToStaticMarkup(createElement(OfficeEntrance, { w: world() }));
+  const entrance = (w = world()) => renderToStaticMarkup(createElement(OfficeEntrance, { w }));
 
-  it('states the actual waiting and overdue approvals as live text over the manager room', () => {
+  it('states the actual waiting and overdue approvals in the illustrated entrance', () => {
     vi.mocked(approvalRequests).mockReturnValue([
       { id: 'a' },
       { id: 'b' },
@@ -285,7 +338,7 @@ describe('home office entrance (→WEB-11/72)', () => {
     vi.mocked(overdueSummary).mockReturnValue({ overdue: 1, morale: 1 });
     const markup = entrance();
     expect(markup).toContain('aria-label="구단주 사무실"');
-    // The art leads in its reserved slot; the caption and the way in are HTML after it.
+    expect(markup).toContain('<h2>구단주 사무실</h2>');
     expect(markup.match(/data-facility-art="[^"]+"/g)).toEqual(['data-facility-art="manager"']);
     expect(markup.indexOf('data-facility-art')).toBeLessThan(markup.indexOf('결재 대기'));
     expect(markup).toMatch(/결재 대기 <b data-ui="count"[^>]*>3<\/b>건/);
@@ -295,6 +348,11 @@ describe('home office entrance (→WEB-11/72)', () => {
     expect(markup).not.toContain('club-situation');
   });
 
+  it('uses the same waiting badge limit as the approval inbox', () => {
+    vi.mocked(approvalRequests).mockReturnValue(Array(100).fill({}));
+    expect(entrance()).toMatch(/결재 대기 <b data-ui="count"[^>]*>99\+<\/b>건/);
+  });
+
   it('reads 0 with nothing waiting and invents no work', () => {
     vi.mocked(approvalRequests).mockReturnValue([]);
     vi.mocked(overdueSummary).mockReturnValue({ overdue: 0, morale: 0 });
@@ -302,6 +360,32 @@ describe('home office entrance (→WEB-11/72)', () => {
     expect(markup).toContain('결재 대기 0건');
     expect(markup).not.toContain('data-ui="count"');
     expect(markup).not.toContain('지연');
+  });
+
+  it('shows default priorities and the saved values of a mixed-control club', () => {
+    const w = world();
+    w.settings = defaultSettings();
+    const standard = entrance(w);
+    expect(standard).toContain('<dt>영입 기조</dt><dd><strong>균형</strong><span>직접 결정</span>');
+    expect(standard).toContain(
+      '<dt>데뷔 시점</dt><dd><strong>표준</strong><span>유스 디렉터 위임</span>',
+    );
+    expect(standard).toContain('<dt>선수단 투자</dt><dd><strong>표준</strong>');
+
+    w.settings.responsibilities.recruitment = 'delegated';
+    w.settings.responsibilities.academy = 'direct';
+    w.policy = { support: 3, recruitment: 4 };
+    w.direction = { debut: 'early' };
+    w.build = { market: 'selling' };
+    const applied = entrance(w);
+    expect(applied).toContain(
+      '<dt>영입 기조</dt><dd><strong>경험 위주</strong><span>단장 위임</span>',
+    );
+    expect(applied).toContain(
+      '<dt>데뷔 시점</dt><dd><strong>빠른 데뷔</strong><span>직접 결정</span>',
+    );
+    expect(applied).toContain('<dt>매각 기조</dt><dd><strong>셀링 클럽</strong>');
+    expect(applied.match(/<button/g)).toHaveLength(1);
   });
 });
 

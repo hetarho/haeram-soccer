@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-01T09:47:20.015Z",
-  "sourceCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+  "snapshotAt": "2026-12-01T09:53:51.877Z",
+  "sourceCommit": "fb2a7488a44950c37ea6ed0d526bb9d5574ebef6",
   "group": {
     "id": "desk01-board",
     "branch": "gusta-session-self-improve-desk01-8be49c97",
@@ -40,11 +40,11 @@
     "push": "gusta-session-self-improve-desk01-8be49c97",
     "review": "all",
     "pushed": {
-      "commit": "9764a56da09b0abff10aaad8fb6e27a7d32759de",
+      "commit": "8e6c71133e7b0f509f4249554e23fee569531622",
       "branch": "gusta-session-self-improve-desk01-8be49c97",
       "requestedTarget": "gusta-session-self-improve-desk01-8be49c97",
       "remote": "origin",
-      "at": "2026-12-01T09:44:27.499Z"
+      "at": "2026-12-01T09:47:26.925Z"
     },
     "taskScope": [
       "T1137",
@@ -102,12 +102,12 @@
   },
   "summary": {
     "total": 8,
-    "completed": 3,
-    "remaining": 5,
+    "completed": 4,
+    "remaining": 4,
     "running": 4,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
   "tasks": [
     {
@@ -129,12 +129,6 @@
       "status": "doing"
     },
     {
-      "id": "T1140",
-      "title": "Read today’s strategy and upcoming fixture from home",
-      "dep": [],
-      "status": "doing"
-    },
-    {
       "id": "T1142",
       "title": "Lead finance with current exposure and readable policy",
       "dep": [
@@ -146,7 +140,7 @@
       "id": "T1144",
       "title": "Return keyboard focus to the approval queue opener",
       "dep": [],
-      "status": "todo"
+      "status": "doing"
     }
   ],
   "attempts": [
@@ -297,13 +291,14 @@
         "0a61a4ee-39a8-406d-9a9f-ad2c8eacfd76/worker-2",
         "codex-desk01-home"
       ],
-      "status": "doing",
-      "reason": "T1140 meets most of its acceptance criteria. The office entrance now has an h2 heading and one office action. Beside them it shows the applied recruitment policy, debut timing and either a non-standard build card or the squad investment level, each read from policyOf, directionOption and buildOf. Recruitment and debut also show whether the owner decides directly or has delegated. NEXT MATCH shows the official fixture date through the locale's gameDate formatter, falling back to the source date. It also shows the current formation and tactic from w.tactic, the same source the match-prep StrategyPanel reads. The empty-schedule fallback has no tactic or date. The new message is present in the source and in all 12 locale packs, and the two tactic labels were corrected from 'occupied'/'anterior pressure'. App.tsx now also refreshes the page when cups, policy, direction or build change, so board edits and cup fixtures appear. However, the new phone layout breaks an existing CI browser test that was not updated, so changes are requested.",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-01T08:11:48.131Z",
       "startCommit": "46d6b6936d6d674ef5418ec5605d3ea4fad8243e",
-      "submittedBase": "0321a9b389a9350155af668917424adbe8a75454",
-      "submissionId": "048c7a45-2e81-48cc-8c37-585e1a532da1",
-      "submittedAt": "2026-12-01T09:32:43.802Z",
+      "verifiedCommit": "e225278404b05503c549623fb3e362267decf82b",
+      "submittedBase": "8e6c71133e7b0f509f4249554e23fee569531622",
+      "submissionId": "475450cd-a045-427e-acc9-f25ea8b4b798",
+      "submittedAt": "2026-12-01T09:50:05.025Z",
       "risk": null,
       "dispatch": {
         "id": "ca4300c7-a231-41ef-a6f3-139e13fc8ed7",
@@ -317,6 +312,19 @@
         "finishedAt": "2026-12-01T08:27:46.443Z",
         "error": "adapter exited 1: codex 실행 실패 (interrupted)",
         "summary": null
+      },
+      "review": {
+        "id": "c855ae5f-14b1-40ed-a73d-3085e582ef50",
+        "owner": "claude-desk01-t1140",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1140 correction (19f57e821..e22527840) fixes the prior P2 and both P3s. tests/e2e/milestones.spec.ts now has separate phone assertions for widths ≤460 px. The opponent h3 takes the full row. The report button sits below it, to the right of the date/tactic facts paragraph, and overlaps that paragraph vertically. This matches the 460 px CSS rule: `.fixtureDetail { display: contents }`, the h3 spans `1 / -1` and the report sits in column 2. The 1280 px side-by-side checks are unchanged. The existing ≤152 px height limit is kept, and the worker observed 148 px cards and 44 px controls at 360 and 390. The worker also reports an unchanged [8,193,344,148] box through the opponent change in the x10 career. That is direct evidence for the progression-settings constraint, and the final CI Chromium run stays with the host. The home waiting count is capped at 99+ again, matching ApprovalButtons, and a unit test covers it. The decision-maker labels now name the actual post: 단장 위임 for recruitment (ECON-16/39) and 유스 디렉터 위임 for debut timing (CLUB-32). They use the new `home.strategy.delegatedTo` message with a named `{post}` parameter. That message is in source-messages and all 12 locale packs. The post names reuse the existing staff.role.director and staff.role.youth IDs, and delegation.badge.delegated is still used elsewhere. The full branch merges cleanly onto the integration base 8e6c711 (T1137/T1141). None of the base's overlapping edits (App.tsx controller prop, progression-settings save-menu flow) touch the fixture card. No e2e test still expects the old home 위임 중 text. Typecheck, lint, i18n and affected units were evidenced by the worker's 484.7 s correction-scope run. The combined-candidate gate stays with the host.",
+        "findings": [],
+        "commit": "e225278404b05503c549623fb3e362267decf82b",
+        "baseCommit": "8e6c71133e7b0f509f4249554e23fee569531622",
+        "submissionId": "475450cd-a045-427e-acc9-f25ea8b4b798",
+        "createdAt": "2026-12-01T09:50:15.912Z",
+        "finishedAt": "2026-12-01T09:51:09.906Z"
       },
       "reviewHistory": [
         {
@@ -354,22 +362,22 @@
       "steps": [
         {
           "taskId": "T1140",
-          "commit": "19f57e821875dbda85abc0bd1bd9c413c3da03f9",
-          "at": "2026-12-01T09:32:43.769Z",
+          "commit": "e225278404b05503c549623fb3e362267decf82b",
+          "at": "2026-12-01T09:50:04.992Z",
           "verification": [
             {
-              "command": "/home/deep/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task",
-              "startedAt": "2026-12-01T09:21:44.112Z",
-              "finishedAt": "2026-12-01T09:32:43.606Z"
+              "command": "/tmp/desk01-task-verify",
+              "startedAt": "2026-12-01T09:50:02.549Z",
+              "finishedAt": "2026-12-01T09:50:04.846Z"
             }
           ]
         }
       ],
       "verification": [
         {
-          "command": "/home/deep/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task",
-          "startedAt": "2026-12-01T09:21:44.112Z",
-          "finishedAt": "2026-12-01T09:32:43.606Z"
+          "command": "/tmp/desk01-task-verify",
+          "startedAt": "2026-12-01T09:50:02.549Z",
+          "finishedAt": "2026-12-01T09:50:04.846Z"
         }
       ]
     },
@@ -394,6 +402,8 @@
       "submittedBase": "d62e9fefe1bdf9fdc04d354d187a83210a3c8cb9",
       "submissionId": "971c9d41-c584-45c8-aac1-fd243cb72ea7",
       "submittedAt": "2026-12-01T09:39:28.880Z",
+      "integratedCommit": "8e6c71133e7b0f509f4249554e23fee569531622",
+      "integratedAt": "2026-12-01T09:47:24.159Z",
       "risk": null,
       "dispatch": {
         "id": "54c61bfb-4a73-44fe-9501-b2fd82d05dca",
@@ -484,6 +494,13 @@
           "command": "/tmp/desk01-task-verify",
           "startedAt": "2026-12-01T09:39:25.809Z",
           "finishedAt": "2026-12-01T09:39:28.606Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "git diff --check HEAD^ HEAD",
+          "startedAt": "2026-12-01T09:47:23.441Z",
+          "finishedAt": "2026-12-01T09:47:23.564Z"
         }
       ]
     },
@@ -638,6 +655,22 @@
       "status": "doing",
       "createdAt": "2026-12-01T09:44:40.705Z",
       "startCommit": "9764a56da09b0abff10aaad8fb6e27a7d32759de"
+    },
+    {
+      "id": "9e0ca17d-53a0-4e97-8ba4-a90a2f5db004",
+      "group": "desk01-board",
+      "taskId": "T1144",
+      "tasks": [
+        "T1144"
+      ],
+      "lane": null,
+      "owner": "codex-desk01-queue",
+      "contributors": [
+        "codex-desk01-queue"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-01T09:50:16.272Z",
+      "startCommit": "8e6c71133e7b0f509f4249554e23fee569531622"
     }
   ],
   "history": [
@@ -3131,6 +3164,209 @@
       "group": "desk01-board",
       "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
       "taskId": "T1141",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 845,
+      "at": "2026-12-01T09:47:23.765Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "git diff --check HEAD^ HEAD",
+            "startedAt": "2026-12-01T09:47:23.441Z",
+            "finishedAt": "2026-12-01T09:47:23.564Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 846,
+      "at": "2026-12-01T09:47:24.159Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "dcda4cda-909f-464a-a931-08e634e95ffc",
+      "taskId": "T1141",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "8e6c71133e7b0f509f4249554e23fee569531622",
+        "integratedAt": "2026-12-01T09:47:24.159Z"
+      }
+    },
+    {
+      "sequence": 847,
+      "at": "2026-12-01T09:47:26.956Z",
+      "type": "group",
+      "group": "desk01-board",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "pushed": {
+          "commit": "8e6c71133e7b0f509f4249554e23fee569531622",
+          "branch": "gusta-session-self-improve-desk01-8be49c97",
+          "requestedTarget": "gusta-session-self-improve-desk01-8be49c97",
+          "remote": "origin",
+          "at": "2026-12-01T09:47:26.925Z"
+        }
+      }
+    },
+    {
+      "sequence": 848,
+      "at": "2026-12-01T09:50:02.392Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 849,
+      "at": "2026-12-01T09:50:05.025Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "8e6c71133e7b0f509f4249554e23fee569531622",
+        "submissionId": "475450cd-a045-427e-acc9-f25ea8b4b798",
+        "submittedAt": "2026-12-01T09:50:05.025Z",
+        "steps": [
+          {
+            "taskId": "T1140",
+            "commit": "e225278404b05503c549623fb3e362267decf82b",
+            "at": "2026-12-01T09:50:04.992Z",
+            "verification": [
+              {
+                "command": "/tmp/desk01-task-verify",
+                "startedAt": "2026-12-01T09:50:02.549Z",
+                "finishedAt": "2026-12-01T09:50:04.846Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/tmp/desk01-task-verify",
+            "startedAt": "2026-12-01T09:50:02.549Z",
+            "finishedAt": "2026-12-01T09:50:04.846Z"
+          }
+        ],
+        "verifiedCommit": "e225278404b05503c549623fb3e362267decf82b"
+      }
+    },
+    {
+      "sequence": 850,
+      "at": "2026-12-01T09:50:15.912Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c855ae5f-14b1-40ed-a73d-3085e582ef50",
+          "owner": "claude-desk01-t1140",
+          "status": "reviewing",
+          "commit": "e225278404b05503c549623fb3e362267decf82b",
+          "baseCommit": "8e6c71133e7b0f509f4249554e23fee569531622",
+          "submissionId": "475450cd-a045-427e-acc9-f25ea8b4b798",
+          "createdAt": "2026-12-01T09:50:15.912Z"
+        }
+      }
+    },
+    {
+      "sequence": 851,
+      "at": "2026-12-01T09:50:16.272Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "9e0ca17d-53a0-4e97-8ba4-a90a2f5db004",
+      "taskId": "T1144",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "9e0ca17d-53a0-4e97-8ba4-a90a2f5db004",
+        "group": "desk01-board",
+        "taskId": "T1144",
+        "tasks": [
+          "T1144"
+        ],
+        "lane": null,
+        "owner": "codex-desk01-queue",
+        "contributors": [
+          "codex-desk01-queue"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-01T09:50:16.272Z",
+        "startCommit": "8e6c71133e7b0f509f4249554e23fee569531622"
+      }
+    },
+    {
+      "sequence": 852,
+      "at": "2026-12-01T09:50:23.783Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "9e0ca17d-53a0-4e97-8ba4-a90a2f5db004",
+      "taskId": "T1144",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 853,
+      "at": "2026-12-01T09:51:09.906Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c855ae5f-14b1-40ed-a73d-3085e582ef50",
+          "owner": "claude-desk01-t1140",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1140 correction (19f57e821..e22527840) fixes the prior P2 and both P3s. tests/e2e/milestones.spec.ts now has separate phone assertions for widths ≤460 px. The opponent h3 takes the full row. The report button sits below it, to the right of the date/tactic facts paragraph, and overlaps that paragraph vertically. This matches the 460 px CSS rule: `.fixtureDetail { display: contents }`, the h3 spans `1 / -1` and the report sits in column 2. The 1280 px side-by-side checks are unchanged. The existing ≤152 px height limit is kept, and the worker observed 148 px cards and 44 px controls at 360 and 390. The worker also reports an unchanged [8,193,344,148] box through the opponent change in the x10 career. That is direct evidence for the progression-settings constraint, and the final CI Chromium run stays with the host. The home waiting count is capped at 99+ again, matching ApprovalButtons, and a unit test covers it. The decision-maker labels now name the actual post: 단장 위임 for recruitment (ECON-16/39) and 유스 디렉터 위임 for debut timing (CLUB-32). They use the new `home.strategy.delegatedTo` message with a named `{post}` parameter. That message is in source-messages and all 12 locale packs. The post names reuse the existing staff.role.director and staff.role.youth IDs, and delegation.badge.delegated is still used elsewhere. The full branch merges cleanly onto the integration base 8e6c711 (T1137/T1141). None of the base's overlapping edits (App.tsx controller prop, progression-settings save-menu flow) touch the fixture card. No e2e test still expects the old home 위임 중 text. Typecheck, lint, i18n and affected units were evidenced by the worker's 484.7 s correction-scope run. The combined-candidate gate stays with the host.",
+          "findings": [],
+          "commit": "e225278404b05503c549623fb3e362267decf82b",
+          "baseCommit": "8e6c71133e7b0f509f4249554e23fee569531622",
+          "submissionId": "475450cd-a045-427e-acc9-f25ea8b4b798",
+          "createdAt": "2026-12-01T09:50:15.912Z",
+          "finishedAt": "2026-12-01T09:51:09.906Z"
+        }
+      }
+    },
+    {
+      "sequence": 854,
+      "at": "2026-12-01T09:53:46.002Z",
+      "type": "attempt",
+      "group": "desk01-board",
+      "attemptId": "258c2ddb-3a62-4b5f-be9b-4f747e701cb4",
+      "taskId": "T1140",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
