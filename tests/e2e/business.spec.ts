@@ -23,7 +23,6 @@ import {
   openArea,
   openOfficeArea,
   openOfficeEffects,
-  openOfficePage,
   outsideOffice,
   type Area,
 } from './office';
@@ -280,7 +279,7 @@ test('builds 지역 기반 over real rounds from the 지역 investment taken ove
   expect(grown.localBase).toBeGreaterThan(0);
   expect(grown.localBase).toBeLessThan(40);
   expect(grown.policy).toEqual(founded.policy);
-  await openOfficePage(page);
+  await openOfficeEffects(page);
   await expect(local).toContainText(`현재 ${Number(grown.localBase!.toFixed(1))}`);
 });
 
