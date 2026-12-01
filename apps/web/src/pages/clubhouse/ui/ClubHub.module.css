@@ -287,9 +287,12 @@
 }
 .fixtureDetail h3:has(button) {
   padding-block: 6px;
+  overflow-wrap: normal;
 }
 .fixtureDetail h3 button {
+  min-width: 0;
   white-space: normal;
+  overflow-wrap: anywhere;
   text-align: start;
 }
 .fixtureFacts {

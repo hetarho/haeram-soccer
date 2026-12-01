@@ -4,7 +4,12 @@ import { useEffect, useState } from 'react';
 import { BUILD_SLOTS } from '../../../../../../packages/contracts/src/build';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import { BUILD_SLOT_INFO, buildOf, cardOf } from '../../../../../../packages/engine/src/build';
-import { fixtureDate, nextOwnFixture } from '../../../../../../packages/engine/src/calendar';
+import {
+  fixtureDate,
+  fixtureDay,
+  nextOwnFixture,
+  seasonDayUtc,
+} from '../../../../../../packages/engine/src/calendar';
 import { DIRECTION_INFO, directionOption } from '../../../../../../packages/engine/src/direction';
 import { FORMATIONS } from '../../../../../../packages/engine/src/formations';
 import { leaguePoints } from '../../../../../../packages/engine/src/league-fixtures';
@@ -39,7 +44,7 @@ import { HomeAwayBadge } from '../../../shared/ui/HomeAwayBadge';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 
 export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => void }) {
-  useTextLocale();
+  const locale = useTextLocale();
   const next = nextOwnFixture(w);
   const home = next?.home === w.playerClub;
   const opponent = next && w.clubs.find((c) => c.id === (home ? next.away : next.home));
@@ -71,7 +76,10 @@ export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => voi
             </h3>
             {next && (
               <p className={s.fixtureFacts}>
-                <span>{localizeValue(fixtureDate(w, next))}</span>
+                <span>
+                  {locale?.formatters.gameDate(seasonDayUtc(next.year, fixtureDay(next))) ??
+                    fixtureDate(w, next)}
+                </span>
                 {formation && (
                   <span>
                     {richMessage('home.fixture.currentTactic', {

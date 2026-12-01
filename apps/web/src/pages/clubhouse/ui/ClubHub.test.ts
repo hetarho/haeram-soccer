@@ -19,6 +19,12 @@ import {
 } from './ClubHub';
 import type { GameClient } from '../../../runtime/client';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
+import english from '../../../../public/presentation/locales/en-GB.json';
+import localeRegistry from '../../../../public/presentation/locales/index.json';
+import type { LocalePack } from '../../../presentation/contracts';
+import { createLoadedLocale } from '../../../presentation/locale';
+import { validateRegistry } from '../../../presentation/registry';
+import { setTextLocale } from '../../../presentation/text';
 import { clubSituation, type SituationFact } from '../../../entities/player';
 import { openCupSeason } from '../../../shared/routing/state';
 import { ownLeagueProgress } from '../../../entities/league';
@@ -112,6 +118,19 @@ describe('contextual home match access', () => {
       expect(markup).not.toContain('경기로 돌아가기');
     },
   );
+
+  it('formats the next fixture date in the display locale', () => {
+    const registry = validateRegistry(localeRegistry, 'locale');
+    setTextLocale(createLoadedLocale(registry, english as LocalePack, korean as LocalePack));
+    try {
+      const markup = renderToStaticMarkup(
+        createElement(NextMatchCard, { w: world(), onPrepare: vi.fn() }),
+      );
+      expect(markup).toContain('8 August 1950');
+    } finally {
+      setTextLocale();
+    }
+  });
 
   it('shows the earlier midweek cup date and the current tactic after a previous match', () => {
     const w = world();

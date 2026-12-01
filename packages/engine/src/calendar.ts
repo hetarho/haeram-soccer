@@ -28,8 +28,12 @@ export function dayCountedFrom(w: World, year: number) {
 export function fixtureDay(f: Pick<Fixture, 'round' | 'kind'>) {
   return f.round * ROUND_INTERVAL_DAYS - (f.kind === 'europe' || f.kind === 'cup' ? 3 : 0);
 }
+/** A game-calendar day as a UTC instant, for stored source dates and localized displays. */
+export function seasonDayUtc(year: number, day: number) {
+  return Date.UTC(year, 7, 1) + day * DAY_MS;
+}
 function dateLabel(year: number, day: number) {
-  const date = new Date(Date.UTC(year, 7, 1) + day * DAY_MS);
+  const date = new Date(seasonDayUtc(year, day));
   return sourceMessage('copy.calendar.d66339cc3d', {
     p0: date.getUTCFullYear(),
     p1: date.getUTCMonth() + 1,
@@ -41,7 +45,7 @@ export function seasonDate(w: World) {
 }
 /** Today as a numeric date, 1951.10.29: the clock's own reading on home, views and matches. */
 export function todayStamp(w: World) {
-  const date = new Date(Date.UTC(w.year, 7, 1) + currentDay(w) * DAY_MS);
+  const date = new Date(seasonDayUtc(w.year, currentDay(w)));
   return date.toISOString().slice(0, 10).replaceAll('-', '.');
 }
 export function fixtureDate(_w: World, f: Fixture) {
