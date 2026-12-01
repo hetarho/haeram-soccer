@@ -15,7 +15,9 @@ import { isDelegated } from '../../../../../../packages/engine/src/responsibilit
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
 import type { OfficeRead } from '../../../runtime/officeRead';
 import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
-import { openDecisionSettings } from '../../../shared/routing/state';
+import { delegationArea } from '../lib/clubControls';
+import { SavedDecisionGuide } from './SavedDecisionGuide';
+import { openStrategyBoard } from '../../../shared/routing/state';
 import { Card } from '../../../shared/ui/Card';
 import { Money } from '../../../shared/ui/Money';
 import { compactMoney, decimal } from '../../../presentation/format';
@@ -298,7 +300,7 @@ export function PlanPreview({
 /**
  * Who decides a work, at the head of its page: the 단장 it is delegated to, his temperament, the
  * owner's request and his plan, with the settings below read only — or the owner himself.
- * Changing who decides or the request happens on the delegation page only.
+ * The request is edited in the owner’s strategy board.
  */
 export function DelegationNote({
   w,
@@ -309,7 +311,7 @@ export function DelegationNote({
 }) {
   useTextLocale();
   const office = useOfficeRead(w);
-  if (!office) return null;
+  if (!office) return <SavedDecisionGuide w={w} responsibility={responsibility} linked />;
   const { plan } = office.delegation[responsibility],
     delegated = isDelegated(w, responsibility),
     changes = delegated ? pending(w, plan) : [];
@@ -345,10 +347,11 @@ export function DelegationNote({
         <button
           type="button"
           data-ui="secondary"
-          aria-haspopup="dialog"
-          onClick={() => openDecisionSettings(responsibility)}
+          onClick={() =>
+            openStrategyBoard(delegationArea(responsibility), `request:${responsibility}`)
+          }
         >
-          {richMessage('delegation.note.open')}
+          {richMessage('office.strategy.open', { setting: RESPONSIBILITY_NAMES[responsibility] })}
         </button>
       }
     >
@@ -381,7 +384,7 @@ export function DelegationNote({
             <p className={s.hint}>{richMessage('delegation.note.delegated')}</p>
           </>
         ) : (
-          <p className={s.hint}>{richMessage('delegation.note.direct')}</p>
+          <SavedDecisionGuide w={w} responsibility={responsibility} />
         ),
       )}
     </Card>

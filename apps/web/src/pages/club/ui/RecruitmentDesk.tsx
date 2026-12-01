@@ -1654,7 +1654,11 @@ export function RecruitmentDesk({
               )}
             </RunningDimmer>
             {/* The 영입 area of the club's direction as founded (→ECON-25); it only reads. */}
-            <DirectionFacts w={w} rows={['scouting', 'recruitment', 'recruitmentSupport']} />
+            <DirectionFacts
+              w={w}
+              rows={['scouting', 'recruitment', 'recruitmentSupport']}
+              responsibility="recruitment"
+            />
             <div data-surface="sheet" className={s.summary}>
               <span>
                 {richMessage('copy.RecruitmentDesk.f59c136d52', {

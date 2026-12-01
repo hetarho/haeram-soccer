@@ -6,6 +6,7 @@ import { operatingCosts } from './finance';
 import { policyOf, POLICY_DEFAULTS } from './policy';
 import { academyPotentialBonus } from './academy';
 import { delegatePlan } from './delegation';
+import { decisionGuide, decisionGuideTitle, requestOf } from './delegation-info';
 import { holdTemperament } from './delegation.testkit';
 import { managerMatches, bestFreeAgent } from './managerMarket';
 import { appointDelegatedManager } from './ops-staff';
@@ -37,6 +38,35 @@ describe('owner office instructions and investment', () => {
     expect(() =>
       operate(w, { type: 'delegation-request', responsibility: 'sponsors' as never, level: 3 }),
     ).toThrow();
+  });
+
+  it('keeps direct strategy advisory, including sale priorities, across a change of authority', () => {
+    const w = world();
+    w.settings!.responsibilities.sales = 'direct';
+    const before = structuredClone(w);
+    operate(w, { type: 'delegation-request', responsibility: 'sales', level: 5 });
+    expect(w.events.slice(before.events.length)).toMatchObject([
+      {
+        title: decisionGuideTitle('sales', 5),
+        detail: decisionGuide('sales', 5),
+      },
+    ]);
+    expect(w.budgetPlan).toEqual(before.budgetPlan);
+    expect(w.cash).toEqual(before.cash);
+    expect(w.players).toEqual(before.players);
+    expect(w.bids).toEqual(before.bids);
+    expect(
+      new Set(([1, 2, 3, 4, 5] as const).map((level) => decisionGuide('sales', level))).size,
+    ).toBe(5);
+    expect(decisionGuide('sales', 1)).toContain('현금 확보');
+    expect(decisionGuide('sales', 5)).toContain('선수 유지');
+    expect(
+      new Set(([1, 2, 3, 4, 5] as const).map((level) => decisionGuide('academy', level))).size,
+    ).toBe(5);
+    const reloaded = validateWorld(structuredClone(w));
+    reloaded.settings!.responsibilities.sales = 'delegated';
+    expect(requestOf(reloaded, 'sales')).toBe(5);
+    expect(delegatePlan(reloaded, 'sales').request).toBe(5);
   });
 
   it("never lets the fallback manager search spend below the 단장's cutoff", () => {

@@ -8,6 +8,10 @@ import type { ApprovalRequest } from '../../../shared/routing/eventRouting';
 import { approvalId, approvalWorld, returnApprovalHome } from '../../../shared/routing/state';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
 import s from '../../../shared/ui/styles/EventCenter.module.css';
+import { DialogContextNote } from '../../../shared/ui/Dialog';
+import { SavedDecisionGuide } from '../../../entities/office';
+import { isBudgetResponsibility } from '../../../../../../packages/engine/src/delegation-info';
+import { isDelegated } from '../../../../../../packages/engine/src/responsibilities';
 import { useGameState } from '../../../runtime/store';
 
 const submitting = (state: ClientState) => !!(state.busy || state.pendingActions);
@@ -51,7 +55,11 @@ export function ApprovalRequestHost({
   const pending =
     w.id === request.world && approvalRequests(w).some((item) => item.id === request.item.id);
   const standing = pending ? approvalStanding(w, request.item.id) : undefined;
-  const { title, detail } = request.item;
+  const { title, detail, responsibility, responsibilities } = request.item;
+  const duties = (responsibilities ?? (responsibility ? [responsibility] : []))
+    .filter(isBudgetResponsibility)
+    .filter((key) => !isDelegated(w, key));
+  const guide = duties.map((key) => <SavedDecisionGuide key={key} w={w} responsibility={key} />);
   return (
     <section
       data-surface="panel"
@@ -84,7 +92,10 @@ export function ApprovalRequestHost({
       {localizeValue(error && <p role="alert">{localizeValue(error)}</p>)}
       {localizeValue(
         pending ? (
-          children(scoped, error)
+          <DialogContextNote.Provider value={guide}>
+            {guide}
+            {children(scoped, error)}
+          </DialogContextNote.Provider>
         ) : (
           <p role="status">{richMessage('copy.ApprovalRequestHost.46413142a5')}</p>
         ),

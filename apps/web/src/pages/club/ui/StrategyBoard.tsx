@@ -29,6 +29,7 @@ import {
   DeskStats,
   DirectionSetting,
   InvestmentSlider,
+  StrategyRequest,
   PASSIVE_BUILDS,
   PASSIVE_POLICIES,
   settingLock,
@@ -338,7 +339,19 @@ export function StrategyFacts({
         const delegated = isDelegated(w, key);
         return (
           <div key={key} data-strategy-responsibility={key}>
-            <dt>{localizeValue(RESPONSIBILITY_NAMES[key])}</dt>
+            <dt>
+              {linked ? (
+                <button
+                  type="button"
+                  data-ui="link"
+                  onClick={() => openStrategyBoard(area, `request:${key}`)}
+                >
+                  {richMessage('office.strategy.open', { setting: RESPONSIBILITY_NAMES[key] })}
+                </button>
+              ) : (
+                localizeValue(RESPONSIBILITY_NAMES[key])
+              )}
+            </dt>
             <dd>
               <b>
                 {displayMessage(
@@ -354,8 +367,8 @@ export function StrategyFacts({
                 </small>
               )}
               <small>
-                {displayMessage('delegation.request.current', {
-                  request: requestLabel(key, requestOf(w, key)),
+                {displayMessage('copy.InvestmentTotals.4cc8a528aa', {
+                  p0: requestLabel(key, requestOf(w, key)),
                 })}
               </small>
             </dd>
@@ -377,27 +390,44 @@ function StrategyEditors({
   office: OfficeRead;
   w: World;
 }) {
+  useTextLocale();
   return (
     <>
+      {AREA_DELEGATIONS[area].map((key) => (
+        <StrategyRequest key={key} responsibility={key} w={w} client={client} />
+      ))}
       {PASSIVE_POLICIES[area].map((key) => (
         <BudgetSetting key={key} w={w} client={client} policyKey={key} office={office} />
       ))}
       {AREA_DIRECTIONS[area].length > 0 && (
-        <Card surface="sheet" className={s.panel}>
+        <Card
+          surface="sheet"
+          className={s.panel}
+          title={displayMessage('delegation.rules.title')}
+          meta={displayMessage('delegation.rules.meta')}
+        >
           {AREA_DIRECTIONS[area].map((key) => (
             <DirectionSetting key={key} w={w} client={client} directionKey={key} />
           ))}
         </Card>
       )}
       {PASSIVE_BUILDS[area].length > 0 && (
-        <Card surface="sheet" className={s.panel}>
+        <Card
+          surface="sheet"
+          className={s.panel}
+          title={displayMessage('copy.InvestmentView.2155a52da0')}
+        >
           {PASSIVE_BUILDS[area].map((slot) => (
             <BuildSetting key={slot} w={w} client={client} slot={slot} />
           ))}
         </Card>
       )}
       {area === 'stadium' && (
-        <Card surface="sheet" className={s.panel}>
+        <Card
+          surface="sheet"
+          className={s.panel}
+          title={displayMessage('copy.InvestmentView.e2b01b5f19')}
+        >
           <TicketSetting w={w} client={client} />
         </Card>
       )}
@@ -496,6 +526,16 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
         {GROUPS.map(({ id, title }) => {
           const selected = group === id;
           const priority = topicPriority(w, id);
+          const responsibilities = AREA_DELEGATIONS[id];
+          const authority = [
+            ...new Set(
+              responsibilities.map((key) =>
+                displayMessage(
+                  isDelegated(w, key) ? 'delegation.badge.delegated' : 'delegation.badge.direct',
+                ),
+              ),
+            ),
+          ].join(' · ');
           return (
             <h3 key={id} className={s.strategyGroup}>
               <button
@@ -510,6 +550,7 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
                   <strong>{localizeValue(title)}</strong>
                   <PixelIcon name={selected ? 'chevronDown' : 'chevronRight'} size={16} />
                 </span>
+                {authority && <span className={s.topicAuthority}>{localizeValue(authority)}</span>}
                 {priority && (
                   <span className={s.topicValue}>
                     <small>{localizeValue(priority.label)}</small>

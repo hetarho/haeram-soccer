@@ -103,6 +103,16 @@ const SALES_LABELS: Record<SpendRequest, string> = {
 export function requestLabel(key: BudgetResponsibility, level: SpendRequest) {
   return (key === 'sales' ? SALES_LABELS : SPEND_LABELS)[level];
 }
+/** Advice for a direct decision, based solely on the saved or previewed step. */
+export function decisionGuide(key: BudgetResponsibility, level: SpendRequest) {
+  return sourceMessage(`office.strategy.${key === 'sales' ? 'sell' : 'spend'}.${level}`);
+}
+export function decisionGuideTitle(key: BudgetResponsibility, level: SpendRequest) {
+  return sourceMessage('office.strategy.manualSaved', {
+    area: RESPONSIBILITY_NAMES[key],
+    request: requestLabel(key, level),
+  });
+}
 /** The request in force for a responsibility. */
 export function requestOf(
   w: Pick<World, 'delegationRequests'>,
