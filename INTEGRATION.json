@@ -3723,10 +3723,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-tr01-fdde41e7",
-      "head": "d58eb4c1cf1f962f1ea4ce60e970401d022b2213",
+      "head": "dcc3c5e4cdf286ea3bd48aefca03c0b07bce8f82",
       "land": "main",
-      "status": "withdrawn",
-      "at": "2026-12-01T05:35:48.114Z",
+      "status": "working",
+      "at": "2026-12-01T06:19:04.157Z",
       "agentChecks": [
         {
           "id": "tr01-award-club",
