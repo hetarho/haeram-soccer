@@ -338,6 +338,7 @@
 | T1087 | fp01 | gusta-session-start-fp01-54d300d1 | a96c882bbd88 | 2026-12-01T01:13Z |
 
 ## log
+- 261201 fix benchmark: report reads the binary worst-<phase>.haeram-save (T1009 left .json)
 - 261201 T1087 done
 - 261201 gusta-review-code low-end-progression-261201 measured on 0.8.33, findings and gameplay alternatives open for owner triage
 - 261201 gusta-review-code low-end-progression-261201 start
@@ -357,4 +358,3 @@
 - 261130 T1121 integrated
 - 261130 T1122 integrated
 - 261130 T1124 done
-- 261130 T1123 done
