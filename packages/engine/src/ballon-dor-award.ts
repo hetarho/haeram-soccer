@@ -22,7 +22,7 @@ import { groupKey, ranked as rankedClubs } from './league-fixtures';
 import { overall } from './player-state';
 import { compareIds, ratio } from './primitives';
 import { debit } from './transactions';
-import { squad } from './world';
+import { clubPlayers } from './world';
 
 /** A competition a club won, by fixture kind and, when it has one, its group key. */
 interface Won {
@@ -44,8 +44,8 @@ interface Candidate {
   top: number;
   /** Top-flight clubs with an actual league contribution, for one best-finish bonus. */
   leagueClubs: Set<string>;
-  /** The club of his last league contribution, else his last contribution. */
-  club: string;
+  /** League appearances per club, for attribution when he is unattached. */
+  leagueAppearances: Map<string, number>;
   /** `kind|groupKey|club` of every competition he played in for a club. */
   played: Set<string>;
 }
@@ -92,7 +92,7 @@ function candidates(w: World): Candidate[] {
             fullyRated: true,
             top: 0,
             leagueClubs: new Set(),
-            club: '',
+            leagueAppearances: new Map(),
             played: new Set(),
           }),
         );
@@ -110,7 +110,11 @@ function candidates(w: World): Candidate[] {
           candidate.top += part.appearances;
           candidate.leagueClubs.add(part.club);
         }
-        if (league || !candidate.club) candidate.club = part.club;
+        if (league)
+          candidate.leagueAppearances.set(
+            part.club,
+            (candidate.leagueAppearances.get(part.club) ?? 0) + part.appearances,
+          );
         candidate.played.add(`${competition.kind}|${competition.groupKey}|${part.club}`);
         if (league) candidate.played.add(`league||${part.club}`);
       }
@@ -164,15 +168,6 @@ function clubShares(
   };
 }
 
-/** His OVR at the close: our player's, else his club's squad's; none when he is found nowhere. */
-function closingOvr(w: World, candidate: Candidate) {
-  const own = w.players.find((p) => p.id === candidate.id);
-  if (own) return overall(own);
-  const club = w.clubs.find((entry) => entry.id === candidate.club);
-  const player = club && squad(w, club).find((p) => p.id === candidate.id);
-  return player ? overall(player) : undefined;
-}
-
 /**
  * The season's podium, winner first (→PLAYER-27), or nothing before 1955/56 or for a season whose
  * aggregates were not tracked from its first day. Read before the close moves any club or player.
@@ -188,11 +183,23 @@ export function ballonDorPodium(
   const won = seasonHonours(w, champions);
   const finishes = leaguePlacePoints(w);
   const qualified = candidates(w).filter((candidate) => candidate.top >= config.appearances);
+  const ids = new Set(qualified.map((candidate) => candidate.id));
+  const current = new Map<string, { club: string; ovr: number }>();
+  for (const club of w.clubs)
+    for (const player of clubPlayers(w, club))
+      if (ids.has(player.id) && !current.has(player.id))
+        current.set(player.id, { club: club.id, ovr: overall(player) });
+  const free = new Map((w.freeAgents ?? []).map((player) => [player.id, player]));
   const useRatings = qualified.every(
     (candidate) => candidate.fullyRated && candidate.rating !== undefined,
   );
   const eligible = qualified.map((candidate) => {
-    const ovr = closingOvr(w, candidate) ?? 0;
+    const holding = current.get(candidate.id);
+    const agent = free.get(candidate.id);
+    const ovr = holding?.ovr ?? (agent ? overall(agent) : 0);
+    const club =
+      holding?.club ??
+      [...candidate.leagueAppearances].sort((a, b) => b[1] - a[1] || compareIds(a[0], b[0]))[0]![0];
     const production = ballonDorProduction(candidate.goals, candidate.assists);
     const classPoints = Math.max(0, ovr - config.classFrom) * config.classWeight;
     const rating = useRatings ? ballonDorRating(candidate.rating!) : undefined;
@@ -201,11 +208,11 @@ export function ballonDorPodium(
         production * config.rating.productionShare +
         classPoints * config.rating.classShare
       : production + classPoints;
-    return { candidate, ovr, individual, rating };
+    return { candidate, club, ovr, individual, rating };
   });
   const share = clubShares(eligible);
   const ranked = eligible
-    .map(({ candidate, ovr, individual, rating }) => {
+    .map(({ candidate, club, ovr, individual, rating }) => {
       // Each honour once, at his share of the club that won it with him.
       const credit = new Map<BallonDorHonour, number>();
       for (const entry of won) {
@@ -221,17 +228,17 @@ export function ballonDorPodium(
       );
       const team = [...credit.values()].reduce((sum, value) => sum + value, place);
       const points = Math.round(individual + team);
-      return { candidate, honours: [...credit.keys()], ovr, points, rating };
+      return { candidate, club, honours: [...credit.keys()], ovr, points, rating };
     })
     .sort(
       (a, b) => b.points - a.points || b.ovr - a.ovr || compareIds(a.candidate.id, b.candidate.id),
     )
     .slice(0, config.places);
   if (!ranked.length) return undefined;
-  return ranked.map(({ candidate, honours, points, rating }) => ({
+  return ranked.map(({ candidate, club, honours, points, rating }) => ({
     id: candidate.id,
     name: candidate.name,
-    club: candidate.club,
+    club,
     position: candidate.position,
     goals: candidate.goals,
     assists: candidate.assists,

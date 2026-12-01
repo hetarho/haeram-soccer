@@ -98,6 +98,27 @@ describe('the Ballon d’Or view (→WEB-111)', () => {
     ]);
   });
 
+  it('keeps each repeat win at its archived club after the player moves or retires', () => {
+    const history = world.history
+      .filter((season) => season.year === 1956 || season.year === 1958)
+      .map((season) => ({
+        ...season,
+        ballonDor: [place('star', season.year === 1956 ? 'ours' : 'rival', 190)],
+      }));
+    const boards = ballonDorBoards(history);
+    expect(boards.players.map((row) => [row.key, row.wins])).toEqual([['star', 2]]);
+    expect(boards.clubs.map((row) => [row.key, row.wins]).sort()).toEqual([
+      ['ours', 1],
+      ['rival', 1],
+    ]);
+    expect(boards.winners.map((season) => season.podium[0]!.club)).toEqual(['rival', 'ours']);
+    const retired = { ...world, players: [{ id: 'star', status: 'retired' }], history } as World;
+    const html = render(retired);
+    expect(html).toContain('club:rival');
+    expect(html).toContain('club:ours');
+    expect(ballonDorLine(history, 'star')).toContain('2회');
+  });
+
   it('says when the award begins, and never draws an empty podium', () => {
     const early = render({ ...world, year: 1952, history: [] } as unknown as World);
     expect(early).toContain('발롱도르는 1955/56 시즌부터 시상해요.');

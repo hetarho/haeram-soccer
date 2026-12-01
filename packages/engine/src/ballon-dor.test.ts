@@ -97,6 +97,33 @@ function finish(w: World, order: World['clubs']) {
   );
 }
 
+/** Minimal synthetic close with a departed own player and two empty playing rosters. */
+function attributionWorld(ability: number) {
+  const player = {
+    id: 'mover',
+    name: 'Mover',
+    position: 'ST',
+    positions: { ST: 3 },
+    status: 'sold',
+    attrs: Object.fromEntries(ATTRIBUTES.map((attribute) => [attribute, ability])),
+  } as Player;
+  const w = {
+    year: 1960,
+    playerClub: 'ENG',
+    players: [player],
+    freeAgents: [],
+    europe: [],
+    tables: {},
+    clubs: [
+      { id: 'ENG', country: 'ENG', tier: 0, group: 0 },
+      { id: 'ESP', country: 'ESP', tier: 0, group: 0 },
+    ],
+    squads: { ESP: [] },
+    npcSeason: { year: 1960, trackedFrom: { year: 1960, day: 1, round: 1 }, competitions: [] },
+  } as unknown as World;
+  return { w, player };
+}
+
 describe('the Ballon d’Or podium (→PLAYER-27)', () => {
   it('favours a prolific attacker even against well-rated defensive teammates', () => {
     const { w, top } = season();
@@ -191,7 +218,7 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
       [c.id, 68],
     ]);
     expect(podium[0]).toMatchObject({
-      club: top[1]!.id,
+      club: w.playerClub,
       goals: 25,
       assists: 10,
       appearances: 38,
@@ -327,6 +354,39 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     const podium = ballonDorPodium(w, [])!;
     expect(podium[0]!.points).toBe(24 + BALLON_DOR_CONFIG.leaguePlaces[0]!);
     expect(podium[0]!.appearances).toBe(30);
+  });
+
+  it('credits the playing roster independent of cross-league aggregate order, including a loan', () => {
+    const { w, player } = attributionWorld(83);
+    const borrower = w.clubs[1]!;
+    const moved = { ...structuredClone(player), status: 'active' as const, loanUntil: 1961 };
+    w.squads![borrower.id] = [moved];
+    played(w, LEAGUE, player, 'ENG', 16, 10, 2);
+    played(w, { kind: 'league', groupKey: 'ESP:0:0' }, player, borrower.id, 16, 8, 3);
+    const first = ballonDorPodium(w, champions('ENG'))![0]!;
+    w.npcSeason!.competitions.reverse();
+    const reversed = ballonDorPodium(w, champions('ENG'))![0]!;
+    expect(first).toEqual(reversed);
+    expect(first).toMatchObject({
+      id: player.id,
+      club: borrower.id,
+      appearances: 32,
+      goals: 18,
+      assists: 5,
+      honours: ['league'],
+      points: ballonDorProduction(18, 5) + 26 + 120,
+    });
+  });
+
+  it('credits an unattached player by league appearances, breaking ties by club ID', () => {
+    const { w, player } = attributionWorld(80);
+    w.freeAgents = [{ ...structuredClone(player), status: 'active', freeSince: 1960 }];
+    const [a, b] = ['ENG', 'ESP'];
+    played(w, LEAGUE, player, b!, 16);
+    played(w, LEAGUE, player, a!, 16);
+    expect(ballonDorPodium(w, [])![0]).toMatchObject({ club: a, points: 20 });
+    w.npcSeason!.competitions[0]!.players[0]!.clubs[0]!.appearances++;
+    expect(ballonDorPodium(w, [])![0]!.club).toBe(b);
   });
 
   it('does not award an unplayed league place or a cup-only club’s league finish', () => {
