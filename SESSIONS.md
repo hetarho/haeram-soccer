@@ -349,6 +349,7 @@
 | T1132 | tr01 | gusta-session-start-tr01-fdde41e7 | b3e9b949307d | 2026-12-01T03:55Z |
 
 ## log
+- 261201 Independent Claude review approved the complete T1132 change through 81acd4721, after the Codex review findings on b3e9b9493 were repaired.
 - 261201 T1132 review repair: keep a protected adult from consuming the surplus listing and treat any numeric zero fee as free. 37 market units, typecheck, lint and validate:i18n passed.
 - 261201 T1132 done
 - 261201 T1132 T1133 T1134 T1135 planning committed 82578a67b53066e3fe04eb66ef32a40e0926996a. Task tier passed on its tree (no affected unit files). Publication parked: pg01 integration-frozen at checking. Host retry vibe plan-push --tag tr01 --commit 2b7de230a8db52d64948c9333dccbcd9bd00ce81 --commit 82578a67b53066e3fe04eb66ef32a40e0926996a after the gate.
@@ -368,4 +369,3 @@
 - 261130 gusta-update-ssot WEB r237 WEB-62 in-place slot deletion
 - 261130 gusta-update-ssot WEB start
 - 261130 T1127 integrated
-- 261130 T1128 integrated
