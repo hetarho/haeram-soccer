@@ -316,14 +316,6 @@
 - 261201 decided T1109 T1110 ARCH-23: run the century storage and first-play benchmarks now? → no, owner 261201: they wait until production has hundreds of players and deploys at most weekly; T1109 and T1110 closed unmeasured, benchmark report fix kept (alt: finish the ~6 h sequential run | run the three workloads in parallel)
 - 261201 decided T1135: 같은 네 세계에서 새 주전 영입 후보의 이적료와 3년 임금에 부여하는 기존 가치 점수를 0.50에서 0.75로 높인다. 8개 이상 구단을 거친 수상자가 15/77에서 6/73으로 줄고, 전성기에 이적한 구단에서 우승한 수상자가 16/77에서 23/73으로 늘었다. 5시즌 이상 장기 재적은 61/73, 복수 클럽 수상은 반복 수상자 12명 중 3명이다. 기존 WORLD-16 재정·선발 기준과 T1135 조정 범위 안의 수치다.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1132 | tr01 | gusta-session-start-tr01-fdde41e7 | b3e9b949307d | 2026-12-01T03:55Z |
-| T1133 | tr01 | gusta-session-start-tr01-fdde41e7 | 7891a4e046d5 | 2026-12-01T04:13Z |
-| T1134 | tr01 | gusta-session-start-tr01-fdde41e7 | a2ce4c301415 | 2026-12-01T04:39Z |
-| T1135 | tr01 | gusta-session-start-tr01-fdde41e7 | 4f9d58d3822b | 2026-12-01T04:58Z |
-
 ## log
 - 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
 - 261201 Host age-band audit of the committed four generated phase career files. For each winner use distinct seasons of actual NPC permanent moves recorded at age 23-30, and count the longest consecutive run. Among 77 candidate winners, 40 had none, 26 a maximum of one, eight two, two three, and one six. Three of 77 moved in at least three consecutive prime-age seasons (baseline 0/75). The samples are censored. In the extended tr01-c world, Norbert Zeller spent 2010-2018 with one German club and later won at Lubeck in 2018 and Oviedo in 2019.
