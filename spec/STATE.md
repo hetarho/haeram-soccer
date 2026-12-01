@@ -70,7 +70,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1144 | Return keyboard focus to the approval queue opener | ARCH | - | todo |
-| T1145 | Fix review findings of T1142 | ARCH | - | doing@261201.desk02 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -88,7 +87,6 @@
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 
 ## next
-- gusta-implement-task T1145
 - gusta-implement-task T1144
 - desk02 (261201, MacBook takeover of desk01-board, which stopped on hq-dev1 at 18:55 KST when credits ran out): session branch = desk01's branch (T1137/T1140/T1141/T1143 integrated) plus the merged worker progress for T1138+T1139 (lane), T1142 and T1144. Finishing T1144 → T1142 → T1138 → T1139 in a vibe loop, then the coordinator walkthrough, batch gate and push to main. The desk01-board group row stays as hq-dev1 left it.
 - br03 + mn30 landed as 0.8.31: hq-dev1 takeover 261201 (the MacBook executor of gate e9f245d5 shut down at waiting-agent; its candidate 44a94cef6 never reached the remote): rebuilt the exact verified tree 0725738c2 as 02eaaf795 (f5b33963d + repair 4b3430a7f), ran test:contract on Linux (47 passed), observed the host checks in one-off Chromium at 390x844 (match-report-rating/T1073 and ballon-dor-rating/T1074 pass: new, retained, re-valued and ungraded reports and rated/legacy podiums equal their saved records, reload and player sheet usable), fast-forwarded main to 02eaaf795 (0.8.31) and retired the gate into integration history (abandoned from waiting-agent, receipts kept).
