@@ -235,6 +235,13 @@ function BudgetSetting({
 
 const GROUPS = INVESTMENT_AREAS.filter(({ id }) => id !== 'identity');
 
+/** The board's groups: the owner-finance group exists only in a career with an owner (→WEB-114). */
+export function strategyGroups(w: Pick<World, 'owner'>) {
+  return w.owner
+    ? [...GROUPS, { id: 'owner' as const, title: sourceMessage('owner.money.title') }]
+    : GROUPS;
+}
+
 function strategyChoices(w: World, area: InvestmentArea) {
   const policy = policyOf(w);
   return [
@@ -443,9 +450,7 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
     () => '',
   );
   const { group, control } = strategySelection(search);
-  const groups = w.owner
-    ? [...GROUPS, { id: 'owner' as const, title: sourceMessage('owner.money.title') }]
-    : GROUPS;
+  const groups = strategyGroups(w);
   const selectedTopic = groups.find(({ id }) => id === group);
   const delegatedCount = RESPONSIBILITY_KEYS.filter((key) => isDelegated(w, key)).length;
   const preset = buildPreset(buildOf(w));
