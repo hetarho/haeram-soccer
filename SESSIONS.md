@@ -343,6 +343,7 @@
 | T1130 | work | gusta-session-self-improve-pg01-f9cccc7d | 8a15237bda09 | 2026-12-01T02:35Z |
 
 ## log
+- 261201 gusta-create-task WORLD HIST start
 - 261201 WORLD r19 and HIST r34: funded permanent moves, window resale and the club at award time; no active task cites either changed decision.
 - 261201 gusta-update-ssot WORLD-16 HIST-13 start
 - 261201 T1130 integrated
@@ -362,4 +363,3 @@
 - 261130 T1120 integrated
 - 261130 T1118 integrated
 - 261130 T1117 integrated
-- 261130 T1119 integrated
