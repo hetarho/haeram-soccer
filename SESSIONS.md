@@ -314,6 +314,7 @@
 - 261201 decided T1132: T1132 runs on claude/sonnet@high instead of codex/gpt-6.1-terra@high: the last unit there ended it unfinished with no commit or newly checked acceptance (alt: the same route again)
 - 261201 decided T1132 T1133: Independent Codex review of b3e9b9493 reproduced a protected non-loan surplus player consuming the only surplus listing before the resale guard. Apply protection before allocating the listing, retain required-sale and loan exceptions, and cover a lower-division alternate bidder. Read positive fees numerically (a supported saved "00" is free). Resolve both before integration. Evidence /tmp/gusta-tr01-qIwVnPYk/T1132-codex-review.log.
 - 261201 decided T1135: 추가 시장 보정 여부 → 현행 설정 유지 (alt: 개선 폭 상향 또는 영입 상한 축소). 후보에서 장기 재적과 전성기 이적이 함께 관측됐고 같은 창의 일반 재매각은 사라졌다. 연속 시즌 이동이 늘었으나 네 생성 표본과 인수 후 세 시즌만으로 적정 빈도를 정할 수 없다.
+- 261201 decided T1109 T1110 ARCH-23: run the century storage and first-play benchmarks now? → no, owner 261201: they wait until production has hundreds of players and deploys at most weekly; T1109 and T1110 closed unmeasured, benchmark report fix kept (alt: finish the ~6 h sequential run | run the three workloads in parallel)
 
 ## unlanded
 | id | tag | branch | commit | at |
