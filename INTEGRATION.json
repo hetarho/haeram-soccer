@@ -3684,7 +3684,7 @@
       "head": "9cc8c50f2460bea0613089104aeb6efa0f8b5166",
       "land": "main",
       "status": "ready",
-      "at": "2026-12-01T05:29:09.600Z",
+      "at": "2026-12-01T05:30:06.345Z",
       "agentChecks": [
         {
           "id": "T1131-watched-material",
@@ -3709,7 +3709,8 @@
       "verificationCommands": [
         "pnpm run verify:batch",
         "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 --trace on --output .tmp/pg01-traces/material tests/e2e/match-material.spec.ts",
-        "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
+        "PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts",
+        "node -e 'const { cpus } = require(\"node:os\");\nconst { setTimeout: wait } = require(\"node:timers/promises\");\nfunction sample() {\n  const sum = { idle: 0, total: 0 };\n  for (const { times } of cpus()) {\n    sum.idle += times.idle;\n    for (const value of Object.values(times)) sum.total += value;\n  }\n  return sum;\n}\n(async () => {\n  let previous = sample();\n  let quiet = 0;\n  for (let i = 0; i < 180 && quiet < 3; i++) {\n    await wait(5000);\n    const current = sample();\n    const idle = (current.idle - previous.idle) / Math.max(1, current.total - previous.total);\n    quiet = idle >= 0.60 ? quiet + 1 : 0;\n    previous = current;\n  }\n  console.log(\"Starting the local latency check. Consecutive quiet samples:\", quiet);\n})().catch(error => { console.error(error); process.exitCode = 1; });' && PREVIEW_BUILD=1 pnpm exec playwright test --project=chromium --workers=1 tests/e2e/scripted-match.spec.ts"
       ]
     },
     "5b6728e6d1a2c4272790c4d0": {
