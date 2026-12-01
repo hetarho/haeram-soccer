@@ -6517,6 +6517,7 @@
     "office.area.note": "Uniquement ce que font les réglages ci-dessous, additionné. Les valeurs complètes, avec l'entraîneur, le staff, les synergies et le reste, sont dans le bureau du propriétaire.",
     "office.area.all": "Voir tous les effets",
     "office.area.factor": "{effect} · {source}",
+    "home.fixture.currentTactic": "Tactique actuelle : {formation} · {tactic}",
     "home.areas.label": "Secteurs du club",
     "copy.free_agents.b9563581fa": "{p0} arrive libre",
     "copy.free_agents.66f9dc1d1c": "{p0} · {p1} ans · Salaire {p2} · Contrat jusqu’en {p3} · Renfort de fin de saison, sans indemnité",

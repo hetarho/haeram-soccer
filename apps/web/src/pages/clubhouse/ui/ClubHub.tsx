@@ -1,9 +1,16 @@
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useEffect, useState } from 'react';
+import { BUILD_SLOTS } from '../../../../../../packages/contracts/src/build';
 import type { World } from '../../../../../../packages/contracts/src/types';
-import { nextOwnFixture } from '../../../../../../packages/engine/src/calendar';
+import { BUILD_SLOT_INFO, buildOf, cardOf } from '../../../../../../packages/engine/src/build';
+import { fixtureDate, nextOwnFixture } from '../../../../../../packages/engine/src/calendar';
+import { DIRECTION_INFO, directionOption } from '../../../../../../packages/engine/src/direction';
+import { FORMATIONS } from '../../../../../../packages/engine/src/formations';
 import { leaguePoints } from '../../../../../../packages/engine/src/league-fixtures';
+import { POLICY_INFO, policyOf } from '../../../../../../packages/engine/src/policy';
+import { isDelegated } from '../../../../../../packages/engine/src/responsibilities';
+import { tacticLabel } from '../../../../../../packages/engine/src/tactics';
 import {
   orderIds,
   PointsDeduction,
@@ -34,9 +41,9 @@ import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => void }) {
   useTextLocale();
   const next = nextOwnFixture(w);
-  const opponent = w.clubs.find(
-    (c) => c.id === (next?.home === w.playerClub ? next.away : next?.home),
-  );
+  const home = next?.home === w.playerClub;
+  const opponent = next && w.clubs.find((c) => c.id === (home ? next.away : next.home));
+  const formation = FORMATIONS[w.tactic];
   return (
     <section
       className={s.fixture}
@@ -44,32 +51,38 @@ export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => voi
       data-home-part="fixture"
     >
       <div className={s.fixtureInfo}>
-        {/* The competition and venue sit beside the title; opponent and report share one row. */}
         <div className={s.fixtureHead}>
           <h2 className={s.fixtureTitle}>{richMessage('copy.ClubHub.c0ee2913e3')}</h2>
-          {localizeValue(
-            next && (
+          {next && (
+            <>
               <span className={s.fixtureTag}>{localizeValue(competitionLabel(w, next))}</span>
-            ),
-          )}
-          {localizeValue(
-            next && <HomeAwayBadge side={next.home === w.playerClub ? 'home' : 'away'} />,
+              <HomeAwayBadge side={home ? 'home' : 'away'} />
+            </>
           )}
         </div>
         <div className={s.fixtureRow}>
-          <h3>
-            {localizeValue(
-              opponent ? (
-                <>
-                  {richMessage('copy.ClubHub.906befedbd', {
+          <div className={s.fixtureDetail}>
+            <h3>
+              {opponent
+                ? richMessage('copy.ClubHub.906befedbd', {
                     p0: <ClubLink w={w} id={opponent.id} crest={18} large />,
-                  })}
-                </>
-              ) : (
-                <span>{richMessage('copy.ClubHub.1015d8ff31')}</span>
-              ),
+                  })
+                : richMessage(next ? 'copy.MatchBriefing.6a3b6fa71b' : 'copy.ClubHub.1015d8ff31')}
+            </h3>
+            {next && (
+              <p className={s.fixtureFacts}>
+                <span>{localizeValue(fixtureDate(w, next))}</span>
+                {formation && (
+                  <span>
+                    {richMessage('home.fixture.currentTactic', {
+                      formation: <bdi>{formation.name}</bdi>,
+                      tactic: tacticLabel[w.tactic],
+                    })}
+                  </span>
+                )}
+              </p>
             )}
-          </h3>
+          </div>
           <button
             className={s.prepare}
             data-ui="primary"
@@ -88,11 +101,49 @@ export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => voi
   );
 }
 
-/**
- * The clubhouse's illustrated way into the owner office (→WEB-11/72): the manager-room art in its
- * reserved slot under a light shade, with the approvals that actually wait, the overdue ones among
- * them and 들어가기 as live text on top. The office holds the club summary.
- */
+/** Applied football choices beside the illustrated route to the board (→WEB-11/116). */
+function OfficePriorities({ w }: { w: World }) {
+  useTextLocale();
+  const policy = policyOf(w);
+  const build = buildOf(w);
+  const card = BUILD_SLOTS.find((slot) => build[slot]);
+  const rows = [
+    {
+      label: POLICY_INFO.recruitment.label,
+      value: POLICY_INFO.recruitment.levels[policy.recruitment - 1].name,
+      delegated: isDelegated(w, 'recruitment'),
+    },
+    {
+      label: DIRECTION_INFO.debut.label,
+      value: directionOption(w, 'debut').name,
+      delegated: isDelegated(w, 'academy'),
+    },
+    card
+      ? { label: BUILD_SLOT_INFO[card].label, value: cardOf(build, card).label }
+      : {
+          label: POLICY_INFO.support.label,
+          value: POLICY_INFO.support.levels[policy.support - 1].name,
+        },
+  ];
+  return (
+    <dl className={s.priorities} aria-label={displayMessage('copy.catalog.dd3b883de1')}>
+      {rows.map(({ label, value, delegated }) => (
+        <div key={label}>
+          <dt>{localizeValue(label)}</dt>
+          <dd>
+            <strong>{localizeValue(value)}</strong>
+            {delegated !== undefined && (
+              <span>
+                {richMessage(delegated ? 'delegation.badge.delegated' : 'delegation.badge.direct')}
+              </span>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export function OfficeEntrance({ w }: { w: World }) {
   useTextLocale();
   const requests = approvalRequests(w);
@@ -105,35 +156,32 @@ export function OfficeEntrance({ w }: { w: World }) {
       aria-label={displayMessage('copy.catalog.9a8019d09c')}
     >
       <FacilityArt kind="manager" world={w} className={s.officeArt} />
-      <div className={s.officeShade} aria-hidden="true" />
       <div className={s.officeCaption}>
-        <b>{richMessage('copy.catalog.9a8019d09c')}</b>
-        <span data-testid="office-waiting">
-          {richMessage('copy.ClubHub.a51a602b0a', {
-            p0: ' ',
-            p1:
-              pending > 0 ? (
-                <b data-ui="count" className={s.officeCount}>
-                  {localizeValue(pending > 99 ? '99+' : pending)}
-                </b>
-              ) : (
-                '0'
-              ),
-            p2: overdue > 0 && (
-              <em className={s.officeLate}>
-                {richMessage('copy.ApprovalButtons.51598323eb', { p0: overdue })}
-              </em>
-            ),
-          })}
-        </span>
-        <button
-          type="button"
-          data-ui="primary"
-          className={s.officeEnter}
-          onClick={() => openPrimary('business')}
-        >
-          {richMessage('copy.ClubHub.851ea8409a')}
-        </button>
+        <div className={s.officeHead}>
+          <div>
+            <h2>{richMessage('copy.catalog.9a8019d09c')}</h2>
+            <span data-testid="office-waiting">
+              {richMessage('copy.ClubHub.a51a602b0a', {
+                p0: ' ',
+                p1: pending > 0 ? <b data-ui="count">{number(pending)}</b> : number(0),
+                p2: overdue > 0 && (
+                  <strong className={s.officeLate}>
+                    {richMessage('copy.ApprovalButtons.51598323eb', { p0: number(overdue) })}
+                  </strong>
+                ),
+              })}
+            </span>
+          </div>
+          <button
+            type="button"
+            data-ui="primary"
+            className={s.officeEnter}
+            onClick={() => openPrimary('business')}
+          >
+            {richMessage('copy.ClubHub.851ea8409a')}
+          </button>
+        </div>
+        <OfficePriorities w={w} />
       </div>
     </section>
   );

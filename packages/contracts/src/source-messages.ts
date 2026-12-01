@@ -7139,6 +7139,7 @@ export const sourceMessages = {
     '아래 설정이 만드는 효과만 합쳤어요. 감독·코치·시너지 등 다른 요소까지 더한 전체 값은 구단주 사무실에서 볼 수 있어요.',
   'office.area.all': '전체 효과 보기',
   'office.area.factor': '{effect} · {source}',
+  'home.fixture.currentTactic': '현재 전술 {formation} · {tactic}',
   'home.areas.label': '구단 운영 분야',
   'copy.free_agents.b9563581fa': '{p0} 자유계약 입단',
   'copy.free_agents.66f9dc1d1c':

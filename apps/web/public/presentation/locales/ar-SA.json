@@ -6526,6 +6526,7 @@
     "office.area.note": "فقط ما تفعله الإعدادات أدناه، مجموعًا. القيم الكاملة، مع المدرب والجهاز الفني والتآزرات وغيرها، في مكتب المالك.",
     "office.area.all": "عرض كل التأثيرات",
     "office.area.factor": "{effect} · {source}",
+    "home.fixture.currentTactic": "التكتيك الحالي: {formation} · {tactic}",
     "home.areas.label": "أقسام النادي",
     "copy.free_agents.b9563581fa": "{p0} ينضم في صفقة انتقال حر",
     "copy.free_agents.66f9dc1d1c": "{p0} · {p1} سنة · الراتب {p2} · العقد حتى {p3} · تعزيز نهاية الموسم، دون رسوم انتقال",

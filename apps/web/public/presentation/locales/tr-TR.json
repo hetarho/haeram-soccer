@@ -6514,6 +6514,7 @@
     "office.area.note": "Yalnızca aşağıdaki ayarların etkisi toplandı. Teknik direktör, ekip, sinerjiler ve diğerleriyle tam değerler kulüp sahibi ofisinde.",
     "office.area.all": "Tüm etkileri gör",
     "office.area.factor": "{effect} · {source}",
+    "home.fixture.currentTactic": "Mevcut taktik: {formation} · {tactic}",
     "home.areas.label": "Kulüp alanları",
     "copy.free_agents.b9563581fa": "{p0} serbest oyuncu olarak katıldı",
     "copy.free_agents.66f9dc1d1c": "{p0} · {p1} yaş · Maaş {p2} · Sözleşme {p3} yılına kadar · Sezon sonu takviyesi, bonservis yok",

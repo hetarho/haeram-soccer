@@ -6511,6 +6511,7 @@
     "office.area.note": "下の設定が生む効果だけを合計しています。監督・コーチ・シナジーなど他の要素も含めた全体の値はオーナー室で確認できます。",
     "office.area.all": "すべての効果を見る",
     "office.area.factor": "{effect}・{source}",
+    "home.fixture.currentTactic": "現在の戦術：{formation}・{tactic}",
     "home.areas.label": "クラブ運営の分野",
     "copy.free_agents.b9563581fa": "{p0}が自由契約で加入",
     "copy.free_agents.66f9dc1d1c": "{p0}・{p1}歳・年俸{p2}・契約{p3}年まで・シーズン終了時の補充、移籍金なし",

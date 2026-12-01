@@ -6514,6 +6514,7 @@
     "office.area.note": "Nur die Wirkung der Einstellungen unten, zusammengerechnet. Die vollständigen Werte mit Trainer, Trainerstab, Synergien und mehr stehen im Büro des Eigentümers.",
     "office.area.all": "Alle Effekte ansehen",
     "office.area.factor": "{effect} · {source}",
+    "home.fixture.currentTactic": "Aktuelle Taktik: {formation} · {tactic}",
     "home.areas.label": "Vereinsbereiche",
     "copy.free_agents.b9563581fa": "{p0} kommt ablösefrei",
     "copy.free_agents.66f9dc1d1c": "{p0} · {p1} Jahre · Gehalt {p2} · Vertrag bis {p3} · Auffüllung zum Saisonende, ohne Ablöse",

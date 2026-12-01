@@ -6514,6 +6514,7 @@
     "office.area.note": "Alleen wat de instellingen hieronder doen, opgeteld. De volledige waarden, met trainer, staf, synergieën en meer, staan in het kantoor van de eigenaar.",
     "office.area.all": "Alle effecten bekijken",
     "office.area.factor": "{effect} · {source}",
+    "home.fixture.currentTactic": "Huidige tactiek: {formation} · {tactic}",
     "home.areas.label": "Clubonderdelen",
     "copy.free_agents.b9563581fa": "{p0} komt transfervrij",
     "copy.free_agents.66f9dc1d1c": "{p0} · {p1} jaar · Salaris {p2} · Contract tot {p3} · Aanvulling aan het seizoenseinde, zonder transfersom",

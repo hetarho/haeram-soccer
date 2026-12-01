@@ -294,10 +294,12 @@ league pages' ‹ season › stepper, never an editing control — and, for an o
 
 The clubhouse's home briefing keeps the season card, NEXT MATCH, the illustrated office entrance
 and, under it, the office's investment areas
-([InvestmentGallery](../src/pages/clubhouse/ui/InvestmentGallery.tsx), →WEB-11): the
-manager-room art fills a reserved slot (168–280px) under a light top shade, with one live caption
-line over its top edge — 구단주 사무실, 결재 대기 n건 · 지연 n건 and a 44px 들어가기. Caption text
-stays light over the shaded art in every theme. Home has no office menu or club summary.
+([InvestmentGallery](../src/pages/clubhouse/ui/InvestmentGallery.tsx), →WEB-11).
+NEXT MATCH keeps the official fixture date beside the manager's current formation and tactic.
+The illustrated entrance pairs a reserved manager-room image with a themed text surface for
+the applied club priorities, approval counts and the single 44px office action. The caption
+stacks below the image on phones. Keep facts and controls clear by giving long labels room to
+wrap on that surface.
 
 People sections lead with their people under their own rooms: 1군 opens on the current locker
 room (it follows the completed stadium) over the roster's availability line and cards, then the
