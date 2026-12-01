@@ -3888,7 +3888,227 @@
       "reason": "session-ended"
     }
   },
-  "gate": null,
+  "gate": {
+    "token": "65fbb087-ebcc-4836-b140-f9d51e0b621a",
+    "owner": "tc01",
+    "via": "merge",
+    "executor": {
+      "host": "hq-dev1-pve2-vm2",
+      "pid": 691589
+    },
+    "phase": "preparing",
+    "land": "main",
+    "base": "b4ecc26b2e5d8db7f7cf947a6dcee2d79c9c7211",
+    "cohort": [
+      {
+        "id": "4dc11fdab4fa81b151c92765",
+        "tag": "tc01",
+        "host": "hq-dev1-pve2-vm2",
+        "device": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-tc01-ecaa8034",
+        "head": "870d6f0a154044b454aa0926792c9fc05629ab97",
+        "agentChecks": [
+          {
+            "id": "T1136-AC1",
+            "scenario": "Live goal cue and possession at three supported Chromium widths",
+            "steps": [
+              "Open a fresh goal-feedback-8 career through the match-eve report at 360×740 and 390×844 with the default theme, and at 1280×800 with the pixel theme. Enable reduced motion at 390×844.",
+              "Watch ordinary possession and the 4′ home goal at 16×. Capture the scoreboard, carrier, displayed minute, goal cue, and replay action as the cue clears.",
+              "At 360×740, continue to full time and compare the goal cues and final score with the match record."
+            ],
+            "expected": "The scoreboard follows the side on the ball in its kit colour and the carrier is marked. The GOAL cue holds the minute, emphasizes 1–0, and remains inside the pitch. Reduced motion retains the hold and uses static emphasis. The replay action is reachable below the tactics and all controls fit. At 360×740 both sides have possession, five goal cues appear, and the match ends 3–2.",
+            "observed": "Browser observation pending. The Node fixture finder confirmed an early home goal and five staged goals.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+            "replaces": [
+              "pre-land:tests/e2e/mobile-match-presentation.spec.ts::goal cue and ball ownership in the normal view at 360",
+              "pre-land:tests/e2e/mobile-match-presentation.spec.ts::goal cue and ball ownership in the normal view at 390",
+              "pre-land:tests/e2e/mobile-match-presentation.spec.ts::goal cue and ball ownership in the normal view at 1280"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1136-AC2",
+            "scenario": "Replay a live goal and restore running and paused observation",
+            "steps": [
+              "Watch goal-feedback-8 in manual mode at 360×740. Check replay availability before, during, and after the 4′ goal cue, then inspect the first offered goal.",
+              "Set live playback to 4× and replay the first goal while the match is running. Record the entry instant, the build-up and cue, and the first instant after automatic return.",
+              "Reveal the result and replay the last goal. Seek back between the first two goals while paused and exercise automatic and manual return from the first clip.",
+              "Open the same match in the records room and select the second goal from the replay picker. Compare game date, score, and saved state across the corresponding clip and seek transitions."
+            ],
+            "expected": "The first available choice is the seen goal, with its retained order, minute, scorer, and 1–0 score. The clip opens at 1×, shows the actual build-up and cue, and restores the exact original instant, speed, and running or paused state. The last goal replays after completion without another completion. Clip transitions preserve the save and calendar. The record-only replay offers the retained moments, marks footage unavailable, and seeks paused to 41′.",
+            "observed": "Browser observation pending. The Node fixture finder confirmed complete footage and build-up for all five goals and a paused seek between the first two.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+            "replaces": [
+              "pre-land:tests/e2e/goal-replay.spec.ts::a seen goal replays its build-up and returns to the original viewing"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1136-AC3",
+            "scenario": "Archived goal crossings and paused seeks",
+            "steps": [
+              "At 390×844, open the first settled goal-feedback-105 match in the records room. Pause and seek to sample 0, then resume and pause while the 2′ cue is visible.",
+              "Hold the pause for at least 1.5 seconds, resume until the cue clears, and pause again. Seek to sample 88 in match details.",
+              "Seek back to sample 18, close details, and resume through the 20′ goal."
+            ],
+            "expected": "The first traversal shows the named scorer and 0–1. The cue remains visible while paused and clears when resumed. The end seek shows 2–3 without celebrating skipped goals. From sample 18 playback crosses the second goal, shows 0–2, and emphasizes the away tally.",
+            "observed": "Browser observation pending. The Node checks confirmed goals at 2′, 20′, 27′, 58′ and 89′, with pre-goal seek samples 0 and 18 and the final score at sample 88.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+            "replaces": [
+              "pre-land:tests/e2e/match-core.spec.ts::an archived replay holds each goal it crosses, keeps a pause and skips what a seek passes"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          },
+          {
+            "id": "T1136-AC4",
+            "scenario": "Settled corner shape and preparation on phone and desktop",
+            "steps": [
+              "Watch the first match of set-piece-defence-12 with all responsibilities delegated at 390×844 and 1280×800. Reveal the result, then seek to sample 2126 in match details.",
+              "At the paused 36′ corner, open and close the inspectors for the runner Edward Barber, marker Gary Burke, rest defender James Riley, outlet Arthur Baker, and goalkeeper Ryan Storey.",
+              "At 390×844, seek a few match seconds before the ball goes dead at 35:10 and resume at 1×. Observe the movement, still beat, and kick."
+            ],
+            "expected": "Both viewports show the settled corner without horizontal overflow and each figure opens the correct inspector with its staged action. Three attackers stay back, one defender stays up, and all four eligible box runners are marked goal-side. On the phone, about 21.1 match seconds of preparation appear as continuous movement through a roughly 1.5-second rush and a one-second still beat before the kick.",
+            "observed": "Browser observation pending. The Node reference confirmed sample 2126, all five inspector targets, the two sides’ positions, and the rush and still-beat timings.",
+            "evidence": [],
+            "status": "not-run",
+            "reason": "Computer use is unavailable in this unit. The capable host must observe the fixed integration candidate.",
+            "replaces": [
+              "pre-land:tests/e2e/set-piece-defence.spec.ts::shows both sides through a corner on phone",
+              "pre-land:tests/e2e/set-piece-defence.spec.ts::shows both sides through a corner on desktop"
+            ],
+            "stage": "integration",
+            "required": true,
+            "owner": "host",
+            "candidate": null,
+            "duplicationReason": ""
+          }
+        ],
+        "verificationCommands": [],
+        "publication": "merge"
+      }
+    ],
+    "deferred": [
+      {
+        "id": "85b2d45965b2d07e73f2e8fb",
+        "tag": "np19",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-self-improve-np19-f1c9b1b9",
+        "status": "paused",
+        "at": "2026-11-18T20:53:44.088Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "ea1a0db8eec814a3c131d34b",
+        "tag": "sv19",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-sv19-0cc2a73b",
+        "status": "paused",
+        "at": "2026-11-19T13:00:21.749Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "bdd614ebd62a8dd70a0866a2",
+        "tag": "facauto",
+        "host": "ihaelam-ui-MacBookPro",
+        "branch": "gusta-session-start-facauto-7fb6ee3c",
+        "status": "paused",
+        "at": "2026-11-19T16:52:06.078Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "fb13eadd7bf9b51d38f9f565",
+        "tag": "ovr20",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-ovr20-f773a1bb",
+        "status": "paused",
+        "at": "2026-11-20T03:33:51.725Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "4cfd772b0e7dc044bcc22ca4",
+        "tag": "fs24h",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-fs24h-dbfd0a77",
+        "status": "paused",
+        "at": "2026-11-24T18:09:34.655Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "2b5da33895e04a910703597e",
+        "tag": "rate30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-rate30-0a1dbf4e",
+        "status": "paused",
+        "at": "2026-11-30T02:55:38.477Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "0f884f5cb8b6c435d96eb549",
+        "tag": "st30",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-st30-f3d01c68",
+        "status": "paused",
+        "at": "2026-11-30T10:57:58.325Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "cf4ee309e7e0194c6efb6f6c",
+        "tag": "pg01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-self-improve-pg01-f9cccc7d",
+        "status": "paused",
+        "at": "2026-12-01T06:34:36.282Z",
+        "reason": "session-ended"
+      },
+      {
+        "id": "b2324e09b437c359764df794",
+        "tag": "land01",
+        "host": "hq-dev1-pve2-vm2",
+        "branch": "gusta-session-start-land01-2643e347",
+        "status": "working",
+        "at": "2026-12-01T03:13:37.049Z",
+        "reason": "no-signal"
+      },
+      {
+        "tag": "tr01",
+        "branch": "gusta-session-start-tr01-fdde41e7",
+        "host": "hq-dev1-pve2-vm2",
+        "status": "no matching participant",
+        "reason": "solo"
+      },
+      {
+        "tag": "tc01",
+        "branch": "gusta-session-start-tc01-ecaa8034",
+        "host": "hq-dev1-pve2-vm2",
+        "status": "no matching participant",
+        "reason": "solo"
+      }
+    ],
+    "at": "2026-12-01T07:35:37.527Z",
+    "deadline": "2026-12-01T10:50:43.533Z",
+    "candidate": null,
+    "checks": [],
+    "agentChecks": [],
+    "rounds": []
+  },
   "history": [
     {
       "token": "b14a8c20-f32b-411c-9334-3c2e6ff6b2e9",
