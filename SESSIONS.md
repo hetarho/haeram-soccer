@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T09:26Z | T1159 | gusta-session-start-mp02-b0ecdafc | dc57554f9ffe | c3233e2d44f788c92dd44eae |
+| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T09:32Z | - | gusta-session-start-mp02-b0ecdafc | dc57554f9ffe | c3233e2d44f788c92dd44eae |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -339,8 +339,10 @@
 | T1156 | mp02 | gusta-session-start-mp02-b0ecdafc | 64546289dd19 | 2026-12-02T08:05Z |
 | T1157 | mp02 | gusta-session-start-mp02-b0ecdafc | 46c559efa034 | 2026-12-02T08:48Z |
 | T1158 | mp02 | gusta-session-start-mp02-b0ecdafc | 18a2ae569183 | 2026-12-02T09:25Z |
+| T1159 | mp02 | gusta-session-start-mp02-b0ecdafc | dc57554f9ffe | 2026-12-02T09:32Z |
 
 ## log
+- 261202 T1159 done
 - 261202 T1158 done
 - 261202 T1157 done
 - 261202 T1156 done
@@ -360,4 +362,3 @@
 - 261201 fix e2e: contract-talks/cups-and-club read the saved direct guide instead of the removed plan row (CI 46654850059)
 - 261201 T1144 done
 - 261201 T1145 done
-- 261201 T1142 done
