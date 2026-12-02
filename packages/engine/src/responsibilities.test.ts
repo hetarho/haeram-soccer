@@ -211,6 +211,18 @@ describe('game-owned responsibility and time settings', () => {
     expect(delegateWorkHeldWhileAutomatic(manual)).toBe(false);
     expect(manual.settings).toEqual(manualSettings());
     expect(holdsWorkWhileAutomatic({})).toBe(false);
+    // An ended career is only read, its held work left as it is (→OWNER-16, ECON-24).
+    for (const end of [
+      { bankrupt: { year: 1950, round: 1, day: 2 } },
+      { ended: 'club' as const },
+    ]) {
+      const ended = { ...world(), ...end };
+      ended.settings = structuredClone(legacy);
+      const before = JSON.stringify(ended);
+      expect(holdsWorkWhileAutomatic(ended)).toBe(false);
+      expect(delegateWorkHeldWhileAutomatic(ended)).toBe(false);
+      expect(JSON.stringify(ended)).toBe(before);
+    }
   });
   it('makes a world built without settings manual, every decision the owner’s', () => {
     const settings = settingsOf({});

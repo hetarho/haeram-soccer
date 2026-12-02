@@ -1,5 +1,6 @@
 import type { GameSettings, World } from '../../contracts/src/types';
 import { gameSettingsSchema } from '../../contracts/src/schema';
+import { careerEnded } from '../../contracts/src/owner';
 import {
   changedResponsibilities,
   RESPONSIBILITY_KEYS,
@@ -33,11 +34,13 @@ export function applySettings(w: World, settings: GameSettings) {
 }
 /**
  * Whether `w` is automatic yet holds a direct responsibility, as a save from before automatic mode
- * delegated everything does (→WEB-120).
+ * delegated everything does (→WEB-120). An ended career is only read: nobody takes work on for it
+ * (→OWNER-16, ECON-24).
  */
-export function holdsWorkWhileAutomatic(w: Pick<World, 'settings'>) {
+export function holdsWorkWhileAutomatic(w: Pick<World, 'settings' | 'bankrupt' | 'ended'>) {
   const settings = w.settings;
   return (
+    !careerEnded(w) &&
     settings?.mode === 'automatic' &&
     RESPONSIBILITY_KEYS.some((key) => settings.responsibilities[key] === 'direct')
   );

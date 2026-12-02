@@ -61,6 +61,18 @@ describe('automatic delegation at load (→WEB-120)', () => {
     expect(adoptAutomaticDelegation(adopted, false, empty)).toBe(adopted);
     expect(adoptAutomaticDelegation(w, true, empty).revision).toBe(w.revision);
   });
+  it('leaves an ended older automatic career as it is, its held work untouched (→OWNER-16)', () => {
+    for (const end of [
+      { bankrupt: { year: 1950, round: 1, day: 2 } },
+      { ended: 'owner' as const },
+    ]) {
+      const w = { ...legacySave(), ...end } as World,
+        before = JSON.stringify(w);
+      expect(adoptAutomaticDelegation(w, false, empty)).toBe(w);
+      expect(JSON.stringify(w)).toBe(before);
+      expect(activePlayers(w).some((p) => p.talk)).toBe(true);
+    }
+  });
   it('leaves current automatic, manual and settings-less careers as they are', () => {
     const automatic = careerWorld({ country: 'ENG', seed: 'automatic-current' });
     expect(adoptAutomaticDelegation(automatic, false, empty)).toBe(automatic);
