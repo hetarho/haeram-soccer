@@ -34,11 +34,9 @@ export function OtherPlayerSheet({
   const name = found?.player.name ?? sourceMessage('team.column.player');
   const honours =
     found && found.kind !== 'representative' ? ballonDorLine(w.history, id) : undefined;
-  const clubLink = (club: string) => (
-    <span onClickCapture={onClose}>
-      <ClubLink w={w} id={club} crest={14} />
-    </span>
-  );
+  // A club named in the sheet opens its team sheet on top of this one (→WEB-58); closing the
+  // player sheet on the same click would unmount the link before its own handler ran.
+  const clubLink = (club: string) => <ClubLink w={w} id={club} crest={14} />;
   let affiliation: ReactNode;
   if (found?.kind === 'free') affiliation = displayMessage('copy.PlayerCompare.f201ec1d4f');
   else if (found?.kind === 'retired' && found.retired) {

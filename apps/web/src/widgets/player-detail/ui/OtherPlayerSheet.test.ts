@@ -68,6 +68,7 @@ describe('other player sheets with prepared read models', () => {
         lines: [{ year: 1955, club: 'foreign', appearances: 2, goals: 1, assists: 0 }],
       };
       const w = { year: 1960, history: [{ year: 1955, ballonDor: [{ id: player.id }] }] } as World;
+      const onClose = vi.fn();
       await act(async () =>
         root.render(
           createElement(OtherPlayerSheet, {
@@ -75,7 +76,7 @@ describe('other player sheets with prepared read models', () => {
             id: player.id,
             read: { status: 'ready', value },
             client: {} as GameClient,
-            onClose: () => {},
+            onClose,
           }),
         ),
       );
@@ -85,6 +86,11 @@ describe('other player sheets with prepared read models', () => {
       if (kind === 'retired') expect(container.textContent).toContain('1959/60');
       expect(container.querySelector('tbody tr')!.textContent).toContain('1955/56');
       expect(container.querySelector('tbody tr [data-club="foreign"]')).not.toBeNull();
+      if (kind === 'retired') {
+        const header = container.querySelector<HTMLButtonElement>('p [data-club="foreign"]')!;
+        await act(async () => header.click());
+        expect(onClose).not.toHaveBeenCalled();
+      }
       expect(container.textContent).toContain('발롱도르');
       expect(container.textContent).not.toContain('지금 어느 1군에도 없는');
       await act(async () => setTextLocale(loaded(english)));
