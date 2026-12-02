@@ -8,7 +8,7 @@ import {
   playingCoachDurations,
   playingCoachQuote,
 } from './playing-coach';
-import { stagePlayingCoach } from './testing';
+import { manualSettings, stagePlayingCoach } from './testing';
 import { careerDate } from './person-careers';
 import { canonical, validateWorld } from '../../contracts/src/index';
 import { roundTrip } from '../../../tests/fixtures/save-roundtrip';
@@ -22,6 +22,8 @@ import { marketWage } from './market-prices';
 import { careerWorld } from './career.testkit';
 function world({ seed = 'playing-coach', fieldPlayer = false, atTakeover = false } = {}) {
   const w = careerWorld({ seed });
+  // Manual mode, the owner holding contracts as his default (→WEB-120).
+  w.settings = manualSettings();
   w.cash = w.income = '999999999999';
   if (!atTakeover) {
     w.round = 35;

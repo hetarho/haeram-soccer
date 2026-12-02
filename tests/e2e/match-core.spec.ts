@@ -38,7 +38,7 @@ import {
 } from '../../apps/web/src/entities/match/lib/presentationClock';
 import { archivePlayback } from '../../apps/web/src/entities/match/lib/replay';
 import { exportWorld, openRecordedMatch } from './club-identity-helpers';
-import { importResponsibilityCareer } from './responsibility-fixtures';
+import { enterManual, importResponsibilityCareer } from './responsibility-fixtures';
 import { DEFAULT_START, fundClub, startCareer } from './start';
 
 /** The career the engine makes from the browser's start: the same seed, club and choices. */
@@ -150,8 +150,9 @@ for (const viewport of [
     const clubId = (await exportWorld(page)).playerClub;
     const reference = takenOver(seed, clubId);
     operate(reference, { type: 'owner-inject', amount: injectionSteps(reference)[0]! });
-    reference.settings!.responsibilities.sales = 'delegated';
-    reference.settings!.responsibilities.recruitment = 'delegated';
+    // The page watches in manual mode, whose entry gives the owner back a new game's own choices
+    // (→WEB-45/120); market decisions stay with the staff. The reference takes the same steps.
+    enterManual(reference, { sales: 'delegated', recruitment: 'delegated' });
     const first = advanceToNextMatch(reference)!;
     const incidents = first.record.incidents ?? [];
     const sentOff = [0, 1].map(
@@ -161,6 +162,7 @@ for (const viewport of [
     );
     await configureResponsibilities(page, {
       responsibilities: { sales: 'delegated', recruitment: 'delegated' },
+      mode: 'manual',
     });
     const nav = page.getByRole('navigation', { name: '모바일 게임 메뉴' });
     // The match has no tab and its address alone leads home: only a watch action opens it.

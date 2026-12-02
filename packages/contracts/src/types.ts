@@ -117,7 +117,13 @@ export type ResponsibilityKey =
   'manager' | 'staff' | 'contracts' | 'recruitment' | 'sales' | 'academy' | 'sponsors';
 export type ResponsibilitySettings = Record<ResponsibilityKey, 'direct' | 'delegated'>;
 export interface GameSettings {
+  /** Who decides each business responsibility now; all delegated while automatic (→WEB-120). */
   responsibilities: ResponsibilitySettings;
+  /**
+   * The owner's manual choices, kept aside while automatic and restored when he enters manual
+   * (→WEB-120); absent in manual mode, where `responsibilities` are those choices.
+   */
+  manualResponsibilities?: ResponsibilitySettings;
   mode: 'automatic' | 'manual';
   observations: { matchEve: boolean; windowOpen: boolean };
 }
@@ -1023,8 +1029,9 @@ export interface SeasonArchive extends Partial<LeagueDeduction> {
   /** The own country's cup and every continental knockout but the Super Cup. */
   brackets?: BracketArchive[];
   /**
-   * The season's Ballon d'Or podium, winner first (→PLAYER-27, HIST-13); absent before 1955/56,
-   * for a season not tracked whole and for closes before the award existed.
+   * The season's Ballon d'Or ranking, winner first, up to ten places of which the first three are
+   * the podium (→PLAYER-27, HIST-13); a season closed before the top ten keeps three. Absent before
+   * 1955/56, for a season not tracked whole and for closes before the award existed.
    */
   ballonDor?: BallonDorPlace[];
 }

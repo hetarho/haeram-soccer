@@ -3,6 +3,7 @@ import { act, createElement, Fragment } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { worldMarketFixture } from '../../../../../packages/engine/src/world-market.testkit';
+import type { PlayerProfileRead } from '../../../../../packages/contracts/src/types';
 import type { GameClient, ClientState } from '../../runtime/client';
 import type { Tallies, PlayerTally } from '../../runtime/playerTallies';
 import { gameStore, initialClientState } from '../../runtime/store';
@@ -13,7 +14,16 @@ import { displayMessage } from '../../presentation/text';
 
 let root: Root, container: HTMLDivElement, w: ReturnType<typeof worldMarketFixture>;
 let counts: Tallies['players'];
-const client = { playerProfile: vi.fn() } as unknown as GameClient;
+// The sheet reads anyone not ours now as he is today (→WEB-59): a sold player at his new club,
+// a retired one from his retirement; a current player of ours reads only his season-club lines.
+const client = {
+  playerProfile: vi.fn(async (id: string): Promise<PlayerProfileRead> => {
+    const player = w.players.find((p) => p.id === id)!;
+    const kind =
+      player.status === 'active' ? 'own' : player.status === 'sold' ? 'squad' : 'retired';
+    return { player, kind, club: kind === 'retired' ? undefined : 'foreign', lines: [] };
+  }),
+} as unknown as GameClient;
 const tally = (apps: number, sub = 0): PlayerTally => ({
   apps: [apps, apps],
   sub: [sub, sub],
@@ -114,7 +124,9 @@ it('agrees between the actual board and own sheet, including rival-only tally up
   expect(rows().map((r) => r.querySelector('td')?.textContent)).toEqual(['1', '2', '2']);
   expect(sheet().textContent).toContain(appsRank(2, true));
   expect(sheet().textContent).not.toContain(appsRank(1, true));
-  expect(client.playerProfile).not.toHaveBeenCalled();
+  // One read of his season-club lines; tally updates never read him again.
+  expect(client.playerProfile).toHaveBeenCalledTimes(1);
+  expect(client.playerProfile).toHaveBeenCalledWith('a-short', undefined);
 });
 it('retains sold and retired identities and their actual shared or skipped career places', async () => {
   await mount();

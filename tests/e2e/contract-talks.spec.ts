@@ -12,7 +12,7 @@ import {
 } from '../../packages/engine/src/index';
 import { saveFileOf } from '../fixtures/save-roundtrip';
 import { contractTalkCareer } from './responsibility-fixtures';
-import { eventCard, reviewInOffice } from './events';
+import { configureResponsibilities, eventCard, reviewInOffice } from './events';
 import { openClubhouse } from './competition-navigation';
 import { continueSlot, seedSlotFile } from './slots';
 import { savedWorld } from './club-identity-helpers';
@@ -129,6 +129,9 @@ test('the talk rule shows under 선수 as the club was taken over', async ({ pag
   await page.goto('/');
   // An existing 알뜰 생존 save retains 재계약 기조 짠물 and asks every person to spend the minimum.
   await importLegacyDirection(page, 'shoestring', 'talk-rule-journey');
+  // The owner holds contracts only in manual mode, which gives back a new game's own choices
+  // (→WEB-45/120).
+  await configureResponsibilities(page, { mode: 'manual' });
   await openPersonnel(page, 'players');
   // The owner holds contracts; the delegated criteria remain visible for a later handover.
   const talks = page.getByRole('region', { name: '계약 협상 위임' });

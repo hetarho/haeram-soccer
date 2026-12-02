@@ -31,6 +31,8 @@ export interface DisciplineRow {
   /** Known affiliation, omitted when the read only supplies a multi-club contribution set. */
   club?: string;
   clubs: string[];
+  /** No read names him (only his ban is known): his row cannot open a sheet. */
+  unnamed?: true;
   /** League yellows this season. */
   yellows: number;
   reds: number | undefined;
@@ -100,6 +102,7 @@ export function leagueDiscipline(
         name: sourceMessage('copy.EventCenter.5a281e7e95'),
         club: bans[0].club,
         clubs: [bans[0].club],
+        unnamed: true as const,
       });
     if (
       who &&

@@ -7,14 +7,21 @@ import type {
 } from '../../../../../../packages/contracts/src/types';
 import {
   RESPONSIBILITY_KEYS,
+  settingsInForce,
   settingsOf,
 } from '../../../../../../packages/engine/src/responsibilities';
 import { pendingWorkPreview } from '../../../../../../packages/engine/src/pending-work-preview';
-import type { GameClient } from '../../../runtime/client';
+import { careerEnded } from '../../../../../../packages/contracts/src/owner';
+import type { ClientState, GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
-import { gameStore } from '../../../runtime/store';
-import { modeSwitchBlocked } from './progressMode';
+import { gameActionsBlocked, gameStore } from '../../../runtime/store';
 import { applyResponsibilitySettings } from './intervention';
+
+/** Whether an office change or a mode switch must wait: busy, critical or an ended career. */
+export function modeSwitchBlocked(state: ClientState) {
+  const w = state.view?.world;
+  return !w || !!(gameActionsBlocked(state) || w.critical || careerEnded(w));
+}
 export interface OfficeChange {
   responsibilities?: Partial<ResponsibilitySettings>;
   observations?: Partial<GameSettings['observations']>;
@@ -48,10 +55,13 @@ export function officeSettings(w: World, change: OfficeChange): GameSettings {
     observations: { ...current.observations, ...change.observations },
   };
 }
+/** The waiting work `settings` would move to or from the staff, as a confirmation names it. */
+export function pendingMoves(w: World, settings: GameSettings) {
+  return pendingWorkPreview(w, settings).filter((item) => item.count > 0 || (item.held ?? 0) > 0);
+}
+/** The waiting work a change moves, read from the settings it would put in force (→WEB-82/120). */
 export function officePreview(w: World, change: OfficeChange) {
-  return pendingWorkPreview(w, officeSettings(w, change)).filter(
-    (item) => item.count > 0 || (item.held ?? 0) > 0,
-  );
+  return pendingMoves(w, settingsInForce(settingsOf(w), officeSettings(w, change)));
 }
 export function officeProposal(w: World, change: OfficeChange) {
   return {

@@ -12,7 +12,7 @@ import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
 import type { GameClient } from '../../../runtime/client';
 import { PlayerProfile } from '../../../entities/player';
-const { OtherPlayerSheet } = await import('../../../widgets/player-detail/ui/OtherPlayerSheet');
+const { PlayerSheet } = await import('../../../widgets/player-detail/ui/PlayerSheet');
 import { PlayerCompare } from './PlayerCompare';
 
 vi.mock('../../../shared/ui/Dialog', () => ({
@@ -54,10 +54,11 @@ describe('the four personality traits (→PLAYER-7/18)', () => {
           view === 'own'
             ? createElement(PlayerProfile, { w, player, own: true })
             : view === 'other'
-              ? createElement(OtherPlayerSheet, {
+              ? createElement(PlayerSheet, {
                   w,
                   id: player.id,
                   read: { status: 'ready', value: { player, kind: 'free', lines: [] } },
+                  scope: 'career',
                   client: {} as GameClient,
                   onClose: () => {},
                 })

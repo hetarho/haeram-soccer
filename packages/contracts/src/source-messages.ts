@@ -105,6 +105,8 @@ export const sourceMessages = {
   'player.record.table': '시즌·구단별 기록',
   'player.record.retirementNews': '{player}, 선수 생활 은퇴',
   'player.record.lastClub': '마지막 구단: {club}',
+  'player.sheet.header': '{position} · {age}세 · 에이전트 {agent}등급 · {club}',
+  'market.candidate.review': '{position} · {name} 상세 보기',
   // Match-lab tuning descriptions (T836).
   'lab.tunable.rule.probability':
     '{control}의 확률(0–1)입니다. 높이면 더 자주, 낮추면 덜 발생합니다.',
@@ -4043,10 +4045,10 @@ export const sourceMessages = {
   'copy.ProgressModeSwitch.d3b71f95ae':
     '재생 버튼을 누르면 선택한 배속으로 날짜가 흐릅니다. 결정이 필요하거나 설정한 알림이 도착하면 멈춰요.',
   'copy.ProgressModeSwitch.45b47fe011':
-    '수동 모드로 바꾸면 경기 전날 보고를 켭니다. 다른 보고와 업무 위임 설정은 그대로 유지됩니다.',
-  'copy.ProgressModeSwitch.a64978b95f': '보고와 업무 위임 설정은 그대로 유지됩니다.',
+    '수동 모드로 바꾸면 경기 전날 보고를 켜고, 업무 위임 설정을 자동 모드 전의 선택으로 되돌립니다. 다른 보고 설정은 그대로 유지됩니다.',
+  'copy.ProgressModeSwitch.a64978b95f': '보고 설정은 그대로 유지되고, 모든 업무를 위임합니다.',
   'copy.ProgressModeSwitch.b6a9cbcc96':
-    '변경 후에는 정지 상태로 기다립니다. 날짜는 넘어가지 않으며, 위임 설정은 그대로 유지됩니다.',
+    '변경 후에는 정지 상태로 기다립니다. 날짜는 넘어가지 않습니다.',
   'copy.ProgressModeSwitch.17b0b8c9bc': '{p0}다시 보지 않기',
   'copy.RecordsRoom.2cf51ea64d': '시즌 기록을 읽지 못했어요. 시즌을 다시 선택해보세요.',
   'copy.RecordsRoom.cb9f9c3bbe': '기록실 보기',
@@ -7152,6 +7154,7 @@ export const sourceMessages = {
   'office.strategy.title': '구단 전략판',
   'office.strategy.effects': '적용 중인 효과',
   'office.strategy.open': '전략판에서 {setting} 열기',
+  'office.link.group': '구단주 사무실로, {group} 설정',
   'office.strategy.debutInfluence': '전략판의 데뷔 시점',
   'office.strategy.feeInfluence':
     '전략판의 스카우팅 방식과 매각 기조가 작용합니다. 영입 기조 자체는 이적료를 할증하거나 할인하지 않습니다.',
@@ -7244,6 +7247,13 @@ export const sourceMessages = {
   'delegation.takeBack.body':
     '{post} {name}에게 맡긴 {area} 업무예요. 직접 바꾸면 위임이 풀리고, 앞으로 {area} 결정은 구단주가 직접 결재해요.',
   'delegation.takeBack.confirm': '위임 풀고 바꾸기',
+  'delegation.automatic.manualOnly':
+    '자동 모드에서는 모든 업무를 위임해요. 직접 결정하려면 수동 모드로 바꿔 주세요.',
+  'delegation.takeBack.automaticTitle': '자동 모드에서는 위임을 풀 수 없어요',
+  'delegation.takeBack.automaticBody':
+    '{post} {name}에게 맡긴 {area} 업무예요. 자동 모드에서는 모든 업무를 위임하므로 위임을 풀 수 없어요. 직접 바꾸려면 수동 모드로 바꾼 뒤 다시 시도해 주세요.',
+  'progressMode.delegated': '직접 결재하던 업무를 위임합니다: {areas}',
+  'progressMode.restored': '다시 직접 결재할 업무: {areas}',
   'delegation.choices.title': '담당자가 정하는 항목',
   'delegation.plan.heading': '담당자 판단',
   'delegation.fact.plan': '위임 요청',
@@ -7379,7 +7389,7 @@ export const sourceMessages = {
   'owner.money.next': '다음 정산 {date} · {days}일 뒤 · 이번 시즌 남은 정산 {left}번',
   'owner.flows.title': '내 돈이 오가는 곳',
   'owner.flows.lead':
-    '내 자산은 사업에서 불어나거나 줄고, 생활비로 나가고, 구단과 오가요. 아래에서 각각 움직일 수 있어요.',
+    '내 자산은 사업에서 불어나거나 줄고, 생활비로 나가고, 구단과 오가요. 사업 비중, 자금 투입과 배당은 구단주 사무실에서 정해요.',
   'owner.flows.business': '사업에 굴리는 돈',
   'owner.flows.businessBody':
     '자산의 {stake}%를 사업에 걸었어요. 정산마다 {chance} 확률로 {swing}을 벌고, 아니면 그만큼 잃어요.',
@@ -7390,7 +7400,6 @@ export const sourceMessages = {
   'owner.flows.club': '이번 시즌 구단에 넣은 돈',
   'owner.flows.clubBody':
     '시즌이 끝나면 구단 이익의 {share}%를 배당으로 받아요. 이번 시즌 받은 배당 {received}.',
-  'owner.flows.injectAction': '구단에 넣기',
   'owner.flows.dividendAction': '배당 바꾸기',
   'owner.history.title': '시즌별 내 자산',
   'owner.history.start': '시즌 시작',

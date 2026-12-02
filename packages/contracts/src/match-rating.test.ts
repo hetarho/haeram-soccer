@@ -136,6 +136,15 @@ it('preserves archived award evidence and rejects mixed scoring modes or impossi
   expect(seasonArchiveSchema.safeParse(season(rated, { ...award, id: 'visitor' })).success).toBe(
     false,
   );
+  // Ten distinct places since the top-ten ranking; a season archived with three stays valid.
+  const ranking = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({ ...award, id: `place-${i}` }));
+  expect(seasonArchiveSchema.safeParse(season(...ranking(10))).success).toBe(true);
+  expect(seasonArchiveSchema.safeParse(season(...ranking(3))).success).toBe(true);
+  expect(seasonArchiveSchema.safeParse(season(...ranking(11))).success).toBe(false);
+  expect(
+    seasonArchiveSchema.safeParse(season(...ranking(9), { ...award, id: 'place-0' })).success,
+  ).toBe(false);
   for (const invalid of [
     { ...rating, ratedMinutes: 3700 },
     { ...rating, points: 313 },

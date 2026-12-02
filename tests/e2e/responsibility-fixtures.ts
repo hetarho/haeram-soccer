@@ -22,11 +22,15 @@ import { recruitmentPreview } from '../../packages/engine/src/recruitment';
 import { scoutReach } from '../../packages/engine/src/scout-search';
 import { clubOf, overall } from '../../packages/engine/src/player-state';
 import { careerDate, careerOrdinal } from '../../packages/engine/src/person-careers';
-import type { World } from '../../packages/contracts/src/types';
+import type {
+  GameSettings,
+  ResponsibilitySettings,
+  World,
+} from '../../packages/contracts/src/types';
 import { ratio } from '../../packages/engine/src/primitives';
 import { detectMediations, resolveMediation } from '../../packages/engine/src/mediation';
 import { lineOf } from '../../packages/engine/src/player';
-import { staffAuthority } from '../../packages/engine/src/testing';
+import { manualSettings, staffAuthority } from '../../packages/engine/src/testing';
 import { worldMarketPage } from '../../packages/engine/src/world-market';
 import { saveFileOf } from '../fixtures/save-file';
 import { cachedWorld } from '../fixtures/worlds';
@@ -34,14 +38,35 @@ import { startFlow } from './start';
 
 const SELF = fileURLToPath(import.meta.url);
 
-/** A portable checkpoint built through actual bid and settlement commands, never DOM state edits. */
+/**
+ * Puts a Node-built career in manual mode through the settings command, as the owner would: the
+ * owner holds work only in manual mode, which gives him back his manual choices (a new game's
+ * →WEB-45 defaults), and `responsibilities` and `observations` then change as asked (→WEB-120).
+ */
+export function enterManual(
+  w: World,
+  responsibilities: Partial<ResponsibilitySettings> = {},
+  observations?: GameSettings['observations'],
+) {
+  operate(w, { type: 'settings', settings: { ...w.settings!, mode: 'manual' } });
+  operate(w, {
+    type: 'settings',
+    settings: {
+      ...w.settings!,
+      responsibilities: { ...w.settings!.responsibilities, ...responsibilities },
+      observations: observations ?? w.settings!.observations,
+    },
+  });
+}
+
+/**
+ * A portable checkpoint built through actual bid and settlement commands, never DOM state edits:
+ * manual, with the owner holding the bids' counters (→WEB-120).
+ */
 export function pendingAcquisitionCareer() {
   const w = careerWorld({ country: 'ENG', seed: 'responsibility-pending' });
   w.cash = w.income = '999999999999';
-  const settings = structuredClone(w.settings!);
-  settings.responsibilities.staff = 'direct';
-  settings.responsibilities.sales = 'delegated';
-  operate(w, { type: 'settings', settings });
+  enterManual(w, { staff: 'direct', sales: 'delegated' });
   const offers = transferOffers(w);
   for (let candidate = 0; candidate < offers.length; candidate++) {
     const offer = offers[candidate];
@@ -85,9 +110,9 @@ export async function importResponsibilityCareer(page: Page, world: World) {
 /** Recruitment answered directly, in manual mode, with no cash: the manager's MF request open. */
 export function mediationCareer() {
   const w = careerWorld({ country: 'ENG', seed: 'synthetic-mediation' });
-  w.settings!.responsibilities.recruitment = 'direct';
-  w.settings!.mode = 'manual';
-  w.settings!.observations.matchEve = true;
+  // A new game's manual choices, recruitment among them (→WEB-45); automatic mode holds no direct
+  // work (→WEB-120).
+  w.settings = manualSettings();
   w.cash = '0';
   askForSigning(w, 'MF');
   return w;
@@ -152,14 +177,15 @@ export function freeAgentMediationCareer() {
     () => {
       const w = careerWorld({ country: 'ENG', seed: 'synthetic-mediation' });
       w.cash = '999999999999';
-      w.settings!.responsibilities.recruitment = 'direct';
-      w.settings!.responsibilities.contracts = 'delegated';
-      w.settings!.responsibilities.sales = 'delegated';
-      w.settings!.observations = { matchEve: false, windowOpen: false };
+      // The owner holds recruitment, so the career is manual (→WEB-120): a new game's manual
+      // choices (→WEB-45) with contracts and sales delegated.
+      w.settings = manualSettings();
+      w.settings.responsibilities.contracts = 'delegated';
+      w.settings.responsibilities.sales = 'delegated';
+      w.settings.observations = { matchEve: false, windowOpen: false };
       simulateSeason(w);
       expect(w.year).toBe(1951);
       releasePromiseGoalkeepers(w);
-      w.settings!.mode = 'manual';
       w.settings!.observations.matchEve = true;
       w.cash = '0';
       // The commitment is created by the caller only after this preparation has finished.
@@ -341,21 +367,12 @@ export function contractTalkCareer() {
     () => {
       const w = careerWorld({ country: 'ENG', seed: 'contract-talks-journey' });
       // Isolate contract decisions; ordinary unhappiness and transfer-request reports do not stop
-      // time.
-      operate(w, {
-        type: 'settings',
-        settings: {
-          ...w.settings!,
-          mode: 'manual',
-          responsibilities: {
-            ...w.settings!.responsibilities,
-            contracts: 'direct',
-            sales: 'delegated',
-            recruitment: 'delegated',
-          },
-          observations: { matchEve: false, windowOpen: false },
-        },
-      });
+      // time. The owner answers talks only in manual mode (→WEB-120).
+      enterManual(
+        w,
+        { contracts: 'direct', sales: 'delegated', recruitment: 'delegated' },
+        { matchEve: false, windowOpen: false },
+      );
       const newYear = seasonDayOf(w.year, 1, 1);
       advanceDays(w, newYear - 1 - currentDay(w), undefined, false);
       // The journey finds his roster card by name, so it must be the only one with that name.

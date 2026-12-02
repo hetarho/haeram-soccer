@@ -75,9 +75,11 @@ export interface ManagerJourneyCareer {
 /** A validated prepared career; UI changes do not rebuild its two seasons. */
 export async function managerJourneyCareer(): Promise<ManagerJourneyCareer> {
   const stored = preparedWorld('manager-journey');
-  // Prepared on rules 4.0.0 and an earlier match-model revision: the build's writer rewrites the
-  // rules label (→SAVE-10, upgradeWorldRules) and moves it to the released model (→SAVE-23,
-  // Host.adoptModel), then adopts persisted squads and player links, in one revision at load.
+  // A fixture prepared on an earlier rules label or match-model revision: the build's writer
+  // rewrites the rules label (→SAVE-10, upgradeWorldRules) and moves it to the released model
+  // (→SAVE-23, Host.adoptModel), then adopts persisted squads and player links, in one revision at
+  // load; each step changes nothing on a fixture prepared by this build. It is prepared manual, so
+  // automatic mode's delegation at load (→WEB-120) leaves it as it is.
   // Expected views and complete canonical facts must start after that same writer boundary.
   const rules = upgradeWorldRules(stored, CURRENT_CATALOG);
   const modelChanged = activateMatchModel(rules, MATCH_MODEL_RELEASE);

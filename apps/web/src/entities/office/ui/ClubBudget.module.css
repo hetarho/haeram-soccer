@@ -36,8 +36,7 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-.budget > button,
-.boardAction {
+.budget > button {
   justify-self: start;
   min-height: 44px;
   max-width: 100%;

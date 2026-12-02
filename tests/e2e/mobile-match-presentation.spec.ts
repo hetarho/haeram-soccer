@@ -1,5 +1,9 @@
 import { watchNext } from './watch';
-import { advanceToNextMatch, stagedPlayback } from '../../packages/engine/src/testing';
+import {
+  advanceToNextMatch,
+  manualSettings,
+  stagedPlayback,
+} from '../../packages/engine/src/testing';
 import { expect, test, type Page } from '@playwright/test';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
 import { importResponsibilityCareer } from './responsibility-fixtures';
@@ -99,6 +103,9 @@ test('mobile result-only continuation preserves the exiting card position', asyn
     settings.responsibilities,
   ) as (keyof typeof settings.responsibilities)[])
     settings.responsibilities[key] = 'delegated';
+  // These are the owner's manual choices, not a new game's kept aside: the switch to automatic
+  // keeps them and the switch back restores them (→WEB-120).
+  delete settings.manualResponsibilities;
   await importResponsibilityCareer(page, world);
   await configureResponsibilities(page, { mode: 'automatic' });
   await expect(page.getByRole('button', { name: '자동 진행 시작', exact: true })).toBeVisible();
@@ -161,7 +168,10 @@ function goalWorld() {
   // The seeded record opens with a home goal at 4′ and holds five goals with full staged build-ups.
   // scripts/find-goal-seeds.ts verifies the same scene as goal-replay.spec.ts.
   const world = careerWorld({ country: 'ENG', seed: 'goal-feedback-8' });
-  world.settings!.responsibilities.sales = 'delegated';
+  // The scene was found with a new game's own choices held by the owner (→WEB-45), which he holds
+  // only in manual mode (→WEB-120): with every responsibility delegated the match plays otherwise.
+  world.settings = manualSettings();
+  world.settings.responsibilities.sales = 'delegated';
   return world;
 }
 

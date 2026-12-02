@@ -1,6 +1,7 @@
 /** Explicit regeneration only: browser assertions load snapshots instead of running these builders. */
 import type { World } from '../../packages/contracts/src/types';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
+import { manualSettings, staffAuthority } from '../../packages/engine/src/testing';
 import {
   advanceRound,
   managerCandidates,
@@ -36,6 +37,9 @@ export function buildManagerJourneyWorld(): World {
     'manager-journey-6',
   ]) {
     const w = careerWorld({ country: 'ENG', seed });
+    // The owner appoints the managers this story follows, so he holds a new game's own work, which
+    // he does only in manual mode (→WEB-45/120).
+    w.settings = manualSettings();
     w.cash = '999999999999';
     for (const player of w.players)
       for (const key of Object.keys(player.attrs) as (keyof typeof player.attrs)[])
@@ -71,10 +75,9 @@ export function buildManagerJourneyWorld(): World {
 export function buildManagerActivationWorld(): World {
   const w = careerWorld({ country: 'ENG', seed: 'manager-activation' });
   w.cash = '999999999999';
-  // Every business decision delegated, so the seeded seasons leave no owner answer pending.
-  const responsibilities = w.settings!.responsibilities;
-  for (const key of Object.keys(responsibilities) as (keyof typeof responsibilities)[])
-    responsibilities[key] = 'delegated';
+  // Every business decision delegated, so the seeded seasons leave no owner answer pending; the
+  // owner's manual choices too (→WEB-120).
+  w.settings = { ...staffAuthority(4), observations: w.settings!.observations };
   for (let round = 0; round < 20; round++) advanceRound(w, undefined, false);
   hire(w, freeManager(w)?.id);
   simulateSeason(w);

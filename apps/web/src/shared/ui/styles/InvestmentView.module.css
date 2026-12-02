@@ -7,6 +7,18 @@
   min-width: 0;
   margin: 0 auto;
 }
+/* An area page's title, with its one way to the board group that sets what it reads (→WEB-14). */
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.title > div {
+  flex: 1 1 260px;
+  min-width: 0;
+}
 .title h2 {
   margin: 0;
   font-size: 20px;

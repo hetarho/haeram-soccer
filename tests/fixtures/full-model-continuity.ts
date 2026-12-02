@@ -1,5 +1,9 @@
 import type { MatchPlayback, World } from '../../packages/contracts/src/types';
-import { advanceToNextMatch, stagedPlayback } from '../../packages/engine/src/testing';
+import {
+  advanceToNextMatch,
+  stagedPlayback,
+  staffAuthority,
+} from '../../packages/engine/src/testing';
 import { motionStateLabel } from '../../apps/web/src/features/match-viewer/lib/motionState';
 import { metresApart, stagedCorners } from './corner-scene';
 import { advanceRound, fullStatsRead } from '../../packages/engine/src/index';
@@ -99,11 +103,8 @@ export interface ContinuityCareer {
 
 function career(seed: string): World {
   const w = careerWorld({ country: 'ENG', seed });
-  const settings = w.settings!;
-  for (const key of Object.keys(
-    settings.responsibilities,
-  ) as (keyof typeof settings.responsibilities)[])
-    settings.responsibilities[key] = 'delegated';
+  // Every business decision delegated, the owner's manual choices too (→WEB-120).
+  w.settings = { ...staffAuthority(4), observations: w.settings!.observations };
   for (let n = 0; n < ROUNDS_BEFORE; n++) advanceRound(w, undefined, false);
   return withoutMatchModel(w);
 }

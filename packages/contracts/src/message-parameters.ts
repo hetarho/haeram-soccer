@@ -285,4 +285,5 @@ export const verbatimParameters: Readonly<Record<string, readonly string[]>> = {
   'market.answer.player.title': ['name'],
   'market.answer.free.title': ['name'],
   'market.recruit.refused': ['name'],
+  'delegation.takeBack.automaticBody': ['name'],
 };

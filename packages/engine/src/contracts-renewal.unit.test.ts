@@ -10,7 +10,7 @@ import {
   talkFor,
   talkTerms,
 } from './contracts';
-import { defaultSettings } from './responsibilities';
+import { manualSettings } from './testing';
 import { worldMarketFixture } from './world-market.testkit';
 import { transferWindowDays } from './transfer-window';
 import * as primitives from './primitives';
@@ -22,7 +22,7 @@ function fixture() {
   const p = w.players[0]!;
   for (const q of w.players) q.until = w.year + 5;
   p.until = w.year + 1;
-  w.settings = defaultSettings();
+  w.settings = manualSettings();
   w.cash = w.income = '999999999999999';
   contractTalks(w);
   expect(p.talk).toBeDefined();

@@ -11,6 +11,7 @@ import type {
   MatchPlayback,
   OwnerState,
   Player,
+  ResponsibilitySettings,
   TransferBid,
   WageStep,
   World,
@@ -29,7 +30,7 @@ import { startFacilityWork } from './facilities';
 import { debit } from './transactions';
 import { initializeCoaching } from './coaching-entry';
 import { playingCoachQuote, submitPlayingCoachProposal } from './playing-coach';
-import { defaultSettings, RESPONSIBILITY_KEYS } from './responsibilities';
+import { manualDefaults, RESPONSIBILITY_KEYS } from './responsibilities';
 import { coachDelegated } from './hiring';
 import { fillDelegatedPost, STAFF_ROLES } from './staff';
 import { footballQuote } from './quotes';
@@ -172,19 +173,42 @@ export function wouldJoin(w: World, id: string, sign: (copy: World) => unknown) 
  * Four shapes of authority tests hand to the staff, from the owner deciding everything to the
  * staff deciding everything: 1 none; 2 the academy and contract talks; 3 all but recruitment and
  * sales; 4 all. Match-eve stops stay on through 2 and window stops through 3. A career sets each
- * responsibility on its own in 결재 설정 (→WEB-45); tests name one of these four.
+ * responsibility on its own in 결재 설정 (→WEB-45); tests name one of these four. The owner holds
+ * work only in manual mode (→WEB-120), so 1–3 are manual and 4 automatic, its manual choices all
+ * delegated too.
  */
 export function staffAuthority(step: 1 | 2 | 3 | 4): GameSettings {
-  const settings = defaultSettings();
-  for (const key of RESPONSIBILITY_KEYS)
-    settings.responsibilities[key] =
+  const responsibilities = Object.fromEntries(
+    RESPONSIBILITY_KEYS.map((key) => [
+      key,
       step === 4 ||
       (step === 3 && key !== 'recruitment' && key !== 'sales') ||
       (step === 2 && (key === 'academy' || key === 'contracts'))
         ? 'delegated'
-        : 'direct';
-  settings.observations = { matchEve: step <= 2, windowOpen: step <= 3 };
-  return settings;
+        : 'direct',
+    ]),
+  ) as ResponsibilitySettings;
+  const observations = { matchEve: step <= 2, windowOpen: step <= 3 };
+  return step === 4
+    ? {
+        responsibilities,
+        manualResponsibilities: { ...responsibilities },
+        mode: 'automatic',
+        observations,
+      }
+    : { responsibilities, mode: 'manual', observations };
+}
+
+/**
+ * A new game's settings once its owner goes manual: →WEB-45's default responsibilities, the
+ * manager, contracts, recruitment and sales his own (→WEB-120), match eve on and window opening off.
+ */
+export function manualSettings(): GameSettings {
+  return {
+    responsibilities: manualDefaults(),
+    mode: 'manual',
+    observations: { matchEve: true, windowOpen: false },
+  };
 }
 
 /**

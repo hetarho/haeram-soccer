@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'zustand/vanilla';
 import type { World } from '../../../../../packages/contracts/src/types';
 import { defaultSettings } from '../../../../../packages/engine/src/responsibilities';
+import { manualSettings } from '../../../../../packages/engine/src/testing';
 import type { ClientState, GameClient } from '../../runtime/client';
 import type { ProgressionController } from '../../runtime/progression';
 import type { View } from '../../runtime/protocol';
@@ -94,8 +95,30 @@ describe('owner office page', () => {
     const stopped = render();
     expect(stopped).toMatch(/aria-pressed="true"(?![^>]*disabled)/);
   });
-  it('renders applied authority pairs with no enclosing dialog or global apply footer', () => {
+  it('in automatic mode reads every business choice 자동, 직접 and 전체 직접 unavailable naming manual mode', () => {
     const markup = render();
+    const reason = '자동 모드에서는 모든 업무를 위임해요. 직접 결정하려면 수동 모드로 바꿔 주세요.';
+    expect(markup).toContain(`data-testid="automatic-delegation">${reason}</p>`);
+    const direct = [...markup.matchAll(/<button([^>]*)>직접<\/button>/g)].map(([, a]) => a);
+    expect(direct).toHaveLength(7);
+    for (const attributes of direct) {
+      expect(attributes).toContain('aria-pressed="false"');
+      expect(attributes).toContain(`disabled="" title="${reason}" aria-describedby=`);
+    }
+    expect(markup.match(/aria-pressed="true"(?![^>]*disabled)[^>]*>자동<\/button>/g)).toHaveLength(
+      7,
+    );
+    expect(markup).toMatch(new RegExp(`disabled="" title="${reason}"[^>]*>전체 직접</button>`));
+    expect(markup).toMatch(/aria-pressed="false"(?![^>]*disabled)[^>]*>전체 자동/);
+    // Observations keep their own choices in either mode (→WEB-120).
+    expect(markup).toMatch(/aria-pressed="true"(?![^>]*disabled)[^>]*>보고받기/);
+    expect(markup).toMatch(/aria-pressed="false"(?![^>]*disabled)[^>]*>보고받기/);
+  });
+  it('renders applied authority pairs with no enclosing dialog or global apply footer', () => {
+    gameStore.getState().view!.world.settings = manualSettings();
+    const markup = render();
+    expect(markup).not.toContain('data-testid="automatic-delegation"');
+    expect(markup).not.toContain('title="자동 모드');
     expect(markup).toContain('data-testid="owner-office"');
     expect(markup).toContain('data-facility-art="manager"');
     expect(markup).toContain('aria-label="선수 영입"');
@@ -118,6 +141,7 @@ describe('owner office page', () => {
   });
   it('keeps the owner and both staff profile links on a direct recruitment row', () => {
     const w = gameStore.getState().view!.world;
+    w.settings = manualSettings();
     w.settings = officeSettings(w, officeBulkChange(w, 'direct')!);
     const recruitment = renderToStaticMarkup(
       createElement(OwnerOffice, { client: {} as GameClient, controller, scope: ['recruitment'] }),
@@ -160,6 +184,7 @@ describe('owner office page', () => {
     'marks the bulk choice only when all rows are %s',
     (value) => {
       const w = gameStore.getState().view!.world;
+      w.settings = manualSettings();
       w.settings = officeSettings(w, officeBulkChange(w, value)!);
       const markup = render();
       expect(markup).toMatch(
@@ -222,6 +247,27 @@ describe('owner office page', () => {
     expect(select).toHaveBeenCalledExactlyOnceWith(false);
   });
 
+  it('locks only 직접 on a row with a reason, leaving 자동 and its proposal as they are', () => {
+    const select = vi.fn();
+    const row = captureRender(() =>
+      OfficeRow({
+        label: '선수 계약',
+        delegated: true,
+        blocked: false,
+        onSelect: select,
+        directLock: { reason: '수동 모드로 바꿔 주세요.', id: 'lock' },
+      }),
+    );
+    const [direct, delegated] = row.props.children[1].props.children;
+    expect(direct.props).toMatchObject({
+      disabled: true,
+      title: '수동 모드로 바꿔 주세요.',
+      'aria-describedby': 'lock',
+    });
+    expect(delegated.props).toMatchObject({ disabled: false, 'aria-pressed': true });
+    expect(delegated.props.title).toBeUndefined();
+  });
+
   it('fills only applied office choices, leaving a mixed bulk choice unselected', () => {
     for (const delegated of [false, true]) {
       const row = captureRender(() =>
@@ -238,6 +284,7 @@ describe('owner office page', () => {
       expect(buttons[Number(delegated)].props['aria-pressed']).toBe(true);
     }
     const w = gameStore.getState().view!.world;
+    w.settings = manualSettings();
     w.settings = officeSettings(w, officeBulkChange(w, 'direct')!);
     expect(render()).toMatch(/data-ui="secondary" aria-pressed="true"[^>]*>전체 직접/);
     w.settings!.responsibilities.recruitment = 'delegated';

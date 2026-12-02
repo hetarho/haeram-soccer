@@ -191,16 +191,16 @@ export function linkOwnMatchPlayers(
 }
 
 /**
- * A closed season's archive names its Ballon d'Or podium (→PLAYER-27) and the leading scorers of
- * our league (→HIST-13, whose list keeps names only, so their identities come from the live table):
- * each is linked and marked (→HIST-25).
+ * A closed season's archive names every place of its Ballon d'Or ranking, the podium and the places
+ * below it (→PLAYER-27), and the leading scorers of our league (→HIST-13, whose list keeps names
+ * only, so their identities come from the live table): each is linked and marked (→HIST-25).
  */
 export function linkClosedSeason(
   w: World,
-  podium: readonly { id: string }[] = [],
+  ranking: readonly { id: string }[] = [],
   scorers: readonly string[] = [],
 ) {
-  for (const place of podium) linkPlayer(w, place.id);
+  for (const place of ranking) linkPlayer(w, place.id);
   for (const id of scorers) linkPlayer(w, id);
 }
 

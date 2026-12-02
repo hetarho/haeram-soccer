@@ -1,5 +1,9 @@
 import { closeMatchDetails, openMatchDetails, presentedMinute, watchNext } from './watch';
-import { advanceToNextMatch, stagedPlayback } from '../../packages/engine/src/testing';
+import {
+  advanceToNextMatch,
+  manualSettings,
+  stagedPlayback,
+} from '../../packages/engine/src/testing';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
 import { importResponsibilityCareer } from './responsibility-fixtures';
@@ -26,7 +30,10 @@ function goalWorld() {
   // The seeded record opens with a home goal at 4′, then goals at 41′, 68′, 85′ and 88′.
   // scripts/find-goal-seeds.ts verifies full footage and build-ups, and room before the second goal.
   const world = careerWorld({ country: 'ENG', seed: 'goal-feedback-8' });
-  world.settings!.responsibilities.sales = 'delegated';
+  // The scene was found with a new game's own choices held by the owner (→WEB-45), which he holds
+  // only in manual mode (→WEB-120): with every responsibility delegated the match plays otherwise.
+  world.settings = manualSettings();
+  world.settings.responsibilities.sales = 'delegated';
   return world;
 }
 

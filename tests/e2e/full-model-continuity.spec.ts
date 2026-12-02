@@ -67,6 +67,13 @@ for (const viewport of VIEWPORTS)
     await page.setViewportSize(viewport);
     const { world, activated, imported, buildActivates, coverage, from, untracked, next } =
       continuityCareer();
+    // The reference lives every responsibility delegated. The page watches in manual mode, whose
+    // entry would give the owner back a new game's own choices (→WEB-120), so the career is saved
+    // manual with them still delegated, as the owner would have left it.
+    for (const career of new Set([imported, activated])) {
+      career.settings!.mode = 'manual';
+      delete career.settings!.manualResponsibilities;
+    }
     expect(world.matchModel).toBeUndefined();
     expect(imported.matchModel === undefined).toBe(buildActivates);
     await importResponsibilityCareer(page, imported);

@@ -13,6 +13,7 @@ import {
   type MatchModelRelease,
 } from '../../packages/engine/src/index';
 import { careerWorld, type CareerInput } from '../../packages/engine/src/career.testkit';
+import { staffAuthority } from '../../packages/engine/src/testing';
 import { withoutMatchModel } from './earlier-saves';
 import { nodeSqliteDriver } from './node-sqlite';
 import { saveFileOf } from './save-file';
@@ -61,9 +62,8 @@ export function editedDesign(role: KitRole): ClubIdentity {
 /** A new career with every business decision delegated, so seeded play meets no owner stop. */
 export function delegatedCareer(seed: string) {
   const w = careerWorld({ country: 'ENG', seed });
-  const responsibilities = w.settings!.responsibilities;
-  for (const key of Object.keys(responsibilities) as (keyof typeof responsibilities)[])
-    responsibilities[key] = 'delegated';
+  // Automatic, as a new game starts, with the owner's manual choices delegated as well (→WEB-120).
+  w.settings = { ...staffAuthority(4), observations: w.settings!.observations };
   return w;
 }
 

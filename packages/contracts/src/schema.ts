@@ -82,16 +82,18 @@ const position = z.enum(POSITIONS);
 const line = z.enum(['GK', 'DF', 'MF', 'FW']);
 const grade = z.literal([1, 2, 3, 4, 5]);
 const authority = z.enum(['direct', 'delegated']);
+const responsibilities = z.strictObject({
+  manager: authority,
+  staff: authority,
+  contracts: authority,
+  recruitment: authority,
+  sales: authority,
+  academy: authority,
+  sponsors: authority,
+});
 export const gameSettingsSchema = z.strictObject({
-  responsibilities: z.strictObject({
-    manager: authority,
-    staff: authority,
-    contracts: authority,
-    recruitment: authority,
-    sales: authority,
-    academy: authority,
-    sponsors: authority,
-  }),
+  responsibilities,
+  manualResponsibilities: responsibilities.optional(),
   mode: z.enum(['automatic', 'manual']),
   observations: z.strictObject({ matchEve: z.boolean(), windowOpen: z.boolean() }),
 });
@@ -698,7 +700,8 @@ export const seasonArchiveSchema = z.object({
     )
     .optional(),
   brackets: z.array(bracket).max(8).optional(),
-  // The podium, winner first (→PLAYER-27): three distinct players at most.
+  // The ranking, winner first and the first three the podium (→PLAYER-27): ten distinct players at
+  // most; a season closed before the top ten keeps its three.
   ballonDor: z
     .array(
       z
@@ -730,7 +733,7 @@ export const seasonArchiveSchema = z.object({
         ),
     )
     .min(1)
-    .max(3)
+    .max(10)
     .refine((places) => new Set(places.map((place) => place.id)).size === places.length)
     .refine((places) => places.every((place) => !!place.rating === !!places[0]?.rating))
     .optional(),

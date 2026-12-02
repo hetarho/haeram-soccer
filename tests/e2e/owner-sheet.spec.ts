@@ -56,38 +56,49 @@ for (const viewport of [{ width: 360, height: 740 }]) {
     // 구단 예산 opens first, season by season; 내 자산 holds the owner's own money (→WEB-114).
     await expect(sheet.getByTestId('club-budget')).toBeVisible();
     await sheet.getByRole('tab', { name: '내 자산', exact: true }).click();
-    for (const section of ['내 돈이 오가는 곳', '시즌별 내 자산', '사업 투자', '자금 투입', '배당'])
+    for (const section of [
+      '내 돈이 오가는 곳',
+      '시즌별 내 자산',
+      '내 돈 움직이기',
+      '사업 투자',
+      '자금 투입',
+      '배당',
+    ])
       await expect(sheet).toContainText(section);
-    await expect(sheet.getByRole('slider')).toHaveCount(1);
-    const injection = sheet.getByRole('slider', { name: '자금 투입 금액' });
-    await injection.fill('7');
+    // 내 자산 only reads (→WEB-114): no slider or command, one way to the board's owner group.
+    await expect(sheet.getByRole('slider')).toHaveCount(0);
     await settle(page);
     const sheetBox = (await sheet.boundingBox())!;
     expect(sheetBox.x).toBeGreaterThanOrEqual(0);
     expect(sheetBox.x + sheetBox.width).toBeLessThanOrEqual(viewport.width);
-    // Recurring policy opens on its exact board control; reading or drafting spends nothing.
-    const stakeLink = sheet.locator('[data-owner-strategy="stake"]');
-    await stakeLink.click();
+    const office = sheet.getByRole('button', {
+      name: '구단주 사무실로, 내 자산 설정',
+      exact: true,
+    });
+    await expect(office).toHaveCount(1);
+    await office.click();
     await expect(sheet).toHaveCount(0);
+    // The board's owner group puts money in beside the stake and the dividend (→WEB-116);
+    // drafting spends nothing.
+    await expect(page.locator('#strategy-editor-owner')).toBeFocused();
     const strategy = page.getByTestId('owner-strategy');
+    await expect(strategy.getByRole('slider')).toHaveCount(3);
+    const inject = strategy.locator('[data-control="inject"]');
+    await inject.getByRole('slider', { name: '자금 투입 금액', exact: true }).fill('7');
+    await expect(inject.getByRole('button', { name: /\d\S* 넣기$/ })).toBeEnabled();
     const stake = strategy.locator('[data-control="stake"]');
-    await expect(stake).toBeFocused();
-    await expect(strategy.getByRole('slider')).toHaveCount(2);
     await stake.getByRole('slider', { name: /사업에 걸기/ }).fill('40');
     await expect(stake).toContainText('자금의 40%를 사업에 걸기');
     await expect(stake).toContainText('성공 60%');
     await expect(stake).toContainText('정산마다 투자금의 5%를 벌거나 잃어요');
     await page.goBack();
-    await expect(stakeLink).toBeFocused();
-    await expect(injection).toHaveValue('7');
-    const dividendLink = sheet.locator('[data-owner-strategy="dividend"]');
-    await dividendLink.click();
-    await expect(sheet).toHaveCount(0);
+    await expect(sheet).toBeVisible();
+    await expect(office).toBeFocused();
+    await office.click();
     const dividend = strategy.locator('[data-control="dividend"]');
-    await expect(dividend).toBeFocused();
+    await expect(dividend).toBeVisible();
     await page.reload();
-    await expect(dividend).toBeFocused();
-    await expect(dividend.getByRole('slider', { name: '배당 비율', exact: true })).toBeInViewport();
+    await expect(dividend.getByRole('slider', { name: '배당 비율', exact: true })).toBeVisible();
     expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   });
 }

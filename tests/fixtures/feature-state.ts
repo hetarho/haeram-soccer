@@ -13,7 +13,7 @@ import { movePerson } from '../../packages/engine/src/npc-continuity';
 import { initializeCoaching } from '../../packages/engine/src/coaching-entry';
 import { qualifyManagers } from '../../packages/engine/src/manager-entry';
 import { answerPlayingCoach } from '../../packages/engine/src/playing-coach';
-import { stagePlayingCoach } from '../../packages/engine/src/testing';
+import { manualSettings, stagePlayingCoach } from '../../packages/engine/src/testing';
 import { transferWindowDays } from '../../packages/engine/src/transfers';
 /** Small, explicitly synthetic canonical facts exercise every optional feature field. */
 export function featureState() {
@@ -35,11 +35,12 @@ export function featureState() {
     Object.entries(w.people!).filter(([, p]) => p.formerOwn || p.id === npc.id),
   );
   w.cash = w.income = '999999999999';
-  w.settings!.responsibilities.contracts = 'direct';
-  w.settings!.responsibilities.staff = 'direct';
-  w.settings!.responsibilities.recruitment = 'direct';
-  w.settings!.mode = 'manual';
-  w.settings!.observations = { matchEve: true, windowOpen: false };
+  // The owner holds work only in manual mode, with a new game's manual choices (→WEB-45/120).
+  w.settings = manualSettings();
+  w.settings.responsibilities.contracts = 'direct';
+  w.settings.responsibilities.staff = 'direct';
+  w.settings.responsibilities.recruitment = 'direct';
+  w.settings.observations = { matchEve: true, windowOpen: false };
   w.direction = { recruitmentSupport: 'manager' };
   const playing = w.players.find((p) => p.position === 'CM')!,
     person = w.people![playing.id];

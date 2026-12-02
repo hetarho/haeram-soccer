@@ -15,7 +15,7 @@ import { retirePerson } from '../../packages/engine/src/careers';
 import { detectMediations, resolveMediation } from '../../packages/engine/src/mediation';
 import { lineOf } from '../../packages/engine/src/player';
 import { RESPONSIBILITY_KEYS } from '../../packages/engine/src/responsibilities';
-import { stagePlayingCoach } from '../../packages/engine/src/testing';
+import { manualSettings, stagePlayingCoach } from '../../packages/engine/src/testing';
 /** Marked synthetic announced candidates/funding; all subsequent contracts, employment time,
  * qualification and fixed promises use real transitions. The complete NPC registry is retained.
  * `release` takes the club over (default the switch as it stands). */
@@ -40,7 +40,9 @@ export function retainedWorkload(release: MatchModelRelease = MATCH_MODEL_RELEAS
     });
     player.retiring = w.year;
   }
-  w.settings!.responsibilities.contracts = w.settings!.responsibilities.staff = 'direct';
+  // The owner holds work only in manual mode, with a new game's manual choices (→WEB-45/120).
+  w.settings = manualSettings();
+  w.settings.responsibilities.contracts = w.settings.responsibilities.staff = 'direct';
   stagePlayingCoach(w, playing.id, 2, 5);
   operate(w, { type: 'answer-playing-coach', player: playing.id, accept: true });
   const person = w.people![former.id];

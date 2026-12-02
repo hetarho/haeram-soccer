@@ -1,7 +1,7 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 /**
- * The season close's Ballon d'Or (→PLAYER-27): the podium from the season's complete settled
- * aggregates (→HIST-17), and the bonus a won award pays under its contract clause (→CLUB-29).
+ * The season close's Ballon d'Or (→PLAYER-27): the top-ten ranking from the season's complete
+ * settled aggregates (→HIST-17), and the bonus a won award pays under its contract clause (→CLUB-29).
  */
 import type {
   BallonDorHonour,
@@ -169,8 +169,9 @@ function clubShares(
 }
 
 /**
- * The season's podium, winner first (→PLAYER-27), or nothing before 1955/56 or for a season whose
- * aggregates were not tracked from its first day. Read before the close moves any club or player.
+ * The season's ranking of up to `places` (ten), winner first and the first `podium` (three) the
+ * podium (→PLAYER-27), or nothing before 1955/56 or for a season whose aggregates were not tracked
+ * from its first day. Read before the close moves any club or player.
  */
 export function ballonDorPodium(
   w: World,
@@ -251,11 +252,11 @@ export function ballonDorPodium(
 
 /**
  * A won award pays our player's Ballon d'Or bonus once (→CLUB-29): his clause's percent of the
- * yearly wage he is paid at the close, owed even when cash is short. Places 2 and 3, loans and
+ * yearly wage he is paid at the close, owed even when cash is short. Every other place, loans and
  * contracts without the clause pay nothing.
  */
-export function payBallonDorBonus(w: World, podium: readonly BallonDorPlace[] | undefined) {
-  const winner = podium?.[0];
+export function payBallonDorBonus(w: World, ranking: readonly BallonDorPlace[] | undefined) {
+  const winner = ranking?.[0];
   const p =
     winner && w.players.find((x) => x.id === winner.id && x.status === 'active' && !x.loanUntil);
   const percent = p?.clauses?.ballonDor;

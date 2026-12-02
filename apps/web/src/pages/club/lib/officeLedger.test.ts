@@ -88,11 +88,17 @@ describe('the office ledger read (→WEB-116)', () => {
       area: 'community',
       control: 'policy:globalMarketing',
     });
-    expect(effectDestination({ kind: 'facility', part: 'training' })).toEqual({
-      kind: 'investment',
-      area: 'firstTeam',
-      control: 'investment-facility-training',
-    });
+    // A facility's works are set on the board group that builds it, never its read-only page.
+    for (const [part, area] of [
+      ['training', 'firstTeam'],
+      ['academy', 'youth'],
+      ['stadium', 'stadium'],
+    ] as const)
+      expect(effectDestination({ kind: 'facility', part })).toEqual({
+        kind: 'strategy',
+        area,
+        control: `facility:${part}`,
+      });
     expect(effectDestination({ kind: 'staff', role: 'assistant' })).toEqual({
       kind: 'investment',
       area: 'coaches',

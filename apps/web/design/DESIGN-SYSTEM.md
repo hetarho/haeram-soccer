@@ -206,7 +206,9 @@ the work's share → already committed → left to spend, two by two on a phone 
 then the settings he sets). Each area page opens with one `DelegationNote` per work it holds —
 the person, temperament and request, or the owner — and a control its person sets stays visible
 but read only: its options disabled at the value in force and, in place of the apply footer, the
-compact `badge` 위임 중 beside who sets it.
+compact `badge` 위임 중 beside who sets it. In automatic mode every work is delegated (WEB-120):
+each 직접 and 전체 직접 is disabled with a `title` and `aria-describedby` pointing at one muted
+note that names manual mode, while 자동 and the report choices stay live.
 
 A stepped slider names each stop exactly under it: the thumb travels between half its width
 from either end, so the names read the shared `--range-thumb-size` the resource skin draws the
@@ -300,6 +302,11 @@ The current-club overview (우리 팀 오버뷰, →WEB-44) opens from the menu'
 redirect-button grid, and the home briefing has no copy. The HUD money
 dialog (자금 관리) reads, under two tabs, 구단 예산 — the club's money season by season with the
 league pages' ‹ season › stepper, never an editing control — and, for an owner, 내 자산.
+A page that only reads standing settings — an investment area, 내 자산 — carries one
+`secondary` `OfficeLink` (구단주 사무실로 with the chevron, named with its group) to the
+strategy board group that sets them; area pages hold it in their title row, 내 자산 after its
+applied stake, dividend and injection room. Facility works, 자금 투입 and every other setting
+are edited only on the board (→WEB-14/114/116).
 
 The clubhouse's home briefing keeps the season card, NEXT MATCH, the illustrated office entrance
 and, under it, the office's investment areas

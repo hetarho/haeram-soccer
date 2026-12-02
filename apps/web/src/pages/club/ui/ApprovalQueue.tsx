@@ -1,7 +1,7 @@
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ResponsibilityKey, World } from '../../../../../../packages/contracts/src/types';
 import type { StopReason } from '../../../../../../packages/engine/src/stopping';
 import {
@@ -130,16 +130,21 @@ const TITLE_LABELS: Record<Exclude<ApprovalTitle, ResponsibilityKey>, string> = 
   finance: sourceMessage('club.operations.investment'),
   other: sourceMessage('copy.ApprovalQueue.8cb77e12b4'),
 };
-/** One title's 직접/위임: a pressed pair that proposes the other choice. */
+/**
+ * One title's 직접/위임: a pressed pair that proposes the other choice. In automatic mode 직접
+ * is unavailable, its reason naming manual mode (→WEB-120).
+ */
 function DelegationSwitch({
   title,
   delegated,
   disabled,
+  directLock,
   onPropose,
 }: {
   title: ResponsibilityKey;
   delegated: boolean;
   disabled: boolean;
+  directLock?: { reason: string; id: string };
   onPropose: (change: OfficeChange) => void;
 }) {
   useTextLocale();
@@ -159,7 +164,9 @@ function DelegationSwitch({
             type="button"
             data-ui={delegated === value ? 'secondary' : undefined}
             aria-pressed={delegated === value}
-            disabled={disabled}
+            disabled={disabled || (!value && !!directLock)}
+            title={!value && directLock ? localizeValue(directLock.reason) : undefined}
+            aria-describedby={!value && directLock ? directLock.id : undefined}
             onClick={() => {
               if (delegated !== value)
                 onPropose({ responsibilities: { [title]: value ? 'delegated' : 'direct' } });
@@ -307,6 +314,11 @@ export function ApprovalQueue({
     if (!blocked) setProposal(officeProposal(w, change));
   };
   const settings = settingsOf(w).responsibilities;
+  const lockId = useId();
+  const directLock =
+    settingsOf(w).mode === 'automatic'
+      ? { reason: sourceMessage('delegation.automatic.manualOnly'), id: lockId }
+      : undefined;
   const delegatedCount = RESPONSIBILITY_KEYS.filter((key) => settings[key] === 'delegated').length;
   const bulk = (value: 'direct' | 'delegated') => {
     const changed = RESPONSIBILITY_KEYS.filter((key) => settings[key] !== value);
@@ -401,7 +413,15 @@ export function ApprovalQueue({
                       type="button"
                       data-ui={all ? 'secondary' : undefined}
                       aria-pressed={all}
-                      disabled={blocked}
+                      disabled={blocked || (value === 'direct' && !!directLock)}
+                      title={
+                        value === 'direct' && directLock
+                          ? localizeValue(directLock.reason)
+                          : undefined
+                      }
+                      aria-describedby={
+                        value === 'direct' && directLock ? directLock.id : undefined
+                      }
                       onClick={() => bulk(value)}
                     >
                       {localizeValue(
@@ -417,6 +437,13 @@ export function ApprovalQueue({
           ),
         )}
       </div>
+      {localizeValue(
+        !requestsOnly && directLock && (
+          <p id={directLock.id} className={s.modeNote} data-testid="automatic-delegation">
+            {richMessage('delegation.automatic.manualOnly')}
+          </p>
+        ),
+      )}
       <ol className={s.titles} aria-label={displayMessage('copy.ApprovalQueue.86301db843')}>
         {localizeValue(
           groups.map(({ title, items }) => {
@@ -450,6 +477,7 @@ export function ApprovalQueue({
                         title={localizeValue(responsibility)}
                         delegated={!!delegated}
                         disabled={blocked}
+                        directLock={directLock}
                         onPropose={propose}
                       />
                     ),

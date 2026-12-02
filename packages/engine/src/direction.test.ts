@@ -1,6 +1,6 @@
 import { BUILD_PRESETS } from './build';
 import { directionOf } from './direction';
-import { handTo, holdRows, staffAuthority } from './testing';
+import { handTo, holdRows, manualSettings, staffAuthority } from './testing';
 import { compareIds } from './primitives';
 import { describe, expect, it } from 'vitest';
 import { canonical, validateWorld } from '../../contracts/src/index';
@@ -203,6 +203,7 @@ describe('direction rows (→ECON-25, ECON-33, CLUB-26, STAFF-15, STAFF-18)', ()
 
   it('the staff set stances at window openings by the direction', () => {
     const w = world('direction-stances');
+    w.settings = manualSettings();
     const starters = new Set(ownStarters(w).map((player) => player.id));
     const bench = activePlayers(w).filter((player) => !starters.has(player.id));
     const [old, young, kept] = bench;

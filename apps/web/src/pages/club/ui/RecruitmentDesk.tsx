@@ -1164,19 +1164,32 @@ export function RecruitmentDesk({
                   }}
                 >
                   <td>
-                    <button
-                      data-ui="link"
-                      type="button"
-                      className={s.playerName}
-                      aria-label={displayMessage('copy.RecruitmentDesk.96683230cc', {
-                        p0: player.name,
-                      })}
-                      onClick={() => setViewing(offer.target)}
-                    >
+                    {/*
+                     * His name opens his player sheet as every name does (→WEB-59); the review
+                     * and bid stay on the row's own action — the row itself, or for the keyboard
+                     * the button his position badge sits in, named by the code it shows.
+                     */}
+                    <div className={s.playerName}>
                       <span className={s.playerIdentity}>
-                        <PositionBadge position={player.position} />
+                        <button
+                          type="button"
+                          data-ui="link"
+                          className={s.reviewAction}
+                          aria-label={displayMessage('market.candidate.review', {
+                            position: player.position,
+                            name: player.name,
+                          })}
+                          onClick={() => setViewing(offer.target)}
+                        >
+                          <PositionBadge position={player.position} />
+                        </button>
                         <span className={s.playerText}>
-                          <b>{player.name}</b>
+                          <PlayerLink
+                            id={player.id}
+                            name={player.name}
+                            club={offer.source?.club}
+                            className={s.candidateName}
+                          />
                           <small>
                             {richMessage('copy.RecruitmentDesk.f802b6ce0c', {
                               p0: w.year - player.born,
@@ -1194,7 +1207,7 @@ export function RecruitmentDesk({
                           </small>
                         </span>
                       </span>
-                    </button>
+                    </div>
                     {/* Where he is (→CLUB-50), outside the button so his club is a link. */}
                     <small className={s.rowSource} data-testid="market-source">
                       <CandidateSource w={w} origin={candidateOrigin(offer)} division fee={false} />

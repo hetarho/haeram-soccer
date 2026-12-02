@@ -9,6 +9,7 @@ import { test, expect, type Locator, type Page } from '@playwright/test';
 import {
   approvalTray,
   chooseLevel,
+  configureResponsibilities,
   setResponsibility,
   acknowledgeEvents,
   closeOutcome,
@@ -280,24 +281,24 @@ test('with the manager post delegated a resignation is filled at once and the cl
 });
 
 test('the 1 April card renews the firefighter in one tap', async ({ page }) => {
-  // Runs the clock from August to April at the fastest pace with the manager's renewal kept by the
-  // owner (→WEB-45); approvals waiting never stop it (→WEB-42). On the released model those eight
-  // months ran past the slow 90 s budget on CI Firefox (run 40243569140), and with every stop's
-  // save in the engine worker (→SAVE-3/8) past 150 s on CI Chromium (run 44551084336: 1931.02.12).
-  test.setTimeout(360_000);
+  // Automatic mode delegates every responsibility (→WEB-120), so the clock runs from August at the
+  // fastest pace with the staff deciding, to a safe month before 1 April. Manual mode then gives the
+  // owner back his manual choices, the manager's renewal among them (→WEB-45), and 다음 이벤트
+  // steps on to 1 April; approvals waiting never stop it (→WEB-42). On the released model the old
+  // eight automatic months ran past the slow 90 s budget on CI Firefox (run 40243569140), and with
+  // every stop's save in the engine worker (→SAVE-3/8) past 150 s on CI Chromium (run 44551084336:
+  // 1931.02.12); the manual month adds a handful of match steps.
+  test.setTimeout(480_000);
   await found(page);
   // The hire is paid from the club's cash, and eight months must not run the club into the red.
   await fundClub(page);
   await chooseLevel(page, 4);
-  await setResponsibility(page, '감독 인사', 'direct');
-  await setResponsibility(page, '선수 영입', 'direct');
   await openPeople(page);
   await hireFirefighter(page);
   await clubhouseTab(page).click();
   const progress = page.getByRole('region', { name: '시즌 진행', exact: true });
   const pace = progress.getByRole('combobox', { name: '자동 진행 배속', exact: true });
-  const play = progress.getByRole('button', { name: '자동 진행 시작', exact: true }),
-    pause = progress.getByRole('button', { name: '자동 진행 정지', exact: true });
+  const play = progress.getByRole('button', { name: '자동 진행 시작', exact: true });
   const card = page.getByTestId('event-card').first();
   const date = page.getByTestId('game-date');
   const renewal = '감독 재계약';
@@ -306,19 +307,30 @@ test('the 1 April card renews the firefighter in one tap', async ({ page }) => {
     card.evaluateAll((cards) => (cards[0] as HTMLElement | undefined)?.innerText ?? '');
   await chooseOption(pace, 'x10');
   await play.click();
-  // Approvals never stop the clock (→WEB-42): it runs on to 1 April, when the renewal joins the
-  // office's 결재함. Only an observation stops it on the way: play it through or read it, and
-  // run on. Play ignores a tap in the first half second after the clock stops itself.
+  // Only an observation stops the clock on the way: play it through or read it, and run on. Play
+  // ignores a tap in the first half second after the clock stops itself. x10 shows ten days a
+  // second, so a month's margin keeps the stop below short of 1 April.
   await expect(async () => {
-    if ((await date.innerText()) >= '1931.04.01') return;
+    if ((await date.innerText()) >= '1931.03.01') return;
     const through = card.getByRole('button', { name: '결과만 보고 계속', exact: true });
     if (await through.count()) await through.click();
     else if (await cardText()) await acknowledgeEvents(page);
     if (await play.isVisible()) await play.click();
     throw new Error(`still ${await date.innerText()}`);
   }).toPass({ timeout: 300_000, intervals: [1000] });
-  if (await pause.isVisible()) await pause.click();
-  await expect(play).toBeVisible();
+  // Stopped and switched, the manager's renewal is the owner's again, with no match eve to stop
+  // each step.
+  await configureResponsibilities(page, { mode: 'manual', observations: { matchEve: false } });
+  expect(await date.innerText()).toMatch(/^1931\.03\./);
+  const next = page.getByRole('button', { name: '다음 이벤트', exact: true });
+  // Each 다음 이벤트 plays to the next own result; the renewal joins the 결재함 on 1 April.
+  await expect(async () => {
+    if ((await date.innerText()) >= '1931.04.01') return;
+    if (await cardText()) await acknowledgeEvents(page);
+    if (await next.isEnabled()) await next.click();
+    throw new Error(`still ${await date.innerText()}`);
+  }).toPass({ timeout: 150_000, intervals: [1000] });
+  await expect(next).toBeEnabled();
   const tray = await approvalTray(page);
   await tray
     .filter({ hasText: renewal })
@@ -345,13 +357,14 @@ test('스태프 leads with the 단장 and 이적시장 discloses the scout short
   await page.setViewportSize({ width: 360, height: 740 });
   await found(page, 'director-shortlist');
   await openPeople(page);
-  // The 단장's card comes first, with what he decides at the career's starting level 2 (→STAFF-20).
+  // The 단장's card comes first, with what he decides as a new game starts (→STAFF-20): all of it,
+  // since automatic mode delegates every responsibility (→WEB-120).
   await openPersonnel(page, 'coaches');
   const cards = page.getByRole('region', { name: '스태프', exact: true }).getByRole('listitem');
   await expect(cards.first()).toContainText('단장');
   await expect(cards.first()).toContainText('이적·계약 협상과 감독 선임');
   await expect(page.getByTestId('director-decides')).toHaveText(
-    '재계약 협상 직접 · 감독 선임 직접 · 선수 영입 직접 · 선수 매각 직접',
+    '재계약 협상 맡김 · 감독 선임 맡김 · 선수 영입 맡김 · 선수 매각 맡김',
   );
   expect(await horizontalOverflow(page)).toBe(0);
   // 이적시장 discloses the chief scout's shortlist and the manager's requests (→CLUB-33).

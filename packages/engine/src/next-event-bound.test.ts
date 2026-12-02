@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { World } from '../../contracts/src/types';
-import { defaultSettings } from './responsibilities';
+import { manualSettings } from './testing';
 import { advanceToNextEvent } from './next-event';
 const stop = vi.hoisted(() => ({ day: Infinity, critical: Infinity }));
 vi.mock('./stopping', () => ({
@@ -30,8 +30,7 @@ const world = () =>
     playerClub: 'own',
     calendar: { day: 0 },
     settings: {
-      ...defaultSettings(),
-      mode: 'manual',
+      ...manualSettings(),
       observations: { matchEve: false, windowOpen: false },
     },
     fixtures: [{ id: 'next', year: 1950, round: 1, kind: 'league', home: 'own', away: 'other' }],

@@ -593,10 +593,17 @@ export function DisciplineTable({
                       <tr key={row.id} className={row.club === w.playerClub ? s.own : ''}>
                         <th scope="row" className={s.player}>
                           {localizeValue(
-                            row.club === w.playerClub ? (
-                              <PlayerLink id={row.id} name={row.name} scope="season" />
-                            ) : (
+                            // Every named player opens his sheet, ours and other clubs' alike
+                            // (→WEB-59); the club he is named with finds him at once.
+                            row.unnamed ? (
                               row.name
+                            ) : (
+                              <PlayerLink
+                                id={row.id}
+                                name={row.name}
+                                scope="season"
+                                club={row.club}
+                              />
                             ),
                           )}
                         </th>

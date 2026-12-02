@@ -12,6 +12,7 @@ import { clubOf, lastOwnSeason } from './player-state';
 import { seasonAfter } from './season-years';
 import { STYLE_INFO } from './styles';
 import { buildTitleName } from './build';
+import { BALLON_DOR_CONFIG } from './ballon-dor';
 
 /**
  * Club news (→HIST-11): headlines derived from recorded facts only, the way football media write
@@ -1298,7 +1299,7 @@ function honours(w: World, last: SeasonArchive): NewsItem[] {
       ...base('ballon-dor'),
       title: award.title,
       detail: award.detail,
-      players: last.ballonDor!.map((p) => p.id),
+      players: award.players,
     });
   else if (award) {
     const { id, year, round, order, tag } = base('ballon-dor');
@@ -1311,7 +1312,7 @@ function honours(w: World, last: SeasonArchive): NewsItem[] {
       tone: 'neutral',
       weight: 'notable',
       ...award.text,
-      players: last.ballonDor!.map((p) => p.id),
+      players: award.players,
     });
   }
   return items;
@@ -1319,10 +1320,11 @@ function honours(w: World, last: SeasonArchive): NewsItem[] {
 
 /**
  * The closed season's Ballon d'Or (→HIST-11, PLAYER-27): one item naming the winner and the
- * podium; our winner is a major, celebrated item, anyone else's a notable fact.
+ * podium, never the places below it; our winner is a major, celebrated item, anyone else's a
+ * notable fact.
  */
 function ballonDorNews(w: World, last: World['history'][number]) {
-  const podium = last.ballonDor;
+  const podium = last.ballonDor?.slice(0, BALLON_DOR_CONFIG.podium);
   if (!podium?.length) return undefined;
   const clubName = (id: string) => w.clubs.find((club) => club.id === id)?.name ?? id;
   const winner = podium[0]!,
@@ -1342,7 +1344,13 @@ function ballonDorNews(w: World, last: World['history'][number]) {
   const title = ours
     ? sourceMessage('copy.news.acf8ebe63d', { p0: winner.name })
     : sourceMessage('copy.news.485919afba', { p0: winner.name, p1: clubName(winner.club) });
-  return { ours, title, detail, text: { title, detail } };
+  return {
+    ours,
+    title,
+    detail,
+    text: { title, detail },
+    players: podium.map((place) => place.id),
+  };
 }
 
 /** Club decisions and outcomes worth a headline; the rest of the ledger stays in the archive. */

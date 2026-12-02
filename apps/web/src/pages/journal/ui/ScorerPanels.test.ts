@@ -11,6 +11,7 @@ import { worldMarketFixture } from '../../../../../../packages/engine/src/world-
 import type { ClientState } from '../../../runtime/client';
 import { gameStore, initialClientState } from '../../../runtime/store';
 import { displayMessage } from '../../../presentation/text';
+import { usePlayerDetail } from '../../../entities/player';
 import { DisciplineTable } from './ScorerPanels';
 
 let root: Root, container: HTMLDivElement;
@@ -190,4 +191,27 @@ it('retains multi-club red contributions as a neutral set without claiming a lat
   expect(row.querySelector('td')?.textContent).toBe('foreign · own');
   expect(row.textContent).not.toContain('→');
   expect(red(row)).toBe('2');
+});
+
+it('names every player as a link to his sheet, ours and other clubs’ alike (→WEB-59)', async () => {
+  // A ban whose player no read names stays plain text: no sheet can find him.
+  w.discipline!.bans.push({
+    player: 'nameless',
+    club: 'foreign',
+    matches: 1,
+    scope: 'league',
+    reason: 'violent',
+  });
+  publish();
+  await mount();
+  await act(async () => requests[0]!.resolve(read()));
+  const row = (text: string) => rows().find((r) => r.textContent?.includes(text))!;
+  const link = (text: string) =>
+    row(text).querySelector<HTMLButtonElement>(`th button[aria-label="${text} 선수 기록"]`);
+  expect(link(w.players[0]!.name)).not.toBeNull();
+  await act(async () => link('Retained NPC Red')!.click());
+  expect(usePlayerDetail.getState()).toMatchObject({ id: 'departed', club: 'foreign' });
+  usePlayerDetail.getState().close();
+  const nameless = row(displayMessage('copy.EventCenter.5a281e7e95'));
+  expect(nameless.querySelector('th button')).toBeNull();
 });

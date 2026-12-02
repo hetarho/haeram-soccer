@@ -1,4 +1,4 @@
-/** Office entity: the owner's office as data and small views; exports desks, club setting controls and their page homes, delegation plans and notes, office changes, progress mode, owner figures, facility art, the cash summary and the owner sheet. */
+/** Office entity: the owner's office as data and small views; exports desks, club setting controls and their page homes, delegation plans and notes, office changes, progress mode, owner figures, facility art, the cash summary, the owner sheet and the link to the office board. */
 export {
   AREA_DELEGATIONS,
   AREA_DIRECTIONS,
@@ -17,6 +17,7 @@ export {
 } from './lib/intervention';
 export {
   applyOfficeChange,
+  modeSwitchBlocked,
   officeBulkChange,
   type OfficeChange,
   officeProposal,
@@ -46,7 +47,7 @@ export {
   stakeAmount,
   stakeOutlook,
 } from './lib/ownerFigures';
-export { modeSwitchBlocked, switchProgressMode } from './lib/progressMode';
+export { modeSwitchPreview, type ModeSwitchPreview, switchProgressMode } from './lib/progressMode';
 export { ClubBudget } from './ui/ClubBudget';
 export {
   buildChoices,
@@ -65,9 +66,5 @@ export { SavedDecisionGuide } from './ui/SavedDecisionGuide';
 export { DelegationNote, PlanPreview } from './ui/DelegationPlan';
 export { FacilityArt } from './ui/FacilityArt';
 export { DeskBody, DeskSettings, type DeskStat, DeskStats } from './ui/OfficeDesk';
-export {
-  OwnerFunds,
-  OwnerSheetBody,
-  OwnerStrategyBody,
-  type OwnerStrategyControl,
-} from './ui/OwnerSheet';
+export { OfficeLink } from './ui/OfficeLink';
+export { OwnerFunds, OwnerSheetBody, OwnerStrategyBody } from './ui/OwnerSheet';

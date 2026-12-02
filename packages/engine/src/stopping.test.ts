@@ -5,7 +5,13 @@ import { RESPONSIBILITY_KEYS } from './responsibilities';
 import { renewalDay } from './staff';
 import type { InboxKind } from '../../contracts/src/types';
 import { careerWorld } from './career.testkit';
-const world = () => careerWorld({ seed: 'stopping' });
+import { manualSettings } from './testing';
+/** A career in manual mode, the owner holding his default work (→WEB-120). */
+const world = () => {
+  const w = careerWorld({ seed: 'stopping' });
+  w.settings = manualSettings();
+  return w;
+};
 const note = (w: ReturnType<typeof world>, kind: InboxKind, ref?: string) =>
   pushInbox(w, { kind, title: kind, detail: 'report', attention: true, ref });
 describe('shared domain-owned stopping policy', () => {

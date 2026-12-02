@@ -183,6 +183,17 @@ describe('club news', () => {
     expect(theirs.celebrate).toBeUndefined();
     expect(theirs.title).toBe(`발롱도르: Player a(${other.name})`);
     expect(theirs.detail).toContain('2위 Player b');
+    // A ten-place ranking: the item names the podium only (→PLAYER-27).
+    last.ballonDor = [
+      place('a', other.id, 180),
+      place('b', w.playerClub, 150),
+      ...['c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'].map((x, i) => place(x, other.id, 140 - i)),
+    ];
+    const ranked = find(clubNews(w), id)!;
+    expect(ranked.players).toEqual(['a', 'b', 'c']);
+    expect(ranked.detail).toContain('3위 Player c');
+    expect(ranked.detail).not.toContain('4위');
+    expect(ranked.detail).not.toContain('Player d');
     last.ballonDor = [place('b', w.playerClub, 150)];
     expect(find(clubNews(w), id)).toMatchObject({
       title: 'Player b, 발롱도르 수상!',

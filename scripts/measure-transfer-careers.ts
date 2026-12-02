@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { performance } from 'node:perf_hooks';
 import type { CareerDate, Player, PlayerMove, World } from '../packages/contracts/src/types';
+import { BALLON_DOR_CONFIG } from '../packages/engine/src/ballon-dor';
 import { currentDay, SEASON_END_DAY } from '../packages/engine/src/calendar';
 import { pricedClubs, tierFortune } from '../packages/engine/src/club-value';
 import { FREE_AGENT_FLOW } from '../packages/engine/src/free-agents';
@@ -256,7 +257,8 @@ function playSeason() {
     throw new Error(JSON.stringify({ code: 'MISSING_SEASON_ARCHIVE', year }));
   closed.push(year);
   if (w.year > year + 1) warGap = { after: year, next: w.year };
-  for (const [i, place] of (archive.ballonDor ?? []).entries()) {
+  // The podium only: places below it carry no award to attribute (→PLAYER-27).
+  for (const [i, place] of (archive.ballonDor ?? []).slice(0, BALLON_DOR_CONFIG.podium).entries()) {
     const holding = registration.get(place.id);
     const expected =
       holding?.club ??

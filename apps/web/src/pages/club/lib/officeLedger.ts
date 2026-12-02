@@ -30,7 +30,6 @@ import { AREA_DIRECTIONS, PASSIVE_BUILDS, PASSIVE_POLICIES } from '../../../enti
 import { decimal, number, signed } from '../../../presentation/format';
 import type { InvestmentArea } from '../../../shared/routing/investmentAreas';
 import {
-  openControl,
   openDecisionSettings,
   openInvestment,
   openStrategyBoard,
@@ -338,7 +337,7 @@ export const ONLY_NAMES: Record<NonNullable<EffectFactor['only']>, SourceMessage
   home: 'office.source.onlyHome',
 };
 
-/** Where an area's facility is built. */
+/** The area whose board group builds a facility (→WEB-116). */
 const FACILITY_AREA: Record<FacilityPart, InvestmentArea> = {
   training: 'firstTeam',
   academy: 'youth',
@@ -380,7 +379,7 @@ export function youthDevelopmentSource(w: Pick<World, 'build'>): EffectSource {
 /** Where the owner reads or changes a factor. */
 export type EffectDestination =
   | { kind: 'strategy'; area: InvestmentArea; control: string }
-  | { kind: 'investment'; area: InvestmentArea; control?: string }
+  | { kind: 'investment'; area: InvestmentArea }
   | { kind: 'decision'; key: ResponsibilityKey }
   | { kind: 'team' }
   | { kind: 'training' };
@@ -399,10 +398,11 @@ export function effectDestination(source: EffectSource): EffectDestination | und
       return area && { kind: 'strategy', area, control: `direction:${source.key}` };
     }
     case 'facility':
+      // Facility works are set on the board, in the group that builds the part (→WEB-116).
       return {
-        kind: 'investment',
+        kind: 'strategy',
         area: FACILITY_AREA[source.part],
-        control: `investment-facility-${source.part}`,
+        control: `facility:${source.part}`,
       };
     case 'ticket':
       return { kind: 'strategy', area: 'stadium', control: 'ticket' };
@@ -443,8 +443,7 @@ export function openEffectDestination(destination: EffectDestination) {
       openStrategyBoard(destination.area, destination.control);
       return;
     case 'investment':
-      if (destination.control) openControl(destination.area, destination.control);
-      else openInvestment(destination.area);
+      openInvestment(destination.area);
       return;
     case 'decision':
       openDecisionSettings(destination.key);

@@ -17978,11 +17978,6 @@
             "amount": "5665003"
           },
           {
-            "kind": "delegate-plan",
-            "title": "단장 Patrick Oliver의 선수 영입 계획",
-            "amount": null
-          },
-          {
             "kind": "sponsor-sign",
             "title": "지역 후원 계약",
             "amount": null
@@ -18069,11 +18064,6 @@
           },
           {
             "kind": "delegate-plan",
-            "title": "단장 Andrew Gregory의 선수 영입 계획",
-            "amount": null
-          },
-          {
-            "kind": "delegate-plan",
             "title": "단장 Andrew Gregory의 유소년 운영 계획",
             "amount": null
           },
@@ -18104,6 +18094,15 @@
       "expected": {
         "settings": {
           "responsibilities": {
+            "manager": "delegated",
+            "staff": "delegated",
+            "contracts": "delegated",
+            "recruitment": "delegated",
+            "sales": "delegated",
+            "academy": "delegated",
+            "sponsors": "delegated"
+          },
+          "manualResponsibilities": {
             "manager": "direct",
             "staff": "delegated",
             "contracts": "direct",
@@ -19043,6 +19042,15 @@
       "expected": {
         "settings": {
           "responsibilities": {
+            "manager": "delegated",
+            "staff": "delegated",
+            "contracts": "delegated",
+            "recruitment": "delegated",
+            "sales": "delegated",
+            "academy": "delegated",
+            "sponsors": "delegated"
+          },
+          "manualResponsibilities": {
             "manager": "direct",
             "staff": "delegated",
             "contracts": "direct",
