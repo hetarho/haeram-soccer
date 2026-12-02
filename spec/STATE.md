@@ -69,7 +69,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | doing@261202.ob02 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -87,7 +86,6 @@
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 
 ## next
-- no runnable task: resolve blocked, parked or deps
 - ob02 (261202, owner request via gusta-showcase): integration branch work/ob02 — T1147–T1150 (office gathers facility works and the injection, automatic mode delegates all, Ballon d'Or top ten, one player sheet) plus the club-link fix c49d3cf8f; then a 5-variant showcase of strategy/delegation builds on that base, the picked main merging into work/ob02 before it lands.
 - tr02 (261202, owner request): T1146 corrected the eleven machine-translated packs message by message against ko-KR (51–75% of each pack changed; independent sample review 2.6% residual, fixed). Branch cleanup the same night deleted every remote and local branch already reflected in main; kept main, gusta, gusta-integration and wip/natural-football (its untested pace work was deliberately left out of nf14). Follow-ups: the Korean particles 이/가/을/를/로/으로 are concatenated to names in packages/engine/src/match/commentary.ts:72 and apps/web/src/entities/match/lib/materialView.ts:66, so other locales cannot render those sentences correctly; that needs a code change, not a pack fix.
 - desk02 landed desk01-board as 0.8.37 (261201, MacBook takeover after hq-dev1 stopped at 18:55 KST when credits ran out): T1137/T1140/T1141/T1143 from desk01 plus T1138, T1139, T1142, T1144 and review fix T1145 finished from the merged worker progress by Claude units with separate reviews; batch gate passed on 30f23f61a, seven agent checks observed in a one-off Chromium walkthrough, main pushed. CI 46654850059 failed on two journeys still reading the removed direct-mode plan row; 9079d8912 fixed them and CI 46658471250 passed. The desk01-board row above is hq-dev1's last snapshot (its four doing tasks are done here). Remote desk01 branches are superseded; delete only with the owner's OK. Details: reports/261201-desk02.
