@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| ob02 | hq-dev1-pve2-vm2 | pair | 2026-12-02T00:36Z | 2026-12-02T00:49Z | T1150 | work/ob02 | 656daea129fb | 3e2962e091cd5863ff751eea |
+| ob02 | hq-dev1-pve2-vm2 | pair | 2026-12-02T00:36Z | 2026-12-02T02:27Z | - | work/ob02 | 59b476703a81 | 3e2962e091cd5863ff751eea |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -328,8 +328,10 @@
 |---|---|---|---|---|
 | T1149 | ob02 | work/ob02 | 2a6dc1852bdd | 2026-12-02T01:13Z |
 | T1147 | ob02 | work/ob02 | 4de0d76c786e | 2026-12-02T01:34Z |
+| T1150 | ob02 | work/ob02 | 59b476703a81 | 2026-12-02T02:27Z |
 
 ## log
+- 261202 T1150 done
 - 261202 T1147 done
 - 261202 T1149 done
 - 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
@@ -349,4 +351,3 @@
 - 261201 T1137 integrated
 - 261201 T1143 integrated
 - 261201 gusta-update-ssot WEB ECON and gusta-create-task: owner strategy board, finance and decision guidance, scouts at b4ecc26b2
-- 261201 T1136 done
