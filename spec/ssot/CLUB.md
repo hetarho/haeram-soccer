@@ -1,5 +1,5 @@
 # CLUB Squad and growth
-> r84 | Define the browser-demo rules for squad and growth.
+> r85 | Define the browser-demo rules for squad and growth.
 
 ## decisions
 - CLUB-1 [o] The owner's club starts as it stands at the takeover (→ECON-38): its squad (→WORLD-16) becomes its own players, each as the player he was with his contract, filled to 20 with players generated at its level when it holds fewer (→CLUB-40); its manager stays; the other staff posts are filled as a new club's; its facilities stand at the stage its division and stature set (CLUB_TAKEOVER.facilities); its supporters follow its reputation (→ECON-23). ← the owner buys a club, not a blank page
@@ -159,7 +159,7 @@
   | 기본기 집중 | ×1.3 | ×0.9 | ×0.9 |
   | 1군 준비 | ×0.9 | ×1.15 | ×1.25 |
   - his rule: 1군 준비 when a U-19 or U-21 prospect is within 5 OVR of being ready (→STAFF-13; within 10 under 데뷔 시점 빠른 데뷔, and only U-21 under 늦게 →CLUB-32); else 기본기 집중 when U-17 holds more prospects than U-19 and U-21 together; else 균형.
-- CLUB-32 [o] Two rows of the 유소년 area (→ECON-25) say what the academy is for and how early its prospects go up — set by the owner on the 유소년 page while 유소년 운영 is his and by the youth director while it is delegated (→ECON-39); the delegated youth director promotes, releases and the staff list by them (→STAFF-13, →CLUB-22), and 데뷔 시점 also sets the coaches' focus rules (→CLUB-13, →CLUB-31). ← what the academy is for is the call of whoever runs it: the owner, or the youth director he hands it to
+- CLUB-32 [o] Two rows of the 유소년 area (→ECON-25) say what the academy is for and how early its prospects go up — set by the owner on the office strategy board (→WEB-116) while 유소년 운영 is his and by the youth director while it is delegated (→ECON-39); the delegated youth director promotes, releases and the staff list by them (→STAFF-13, →CLUB-22), and 데뷔 시점 also sets the coaches' focus rules (→CLUB-13, →CLUB-31). ← what the academy is for is the call of whoever runs it: the owner, or the youth director he hands it to
   | 육성 목표 | the youth director |
   |---|---|
   | 표준 (default) | releases a prospect of 19+ whose potential is below the weakest first-teamer of his line |
@@ -401,6 +401,7 @@
 - Mediation: actual recruitment conflict → direct/automatic handling under recruitment responsibility → support choice and any recorded promise → deadline judgement → retained result.
 
 ## chg
+- r85 261202 CLUB-32✎ set by the owner on the 유소년 page→on the office strategy board
 - r84 261119 CLUB-8✎ owner starts no facility work→manual quoted starts and optional per-part continuation
 - r83 261118 CLUB-18✎ projected cash below the floor left the selling mechanism implicit→5-point asking-bar reduction for delegated negotiable players outside a distress stage
 - r82 261118 CLUB-25✎ implicit ability-fit tier anchors→WORLD-15's 80/70/60/50 levels
