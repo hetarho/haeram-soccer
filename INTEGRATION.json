@@ -4184,11 +4184,164 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-mp02-b0ecdafc",
-      "head": "4b13b57e65db25c22f627df10e7d386f18481c19",
+      "head": "2cc2c6b0ebe0bff52d095117d3447bf0a7c95f03",
       "land": "main",
       "status": "working",
-      "at": "2026-12-02T09:36:41.346Z",
-      "agentChecks": [],
+      "at": "2026-12-02T09:43:20.651Z",
+      "agentChecks": [
+        {
+          "id": "mp02-matchday-acceptance-handoff",
+          "scenario": "최종 후보에 남은 경기일 최적화의 인수 검증",
+          "steps": [
+            "호스트가 고정 후보에서 남은 제품 변경을 확인합니다.",
+            "제품 변경이 있으면 T1159-AC1로 Chromium에서 리그 경기일 진행과 저장 재개, 관전 첫 1분과 경기 자료를 기준 결과와 대조합니다."
+          ],
+          "expected": "경기 날짜, 기록 순서, 스코어, 경기 자료와 다시 연 저장 기록이 기준 결과와 일치합니다.",
+          "observed": "브라우저 관찰 미실행",
+          "evidence": [],
+          "status": "not-run",
+          "reason": "기획 단위에 고정 통합 후보와 브라우저 관찰 도구가 없었습니다. 제품 변경이 남으면 호스트가 필수 검증과 중복 로컬 E2E 대체 범위를 T1159-AC1에 기록합니다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": false,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1155-browser-helper-replica",
+          "scenario": "Chromium에서 첫 리그 경기, 연속 경기, 저장 재개 뒤의 헬퍼 복제본을 확인합니다.",
+          "steps": [
+            "코어가 3개 이상인 환경에서 고정 통합 후보를 지원 Chromium으로 열고 시드된 게임을 시작합니다.",
+            "우리 구단의 리그 경기 두 차례를 진행하며 헬퍼 포트의 전송과 응답을 관찰합니다.",
+            "게임을 저장하고 슬롯에서 다시 연 뒤 다음 리그 경기를 진행합니다."
+          ],
+          "expected": "첫 경기는 스냅샷을 전송하고 다음 경기는 각 포트가 확인한 리비전을 기준으로 델타를 전송합니다. 재개 후에는 새 스냅샷을 전송하며 각 경기 결과는 한 번씩 기록됩니다.",
+          "observed": "Node에서 두 실제 헬퍼와 직렬 대조군의 응답, 실행 중 세계, 재개 기록이 일치했습니다. 초기 응답 시간 비율은 0.938이고 95% 신뢰구간은 0.886–0.979였습니다. 이후 델타 응답의 시간 차이는 확정하지 못했습니다.",
+          "evidence": [
+            "spec/tasks/done/T1155.fixture-helper-first-post.md",
+            "artifacts/benchmarks/T1155/host-projection-repeat/summary.json",
+            "Local commit 04d00aba159d8abef3bb44280a137afe8436ce3c"
+          ],
+          "status": "not-run",
+          "reason": "이 단위에는 컴퓨터 사용 도구가 없습니다. 브라우저 관찰은 호스트가 고정 통합 후보에서 수행합니다.",
+          "replaces": [],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": ""
+        },
+        {
+          "id": "T1156-serial-attribution",
+          "scenario": "헬퍼 없이 진행한 리그 경기의 최종 분석을 같은 경기의 관전 결과와 대조합니다.",
+          "steps": [
+            "고정 통합 후보의 지원 Chromium을 논리 코어 2개로 제한하고 우리 리그 경기 직전 저장을 엽니다.",
+            "관전 없이 경기를 진행하고 일정 노트의 최종 분석에서 스코어, 양 팀의 태클·가로채기, 우리 선수별 기여를 확인합니다.",
+            "같은 저장에서 시작한 T1159-AC1 관전 결과와 최종 분석 및 경기 자료를 대조합니다."
+          ],
+          "expected": "같은 날짜와 경기에서 스코어와 선수별 기여가 일치합니다. 관전 기록에서 슛 지도와 전술 해설을 열 수 있으며, 비관전 기록은 자료가 없는 이유를 표시합니다.",
+          "observed": "Node에서 전체 경기 기록 300개와 관전 스크립트 108개가 기준판과 일치했습니다. 채택안의 무헬퍼 리그 경기일 CPU 비율은 0.9810이고 95% 구간은 0.9682–0.9912였습니다. 태스크 단위 테스트 1,986개가 통과했고 새 spec lint 오류는 없었습니다.",
+          "evidence": [
+            "spec/tasks/done/T1156.unobserved-attribution-pairing.md",
+            "artifacts/benchmarks/T1156/league-days.json",
+            "artifacts/benchmarks/T1156/parity.json",
+            "Task commit 293e77fe367f16a8ff9e88f40cfd9baa19fe53dd"
+          ],
+          "status": "not-run",
+          "reason": "이 단위에는 컴퓨터 조작 도구가 없었습니다. 호스트가 고정 통합 후보에서 Chromium으로 확인합니다.",
+          "replaces": [
+            "local:tests/e2e/match-material.spec.ts#explains missing maps for an own match settled by automatic play"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "관전 단계는 T1159-AC1과 공유합니다. 지원 Chromium의 자동 브라우저 여정은 CI에서 실행합니다."
+        },
+        {
+          "id": "T1157-browser-helper-order",
+          "scenario": "지원 Chromium에서 헬퍼를 사용하는 리그 경기일의 정산 순서와 저장 재개 결과를 확인합니다.",
+          "steps": [
+            "T1159-AC1의 고정 후보에서 헬퍼가 활성화된 시드 저장을 열고 우리 리그 경기를 한 번 진행합니다.",
+            "이어서 우리 리그 경기를 진행하고 경기 날짜, 결과와 기록 순서를 같은 입력의 기준 결과와 대조합니다.",
+            "저장한 뒤 슬롯을 다시 열어 해당 경기의 날짜, 스코어와 기록 순서를 확인합니다."
+          ],
+          "expected": "각 경기가 기준과 같은 순서로 한 번씩 정산되고, 저장을 다시 열어도 경기 날짜와 결과가 일치합니다.",
+          "observed": "Chromium 관찰은 미실행입니다. Node에서는 두 시대 모두 직렬 대조군과 응답, 정산 순서 및 재개방한 저장 사실이 일치했습니다. 이후 경기일의 응답 시간은 두 시대 모두 95% 구간이 1을 포함해 배분 변경을 철회했습니다. 단위 테스트 21개가 통과했고 spec lint 오류는 0건입니다.",
+          "evidence": [
+            "spec/tasks/done/T1157.fixture-helper-critical-path.md",
+            "artifacts/benchmarks/T1157/README.md",
+            "artifacts/benchmarks/T1157/phase-1950.json",
+            "artifacts/benchmarks/T1157/phase-2000.json",
+            "Local commit 5619442ab6bffdbd821e4b10b9c28bc6e7b473df"
+          ],
+          "status": "not-run",
+          "reason": "이 단위에는 computer-use 도구가 없습니다. 고정 통합 후보에서 호스트가 관찰합니다.",
+          "replaces": [
+            "local:tests/e2e/scripted-match.spec.ts#stages a scripted own match ahead of its theatre and retains the Node result (saved-result and calendar assertions)"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "T1159-AC1의 경기 진행 및 저장 재개 단계와 관찰을 공유합니다. 지원 Chromium의 자동 브라우저 검사는 CI에서 실행합니다."
+        },
+        {
+          "id": "T1158-browser-settlement",
+          "scenario": "지원 Chromium에서 헬퍼를 사용하는 리그 경기의 정산과 저장 재개를 확인합니다.",
+          "steps": [
+            "고정 통합 후보에서 시드 저장을 열고, 헬퍼가 델타를 보내는 우리 리그 경기일까지 진행합니다.",
+            "경기 날짜, 결과 순서, 양 팀과 선수의 기록을 기준 결과와 대조한 뒤 저장하고 다시 엽니다.",
+            "같은 경기 전날의 별도 저장에서 관전하고 첫 스테이징 구간, 최종 스코어, 슛 지도와 전술 보고서를 확인합니다."
+          ],
+          "expected": "경기가 기준과 같은 날짜와 순서에 한 번씩 정산되고, 팀·선수 기록과 관전 자료가 기준과 일치합니다. 저장을 다시 열어도 정산 기록과 보존된 경기 자료가 일치합니다.",
+          "observed": "Node에서 헬퍼와 직렬 경로의 결과, 누락·불일치 응답의 재계산, 관전 스크립트와 재개방한 자료가 일치했습니다. 두 시대의 웜 대기 시간 95% 구간이 모두 1을 포함해 명단 재결합 변경은 채택하지 않았습니다. 태스크 검사와 마감 후 spec lint를 통과했습니다.",
+          "evidence": [
+            "spec/tasks/done/T1158.final-matchday-settlement.md",
+            "artifacts/benchmarks/T1158/README.md",
+            "artifacts/benchmarks/T1158/phases.json",
+            "Local commit 46f3fd212d7d9c7f4a385ec2677cfc177192ed26"
+          ],
+          "status": "not-run",
+          "reason": "이 단위에는 컴퓨터 사용 도구가 없습니다. 호스트가 고정 통합 후보에서 Chromium을 관찰합니다.",
+          "replaces": [
+            "local:tests/e2e/scripted-match.spec.ts#stages a scripted own match ahead of its theatre and retains the Node result"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "T1157의 경기 진행과 저장 재개, T1159-AC1의 관전과 경기 자료 확인을 한 번의 호스트 관찰에 묶습니다. 지원 브라우저 검사는 CI에서 실행합니다."
+        },
+        {
+          "id": "T1159-AC1",
+          "scenario": "고정 통합 후보의 지원 Chromium에서 헬퍼를 사용하는 리그 경기일의 진행과 저장 재개, 별도 저장의 관전을 기준 결과와 비교합니다.",
+          "steps": [
+            "고정 후보의 전체 커밋 SHA와 게임 버전을 기록합니다. 헬퍼가 활성화된 시드 저장을 열고, 첫 리그 경기 이후 헬퍼가 델타를 보내는 우리 리그 경기일까지 진행합니다.",
+            "동일 입력의 기준 실행과 경기 날짜, 경기 식별자, 정산 순서, 스코어, 팀·선수 기록을 비교합니다. 저장한 뒤 슬롯을 다시 열어 같은 기록을 확인합니다.",
+            "별도 경기 전날 저장에서 관전하고 첫 스테이징 1분을 확인합니다. 결과 보기에서 최종 스코어, 슛 지도와 전술 보고서를 기준과 비교하고, 저장을 다시 열어 보존된 경기 자료를 확인합니다."
+          ],
+          "expected": "캘린더와 경기 식별자가 기준과 일치하고 각 경기가 같은 순서로 한 번씩 정산됩니다. 첫 1분이 재생되며 최종 스코어와 경기 자료가 기준과 일치합니다. 저장을 다시 연 뒤에도 확정 기록과 보존된 자료가 일치합니다.",
+          "observed": "Chromium 관찰은 미실행입니다. 두 최적화가 함께 들어간 기존 0.8.38 Node 실행에서는 정산 순서, 관전 스크립트, 저장을 다시 연 뒤의 기록과 자료가 대조군과 일치했습니다.",
+          "evidence": [
+            "spec/tasks/done/T1159.compatible-matchday-patch.md",
+            "artifacts/benchmarks/T1157/phase-1950.json",
+            "artifacts/benchmarks/T1157/phase-2000.json",
+            "artifacts/benchmarks/T1158/phases.json"
+          ],
+          "status": "not-run",
+          "reason": "고정 통합 후보에서 호스트가 수행하는 검사입니다. 이 단위에는 컴퓨터 사용 도구가 없었습니다.",
+          "replaces": [
+            "local:tests/e2e/scripted-match.spec.ts#stages a scripted own match ahead of its theatre and retains the Node result"
+          ],
+          "stage": "integration",
+          "required": true,
+          "owner": "host",
+          "candidate": null,
+          "duplicationReason": "T1155–T1158의 관련 단계는 이 호스트 관찰을 공유합니다. 지원 Chromium 브라우저 호환성은 CI에서 확인합니다."
+        }
+      ],
       "verificationCommands": []
     }
   },
