@@ -333,6 +333,7 @@
 | T1148 | ob02 | work/ob02 | 22d1dae74310 | 2026-12-02T03:38Z |
 
 ## log
+- 261202 gusta-create-task review/matchday-performance-261202 converted F1–F4 to T1155 T1156 T1157 T1158 and conditional release T1159
 - 261202 gusta-create-task review/matchday-performance-261202 start
 - 261202 gusta-review-code matchday-performance-261202 measured and left findings open
 - 261202 gusta-review-code matchday-performance-261202 start
@@ -352,4 +353,3 @@
 - 261201 T1138 done
 - 261201 T1140 integrated
 - 261201 T1136 complete. Five Chromium shards passed on f17aa5b35, all seven restored browser journeys passed, and production returned the matching 0.8.36 assets.
-- 261201 T1132–T1135 complete. Verified 0.8.36 on main and the public Netlify site, including a repeat Ballon d’Or winner at two clubs and persistence on reload. See spec/reports/261201-tr01.md.
