@@ -74,7 +74,6 @@
 | T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | todo |
 | T1149 | Ballon d'Or top-ten ranking with 더 보기 | PLAYER HIST WEB | - | todo |
 | T1150 | One player sheet for every player | WEB | - | todo |
-| T1159 | Prepare the compatible match-day patch when warranted | ARCH | T1155 T1156 T1157 T1158 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
