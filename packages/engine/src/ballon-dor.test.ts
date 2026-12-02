@@ -425,6 +425,21 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     expect(ballonDorPodium(w, champions(top[0]!.id))).toBeUndefined();
   });
 
+  it('ranks the season’s top ten, winner first, and keeps no eleventh place', () => {
+    const { w, top } = season();
+    // Twelve eligible scorers of one club, each scoring two goals fewer than the one before.
+    const scorers = Array.from({ length: 12 }, (_, i) => rated(w, i, 70));
+    scorers.forEach((p, i) => played(w, LEAGUE, p, top[0]!.id, 30, 40 - 2 * i));
+    const ranking = ballonDorPodium(w, [])!;
+    expect(BALLON_DOR_CONFIG.places).toBe(10);
+    expect(ranking).toHaveLength(BALLON_DOR_CONFIG.places);
+    expect(ranking.map((place) => place.id)).toEqual(scorers.slice(0, 10).map((p) => p.id));
+    expect(ranking.map((place) => place.goals)).toEqual([40, 38, 36, 34, 32, 30, 28, 26, 24, 22]);
+    for (const [i, place] of ranking.entries())
+      if (i > 0) expect(place.points).toBeLessThanOrEqual(ranking[i - 1]!.points);
+    expect(new Set(ranking.map((place) => place.id)).size).toBe(10);
+  });
+
   it('splits a club’s team credit among its players by individual points', () => {
     const { w, top } = season();
     finish(w, top);
@@ -435,11 +450,13 @@ describe('the Ballon d’Or podium (→PLAYER-27)', () => {
     played(w, LEAGUE, rival!, top[1]!.id, 38, 28, 10);
     const podium = ballonDorPodium(w, champions(top[0]!.id))!;
     // Individual points (production + class 30): 108, 99, 94, 107. The champions' title and first
-    // place (200) count in full, ×0.55 and ×0.35; the runner-up's second place (60) in full.
+    // place (200) count in full, ×0.55 and ×0.35; the runner-up's second place (60) in full. The
+    // third champion is ranked fourth, below the podium.
     expect(podium.map((place) => [place.id, place.points])).toEqual([
       [star!.id, 309],
       [second!.id, 210],
       [rival!.id, 167],
+      [third!.id, 164],
     ]);
     expect(podium[1]!.honours).toEqual(['league']);
   });
@@ -465,6 +482,12 @@ const history = [
   { year: 1960, ballonDor: [place('x'), place('y'), place('p')] },
 ];
 
+/** A ten-place ranking whose podium is `x`, `y`, `z`; `p` is fourth and `q` tenth. */
+const tenPlaces = (year: number) => ({
+  year,
+  ballonDor: ['x', 'y', 'z', 'p', 'a', 'b', 'c', 'd', 'e', 'q'].map(place),
+});
+
 describe('Ballon d’Or records and the contract premium (→HIST-13, CLUB-26)', () => {
   it('derives a player’s wins and podium places by his identity', () => {
     expect(ballonDorRecord(history, 'p')).toEqual({
@@ -475,6 +498,26 @@ describe('Ballon d’Or records and the contract premium (→HIST-13, CLUB-26)',
       ],
     });
     expect(ballonDorRecord(history, 'nobody')).toEqual({ wins: [], podiums: [] });
+  });
+
+  it('counts only the podium of a ten-place ranking as honours and premium (→PLAYER-27)', () => {
+    const ranked = [tenPlaces(1960), tenPlaces(1961)];
+    for (const id of ['p', 'q']) {
+      expect(ballonDorRecord(ranked, id)).toEqual({ wins: [], podiums: [] });
+      expect(ballonDorPremium(ranked, 1962, id)).toEqual({ factor: 1 });
+    }
+    expect(ballonDorRecord(ranked, 'z')).toEqual({
+      wins: [],
+      podiums: [
+        { year: 1960, place: 3 },
+        { year: 1961, place: 3 },
+      ],
+    });
+    expect(ballonDorPremium(ranked, 1962, 'x')).toEqual({ factor: 2.4, place: 1, year: 1961 });
+    // A season archived with three places reads as before beside the ten-place ones.
+    expect(
+      ballonDorRecord([...history, ...ranked.map((s) => ({ ...s, year: s.year + 2 }))], 'p'),
+    ).toEqual(ballonDorRecord(history, 'p'));
   });
 
   it('prices a win ×2 and a podium ×1.4 for the three closed seasons before', () => {
@@ -526,6 +569,13 @@ describe('the Ballon d’Or bonus clause (→CLUB-29)', () => {
     const [star, squad] = [rated(w, 0, 80), rated(w, 1, 70)];
     expect(ballonDorStar(w, star)).toBe(true);
     expect(ballonDorStar(w, squad)).toBe(false);
+    // Fourth in a ten-place ranking is no podium place: no clause eligibility.
+    w.history.push({
+      ...w.history[0],
+      year: 1958,
+      ballonDor: ['x', 'y', 'z', squad.id].map(place),
+    } as SeasonArchive);
+    expect(ballonDorStar(w, squad)).toBe(false);
     w.history.push({
       ...w.history[0],
       year: 1959,
@@ -541,6 +591,11 @@ describe('the Ballon d’Or bonus clause (→CLUB-29)', () => {
     const before = BigInt(w.cash),
       events = w.events.length;
     payBallonDorBonus(w, [place('x'), { ...place(p.id) }]);
+    expect(BigInt(w.cash)).toBe(before);
+    payBallonDorBonus(
+      w,
+      tenPlaces(1960).ballonDor.map((entry, i) => (i === 3 ? place(p.id) : entry)),
+    );
     expect(BigInt(w.cash)).toBe(before);
     payBallonDorBonus(w, [{ ...place(p.id) }]);
     const bonus = ratio(p.wage, 50n, 100n);

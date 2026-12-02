@@ -1,6 +1,6 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 /**
- * The Ballon d'Or (→PLAYER-27): its rules and the reads of its archived podiums (→HIST-13). A read
+ * The Ballon d'Or (→PLAYER-27): its rules and the reads of its archived rankings (→HIST-13). A read
  * leaf (→ARCH-4): types only, so the screens may read a player's honours and the contract premium
  * without the season's orchestration. The award itself is decided at the close (ballon-dor-award).
  */
@@ -49,7 +49,13 @@ export const BALLON_DOR_CONFIG = {
   shares: [1, 0.55, 0.35] as readonly number[],
   /** Top-flight league appearances a candidate needs that season. */
   appearances: 15,
-  places: 3,
+  /** Places each close ranks and archives, winner first (→HIST-13). */
+  places: 10,
+  /**
+   * The podium, the first places of the ranking: only these count for the premium, the clause,
+   * news and a player's honours; the rest are read in the ranking alone (→WEB-111).
+   */
+  podium: 3,
   /** Closed seasons a podium place keeps raising his demand (→CLUB-26). */
   premiumSeasons: 3,
   premium: { winner: 2, podium: 1.4, repeatWinner: 0.4 },
@@ -113,11 +119,20 @@ export interface BallonDorRecord {
 
 type Podiums = readonly Pick<SeasonArchive, 'year' | 'ballonDor'>[];
 
-/** Every archived place of one player by his stable identity (→HIST-13), derived on read. */
+/**
+ * His index on a season's podium, 0 for the winner, or -1 off it: places below the podium are
+ * ranked but carry no honour (→PLAYER-27).
+ */
+function podiumIndex(season: Podiums[number], id: string): number {
+  const at = season.ballonDor?.findIndex((place) => place.id === id) ?? -1;
+  return at < BALLON_DOR_CONFIG.podium ? at : -1;
+}
+
+/** Every archived podium place of one player by his stable identity (→HIST-13), derived on read. */
 export function ballonDorRecord(history: Podiums, id: string): BallonDorRecord {
   const record: BallonDorRecord = { wins: [], podiums: [] };
   for (const season of [...history].sort((a, b) => a.year - b.year)) {
-    const at = season.ballonDor?.findIndex((place) => place.id === id) ?? -1;
+    const at = podiumIndex(season, id);
     if (at === 0) record.wins.push(season.year);
     else if (at > 0) record.podiums.push({ year: season.year, place: (at + 1) as 2 | 3 });
   }
@@ -139,7 +154,7 @@ export function ballonDorPremium(
   let wins = 0;
   for (const season of history) {
     if (season.year < year - premiumSeasons || season.year >= year) continue;
-    const at = season.ballonDor?.findIndex((place) => place.id === id) ?? -1;
+    const at = podiumIndex(season, id);
     if (at < 0) continue;
     if (at === 0) wins++;
     const factor = at === 0 ? premium.winner : premium.podium;

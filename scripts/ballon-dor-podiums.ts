@@ -95,8 +95,9 @@ for (const seed of seeds) {
     );
     for (const [variant, shares] of Object.entries(VARIANTS)) {
       BALLON_DOR_CONFIG.shares = shares;
-      const podium = ballonDorPodium(read!, champions);
-      if (!podium) continue;
+      // The podium only: the club spread reads the first three of the ranking (→PLAYER-27).
+      const podium = ballonDorPodium(read!, champions)?.slice(0, BALLON_DOR_CONFIG.podium);
+      if (!podium?.length) continue;
       rows.push({
         seed,
         year,

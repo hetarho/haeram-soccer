@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
@@ -31,19 +32,19 @@ export interface WinCount {
   wins: number;
   last: number;
 }
-/** Seasons with a podium, oldest first; their winners newest first; most wins by player and club. */
+/** Seasons with a ranking, oldest first; their winners newest first; most wins by player and club. */
 export function ballonDorBoards(history: World['history']) {
   const seasons = history
     .filter((h) => h.ballonDor?.length)
     .sort((a, b) => a.year - b.year)
-    .map((h) => ({ year: h.year, podium: h.ballonDor! }));
+    .map((h) => ({ year: h.year, ranking: h.ballonDor! }));
   const count = (
     key: (place: BallonDorPlace) => string,
     label: (place: BallonDorPlace) => string,
   ) => {
     const counts = new Map<string, WinCount>();
-    for (const { year, podium } of seasons) {
-      const winner = podium[0]!;
+    for (const { year, ranking } of seasons) {
+      const winner = ranking[0]!;
       const entry = counts.get(key(winner)) ?? {
         key: key(winner),
         label: label(winner),
@@ -88,7 +89,116 @@ function Player({ id, name }: { id: string; name: string }) {
 }
 
 /**
- * 발롱도르 (→WEB-111, PLAYER-27): the podium season by season with the stepper of the league and
+ * One season's ranking (→WEB-111): the podium, then a 더 보기 that lists the places below it in the
+ * same columns when the season kept them (→HIST-13). Keyed by season, so it opens closed again.
+ */
+function Ranking({ w, ranking }: { w: BallonWorld; ranking: readonly BallonDorPlace[] }) {
+  useTextLocale();
+  const [more, setMore] = useState(false);
+  const { podium } = BALLON_DOR_CONFIG;
+  const rows = more ? ranking : ranking.slice(0, podium);
+  const ownClub = (club: string) => club === w.playerClub;
+  return (
+    <div className={s.tableWrap}>
+      <table className={s.leaderTable} aria-label={displayMessage('copy.BallonDorView.1faf96680b')}>
+        <thead>
+          <tr>
+            <th scope="col">{richMessage('copy.BallonDorView.8f363885a3')}</th>
+            <th scope="col">{richMessage('team.column.player')}</th>
+            <th scope="col">{richMessage('copy.matchModelPacking.6d641f69b7')}</th>
+            <th scope="col">{richMessage('copy.BallonDorView.cb34c0f691')}</th>
+            <th scope="col">{richMessage('copy.summary.68a6cf8ed8')}</th>
+            <th scope="col">{richMessage('copy.BallonDorView.8d901cc28d')}</th>
+            <th scope="col">{richMessage('copy.BallonDorView.b849877c07')}</th>
+            <th scope="col">{richMessage('award.rating.average')}</th>
+            <th scope="col">{richMessage('copy.BallonDorView.e5f25ab092')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {localizeValue(
+            rows.map((place, i) => (
+              <tr key={place.id} className={ownClub(place.club) ? b.own : undefined}>
+                <td>
+                  {localizeValue(
+                    i === 0 ? (
+                      <b className={b.winner}>{richMessage('copy.BallonDorView.936c3936af')}</b>
+                    ) : (
+                      sourceMessage('copy.BallonDorView.5094d45cea', { p0: i + 1 })
+                    ),
+                  )}
+                </td>
+                <td>
+                  <Player id={place.id} name={place.name} />
+                  {localizeValue(
+                    ownClub(place.club) && (
+                      <i className={b.ownTag}>{richMessage('copy.BallonDorView.8434ac1486')}</i>
+                    ),
+                  )}
+                  {localizeValue(
+                    place.honours.length > 0 && (
+                      <small className={b.honours}>
+                        {localizeValue(
+                          place.honours
+                            .map((honour) => BALLON_DOR_HONOUR_LABEL[honour])
+                            .join(' · '),
+                        )}
+                      </small>
+                    ),
+                  )}
+                </td>
+                <td>
+                  <ClubLink w={w} id={place.club} crest={14} />
+                </td>
+                <td>{localizeValue(place.position)}</td>
+                <td>{localizeValue(place.goals)}</td>
+                <td>{localizeValue(place.assists)}</td>
+                <td>{localizeValue(place.appearances)}</td>
+                <td>
+                  {place.rating ? (
+                    <>
+                      <b>
+                        {decimal(place.rating.averageTenths / MATCH_RATING_SCALE.tenthsPerPoint, 1)}
+                      </b>
+                      <small className={b.ratingSample}>
+                        {richMessage('award.rating.sample', {
+                          minutes: number(place.rating.ratedMinutes),
+                          points: number(place.rating.points),
+                        })}
+                      </small>
+                    </>
+                  ) : (
+                    richMessage('copy.SeasonReview.852bf68e8e')
+                  )}
+                </td>
+                <td>
+                  <b>{localizeValue(place.points)}</b>
+                </td>
+              </tr>
+            )),
+          )}
+        </tbody>
+      </table>
+      {localizeValue(
+        !more && ranking.length > podium && (
+          <button
+            data-ui="link"
+            type="button"
+            className={s.textButton}
+            onClick={() => setMore(true)}
+          >
+            {richMessage('copy.CareerRecordBook.c263a34471', {
+              p0: podium + 1,
+              p1: ranking.length,
+            })}
+          </button>
+        ),
+      )}
+    </div>
+  );
+}
+
+/**
+ * 발롱도르 (→WEB-111, PLAYER-27): the ranking season by season with the stepper of the league and
  * cups, every winner, and the most wins by player and by club, our club's players marked.
  */
 export function BallonDorView({ w }: { w: BallonWorld }) {
@@ -129,95 +239,10 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
       <Panel
         title={displayMessage('copy.BallonDorView.1c9671c423', { p0: seasonName(year) })}
         note={richMessage(
-          season.podium[0]?.rating ? 'award.rating.explanation' : 'copy.BallonDorView.981c7be60a',
+          season.ranking[0]?.rating ? 'award.rating.explanation' : 'copy.BallonDorView.981c7be60a',
         )}
       >
-        <div className={s.tableWrap}>
-          <table
-            className={s.leaderTable}
-            aria-label={displayMessage('copy.BallonDorView.1faf96680b')}
-          >
-            <thead>
-              <tr>
-                <th scope="col">{richMessage('copy.BallonDorView.8f363885a3')}</th>
-                <th scope="col">{richMessage('team.column.player')}</th>
-                <th scope="col">{richMessage('copy.matchModelPacking.6d641f69b7')}</th>
-                <th scope="col">{richMessage('copy.BallonDorView.cb34c0f691')}</th>
-                <th scope="col">{richMessage('copy.summary.68a6cf8ed8')}</th>
-                <th scope="col">{richMessage('copy.BallonDorView.8d901cc28d')}</th>
-                <th scope="col">{richMessage('copy.BallonDorView.b849877c07')}</th>
-                <th scope="col">{richMessage('award.rating.average')}</th>
-                <th scope="col">{richMessage('copy.BallonDorView.e5f25ab092')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {localizeValue(
-                season.podium.map((place, i) => (
-                  <tr key={place.id} className={ownClub(place.club) ? b.own : undefined}>
-                    <td>
-                      {localizeValue(
-                        i === 0 ? (
-                          <b className={b.winner}>{richMessage('copy.BallonDorView.936c3936af')}</b>
-                        ) : (
-                          sourceMessage('copy.BallonDorView.5094d45cea', { p0: i + 1 })
-                        ),
-                      )}
-                    </td>
-                    <td>
-                      <Player id={place.id} name={place.name} />
-                      {localizeValue(
-                        ownClub(place.club) && (
-                          <i className={b.ownTag}>{richMessage('copy.BallonDorView.8434ac1486')}</i>
-                        ),
-                      )}
-                      {localizeValue(
-                        place.honours.length > 0 && (
-                          <small className={b.honours}>
-                            {localizeValue(
-                              place.honours
-                                .map((honour) => BALLON_DOR_HONOUR_LABEL[honour])
-                                .join(' · '),
-                            )}
-                          </small>
-                        ),
-                      )}
-                    </td>
-                    <td>
-                      <ClubLink w={w} id={place.club} crest={14} />
-                    </td>
-                    <td>{localizeValue(place.position)}</td>
-                    <td>{localizeValue(place.goals)}</td>
-                    <td>{localizeValue(place.assists)}</td>
-                    <td>{localizeValue(place.appearances)}</td>
-                    <td>
-                      {place.rating ? (
-                        <>
-                          <b>
-                            {decimal(
-                              place.rating.averageTenths / MATCH_RATING_SCALE.tenthsPerPoint,
-                              1,
-                            )}
-                          </b>
-                          <small className={b.ratingSample}>
-                            {richMessage('award.rating.sample', {
-                              minutes: number(place.rating.ratedMinutes),
-                              points: number(place.rating.points),
-                            })}
-                          </small>
-                        </>
-                      ) : (
-                        richMessage('copy.SeasonReview.852bf68e8e')
-                      )}
-                    </td>
-                    <td>
-                      <b>{localizeValue(place.points)}</b>
-                    </td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
+        <Ranking key={year} w={w} ranking={season.ranking} />
       </Panel>
       <Panel
         title={displayMessage('copy.BallonDorView.44cae244aa')}
@@ -225,8 +250,8 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
       >
         <ol className={b.winners} aria-label={displayMessage('copy.BallonDorView.a88223ca47')}>
           {localizeValue(
-            winners.map(({ year: won, podium }) => (
-              <li key={won} className={ownClub(podium[0]!.club) ? b.own : undefined}>
+            winners.map(({ year: won, ranking }) => (
+              <li key={won} className={ownClub(ranking[0]!.club) ? b.own : undefined}>
                 <button
                   type="button"
                   data-ui="link"
@@ -239,8 +264,8 @@ export function BallonDorView({ w }: { w: BallonWorld }) {
                 >
                   {localizeValue(seasonName(won))}
                 </button>
-                <Player id={podium[0]!.id} name={podium[0]!.name} />
-                <ClubLink w={w} id={podium[0]!.club} crest={14} />
+                <Player id={ranking[0]!.id} name={ranking[0]!.name} />
+                <ClubLink w={w} id={ranking[0]!.club} crest={14} />
               </li>
             )),
           )}
