@@ -326,14 +326,6 @@
 - 261202 suggest WEB-120 T1148: 자동 모드 전부 위임 기본값에서 ENG seed finance 커리어가 1956년(6시즌째)에 팬 판정(ended: fans)으로 끝납니다. 같은 커리어를 WEB-45 기본(구단주 직접 보유)으로 두면 8시즌을 넘깁니다. 위임 담당자의 운영 품질이 자동 진행 플레이어를 6시즌 만에 탈락시키는지 측정하는 읽기를 제안합니다 (재현: simulatedWorld(CAREER finance, seasons 8)).
 - 261202 decided T1148: showcase clubgame 5안(구단 덱·철학 트리·부지 경영·운영 규칙서·이해관계자 정치) → 구단주 지시로 모두 폐기하고 공통 작업 T1147–T1150만 반영합니다. 원격 브랜치 ab/clubgame/a–e를 삭제했고 SHA는 STATE next의 ob02 줄에 남겼습니다.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1149 | ob02 | work/ob02 | 2a6dc1852bdd | 2026-12-02T01:13Z |
-| T1147 | ob02 | work/ob02 | 4de0d76c786e | 2026-12-02T01:34Z |
-| T1150 | ob02 | work/ob02 | 59b476703a81 | 2026-12-02T02:27Z |
-| T1148 | ob02 | work/ob02 | 22d1dae74310 | 2026-12-02T03:38Z |
-
 ## log
 - 261202 T1159 done
 - 261202 T1158 done
