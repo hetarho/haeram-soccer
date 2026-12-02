@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T07:36Z | T1155 | gusta-session-start-mp02-b0ecdafc | 50521041caa4 | c3233e2d44f788c92dd44eae |
+| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T07:43Z | - | gusta-session-start-mp02-b0ecdafc | 50521041caa4 | c3233e2d44f788c92dd44eae |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -332,8 +332,10 @@
 | T1147 | ob02 | work/ob02 | 4de0d76c786e | 2026-12-02T01:34Z |
 | T1150 | ob02 | work/ob02 | 59b476703a81 | 2026-12-02T02:27Z |
 | T1148 | ob02 | work/ob02 | 22d1dae74310 | 2026-12-02T03:38Z |
+| T1155 | mp02 | gusta-session-start-mp02-b0ecdafc | 50521041caa4 | 2026-12-02T07:43Z |
 
 ## log
+- 261202 T1155 done
 - 261202 gusta-create-task review/matchday-performance-261202 converted F1–F4 to T1155 T1156 T1157 T1158 and conditional release T1159
 - 261202 gusta-create-task review/matchday-performance-261202 start
 - 261202 gusta-review-code matchday-performance-261202 measured and left findings open
@@ -353,4 +355,3 @@
 - 261201 T1139 done
 - 261201 T1138 done
 - 261201 T1140 integrated
-- 261201 T1136 complete. Five Chromium shards passed on f17aa5b35, all seven restored browser journeys passed, and production returned the matching 0.8.36 assets.
