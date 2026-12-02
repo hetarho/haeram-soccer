@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| ob02 | hq-dev1-pve2-vm2 | pair | 2026-12-02T00:36Z | 2026-12-02T03:38Z | - | work/ob02 | 493680d5058c | 3e2962e091cd5863ff751eea |
+| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T06:36Z | - | gusta-session-start-mp02-b0ecdafc | 7abbffb5ff25 | c3233e2d44f788c92dd44eae |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
