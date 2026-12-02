@@ -1,0 +1,89 @@
+{
+  "seed": "perf-261027",
+  "days": 35,
+  "warm": 0,
+  "procs": 4,
+  "machine": {
+    "node": "v24.22.1",
+    "cpu": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "bundles": [
+    "fb5852654a286b914e1abfa7fbcace562f7e3877733158afcec7018c440165b3",
+    "e8b079e0d56134a3fce3b523c84cd0cfd7903d987bb606b94ec436353aec4579"
+  ],
+  "load1": [
+    3.56,
+    3.66,
+    3.72,
+    4.33,
+    4.94
+  ],
+  "affinity": "4-7",
+  "rawSha256": "2573f44a1cb9cdc7c8d12aa156645f110929f5bae0e4a88ed4b3b4066fe700b3",
+  "phases": {
+    "snapshot": {
+      "samples": 4,
+      "main": {
+        "ratio": 0.9772,
+        "lo": 0.8409,
+        "hi": 1.1355,
+        "call": "no difference",
+        "baseMedianMs": 908.0539999999999,
+        "candidateMedianMs": 920.8889999999997
+      },
+      "wall": {
+        "ratio": 1.0209,
+        "lo": 0.9031,
+        "hi": 1.154,
+        "call": "no difference",
+        "baseMedianMs": 1388.0327674999999,
+        "candidateMedianMs": 1508.6376860000005
+      },
+      "phaseMediansMs": {
+        "firstHelperPost": [
+          188.75949100000025,
+          183.5841814999999
+        ],
+        "helperTransport": [
+          14.963372000000163,
+          13.434711999999763
+        ]
+      }
+    },
+    "delta": {
+      "samples": 16,
+      "main": {
+        "ratio": 1.0435,
+        "lo": 1.0082,
+        "hi": 1.0846,
+        "call": "slower",
+        "baseMedianMs": 460.57100000000037,
+        "candidateMedianMs": 482.65099999999984
+      },
+      "wall": {
+        "ratio": 0.9744,
+        "lo": 0.9449,
+        "hi": 1.0086,
+        "call": "no difference",
+        "baseMedianMs": 624.7953805000006,
+        "candidateMedianMs": 592.1253350000006
+      },
+      "phaseMediansMs": {
+        "firstHelperPost": [
+          107.69104800000059,
+          105.47052299999996
+        ],
+        "helperTransport": [
+          1.2174544999998034,
+          1.1013539999994464
+        ]
+      }
+    },
+    "sameHash": true,
+    "hashes": [
+      "43e1fd010acc43e3234832461090d7ac4d8f46a8841d0d1b86cc8fcdfacb4162"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+diff --git a/apps/web/src/runtime/helperPool.ts b/apps/web/src/runtime/helperPool.ts
+index 29b1aac97..3dd533bb2 100644
+--- a/apps/web/src/runtime/helperPool.ts
++++ b/apps/web/src/runtime/helperPool.ts
+@@ -102,11 +102,15 @@ export class HelperPool {
+       this.engineShare ? Math.max(1, jobs.length - 1) : jobs.length,
+     );
+     const participants = Math.min(helpers + (this.engineShare ? 1 : 0), jobs.length);
++    const evenHelperJobs = Math.floor((helpers * jobs.length) / participants);
++    const extraEngineJobs =
++      participants > helpers ? Math.min(Math.floor(jobs.length / 20), evenHelperJobs - helpers) : 0;
++    const boundary = (share: number) =>
++      extraEngineJobs > 0
++        ? Math.floor((share * (evenHelperJobs - extraEngineJobs)) / helpers)
++        : Math.floor((share * jobs.length) / participants);
+     const shares = Array.from({ length: helpers }, (_, i) =>
+-      jobs.slice(
+-        Math.floor((i * jobs.length) / participants),
+-        Math.floor(((i + 1) * jobs.length) / participants),
+-      ),
++      jobs.slice(boundary(i), boundary(i + 1)),
+     );
+     return new Promise((resolve) => {
+       const answers: (RoundJobResult[] | undefined)[] = new Array(participants);
+@@ -155,7 +159,7 @@ export class HelperPool {
+           });
+         });
+         if (participants > helpers && !settled) {
+-          const local = jobs.slice(Math.floor((helpers * jobs.length) / participants));
++          const local = jobs.slice(boundary(helpers));
+           // The microtask starts only after prepareRound has played our match.
+           queueMicrotask(() => {
+             if (settled) return;

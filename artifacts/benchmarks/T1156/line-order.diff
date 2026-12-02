@@ -1,0 +1,112 @@
+diff --git a/packages/engine/src/aggregate/players.ts b/packages/engine/src/aggregate/players.ts
+index 200112ed2..3b884212c 100644
+--- a/packages/engine/src/aggregate/players.ts
++++ b/packages/engine/src/aggregate/players.ts
+@@ -40,7 +40,7 @@ import {
+   type AggregateExposure,
+ } from './participation';
+ import { creditMove, creditShot, creditWin, creditCard, moveTraits } from './count';
+-import { commonSpan, pairParticipants, playingSpan } from './timeline';
++import { canPairInLineOrder, commonSpan, pairParticipants, playingSpan } from './timeline';
+ import type {
+   AggregateAttribute,
+   AggregateAttributionTrace,
+@@ -889,8 +889,7 @@ function attributeSide(
+     for (let line = 0; line < n; line++)
+       if (attempts[line]! > 0)
+         creditMove(own.rows[line]!, traits, attempts[line]!, completed[line]!, broke[line]!);
+-    // An untraced placed call keeps a scratch move only for the pairs read below (`offsidePairs`,
+-    // `wins`); the line copies are made only for a recorded trace, which alone reads them (T986).
++    // An untraced placed call keeps scratch offside pairs for the failed-attempt deductions below.
+     const recorded = moveTrace?.[index];
+     const traced: AggregateTraceMove | undefined =
+       recorded ?? (placed ? emptyTraceMove() : undefined);
+@@ -967,17 +966,20 @@ function attributeSide(
+         opp.split,
+       );
+       if (placed) {
+-        const pairs = pairParticipants(
+-          actorCounts(0, won),
+-          split,
+-          ownSpans,
+-          oppSpans,
+-          winnerWeights.get(index) ?? opp.weights(period, role),
+-          (weights) => weightedIndex(r, weights),
+-        );
+-        split.fill(0);
+-        for (const pair of pairs) split[pair.other]!++;
+-        traced!.wins = pairs;
++        const actors = actorCounts(0, won);
++        if (recorded || !canPairInLineOrder(actors, split, ownSpans, oppSpans)) {
++          const pairs = pairParticipants(
++            actors,
++            split,
++            ownSpans,
++            oppSpans,
++            winnerWeights.get(index) ?? opp.weights(period, role),
++            (weights) => weightedIndex(r, weights),
++          );
++          split.fill(0);
++          for (const pair of pairs) split[pair.other]!++;
++          if (recorded) recorded.wins = pairs;
++        }
+       }
+       if (recorded) recorded.won = split.slice();
+       for (let line = 0; line < split.length; line++) {
+@@ -992,7 +994,10 @@ function attributeSide(
+   for (let i = 0; i < loose.length; i += 2) {
+     const role = ROLES.defend(LAST_BAND - loose[i]!, 'positioning');
+     const recovered = multinomialDraw(r, loose[i + 1]!, opp.weights(period, role));
+-    if (placed) {
++    if (
++      placed &&
++      (trace || !canPairInLineOrder(looseActors[i / 2]!, recovered, ownSpans, oppSpans))
++    ) {
+       const pairs = pairParticipants(
+         looseActors[i / 2]!,
+         recovered,
+diff --git a/packages/engine/src/aggregate/timeline.ts b/packages/engine/src/aggregate/timeline.ts
+index c62e49559..b94e86ff8 100644
+--- a/packages/engine/src/aggregate/timeline.ts
++++ b/packages/engine/src/aggregate/timeline.ts
+@@ -29,6 +29,40 @@ export function commonSpan(...spans: readonly PlayingSpan[]): PlayingSpan {
+   return { from, to };
+ }
+ 
++/**
++ * Certify a complete matching by walking both sets of credits in line order. Each shared
++ * chunk pairs the same number on both sides, without expanding either count into events.
++ * A failed certificate leaves the original matching and any conditional draws to the caller.
++ */
++export function canPairInLineOrder(
++  actors: readonly number[],
++  recipients: readonly number[],
++  actorSpans: readonly PlayingSpan[],
++  recipientSpans: readonly PlayingSpan[],
++): boolean {
++  let actor = -1,
++    recipient = -1,
++    actorLeft = 0,
++    recipientLeft = 0;
++  for (;;) {
++    while (actorLeft === 0 && actor + 1 < actors.length) {
++      actorLeft = actors[++actor]!;
++      if (!Number.isSafeInteger(actorLeft) || actorLeft < 0) return false;
++    }
++    while (recipientLeft === 0 && recipient + 1 < recipients.length) {
++      recipientLeft = recipients[++recipient]!;
++      if (!Number.isSafeInteger(recipientLeft) || recipientLeft < 0) return false;
++    }
++    if (actorLeft === 0 || recipientLeft === 0) return actorLeft === recipientLeft;
++    const a = actorSpans[actor],
++      b = recipientSpans[recipient];
++    if (!a || !b || !(Math.min(a.to, b.to) > Math.max(a.from, b.from))) return false;
++    const paired = Math.min(actorLeft, recipientLeft);
++    actorLeft -= paired;
++    recipientLeft -= paired;
++  }
++}
++
+ /**
+  * Maximum matching of existing integer marginals. Only an unmatched credit is conditioned on
+  * the actor's common playing time; feasible draws keep every player's count and consume no RNG.

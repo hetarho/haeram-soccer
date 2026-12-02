@@ -1,0 +1,68 @@
+{
+  "fixtureDays": [
+    {
+      "day": 7,
+      "kind": "league"
+    },
+    {
+      "day": 14,
+      "kind": "league"
+    },
+    {
+      "day": 21,
+      "kind": "league"
+    },
+    {
+      "day": 28,
+      "kind": "league"
+    },
+    {
+      "day": 32,
+      "kind": "cup"
+    },
+    {
+      "day": 35,
+      "kind": "league"
+    }
+  ],
+  "byKind": {
+    "league": {
+      "pairs": 60,
+      "cpu": {
+        "base": 686.6325000000006,
+        "candidate": 670.7019999999998,
+        "ratio": 0.981,
+        "lo": 0.9682,
+        "hi": 0.9912,
+        "call": "faster"
+      },
+      "wall": {
+        "base": 689.0407300000002,
+        "candidate": 673.2907890000001,
+        "ratio": 0.9854,
+        "lo": 0.9723,
+        "hi": 0.994,
+        "call": "faster"
+      }
+    },
+    "cup": {
+      "pairs": 12,
+      "cpu": {
+        "base": 247.03750000000036,
+        "candidate": 247.16600000000017,
+        "ratio": 0.9966,
+        "lo": 0.9655,
+        "hi": 1.0259,
+        "call": "no difference"
+      },
+      "wall": {
+        "base": 248.72673100000065,
+        "candidate": 247.67003999999906,
+        "ratio": 0.9943,
+        "lo": 0.9676,
+        "hi": 1.0227,
+        "call": "no difference"
+      }
+    }
+  }
+}

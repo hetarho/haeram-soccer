@@ -1,0 +1,70 @@
+{
+  "base": {
+    "eras": [
+      1950,
+      1996,
+      2024
+    ],
+    "seeds": [
+      "perf-261027",
+      "T1156-independent"
+    ],
+    "coverage": {
+      "certified": 0,
+      "certifiedUnequalSpells": 0,
+      "winsConditionalDraws": 1089,
+      "recoveriesConditionalDraws": 97,
+      "matches": 300,
+      "substitutes": 1596,
+      "yellows": 1134,
+      "dismissals": 21,
+      "extraTime": 36,
+      "shootouts": 18,
+      "scripts": 108,
+      "scriptsWithDismissals": 8,
+      "scriptsWithExtraTime": 13,
+      "recordOnly": 0,
+      "ownRoundDays": 6
+    },
+    "hashes": {
+      "records": "97dcf849d063c53c2aac7acf3d7f8ce0c202b87e40ebc7010517b31bba79acb2",
+      "watched": "0486727e1675e0de36f552f5cc1f8bf1e349b803555b16eb3c2c1ad87e2be541",
+      "streams": "c588e11eef12f106afb8487b96cffc1d463083644c27078e7d8014f536fa6129",
+      "worlds": "36ca1f8da6f7fa5af54cbbd0b76891bdf1a2c638cdfb7ed214fcf371dd7d076d"
+    }
+  },
+  "candidate": {
+    "eras": [
+      1950,
+      1996,
+      2024
+    ],
+    "seeds": [
+      "perf-261027",
+      "T1156-independent"
+    ],
+    "coverage": {
+      "certified": 183394,
+      "certifiedUnequalSpells": 69203,
+      "winsConditionalDraws": 1089,
+      "recoveriesConditionalDraws": 97,
+      "matches": 300,
+      "substitutes": 1596,
+      "yellows": 1134,
+      "dismissals": 21,
+      "extraTime": 36,
+      "shootouts": 18,
+      "scripts": 108,
+      "scriptsWithDismissals": 8,
+      "scriptsWithExtraTime": 13,
+      "recordOnly": 0,
+      "ownRoundDays": 6
+    },
+    "hashes": {
+      "records": "97dcf849d063c53c2aac7acf3d7f8ce0c202b87e40ebc7010517b31bba79acb2",
+      "watched": "0486727e1675e0de36f552f5cc1f8bf1e349b803555b16eb3c2c1ad87e2be541",
+      "streams": "c588e11eef12f106afb8487b96cffc1d463083644c27078e7d8014f536fa6129",
+      "worlds": "36ca1f8da6f7fa5af54cbbd0b76891bdf1a2c638cdfb7ed214fcf371dd7d076d"
+    }
+  }
+}

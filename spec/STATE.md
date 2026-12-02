@@ -74,8 +74,6 @@
 | T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | todo |
 | T1149 | Ballon d'Or top-ten ranking with 더 보기 | PLAYER HIST WEB | - | todo |
 | T1150 | One player sheet for every player | WEB | - | todo |
-| T1156 | Skip provably feasible unobserved attribution pairing | ARCH | - | todo |
-| T1157 | Balance the fixture helper critical path | ARCH | T1155 T1156 | todo |
 | T1158 | Profile and trim the final match-day settlement | ARCH | T1157 | todo |
 | T1159 | Prepare the compatible match-day patch when warranted | ARCH | T1155 T1156 T1157 T1158 | todo |
 
