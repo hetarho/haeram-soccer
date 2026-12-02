@@ -70,7 +70,6 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | doing@261202.ob02 |
-| T1150 | One player sheet for every player | WEB | - | doing@261202.ob02 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
