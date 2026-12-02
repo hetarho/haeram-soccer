@@ -9,7 +9,7 @@ import { useGameState } from '../../runtime/store';
 import { AnimatedMoney } from './AnimatedMoney';
 import { Dialog } from '../../shared/ui/Dialog';
 import { openStrategyBoard } from '../../shared/routing/state';
-import { ClubBudget, OwnerFunds, type OwnerStrategyControl } from '../../entities/office';
+import { ClubBudget, OwnerFunds } from '../../entities/office';
 import { TabList, TabPanel } from '../../shared/ui/PageTabs';
 import { compactMoney, money } from '../../presentation/format';
 import { cashState } from '../../entities/player';
@@ -17,10 +17,12 @@ import s from '../../shared/ui/styles/App.module.css';
 import o from '../../shared/ui/styles/OwnerSheet.module.css';
 
 type MoneyTab = 'club' | 'owner';
-type MoneyReturn = { world: string; control: OwnerStrategyControl; injectionPercent: number };
+/** The money dialog a board visit from 내 자산 returns to (→WEB-114). */
+type MoneyReturn = { world: string };
 /**
- * 자금 관리 (→WEB-114): the HUD money action's dialog. 구단 예산 reads the club's money season by
- * season; 내 자산, for an owner, shows where his own money goes and moves it.
+ * 자금 관리 (→WEB-114): the HUD money action's dialog. Both tabs only read: 구단 예산 the club's
+ * money season by season; 내 자산, for an owner, where his own money goes, with one way to the
+ * board's owner group that moves it.
  */
 export function MoneySheet({
   w,
@@ -33,7 +35,7 @@ export function MoneySheet({
   client?: GameClient;
   onClose: () => void;
   returning?: MoneyReturn;
-  onOpenStrategy: (control: OwnerStrategyControl, injectionPercent: number) => void;
+  onOpenStrategy: () => void;
 }) {
   useTextLocale();
   const [tab, setTab] = useState<MoneyTab>(returning ? 'owner' : 'club');
@@ -41,9 +43,7 @@ export function MoneySheet({
   useEffect(() => {
     if (!returning) return;
     const frame = requestAnimationFrame(() => {
-      const action = body.current?.querySelector<HTMLButtonElement>(
-        `[data-owner-strategy="${returning.control}"]`,
-      );
+      const action = body.current?.querySelector<HTMLButtonElement>('[data-office-link="owner"]');
       action?.focus();
     });
     return () => cancelAnimationFrame(frame);
@@ -78,11 +78,7 @@ export function MoneySheet({
                 tab === 'club' ? (
                   <ClubBudget w={w} titled={false} />
                 ) : (
-                  <OwnerFunds
-                    client={client}
-                    initialInjection={returning?.injectionPercent}
-                    onOpenStrategy={onOpenStrategy}
-                  />
+                  <OwnerFunds client={client} onOpenStrategy={onOpenStrategy} />
                 ),
               )}
             </div>
@@ -188,27 +184,21 @@ export function HudCash({ client }: { client?: GameClient } = {}) {
           client={client}
           returning={returning}
           onClose={close}
-          onOpenStrategy={(control, injectionPercent) => {
+          onOpenStrategy={() => {
             history.replaceState(
-              {
-                ...history.state,
-                ownerMoney: { world: w.id, control, injectionPercent } satisfies MoneyReturn,
-              },
+              { ...history.state, ownerMoney: { world: w.id } satisfies MoneyReturn },
               '',
             );
             setOpen(false);
             setReturning(undefined);
             const previous = location.href;
-            openStrategyBoard('owner', control);
+            openStrategyBoard('owner');
             if (location.href === previous) {
-              // The same editor can be reopened from its own HUD. Back still returns to that sheet.
+              // The group can be reopened over itself from the HUD. Back still returns to the sheet.
               history.pushState({ ...history.state, ownerMoney: undefined }, '', previous);
-              requestAnimationFrame(() => {
-                const editor = document.querySelector<HTMLElement>(
-                  `#strategy-editor-owner [data-control="${control}"]`,
-                );
-                editor?.focus();
-              });
+              requestAnimationFrame(() =>
+                document.querySelector<HTMLElement>('#strategy-editor-owner')?.focus(),
+              );
             }
           }}
         />

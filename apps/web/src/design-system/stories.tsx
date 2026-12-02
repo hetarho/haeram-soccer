@@ -50,7 +50,7 @@ import { ProgressControls, ProgressOverview } from '../widgets/progress-controls
 import { ControllerBackgrounds } from './ControllerBackgrounds';
 import { ProgressModeSwitch } from '../widgets/progress-controls';
 import { HudCash } from '../app/ui/HudCash';
-import { OwnerSheetBody } from '../entities/office';
+import { OwnerSheetBody, OwnerStrategyBody } from '../entities/office';
 import { GameOver } from '../pages/game-over';
 import { FAN_MOOD } from '../../../../packages/engine/src/owner-config';
 import { AppMenu } from '../app/ui/AppMenu';
@@ -986,7 +986,10 @@ function OwnerStory({ runtime, notify }: { runtime: Runtime; notify: (message: s
         <CashAlarm />
       </Section>
       <Section title={displayMessage('copy.stories.947e7c6b60')}>
-        <OwnerSheetBody
+        <OwnerSheetBody key={state} w={w as World} onOpenStrategy={() => {}} />
+      </Section>
+      <Section title={displayMessage('office.strategy.title')}>
+        <OwnerStrategyBody
           key={state}
           w={w as World}
           sending={false}

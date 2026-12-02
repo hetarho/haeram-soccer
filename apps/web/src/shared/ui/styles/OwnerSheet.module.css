@@ -228,7 +228,7 @@
 }
 
 /* 내 자산: where the owner's money goes — the business, living costs and the club — side by
-   side, then its seasons and the controls that move it. */
+   side, then its seasons and what is applied, with the way to the office board that moves it. */
 .flows {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -289,10 +289,6 @@
 }
 .flowFacts > [data-total] dd {
   font-weight: 800;
-}
-.moveTitle {
-  margin: 8px 0 0;
-  font-size: 16px;
 }
 .anchor {
   scroll-margin-top: 12px;

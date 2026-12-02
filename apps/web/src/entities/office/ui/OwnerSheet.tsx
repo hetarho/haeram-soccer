@@ -2,7 +2,6 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useEffect, useId, useRef, useState } from 'react';
-import { openStrategyBoard } from '../../../shared/routing/state';
 import type { DividendShare } from '../../../../../../packages/contracts/src/owner';
 import type { Command, World } from '../../../../../../packages/contracts/src/types';
 import {
@@ -37,14 +36,12 @@ import {
   type OwnerSeasonRow,
 } from '../lib/ownerFigures';
 import s from '../../../shared/ui/styles/OwnerSheet.module.css';
+import { OfficeLink } from './OfficeLink';
 
 const NO_FLOWS = { business: '0', living: '0', injected: '0', dividend: '0' };
 /** A change's tone by sign (→DESIGN-SYSTEM: a rise in red, a fall in blue). */
 const tone = (value: bigint | number) => (value > 0 ? s.up : value < 0 ? s.down : undefined);
 const odds = (chance: number) => percent(chance * 100, 100);
-
-export type OwnerStrategyControl = 'stake' | 'dividend';
-type OpenOwnerStrategy = (control: OwnerStrategyControl, injectionPercent: number) => void;
 
 export interface OwnerSheetBodyProps {
   w: World;
@@ -57,25 +54,43 @@ export interface OwnerSheetBodyProps {
   onCommand(command: Command, success: string): Promise<boolean>;
 }
 
-/** The owner’s money, financial history and single injection draft in the HUD. */
-export function OwnerSheetBody({
-  w,
-  lock,
-  sending,
-  message,
-  onCommand,
-  onOpenStrategy,
-  initialInjection = 0,
-}: OwnerSheetBodyProps & { onOpenStrategy?: OpenOwnerStrategy; initialInjection?: number }) {
+/** The FFP room left for injections, when the cap applies (→OWNER-10). */
+function FfpRoom({ w }: { w: World }) {
+  useTextLocale();
+  const ffp = ffpRoom(w);
+  if (!ffp) return null;
+  return (
+    <p className={s.note} data-testid="owner-ffp">
+      {richMessage('copy.OwnerSheet.b6382bb843', {
+        p0: <b>{localizeValue(ownMoney(w, ffp.left))}</b>,
+        p1: seasonName(ffp.from),
+        p2: FFP.window,
+        p3: (ffp.euros / 1_000_000).toFixed(0),
+        p4: ownMoney(w, ffp.cap),
+        p5: ' ',
+        p6: ownMoney(w, ffp.used),
+      })}
+    </p>
+  );
+}
+
+/** Why nothing can go in now: the FFP room used up, or no fortune above zero. */
+function noInjection(w: World) {
+  const ffp = ffpRoom(w);
+  return ffp && BigInt(ffp.left) <= 0n
+    ? sourceMessage('copy.OwnerSheet.903a277fe8')
+    : sourceMessage('copy.OwnerSheet.fd69e56359');
+}
+
+/**
+ * 내 자산 in the HUD's money dialog (→WEB-114): the owner's money, where it goes and its seasons,
+ * then the applied stake and dividend and the injection room. It only reads; its one action opens
+ * the board's owner group, where all three are set.
+ */
+export function OwnerSheetBody({ w, onOpenStrategy }: { w: World; onOpenStrategy?: () => void }) {
   useTextLocale();
   const owner = w.owner!;
   const id = useId();
-  const [injectionPercent, setInjectionPercent] = useState(initialInjection);
-  const open = (control: OwnerStrategyControl) =>
-    onOpenStrategy
-      ? onOpenStrategy(control, injectionPercent)
-      : openStrategyBoard('owner', control);
-  const disabled = !!lock || sending;
   const identity = ownerIdentity(owner);
   const office = useOfficeRead(w);
   const statuses = ownerStatuses(w);
@@ -84,19 +99,11 @@ export function OwnerSheetBody({
 
   const business = stakeOutlook(w, owner.stake);
   const limit = injectionLimit(w);
-  const ffp = ffpRoom(w);
-  const injection = ((BigInt(limit.max) * BigInt(injectionPercent)) / 100n).toString();
-  const chosen = BigInt(injection) > 0n ? injection : undefined;
-  const put = chosen === undefined ? undefined : injectionOutlook(w, chosen);
   const fortune = BigInt(owner.fortune);
   const left = settlementsLeft(w),
     expected = BigInt(stakeExpectation(business.chance, business.amount, left)),
     rows = ownerSeasonRows(w, office?.ownerFlows ?? NO_FLOWS),
     now = rows.at(-1)!;
-  const jump = (target: string) =>
-    document
-      .getElementById(`${id}-${target}`)
-      ?.scrollIntoView({ block: 'start', behavior: 'smooth' });
   return (
     <div className={s.sheet} data-testid="owner-sheet">
       <Card
@@ -141,18 +148,6 @@ export function OwnerSheetBody({
             title={localizeValue(
               ownMoney(w, fortune > 0n ? (fortune * BigInt(owner.stake)) / 100n : 0n),
             )}
-            actions={
-              <button
-                type="button"
-                data-ui="link"
-                data-owner-strategy="stake"
-                onClick={() => open('stake')}
-              >
-                {richMessage('office.strategy.open', {
-                  setting: sourceMessage('copy.influences.db4838080d'),
-                })}
-              </button>
-            }
           >
             <p>
               {richMessage('owner.flows.businessBody', {
@@ -181,23 +176,6 @@ export function OwnerSheetBody({
             surface="detail"
             meta={displayMessage('owner.flows.club')}
             title={localizeValue(ownMoney(w, now.injected))}
-            actions={
-              <>
-                <button type="button" data-ui="link" onClick={() => jump('inject')}>
-                  {richMessage('owner.flows.injectAction')}
-                </button>
-                <button
-                  type="button"
-                  data-ui="link"
-                  data-owner-strategy="dividend"
-                  onClick={() => open('dividend')}
-                >
-                  {richMessage('office.strategy.open', {
-                    setting: sourceMessage('copy.influences.9ecab69458'),
-                  })}
-                </button>
-              </>
-            }
           >
             <p>
               {richMessage('owner.flows.clubBody', {
@@ -211,133 +189,33 @@ export function OwnerSheetBody({
 
       <OwnerHistory w={w} rows={rows} />
 
-      <h3 className={s.moveTitle}>{richMessage('owner.move.title')}</h3>
-      <section className={s.section} aria-labelledby={`${id}-inject`}>
-        <h3 id={`${id}-inject`} className={s.anchor}>
-          {richMessage('copy.OwnerSheet.3defbad5e4', {
-            p0: (
-              <span>
-                {richMessage('copy.OwnerSheet.16175e8ef5', { p0: ownMoney(w, limit.max) })}
-              </span>
-            ),
-          })}
-        </h3>
-        {localizeValue(
-          ffp && (
-            <p className={s.note} data-testid="owner-ffp">
-              {richMessage('copy.OwnerSheet.b6382bb843', {
-                p0: <b>{localizeValue(ownMoney(w, ffp.left))}</b>,
-                p1: seasonName(ffp.from),
-                p2: FFP.window,
-                p3: (ffp.euros / 1_000_000).toFixed(0),
-                p4: ownMoney(w, ffp.cap),
-                p5: ' ',
-                p6: ownMoney(w, ffp.used),
-              })}
-            </p>
-          ),
-        )}
-        {localizeValue(
-          BigInt(limit.max) > 0n ? (
-            <>
-              <label className={s.slider}>
-                <span>
-                  {richMessage('copy.OwnerSheet.afcd2e5f12', {
-                    p0: <b>{localizeValue(ownMoney(w, injection))}</b>,
-                    p1: injectionPercent,
-                  })}
-                </span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={injectionPercent}
-                  aria-label={displayMessage('copy.OwnerSheet.b7000c2d83')}
-                  aria-valuetext={displayMessage('copy.OwnerSheet.556357ca07', {
-                    p0: ownMoney(w, injection),
-                    p1: injectionPercent,
-                  })}
-                  disabled={sending}
-                  onChange={(event) => setInjectionPercent(Number(event.currentTarget.value))}
-                />
-                <span className={s.sliderScale} aria-hidden="true">
-                  <span>{localizeValue(ownMoney(w, '0'))}</span>
-                  <span>{localizeValue(ownMoney(w, limit.max))}</span>
-                </span>
-              </label>
+      <section className={s.section} aria-labelledby={`${id}-move`} data-testid="owner-applied">
+        <h3 id={`${id}-move`}>{richMessage('owner.move.title')}</h3>
+        <dl className={s.facts}>
+          <div>
+            <dt>{richMessage('copy.influences.db4838080d')}</dt>
+            <dd>{localizeValue(percent(owner.stake, 100))}</dd>
+          </div>
+          <div>
+            <dt>{richMessage('copy.influences.9ecab69458')}</dt>
+            <dd>{localizeValue(percent(owner.dividendShare, 100))}</dd>
+          </div>
+          <div>
+            <dt>{richMessage('copy.OwnerEras.64a6c964ab')}</dt>
+            <dd>
               {localizeValue(
-                put && chosen ? (
-                  <dl className={s.facts}>
-                    <div>
-                      <dt>{richMessage('copy.HudCash.5008c66043')}</dt>
-                      <dd>
-                        {localizeValue(ownMoney(w, w.cash))} →{' '}
-                        <b className={s.up}>{localizeValue(ownMoney(w, put.cash))}</b>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{richMessage('copy.InvestmentTotals.aa2afbf21f')}</dt>
-                      <dd>
-                        {localizeValue(ownMoney(w, owner.fortune))} →{localizeValue(' ')}
-                        <b className={s.down}>{localizeValue(ownMoney(w, put.fortune))}</b>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>{richMessage('copy.ClubOverview.27bdec9180')}</dt>
-                      <dd>
-                        {localizeValue(
-                          put.mood === undefined ? (
-                            sourceMessage('copy.OwnerSheet.5dfb4506d1', {
-                              p0: FAN_MOOD.injection.perPercent,
-                              p1: FAN_MOOD.injection.max,
-                            })
-                          ) : (
-                            <b className={tone(put.mood)}>{localizeValue(moodChange(put.mood))}</b>
-                          ),
-                        )}
-                      </dd>
-                    </div>
-                  </dl>
-                ) : (
-                  <p className={s.note}>{richMessage('copy.OwnerSheet.266a5d0ae2')}</p>
-                ),
+                BigInt(limit.max) > 0n
+                  ? sourceMessage('copy.OwnerSheet.16175e8ef5', { p0: ownMoney(w, limit.max) })
+                  : noInjection(w),
               )}
-            </>
-          ) : (
-            <p className={s.note}>
-              {localizeValue(
-                ffp && BigInt(ffp.left) <= 0n
-                  ? sourceMessage('copy.OwnerSheet.903a277fe8')
-                  : sourceMessage('copy.OwnerSheet.fd69e56359'),
-              )}
-            </p>
-          ),
-        )}
+            </dd>
+          </div>
+        </dl>
+        <FfpRoom w={w} />
         <div className={s.actions}>
-          <button
-            type="button"
-            data-ui="primary"
-            disabled={disabled || !chosen}
-            onClick={async () => {
-              if (!chosen) return;
-              const done = await onCommand(
-                { type: 'owner-inject', amount: chosen },
-                sourceMessage('copy.OwnerSheet.627f05f52c', { p0: ownMoney(w, chosen) }),
-              );
-              if (done) setInjectionPercent(0);
-            }}
-          >
-            {localizeValue(
-              chosen
-                ? sourceMessage('copy.OwnerSheet.24d161b034', { p0: ownMoney(w, chosen) })
-                : sourceMessage('copy.OwnerSheet.cb210a20d7'),
-            )}
-          </button>
+          <OfficeLink group="owner" onOpen={onOpenStrategy} />
         </div>
       </section>
-
-      <OwnerFeedback lock={lock} message={message} />
     </div>
   );
 }
@@ -360,7 +238,139 @@ function OwnerFeedback({ lock, message }: Pick<OwnerSheetBodyProps, 'lock' | 'me
   );
 }
 
-/** The two recurring owner policies use the same previews and guarded commands as the money sheet. */
+/**
+ * 자금 투입 on the board's owner group (→OWNER-9/10, WEB-116): a draft share of what the fortune can
+ * put in, its effect on both purses and 팬 민심, and the FFP room; the draft previews while locked.
+ */
+function OwnerInjection({
+  w,
+  disabled,
+  sending,
+  onCommand,
+}: Pick<OwnerSheetBodyProps, 'w' | 'sending' | 'onCommand'> & { disabled: boolean }) {
+  useTextLocale();
+  const owner = w.owner!;
+  const id = useId();
+  const [injectionPercent, setInjectionPercent] = useState(0);
+  const limit = injectionLimit(w);
+  const injection = ((BigInt(limit.max) * BigInt(injectionPercent)) / 100n).toString();
+  const chosen = BigInt(injection) > 0n ? injection : undefined;
+  const put = chosen === undefined ? undefined : injectionOutlook(w, chosen);
+  return (
+    <section
+      className={s.section}
+      data-surface="sheet"
+      data-control="inject"
+      aria-labelledby={`${id}-inject`}
+    >
+      <h3 id={`${id}-inject`} className={s.anchor}>
+        {richMessage('copy.OwnerSheet.3defbad5e4', {
+          p0: (
+            <span>{richMessage('copy.OwnerSheet.16175e8ef5', { p0: ownMoney(w, limit.max) })}</span>
+          ),
+        })}
+      </h3>
+      <FfpRoom w={w} />
+      {localizeValue(
+        BigInt(limit.max) > 0n ? (
+          <>
+            <label className={s.slider}>
+              <span>
+                {richMessage('copy.OwnerSheet.afcd2e5f12', {
+                  p0: <b>{localizeValue(ownMoney(w, injection))}</b>,
+                  p1: injectionPercent,
+                })}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={injectionPercent}
+                aria-label={displayMessage('copy.OwnerSheet.b7000c2d83')}
+                aria-valuetext={displayMessage('copy.OwnerSheet.556357ca07', {
+                  p0: ownMoney(w, injection),
+                  p1: injectionPercent,
+                })}
+                disabled={sending}
+                onChange={(event) => setInjectionPercent(Number(event.currentTarget.value))}
+              />
+              <span className={s.sliderScale} aria-hidden="true">
+                <span>{localizeValue(ownMoney(w, '0'))}</span>
+                <span>{localizeValue(ownMoney(w, limit.max))}</span>
+              </span>
+            </label>
+            {localizeValue(
+              put && chosen ? (
+                <dl className={s.facts}>
+                  <div>
+                    <dt>{richMessage('copy.HudCash.5008c66043')}</dt>
+                    <dd>
+                      {localizeValue(ownMoney(w, w.cash))} →{' '}
+                      <b className={s.up}>{localizeValue(ownMoney(w, put.cash))}</b>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{richMessage('copy.InvestmentTotals.aa2afbf21f')}</dt>
+                    <dd>
+                      {localizeValue(ownMoney(w, owner.fortune))} →{localizeValue(' ')}
+                      <b className={s.down}>{localizeValue(ownMoney(w, put.fortune))}</b>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{richMessage('copy.ClubOverview.27bdec9180')}</dt>
+                    <dd>
+                      {localizeValue(
+                        put.mood === undefined ? (
+                          sourceMessage('copy.OwnerSheet.5dfb4506d1', {
+                            p0: FAN_MOOD.injection.perPercent,
+                            p1: FAN_MOOD.injection.max,
+                          })
+                        ) : (
+                          <b className={tone(put.mood)}>{localizeValue(moodChange(put.mood))}</b>
+                        ),
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+              ) : (
+                <p className={s.note}>{richMessage('copy.OwnerSheet.266a5d0ae2')}</p>
+              ),
+            )}
+          </>
+        ) : (
+          <p className={s.note}>{localizeValue(noInjection(w))}</p>
+        ),
+      )}
+      <div className={s.actions}>
+        <button
+          type="button"
+          data-ui="primary"
+          disabled={disabled || !chosen}
+          onClick={async () => {
+            if (!chosen) return;
+            const done = await onCommand(
+              { type: 'owner-inject', amount: chosen },
+              sourceMessage('copy.OwnerSheet.627f05f52c', { p0: ownMoney(w, chosen) }),
+            );
+            if (done) setInjectionPercent(0);
+          }}
+        >
+          {localizeValue(
+            chosen
+              ? sourceMessage('copy.OwnerSheet.24d161b034', { p0: ownMoney(w, chosen) })
+              : sourceMessage('copy.OwnerSheet.cb210a20d7'),
+          )}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * The board's owner group (→WEB-116): 자금 투입 and the two recurring owner policies, with their
+ * previews and guarded commands.
+ */
 export function OwnerStrategyBody({ w, lock, sending, message, onCommand }: OwnerSheetBodyProps) {
   useTextLocale();
   const owner = w.owner!;
@@ -376,6 +386,7 @@ export function OwnerStrategyBody({ w, lock, sending, message, onCommand }: Owne
   const own = w.clubs.find((club) => club.id === w.playerClub)!;
   return (
     <div className={s.ownerStrategy} data-testid="owner-strategy">
+      <OwnerInjection w={w} disabled={disabled} sending={sending} onCommand={onCommand} />
       <section
         className={s.section}
         data-surface="sheet"
@@ -629,20 +640,19 @@ function OwnerHistory({ w, rows }: { w: World; rows: readonly OwnerSeasonRow[] }
 }
 
 /**
- * The 구단주 sheet (→WEB-114): opened from the HUD's fortune while the clock runs, its controls
- * locked as →WEB-97 locks every management change. Each command goes through the client, so its
- * outcome card shows once the sheet closes (→WEB-36).
+ * The owner's money: 내 자산 in the HUD's money dialog, which only reads, or (`strategy`) the
+ * board's owner group, whose controls lock as →WEB-97 locks every management change. Each command
+ * goes through the client, so its outcome card shows once no dialog covers it (→WEB-36).
  */
 export function OwnerFunds({
   client,
   strategy = false,
   onOpenStrategy,
-  initialInjection,
 }: {
   client?: GameClient;
   strategy?: boolean;
-  onOpenStrategy?: OpenOwnerStrategy;
-  initialInjection?: number;
+  /** Opens the board's owner group from 내 자산; the board opens itself by default. */
+  onOpenStrategy?: () => void;
 }) {
   useTextLocale();
   const w = useGameState((state) => state.view?.world);
@@ -677,14 +687,9 @@ export function OwnerFunds({
       setSending(false);
     }
   };
-  const props = { w, lock, sending, message, onCommand: send };
   return strategy ? (
-    <OwnerStrategyBody {...props} />
+    <OwnerStrategyBody w={w} lock={lock} sending={sending} message={message} onCommand={send} />
   ) : (
-    <OwnerSheetBody
-      {...props}
-      onOpenStrategy={onOpenStrategy}
-      initialInjection={initialInjection}
-    />
+    <OwnerSheetBody w={w} onOpenStrategy={onOpenStrategy} />
   );
 }

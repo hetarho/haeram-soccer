@@ -1,0 +1,10 @@
+/* The one way from a reading page to the office board group that sets what it reads. */
+.officeLink {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  max-width: 100%;
+}

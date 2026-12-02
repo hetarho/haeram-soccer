@@ -377,7 +377,6 @@ export function ClubBudget({
   currentActions,
   currentDetails,
   strategyFacts,
-  onOpenStrategy,
 }: {
   w: World;
   titled?: boolean;
@@ -385,7 +384,6 @@ export function ClubBudget({
   currentDetails?: ReactNode;
   /** The applied choices read from the world alone: shown whatever season or read is loaded. */
   strategyFacts?: ReactNode;
-  onOpenStrategy?: () => void;
 }) {
   useTextLocale();
   const office = useStoppedRead('office', w.id);
@@ -399,23 +397,9 @@ export function ClubBudget({
   const current = !budget || budget.year === w.year;
   const code = clubOf(w).country;
   const money = (value: string) => <Money value={value} code={code} year={w.year} plain />;
-  // The applied choices and the board link need no office read, so they stay while the clock runs
-  // and while an earlier season is shown (→WEB-14).
-  const strategy = (
-    <>
-      {strategyFacts}
-      {onOpenStrategy && (
-        <button
-          type="button"
-          data-ui="secondary"
-          className={s.boardAction}
-          onClick={onOpenStrategy}
-        >
-          {richMessage('office.strategy.title')}
-        </button>
-      )}
-    </>
-  );
+  // The applied choices need no office read, so they stay while the clock runs and while an
+  // earlier season is shown (→WEB-14); the area's page carries the way to the board.
+  const strategy = strategyFacts;
   return (
     <section
       className={s.budget}
