@@ -30,6 +30,40 @@ export function commonSpan(...spans: readonly PlayingSpan[]): PlayingSpan {
 }
 
 /**
+ * Certify a complete matching by walking both sets of credits in line order. Each shared
+ * chunk pairs the same number on both sides, without expanding either count into events.
+ * A failed certificate leaves the original matching and any conditional draws to the caller.
+ */
+export function canPairInLineOrder(
+  actors: readonly number[],
+  recipients: readonly number[],
+  actorSpans: readonly PlayingSpan[],
+  recipientSpans: readonly PlayingSpan[],
+): boolean {
+  let actor = -1,
+    recipient = -1,
+    actorLeft = 0,
+    recipientLeft = 0;
+  for (;;) {
+    while (actorLeft === 0 && actor + 1 < actors.length) {
+      actorLeft = actors[++actor]!;
+      if (!Number.isSafeInteger(actorLeft) || actorLeft < 0) return false;
+    }
+    while (recipientLeft === 0 && recipient + 1 < recipients.length) {
+      recipientLeft = recipients[++recipient]!;
+      if (!Number.isSafeInteger(recipientLeft) || recipientLeft < 0) return false;
+    }
+    if (actorLeft === 0 || recipientLeft === 0) return actorLeft === recipientLeft;
+    const a = actorSpans[actor],
+      b = recipientSpans[recipient];
+    if (!a || !b || !(Math.min(a.to, b.to) > Math.max(a.from, b.from))) return false;
+    const paired = Math.min(actorLeft, recipientLeft);
+    actorLeft -= paired;
+    recipientLeft -= paired;
+  }
+}
+
+/**
  * Maximum matching of existing integer marginals. Only an unmatched credit is conditioned on
  * the actor's common playing time; feasible draws keep every player's count and consume no RNG.
  * The recipient's original weight is restricted by the fraction of his spell shared with the
