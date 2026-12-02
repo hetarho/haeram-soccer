@@ -9,18 +9,25 @@ import s from '../../../shared/ui/TextLink.module.css';
 /**
  * Whether club `id`'s open team sheet stays covered once the club stack is cut back to it, so
  * opening it from `link` must mount it again on top (→WEB-58). Cutting back closes the team sheets
- * above it and what they opened; a link outside every team sheet sits in another layer over it,
- * and a player sheet over it stays open. Named in its own sheet, or in another team sheet with no
- * player sheet over it, it is simply returned to as it is.
+ * above it and what they opened; anything else over it stays — a link outside every team sheet
+ * sits in such a layer, a player sheet stays open, and a layer between it and the next team sheet
+ * (a career it opened) outlives the cut. Named in its own sheet, or in the team sheet right above
+ * it with no player sheet over it, it is simply returned to as it is. Exit-animation copies
+ * (`aria-hidden`) are not sheets.
  */
 function covered(link: Element, id: string) {
-  const sheets = [...document.querySelectorAll('[data-club-sheet]')];
-  const sheet = sheets.find((node) => node.getAttribute('data-club-sheet') === id);
+  const sheet = [...document.querySelectorAll('[data-club-sheet]')].find(
+    (node) => node.getAttribute('data-club-sheet') === id && !node.closest('[aria-hidden="true"]'),
+  );
   if (!sheet) return false;
   const from = link.closest('[data-club-sheet]');
   if (from === sheet) return false;
   if (!from) return true;
-  return layersAbove(sheet).some((layer) => layer.dataset.layer === 'player-sheet');
+  const above = layersAbove(sheet);
+  return (
+    above.findIndex((layer) => layer.dataset.layer === 'team-sheet') !== 0 ||
+    above.some((layer) => layer.dataset.layer === 'player-sheet')
+  );
 }
 
 /**

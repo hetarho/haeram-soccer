@@ -26,9 +26,9 @@ afterEach(async () => {
  * One open layer, stacked over the earlier ones as a dialog's backdrop is: a team sheet's body
  * names its club (`data-club-sheet`), a player sheet's backdrop its kind.
  */
-function layer(kind: 'team-sheet' | 'player-sheet', club?: string) {
+function layer(kind?: 'team-sheet' | 'player-sheet', club?: string) {
   const backdrop = document.createElement('div');
-  backdrop.dataset.layer = kind;
+  if (kind) backdrop.dataset.layer = kind;
   const body = document.createElement('div');
   if (club) body.dataset.clubSheet = club;
   backdrop.append(body);
@@ -82,4 +82,35 @@ it('opens it again on top from a link outside every team sheet, and never from i
   await press(player, 'own');
   expect(useClubDetail.getState().ids).toEqual(['own']);
   expect(keyOf('own')).not.toBe(first);
+});
+
+it('opens it again on top when a layer it opened would outlive the cut (its coach’s career)', async () => {
+  layer('team-sheet', 'own');
+  useClubDetail.getState().open('own');
+  const first = keyOf('own');
+  // 인물 경력 opened inside its sheet, then another club's sheet from a club in that career.
+  layer();
+  const other = layer('team-sheet', 'foreign');
+  useClubDetail.getState().open('foreign');
+  await press(other, 'own');
+  expect(useClubDetail.getState().ids).toEqual(['own']);
+  expect(keyOf('own')).not.toBe(first);
+});
+
+it('reads no exit-animation copy of a sheet as the sheet', async () => {
+  // A closed sheet's fading copy, earlier in the page than the live one.
+  const ghost = document.createElement('div');
+  ghost.setAttribute('aria-hidden', 'true');
+  const copy = document.createElement('div');
+  copy.dataset.clubSheet = 'own';
+  ghost.append(copy);
+  document.body.append(ghost);
+  layer('team-sheet', 'own');
+  useClubDetail.getState().open('own');
+  const first = keyOf('own');
+  const other = layer('team-sheet', 'foreign');
+  useClubDetail.getState().open('foreign');
+  await press(other, 'own');
+  expect(useClubDetail.getState().ids).toEqual(['own']);
+  expect(keyOf('own')).toBe(first);
 });
