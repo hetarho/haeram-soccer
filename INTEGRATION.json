@@ -4370,7 +4370,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 43115
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "4818d342b3de95f929c9dfb14c65fed7ccf797d9",
     "cohort": [
@@ -4490,16 +4490,305 @@
     "at": "2026-12-02T12:48:53.681Z",
     "deadline": "2026-12-02T13:48:41.511Z",
     "candidate": "0ba30a8524eefbe7a982763dc7e1350f78c24bca",
-    "checks": [],
+    "checks": [
+      {
+        "command": "verification-plan:scripts/verification-plan.json",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 2943742,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "4818d342b3de95f929c9dfb14c65fed7ccf797d9",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "0ba30a8524eefbe7a982763dc7e1350f78c24bca",
+        "tree": "9bbdfd1ab1dbf229258355c5a3b815bebf2874e0",
+        "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-43e2fc2e-d5ff-41e7-9d93-2008b85aead4.log",
+        "tail": [
+          "      Tests  17 failed | 4707 passed | 3 skipped (4727)",
+          "   Start at  21:49:52",
+          "   Duration  2900.61s (tests 96%, import 4%, transform 1%)",
+          "",
+          "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/vitest-results.json",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":47507,\"started\":\"2026-12-02T12:49:51.520Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-02T13:38:13.267Z\",\"elapsedMs\":2901779,\"commandExitCode\":1,\"afterExitCode\":1}",
+          "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/report.json\"}",
+          " ELIFECYCLE  Command failed with exit code 1."
+        ],
+        "failedTests": [
+          "× keeps a zero-match interim between a resignation and a delegated successor 324ms",
+          "× matches the same season with three helpers and the engine share 565472ms",
+          "× plays a season identically with basic staff and with no staff at all (older saves), whose vacant posts act 안정 지향 (→STAFF-51) 390183ms",
+          "× opens the summer window at the season close and announces each opening once 361391ms",
+          "× pays the share of a high turnover instead of the floor 11875ms",
+          "× charges the annual operating bill over a year and the remaining rounds by season end 60518ms",
+          "× raises goodwill, development and recovery under stronger squad support, never the wage bill 55348ms",
+          "× ends a foreign coaching contract in skipped summer before recording the next manager mentor 97703ms",
+          "× earns a larger surplus from commercial choices in a season with identical sporting results 201039ms",
+          "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 31062ms",
+          "× at x10 an engine faster than the pace shows the same days either way 31381ms",
+          "× with days held a head-to-head read goes once they are shown at the pace 2944ms",
+          "× ends pursuit if a raise fails money checks and leaves owner fees untouched 46063ms",
+          "× validates the 105,000 and 120,000-seat steps and their works, and rejects an eleventh (→ECON-32) 30840ms",
+          "× protects unknown/future formats and validates malformed current summaries normally 49697ms",
+          "× plays a season alike with a cold move after every day and without saves 1115093ms",
+          "× keeps full legal squads, unique identities and ordered division means across the war 1335052ms",
+          "FAIL  |integration| packages/engine/src/coaching-service.test.ts > ends a foreign coaching contract in skipped summer before recording the next manager mentor",
+          "FAIL  |integration| packages/engine/src/finance.commercial.test.ts > earned, auditable club finances > earns a larger surplus from commercial choices in a season with identical sporting results",
+          "FAIL  |integration| packages/engine/src/finance.operating.test.ts > operating expenses (→ECON-30) > after a completed season > pays the share of a high turnover instead of the floor"
+        ],
+        "plan": {
+          "source": "scripts/verification-plan.json",
+          "checks": [
+            "verify-batch"
+          ]
+        },
+        "checks": [
+          {
+            "id": "verify-batch",
+            "command": "pnpm run verify:batch",
+            "inputs": [
+              "*.json",
+              "*.mjs",
+              "*.toml",
+              "*.ts",
+              "*.yaml",
+              ".github",
+              ".gitignore",
+              ".node-version",
+              ".prettierignore",
+              "apps",
+              "artifacts",
+              "packages",
+              "patches",
+              "scripts",
+              "tests"
+            ],
+            "inputFingerprint": "aad30abf54082d31308bd73a8e659f84ba49c742c8e9cd596391249ff4747827",
+            "executionFingerprint": "e6017ca24386eb85bf7e586f21839802656c91645b3366d99410d93f63127244",
+            "ok": false,
+            "status": "failed",
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 2943240,
+            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-43e2fc2e-d5ff-41e7-9d93-2008b85aead4.log",
+            "failedTests": [
+              "× keeps a zero-match interim between a resignation and a delegated successor 324ms",
+              "× matches the same season with three helpers and the engine share 565472ms",
+              "× plays a season identically with basic staff and with no staff at all (older saves), whose vacant posts act 안정 지향 (→STAFF-51) 390183ms",
+              "× opens the summer window at the season close and announces each opening once 361391ms",
+              "× pays the share of a high turnover instead of the floor 11875ms",
+              "× charges the annual operating bill over a year and the remaining rounds by season end 60518ms",
+              "× raises goodwill, development and recovery under stronger squad support, never the wage bill 55348ms",
+              "× ends a foreign coaching contract in skipped summer before recording the next manager mentor 97703ms",
+              "× earns a larger surplus from commercial choices in a season with identical sporting results 201039ms",
+              "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 31062ms",
+              "× at x10 an engine faster than the pace shows the same days either way 31381ms",
+              "× with days held a head-to-head read goes once they are shown at the pace 2944ms",
+              "× ends pursuit if a raise fails money checks and leaves owner fees untouched 46063ms",
+              "× validates the 105,000 and 120,000-seat steps and their works, and rejects an eleventh (→ECON-32) 30840ms",
+              "× protects unknown/future formats and validates malformed current summaries normally 49697ms",
+              "× plays a season alike with a cold move after every day and without saves 1115093ms",
+              "× keeps full legal squads, unique identities and ordered division means across the war 1335052ms",
+              "FAIL  |integration| packages/engine/src/coaching-service.test.ts > ends a foreign coaching contract in skipped summer before recording the next manager mentor",
+              "FAIL  |integration| packages/engine/src/finance.commercial.test.ts > earned, auditable club finances > earns a larger surplus from commercial choices in a season with identical sporting results",
+              "FAIL  |integration| packages/engine/src/finance.operating.test.ts > operating expenses (→ECON-30) > after a completed season > pays the share of a high turnover instead of the floor"
+            ],
+            "tail": [
+              "      Tests  17 failed | 4707 passed | 3 skipped (4727)",
+              "   Start at  21:49:52",
+              "   Duration  2900.61s (tests 96%, import 4%, transform 1%)",
+              "",
+              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":47507,\"started\":\"2026-12-02T12:49:51.520Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-02T13:38:13.267Z\",\"elapsedMs\":2901779,\"commandExitCode\":1,\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/report.json\"}",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "failedCheckIds": [
+          "verify-batch"
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "0ba30a8524eefbe7a982763dc7e1350f78c24bca",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 2943742,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "4818d342b3de95f929c9dfb14c65fed7ccf797d9",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "0ba30a8524eefbe7a982763dc7e1350f78c24bca",
+            "tree": "9bbdfd1ab1dbf229258355c5a3b815bebf2874e0",
+            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-43e2fc2e-d5ff-41e7-9d93-2008b85aead4.log",
+            "tail": [
+              "      Tests  17 failed | 4707 passed | 3 skipped (4727)",
+              "   Start at  21:49:52",
+              "   Duration  2900.61s (tests 96%, import 4%, transform 1%)",
+              "",
+              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":47507,\"started\":\"2026-12-02T12:49:51.520Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-02T13:38:13.267Z\",\"elapsedMs\":2901779,\"commandExitCode\":1,\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/report.json\"}",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "failedTests": [
+              "× keeps a zero-match interim between a resignation and a delegated successor 324ms",
+              "× matches the same season with three helpers and the engine share 565472ms",
+              "× plays a season identically with basic staff and with no staff at all (older saves), whose vacant posts act 안정 지향 (→STAFF-51) 390183ms",
+              "× opens the summer window at the season close and announces each opening once 361391ms",
+              "× pays the share of a high turnover instead of the floor 11875ms",
+              "× charges the annual operating bill over a year and the remaining rounds by season end 60518ms",
+              "× raises goodwill, development and recovery under stronger squad support, never the wage bill 55348ms",
+              "× ends a foreign coaching contract in skipped summer before recording the next manager mentor 97703ms",
+              "× earns a larger surplus from commercial choices in a season with identical sporting results 201039ms",
+              "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 31062ms",
+              "× at x10 an engine faster than the pace shows the same days either way 31381ms",
+              "× with days held a head-to-head read goes once they are shown at the pace 2944ms",
+              "× ends pursuit if a raise fails money checks and leaves owner fees untouched 46063ms",
+              "× validates the 105,000 and 120,000-seat steps and their works, and rejects an eleventh (→ECON-32) 30840ms",
+              "× protects unknown/future formats and validates malformed current summaries normally 49697ms",
+              "× plays a season alike with a cold move after every day and without saves 1115093ms",
+              "× keeps full legal squads, unique identities and ordered division means across the war 1335052ms",
+              "FAIL  |integration| packages/engine/src/coaching-service.test.ts > ends a foreign coaching contract in skipped summer before recording the next manager mentor",
+              "FAIL  |integration| packages/engine/src/finance.commercial.test.ts > earned, auditable club finances > earns a larger surplus from commercial choices in a season with identical sporting results",
+              "FAIL  |integration| packages/engine/src/finance.operating.test.ts > operating expenses (→ECON-30) > after a completed season > pays the share of a high turnover instead of the floor"
+            ],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "aad30abf54082d31308bd73a8e659f84ba49c742c8e9cd596391249ff4747827",
+                "executionFingerprint": "e6017ca24386eb85bf7e586f21839802656c91645b3366d99410d93f63127244",
+                "ok": false,
+                "status": "failed",
+                "exitCode": 1,
+                "cached": false,
+                "timedOut": false,
+                "cancelled": false,
+                "stale": false,
+                "ms": 2943240,
+                "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-43e2fc2e-d5ff-41e7-9d93-2008b85aead4.log",
+                "failedTests": [
+                  "× keeps a zero-match interim between a resignation and a delegated successor 324ms",
+                  "× matches the same season with three helpers and the engine share 565472ms",
+                  "× plays a season identically with basic staff and with no staff at all (older saves), whose vacant posts act 안정 지향 (→STAFF-51) 390183ms",
+                  "× opens the summer window at the season close and announces each opening once 361391ms",
+                  "× pays the share of a high turnover instead of the floor 11875ms",
+                  "× charges the annual operating bill over a year and the remaining rounds by season end 60518ms",
+                  "× raises goodwill, development and recovery under stronger squad support, never the wage bill 55348ms",
+                  "× ends a foreign coaching contract in skipped summer before recording the next manager mentor 97703ms",
+                  "× earns a larger surplus from commercial choices in a season with identical sporting results 201039ms",
+                  "× a 30 ms engine day and a 10 ms render show more days in a fixed window at MAX 31062ms",
+                  "× at x10 an engine faster than the pace shows the same days either way 31381ms",
+                  "× with days held a head-to-head read goes once they are shown at the pace 2944ms",
+                  "× ends pursuit if a raise fails money checks and leaves owner fees untouched 46063ms",
+                  "× validates the 105,000 and 120,000-seat steps and their works, and rejects an eleventh (→ECON-32) 30840ms",
+                  "× protects unknown/future formats and validates malformed current summaries normally 49697ms",
+                  "× plays a season alike with a cold move after every day and without saves 1115093ms",
+                  "× keeps full legal squads, unique identities and ordered division means across the war 1335052ms",
+                  "FAIL  |integration| packages/engine/src/coaching-service.test.ts > ends a foreign coaching contract in skipped summer before recording the next manager mentor",
+                  "FAIL  |integration| packages/engine/src/finance.commercial.test.ts > earned, auditable club finances > earns a larger surplus from commercial choices in a season with identical sporting results",
+                  "FAIL  |integration| packages/engine/src/finance.operating.test.ts > operating expenses (→ECON-30) > after a completed season > pays the share of a high turnover instead of the floor"
+                ],
+                "tail": [
+                  "      Tests  17 failed | 4707 passed | 3 skipped (4727)",
+                  "   Start at  21:49:52",
+                  "   Duration  2900.61s (tests 96%, import 4%, transform 1%)",
+                  "",
+                  "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/vitest-results.json",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":47507,\"started\":\"2026-12-02T12:49:51.520Z\",\"exitCode\":1,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-02T13:38:13.267Z\",\"elapsedMs\":2901779,\"commandExitCode\":1,\"afterExitCode\":1}",
+                  "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842/.tmp/verification/2026-12-02T12-49-10-725Z-46312/report.json\"}",
+                  " ELIFECYCLE  Command failed with exit code 1."
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": false,
+                  "escalated": false
+                }
+              }
+            ],
+            "failedCheckIds": [
+              "verify-batch"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-02T13:38:15.043Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-7420b11c-2067-43ce-b064-4ae6c4898842",
     "branch": "integration/7420b11c-2067-43ce-b064-4ae6c4898842",
     "version": {
       "skipped": "manual",
       "from": "0.8.39",
       "to": "0.8.40"
-    }
+    },
+    "ciCommands": [
+      "pnpm exec tsx scripts/chromium-shard.ts 1/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 2/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 3/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
+    ]
   },
   "history": [
     {
