@@ -1,5 +1,5 @@
 # STAFF Manager demands and personality
-> r45 | Define the browser-demo rules for manager demands and personality.
+> r46 | Define the browser-demo rules for manager demands and personality.
 
 ## decisions
 - STAFF-1 [o] Manager offers show ability, development (육성: growth of players under 27), philosophy, flexibility, pride, selection trait (or none), salary and term; hiring charges disclosed costs.
@@ -261,7 +261,7 @@
   - at the season close, before contract expiry and renewal (→STAFF-14), a manager still at trust 0 resigns.
   - the first settled round he is at 10 or less (again after recovering above it) is an event and an inbox notice that he is considering resigning, with no resignation draw that round.
   - the departure is a resignation (→STAFF-7, departure reason resigned) reported as a breakdown of trust; with the manager post delegated the staff appoint a successor at once (→STAFF-18).
-- STAFF-48 [o] An owner-held business decision (→WEB-45) waits in the office's 결재함 while time runs in either progression mode, and nobody answers it for the owner. Its 결재 기한 is 7 days: one left unanswered through 7 settled days is overdue (결재 지연), and every settled league round costs squad morale 1 for each overdue approval, at most 3 a round (→!CLUB-19). ← a request left on the owner's desk unsettles the dressing room, while the season never waits for it
+- STAFF-48 [o] An owner-held business decision (→WEB-45) waits in the office's 결재함 while time runs in manual mode, and nobody answers it for the owner; automatic mode delegates every responsibility, so none waits there (→WEB-120). Its 결재 기한 is 7 days: one left unanswered through 7 settled days is overdue (결재 지연), and every settled league round costs squad morale 1 for each overdue approval, at most 3 a round (→!CLUB-19). ← a request left on the owner's desk unsettles the dressing room, while the season never waits for it
   - a waiting day counts when a settled day starts with the decision still owner-held and unanswered. Waiting ends when the owner answers it, when its own course closes it (a bid's deadline, a contract or season ending, an expired proposal) or when its category is delegated (→WEB-82, the staff then decide it); one brought back to direct counts again from 0.
   - the day a decision becomes overdue the owner gets one notification naming it and its morale cost; there is no repeat notice while it stays overdue.
   - match-eve and window-opening observations are not approvals: they never wait in the 결재함 and never become overdue.
@@ -280,6 +280,7 @@
 - Second career: active-player aptitude evaluation → retirement announcement → playing-coach appointment or retirement/coaching candidacy → actual coaching employment for at least three cumulative years → management candidacy only with managerial aptitude → direct/delegated appointment.
 
 ## chg
+- r46 261202 STAFF-48✎ waits in either progression mode→in manual mode, automatic mode delegating every responsibility (WEB-120)
 - r45 261130 STAFF-16✎ managers retire at 70, coaches never→each manager and coach retires at an age drawn once for him, 60–76, most often about 67, at the first close at or after it
 - r44 261117 STAFF-14✎ 데이터 헤드코치 bid acceptance +5 points→the selling club's reservation share −0.05 on our bids (CLUB-52)
 - r43 261117 STAFF-20✎ the 단장 raises a selling club's acceptance (ability − 50)/250, negotiator +0.1, vacant −0.05→lowers its reservation share by (ability − 50)/250, negotiator 0.05 more, vacant +0.05

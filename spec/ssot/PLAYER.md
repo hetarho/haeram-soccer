@@ -1,5 +1,5 @@
 # PLAYER Player model
-> r24 | What a player is and how he grows: attributes, positions and roles, traits, OVR, adaptation to his club and manager, development and ageing.
+> r25 | What a player is and how he grows: attributes, positions and roles, traits, OVR, adaptation to his club and manager, development and ageing.
 
 ## decisions
 - PLAYER-1 [o] Every player in the world — the own club's, the academy's and other clubs' — carries the same model: 16 attributes, positions with levels, personality and play traits, potential. Every player of a playable association's club is a persisted person who develops and ages by the rules below wherever he plays (→WORLD-16); only representative clubs field squads generated each season (→WORLD-6). A player of a club nobody owns plays at his club's 조직력 (→LEAGUE-12) in place of his own adaptation; cross-role person continuity and retirement eligibility are →WORLD-10/11. ← one model means one OVR scale and one match engine for both sides (→MATCH-2)
@@ -192,7 +192,7 @@
   - they are not formal attributes: no growth, training, adaptation or OVR weight.
   - The match rating's off-ball allowance represents the contribution of reading a run or making space. For the existing stable personality draw `a` used in anticipation, its value is 0.35 × max(0, 2 × a − 1) × min(1, minutes / 90). The allowance never penalizes a player. It reads the part independent of visible attributes and coaching aptitude. The match record reports neither the hidden draw nor a count of supposed off-ball events (→~MATCH-15/43).
 
-- PLAYER-27 [o] Each season close from 1955/56 awards the 발롱도르 to the world's best player of the season just played, with second and third places. ← the award fans argue about every year, earned by the season rather than by reputation
+- PLAYER-27 [o] Each season close from 1955/56 awards the 발롱도르 to the world's best player of the season just played and ranks the season's top ten: first is the winner, first to third the podium. ← the award fans argue about every year, earned by the season rather than by reputation
   - Individual points use the settled contributions across all competitions and clubs (→!HIST-17/24). Raw production = goals × 4 + assists × 3.25. Bounded production = round(120 × raw / (80 + raw)) + min(36, 2 × max(0, assists − 30)). Class = max(0, closing OVR − 70) × 2.
   - Modest ordinary assist credit keeps scorers competitive. Exceptional assist totals can overcome a modest team-points deficit when the player's club wins an honour. Major honours can still outweigh the production advantage of a trophyless player.
   - If each eligible player's appearances are fully covered by rated minutes, individual points = rating points + bounded production + 0.50 × class. Rating points = round(240 × clamp((minute-weighted rating − 6.0) / 2.7, 0, 1) × min(1, rated minutes / 1,350)). Read the weighted mean at its full precision across settlements (→~MATCH-43). This makes sustained high ratings a route to the award at every position while retaining the full bounded production term.
@@ -205,13 +205,14 @@
   - measured 261110 (scripts/ballon-dor-podiums.ts, 4 career worlds, 1955/56–1965/66, 44 podiums, the same seasons read by both rules): one club's three 90.9% → 0%, two from one club 9.1% → 15.9%, three clubs 0% → 84.1%; the winner unchanged in all 44. Real football: two from one club in about 16–21% of podiums.
   - only players with at least 15 top-flight league appearances that season are eligible; nationality is not modelled, so every such player counts. Ties: more points, then higher OVR, then stable ID.
   - Sum individual and allocated team points before rounding the final total to an integer. A season not tracked whole from its first day awards nothing. No award is backfilled for seasons before the career or before 1955/56. Archived podiums and points remain facts of their original close (→=HIST-13).
-  - The award changes no attribute, OVR, morale or match strength. Its effects are the contract premium and bonus clause (→CLUB-26/29), news (→HIST-11) and its views (→WEB-111).
+  - The award changes no attribute, OVR, morale or match strength. Its effects are the contract premium and bonus clause (→CLUB-26/29), news (→HIST-11) and its views (→WEB-111). Only the podium counts for the premium, the clause, news and a player's honours; places 4–10 are read only in the ranking (→WEB-111). ← ten names let fans argue about the season, without inflating every top-ten player's wage demands
 
 ## flow
 - a player's season: joins (start by PLAYER-11) → starts and training raise adaptation (PLAYER-12) and attributes (PLAYER-15) → a manager change costs adaptation (PLAYER-13) → still below 0.50 after 23 rounds: 적응 실패 (PLAYER-14) → past potential only at 0.90+ (PLAYER-16) → ageing by group (PLAYER-17)
 - in a match: slot position and role → OVR (PLAYER-6) × level (PLAYER-4) × adaptation multiplier (PLAYER-10) = 실효 OVR; role and play traits shape his choices and runs (PLAYER-5, PLAYER-9); each choice and action reads its attributes (PLAYER-2)
 
 ## chg
+- r25 261202 PLAYER-27✎ second and third places→a top-ten ranking, the podium (1–3) alone carrying premium, clause, news and honours
 - r24 261201 PLAYER-27✎ assist weight 3→3.25; curve-only production→curve plus up to 36 points above 30 assists; rating cap reached at 8.0→8.7, with seeded podium targets
 - r23 261130 PLAYER-27✎ 0.25 × bounded production in fully rated seasons→full bounded production, with 240 maximum rating points; T1090 replay yielded 18 FW, 5 MF, 1 DF and 0 GK wins in 24 sampled seasons
 - r22 261130 PLAYER-27✎ rated all-position eligibility→also calibrate a small minority of defensive winners, goalkeepers rarer than outfield defenders

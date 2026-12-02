@@ -16,20 +16,20 @@
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
 | ARCH | 56 | 56 | - | 1 |
-| WEB | 240 | 240 | - | 0 |
+| WEB | 241 | 241 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 19 | 19 | - | 0 |
 | KIT | 11 | 11 | - | 0 |
-| CLUB | 84 | 84 | - | 0 |
+| CLUB | 85 | 85 | - | 0 |
 | MATCH | 75 | 75 | - | 0 |
 | LEAGUE | 23 | 23 | - | 0 |
-| STAFF | 45 | 45 | - | 0 |
+| STAFF | 46 | 46 | - | 0 |
 | ECON | 70 | 70 | - | 0 |
 | EURO | 4 | 4 | - | 0 |
-| HIST | 34 | 34 | - | 0 |
+| HIST | 35 | 35 | - | 0 |
 | SAVE | 78 | 78 | - | 0 |
 | OWNER | 8 | 8 | - | 0 |
-| PLAYER | 24 | 24 | - | 0 |
+| PLAYER | 25 | 25 | - | 0 |
 
 ## review
 | id | st |
@@ -69,6 +69,10 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1147 | Gather facility works and the injection on the office board | WEB CLUB ECON OWNER | - | todo |
+| T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | todo |
+| T1149 | Ballon d'Or top-ten ranking with 더 보기 | PLAYER HIST WEB | - | todo |
+| T1150 | One player sheet for every player | WEB | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -86,6 +90,7 @@
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 
 ## next
+- ob02 (261202, owner request via gusta-showcase): integration branch work/ob02 — T1147–T1150 (office gathers facility works and the injection, automatic mode delegates all, Ballon d'Or top ten, one player sheet) plus the club-link fix c49d3cf8f; then a 5-variant showcase of strategy/delegation builds on that base, the picked main merging into work/ob02 before it lands.
 - tr02 (261202, owner request): T1146 corrected the eleven machine-translated packs message by message against ko-KR (51–75% of each pack changed; independent sample review 2.6% residual, fixed). Branch cleanup the same night deleted every remote and local branch already reflected in main; kept main, gusta, gusta-integration and wip/natural-football (its untested pace work was deliberately left out of nf14). Follow-ups: the Korean particles 이/가/을/를/로/으로 are concatenated to names in packages/engine/src/match/commentary.ts:72 and apps/web/src/entities/match/lib/materialView.ts:66, so other locales cannot render those sentences correctly; that needs a code change, not a pack fix.
 - desk02 landed desk01-board as 0.8.37 (261201, MacBook takeover after hq-dev1 stopped at 18:55 KST when credits ran out): T1137/T1140/T1141/T1143 from desk01 plus T1138, T1139, T1142, T1144 and review fix T1145 finished from the merged worker progress by Claude units with separate reviews; batch gate passed on 30f23f61a, seven agent checks observed in a one-off Chromium walkthrough, main pushed. CI 46654850059 failed on two journeys still reading the removed direct-mode plan row; 9079d8912 fixed them and CI 46658471250 passed. The desk01-board row above is hq-dev1's last snapshot (its four doing tasks are done here). Remote desk01 branches are superseded; delete only with the owner's OK. Details: reports/261201-desk02.
 - br03 + mn30 landed as 0.8.31: hq-dev1 takeover 261201 (the MacBook executor of gate e9f245d5 shut down at waiting-agent; its candidate 44a94cef6 never reached the remote): rebuilt the exact verified tree 0725738c2 as 02eaaf795 (f5b33963d + repair 4b3430a7f), ran test:contract on Linux (47 passed), observed the host checks in one-off Chromium at 390x844 (match-report-rating/T1073 and ballon-dor-rating/T1074 pass: new, retained, re-valued and ungraded reports and rated/legacy podiums equal their saved records, reload and player sheet usable), fast-forwarded main to 02eaaf795 (0.8.31) and retired the gate into integration history (abandoned from waiting-agent, receipts kept).

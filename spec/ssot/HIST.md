@@ -1,5 +1,5 @@
 # HIST Durable metrics and history
-> r34 | Define the browser-demo rules for durable metrics and history.
+> r35 | Define the browser-demo rules for durable metrics and history.
 
 ## decisions
 - HIST-1 [o] Always retain own-club season/career metrics, own settled match scores/player contributions/highlights, personnel tenures and meaningful commercial decisions.
@@ -35,14 +35,14 @@
   - live scorer totals keep one retained player identity across transfers within the tracked league, with actual per-club goals/appearances and the latest contributing club. Live and archived scorer displays name every contributing club when totals span clubs.
   - our league's top 10 scorers (name, club, position, goals, appearances; ties as the live table), our rank after every league round, and the Club Elo spread at the close (world lowest/highest, our league lowest/highest).
   - our country's cup and every continental competition except the Super Cup as a bracket from the first round of 32 or fewer clubs (qualifiers skipped) to the final: each tie its two clubs, both legs and how it was decided (penalties, away goals).
-  - the Ballon d'Or podium (→PLAYER-27): for each of the three places the player's stable identity, name, club, position, goals, assists, appearances and points, kept in the season itself so every view reads it without the archive request.
+  - the Ballon d'Or ranking (→PLAYER-27): for each of its ten places (a season archived with three keeps three) the player's stable identity, name, club, position, goals, assists, appearances and points, kept in the season itself so every view reads it without the archive request.
   - In a newly closed season the award club is the first team holding the player at the instant of the award, before loan returns, departures and next-season business. A loanee represents his borrowing club. For an eligible player without a current team, credit the club for which he made the most league appearances that season, breaking ties by stable club ID.
   - Each podium keeps that season's attribution through later moves, retirement and reload. Count wins by player identity and by each award's own club (→~WEB-111). Podiums already archived in a supported save keep their recorded clubs and scores.
   - A podium scored with ratings also keeps the season mean rounded to a tenth, the rated minutes and the awarded rating points for each place. Earlier podiums and podiums scored without ratings leave these values absent. Display uses those season-close facts.
   - season-long detail is written only when the season was tracked whole; seasons closed before rules 1.12.0 keep finals only. Scorers and brackets reach the screen through the season archive request, not every update.
   - before and after the takeover, keep the closing Club OVR (→=HIST-12) of every club in the archived domestic league standings, across every division and regional group in each implemented country (→!HIST-2). Capture it once per club at the archive write. Keep generation and season-close times within measurement noise of the baseline (→~ARCH-28).
   - serve the full table's ratings through the season archive request. Keep the own-club growth and generation champions reads supplied with their recorded values.
-  - derived on read, never stored: a cup run's stages from match ids and calendar slots, titles by club and nation, doubles, trebles and runs of titles from the archived champions and finals, the head-to-head with any club from every own match, and a player's Ballon d'Or wins and podium places from the archived podiums by his stable identity.
+  - derived on read, never stored: a cup run's stages from match ids and calendar slots, titles by club and nation, doubles, trebles and runs of titles from the archived champions and finals, the head-to-head with any club from every own match, and a player's Ballon d'Or wins and podium places from the first three places of the archived rankings by his stable identity.
   - an appearance counts one recorded match with minutes played > 0, whether starting or coming on as a substitute (→MATCH-20). Minutes / 90 is a denominator for per-90 rates, never the appearance count; a substitute who does not play gains no appearance.
 
 - HIST-14 [o] Retain a person's linked playing, coaching and management career across role changes and clubs.
@@ -118,6 +118,7 @@
 
 
 ## chg
+- r35 261202 HIST-13✎ the Ballon d'Or podium of three places→a ranking of ten places (three in seasons closed before), podium honours derived from the first three
 - r34 261201 HIST-13✎ podium club unspecified across a move→playing club at the award, with actual league appearances resolving an unattached player's credit
 - r33 261201 HIST-16✎ current-season watched material includes pass networks→shot maps and tactical reports
 - r32 261130 HIST-25+ historic mark on every person a retained record names, an unmarked person deleted when he leaves football · HIST-23✎ kept at retirement when a podium, news item, own match record or transfer fact links him, else removed→kept or deleted by HIST-25 once he leaves football · HIST-8✎ +a person no record names leaves by HIST-25 · HIST-14✎ +kept or deleted by HIST-25
