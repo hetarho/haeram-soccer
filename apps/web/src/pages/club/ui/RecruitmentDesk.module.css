@@ -659,6 +659,30 @@
   font-size: 14px;
   line-height: 20px;
 }
+/* His name opens his player sheet (→WEB-59): bold on one line, its box no taller than the line. */
+.desk .candidateTable .playerText .candidateName {
+  min-height: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.candidateName > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The row's own action for the keyboard: the candidate review, around his position badge. */
+.reviewAction {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  align-self: stretch;
+  min-height: 0;
+  padding: 0;
+}
+.desk .candidateTable .reviewAction > span {
+  text-decoration: none;
+}
 .playerName small {
   color: var(--text-muted);
   font-size: 12px;
@@ -805,7 +829,8 @@
   .playerIdentity {
     gap: 6px;
   }
-  .playerName b {
+  .playerName b,
+  .desk .candidateTable .playerText .candidateName {
     font-size: 12px;
     line-height: 18px;
   }

@@ -346,40 +346,37 @@ function CareerClubDetail({
   if (!club) return null;
   const ours = id === w.playerClub;
   return (
-    <>
-      <ClubDetail
-        name={club.name}
-        crest={<ClubCrest w={w} id={id} size={44} />}
-        lines={
-          <>
-            <small>
-              {localizeValue(clubDivision(w, club))}
-              {localizeValue(ours ? sourceMessage('copy.CareerClubDetail.0f7a9c5edf') : '')}
-              {localizeValue(
-                club.representative && club.project
-                  ? sourceMessage('copy.CareerClubDetail.8285a435f0')
-                  : '',
-              )}
-            </small>
+    <ClubDetail
+      name={club.name}
+      crest={<ClubCrest w={w} id={id} size={44} />}
+      lines={
+        <>
+          <small>
+            {localizeValue(clubDivision(w, club))}
+            {localizeValue(ours ? sourceMessage('copy.CareerClubDetail.0f7a9c5edf') : '')}
             {localizeValue(
-              !ours && (
-                <small data-testid="team-cohesion">{localizeValue(cohesionLine(club))}</small>
-              ),
+              club.representative && club.project
+                ? sourceMessage('copy.CareerClubDetail.8285a435f0')
+                : '',
             )}
-          </>
-        }
-        badge={<OvrBadge value={clubOvr(w, club)} role="OVR" large />}
-        overview={<SeasonOverview w={w} id={id} client={client} />}
-        profile={profile}
-        onPlayer={(player) => openPlayer(ours ? { id: player } : { id: player, club: id })}
-        onPerson={(person) => setCareer(person)}
-        onClose={onClose}
-        testId="team-sheet"
-      />
+          </small>
+          {localizeValue(
+            !ours && <small data-testid="team-cohesion">{localizeValue(cohesionLine(club))}</small>,
+          )}
+        </>
+      }
+      badge={<OvrBadge value={clubOvr(w, club)} role="OVR" large />}
+      overview={<SeasonOverview w={w} id={id} client={client} />}
+      profile={profile}
+      onPlayer={(player) => openPlayer(ours ? { id: player } : { id: player, club: id })}
+      onPerson={(person) => setCareer(person)}
+      onClose={onClose}
+      testId="team-sheet"
+    >
       {localizeValue(
         career && <PersonCareer id={career} client={client} onClose={() => setCareer(undefined)} />,
       )}
-    </>
+    </ClubDetail>
   );
 }
 
@@ -399,14 +396,25 @@ const selectDetailWorld = worldSelector([
   'staff',
   'round',
 ]);
-/** Every open club detail over the world in play; each is its own dialog layer (→WEB-58). */
-export function OpenClubDetails({ ids, client }: { ids: string[]; client: GameClient }) {
+/**
+ * Every open club detail over the world in play; each is its own dialog layer (→WEB-58), keyed by
+ * its opening so a club opened again comes back on top.
+ */
+export function OpenClubDetails({
+  ids,
+  keys,
+  client,
+}: {
+  ids: string[];
+  keys: number[];
+  client: GameClient;
+}) {
   useTextLocale();
   const w = useGameState(selectDetailWorld);
   const close = useClubDetail((state) => state.close);
   if (!w) return null;
   // Escape and the backdrop close only the top layer.
   return ids.map((id, i) => (
-    <CareerClubDetail key={`${i}:${id}`} w={w} id={id} client={client} onClose={close} />
+    <CareerClubDetail key={keys[i] ?? `${i}:${id}`} w={w} id={id} client={client} onClose={close} />
   ));
 }

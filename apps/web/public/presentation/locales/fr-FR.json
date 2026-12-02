@@ -6873,6 +6873,7 @@
     "player.record.table": "Bilan par saison et club",
     "player.record.retirementNews": "{player} prend sa retraite de joueur",
     "player.record.lastClub": "Dernier club : {club}",
+    "player.sheet.header": "{position} · {age} ans · Agent de niveau {agent} · {club}",
     "naturalFootball.title": "Comparaison des mouvements au football",
     "naturalFootball.baseline": "Version initiale",
     "naturalFootball.improved": "Améliorée",

@@ -14,7 +14,7 @@ import type { ClientState, GameClient } from '../../../runtime/client';
 import { initialClientState } from '../../../runtime/store';
 import { projectWorldFacts } from '../../../runtime/worldProjection';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
-import { PositionBadge } from '../../../entities/player';
+import { PlayerLink, PositionBadge, usePlayerDetail } from '../../../entities/player';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
 import { money } from '../../../presentation/format';
 import { atWage, candidateSide, RecruitmentDesk } from './RecruitmentDesk';
@@ -278,29 +278,73 @@ describe('paged whole-world recruitment desk', () => {
     for (const [index, candidate] of offers.entries()) {
       const [position, line, family] = families[index];
       expect(markup).toContain(`data-candidate-id="${candidate.player.id}" data-line="${line}"`);
+      // The review stays on the row's own action: the row, and for the keyboard the button its
+      // shared family badge sits in (→WEB-113), which holds nothing else to press.
       const inspector = control(`${candidate.player.name} 상세 보기`);
-      // The shared family badge replaces the old dark tile inside the one name target (→WEB-113).
       const badge = elements(inspector).find((node) => node.type === PositionBadge)!;
       expect(badge.props.position).toBe(position);
-      const name = renderToStaticMarkup(inspector);
-      expect(name).toContain(
+      const review = renderToStaticMarkup(inspector);
+      expect(review).toContain(
         `data-ui="position-badge" data-line="${line}" title="${family}"><span class="`,
       );
-      expect(name).toContain(`">${family} </span>${position}</span>`);
-      expect(name).not.toMatch(/aria-hidden|tabindex|<a |<button[^>]*>.*<button/);
-      const metadata = elements(inspector).find((node) => node.type === 'small')!;
+      expect(review).toContain(`">${family} </span>${position}</span>`);
+      expect(review).not.toMatch(/aria-hidden|tabindex|<a |<button[^>]*>.*<button/);
+      // His name opens his player sheet, as every list names a player (→WEB-59).
+      const row = elements(tree).find(
+        (node) => node.props['data-candidate-id'] === candidate.player.id,
+      )!;
+      const link = elements(row).find((node) => node.type === PlayerLink)!;
+      expect(link.props).toMatchObject({
+        id: candidate.player.id,
+        name: candidate.player.name,
+        club: candidate.source?.club,
+      });
+      expect(renderToStaticMarkup(link)).toContain(
+        `aria-label="${candidate.player.name} 선수 기록"`,
+      );
+      const metadata = elements(row).find(
+        (node) => node.type === 'small' && !node.props['data-testid'],
+      )!;
       // The badge carries the code, so the metadata line starts with the age; the source sits
-      // outside the button, where his club can be a link.
+      // on its own line, where his club can be a link.
       expect(renderToStaticMarkup(metadata)).toMatch(
         new RegExp(`^<small[^>]*>${w.year - candidate.player.born}세`),
       );
       expect(renderToStaticMarkup(metadata)).not.toContain('foreign');
+      // A press on his name or another control is left to it; elsewhere the row opens the review.
+      const press = (onControl: boolean) =>
+        (row.props.onClick as (event: unknown) => void)({
+          target: { closest: () => (onControl ? {} : null) },
+        });
+      press(true);
+      expect(choices['world-market-viewing']).toBeUndefined();
+      press(false);
+      expect(choices['world-market-viewing']).toEqual(candidate.target);
+      delete choices['world-market-viewing'];
       (inspector.props.onClick as () => void)();
       expect(choices['world-market-viewing']).toEqual(candidate.target);
+      delete choices['world-market-viewing'];
       expect(control(`${candidate.player.name} 비교`)).toBeDefined();
     }
     (control('영입 필터').props.onClick as () => void)();
     expect(render()).toContain('전 세계 현역 선수·자유계약 선수');
+  });
+  it('opens the player sheet from a candidate name without opening his review (→WEB-59)', async () => {
+    render();
+    const row = elements(tree).find((node) => node.props['data-candidate-id'] === 'external')!;
+    const link = elements(row).find((node) => node.type === PlayerLink)!;
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    const host = document.createElement('div');
+    document.body.append(host);
+    const root = createRoot(host);
+    await act(async () => root.render(link));
+    await act(async () => host.querySelector('button')!.click());
+    expect(usePlayerDetail.getState()).toMatchObject({ id: 'external', club: 'foreign' });
+    expect(choices['world-market-viewing']).toBeUndefined();
+    usePlayerDetail.getState().close();
+    await act(async () => root.unmount());
+    host.remove();
+    vi.unstubAllGlobals();
   });
   it('displays accepted rows after multiple running-clock revisions without another request', async () => {
     reads.page = undefined;

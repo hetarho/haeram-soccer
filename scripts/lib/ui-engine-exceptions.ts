@@ -136,7 +136,7 @@ export const UI_ORCHESTRATION_IMPORTS: Record<string, string[]> = {
     'packages/engine/src/strategy.ts',
     'packages/engine/src/world.ts',
   ],
-  'apps/web/src/widgets/player-detail/ui/OwnPlayerSheet.tsx': [
+  'apps/web/src/widgets/player-detail/ui/PlayerSheet.tsx': [
     'packages/engine/src/contracts.ts',
     'packages/engine/src/discipline.ts',
   ],

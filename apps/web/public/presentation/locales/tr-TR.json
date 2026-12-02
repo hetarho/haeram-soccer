@@ -6870,6 +6870,7 @@
     "player.record.table": "Sezon ve kulüp kayıtları",
     "player.record.retirementNews": "{player} futbolculuğu bıraktı",
     "player.record.lastClub": "Son kulüp: {club}",
+    "player.sheet.header": "{position} · {age} yaş · Temsilci {agent} derecesi · {club}",
     "naturalFootball.title": "Futbol hareketi karşılaştırması",
     "naturalFootball.baseline": "Mevcut sürüm",
     "naturalFootball.improved": "İyileştirilmiş sürüm",

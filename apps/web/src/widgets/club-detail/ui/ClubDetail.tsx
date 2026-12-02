@@ -35,6 +35,7 @@ export function ClubDetail({
   actions,
   onClose,
   testId,
+  children,
 }: {
   name: string;
   crest?: ReactNode;
@@ -51,6 +52,8 @@ export function ClubDetail({
   actions?: ReactNode;
   onClose: () => void;
   testId?: string;
+  /** Dialogs the sheet opens (a coach's career): mounted inside it, so they stack above it. */
+  children?: ReactNode;
 }) {
   useTextLocale();
   const [tab, setTab] = useState<ClubDetailTab>('overview');
@@ -66,6 +69,7 @@ export function ClubDetail({
       label={localizeValue(name)}
       wide
       fixed
+      top
       onClose={onClose}
       actions={actions}
       summary={
@@ -98,6 +102,7 @@ export function ClubDetail({
           </div>
         </TabPanel>
       </div>
+      {localizeValue(children)}
     </Dialog>
   );
 }

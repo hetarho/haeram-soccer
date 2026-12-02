@@ -68,7 +68,7 @@ export const STORIES: Story[] = [
       'shared/ui/BetaMark',
       'entities/club/ui/ClubLink',
       'entities/player/ui/PlayerLink',
-      'widgets/player-detail/ui/OwnPlayerSheet',
+      'widgets/player-detail/ui/PlayerSheet',
       'features/person-career/ui/PersonCareer',
       'shared/ui/Term',
     ],
@@ -206,7 +206,7 @@ export const STORIES: Story[] = [
     'player-sheet',
     sourceMessage('copy.catalog.28c59852fb'),
     sourceMessage('copy.catalog.15c20b5a23'),
-    ['widgets/player-detail/ui/OwnPlayerSheet'],
+    ['widgets/player-detail/ui/PlayerSheet'],
     sourceMessage('copy.catalog.e7a77d0f26'),
   ),
   story(

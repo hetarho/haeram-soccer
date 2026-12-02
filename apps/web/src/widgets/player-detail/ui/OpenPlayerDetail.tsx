@@ -4,8 +4,7 @@ import type { GameClient } from '../../../runtime/client';
 import { useGameState } from '../../../runtime/store';
 import { useRead } from '../../../shared/lib';
 import { worldSelector } from '../../../shared/lib/liveState';
-import { OtherPlayerSheet } from './OtherPlayerSheet';
-import { OwnPlayerSheet } from './OwnPlayerSheet';
+import { PlayerSheet } from './PlayerSheet';
 
 const selectPlayerWorld = worldSelector([
   'id',
@@ -24,34 +23,35 @@ const selectPlayerWorld = worldSelector([
 ]);
 
 /**
- * The player asked for over the world in play (loaded when a detail first opens): one of ours,
- * past or present, from the view; anyone else read from the worker by the club he was named with.
+ * The player asked for over the world in play (loaded when a detail first opens), in the one
+ * sheet every player opens in (→WEB-59): his row among our players, current or former, from the
+ * view, and the worker's read of him as he is now, by the club he was named with.
  */
 export function OpenPlayerDetail({ id, client }: { id: string; client: GameClient }) {
   useTextLocale();
   const w = useGameState(selectPlayerWorld);
   const scope = usePlayerDetail((state) => state.scope);
   const club = usePlayerDetail((state) => state.club);
+  const opened = usePlayerDetail((state) => state.opened);
   const close = usePlayerDetail((state) => state.close);
   const tallies = useGameState((state) => state.view?.tallies.players);
-  const tally = tallies?.[id];
-  const own = w?.players.find((p) => p.id === id);
-  const read = useRead(w && !own ? `${w.id}:${w.year}:${id}` : undefined, () =>
+  const record = w?.players.find((p) => p.id === id);
+  const read = useRead(w ? `${w.id}:${w.year}:${id}` : undefined, () =>
     client.playerProfile(id, club),
   );
   if (!w) return null;
-  if (own)
-    return (
-      <OwnPlayerSheet
-        key={id}
-        w={w}
-        player={own}
-        scope={scope}
-        onClose={close}
-        client={client}
-        tally={tally}
-        tallies={tallies}
-      />
-    );
-  return <OtherPlayerSheet key={id} w={w} id={id} read={read} client={client} onClose={close} />;
+  return (
+    <PlayerSheet
+      key={`${id}:${opened}`}
+      w={w}
+      id={id}
+      record={record}
+      read={read}
+      scope={scope}
+      client={client}
+      onClose={close}
+      tally={tallies?.[id]}
+      tallies={tallies}
+    />
+  );
 }

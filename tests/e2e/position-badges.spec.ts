@@ -62,14 +62,15 @@ for (const themeId of themes)
         await page.setViewportSize(viewport);
         await settle(page);
         const measured = `${themeId} ${line} ${viewport.width}px`;
-        // Every row carries one badge inside its name target, with the engine's family.
+        // Every row carries one badge inside its review button (his name opens his player sheet,
+        // →WEB-59), with the engine's family.
         const badges = await rows.evaluateAll((elements) =>
           elements.map((row) => {
             const badges = row.querySelectorAll('[data-ui="position-badge"]');
             const badge = badges[0];
             return {
               count: badges.length,
-              insideName: !!badge?.closest('button[aria-label$=" 상세 보기"]'),
+              insideReview: !!badge?.closest('button[aria-label$=" 상세 보기"]'),
               row: row.getAttribute('data-line'),
               line: badge?.getAttribute('data-line'),
               code: badge?.lastChild?.textContent,
@@ -81,7 +82,7 @@ for (const themeId of themes)
         expect(badges.length, measured).toBeGreaterThan(0);
         for (const one of badges) {
           expect(one.count, measured).toBe(1);
-          expect(one.insideName, measured).toBe(true);
+          expect(one.insideReview, measured).toBe(true);
           expect(one.targets, measured).toBe(0);
           expect(POSITIONS, measured).toContain(one.code);
           expect(one.line, measured).toBe(lineOf(one.code as (typeof POSITIONS)[number]));

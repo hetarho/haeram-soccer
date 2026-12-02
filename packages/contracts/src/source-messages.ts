@@ -105,6 +105,7 @@ export const sourceMessages = {
   'player.record.table': '시즌·구단별 기록',
   'player.record.retirementNews': '{player}, 선수 생활 은퇴',
   'player.record.lastClub': '마지막 구단: {club}',
+  'player.sheet.header': '{position} · {age}세 · 에이전트 {agent}등급 · {club}',
   // Match-lab tuning descriptions (T836).
   'lab.tunable.rule.probability':
     '{control}의 확률(0–1)입니다. 높이면 더 자주, 낮추면 덜 발생합니다.',

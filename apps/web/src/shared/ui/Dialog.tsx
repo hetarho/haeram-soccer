@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useId,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
 } from 'react';
@@ -50,6 +51,13 @@ const DialogDepth = createContext(0);
 /** Context to retain in secondary sheets opened inside a decision form. */
 export const DialogContextNote = createContext<ReactNode>(undefined);
 const depths = new WeakMap<HTMLElement, number>();
+/** The depth just above every open layer, wherever the asking dialog is mounted. */
+function aboveOpenLayers() {
+  let depth = 0;
+  for (const layer of layers)
+    if (layer.isConnected) depth = Math.max(depth, (depths.get(layer) ?? 0) + 1);
+  return depth;
+}
 const inertBefore = new Map<HTMLElement, boolean>();
 let unlockBody: (() => void) | undefined;
 function syncBackground() {
@@ -119,6 +127,7 @@ export function Dialog({
   picker = false,
   summary,
   actions: footerActions,
+  top = false,
 }: {
   label: string;
   children: ReactNode;
@@ -136,9 +145,17 @@ export function Dialog({
   /** Persistent context below the title, above the scrolling body. */
   summary?: ReactNode;
   actions?: ReactNode;
+  /**
+   * A global sheet (a team or player sheet, →WEB-58, WEB-59): its host is mounted at the shell,
+   * outside every dialog, so it opens above every dialog open when it mounts — a club named in a
+   * career opened from a sheet stays on top — and dialogs it opens stack above it.
+   */
+  top?: boolean;
 }) {
   useTextLocale();
-  const depth = useContext(DialogDepth);
+  const nested = useContext(DialogDepth);
+  // Fixed at mount: a sheet stays where it opened while others open above and close.
+  const [depth] = useState(() => (top ? Math.max(nested, aboveOpenLayers()) : nested));
   const contextNote = useContext(DialogContextNote);
   const element = useRef<HTMLElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);

@@ -6882,6 +6882,7 @@
     "player.record.table": "السجل حسب الموسم والنادي",
     "player.record.retirementNews": "{player} يعتزل اللعب",
     "player.record.lastClub": "النادي الأخير: {club}",
+    "player.sheet.header": "{position} · {age} سنة · درجة الوكيل {agent} · {club}",
     "naturalFootball.title": "مقارنة حركة كرة القدم",
     "naturalFootball.baseline": "النسخة الأصلية",
     "naturalFootball.improved": "النسخة المحسّنة",
