@@ -69,10 +69,10 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1147 | Gather facility works and the injection on the office board | WEB CLUB ECON OWNER | - | todo |
-| T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | todo |
-| T1149 | Ballon d'Or top-ten ranking with 더 보기 | PLAYER HIST WEB | - | todo |
-| T1150 | One player sheet for every player | WEB | - | todo |
+| T1147 | Gather facility works and the injection on the office board | WEB CLUB ECON OWNER | - | doing@261202.ob02 |
+| T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | doing@261202.ob02 |
+| T1149 | Ballon d'Or top-ten ranking with 더 보기 | PLAYER HIST WEB | - | doing@261202.ob02 |
+| T1150 | One player sheet for every player | WEB | - | doing@261202.ob02 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
