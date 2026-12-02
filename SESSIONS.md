@@ -324,6 +324,7 @@
 - 261201 suggest T1144: desk02 walkthrough on 30f23f61a: in 1 of 13 one-off Chromium runs (the first run on a freshly started preview server, 1 worker) the reviewed row was not focused within 5 s after 결재함으로 returned to the queue; 10 consecutive repeats passed. That return focus predates T1144. If office-club-journeys.spec.ts or approval-requests.spec.ts flakes on toBeFocused after 결재함으로 in CI, look at the focus timing of the queue's re-render, not at T1144's close-to-launcher path.
 - 261202 decided review/matchday-performance-261202: 어떤 순서와 시간으로 실험할까? → F1과 F3를 먼저 검증하고 그 결과로 F2를 조정한 뒤 F4에서 남은 정산 비용을 측정. 각 실험에 45분을 배정해 단위 마감 전에 결과 기록과 영향 검사를 할 시간을 둔다 (alt: F2부터 조정 | F2와 F4 통합). 전송 및 경기 계산이 바뀐 뒤에 조정해야 결과를 해석할 수 있다.
 - 261202 decided T1155: 첫 헬퍼 발송에서 유지할 변경 → 선수 필드를 직접 복사하고 순서와 행 직렬화가 같은 선수 레지스트리의 기존 무효화 문맥을 재사용합니다. 낮은 부하 재시험의 초기 응답 비율은 0.938 [0.886, 0.979]이고 직렬 대조군의 응답과 재개 기록까지 일치했습니다. 대안인 스냅샷 조립과 선수단 지문 지연은 응답 시간 개선을 확인하지 못했으며, 지문 지연은 이후 라운드에 비용을 더했습니다.
+- 261202 decided T1156: 비관전 매칭의 입증 방법 → 선수 행 순서대로 양쪽 크레딧 묶음을 함께 소진하고 모든 묶음의 공통 출전 시간이 양수일 때만 생략 (대안: 최대 매칭 재계산 | 합계와 개별 자격만 검사). 전체 매칭을 할당 없이 증명하며, 증명하지 못한 경우 기존 재추첨을 보존합니다.
 
 ## unlanded
 | id | tag | branch | commit | at |
