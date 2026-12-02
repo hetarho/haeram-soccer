@@ -7,6 +7,7 @@ import type {
 } from '../../../../../../packages/contracts/src/types';
 import {
   RESPONSIBILITY_KEYS,
+  settingsInForce,
   settingsOf,
 } from '../../../../../../packages/engine/src/responsibilities';
 import { pendingWorkPreview } from '../../../../../../packages/engine/src/pending-work-preview';
@@ -58,8 +59,9 @@ export function officeSettings(w: World, change: OfficeChange): GameSettings {
 export function pendingMoves(w: World, settings: GameSettings) {
   return pendingWorkPreview(w, settings).filter((item) => item.count > 0 || (item.held ?? 0) > 0);
 }
+/** The waiting work a change moves, read from the settings it would put in force (→WEB-82/120). */
 export function officePreview(w: World, change: OfficeChange) {
-  return pendingMoves(w, officeSettings(w, change));
+  return pendingMoves(w, settingsInForce(settingsOf(w), officeSettings(w, change)));
 }
 export function officeProposal(w: World, change: OfficeChange) {
   return {

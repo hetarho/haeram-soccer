@@ -207,8 +207,11 @@ export async function configureResponsibilities(
 }
 /**
  * One of four shapes of authority, from the owner deciding everything to the staff deciding
- * everything (as `staffAuthority` in the engine's tests). Only level 4 holds no direct work, so it
- * alone plays in automatic mode; levels 1–3 are manual (→WEB-120).
+ * everything. Levels 1–3 hold direct work, so they are manual (→WEB-120). Level 4 is automatic,
+ * where every responsibility is delegated anyway: from automatic it changes only the reports and
+ * leaves the owner's manual choices as they were (a new game's →WEB-45 defaults, which manual mode
+ * gives back); only from manual, where 전체 자동 applies first, do the manual choices end all
+ * delegated, as `staffAuthority(4)` holds them in the engine's tests.
  */
 export async function chooseLevel(page: Page, level: 1 | 2 | 3 | 4) {
   const responsibilities: Partial<Record<ResponsibilityKey, 'direct' | 'delegated'>> = {};

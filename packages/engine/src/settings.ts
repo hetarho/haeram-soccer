@@ -1,6 +1,12 @@
 import type { GameSettings, World } from '../../contracts/src/types';
 import { gameSettingsSchema } from '../../contracts/src/schema';
-import { changedResponsibilities, settingsInForce, settingsOf } from './responsibilities';
+import { careerEnded } from '../../contracts/src/owner';
+import {
+  changedResponsibilities,
+  RESPONSIBILITY_KEYS,
+  settingsInForce,
+  settingsOf,
+} from './responsibilities';
 import { handoverPendingWork } from './pending-work';
 import { applyDelegatePlans } from './delegation';
 import { isBudgetResponsibility } from './delegation-info';
@@ -25,4 +31,28 @@ export function applySettings(w: World, settings: GameSettings) {
     .filter(isBudgetResponsibility)
     .filter((key) => validated.responsibilities[key] === 'delegated');
   if (delegated.length) applyDelegatePlans(w, 'delegated', delegated);
+}
+/**
+ * Whether `w` is automatic yet holds a direct responsibility, as a save from before automatic mode
+ * delegated everything does (→WEB-120). An ended career is only read: nobody takes work on for it
+ * (→OWNER-16, ECON-24).
+ */
+export function holdsWorkWhileAutomatic(w: Pick<World, 'settings' | 'bankrupt' | 'ended'>) {
+  const settings = w.settings;
+  return (
+    !careerEnded(w) &&
+    settings?.mode === 'automatic' &&
+    RESPONSIBILITY_KEYS.some((key) => settings.responsibilities[key] === 'direct')
+  );
+}
+/**
+ * Puts →WEB-120 in force on such a save when it is loaded: its responsibilities in force become
+ * the owner's manual choices and every one is delegated, the work they held handed over and plans
+ * made exactly as a delegation does (`applySettings`). Whether `w` changed.
+ */
+export function delegateWorkHeldWhileAutomatic(w: World) {
+  if (!holdsWorkWhileAutomatic(w)) return false;
+  const settings = w.settings!;
+  applySettings(w, { ...settings, manualResponsibilities: { ...settings.responsibilities } });
+  return true;
 }
