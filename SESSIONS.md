@@ -330,11 +330,6 @@
 | T1147 | ob02 | work/ob02 | 4de0d76c786e | 2026-12-02T01:34Z |
 | T1150 | ob02 | work/ob02 | 59b476703a81 | 2026-12-02T02:27Z |
 | T1148 | ob02 | work/ob02 | 22d1dae74310 | 2026-12-02T03:38Z |
-| T1155 | mp02 | gusta-session-start-mp02-b0ecdafc | 50521041caa4 | 2026-12-02T07:43Z |
-| T1156 | mp02 | gusta-session-start-mp02-b0ecdafc | 64546289dd19 | 2026-12-02T08:05Z |
-| T1157 | mp02 | gusta-session-start-mp02-b0ecdafc | 46c559efa034 | 2026-12-02T08:48Z |
-| T1158 | mp02 | gusta-session-start-mp02-b0ecdafc | 18a2ae569183 | 2026-12-02T09:25Z |
-| T1159 | mp02 | gusta-session-start-mp02-b0ecdafc | dc57554f9ffe | 2026-12-02T09:32Z |
 
 ## log
 - 261202 T1159 done
