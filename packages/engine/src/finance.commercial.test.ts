@@ -1,19 +1,29 @@
 import { describe, expect, it } from 'vitest';
 import { operate, simulateSeason } from './index';
-import { holdRows } from './testing';
+import type { World } from '../../contracts/src/types';
+import { holdRows, manualSettings } from './testing';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
-import { simulatedWorld } from '../../../tests/fixtures/worlds';
-import { CAREER, world } from './finance.testkit';
+import { world } from './finance.testkit';
+
+/**
+ * One season with the owner holding his manual work (→WEB-120), so no delegate's signing or sale
+ * answers the money the commercial choices bring in and the sporting results stay the same.
+ */
+const season = (name: string, choose: (w: World) => void) =>
+  cachedWorld(name, () => {
+    const w = world();
+    w.settings = manualSettings();
+    choose(w);
+    simulateSeason(w);
+    return w;
+  });
 
 describe('earned, auditable club finances', () => {
   it('earns a larger surplus from commercial choices in a season with identical sporting results', () => {
-    const unmanaged = simulatedWorld(CAREER, { seasons: 1 });
-    const managed = cachedWorld('commercial-season', () => {
-      const w = world();
+    const unmanaged = season('plain-season', () => {});
+    const managed = season('commercial-season', (w) => {
       operate(w, { type: 'sign-sponsor', slot: 'local', offer: 0 });
       holdRows(w, { ticket: 0.12 });
-      simulateSeason(w);
-      return w;
     });
     const before = unmanaged.history[0];
     const after = managed.history[0];

@@ -13,6 +13,7 @@ import {
   syncMentorExposures,
 } from './person-careers';
 import { careerWorld } from './career.testkit';
+import { manualSettings } from './testing';
 /** The club on the released model: coaching service, not the match model, is the subject. */
 const world = () => careerWorld({ seed: 'service' });
 function person() {
@@ -157,6 +158,9 @@ it('ends a foreign coaching contract in skipped summer before recording the next
     const w = world(),
       player = w.players[0],
       person = w.people![player.id];
+    // The owner holds his manual work (→WEB-120), so no delegate's move takes the marked person's
+    // contract out of the world over the season.
+    w.settings = manualSettings();
     // Marked synthetic retiring candidate and foreign contract; all dates settle through real rounds.
     player.born = 1910;
     player.status = 'retired';

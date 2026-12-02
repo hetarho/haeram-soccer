@@ -1,6 +1,6 @@
 import type { World } from '../../contracts/src/types';
 import { advanceRound, operate, operatingCosts } from './index';
-import { holdRows } from './testing';
+import { holdRows, manualSettings } from './testing';
 import { settingsOf } from './responsibilities';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import { careerWorld } from './career.testkit';
@@ -8,7 +8,9 @@ import { careerWorld } from './career.testkit';
 /** The forecast club on the released model: the budget forecast, not the match model, is the subject. */
 export function world(seed = 'projection') {
   const w = careerWorld({ seed });
-  // The squad stays fixed, so every realised bill can be compared exactly.
+  // The squad stays fixed, so every realised bill can be compared exactly: the owner holds
+  // recruitment, sales and contracts in manual mode, where automatic mode delegates them (→WEB-120).
+  w.settings = manualSettings();
   return w;
 }
 /** The starting worlds the tests play rounds from. */

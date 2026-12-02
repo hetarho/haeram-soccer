@@ -1,6 +1,6 @@
 import { staffRetirementAge } from './coaching';
 import { describe, expect, it } from 'vitest';
-import { staffAuthority } from './testing';
+import { manualSettings, staffAuthority } from './testing';
 import { canonical, validateWorld } from '../../contracts/src/index';
 import type { World } from '../../contracts/src/types';
 import { LOAD_CATALOG } from '../../catalogs/src/index';
@@ -21,15 +21,14 @@ import { currentDay } from './calendar';
 
 const CAREER = { country: 'ENG' as const, seed: 'manager-capture' };
 /**
- * A career with money for hires; `delegated` hands the manager post to the staff. On the
- * released model: manager attribution, not the match model, is the subject.
+ * A career with money for hires; `delegated` hands the manager post to the staff, otherwise the
+ * owner holds it in manual mode (→WEB-120). On the released model: manager attribution, not the
+ * match model, is the subject.
  */
 function founded(delegated = false) {
   const w = simulatedWorld(CAREER);
   w.cash = '999999999999';
-  if (delegated) {
-    w.settings = staffAuthority(4);
-  }
+  w.settings = delegated ? staffAuthority(4) : manualSettings();
   return w;
 }
 const facts = (w: World) => w.managerHistory!;

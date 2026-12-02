@@ -25,7 +25,7 @@ import {
   settleRound,
   SUPPORT_EXPENSES,
 } from './index';
-import { holdRows } from './testing';
+import { holdRows, manualSettings } from './testing';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import { simulatedWorld } from '../../../tests/fixtures/worlds';
 import { CAREER, world } from './finance.testkit';
@@ -211,9 +211,17 @@ describe('operating expenses (→ECON-30)', () => {
   });
 
   describe('after a completed season', () => {
-    // One played season, closed with extra ledger entries of its final round.
+    // One played season, built once, the owner holding his manual work (→WEB-120) so no delegate's
+    // sale enters its ledger; each close adds extra ledger entries of its final round.
+    const season = () =>
+      cachedWorld('owner-season-46', () => {
+        const w = world();
+        w.settings = manualSettings();
+        for (let round = 0; round < 46; round++) advanceRound(w, undefined, false);
+        return w;
+      });
     const close = (extra: Record<string, bigint> = {}) => {
-      const w = simulatedWorld(CAREER, { rounds: 46 });
+      const w = season();
       for (const [kind, amount] of Object.entries(extra)) {
         w.events.push({
           year: w.year,

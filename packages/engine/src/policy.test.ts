@@ -27,7 +27,7 @@ import {
 } from './index';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import { simulatedWorld } from '../../../tests/fixtures/worlds';
-import { buyOffer, wouldJoin } from './testing';
+import { buyOffer, manualSettings, wouldJoin } from './testing';
 import { marketValueAt } from './market-prices';
 import { clubById } from './world';
 
@@ -211,9 +211,15 @@ describe('club operating policy', () => {
     expect(developed(high)).toBeGreaterThan(developed(standard));
     expect(developed(standard)).toBeGreaterThan(developed(low));
 
-    // Five rounds of each are built once; the sixth is played here.
-    const generousSeason = cachedWorld('generous-5', () => played(academy({ support: 5 }), 5)),
-      frugalSeason = cachedWorld('frugal-5', () => played(academy({ support: 1 }), 5));
+    // Five rounds of each are built once; the sixth is played here. The owner holds recruitment,
+    // sales and contracts in manual mode (→WEB-120), so no delegate's signing moves either bill.
+    const owned = (support: 1 | 5) => {
+      const w = academy({ support });
+      w.settings = manualSettings();
+      return played(w, 5);
+    };
+    const generousSeason = cachedWorld('generous-5', () => owned(5)),
+      frugalSeason = cachedWorld('frugal-5', () => owned(1));
     advanceRound(generousSeason, undefined, false);
     advanceRound(frugalSeason, undefined, false);
     expect(developed(generousSeason)).toBeGreaterThan(developed(frugalSeason));
