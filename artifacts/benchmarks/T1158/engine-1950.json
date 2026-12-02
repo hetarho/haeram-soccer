@@ -1,0 +1,93 @@
+{
+  "modes": [
+    "helpers",
+    "helpers"
+  ],
+  "procs": 4,
+  "days": 35,
+  "warm": 0,
+  "seed": "perf-261027",
+  "machine": {
+    "node": "v24.22.1",
+    "cpu": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "bundles": [
+    "fb5852654a286b914e1abfa7fbcace562f7e3877733158afcec7018c440165b3",
+    "41edc824b4f309724c07110ef409304207eff781a78eb8dab66173a0d064f006"
+  ],
+  "load1": [
+    4.16,
+    4.48,
+    4.38,
+    4.19,
+    4.4
+  ],
+  "rawSha256": "4e18048777dbceb9259b93606cba3cb46635bb6daf8bb1c02048331c8d0e0c06",
+  "coreAffinity": "4-7",
+  "paired": {
+    "snapshot": {
+      "samples": 4,
+      "main": {
+        "ratio": 1.0197,
+        "lo": 0.8776,
+        "hi": 1.1848,
+        "call": "no difference",
+        "baseMedianMs": 933.8564999999999,
+        "candidateMedianMs": 1004.2204999999997
+      },
+      "wall": {
+        "ratio": 1.0015,
+        "lo": 0.8904,
+        "hi": 1.1264,
+        "call": "no difference",
+        "baseMedianMs": 1468.5104990000002,
+        "candidateMedianMs": 1585.4385215000002
+      },
+      "phaseMediansMs": {
+        "firstHelperPost": [
+          206.83926299999985,
+          186.79313800000045
+        ],
+        "helperTransport": [
+          14.57702000000063,
+          15.94864699999971
+        ]
+      }
+    },
+    "delta": {
+      "samples": 16,
+      "main": {
+        "ratio": 0.9941,
+        "lo": 0.9361,
+        "hi": 1.0558,
+        "call": "no difference",
+        "baseMedianMs": 478.21799999999985,
+        "candidateMedianMs": 482.3095000000003
+      },
+      "wall": {
+        "ratio": 0.9996,
+        "lo": 0.9623,
+        "hi": 1.0243,
+        "call": "no difference",
+        "baseMedianMs": 650.5469975000005,
+        "candidateMedianMs": 663.8578364999994
+      },
+      "phaseMediansMs": {
+        "firstHelperPost": [
+          104.81927550000091,
+          111.11527750000005
+        ],
+        "helperTransport": [
+          1.2325075000007928,
+          1.2662669999999707
+        ]
+      }
+    },
+    "sameHash": true,
+    "hashes": [
+      "43e1fd010acc43e3234832461090d7ac4d8f46a8841d0d1b86cc8fcdfacb4162"
+    ]
+  }
+}
