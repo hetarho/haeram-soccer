@@ -7,6 +7,8 @@ import {
   coachDelegated,
   contractTalks,
   defaultSettings,
+  delegateWorkHeldWhileAutomatic,
+  holdsWorkWhileAutomatic,
   isDelegated,
   manualChoicesOf,
   manualDefaults,
@@ -194,6 +196,21 @@ describe('game-owned responsibility and time settings', () => {
     w.settings = structuredClone(legacy);
     operate(w, { type: 'settings', settings: { ...structuredClone(legacy), mode: 'manual' } });
     expect(w.settings).toEqual(manualSettings());
+  });
+  it('delegates an older save’s direct work held while automatic, its choices kept, only once', () => {
+    const legacy = { ...structuredClone(manualSettings()), mode: 'automatic' as const };
+    const w = world();
+    w.settings = structuredClone(legacy);
+    expect(holdsWorkWhileAutomatic(w)).toBe(true);
+    expect(delegateWorkHeldWhileAutomatic(w)).toBe(true);
+    expect(w.settings).toEqual(defaultSettings());
+    expect(holdsWorkWhileAutomatic(w)).toBe(false);
+    expect(delegateWorkHeldWhileAutomatic(w)).toBe(false);
+    // Manual direct work and a world without settings are left as they are.
+    const manual = manualWorld();
+    expect(delegateWorkHeldWhileAutomatic(manual)).toBe(false);
+    expect(manual.settings).toEqual(manualSettings());
+    expect(holdsWorkWhileAutomatic({})).toBe(false);
   });
   it('makes a world built without settings manual, every decision the owner’s', () => {
     const settings = settingsOf({});

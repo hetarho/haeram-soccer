@@ -1,7 +1,7 @@
 import { contractRenewalReads } from './contractRenewals';
 import { projectWorldFacts } from './worldProjection';
 import { disciplineNames } from './disciplineNames';
-import { adoptHistoricMarks, adoptSquads } from './squadActivation';
+import { adoptAutomaticDelegation, adoptHistoricMarks, adoptSquads } from './squadActivation';
 import { message as sourceMessage } from '../../../../packages/contracts/src/messages';
 import { newsBefore, newsTotal } from '../../../../packages/engine/src/news';
 import { NEWS_LIMITS } from '../../../../packages/contracts/src/news';
@@ -608,9 +608,10 @@ export class Host {
   }
   /**
    * The writer's activation of a loaded world (→SAVE-10/21/23/24/28): its rules and catalog pin,
-   * missing identities, match model, squads, manager history, an earlier label's historic marks
-   * (read with the cold rows of its `store`) and read models brought up to date, or `w` itself when
-   * nothing changes. `w` is never changed, and the revision moves once.
+   * missing identities, match model, squads, manager history, automatic mode's delegation
+   * (→WEB-120), an earlier label's historic marks (read with the cold rows of its `store`) and read
+   * models brought up to date, or `w` itself when nothing changes. `w` is never changed, and the
+   * revision moves once.
    */
   private writerUpgrade(w: World, store: RecordStore): World {
     const rules = upgradeWorldRules(w, CURRENT_CATALOG);
@@ -618,11 +619,12 @@ export class Host {
     const modelled = this.adoptModel(identified, identified !== w);
     const squadWorld = adoptSquads(modelled, modelled !== w);
     const historyWorld = this.adoptManagerHistory(squadWorld, squadWorld !== w);
+    const delegated = adoptAutomaticDelegation(historyWorld, historyWorld !== w, store);
     // An earlier label's career gets its historic marks once, from what it already links (→HIST-25).
     let activated =
       w.engine === CURRENT_ENGINE_VERSION
-        ? historyWorld
-        : adoptHistoricMarks(historyWorld, historyWorld !== w, store);
+        ? delegated
+        : adoptHistoricMarks(delegated, delegated !== w, store);
     if (needsReadModels(activated) && !settledAhead(this.world, activated)) {
       const journalled = cloneWorld(activated);
       initializeReadModels(journalled);
