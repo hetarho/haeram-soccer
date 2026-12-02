@@ -327,8 +327,10 @@
 | id | tag | branch | commit | at |
 |---|---|---|---|---|
 | T1149 | ob02 | work/ob02 | 2a6dc1852bdd | 2026-12-02T01:13Z |
+| T1147 | ob02 | work/ob02 | 4de0d76c786e | 2026-12-02T01:34Z |
 
 ## log
+- 261202 T1147 done
 - 261202 T1149 done
 - 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
@@ -348,4 +350,3 @@
 - 261201 T1143 integrated
 - 261201 gusta-update-ssot WEB ECON and gusta-create-task: owner strategy board, finance and decision guidance, scouts at b4ecc26b2
 - 261201 T1136 done
-- 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
