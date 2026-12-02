@@ -190,27 +190,38 @@ describe('one player sheet for every player (→WEB-59)', () => {
     );
   });
 
-  it('shows a current player’s record and everything after it only once the read settles', async () => {
+  it('shows a current player’s sheet at once, his record’s slot reading one line till it arrives', async () => {
     const own = player();
+    // What the view holds shows at once — his detail and discipline too — while the worker read,
+    // held during automatic play, brings only his season-and-club lines.
+    const pending = ORDER.filter((key) => key !== 'record');
+    const slot = () => container.querySelector('[data-testid="player-record-pending"]');
     await show({ record: own, read: { status: 'loading' } });
-    // What the view holds shows at once; nothing below it waits to be pushed down.
-    expect(sections()).toEqual(['header', 'honours', 'profile', 'club-career', 'person-career']);
-    expect(container.querySelector('[role="status"]')).toBeNull();
+    expect(sections()).toEqual(pending);
+    // The slot sits where the record goes: under his club totals, above the detail.
+    const career = container.querySelector('section[aria-label="우리 클럽 통산"]')!;
+    const detail = container.querySelector('[data-section="detail"]')!;
+    expect(career.compareDocumentPosition(slot()!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(slot()!.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(slot()!.textContent).toContain('기록을 불러오는 중');
     // A read kept from another player is not his.
     const other = { ...player(), id: 'someone-else' };
     await show({
       record: own,
       read: ready({ player: other, kind: 'squad', club: 'foreign', lines: [line] }),
     });
-    expect(sections()).toEqual(['header', 'honours', 'profile', 'club-career', 'person-career']);
+    expect(sections()).toEqual(pending);
+    expect(slot()).not.toBeNull();
     await show({
       record: own,
       read: ready({ player: own, kind: 'own', club: 'own', lines: [line] }),
     });
     expect(sections()).toEqual(ORDER);
+    expect(slot()).toBeNull();
     // A failed read leaves out only the lines it would have brought.
     await show({ record: own, read: { status: 'failed', error: 'synthetic' } });
-    expect(sections()).toEqual(ORDER.filter((key) => key !== 'record'));
+    expect(sections()).toEqual(pending);
+    expect(slot()).toBeNull();
     expect(container.querySelector('[role="alert"]')).toBeNull();
   });
 

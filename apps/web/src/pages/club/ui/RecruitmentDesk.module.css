@@ -681,7 +681,7 @@
 }
 /*
  * The row's own action for the keyboard: the candidate review, around his position badge. No
- * chrome of its own and no phone minimum, so the row is as tall as before (→WEB-112).
+ * chrome of its own and no phone minimum: it stretches to the identity line (→WEB-112).
  */
 .desk .candidateTable .reviewAction {
   display: inline-grid;
@@ -840,6 +840,10 @@
   }
   .playerName {
     padding: 4px 3px;
+  }
+  /* The identity cell is no longer a button: on phones it keeps a button's 44 px, as it had. */
+  .desk .playerName {
+    min-height: 44px;
   }
   .playerIdentity {
     gap: 6px;

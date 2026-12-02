@@ -72,6 +72,7 @@ export function ClubDetail({
       label={localizeValue(name)}
       wide
       fixed
+      layer="team-sheet"
       onClose={onClose}
       actions={actions}
       summary={

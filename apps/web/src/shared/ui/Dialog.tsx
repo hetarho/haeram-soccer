@@ -70,6 +70,15 @@ function syncBackground() {
     node.inert = node !== top || inertBefore.get(node)!;
   }
 }
+/**
+ * The open layers above the one holding `node`, lowest first: what covers a dialog's content.
+ * Empty when nothing covers it or no open layer holds it.
+ */
+export function layersAbove(node: Element): HTMLElement[] {
+  const open = layers.filter((layer) => layer.isConnected);
+  const at = open.findIndex((layer) => layer.contains(node));
+  return at < 0 ? [] : open.slice(at + 1);
+}
 /** Makes everything outside `layer` inert and locks body scroll until the returned release. */
 export function lockLayer(layer: HTMLElement, depth = 0) {
   if (!layers.length) {
@@ -129,6 +138,7 @@ export function Dialog({
   picker = false,
   summary,
   actions: footerActions,
+  layer,
 }: {
   label: string;
   children: ReactNode;
@@ -146,6 +156,11 @@ export function Dialog({
   /** Persistent context below the title, above the scrolling body. */
   summary?: ReactNode;
   actions?: ReactNode;
+  /**
+   * What the layer holds, as `data-layer` on its backdrop, for code that asks what covers a sheet
+   * (`layersAbove`): the global team and player sheets name themselves.
+   */
+  layer?: 'team-sheet' | 'player-sheet';
 }) {
   useTextLocale();
   const nested = useContext(DialogDepth);
@@ -272,6 +287,7 @@ export function Dialog({
   return createPortal(
     <div
       ref={backdrop}
+      data-layer={layer}
       className={`${s.modalBackdrop} ${picker ? s.picker : ''}`}
       style={depth ? ({ '--dialog-depth': depth } as CSSProperties) : undefined}
       onClick={(e) => {

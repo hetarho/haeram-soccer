@@ -47,9 +47,9 @@ import s from '../../../shared/ui/styles/App.module.css';
  *
  * `record` is his row among our players, current or former: the club totals and the tracked
  * detail. `read` is the worker's read of him as he is now; for a current player of ours the view's
- * row is already that, and the read adds his season-and-club lines. Nothing shown moves when the
- * read arrives: anyone not ours now waits for it, and a current player's sections from his record
- * by season and club on appear together once it has settled.
+ * row is already that, and the read adds his season-and-club lines. Anyone not ours now waits for
+ * the read; a current player's sheet shows everything the view holds at once, his record's slot
+ * reading one line until the lines arrive below his profile and club totals.
  */
 export function PlayerSheet({
   w,
@@ -106,7 +106,7 @@ export function PlayerSheet({
   const training = current ? playerCallLine(w, current) : undefined;
   const lines = found?.lines ?? [];
   return (
-    <Dialog label={localizeValue(name)} fixed onClose={onClose}>
+    <Dialog label={localizeValue(name)} fixed layer="player-sheet" onClose={onClose}>
       {localizeValue(
         waiting && (
           <p className={a.note} role="status">
@@ -185,9 +185,19 @@ export function PlayerSheet({
           <ClubCareer record={record} tally={tally} tallies={tallies} players={w.players} />
         ),
       )}
-      {localizeValue(lines.length > 0 && <SeasonLines w={w} lines={lines} />)}
       {localizeValue(
-        settled && record && (
+        lines.length > 0 ? (
+          <SeasonLines w={w} lines={lines} />
+        ) : (
+          current && !settled && (
+            <p className={a.note} role="status" data-testid="player-record-pending">
+              {richMessage('copy.MediationReview.5d83148b79')}
+            </p>
+          )
+        ),
+      )}
+      {localizeValue(
+        !waiting && record && (
           <Detail
             w={w}
             record={record}
@@ -199,7 +209,7 @@ export function PlayerSheet({
         ),
       )}
       {localizeValue(
-        settled && <Discipline w={w} id={id} record={record} current={current} tally={tally} />,
+        !waiting && <Discipline w={w} id={id} record={record} current={current} tally={tally} />,
       )}
       <PersonCareerLink id={id} name={name} client={client} />
       <button onClick={onClose}>{richMessage('copy.EventCenter.1e8c10206f')}</button>
