@@ -4370,7 +4370,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 5237
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "4818d342b3de95f929c9dfb14c65fed7ccf797d9",
     "cohort": [
@@ -4490,16 +4490,45 @@
     "at": "2026-12-02T14:09:42.215Z",
     "deadline": "2026-12-02T15:09:29.149Z",
     "candidate": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
-    "checks": [],
+    "checks": [
+      {
+        "ok": false,
+        "status": "cancelled",
+        "cancelled": true,
+        "command": "verification-plan:scripts/verification-plan.json",
+        "commit": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
+        "ms": 641803,
+        "log": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-ae0d1771-58b8-490b-a5e1-76ee004f3b96/.tmp/verification/latest.json",
+        "reason": "The owning Claude session exited. The batch report records SIGTERM during the test stage."
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
+        "checks": [
+          {
+            "ok": false,
+            "status": "cancelled",
+            "cancelled": true,
+            "command": "verification-plan:scripts/verification-plan.json",
+            "commit": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
+            "ms": 641803,
+            "log": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-ae0d1771-58b8-490b-a5e1-76ee004f3b96/.tmp/verification/latest.json",
+            "reason": "The owning Claude session exited. The batch report records SIGTERM during the test stage."
+          }
+        ],
+        "at": "2026-12-02T14:23:37.547Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-ae0d1771-58b8-490b-a5e1-76ee004f3b96",
     "branch": "integration/ae0d1771-58b8-490b-a5e1-76ee004f3b96",
     "version": {
       "skipped": "manual",
       "from": "0.8.39",
       "to": "0.8.40"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
