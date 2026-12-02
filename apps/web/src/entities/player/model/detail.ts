@@ -13,17 +13,21 @@ export interface PlayerTarget {
 /**
  * The player whose detail is open: one at a time, from any view and over any dialog, the way club
  * details open (→WEB-59). `scope` is the record it starts on; players who left only have their
- * club career.
+ * club career. `opened` counts the openings, so a sheet opened again — from a team sheet opened
+ * over it — mounts anew on top.
  */
 export const usePlayerDetail = create<{
   id?: string;
   club?: string;
   scope: PlayerScope;
+  opened: number;
   open: (target: PlayerTarget) => void;
   close: () => void;
 }>((set) => ({
   scope: 'career',
-  open: ({ id, club, scope = 'career' }) => set({ id, club, scope }),
+  opened: 0,
+  open: ({ id, club, scope = 'career' }) =>
+    set(({ opened }) => ({ id, club, scope, opened: opened + 1 })),
   close: () => set({ id: undefined, club: undefined }),
 }));
 

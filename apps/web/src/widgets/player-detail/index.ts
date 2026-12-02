@@ -1,6 +1,6 @@
 /**
- * Player detail widget (→WEB-59): one dialog for any player of the career in play. Ours show the
- * club career, records and profile; another club's show the scout's profile and his club.
+ * Player detail widget (→WEB-59): one sheet, laid out the same for any player of the career in
+ * play — ours now or before, another club's, free, retired or a representative club's.
  * - `PlayerDetailHost`: mount once in the game shell; opens on `openPlayer` / `PlayerLink`.
  */
 export { PlayerDetailHost } from './ui/PlayerDetailHost';

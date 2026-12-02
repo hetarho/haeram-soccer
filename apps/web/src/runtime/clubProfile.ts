@@ -108,7 +108,14 @@ export function clubProfile(w: World, clubId: string): ClubProfile | undefined {
   };
 }
 
-/** Every supported identity link resolves without drawing a replacement for a persisted player. */
+/**
+ * Every supported identity link resolves without drawing a replacement for a persisted player
+ * (→WEB-59): a current player of ours as he is in our squad, anyone else where the world holds him
+ * now — another club's squad, the free-agent pool, retirement or a representative club. A former
+ * player of ours is read there too, as any other club's player; only one the world no longer holds
+ * anywhere (he left for a club whose squad it does not keep) reads as he left us, at the club his
+ * last move took him to.
+ */
 export function squadPlayer(
   w: World,
   playerId: string,
@@ -135,7 +142,7 @@ export function squadPlayer(
         : {}),
     });
   const own = w.players.find((p) => p.id === playerId);
-  if (own) return read(own, 'own', w.playerClub);
+  if (own?.status === 'active') return read(own, 'own', w.playerClub);
   const hinted = w.clubs.find((c) => c.id === clubId);
   const clubs = hinted ? [hinted, ...w.clubs.filter((c) => c !== hinted)] : w.clubs;
   for (const club of clubs) {
@@ -152,5 +159,7 @@ export function squadPlayer(
     const player = squad(w, club).find((p) => p.id === playerId);
     if (player) return read(player, 'representative', club.id);
   }
-  return undefined;
+  if (!own) return undefined;
+  const to = w.clubs.find((c) => c.id === record?.moves.at(-1)?.to && c.id !== w.playerClub);
+  return to ? read(own, to.representative ? 'representative' : 'squad', to.id) : read(own, 'free');
 }

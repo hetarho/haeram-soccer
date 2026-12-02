@@ -14,11 +14,14 @@ import type { LocalePack } from '../../../presentation/contracts';
 import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
-import { OwnPlayerSheet } from './OwnPlayerSheet';
+import { PlayerSheet } from './PlayerSheet';
 
 // Isolate the sheet's copy from dialog animation and unrelated profile/training panels.
 vi.mock('../../../shared/ui/Dialog', () => ({
   Dialog: ({ children }: { children: ReactNode }) => createElement('section', null, children),
+}));
+vi.mock('../../../entities/club', () => ({
+  ClubLink: ({ id }: { id: string }) => createElement('button', { 'data-club': id }, id),
 }));
 vi.mock('../../../entities/player', async (original) => ({
   ...(await original<typeof import('../../../entities/player')>()),
@@ -75,14 +78,25 @@ describe('player and person ages (→WEB-59)', () => {
     { status: 'sold' },
     { status: 'retired' },
     { status: 'retired', loanUntil: 1950 },
-  ] as const)('shows a season age for an own player with %o', async (extra) => {
+  ] as const)('shows a season age for a current or former own player with %o', async (extra) => {
     const p = player(extra);
-    const w = { year: 1951, players: [p], history: [] } as unknown as World;
+    const w = { year: 1951, playerClub: 'ours', players: [p], history: [] } as unknown as World;
+    const current = p.status === 'active';
     await act(async () =>
       root.render(
-        createElement(OwnPlayerSheet, {
+        createElement(PlayerSheet, {
           w,
-          player: p,
+          id: p.id,
+          record: p,
+          read: {
+            status: 'ready',
+            value: {
+              player: p,
+              kind: current ? 'own' : 'squad',
+              club: current ? 'ours' : 'rival',
+              lines: [],
+            },
+          },
           scope: 'season',
           onClose: () => {},
           client: {} as GameClient,
@@ -90,7 +104,7 @@ describe('player and person ages (→WEB-59)', () => {
       ),
     );
 
-    const summary = container.querySelector('section > p')!;
+    const summary = container.querySelector('[data-testid="player-header"]')!;
     expect(summary.textContent).toContain('21세');
     expect(summary.textContent).not.toContain('1930');
     expect(container.textContent).not.toContain('년생');

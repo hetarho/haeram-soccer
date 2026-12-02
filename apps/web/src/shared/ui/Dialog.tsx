@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useId,
   useRef,
+  useState,
   type CSSProperties,
   type ReactNode,
 } from 'react';
@@ -44,12 +45,21 @@ const layers: HTMLElement[] = [];
 /**
  * How many dialogs a dialog opens inside. React attaches a nested dialog's layer and runs its
  * effects before its parent's, so the stack orders layers by depth, never by mount order: a sheet
- * opened inside a review stays above it and keeps the focus.
+ * opened inside a review stays above it and keeps the focus. A dialog mounted outside the open
+ * ones — a global team or player sheet from its host at the shell (→WEB-58, WEB-59), or a page's
+ * dialog a sheet hands over to — takes the depth above every open layer, so it never opens behind.
  */
 const DialogDepth = createContext(0);
 /** Context to retain in secondary sheets opened inside a decision form. */
 export const DialogContextNote = createContext<ReactNode>(undefined);
 const depths = new WeakMap<HTMLElement, number>();
+/** The depth just above every open layer, wherever the asking dialog is mounted. */
+function aboveOpenLayers() {
+  let depth = 0;
+  for (const layer of layers)
+    if (layer.isConnected) depth = Math.max(depth, (depths.get(layer) ?? 0) + 1);
+  return depth;
+}
 const inertBefore = new Map<HTMLElement, boolean>();
 let unlockBody: (() => void) | undefined;
 function syncBackground() {
@@ -59,6 +69,15 @@ function syncBackground() {
     if (!inertBefore.has(node)) inertBefore.set(node, node.inert);
     node.inert = node !== top || inertBefore.get(node)!;
   }
+}
+/**
+ * The open layers above the one holding `node`, lowest first: what covers a dialog's content.
+ * Empty when nothing covers it or no open layer holds it.
+ */
+export function layersAbove(node: Element): HTMLElement[] {
+  const open = layers.filter((layer) => layer.isConnected);
+  const at = open.findIndex((layer) => layer.contains(node));
+  return at < 0 ? [] : open.slice(at + 1);
 }
 /** Makes everything outside `layer` inert and locks body scroll until the returned release. */
 export function lockLayer(layer: HTMLElement, depth = 0) {
@@ -119,6 +138,7 @@ export function Dialog({
   picker = false,
   summary,
   actions: footerActions,
+  layer,
 }: {
   label: string;
   children: ReactNode;
@@ -136,9 +156,17 @@ export function Dialog({
   /** Persistent context below the title, above the scrolling body. */
   summary?: ReactNode;
   actions?: ReactNode;
+  /**
+   * What the layer holds, as `data-layer` on its backdrop, for code that asks what covers a sheet
+   * (`layersAbove`): the global team and player sheets name themselves.
+   */
+  layer?: 'team-sheet' | 'player-sheet';
 }) {
   useTextLocale();
-  const depth = useContext(DialogDepth);
+  const nested = useContext(DialogDepth);
+  // Above its parent and every open layer, fixed at mount: it stays where it opened while others
+  // open above it and close.
+  const [depth] = useState(() => Math.max(nested, aboveOpenLayers()));
   const contextNote = useContext(DialogContextNote);
   const element = useRef<HTMLElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
@@ -259,6 +287,7 @@ export function Dialog({
   return createPortal(
     <div
       ref={backdrop}
+      data-layer={layer}
       className={`${s.modalBackdrop} ${picker ? s.picker : ''}`}
       style={depth ? ({ '--dialog-depth': depth } as CSSProperties) : undefined}
       onClick={(e) => {

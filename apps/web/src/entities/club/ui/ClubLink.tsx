@@ -3,7 +3,32 @@ import type { ReactNode } from 'react';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import { ClubCrest } from './ClubCrest';
 import { openClub } from '../model/detail';
+import { layersAbove } from '../../../shared/ui/Dialog';
 import s from '../../../shared/ui/TextLink.module.css';
+
+/**
+ * Whether club `id`'s open team sheet stays covered once the club stack is cut back to it, so
+ * opening it from `link` must mount it again on top (→WEB-58). Cutting back closes the team sheets
+ * above it and what they opened; anything else over it stays — a link outside every team sheet
+ * sits in such a layer, a player sheet stays open, and a layer between it and the next team sheet
+ * (a career it opened) outlives the cut. Named in its own sheet, or in the team sheet right above
+ * it with no player sheet over it, it is simply returned to as it is. Exit-animation copies
+ * (`aria-hidden`) are not sheets.
+ */
+function covered(link: Element, id: string) {
+  const sheet = [...document.querySelectorAll('[data-club-sheet]')].find(
+    (node) => node.getAttribute('data-club-sheet') === id && !node.closest('[aria-hidden="true"]'),
+  );
+  if (!sheet) return false;
+  const from = link.closest('[data-club-sheet]');
+  if (from === sheet) return false;
+  if (!from) return true;
+  const above = layersAbove(sheet);
+  return (
+    above.findIndex((layer) => layer.dataset.layer === 'team-sheet') !== 0 ||
+    above.some((layer) => layer.dataset.layer === 'player-sheet')
+  );
+}
 
 /**
  * A club's crest and name wherever a club is named: pressing it opens that club's detail, ours
@@ -46,7 +71,7 @@ export function ClubLink({
       aria-label={displayMessage('copy.ClubLink.0c731fa20a', { p0: club.name })}
       onClick={(event) => {
         event.currentTarget.focus();
-        openClub(id);
+        openClub(id, covered(event.currentTarget, id));
       }}
     >
       {localizeValue(!mirror && mark)}

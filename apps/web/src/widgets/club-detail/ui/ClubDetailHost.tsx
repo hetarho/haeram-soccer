@@ -14,13 +14,14 @@ const OpenClubDetails = lazy(() =>
 export function ClubDetailHost({ client }: { client: GameClient }) {
   useTextLocale();
   const ids = useClubDetail((state) => state.ids);
+  const keys = useClubDetail((state) => state.keys);
   const page = useNavigation((state) => state.page);
   const worldId = useGameState((state) => state.view?.world.id);
   // Details belong to the view and the world they were opened from.
   useEffect(() => () => useClubDetail.getState().reset(), [page, worldId]);
   return ids.length ? (
     <Suspense fallback={null}>
-      <OpenClubDetails ids={ids} client={client} />
+      <OpenClubDetails ids={ids} keys={keys} client={client} />
     </Suspense>
   ) : null;
 }

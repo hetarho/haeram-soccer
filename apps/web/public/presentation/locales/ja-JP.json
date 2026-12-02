@@ -6872,6 +6872,8 @@
     "player.record.table": "シーズン・クラブ別成績",
     "player.record.retirementNews": "{player}が現役を引退",
     "player.record.lastClub": "最終所属クラブ：{club}",
+    "player.sheet.header": "{position}・{age}歳・エージェント{agent}等級・{club}",
+    "market.candidate.review": "{position}・{name} 詳細を見る",
     "naturalFootball.title": "サッカーの動きの比較",
     "naturalFootball.baseline": "従来版",
     "naturalFootball.improved": "改善版",
