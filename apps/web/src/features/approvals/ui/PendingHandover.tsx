@@ -5,7 +5,7 @@ import { RESPONSIBILITY_LABELS } from '../../../entities/office';
 import type { OfficeProposal } from '../../../entities/office';
 import s from '../../../shared/ui/styles/OwnerOffice.module.css';
 
-export function PendingHandover({ proposal }: { proposal: OfficeProposal }) {
+export function PendingHandover({ proposal }: { proposal: Pick<OfficeProposal, 'pending'> }) {
   useTextLocale();
   if (!proposal.pending.length) return null;
   return (

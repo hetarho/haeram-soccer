@@ -82,16 +82,18 @@ const position = z.enum(POSITIONS);
 const line = z.enum(['GK', 'DF', 'MF', 'FW']);
 const grade = z.literal([1, 2, 3, 4, 5]);
 const authority = z.enum(['direct', 'delegated']);
+const responsibilities = z.strictObject({
+  manager: authority,
+  staff: authority,
+  contracts: authority,
+  recruitment: authority,
+  sales: authority,
+  academy: authority,
+  sponsors: authority,
+});
 export const gameSettingsSchema = z.strictObject({
-  responsibilities: z.strictObject({
-    manager: authority,
-    staff: authority,
-    contracts: authority,
-    recruitment: authority,
-    sales: authority,
-    academy: authority,
-    sponsors: authority,
-  }),
+  responsibilities,
+  manualResponsibilities: responsibilities.optional(),
   mode: z.enum(['automatic', 'manual']),
   observations: z.strictObject({ matchEve: z.boolean(), windowOpen: z.boolean() }),
 });

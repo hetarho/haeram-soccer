@@ -5,6 +5,7 @@ import { message } from '../../packages/contracts/src/messages';
 import { openPersonnel } from './personnel-navigation';
 import { marketRows, marketFilters, marketInfo, marketCandidate, closeMarketPanel } from './market';
 import { makePlayer, joinClub, operate, advanceDays } from '../../packages/engine/src/index';
+import { manualSettings } from '../../packages/engine/src/testing';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
 import { movePerson } from '../../packages/engine/src/npc-continuity';
 import { importResponsibilityCareer } from './responsibility-fixtures';
@@ -27,7 +28,7 @@ import { lineupSummary } from '../../packages/engine/src/strategy';
 import { compactMoney, money } from '../../apps/web/src/presentation/format';
 import type { World, WorldMarketOffer } from '../../packages/contracts/src/types';
 import { horizontalOverflow } from './layout';
-import { chooseLevel, closeOutcome, setResponsibility } from './events';
+import { chooseLevel, closeOutcome } from './events';
 import { clubhouseTab, primaryEntry } from './competition-navigation';
 import { fundClub, startCareer, type CareerStart } from './start';
 
@@ -193,8 +194,8 @@ test('pages the global market by OVR, filters all scopes, and approaches a non-r
   await page.setViewportSize({ width: 390, height: 844 });
   const world = careerWorld({ country: 'ENG', seed: 'global-page-approach' });
   world.cash = world.income = '999999999999';
-  world.settings!.mode = 'manual';
-  world.settings!.observations = { matchEve: false, windowOpen: false };
+  // Manual with a new game's own choices, the owner holding recruitment (→WEB-45/120).
+  world.settings = { ...manualSettings(), observations: { matchEve: false, windowOpen: false } };
   await importResponsibilityCareer(page, world);
   await openMarket(page);
   const ids = () =>
@@ -543,8 +544,8 @@ test('disables an unaffordable fee while keeping a cheaper loan available with h
   // just less than the dearest club player's fee: it pays his loan's fee but not that fee.
   await page.setViewportSize({ width: 390, height: 844 });
   const world = careerWorld({ country: 'ENG', seed: 'recruitment-poor-ui', tier: 'selfmade' });
-  world.settings!.mode = 'manual';
-  world.settings!.observations = { matchEve: false, windowOpen: false };
+  // Manual with a new game's own choices, the owner holding recruitment (→WEB-45/120).
+  world.settings = { ...manualSettings(), observations: { matchEve: false, windowOpen: false } };
   const dearest = transferOffers(world)
     .filter((candidate) => candidate.available && !candidate.freeAgent)
     .reduce((max, candidate) => (BigInt(candidate.fee) > max ? BigInt(candidate.fee) : max), 0n);
@@ -591,9 +592,9 @@ test('keeps the clock running while comparing candidates away from home until th
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await startCareer(page, { seed: 'recruitment-dialog-clock' });
-  // This journey exercises an uninterrupted clock, independently of browser speed.
+  // This journey exercises an uninterrupted clock, independently of browser speed. The clock runs
+  // in automatic mode, which delegates every responsibility, recruitment included (→WEB-120).
   await chooseLevel(page, 4);
-  await setResponsibility(page, '선수 영입', 'direct');
   const before = await exportWorld(page);
   // The clock runs for a few days below; it must not reach the first match day.
   expect(daysUntilNextMatch(before)).toBeGreaterThan(4);
@@ -643,10 +644,12 @@ test('keeps the clock running while comparing candidates away from home until th
   await expect(date).toHaveText(stopped);
   const after = await exportWorld(page);
   expect(currentDay(after)).toBeGreaterThan(currentDay(before));
-  // Staff may sell while time runs, but comparison never recruits a new player.
-  expect(after.players.every((player) => before.players.some((old) => old.id === player.id))).toBe(
-    true,
-  );
+  // Staff may buy and sell while time runs, but comparison never recruits a player: the squad is
+  // the one the same days make in the engine.
+  const lived = structuredClone(before);
+  advanceDays(lived, currentDay(after) - currentDay(before), undefined, false);
+  const ids = (w: World) => w.players.map((player) => player.id).sort();
+  expect(ids(after)).toEqual(ids(lived));
 });
 
 test('the market ends with who answers offers and reads the recruitment level as founded', async ({

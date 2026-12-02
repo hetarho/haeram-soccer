@@ -16,13 +16,7 @@ import {
 import { careerWorld } from '../../packages/engine/src/career.testkit';
 import type { TrainingFocus, World } from '../../packages/contracts/src/types';
 import { expectHomeBounds } from './layout';
-import {
-  acknowledgeEvents,
-  closeOutcome,
-  dismissMatchReport,
-  matchReport,
-  setResponsibility,
-} from './events';
+import { acknowledgeEvents, closeOutcome, dismissMatchReport, matchReport } from './events';
 import { continueSlot, seedSlot } from './slots';
 import { retainPerson, openEmployment } from '../../packages/engine/src/person-careers';
 import { generateHistory } from '../../packages/engine/src/history';
@@ -63,8 +57,9 @@ function abilities(w: World) {
   }));
 }
 
-// Seeds whose first offer from another club comes after the first match eve: a career stops for
-// offers too (level 2), and an offer card would cover home's controls.
+// Seeds whose first offer from another club comes after the first match eve: an offer card would
+// cover home's controls. Automatic mode delegates every responsibility (→WEB-120), so the staff may
+// buy, sell and fill posts while the clock runs; the journey reads the world as they leave it.
 for (const { seed: worldSeed, ...viewport } of [
   { width: 360, height: 740, seed: 'training-ui-360' },
 ]) {
@@ -78,7 +73,6 @@ for (const { seed: worldSeed, ...viewport } of [
     await startCareer(page, { seed: worldSeed });
     const hub = page.getByTestId('club-hub');
     await expect(hub).toBeVisible();
-    await setResponsibility(page, '스태프 인사', 'direct');
     await expectHomeBounds(page);
     const before = await exportWorld(page);
     // The same takeover made in Node from the start's choices (→WORLD-13).
@@ -118,6 +112,8 @@ for (const { seed: worldSeed, ...viewport } of [
     await mini.getByRole('button', { name: '자동 진행 정지', exact: true }).click();
     await expect(mini.getByRole('button', { name: '자동 진행 시작', exact: true })).toBeEnabled();
     const paused = await date.innerText();
+    // The staff may have filled a post while the clock ran: 훈련 reads the world as it rests.
+    const resting = await exportWorld(page);
     await openTraining();
     // 훈련 shows the focus in force and changes nothing itself (→WEB-70): each focus states its
     // round's recovery and growth, the assistant's pick is marked, and why.
@@ -128,7 +124,7 @@ for (const { seed: worldSeed, ...viewport } of [
     for (const [index, id] of (['balanced', 'recovery', 'hard'] as const).entries())
       await expect(effects.nth(index)).toContainText(
         // A focus's round recovery with the club's standing bonuses (→CLUB-11).
-        `피로 회복 ${Math.max(0, trainingFocusInfo[id].recovery + developmentOutlook(before).focus.recoveryBonus)}`,
+        `피로 회복 ${Math.max(0, trainingFocusInfo[id].recovery + developmentOutlook(resting).focus.recoveryBonus)}`,
       );
     await expect(effects.nth(1)).toContainText(
       `성장 ×${trainingFocusInfo.recovery.developmentMultiplier}`,
@@ -136,7 +132,7 @@ for (const { seed: worldSeed, ...viewport } of [
     await expect(effects.nth(2)).toContainText(
       `성장 ×${trainingFocusInfo.hard.developmentMultiplier}`,
     );
-    const pick = autoTrainingAdvice(before);
+    const pick = autoTrainingAdvice(resting);
     await expect(page.getByTestId('training-focus')).toHaveText(
       `지금 ${FOCUS[pick.focus]} · 코치 판단`,
     );
@@ -181,7 +177,11 @@ for (const { seed: worldSeed, ...viewport } of [
       `지금 ${FOCUS[autoTrainingAdvice(planned).focus]} · 코치 판단`,
     );
     expect(planned.round).toBe(0);
-    expect(abilities(planned)).toEqual(abilities(before));
+    // No free growth before the first round: the players taken over are as they were, beside any
+    // the staff signed meanwhile.
+    const taken = (w: World) =>
+      abilities(w).filter(({ id }) => before.players.some((player) => player.id === id));
+    expect(taken(planned)).toEqual(abilities(before));
 
     await nav.getByRole('button', { name: '클럽하우스', exact: true }).click();
     // An offer that arrived while the clock ran waits on home as a card; answer it first.
@@ -200,7 +200,9 @@ for (const { seed: worldSeed, ...viewport } of [
     expect(developed.length).toBeGreaterThan(0);
     for (const player of developed) {
       expect(settled.year - player.born).toBeLessThan(27);
-      const initial = before.players.find((candidate) => candidate.id === player.id)!;
+      const initial = [...before.players, ...planned.players].find(
+        (candidate) => candidate.id === player.id,
+      )!;
       const sum = (p: typeof player) => Object.values(p.attrs).reduce((a, b) => a + b, 0);
       expect(sum(player)).toBeGreaterThan(sum(initial));
     }

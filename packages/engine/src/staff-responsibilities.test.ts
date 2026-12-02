@@ -1,7 +1,6 @@
 import { delegatedSponsors } from './sponsors';
 import { describe, expect, it } from 'vitest';
 import {
-  defaultSettings,
   dailyStaff,
   seasonAcademy,
   activePlayers,
@@ -10,9 +9,10 @@ import {
   RESPONSIBILITY_KEYS,
 } from './index';
 import { careerWorld } from './career.testkit';
+import { manualSettings } from './testing';
 const world = () => {
   const w = careerWorld({ seed: 'staff-authority' });
-  w.settings = defaultSettings();
+  w.settings = manualSettings();
   w.cash = w.income = '999999999999';
   w.round = 23;
   return w;

@@ -6,11 +6,12 @@ import { advanceDays, advanceRound, prepareRound } from './season';
 import { assertNextEvent } from './next-event';
 import { careerEnded, ENDED_MESSAGE } from './owner';
 import { careerWorld } from './career.testkit';
+import { manualSettings } from './testing';
 
 /** A founded career stepped manually, so the next-event step is open to it. */
 const world = () => {
   const w = careerWorld({ seed: 'owner-foundation' });
-  w.settings = { ...w.settings!, mode: 'manual' };
+  w.settings = manualSettings();
   return w;
 };
 

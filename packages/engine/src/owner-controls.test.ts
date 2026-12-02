@@ -9,9 +9,12 @@ import { progressFacilityWorks } from './facilities';
 import { facilityInvestmentPreview } from './investment';
 import { worldMarketOffer } from './world-market';
 import { squad } from './world';
+import { manualSettings } from './testing';
 
+/** A career in manual mode, the owner holding his default work (→WEB-120). */
 function world() {
   const w = careerWorld({ seed: 'owner-controls' });
+  w.settings = manualSettings();
   w.cash = '999999999999999';
   return w;
 }

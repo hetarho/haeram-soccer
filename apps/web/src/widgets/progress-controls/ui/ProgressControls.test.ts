@@ -11,6 +11,7 @@ import { gameStore, initialClientState } from '../../../runtime/store';
 import { openOwnerOffice } from '../../../shared/routing/state';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
 import { nextEventPlace, ProgressControls, ProgressOverview } from './ProgressControls';
+import { ModeSwitchExplanation } from './ProgressModeSwitch';
 
 vi.mock('../../../runtime/store', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../runtime/store')>()),
@@ -218,5 +219,40 @@ describe('controller 결재함 (→WEB-18)', () => {
     expect(button).toContain('aria-label="결재함 · 대기 1건 · 지연 1건"');
     expect(button).toContain('data-overdue="true"');
     expect(button).toMatch(/>지연 <!-- -->1<\/b>|>지연 1<\/b>/);
+  });
+});
+
+describe('mode switch explanation (→WEB-96/120)', () => {
+  const explain = (
+    manual: boolean,
+    preview?: Parameters<typeof ModeSwitchExplanation>[0]['preview'],
+  ) => renderToStaticMarkup(createElement(ModeSwitchExplanation, { manual, preview }));
+  it('names the owner-held work entering automatic delegates and the waiting work handed over', () => {
+    const markup = explain(false, {
+      responsibilities: ['manager', 'contracts'],
+      pending: [{ key: 'contracts', to: 'delegated', count: 2, refs: ['a', 'b'] }],
+    });
+    expect(markup).toContain('MANUAL → AUTO');
+    expect(markup).toContain('보고 설정은 그대로 유지되고, 모든 업무를 위임합니다.');
+    expect(markup).toContain('직접 결재하던 업무를 위임합니다: 감독 인사 · 선수 계약');
+    expect(markup).toContain('대기 중인 선수 계약 2건도 위임됩니다.');
+    expect(markup).not.toContain('위임 설정은 그대로');
+  });
+  it('names the work entering manual gives back with the match-eve report', () => {
+    const markup = explain(true, {
+      responsibilities: ['recruitment', 'sales'],
+      pending: [{ key: 'recruitment', to: 'direct', count: 1, refs: ['bid'] }],
+    });
+    expect(markup).toContain('AUTO → MANUAL');
+    expect(markup).toContain('경기 전날 보고를 켜고, 업무 위임 설정을 자동 모드 전의 선택으로');
+    expect(markup).toContain('다시 직접 결재할 업무: 선수 영입 · 선수 매각');
+    expect(markup).toContain('대기 중인 선수 영입 1건도 보고받고 승인하게 됩니다.');
+  });
+  it('names no work when the switch moves none', () => {
+    for (const manual of [false, true]) {
+      const markup = explain(manual, { responsibilities: [], pending: [] });
+      expect(markup).not.toContain('data-testid="mode-switch-responsibilities"');
+      expect(markup).not.toContain('함께 넘길 대기 업무');
+    }
   });
 });

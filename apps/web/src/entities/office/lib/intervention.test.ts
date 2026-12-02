@@ -2,9 +2,15 @@ import { describe, expect, it } from 'vitest';
 import type { Command } from '../../../../../../packages/contracts/src/types';
 import { operate } from '../../../../../../packages/engine/src/index';
 import { careerWorld } from '../../../../../../packages/engine/src/career.testkit';
+import { manualSettings } from '../../../../../../packages/engine/src/testing';
 import type { GameClient } from '../../../runtime/client';
 import { applyResponsibilitySettings, decisionOwner, RESPONSIBILITY_LABELS } from './intervention';
-const world = () => careerWorld({ country: 'ENG', seed: 'intervention' });
+/** A career in manual mode, the owner holding his default work (→WEB-120). */
+const world = () => {
+  const w = careerWorld({ country: 'ENG', seed: 'intervention' });
+  w.settings = manualSettings();
+  return w;
+};
 describe('central business responsibility presentation', () => {
   it('labels exactly seven decisions and distinguishes acquisition from sale authority', () => {
     const w = world();

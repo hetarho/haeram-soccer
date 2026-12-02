@@ -4,7 +4,7 @@ import { expect, type Page } from '@playwright/test';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
 import { careerDate } from '../../packages/engine/src/person-careers';
 import { advanceRound, operate, simulateSeason } from '../../packages/engine/src/index';
-import { stagePlayingCoach } from '../../packages/engine/src/testing';
+import { manualSettings, stagePlayingCoach } from '../../packages/engine/src/testing';
 import { cachedWorld } from '../fixtures/worlds';
 import { importResponsibilityCareer } from './responsibility-fixtures';
 import { dismissMatchReport } from './events';
@@ -29,8 +29,11 @@ export function secondCareerFixture() {
     intention: { at: careerDate(w), draw: 0.45, willing: true },
     retirement: { announced: careerDate(w), year: w.year },
   });
-  w.settings!.responsibilities.contracts = 'direct';
-  w.settings!.responsibilities.staff = 'direct';
+  // The owner holds contracts and staff, the joint authority's two halves (→STAFF-32), so the
+  // career is manual: automatic mode delegates every responsibility (→WEB-120). The rest are a new
+  // game's manual choices (→WEB-45).
+  w.settings = manualSettings();
+  w.settings.responsibilities.staff = 'direct';
   w.cash = '999999999';
   return { w, player };
 }

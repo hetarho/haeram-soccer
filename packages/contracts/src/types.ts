@@ -117,7 +117,13 @@ export type ResponsibilityKey =
   'manager' | 'staff' | 'contracts' | 'recruitment' | 'sales' | 'academy' | 'sponsors';
 export type ResponsibilitySettings = Record<ResponsibilityKey, 'direct' | 'delegated'>;
 export interface GameSettings {
+  /** Who decides each business responsibility now; all delegated while automatic (→WEB-120). */
   responsibilities: ResponsibilitySettings;
+  /**
+   * The owner's manual choices, kept aside while automatic and restored when he enters manual
+   * (→WEB-120); absent in manual mode, where `responsibilities` are those choices.
+   */
+  manualResponsibilities?: ResponsibilitySettings;
   mode: 'automatic' | 'manual';
   observations: { matchEve: boolean; windowOpen: boolean };
 }

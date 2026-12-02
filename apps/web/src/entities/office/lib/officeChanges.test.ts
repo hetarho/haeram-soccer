@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
-import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
+import { manualSettings } from '../../../../../../packages/engine/src/testing';
 import { pendingWorkPreview } from '../../../../../../packages/engine/src/pending-work-preview';
 import type { GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
@@ -15,7 +15,8 @@ import {
 vi.mock('../../../../../../packages/engine/src/pending-work-preview', () => ({
   pendingWorkPreview: vi.fn(() => []),
 }));
-const world = () => ({ id: 'office', settings: defaultSettings() }) as World;
+/** The office of a career in manual mode, the owner holding his default work (→WEB-120). */
+const world = () => ({ id: 'office', settings: manualSettings() }) as World;
 const publish = (w: World) => gameStore.setState({ view: { world: w } as View });
 beforeEach(() => {
   vi.mocked(pendingWorkPreview).mockReturnValue([]);
@@ -135,7 +136,7 @@ describe('reviewed office changes', () => {
     await expect(applyOfficeChange(p.client, p.controller, proposal)).rejects.toThrow('적용하지');
     await applyOfficeChange(p.client, p.controller, proposal);
     expect(gameStore.getState().view!.world.settings).toEqual({
-      ...defaultSettings(),
+      ...manualSettings(),
       observations: { matchEve: false, windowOpen: false },
     });
   });

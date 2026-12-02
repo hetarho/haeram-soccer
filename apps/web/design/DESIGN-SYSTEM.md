@@ -206,7 +206,9 @@ the work's share → already committed → left to spend, two by two on a phone 
 then the settings he sets). Each area page opens with one `DelegationNote` per work it holds —
 the person, temperament and request, or the owner — and a control its person sets stays visible
 but read only: its options disabled at the value in force and, in place of the apply footer, the
-compact `badge` 위임 중 beside who sets it.
+compact `badge` 위임 중 beside who sets it. In automatic mode every work is delegated (WEB-120):
+each 직접 and 전체 직접 is disabled with a `title` and `aria-describedby` pointing at one muted
+note that names manual mode, while 자동 and the report choices stay live.
 
 A stepped slider names each stop exactly under it: the thumb travels between half its width
 from either end, so the names read the shared `--range-thumb-size` the resource skin draws the
