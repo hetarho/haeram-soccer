@@ -1,5 +1,5 @@
 # HIST Durable metrics and history
-> r35 | Define the browser-demo rules for durable metrics and history.
+> r36 | Define the browser-demo rules for durable metrics and history.
 
 ## decisions
 - HIST-1 [o] Always retain own-club season/career metrics, own settled match scores/player contributions/highlights, personnel tenures and meaningful commercial decisions.
@@ -108,7 +108,7 @@
   - The compact running accumulators replace individual NPC ratings after settlement. At season close keep the existing own-match lines and award facts (→=HIST-1/13). No further per-player rating archive or replay scan is required.
 
 - HIST-25 [o] A person any retained record names carries a historic mark and is kept; one who leaves football without it leaves the game database. ← every name the owner can open stays openable, and a century of people no record names would outgrow the save
-  - the mark is a boolean stored with the person's row in the game database (→!SAVE-2). It turns on when a retained record first names him by identity and never turns off. The records are: the own club's career as a player (first team, academy or loan) or as manager or staff, a Ballon d'Or podium place (→~PLAYER-27), a closed season's scorer list (→~HIST-13), a news item (→~HIST-11), an own match's line-up, events or report (→~HIST-1), a transfer or recruitment record, a manager tenure (→~HIST-18), a mentor link (→~STAFF-44) and a mediation (→~HIST-15). A record kind added later turns it on for the people it names.
+  - the mark is a boolean stored with the person's row in the game database (→!SAVE-2). It turns on when a retained record first names him by identity and never turns off. The records are: the own club's career as a player (first team, academy or loan) or as manager or staff, a Ballon d'Or ranking place (→HIST-13) (→~PLAYER-27), a closed season's scorer list (→~HIST-13), a news item (→~HIST-11), an own match's line-up, events or report (→~HIST-1), a transfer or recruitment record, a manager tenure (→~HIST-18), a mentor link (→~STAFF-44) and a mediation (→~HIST-15). A record kind added later turns it on for the people it names.
   - he leaves football when he holds no playing contract, no staff or management post and no coaching or management career still open (→!STAFF-16/23/25). At that season close a person without the mark is deleted with his profile, his career and his season lines (→HIST-23); a person with it is kept whole (→HIST-14).
   - the engine decides both during the season close, so a career keeps the same people whether or not it was saved in between (→!ARCH-5). A record written after a person is deleted never names him.
 
@@ -118,6 +118,7 @@
 
 
 ## chg
+- r36 261202 HIST-25✎ a retained record names a Ballon d'Or podium place→any Ballon d'Or ranking place (1–10)
 - r35 261202 HIST-13✎ the Ballon d'Or podium of three places→a ranking of ten places (three in seasons closed before), podium honours derived from the first three
 - r34 261201 HIST-13✎ podium club unspecified across a move→playing club at the award, with actual league appearances resolving an unattached player's credit
 - r33 261201 HIST-16✎ current-season watched material includes pass networks→shot maps and tactical reports
