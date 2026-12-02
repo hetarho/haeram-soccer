@@ -569,7 +569,10 @@ describe('the HUD and the 구단주 sheet (→WEB-114, WEB-97)', () => {
     expect(board.indexOf('data-control="inject"')).toBeLessThan(
       board.indexOf('data-control="stake"'),
     );
-    expect(board).toContain('data-testid="owner-lock"');
+    // The lock reason reads beside 넣기, the group's first button, above the stake and dividend.
+    expect(board.indexOf('data-testid="owner-lock"')).toBeLessThan(
+      board.indexOf('data-control="stake"'),
+    );
     const primaries = [...board.matchAll(/<button([^>]*data-ui="primary"[^>]*)>/g)];
     expect(primaries).toHaveLength(3);
     expect(primaries.every(([, attributes]) => attributes.includes('disabled=""'))).toBe(true);

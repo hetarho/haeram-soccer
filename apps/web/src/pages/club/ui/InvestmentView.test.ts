@@ -33,15 +33,22 @@ afterEach(async () => {
   vi.mocked(openStrategyBoard).mockClear();
 });
 
-/** Opens an investment area's page (→WEB-14) on a stopped clock with its office read. */
-async function area(w: World, id: string) {
+/**
+ * Opens an investment area's page (→WEB-14) on a stopped clock with its office read; `back` keeps
+ * the history entry's state, as returning to the page does.
+ */
+async function area(w: World, id: string, back = false) {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const view = { world: w, office: officeRead(w), sponsors: [] } as unknown as View;
   gameStore.setState(
     { ...initialClientState, busy: false, processing: false, clockRunning: false, view },
     true,
   );
-  history.replaceState(null, '', `/club-operations?view=investment&area=${id}`);
+  history.replaceState(
+    back ? history.state : null,
+    '',
+    `/club-operations?view=investment&area=${id}`,
+  );
   const command = vi.fn<GameClient['command']>();
   const client = { command, state: gameStore.getState() } as unknown as GameClient;
   const container = document.createElement('div');
@@ -113,4 +120,32 @@ it('links every other board area to its group and leaves the identity page in pl
   // 구단 디자인's commissions stay on their page, which has no board group (→WEB-14).
   const { container } = await area(w, 'identity');
   expect(container.querySelector('[data-office-link]')).toBeNull();
+});
+
+it('returns focus to 구단주 사무실로 › when its area page comes back, over an older choice link', async () => {
+  const w = careerWorld({ seed: 'office-link-focus' });
+  const frame = () =>
+    act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    });
+  for (const id of ['stadium', 'coaches'] as const) {
+    const { container } = await area(w, id);
+    // An applied choice's link opened the board from this page earlier (경기장's ticket row).
+    const fact = container.querySelector<HTMLButtonElement>('[data-strategy-fact] button')!;
+    await act(async () => fact.click());
+    expect(history.state.strategyAreaFocus).toEqual({ world: w.id, id: fact.id });
+    const link = container.querySelector<HTMLButtonElement>(`#office-link-${id}`)!;
+    await act(async () => link.click());
+    expect(history.state.strategyAreaFocus).toEqual({ world: w.id, id: `office-link-${id}` });
+    expect(openStrategyBoard).toHaveBeenLastCalledWith(id);
+    // Back mounts the page again: focus returns to the action that left it.
+    await act(async () => root!.unmount());
+    document.body.replaceChildren();
+    const again = await area(w, id, true);
+    await frame();
+    expect(document.activeElement).toBe(again.container.querySelector(`#office-link-${id}`));
+    await act(async () => root!.unmount());
+    root = undefined;
+    document.body.replaceChildren();
+  }
 });

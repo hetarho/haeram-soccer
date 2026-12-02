@@ -16,6 +16,7 @@ import type { GameClient } from '../../../runtime/client';
 import { officeRead } from '../../../runtime/officeRead';
 import type { Reply, View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
+import { effectDestination } from '../lib/officeLedger';
 import { AREA_FACILITY, FacilityUpgrade } from './FacilityWork';
 import { StrategyBoard } from './StrategyBoard';
 
@@ -118,6 +119,30 @@ describe('facility works on the strategy board (→WEB-116, ECON-32/43)', () => 
         { background: true },
       );
       command.mockClear();
+    }
+  });
+
+  it('opens an effect factor of a facility on the board group that builds it', async () => {
+    const w = careerWorld({ seed: 'facility-board-factor' });
+    stopped(w);
+    const client = { command: vi.fn() } as unknown as GameClient;
+    const container = mount();
+    for (const [area, part] of Object.entries(AREA_FACILITY)) {
+      // The effects page sends a facility's factor where its works are set (→WEB-116).
+      const destination = effectDestination({ kind: 'facility', part });
+      expect(destination).toEqual({ kind: 'strategy', area, control: `facility:${part}` });
+      history.replaceState(
+        null,
+        '',
+        `/club-operations?view=investment&strategy=${area}&control=facility:${part}`,
+      );
+      await act(async () => root!.render(createElement(StrategyBoard, { key: area, w, client })));
+      await act(async () => {
+        await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+      });
+      expect(document.activeElement).toBe(
+        container.querySelector(`#strategy-editor-${area} [data-control="facility:${part}"]`),
+      );
     }
   });
 

@@ -7391,7 +7391,6 @@ export const sourceMessages = {
   'owner.flows.club': '이번 시즌 구단에 넣은 돈',
   'owner.flows.clubBody':
     '시즌이 끝나면 구단 이익의 {share}%를 배당으로 받아요. 이번 시즌 받은 배당 {received}.',
-  'owner.flows.injectAction': '구단에 넣기',
   'owner.flows.dividendAction': '배당 바꾸기',
   'owner.history.title': '시즌별 내 자산',
   'owner.history.start': '시즌 시작',

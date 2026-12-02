@@ -6672,7 +6672,6 @@
     "owner.flows.livingBody": "Leaves your money on its own. This season so far: {spent}.",
     "owner.flows.club": "Put into the club this season",
     "owner.flows.clubBody": "At the season's close you take {share}% of the club's profit as a dividend. Taken this season: {received}.",
-    "owner.flows.injectAction": "Put money in",
     "owner.flows.dividendAction": "Change the dividend",
     "owner.history.title": "My money by season",
     "owner.history.start": "Season start",

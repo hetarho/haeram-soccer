@@ -6675,7 +6675,6 @@
     "owner.flows.livingBody": "Part de votre argent d'elle-même. Cette saison jusqu'ici : {spent}.",
     "owner.flows.club": "Injecté dans le club cette saison",
     "owner.flows.clubBody": "À la clôture vous touchez {share} % du bénéfice du club en dividende. Touché cette saison : {received}.",
-    "owner.flows.injectAction": "Injecter de l'argent",
     "owner.flows.dividendAction": "Changer le dividende",
     "owner.history.title": "Mon argent par saison",
     "owner.history.start": "Début de saison",

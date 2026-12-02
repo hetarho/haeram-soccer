@@ -6684,7 +6684,6 @@
     "owner.flows.livingBody": "تُخصم من أموالك تلقائيًا. هذا الموسم حتى الآن: {spent}.",
     "owner.flows.club": "ما ضُخ في النادي هذا الموسم",
     "owner.flows.clubBody": "عند إغلاق الموسم تأخذ {share}% من ربح النادي كأرباح. المأخوذ هذا الموسم: {received}.",
-    "owner.flows.injectAction": "ضخ المال",
     "owner.flows.dividendAction": "تغيير الأرباح",
     "owner.history.title": "أموالي حسب الموسم",
     "owner.history.start": "بداية الموسم",

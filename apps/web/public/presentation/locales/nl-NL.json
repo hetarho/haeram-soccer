@@ -6672,7 +6672,6 @@
     "owner.flows.livingBody": "Gaat vanzelf van je geld af. Dit seizoen tot nu toe: {spent}.",
     "owner.flows.club": "Dit seizoen in de club gestoken",
     "owner.flows.clubBody": "Aan het einde van het seizoen krijg je {share}% van de clubwinst als dividend. Dit seizoen ontvangen: {received}.",
-    "owner.flows.injectAction": "Geld inbrengen",
     "owner.flows.dividendAction": "Dividend wijzigen",
     "owner.history.title": "Mijn geld per seizoen",
     "owner.history.start": "Begin seizoen",

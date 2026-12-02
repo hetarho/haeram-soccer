@@ -6669,7 +6669,6 @@
     "owner.flows.livingBody": "資産から自動で出ていきます。今季これまで{spent}。",
     "owner.flows.club": "今季クラブに入れたお金",
     "owner.flows.clubBody": "シーズン終了時にクラブ利益の{share}%を配当で受け取ります。今季受け取った配当{received}。",
-    "owner.flows.injectAction": "クラブに入れる",
     "owner.flows.dividendAction": "配当を変える",
     "owner.history.title": "シーズン別の自分の資産",
     "owner.history.start": "シーズン開始",

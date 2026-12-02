@@ -316,6 +316,8 @@ export function StrategyFacts({
 }) {
   useTextLocale();
   const choices = strategyChoices(w, area);
+  // Back from the board refocuses what opened it on this page: an applied choice's link or the
+  // page's 구단주 사무실로 › (OfficeLink), so it runs before any rows are known.
   useEffect(() => {
     if (!linked || history.state?.strategyAreaFocus?.world !== w.id) return;
     const { id } = history.state.strategyAreaFocus;

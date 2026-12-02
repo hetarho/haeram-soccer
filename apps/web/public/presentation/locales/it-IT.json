@@ -6675,7 +6675,6 @@
     "owner.flows.livingBody": "Esce dal tuo denaro da sola. In questa stagione finora: {spent}.",
     "owner.flows.club": "Versato al club in questa stagione",
     "owner.flows.clubBody": "A fine stagione ricevi il {share}% dell'utile del club come dividendo. Ricevuto in questa stagione: {received}.",
-    "owner.flows.injectAction": "Versare denaro",
     "owner.flows.dividendAction": "Cambia il dividendo",
     "owner.history.title": "Il mio denaro per stagione",
     "owner.history.start": "Inizio stagione",

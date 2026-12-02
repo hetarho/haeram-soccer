@@ -6669,7 +6669,6 @@
     "owner.flows.livingBody": "Keluar dari uang Anda dengan sendirinya. Musim ini sejauh ini: {spent}.",
     "owner.flows.club": "Disuntikkan ke klub musim ini",
     "owner.flows.clubBody": "Saat musim ditutup Anda mengambil {share}% laba klub sebagai dividen. Diterima musim ini: {received}.",
-    "owner.flows.injectAction": "Suntikkan uang",
     "owner.flows.dividendAction": "Ubah dividen",
     "owner.history.title": "Uang saya per musim",
     "owner.history.start": "Awal musim",

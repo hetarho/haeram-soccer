@@ -61,7 +61,8 @@ async function board(w: World, clockRunning = false) {
     inject,
     slider: () => inject.querySelector<HTMLInputElement>('input[type="range"]'),
     button: () => inject.querySelector<HTMLButtonElement>('button[data-ui="primary"]')!,
-    message: () => container.querySelector('[data-testid="owner-message"]')!.textContent,
+    // The group's result reads under 넣기, the group's first button.
+    message: () => inject.querySelector('[data-testid="owner-message"]')!.textContent,
   };
 }
 async function slide(input: HTMLInputElement, value: number) {
@@ -111,7 +112,8 @@ describe('자금 투입 on the board’s owner group (→OWNER-9/10, WEB-114/116
 
     w.owner!.ffpInjections = [];
     const locked = await board(w, true);
-    expect(locked.inject.closest('[data-testid="owner-strategy"]')!.textContent).toContain(
+    // Why 넣기 is disabled reads beside it, above the stake and the dividend.
+    expect(locked.inject.querySelector('[data-testid="owner-lock"]')!.textContent).toBe(
       korean.messages['copy.ownerFigures.dd737e80ef'],
     );
     // The draft still previews while locked; nothing is sent.

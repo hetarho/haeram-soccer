@@ -6672,7 +6672,6 @@
     "owner.flows.livingBody": "Servetten kendiliğinden düşer. Bu sezon şimdiye kadar: {spent}.",
     "owner.flows.club": "Bu sezon kulübe konan para",
     "owner.flows.clubBody": "Sezon sonunda kulüp kârının %{share} kadarını temettü olarak alırsın. Bu sezon alınan temettü: {received}.",
-    "owner.flows.injectAction": "Para koy",
     "owner.flows.dividendAction": "Temettüyü değiştir",
     "owner.history.title": "Sezonlara göre servet",
     "owner.history.start": "Sezon başı",

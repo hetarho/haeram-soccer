@@ -236,7 +236,7 @@ export function InvestmentView({ state, client }: { state: ClientState; client: 
                 <p>{localizeValue(selected.description)}</p>
               </div>
               {/* The page reads; its settings change on the board's group (→WEB-14/116). */}
-              {selected.id !== 'identity' && <OfficeLink group={selected.id} />}
+              {selected.id !== 'identity' && <OfficeLink group={selected.id} world={w.id} />}
             </header>
             {selected.id !== 'finance' && (
               <>

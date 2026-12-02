@@ -213,7 +213,7 @@ export function OwnerSheetBody({ w, onOpenStrategy }: { w: World; onOpenStrategy
         </dl>
         <FfpRoom w={w} />
         <div className={s.actions}>
-          <OfficeLink group="owner" onOpen={onOpenStrategy} />
+          <OfficeLink group="owner" world={w.id} onOpen={onOpenStrategy} />
         </div>
       </section>
     </div>
@@ -241,13 +241,10 @@ function OwnerFeedback({ lock, message }: Pick<OwnerSheetBodyProps, 'lock' | 'me
 /**
  * 자금 투입 on the board's owner group (→OWNER-9/10, WEB-116): a draft share of what the fortune can
  * put in, its effect on both purses and 팬 민심, and the FFP room; the draft previews while locked.
+ * The group's lock reason and last result read under its button, the group's first, so a phone
+ * shows why 넣기 is disabled.
  */
-function OwnerInjection({
-  w,
-  disabled,
-  sending,
-  onCommand,
-}: Pick<OwnerSheetBodyProps, 'w' | 'sending' | 'onCommand'> & { disabled: boolean }) {
+function OwnerInjection({ w, lock, sending, message, onCommand }: OwnerSheetBodyProps) {
   useTextLocale();
   const owner = w.owner!;
   const id = useId();
@@ -256,6 +253,7 @@ function OwnerInjection({
   const injection = ((BigInt(limit.max) * BigInt(injectionPercent)) / 100n).toString();
   const chosen = BigInt(injection) > 0n ? injection : undefined;
   const put = chosen === undefined ? undefined : injectionOutlook(w, chosen);
+  const disabled = !!lock || sending;
   return (
     <section
       className={s.section}
@@ -363,6 +361,7 @@ function OwnerInjection({
           )}
         </button>
       </div>
+      <OwnerFeedback lock={lock} message={message} />
     </section>
   );
 }
@@ -386,7 +385,7 @@ export function OwnerStrategyBody({ w, lock, sending, message, onCommand }: Owne
   const own = w.clubs.find((club) => club.id === w.playerClub)!;
   return (
     <div className={s.ownerStrategy} data-testid="owner-strategy">
-      <OwnerInjection w={w} disabled={disabled} sending={sending} onCommand={onCommand} />
+      <OwnerInjection w={w} lock={lock} sending={sending} message={message} onCommand={onCommand} />
       <section
         className={s.section}
         data-surface="sheet"
@@ -573,8 +572,6 @@ export function OwnerStrategyBody({ w, lock, sending, message, onCommand }: Owne
           </button>
         </div>
       </section>
-
-      <OwnerFeedback lock={lock} message={message} />
     </div>
   );
 }
