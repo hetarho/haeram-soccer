@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T08:07Z | T1157 | gusta-session-start-mp02-b0ecdafc | 46c559efa034 | c3233e2d44f788c92dd44eae |
+| mp02 | hq-dev1-pve2-vm2 | autopilot | 2026-12-02T06:36Z | 2026-12-02T08:48Z | - | gusta-session-start-mp02-b0ecdafc | 46c559efa034 | c3233e2d44f788c92dd44eae |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -336,8 +336,10 @@
 | T1148 | ob02 | work/ob02 | 22d1dae74310 | 2026-12-02T03:38Z |
 | T1155 | mp02 | gusta-session-start-mp02-b0ecdafc | 50521041caa4 | 2026-12-02T07:43Z |
 | T1156 | mp02 | gusta-session-start-mp02-b0ecdafc | 64546289dd19 | 2026-12-02T08:05Z |
+| T1157 | mp02 | gusta-session-start-mp02-b0ecdafc | 46c559efa034 | 2026-12-02T08:48Z |
 
 ## log
+- 261202 T1157 done
 - 261202 T1156 done
 - 261202 T1155 done
 - 261202 gusta-create-task review/matchday-performance-261202 converted F1–F4 to T1155 T1156 T1157 T1158 and conditional release T1159
@@ -357,4 +359,3 @@
 - 261201 T1145 done
 - 261201 T1142 done
 - 261201 T1139 done
-- 261201 T1138 done
