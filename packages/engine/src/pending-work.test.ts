@@ -14,6 +14,7 @@ import { npcOffer } from './npc-market';
 import { pendingWorkPreview } from './pending-work';
 import { Host } from '../../../apps/web/src/runtime/host';
 import { careerWorld } from './career.testkit';
+import { manualSettings } from './testing';
 /** One real departure prepares a buyer; its unchanged books still decide the actual offer. */
 function buyerFor(w: World, player: Player, fee: string) {
   const vacancy = w.clubs
@@ -41,8 +42,10 @@ function buyerFor(w: World, player: Player, fee: string) {
   return club;
 }
 
+/** A career in manual mode, the owner holding his default work to hand over (→WEB-120). */
 function world() {
   const w = careerWorld({ seed: 'handover' });
+  w.settings = manualSettings();
   w.cash = w.income = '999999999999';
   w.calendar = { day: 1 };
   return w;

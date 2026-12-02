@@ -485,14 +485,17 @@ interface CardControl {
   success: (value: ControlValue, name: string) => string;
 }
 
-/** A delegated dial or row's work: changing it takes that work back to the owner. */
-interface TakeBack {
+/**
+ * A delegated dial or row's work: changing it takes that work back to the owner. In automatic mode
+ * no work can be taken back (→WEB-120), so there is no command and the warning names manual mode.
+ */
+export interface TakeBack {
   area: string;
   post: string;
   name: string;
-  command: Command;
+  command?: Command;
 }
-function takeBackOf(
+export function takeBackOf(
   w: World,
   setting: { policy: PolicyKey } | { direction: DirectionKey },
 ): TakeBack | undefined {
@@ -500,10 +503,10 @@ function takeBackOf(
   if (!key) return undefined;
   const person = settingPerson(w, setting);
   const settings = settingsOf(w);
+  const work = { area: RESPONSIBILITY_NAMES[key], post: person.postLabel, name: person.name };
+  if (settings.mode === 'automatic') return work;
   return {
-    area: RESPONSIBILITY_NAMES[key],
-    post: person.postLabel,
-    name: person.name,
+    ...work,
     command: {
       type: 'settings',
       settings: {
@@ -707,7 +710,6 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
   const [draft, setDraft] = useState(control.value);
   useEffect(() => setDraft(control.value), [control.value]);
   const [asking, setAsking] = useState<{ value: ControlValue; takeBack: TakeBack }>();
-  const [remember, setRemember] = useState(false);
   const action = useClubSettingAction(client);
   const latest = useRef(control);
   latest.current = control;
@@ -731,14 +733,16 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
     if (next !== undefined) void send(next);
   };
   const takeBack = async (value: ControlValue, release: TakeBack) => {
-    if (await action.apply(release.command, '', { quiet: true })) await send(value);
+    if (release.command && (await action.apply(release.command, '', { quiet: true })))
+      await send(value);
     else setDraft(latest.current.value);
   };
   const change = (value: ControlValue) => {
     const release = latest.current.takeBack;
     if (value === latest.current.value || !release) return void send(value);
-    if (takeBackPreferences.skipExplanation()) return void takeBack(value, release);
-    setRemember(false);
+    // In automatic mode the warning always shows: it names manual mode instead of taking back.
+    if (release.command && takeBackPreferences.skipExplanation())
+      return void takeBack(value, release);
     setAsking({ value, takeBack: release });
   };
   const cancel = () => {
@@ -785,52 +789,91 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
       )}
       {localizeValue(action.error && <p role="alert">{localizeValue(action.error)}</p>)}
       {asking && (
-        <Dialog
-          label={displayMessage('delegation.takeBack.title')}
-          onClose={cancel}
-          actions={
-            <>
-              <button type="button" onClick={cancel}>
-                {displayMessage('common.cancel')}
-              </button>
-              <button
-                type="button"
-                data-ui="primary"
-                disabled={action.blocked}
-                onClick={() => {
-                  if (remember) takeBackPreferences.remember();
-                  setAsking(undefined);
-                  void takeBack(asking.value, asking.takeBack);
-                }}
-              >
-                {displayMessage('delegation.takeBack.confirm')}
-              </button>
-            </>
-          }
-        >
-          <p className={s.takeBackNote}>
-            {localizeValue(
-              sourceMessage('delegation.takeBack.body', {
-                post: asking.takeBack.post,
-                name: asking.takeBack.name,
-                area: asking.takeBack.area,
-              }),
-            )}
-          </p>
-          <label className={s.takeBackRemember}>
-            {richMessage('copy.ProgressModeSwitch.17b0b8c9bc', {
-              p0: (
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(event) => setRemember(event.target.checked)}
-                />
-              ),
-            })}
-          </label>
-        </Dialog>
+        <TakeBackWarning
+          takeBack={asking.takeBack}
+          blocked={action.blocked}
+          onCancel={cancel}
+          onConfirm={(remember) => {
+            if (remember) takeBackPreferences.remember();
+            setAsking(undefined);
+            void takeBack(asking.value, asking.takeBack);
+          }}
+        />
       )}
     </div>
+  );
+}
+
+/**
+ * The warning before a delegated control changes (→WEB-116): it names the work and the person who
+ * sets it, takes the work back on confirmation and can be turned off in this browser. In automatic
+ * mode no work can be taken back (→WEB-120): it names manual mode instead and changes nothing.
+ */
+export function TakeBackWarning({
+  takeBack,
+  blocked,
+  onCancel,
+  onConfirm,
+}: {
+  takeBack: TakeBack;
+  blocked: boolean;
+  onCancel: () => void;
+  onConfirm: (remember: boolean) => void;
+}) {
+  useTextLocale();
+  const [remember, setRemember] = useState(false);
+  const work = { post: takeBack.post, name: takeBack.name, area: takeBack.area };
+  if (!takeBack.command)
+    return (
+      <Dialog
+        label={displayMessage('delegation.takeBack.automaticTitle')}
+        onClose={onCancel}
+        actions={
+          <button type="button" data-ui="primary" onClick={onCancel}>
+            {displayMessage('copy.stories.1aacb54c49')}
+          </button>
+        }
+      >
+        <p className={s.takeBackNote} data-testid="take-back-automatic">
+          {displayMessage('delegation.takeBack.automaticBody', work)}
+        </p>
+      </Dialog>
+    );
+  return (
+    <Dialog
+      label={displayMessage('delegation.takeBack.title')}
+      onClose={onCancel}
+      actions={
+        <>
+          <button type="button" onClick={onCancel}>
+            {displayMessage('common.cancel')}
+          </button>
+          <button
+            type="button"
+            data-ui="primary"
+            disabled={blocked}
+            onClick={() => onConfirm(remember)}
+          >
+            {displayMessage('delegation.takeBack.confirm')}
+          </button>
+        </>
+      }
+    >
+      <p className={s.takeBackNote}>
+        {localizeValue(sourceMessage('delegation.takeBack.body', work))}
+      </p>
+      <label className={s.takeBackRemember}>
+        {richMessage('copy.ProgressModeSwitch.17b0b8c9bc', {
+          p0: (
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(event) => setRemember(event.target.checked)}
+            />
+          ),
+        })}
+      </label>
+    </Dialog>
   );
 }
 

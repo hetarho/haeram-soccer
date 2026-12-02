@@ -17,6 +17,7 @@ export {
 } from './lib/intervention';
 export {
   applyOfficeChange,
+  modeSwitchBlocked,
   officeBulkChange,
   type OfficeChange,
   officeProposal,
@@ -46,7 +47,7 @@ export {
   stakeAmount,
   stakeOutlook,
 } from './lib/ownerFigures';
-export { modeSwitchBlocked, switchProgressMode } from './lib/progressMode';
+export { modeSwitchPreview, type ModeSwitchPreview, switchProgressMode } from './lib/progressMode';
 export { ClubBudget } from './ui/ClubBudget';
 export {
   buildChoices,

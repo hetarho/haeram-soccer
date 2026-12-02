@@ -12,7 +12,7 @@ import { recruitmentPreview } from './recruitment';
 import { signingVerdict, wageOffer, recruitmentProjection, staffSignings } from './signings';
 import { operatingCosts } from './finance';
 import { compareIds, ratio } from './primitives';
-import { defaultSettings } from './responsibilities';
+import { manualSettings } from './testing';
 import * as scoutSearch from './scout-search';
 import { footballQuote } from './quotes';
 import { staffBidShare } from './director-bidding';
@@ -96,7 +96,7 @@ describe('distress market sanctions', () => {
   });
   it('safely advances delegated recruitment when a paid quote rounds to zero', () => {
     const w = ownFixture();
-    w.settings = defaultSettings();
+    w.settings = manualSettings();
     w.settings.responsibilities.recruitment = 'delegated';
     w.delegationRequests = { recruitment: 1 };
     w.calendar = { day: 0 };
@@ -258,7 +258,7 @@ describe('distress market sanctions', () => {
       w.squads![c.id] = w.squads![c.id]!.filter((p) => p.position !== 'GK');
       c.books = { seasons: [], cash: '999999999999', debt: '0', openingIncome: '999999999' };
       w.distress = { stage: 2 };
-      if (delegated) w.settings = defaultSettings();
+      if (delegated) w.settings = manualSettings();
       if (delegated) w.settings!.responsibilities.sales = 'delegated';
       const value = BigInt(playerValue(w, p));
       const fee = distressSaleFee(value).toString();

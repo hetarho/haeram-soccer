@@ -1,7 +1,7 @@
 import { gameHud } from './layout';
 import { advanceOneRound } from './season-progression';
 import { expect, test, type Page } from '@playwright/test';
-import { advanceRound, clubNews, operate } from '../../packages/engine/src/index';
+import { advanceRound, clubNews } from '../../packages/engine/src/index';
 import { tierFortune } from '../../packages/engine/src/club-value';
 import { generateHistory } from '../../packages/engine/src/history';
 import { clubListings } from '../../packages/engine/src/listing';
@@ -11,7 +11,8 @@ import {
   defaultFilter,
   filterListings,
 } from '../../apps/web/src/entities/league/lib/startChoices';
-import { chooseLevel, configureResponsibilities } from './events';
+import { ALL_DELEGATED, configureResponsibilities } from './events';
+import { enterManual } from './responsibility-fixtures';
 import { horizontalOverflow, settle } from './layout';
 import { DEFAULT_START, startCareer } from './start';
 
@@ -33,23 +34,9 @@ function takeoverCareer(seed: string) {
 const seed = (() => {
   for (let i = 0; i < 60; i++) {
     const w = takeoverCareer(`news-celebrate-${i}`);
-    // As the test plays it: the staff run the club at level 4 (→WEB-45).
-    operate(w, {
-      type: 'settings',
-      settings: {
-        ...w.settings!,
-        responsibilities: {
-          manager: 'delegated',
-          staff: 'delegated',
-          contracts: 'delegated',
-          recruitment: 'delegated',
-          sales: 'delegated',
-          academy: 'delegated',
-          sponsors: 'delegated',
-        },
-        observations: { matchEve: false, windowOpen: false },
-      },
-    });
+    // As the test plays it (`found`): manual mode entered, which gives the owner back a new game's
+    // own choices, then every responsibility handed to the staff (→WEB-45/120).
+    enterManual(w, ALL_DELEGATED, { matchEve: false, windowOpen: false });
     advanceRound(w, undefined, false);
     if (clubNews(w).some((item) => item.celebrate)) return `news-celebrate-${i}`;
   }
@@ -61,9 +48,15 @@ async function found(page: Page) {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/');
   const name = await startCareer(page, { seed });
-  // Nothing but the test's own steps may stop the clock or open a card: level 4 stops only for
-  // money and leaves offers to the staff.
-  await chooseLevel(page, 4);
+  // Nothing but the test's own steps may stop the clock or open a card: the staff decide
+  // everything, as the seed's round was played. The rounds are played in manual mode, whose entry
+  // would give the owner back a new game's own choices (→WEB-120), so it is entered with every
+  // responsibility kept with the staff.
+  await configureResponsibilities(page, {
+    responsibilities: ALL_DELEGATED,
+    mode: 'manual',
+    observations: { matchEve: false, windowOpen: false },
+  });
   return name;
 }
 async function playRound(page: Page) {

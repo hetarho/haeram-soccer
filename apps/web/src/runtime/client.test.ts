@@ -478,6 +478,8 @@ describe('background worker publication', () => {
       settings.responsibilities,
     ) as (keyof typeof settings.responsibilities)[])
       settings.responsibilities[key] = 'delegated';
+    // Without the manual choices kept aside, manual mode takes these as they are (→WEB-120).
+    delete settings.manualResponsibilities;
     await client.command({ type: 'settings', settings }, { background: true });
     await client.whenSaved();
     publications.length = 0;

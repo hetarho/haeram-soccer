@@ -1,19 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import {
-  defaultSettings,
-  dailyMarket,
-  staffSignings,
-  contractTalks,
-  activePlayers,
-  seasonDayOf,
-} from './index';
+import { dailyMarket, staffSignings, contractTalks, activePlayers, seasonDayOf } from './index';
 import { careerWorld } from './career.testkit';
+import { manualSettings } from './testing';
 const world = () => {
   const w = careerWorld({ seed: 'authority-market' });
   w.cash = w.income = '999999999999';
   w.round = 23;
   w.calendar = { day: seasonDayOf(w.year, 1, 1) };
-  w.settings = defaultSettings();
+  w.settings = manualSettings();
   return w;
 };
 describe('independent player business authority', () => {
@@ -48,7 +42,7 @@ describe('independent player business authority', () => {
       });
     }
   for (const contracts of ['direct', 'delegated'] as const) {
-    it(`contract talks obey ${contracts} without following recruitment or automatic time`, () => {
+    it(`contract talks obey ${contracts} without following recruitment`, () => {
       const w = world(),
         p = activePlayers(w)[0];
       w.settings!.responsibilities.contracts = contracts;
@@ -56,7 +50,6 @@ describe('independent player business authority', () => {
       p.until = w.year + 1;
       contractTalks(w);
       expect(!!p.talk).toBe(contracts === 'direct');
-      expect(w.settings!.mode).toBe('automatic');
     });
   }
 });

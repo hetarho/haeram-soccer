@@ -1,16 +1,28 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
-import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
+import {
+  defaultSettings,
+  manualDefaults,
+  settingsInForce,
+} from '../../../../../../packages/engine/src/responsibilities';
+import { pendingWorkPreview } from '../../../../../../packages/engine/src/pending-work-preview';
+import { manualSettings } from '../../../../../../packages/engine/src/testing';
 import type { GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
-import { modeSwitchBlocked, settingsForMode, switchProgressMode } from './progressMode';
+import { modeSwitchBlocked } from './officeChanges';
+import { modeSwitchPreview, settingsForMode, switchProgressMode } from './progressMode';
+
+vi.mock('../../../../../../packages/engine/src/pending-work-preview', () => ({
+  pendingWorkPreview: vi.fn(() => []),
+}));
 
 const world = () =>
   ({ id: 'career', year: 1950, calendar: { day: 12 }, settings: defaultSettings() }) as World;
 const publish = (w: World) => gameStore.setState({ view: { world: w } as View });
 beforeEach(() => {
+  vi.mocked(pendingWorkPreview).mockReturnValue([]);
   gameStore.setState({ ...initialClientState, busy: false, processing: false }, true);
   publish(world());
 });
@@ -29,20 +41,68 @@ function ports(idle = async () => {}) {
   };
 }
 describe('progression mode shortcut', () => {
-  it('enables the match report on manual entry while preserving other settings', () => {
+  it('enables the match report and restores the manual choices on manual entry', () => {
     const w = world();
     w.settings!.observations = { matchEve: false, windowOpen: true };
     const original = structuredClone(w);
     const settings = settingsForMode(w, 'manual');
     expect(settings).toEqual({
-      ...w.settings,
+      responsibilities: manualDefaults(),
       mode: 'manual',
       observations: { matchEve: true, windowOpen: true },
     });
     expect(w).toEqual(original);
+    // Entering automatic keeps the reports and the owner's choices aside, delegating them all.
     expect(settingsForMode({ ...w, settings }, 'automatic')).toEqual({
-      ...settings,
-      mode: 'automatic',
+      ...defaultSettings(),
+      observations: { matchEve: true, windowOpen: true },
+    });
+  });
+  it('names the work a switch delegates or gives back, with the waiting work that moves', () => {
+    const manual = { ...world(), settings: manualSettings() } as World;
+    const moved = [{ key: 'contracts' as const, to: 'delegated' as const, count: 2, refs: ['a'] }];
+    vi.mocked(pendingWorkPreview).mockReturnValue([
+      ...moved,
+      { key: 'manager', to: 'delegated', count: 0, refs: [] },
+    ]);
+    expect(modeSwitchPreview(manual, 'automatic')).toEqual({
+      responsibilities: ['manager', 'contracts', 'recruitment', 'sales'],
+      pending: moved,
+    });
+    expect(vi.mocked(pendingWorkPreview).mock.lastCall![1]).toEqual(
+      settingsForMode(manual, 'automatic'),
+    );
+    vi.mocked(pendingWorkPreview).mockReturnValue([]);
+    expect(modeSwitchPreview(world(), 'manual')).toEqual({
+      responsibilities: ['manager', 'contracts', 'recruitment', 'sales'],
+      pending: [],
+    });
+    // A switch that changes no responsibility names none.
+    const delegated = { ...world(), settings: { ...defaultSettings() } } as World;
+    delegated.settings!.manualResponsibilities = defaultSettings().responsibilities;
+    expect(modeSwitchPreview(delegated, 'manual').responsibilities).toEqual([]);
+  });
+  it('sends the settings in force and rejects a switch whose waiting work moved since review', async () => {
+    publish({ ...world(), settings: manualSettings() });
+    const preview = modeSwitchPreview(gameStore.getState().view!.world, 'automatic');
+    vi.mocked(pendingWorkPreview).mockReturnValue([
+      { key: 'sales', to: 'delegated', count: 1, refs: ['bid'] },
+    ]);
+    const stale = ports();
+    await expect(
+      switchProgressMode(stale.client, stale.controller, { id: 'career', mode: 'manual', preview }),
+    ).rejects.toThrow('대기 업무가 변경');
+    expect(stale.command).not.toHaveBeenCalled();
+    vi.mocked(pendingWorkPreview).mockReturnValue([]);
+    const p = ports();
+    const before = gameStore.getState().view!.world;
+    await switchProgressMode(p.client, p.controller, { id: 'career', mode: 'manual', preview });
+    // The engine puts the request in force as the preview read it (→WEB-120).
+    const sent = p.command.mock.calls[0][0].settings;
+    expect(sent).toEqual({ ...manualSettings(), mode: 'automatic' });
+    expect(settingsInForce(before.settings!, sent)).toEqual({
+      ...defaultSettings(),
+      observations: manualSettings().observations,
     });
   });
   it('settles admitted work, pauses and switches without advancing the date', async () => {

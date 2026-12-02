@@ -1,7 +1,7 @@
 import { message as sourceMessage } from '../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../presentation/text';
 import { richMessage } from '../../presentation/LocalizedMessage';
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { ResponsibilityKey } from '../../../../../packages/contracts/src/types';
 import {
   RESPONSIBILITY_KEYS,
@@ -65,6 +65,7 @@ export function OfficeRow({
   onSelect,
   observation = false,
   assignee,
+  directLock,
 }: {
   label: string;
   detail?: string;
@@ -73,6 +74,8 @@ export function OfficeRow({
   onSelect: (delegated: boolean) => void;
   observation?: boolean;
   assignee?: ReactNode;
+  /** Why 직접 is unavailable (automatic mode, →WEB-120) and the element that says so. */
+  directLock?: { reason: string; id: string };
 }) {
   useTextLocale();
   return (
@@ -89,7 +92,9 @@ export function OfficeRow({
               key={String(value)}
               data-ui={delegated === value ? 'secondary' : undefined}
               aria-pressed={delegated === value}
-              disabled={blocked}
+              disabled={blocked || (!value && !!directLock)}
+              title={!value && directLock ? localizeValue(directLock.reason) : undefined}
+              aria-describedby={!value && directLock ? directLock.id : undefined}
               onClick={() => {
                 if (delegated !== value) onSelect(value);
               }}
@@ -132,6 +137,12 @@ export function OwnerOffice({
   const [workbench, setWorkbench] = useState<ResponsibilityKey>();
   const inFlight = useRef(false);
   const blocked = modeSwitchBlocked(state) || applying;
+  // Automatic mode holds every responsibility delegated; 직접 waits for manual mode (→WEB-120).
+  const lockId = useId();
+  const directLock =
+    settings.mode === 'automatic'
+      ? { reason: sourceMessage('delegation.automatic.manualOnly'), id: lockId }
+      : undefined;
   useEffect(() => {
     if (!focus) return;
     const frame = requestAnimationFrame(() =>
@@ -206,7 +217,11 @@ export function OwnerOffice({
                   aria-pressed={
                     value === 'delegated' ? delegatedCount === totalCount : delegatedCount === 0
                   }
-                  disabled={blocked}
+                  disabled={blocked || (value === 'direct' && !!directLock)}
+                  title={
+                    value === 'direct' && directLock ? localizeValue(directLock.reason) : undefined
+                  }
+                  aria-describedby={value === 'direct' && directLock ? directLock.id : undefined}
                   onClick={() => {
                     const change = officeBulkChange(w, value);
                     if (change) propose(change);
@@ -248,6 +263,13 @@ export function OwnerOffice({
             })}
           </small>
         </div>
+        {localizeValue(
+          directLock && (
+            <p id={directLock.id} className={s.modeNote} data-testid="automatic-delegation">
+              {richMessage('delegation.automatic.manualOnly')}
+            </p>
+          ),
+        )}
         <div className={s.rows}>
           {localizeValue(
             !scope &&
@@ -298,6 +320,7 @@ export function OwnerOffice({
                     }
                     delegated={delegated}
                     blocked={blocked}
+                    directLock={directLock}
                     onSelect={(delegated) =>
                       propose({ responsibilities: { [key]: delegated ? 'delegated' : 'direct' } })
                     }

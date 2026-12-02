@@ -9,8 +9,59 @@ import type { ProgressionController } from '../../../runtime/progression';
 import { useGameState } from '../../../runtime/store';
 import { useSteadyQueue } from '../../../shared/lib/useSteadyFlag';
 import { Dialog } from '../../../shared/ui/Dialog';
-import { modeSwitchBlocked, switchProgressMode } from '../../../entities/office';
+import {
+  modeSwitchBlocked,
+  modeSwitchPreview,
+  type ModeSwitchPreview,
+  RESPONSIBILITY_LABELS,
+  switchProgressMode,
+} from '../../../entities/office';
+import { PendingHandover } from '../../../features/approvals';
 import s from '../../../shared/ui/styles/ProgressControls.module.css';
+
+/**
+ * What a switch does (→WEB-96/120): the target mode and its controls, the reports it keeps or turns
+ * on, and the owner's work it delegates (entering automatic) or gives back to him (entering manual)
+ * with the waiting work that moves with it.
+ */
+export function ModeSwitchExplanation({
+  manual,
+  preview,
+}: {
+  manual: boolean;
+  preview?: ModeSwitchPreview;
+}) {
+  useTextLocale();
+  const areas = preview?.responsibilities.length
+    ? preview.responsibilities.map((key) => localizeValue(RESPONSIBILITY_LABELS[key])).join(' · ')
+    : undefined;
+  return (
+    <>
+      <strong>{localizeValue(manual ? 'AUTO → MANUAL' : 'MANUAL → AUTO')}</strong>
+      <p>
+        {localizeValue(
+          manual
+            ? sourceMessage('copy.ProgressModeSwitch.e7cdb1cba6')
+            : sourceMessage('copy.ProgressModeSwitch.d3b71f95ae'),
+        )}
+      </p>
+      <p>
+        {localizeValue(
+          manual
+            ? sourceMessage('copy.ProgressModeSwitch.45b47fe011')
+            : sourceMessage('copy.ProgressModeSwitch.a64978b95f'),
+        )}
+      </p>
+      {areas && (
+        <p data-testid="mode-switch-responsibilities">
+          {displayMessage(manual ? 'progressMode.restored' : 'progressMode.delegated', { areas })}
+        </p>
+      )}
+      {preview && <PendingHandover proposal={preview} />}
+      <p className={s.modeHint}>{richMessage('copy.ProgressModeSwitch.b6a9cbcc96')}</p>
+    </>
+  );
+}
 
 export function ProgressModeSwitch({
   client,
@@ -24,7 +75,11 @@ export function ProgressModeSwitch({
   const shown = useSteadyQueue(state);
   const w = state.view!.world;
   const mode = settingsOf(w).mode;
-  const [request, setRequest] = useState<{ id: string; mode: typeof mode }>();
+  const [request, setRequest] = useState<{
+    id: string;
+    mode: typeof mode;
+    preview?: ModeSwitchPreview;
+  }>();
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState('');
   const [applying, setApplying] = useState(false);
@@ -36,7 +91,7 @@ export function ProgressModeSwitch({
       setRemember(false);
     }
   };
-  const apply = async (expected: { id: string; mode: typeof mode }, savePreference: boolean) => {
+  const apply = async (expected: NonNullable<typeof request>, savePreference: boolean) => {
     if (inFlight.current) return;
     inFlight.current = true;
     setApplying(true);
@@ -65,7 +120,11 @@ export function ProgressModeSwitch({
     setRemember(false);
     setError('');
     if (progressionPreferences.skipExplanation()) void apply(expected, false);
-    else setRequest(expected);
+    else
+      setRequest({
+        ...expected,
+        preview: modeSwitchPreview(w, mode === 'manual' ? 'automatic' : 'manual'),
+      });
   };
   return (
     <>
@@ -116,22 +175,7 @@ export function ProgressModeSwitch({
             }
           >
             <div className={s.modeExplanation} aria-busy={applying}>
-              <strong>{localizeValue(manual ? 'AUTO → MANUAL' : 'MANUAL → AUTO')}</strong>
-              <p>
-                {localizeValue(
-                  manual
-                    ? sourceMessage('copy.ProgressModeSwitch.e7cdb1cba6')
-                    : sourceMessage('copy.ProgressModeSwitch.d3b71f95ae'),
-                )}
-              </p>
-              <p>
-                {localizeValue(
-                  manual
-                    ? sourceMessage('copy.ProgressModeSwitch.45b47fe011')
-                    : sourceMessage('copy.ProgressModeSwitch.a64978b95f'),
-                )}
-              </p>
-              <p className={s.modeHint}>{richMessage('copy.ProgressModeSwitch.b6a9cbcc96')}</p>
+              <ModeSwitchExplanation manual={manual} preview={request.preview} />
               <label className={s.remember}>
                 {richMessage('copy.ProgressModeSwitch.17b0b8c9bc', {
                   p0: (

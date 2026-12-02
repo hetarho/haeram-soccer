@@ -309,16 +309,24 @@ test('a page that closed with the clock running plays the time away on return an
   await expect(page.getByRole('button', { name: '자동 진행 정지', exact: true })).toBeVisible();
 });
 
-test('approvals waiting in the 결재함 never stop a running clock (→WEB-42)', async ({ page }) => {
+test('approvals waiting in the 결재함 never stop manual progression (→WEB-42)', async ({
+  page,
+}) => {
   await foundQuiet(page);
   // Keep the original owner, seed and natural Aug3 draw. An actual Spanish buyer needs an
   // MF after two of its current players move to another real Spanish club; the ordinary market
   // then creates the one owner-held offer, with its untouched Aug8 deadline, from whichever club
-  // its pull market picks.
-  await chooseLevel(page, 4);
+  // its pull market picks. The owner holds sales and recruitment only in manual mode (→WEB-120),
+  // whose entry gives back a new game's manual choices; the rest stay with the staff.
   await configureResponsibilities(page, {
-    responsibilities: { sales: 'direct', recruitment: 'direct' },
-    observations: { matchEve: true },
+    responsibilities: {
+      manager: 'delegated',
+      contracts: 'delegated',
+      sales: 'direct',
+      recruitment: 'direct',
+    },
+    mode: 'manual',
+    observations: { matchEve: true, windowOpen: false },
   });
   const prepared = await exportWorld(page);
   expect(prepared.year).toBe(1930);
@@ -341,16 +349,14 @@ test('approvals waiting in the 결재함 never stop a running clock (→WEB-42)'
   validateWorld(prepared);
   await importPreparedCareer(page, prepared);
   const clock = page.getByRole('region', { name: '시즌 진행', exact: true });
-  await chooseOption(clock.getByRole('combobox', { name: '자동 진행 배속', exact: true }), 'x10');
-  const play = clock.getByRole('button', { name: '자동 진행 시작', exact: true }),
-    stop = clock.getByRole('button', { name: '자동 진행 정지', exact: true }),
+  const next = clock.getByRole('button', { name: '다음 이벤트', exact: true }),
     date = page.getByTestId('game-date');
   // Office work waits behind the office entrance's count, never as a home card (→WEB-39/100).
   const waiting = page
     .getByTestId('club-hub')
     .locator('[data-home-part="office"] [data-ui="count"]');
   // Every date the calendar shows from here on, with whether the entrance's count stood and how
-  // many event cards the page held, so the run is read whatever the runner's pace.
+  // many event cards the page held, so the step is read whatever the runner's pace.
   type ShownDay = { date: string; waiting: boolean; cards: number };
   await page.evaluate(() => {
     const days: ShownDay[] = [];
@@ -379,29 +385,24 @@ test('approvals waiting in the 결재함 never stop a running clock (→WEB-42)'
       characterData: true,
     });
   });
-  await play.click();
+  await next.click();
   const eve = '1930.08.07';
   await expect(matchReport(page)).toBeVisible({ timeout: 60000 });
   await expect(date).toHaveText(eve);
   await expect(waiting).toHaveText('1');
   await expect(page.getByTestId('event-card')).toHaveCount(1);
   await expect(matchReport(page).getByTestId('event-card')).toContainText('내일 경기');
-  // The running clock passed every day the offer waited, without stopping for it or showing it
-  // as a home card; it stopped for the match eve alone (→WEB-18/42).
+  // The one step passed every day the offer waited (it came on 3 August, read below), without
+  // stopping for it or showing it as a home card; it stopped for the match eve alone, where the
+  // office's count first stood (→WEB-42/83).
   const shown = await page.evaluate(
     () => (window as unknown as { shownDays: ShownDay[] }).shownDays,
   );
-  expect([...new Set(shown.filter((day) => day.waiting).map((day) => day.date))]).toEqual([
-    '1930.08.03',
-    '1930.08.04',
-    '1930.08.05',
-    '1930.08.06',
-    eve,
-  ]);
+  expect([...new Set(shown.filter((day) => day.waiting).map((day) => day.date))]).toEqual([eve]);
   expect(shown.filter((day) => day.cards > 0 && day.date !== eve)).toEqual([]);
   // Dismissing the report hides it and advances nothing (→WEB-42).
   await dismissMatchReport(page);
-  await expect(play).toBeVisible();
+  await expect(next).toBeEnabled();
   await expect(date).toHaveText(eve);
   const observed = await exportWorld(page);
   const pending = pendingDecisions(observed);
@@ -431,24 +432,22 @@ test('approvals waiting in the 결재함 never stop a running clock (→WEB-42)'
   await expect(approvalRows(page).first().getByTestId('approval-deadline')).toHaveText(
     /^(D-[1-7]|지연 \d+일)$/,
   );
-  // The open queue follows the running clock: its rows count their waiting days down, or leave
-  // when their own course closes them, without the office stopping play (→WEB-97/100).
-  // The queue is a modal over the controller, so play starts before it opens again.
+  // The queue follows the days the owner steps through: its rows count their waiting days down,
+  // or leave when their own course closes them, nothing answered for him (→WEB-42/100). The
+  // queue is a modal over the controller, so the step starts before it opens again.
   const read = () =>
     approvalRows(page).evaluateAll((rows) => rows.map((row) => row.textContent).join('|'));
   const before = await read();
   await leaveOffice(page);
-  // Without the eve report only the owner stops the clock again, so play runs on through the
-  // match day until the stop below.
+  // Without the eve report the step plays through the match day to its result.
   await configureResponsibilities(page, { observations: { matchEve: false } });
-  await play.click();
-  await expect(stop).toBeVisible();
+  await next.click();
+  await expect(date).not.toHaveText(eve);
   await inbox.click();
   await expect.poll(read, { timeout: 30000 }).not.toBe(before);
   await expect(approvalQueue(page)).toBeVisible();
   await leaveOffice(page);
-  await stop.click();
-  await expect(play).toBeVisible();
+  await expect(next).toBeEnabled();
 });
 
 test('restored match eve uses actual match actions instead of acknowledging the observation', async ({
@@ -499,7 +498,14 @@ for (const themeId of ['standard', 'pixel']) {
     await expect(shortcut).toHaveAttribute('data-ui', 'primary');
     const dialog = page.getByRole('dialog', { name: '게임 진행 방식이 변경됩니다.', exact: true });
     await shortcut.click();
-    await expect(dialog).toContainText('수동 모드로 바꾸면 경기 전날 보고를 켭니다');
+    // Manual mode gives the owner back a new game's own choices (→WEB-45/120), named before he
+    // confirms.
+    await expect(dialog).toContainText(
+      '수동 모드로 바꾸면 경기 전날 보고를 켜고, 업무 위임 설정을 자동 모드 전의 선택으로 되돌립니다.',
+    );
+    await expect(dialog.getByTestId('mode-switch-responsibilities')).toHaveText(
+      '다시 직접 결재할 업무: 감독 인사 · 선수 계약 · 선수 영입 · 선수 매각',
+    );
     await dialog.getByRole('checkbox', { name: '다시 보지 않기' }).check();
     await dialog.getByRole('button', { name: '취소', exact: true }).click();
     await expect(page.getByTestId('progression-mode')).toHaveText('AUTO');

@@ -87,9 +87,29 @@ async function confirmAuthority(page: Page, label: string, value: 'direct' | 'de
     .click();
   await expect(choice).toHaveAttribute('aria-pressed', 'true');
 }
+/** Switches the progression mode through the bottom controls' shortcut (→WEB-96), if it differs. */
+async function switchMode(page: Page, target: GameSettings['mode']) {
+  const mode = page.getByTestId('progression-mode');
+  const expected = target === 'manual' ? 'MANUAL' : 'AUTO';
+  if ((await mode.innerText()) === expected) return;
+  await page.getByRole('button', { name: '진행 방식 변경', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: '게임 진행 방식이 변경됩니다.', exact: true });
+  if (await dialog.isVisible())
+    await dialog
+      .getByRole('button', {
+        name: target === 'manual' ? '수동 모드로 변경' : '자동 모드로 변경',
+        exact: true,
+      })
+      .click();
+  await modeApplied(page, mode, dialog, expected);
+  await dismissMatchReport(page);
+}
 /**
  * Change only requested office choices in 위임 설정, which opens over the current page (→WEB-79);
- * the office's own dialogs close for it and the 결재함 opens again afterwards.
+ * the office's own dialogs close for it and the 결재함 opens again afterwards. Automatic mode
+ * delegates every responsibility (→WEB-120), so direct work is asked for in manual mode: a request
+ * holding any enters manual first, where the owner's manual choices come back, and asking for it
+ * with automatic mode is a journey's mistake. A switch to automatic comes after the office changes.
  */
 export async function configureResponsibilities(
   page: Page,
@@ -115,6 +135,11 @@ export async function configureResponsibilities(
     }
   }
   const entries = Object.entries(options.responsibilities ?? {});
+  const direct = entries.some(([, value]) => value === 'direct');
+  if (direct && options.mode === 'automatic')
+    throw new Error('Automatic mode delegates every responsibility (→WEB-120): ask for manual.');
+  // The mode switch lives in the bottom controls, outside the office (→WEB-96).
+  if (options.mode === 'manual' || direct) await switchMode(page, 'manual');
   // The office opens only for changes to make there; a mode change alone stays outside it.
   const office = entries.length ? await openOffice(page) : undefined;
   // The bulk control is safe when all nine fields are explicitly requested. Otherwise preserve
@@ -150,26 +175,9 @@ export async function configureResponsibilities(
       await confirmAuthority(page, LABELS[key as ResponsibilityKey], value);
   }
   // The mode switch lives in the bottom controls under the modal (→WEB-96).
-  if (options.mode) await closeDecisionSettings(page);
-  if (options.mode) {
-    const mode = page.getByTestId('progression-mode');
-    const expected = options.mode === 'manual' ? 'MANUAL' : 'AUTO';
-    if ((await mode.innerText()) !== expected) {
-      await page.getByRole('button', { name: '진행 방식 변경', exact: true }).click();
-      const dialog = page.getByRole('dialog', {
-        name: '게임 진행 방식이 변경됩니다.',
-        exact: true,
-      });
-      if (await dialog.isVisible())
-        await dialog
-          .getByRole('button', {
-            name: options.mode === 'manual' ? '수동 모드로 변경' : '자동 모드로 변경',
-            exact: true,
-          })
-          .click();
-      await modeApplied(page, mode, dialog, expected);
-      await dismissMatchReport(page);
-    }
+  if (options.mode === 'automatic') {
+    await closeDecisionSettings(page);
+    await switchMode(page, 'automatic');
   }
   // Explicit report choices are applied after the mode-entry default.
   const observations = Object.entries(options.observations ?? {});
@@ -197,6 +205,11 @@ export async function configureResponsibilities(
   await closeDecisionSettings(page);
   if (wasInOffice) await enterOffice(page);
 }
+/**
+ * One of four shapes of authority, from the owner deciding everything to the staff deciding
+ * everything (as `staffAuthority` in the engine's tests). Only level 4 holds no direct work, so it
+ * alone plays in automatic mode; levels 1–3 are manual (→WEB-120).
+ */
 export async function chooseLevel(page: Page, level: 1 | 2 | 3 | 4) {
   const responsibilities: Partial<Record<ResponsibilityKey, 'direct' | 'delegated'>> = {};
   Object.keys(LABELS).forEach((key, i) => {
@@ -207,7 +220,7 @@ export async function chooseLevel(page: Page, level: 1 | 2 | 3 | 4) {
   });
   await configureResponsibilities(page, {
     responsibilities,
-    mode: 'automatic',
+    mode: level === 4 ? 'automatic' : 'manual',
     observations: { matchEve: level <= 2, windowOpen: level <= 3 },
   });
 }

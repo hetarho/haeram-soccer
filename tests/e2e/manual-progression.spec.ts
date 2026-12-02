@@ -172,10 +172,12 @@ for (const authority of ['direct', 'delegated'] as const) {
   test(`manual entry enables match report with all business ${authority}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     const w = careerWorld({ country: 'ENG', seed: `mandatory-${authority}` });
+    // Automatic mode holds every responsibility delegated (→WEB-120): `authority` is the owner's
+    // manual choice for each, kept aside until manual mode restores it.
     for (const key of Object.keys(w.settings!.responsibilities) as (keyof NonNullable<
       typeof w.settings
     >['responsibilities'])[])
-      w.settings!.responsibilities[key] = authority;
+      w.settings!.manualResponsibilities![key] = authority;
     w.settings!.observations.matchEve = false;
     await importResponsibilityCareer(page, w);
     const date = await page.getByTestId('game-date').innerText();
@@ -187,6 +189,12 @@ for (const authority of ['direct', 'delegated'] as const) {
       office
         .getByRole('group', { name: '경기 전날 보고', exact: true })
         .getByRole('button', { name: '보고받기', exact: true }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    // The business is the owner's manual choice again.
+    await expect(
+      office
+        .getByRole('group', { name: '선수 영입', exact: true })
+        .getByRole('button', { name: authority === 'direct' ? '직접' : '자동', exact: true }),
     ).toHaveAttribute('aria-pressed', 'true');
     // Opening and leaving the office advances no manual day.
     await leaveOffice(page);

@@ -44,7 +44,7 @@ import { fileURLToPath } from 'node:url';
 import { message as sourceMessage } from '../packages/contracts/src/messages';
 import type { MatchFrame, MatchPlayback, MatchRecord } from '../packages/contracts/src/types';
 import { careerWorld } from '../packages/engine/src/career.testkit';
-import { advanceToNextMatch, stagedPlayback } from '../packages/engine/src/testing';
+import { advanceToNextMatch, manualSettings, stagedPlayback } from '../packages/engine/src/testing';
 import {
   archivePlayback,
   deadBallBeats,
@@ -130,7 +130,10 @@ function frameStarts(frames: MatchFrame[]) {
 /** A seed's career, its next own match settled the way every spec reads it, not yet staged. */
 function settled(seed: string) {
   const world = careerWorld({ country: 'ENG', seed });
-  world.settings!.responsibilities.sales = 'delegated';
+  // A new game's own choices held by the owner (→WEB-45), as the specs hold them in manual mode
+  // (→WEB-120), with sales delegated.
+  world.settings = manualSettings();
+  world.settings.responsibilities.sales = 'delegated';
   return advanceToNextMatch(world);
 }
 

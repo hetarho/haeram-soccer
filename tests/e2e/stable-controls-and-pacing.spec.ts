@@ -75,11 +75,12 @@ test('surveys every management destination during uninterrupted calendar play', 
   await openPersonnel(page, 'training');
   await expect(page.getByRole('button', { name: /훈련 제안·강행/ })).toHaveCount(0);
   // The owner office shares the running-calendar lock and keeps stop available (→WEB-39/97).
+  // Automatic mode never offers 전체 직접 (→WEB-120), so the lock reads on 전체 자동.
   await openClubhouse(page);
   await continues();
   await openOfficeArea(page, '위임 설정');
   const office = page.getByTestId('owner-office');
-  await expect(office.getByRole('button', { name: '전체 직접', exact: true })).toBeDisabled();
+  await expect(office.getByRole('button', { name: '전체 자동', exact: true })).toBeDisabled();
   await page.keyboard.press('Escape');
   await continues();
   // Leaving is also ordinary navigation; the clock continues.

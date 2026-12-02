@@ -254,7 +254,9 @@ describe('youth money is the 단장’s, the academy’s football the youth dire
     // Asked for the minimum he cuts the academy back at once.
     operate(w, { type: 'delegation-request', responsibility: 'academy', level: 1 });
     expect(policyOf(w).academy).toBeLessThan(plan.youth!.level);
-    // Taken back, the settings stay until the owner changes them, and the owner may.
+    // Taken back in manual mode (→WEB-120), the settings stay until the owner changes them, and
+    // the owner may.
+    operate(w, { type: 'settings', settings: { ...settingsOf(w), mode: 'manual' } });
     const settings = structuredClone(settingsOf(w));
     settings.responsibilities.academy = 'direct';
     operate(w, { type: 'settings', settings });
@@ -294,6 +296,7 @@ describe('selling and the plain stop', () => {
 
   it('delegating makes the plan at once; a season and a window re-plan only what changed', () => {
     const w = club('delegation-handover');
+    operate(w, { type: 'settings', settings: { ...settingsOf(w), mode: 'manual' } });
     const settings = structuredClone(settingsOf(w));
     settings.responsibilities.recruitment = 'direct';
     operate(w, { type: 'settings', settings });

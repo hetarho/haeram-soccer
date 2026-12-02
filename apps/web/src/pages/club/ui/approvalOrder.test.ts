@@ -36,11 +36,12 @@ const request = (id: string, responsibility: ResponsibilityKey, extra: Partial<S
     ...extra,
   }) as StopReason;
 /**
- * A synthetic world holding only what the queue reads: every title direct but the `delegated`
- * ones, and the youth director's post vacant.
+ * A synthetic world holding only what the queue reads: in manual mode every title direct but the
+ * `delegated` ones (→WEB-120), and the youth director's post vacant.
  */
 const world = (waits?: Record<string, number>, delegated: readonly ResponsibilityKey[] = []) => {
-  const settings: GameSettings = defaultSettings();
+  const settings: GameSettings = { ...defaultSettings(), mode: 'manual' };
+  delete settings.manualResponsibilities;
   for (const key of RESPONSIBILITY_KEYS)
     settings.responsibilities[key] = delegated.includes(key) ? 'delegated' : 'direct';
   return {
@@ -250,6 +251,30 @@ describe('approval queue view (→WEB-39/100)', () => {
     const all = render(world(undefined, RESPONSIBILITY_KEYS), []);
     expect(pressed(all, '전체 결재 방식')).toEqual(['전체 위임']);
     expect(pressed(render(world(), []), '전체 결재 방식')).toEqual(['전체 직접']);
+  });
+  it('in automatic mode reads every title delegated, 직접 and 전체 직접 unavailable naming manual mode', () => {
+    const w = { ...world(), settings: defaultSettings() } as World;
+    const html = render(w, []);
+    const reason = '자동 모드에서는 모든 업무를 위임해요. 직접 결정하려면 수동 모드로 바꿔 주세요.';
+    expect(html).toContain(`data-testid="automatic-delegation">${reason}</p>`);
+    for (const key of RESPONSIBILITY_KEYS) {
+      const block = titleBlock(html, key);
+      expect(block).toContain('위임 중</span>');
+      expect(block).toMatch(
+        new RegExp(
+          `aria-pressed="false" disabled="" title="${reason}" aria-describedby="[^"]+">직접</button>`,
+        ),
+      );
+      expect(block).toMatch(/aria-pressed="true"[^>]*>위임<\/button>/);
+    }
+    expect(pressed(html, '전체 결재 방식')).toEqual(['전체 위임']);
+    expect(html).toMatch(new RegExp(`disabled="" title="${reason}"[^>]*>전체 직접</button>`));
+    // Only 직접 names the reason; 위임 stays the ordinary choice.
+    expect(html.match(new RegExp(`title="${reason}"`, 'g'))).toHaveLength(8);
+    // Manual mode offers 직접 again, without the note.
+    const manual = render(world(undefined, RESPONSIBILITY_KEYS), []);
+    expect(manual).not.toContain('data-testid="automatic-delegation"');
+    expect(manual).not.toContain(`title="${reason}"`);
   });
   it('says nothing waits without inventing work, still listing every title to delegate', () => {
     const html = render(world(), []);

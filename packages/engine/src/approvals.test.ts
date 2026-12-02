@@ -13,6 +13,7 @@ import { RESPONSIBILITY_KEYS } from './responsibilities';
 import { pendingDecisions } from './stopping';
 import { validateWorld } from '../../contracts/src/schema';
 import { careerWorld } from './career.testkit';
+import { manualSettings } from './testing';
 
 const valid = (input: unknown) => {
   try {
@@ -23,7 +24,12 @@ const valid = (input: unknown) => {
   }
 };
 
-const world = () => careerWorld({ seed: 'approval-waits' });
+/** A career in manual mode, the owner holding contract talks (→WEB-120, STAFF-48). */
+const world = () => {
+  const w = careerWorld({ seed: 'approval-waits' });
+  w.settings = manualSettings();
+  return w;
+};
 /** A world whose first `n` players ask to renew at the January window (→CLUB-26). */
 function asking(n = 1) {
   const w = world();
