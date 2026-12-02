@@ -1,0 +1,220 @@
+{
+  "inputs": {
+    "decade": 1950,
+    "seed": "perf-261027",
+    "steps": 16
+  },
+  "environments": [
+    {
+      "node": "v24.22.1",
+      "cpu": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+      "cores": 12,
+      "loadavg": [
+        3.8,
+        3.4,
+        4.99
+      ]
+    },
+    {
+      "node": "v24.22.1",
+      "cpu": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+      "cores": 12,
+      "loadavg": [
+        3.67,
+        3.42,
+        4.94
+      ]
+    },
+    {
+      "node": "v24.22.1",
+      "cpu": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+      "cores": 12,
+      "loadavg": [
+        4.11,
+        3.55,
+        4.94
+      ]
+    }
+  ],
+  "liveAndReopenedFacts": "27d68d751de48dc1",
+  "canonicalMemory": "27d68d751de48dc1",
+  "replyCount": 59,
+  "replySequence": "46b5aba00488d5b785bdbbe572e32bec76795166c9ad72cda482ec935fcd3dfe",
+  "commitOrder": "17d2f68441072e5d2c538d744b0be6c510e7054cd7b5dde3e39fdf8feff8f83d",
+  "jobOrder": "7956653f9cb99292bae4c6c72af225a4ab9f5b1bcec8e541579fd3e0076d817b",
+  "measurements": [
+    {
+      "cold": {
+        "samples": 1,
+        "days": [
+          7
+        ],
+        "jobCounts": [
+          "74/75/75"
+        ],
+        "batchEncodeMs": 186.019,
+        "lazySnapshotMs": 136.729,
+        "ownMatchMs": 64.609,
+        "engineShareMs": 697.825,
+        "helpers": [
+          {
+            "wireStringUnits": 10474318,
+            "postMs": 6.127,
+            "submitToReceiveMs": 22.846,
+            "decodeMs": 191.5,
+            "computeMs": 1022.436,
+            "replyDeliveryMs": 14.338
+          },
+          {
+            "wireStringUnits": 10474318,
+            "postMs": 8.123,
+            "submitToReceiveMs": 18.98,
+            "decodeMs": 169.152,
+            "computeMs": 1088.733,
+            "replyDeliveryMs": 11.974
+          }
+        ],
+        "computeSpreadMs": 66.298,
+        "localEndToLastWorkerReadyMs": 506.514,
+        "localEndToSettleStartMs": 518.949,
+        "poolEndToSettleStartMs": 0.181,
+        "rosterJoinMs": 8.728,
+        "finalSettlementMs": 162.179
+      },
+      "warm": {
+        "samples": 7,
+        "days": [
+          14,
+          21,
+          28,
+          35,
+          49,
+          56,
+          63
+        ],
+        "jobCounts": [
+          "74/75/75",
+          "72/72/73",
+          "47/48/48"
+        ],
+        "batchEncodeMs": 119.793,
+        "lazySnapshotMs": 0,
+        "ownMatchMs": 7.935,
+        "engineShareMs": 343.84,
+        "helpers": [
+          {
+            "wireStringUnits": 799545,
+            "postMs": 0.463,
+            "submitToReceiveMs": 1.94,
+            "decodeMs": 29.105,
+            "computeMs": 352.78,
+            "replyDeliveryMs": 14.998
+          },
+          {
+            "wireStringUnits": 799545,
+            "postMs": 0.38,
+            "submitToReceiveMs": 1.754,
+            "decodeMs": 49.702,
+            "computeMs": 304.978,
+            "replyDeliveryMs": 11.601
+          }
+        ],
+        "computeSpreadMs": 41.387,
+        "localEndToLastWorkerReadyMs": 46.731,
+        "localEndToSettleStartMs": 54.707,
+        "poolEndToSettleStartMs": 0.021,
+        "rosterJoinMs": 5.232,
+        "finalSettlementMs": 63.458
+      }
+    },
+    {
+      "cold": {
+        "samples": 1,
+        "days": [
+          7
+        ],
+        "jobCounts": [
+          "69/69/86"
+        ],
+        "batchEncodeMs": 167.925,
+        "lazySnapshotMs": 135.379,
+        "ownMatchMs": 48.677,
+        "engineShareMs": 738.212,
+        "helpers": [
+          {
+            "wireStringUnits": 10474318,
+            "postMs": 2.344,
+            "submitToReceiveMs": 11.523,
+            "decodeMs": 111.675,
+            "computeMs": 938.764,
+            "replyDeliveryMs": 7.851
+          },
+          {
+            "wireStringUnits": 10474318,
+            "postMs": 2.772,
+            "submitToReceiveMs": 13.821,
+            "decodeMs": 115.96,
+            "computeMs": 900.855,
+            "replyDeliveryMs": 8.922
+          }
+        ],
+        "computeSpreadMs": 37.909,
+        "localEndToLastWorkerReadyMs": 270.162,
+        "localEndToSettleStartMs": 278.391,
+        "poolEndToSettleStartMs": 0.12,
+        "rosterJoinMs": 6.845,
+        "finalSettlementMs": 128.718
+      },
+      "warm": {
+        "samples": 7,
+        "days": [
+          14,
+          21,
+          28,
+          35,
+          49,
+          56,
+          63
+        ],
+        "jobCounts": [
+          "69/69/86",
+          "67/67/83",
+          "44/44/55"
+        ],
+        "batchEncodeMs": 119.749,
+        "lazySnapshotMs": 0,
+        "ownMatchMs": 5.419,
+        "engineShareMs": 342.961,
+        "helpers": [
+          {
+            "wireStringUnits": 799545,
+            "postMs": 0.456,
+            "submitToReceiveMs": 2.078,
+            "decodeMs": 48.901,
+            "computeMs": 315.828,
+            "replyDeliveryMs": 43.541
+          },
+          {
+            "wireStringUnits": 799545,
+            "postMs": 0.41,
+            "submitToReceiveMs": 1.787,
+            "decodeMs": 46.212,
+            "computeMs": 270.342,
+            "replyDeliveryMs": 49.804
+          }
+        ],
+        "computeSpreadMs": 45.486,
+        "localEndToLastWorkerReadyMs": 26.372,
+        "localEndToSettleStartMs": 41.124,
+        "poolEndToSettleStartMs": 0.021,
+        "rosterJoinMs": 4.882,
+        "finalSettlementMs": 53.576
+      }
+    }
+  ],
+  "rawFiles": [
+    "39c2c5538b47268ebf6a3bc23668c2fa352bce1aa86782789eff65d07e51fef0",
+    "e48af11c9e962b2e9d6cf6cf70d2a58743091777687680d7e2a77d5f39c04189",
+    "aa03936654cdbdcff72d4fb62f58339ec86099954b279ee453cdf0c02e369c6a"
+  ]
+}
