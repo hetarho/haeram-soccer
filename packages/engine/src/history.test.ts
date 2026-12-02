@@ -177,14 +177,14 @@ describe('the world before the takeover (→WORLD-13)', () => {
     const cup = season!.europe.find((e) => e.kind === 'ucl');
     expect(cup?.winner).toBeTruthy();
     expect(season!.brackets?.some((b) => b.key === 'ucl')).toBe(true);
-    // The first Ballon d'Or (→PLAYER-27): three places from the results-only season's goals,
+    // The first Ballon d'Or (→PLAYER-27): ten places from the results-only season's goals,
     // assists and appearances; none for 1954/55.
     expect(first!.ballonDor).toBeUndefined();
     const podium = season!.ballonDor!;
     expect(podium.map((p) => p.points)).toEqual(
       [...podium.map((p) => p.points)].sort((x, y) => y - x),
     );
-    expect(podium).toHaveLength(3);
+    expect(podium).toHaveLength(10);
     for (const place of podium) {
       expect(w.clubs.some((club) => club.id === place.club)).toBe(true);
       expect(place.appearances).toBeGreaterThanOrEqual(15);

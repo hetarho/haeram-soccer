@@ -8,7 +8,8 @@ import { seasonName } from '../../../presentation/format';
 
 /**
  * A player's Ballon d'Or line for his sheet (→WEB-111): his wins, then his second and third
- * places, each with its seasons; nothing without a podium place.
+ * places, each with its seasons; nothing without a podium place, since a place below the podium
+ * is read only in the ranking (→PLAYER-27).
  */
 export function ballonDorLine(history: World['history'], id: string) {
   const record = ballonDorRecord(history, id);

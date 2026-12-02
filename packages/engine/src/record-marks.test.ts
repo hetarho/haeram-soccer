@@ -62,9 +62,10 @@ describe('every retained record marks the people it names (→HIST-25)', () => {
     expect(marked(w, mentor.id)).toBe(true);
   });
 
-  it('a closed season’s Ballon d’Or podium and leading scorers', () => {
+  it('a closed season’s Ballon d’Or ranking, below the podium too, and leading scorers', () => {
     const w = worldMarketFixture();
     const podium = playerAt(w, 'foreign');
+    const ranked = Array.from({ length: 9 }, () => playerAt(w, 'foreign'));
     const scorer = playerAt(w, 'foreign');
     const unranked = playerAt(w, 'foreign');
     prepareScorers(w);
@@ -78,8 +79,10 @@ describe('every retained record marks the people it names (→HIST-25)', () => {
     });
     w.scorerSeason!.players = [line(scorer, 4), line(unranked, 0)];
     expect(archivedScorerIds(w)).toEqual([scorer.id]);
-    linkClosedSeason(w, [{ id: podium.id }], archivedScorerIds(w));
+    linkClosedSeason(w, [podium, ...ranked], archivedScorerIds(w));
     expect(marked(w, podium.id)).toBe(true);
+    // Places 4–10 keep their players openable though they carry no honour (→PLAYER-27).
+    for (const p of ranked) expect(marked(w, p.id), p.id).toBe(true);
     expect(marked(w, scorer.id)).toBe(true);
     expect(marked(w, unranked.id)).toBe(false);
   });
