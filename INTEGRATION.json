@@ -4186,8 +4186,8 @@
       "branch": "gusta-session-start-mp02-b0ecdafc",
       "head": "2cc2c6b0ebe0bff52d095117d3447bf0a7c95f03",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-02T09:43:20.651Z",
+      "status": "ready",
+      "at": "2026-12-02T09:43:26.216Z",
       "agentChecks": [
         {
           "id": "mp02-matchday-acceptance-handoff",
