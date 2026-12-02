@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { staffAuthority } from './testing';
+import { manualSettings, staffAuthority } from './testing';
 import { validateWorld } from '../../contracts/src/index';
 import type { ManagerStyle, World } from '../../contracts/src/types';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
@@ -27,9 +27,13 @@ import {
   STYLE_INFO,
 } from './index';
 
-/** The test club, on the released model: managers, not the match model, are the subject. */
+/**
+ * The test club, on the released model: managers, not the match model, are the subject. Manual,
+ * so the owner keeps the manager's appointment and renewal (→WEB-45/120).
+ */
 function world(seed = 'manager-schools') {
   const w = careerWorld({ seed });
+  w.settings = manualSettings();
   w.cash = '999999999';
   return w;
 }

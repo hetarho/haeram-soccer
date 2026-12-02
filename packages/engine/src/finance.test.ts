@@ -33,7 +33,7 @@ import {
   simulateSeason,
   sponsorOffers,
 } from './index';
-import { holdRows, sellPlayer, staffAuthority, startWork } from './testing';
+import { holdRows, manualSettings, sellPlayer, staffAuthority, startWork } from './testing';
 import { coachWage } from './staff';
 import { addEvent } from './events';
 import { advanceEconomy } from './economy';
@@ -45,6 +45,8 @@ import { careerWorld } from './career.testkit';
 describe('earned, auditable club finances', () => {
   it('keeps a real deficit after expenses and currency/calendar progression without creating help', () => {
     const w = world();
+    // The owner's own work stays his (→WEB-120), so no delegated spending moves the cash.
+    w.settings = manualSettings();
     w.cash = '0';
     w.round = 1;
     const cost = operatingCosts(w, 1).nextRound;
