@@ -74,6 +74,7 @@ import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { Money } from '../../../shared/ui/Money';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 import s from '../../../shared/ui/styles/InvestmentView.module.css';
+import { AREA_FACILITY, FacilityCardValue, FacilityUpgrade } from './FacilityWork';
 import { OfficeEffects } from './OfficeEffects';
 
 function Amount({ w, value }: { w: World; value: string | bigint }) {
@@ -315,6 +316,8 @@ export function StrategyFacts({
 }) {
   useTextLocale();
   const choices = strategyChoices(w, area);
+  // Back from the board refocuses what opened it on this page: an applied choice's link or the
+  // page's 구단주 사무실로 › (OfficeLink), so it runs before any rows are known.
   useEffect(() => {
     if (!linked || history.state?.strategyAreaFocus?.world !== w.id) return;
     const { id } = history.state.strategyAreaFocus;
@@ -405,6 +408,7 @@ function StrategyEditors({
   w: World;
 }) {
   useTextLocale();
+  const facility = AREA_FACILITY[area];
   return (
     <>
       {AREA_DELEGATIONS[area].map((key) => (
@@ -445,6 +449,8 @@ function StrategyEditors({
           <TicketSetting w={w} client={client} />
         </Card>
       )}
+      {/* The area's facility works and their continuation are set here alone (→WEB-116, ECON-43). */}
+      {facility && <FacilityUpgrade w={w} client={client} part={facility} office={office} />}
     </>
   );
 }
@@ -1014,6 +1020,7 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
                   }
               : undefined;
           const controls = id === 'owner' ? [] : cardControls(w, id);
+          const facility = id === 'owner' ? undefined : AREA_FACILITY[id];
           return (
             <div key={id} className={s.strategyGroup} data-surface="tile">
               {/* Only the › opens the topic's page; the rest of the card is its reading. */}
@@ -1033,6 +1040,7 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
               {controls.map((item) => (
                 <CardControlRow key={item.id} client={client} control={item} />
               ))}
+              {facility && <FacilityCardValue w={w} part={facility} />}
               {owner && (
                 <span className={s.topicValue}>
                   <small>{localizeValue(owner.label)}</small>

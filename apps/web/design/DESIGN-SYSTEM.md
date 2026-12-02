@@ -300,6 +300,11 @@ The current-club overview (우리 팀 오버뷰, →WEB-44) opens from the menu'
 redirect-button grid, and the home briefing has no copy. The HUD money
 dialog (자금 관리) reads, under two tabs, 구단 예산 — the club's money season by season with the
 league pages' ‹ season › stepper, never an editing control — and, for an owner, 내 자산.
+A page that only reads standing settings — an investment area, 내 자산 — carries one
+`secondary` `OfficeLink` (구단주 사무실로 with the chevron, named with its group) to the
+strategy board group that sets them; area pages hold it in their title row, 내 자산 after its
+applied stake, dividend and injection room. Facility works, 자금 투입 and every other setting
+are edited only on the board (→WEB-14/114/116).
 
 The clubhouse's home briefing keeps the season card, NEXT MATCH, the illustrated office entrance
 and, under it, the office's investment areas

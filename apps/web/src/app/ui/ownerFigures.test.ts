@@ -47,7 +47,7 @@ import {
   stakeOutlook,
 } from '../../entities/office';
 
-const { injectionOutlook } = await import('../../entities/office/lib/ownerFigures');
+const { injectionOutlook, ownMoney } = await import('../../entities/office/lib/ownerFigures');
 
 vi.mock('../../presentation/react', async (original) => ({
   ...(await original<typeof import('../../presentation/react')>()),
@@ -352,13 +352,14 @@ describe('the season books the money sheet leads with', () => {
           w,
           strategyFacts: createElement('span', { 'data-testid': 'applied-choices' }),
           currentDetails: createElement('span', { 'data-testid': 'office-effects' }),
-          onOpenStrategy: () => {},
         }),
       );
+    // The area page carries the way to the board; the budget itself only reads (→WEB-14).
     const board = korean.messages['office.strategy.title'];
     const budget = renderBudget();
     expect(budget).toContain('applied-choices');
-    expect(budget).toContain(board);
+    expect(budget).not.toContain(board);
+    expect(budget).not.toContain('data-ui="secondary"');
     expect(budget).toContain('office-effects');
     expect(budget).not.toContain('<details');
     expect(budget).toContain('data-testid="season-result"');
@@ -375,9 +376,8 @@ describe('the season books the money sheet leads with', () => {
     expect(running).toContain('다음 라운드 고정비');
     expect(running).toContain(korean.messages['progression.clockRunning.dimReason']);
     expect(running).not.toContain('data-budget-work');
-    // The applied choices and the board link read only the world, so they stay while the clock runs.
+    // The applied choices read only the world, so they stay while the clock runs.
     expect(running).toContain('applied-choices');
-    expect(running).toContain(board);
     expect(running).not.toContain('office-effects');
     gameStore.setState({ clockRunning: false, view: { ...view, office: undefined } });
     const loading = renderBudget();
@@ -391,18 +391,10 @@ describe('the season books the money sheet leads with', () => {
     gameStore.setState({ view: { ...view, office: { ...office, budgets: past } } });
     const earlier = renderBudget();
     expect(earlier).toContain('applied-choices');
-    expect(earlier).toContain(board);
     expect(earlier).not.toContain('office-effects');
     gameStore.setState({ view });
     // The owner's sheet is his own money; the club's books live in 구단 예산.
-    const sheet = renderToStaticMarkup(
-      createElement(OwnerSheetBody, {
-        w,
-        sending: false,
-        message: '',
-        onCommand: async () => true,
-      }),
-    );
+    const sheet = renderToStaticMarkup(createElement(OwnerSheetBody, { w }));
     expect(sheet).not.toContain('season-result');
     expect(sheet).toContain('내 돈이 오가는 곳');
     expect(sheet).not.toContain('owner-fan-mood');
@@ -535,31 +527,33 @@ describe('the HUD and the 구단주 sheet (→WEB-114, WEB-97)', () => {
     expect(markup).toContain('data-testid="hud-cash"');
     expect(markup).toContain('사업자금');
   });
-  it('locks the controls while the clock runs and keeps the drafts open', () => {
+  it('reads 내 자산 only and moves the money on the board group, locked while the clock runs', () => {
     const w = owned();
     show(w, { clockRunning: true });
     const lock = ownerLock(gameStore.getState(), true);
     expect(lock).toBe('달력 진행과 처리가 모두 멈춘 뒤 정할 수 있어요.');
-    const markup = renderToStaticMarkup(
-      createElement(OwnerSheetBody, {
-        w,
-        lock,
-        sending: false,
-        message: '',
-        onCommand: async () => true,
-      }),
-    );
+    const markup = renderToStaticMarkup(createElement(OwnerSheetBody, { w }));
     for (const heading of [
       '내 돈이 오가는 곳',
       '시즌별 내 자산',
+      '내 돈 움직이기',
       '사업 투자 비중',
       '자금 투입',
       '배당 비율',
     ])
       expect(markup).toContain(heading);
-    expect(markup).toContain('data-testid="owner-lock"');
-    const primaries = [...markup.matchAll(/<button([^>]*data-ui="primary"[^>]*)>/g)];
-    expect(primaries.length).toBe(1);
+    // 내 자산 only reads: the applied stake and dividend and the injection room, then one way to
+    // the board's owner group (→WEB-114).
+    expect(markup).not.toContain('type="range"');
+    expect(markup).not.toContain('data-ui="primary"');
+    expect(markup).not.toContain('data-owner-strategy');
+    expect(markup).not.toContain('data-control=');
+    expect(markup.match(/data-office-link="owner"/g)).toHaveLength(1);
+    expect(markup).toContain(korean.messages['copy.ClubNavigation.8647a2ee50']);
+    const applied = markup.slice(markup.indexOf('data-testid="owner-applied"'));
+    expect(applied).toContain(`${w.owner!.stake}%`);
+    expect(applied).toContain(`${w.owner!.dividendShare}%`);
+    expect(applied).toContain(`최대 ${ownMoney(w, injectionLimit(w).max)}`);
     const board = renderToStaticMarkup(
       createElement(OwnerStrategyBody, {
         w,
@@ -569,16 +563,23 @@ describe('the HUD and the 구단주 sheet (→WEB-114, WEB-97)', () => {
         onCommand: async () => true,
       }),
     );
-    const policyButtons = [...board.matchAll(/<button([^>]*data-ui="primary"[^>]*)>/g)];
-    expect(policyButtons).toHaveLength(2);
-    expect(policyButtons.every(([, attributes]) => attributes.includes('disabled=""'))).toBe(true);
-    expect(board).toContain('data-control="stake"');
-    expect(board).toContain('data-control="dividend"');
-    expect(board).not.toContain('자금 투입 금액');
-    expect(markup).not.toContain('data-control="stake"');
+    // The board's owner group holds 자금 투입 beside the stake and the dividend (→WEB-116).
+    for (const control of ['inject', 'stake', 'dividend'])
+      expect(board).toContain(`data-control="${control}"`);
+    expect(board.indexOf('data-control="inject"')).toBeLessThan(
+      board.indexOf('data-control="stake"'),
+    );
+    // The lock reason reads beside 넣기, the group's first button, above the stake and dividend.
+    expect(board.indexOf('data-testid="owner-lock"')).toBeLessThan(
+      board.indexOf('data-control="stake"'),
+    );
+    const primaries = [...board.matchAll(/<button([^>]*data-ui="primary"[^>]*)>/g)];
+    expect(primaries).toHaveLength(3);
     expect(primaries.every(([, attributes]) => attributes.includes('disabled=""'))).toBe(true);
-    // The slider is a draft: it previews while the clock runs.
-    expect(/<input[^>]*type="range"[^>]*>/.exec(markup)![0]).not.toContain('disabled');
+    // The injection slider is a draft: it previews while the clock runs.
+    expect(/<input[^>]*aria-label="자금 투입 금액"[^>]*>/.exec(board)![0]).not.toContain(
+      'disabled',
+    );
     show(w);
     expect(ownerLock(gameStore.getState(), true)).toBeUndefined();
     expect(ownerLock(gameStore.getState(), false)).toBe('이 화면에서는 볼 수만 있어요.');

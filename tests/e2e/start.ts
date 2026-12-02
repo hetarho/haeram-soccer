@@ -128,25 +128,31 @@ export async function takeOverClub(page: Page, name: string) {
 }
 
 /**
- * Puts a quarter of what the fortune can put in (자금 투입's slider at 25%) into the club's cash
- * through the HUD's money button and its 자금 관리 dialog (→OWNER-9, WEB-114), and dismisses its
- * outcome card. A 1930 club is taken over with no cash, so a journey that spends money or plays on
- * past eight rounds in the red funds the club first (→ECON-24). The clock must be stopped.
+ * Puts a quarter of what the fortune can put in (자금 투입's slider at 25%) into the club's cash on
+ * the office board's owner group, reached from the HUD's money dialog by its 구단주 사무실로
+ * (→OWNER-9, WEB-114/116), and dismisses its outcome card; back then returns to the page with the
+ * dialog, which closes. A 1930 club is taken over with no cash, so a journey that spends money or
+ * plays on past eight rounds in the red funds the club first (→ECON-24). The clock must be stopped.
  */
 export async function fundClub(page: Page) {
   await page.getByTestId('hud-cash').click();
   const sheet = page.getByRole('dialog', { name: '자금 관리', exact: true });
   await sheet.getByRole('tab', { name: '내 자산', exact: true }).click();
-  await sheet.getByRole('slider', { name: '자금 투입 금액', exact: true }).fill('25');
-  // The amount button ("£2.44M 넣기"), not the 흐름 card's "구단에 넣기" jump to this tab.
-  await sheet.getByRole('button', { name: /\d\S* 넣기$/ }).click();
-  await expect(sheet.getByTestId('owner-message')).toContainText('투입했어요');
-  await sheet.getByRole('button', { name: '창 닫기', exact: true }).click();
+  await sheet.getByRole('button', { name: '구단주 사무실로, 내 자산 설정', exact: true }).click();
   await expect(sheet).toHaveCount(0);
+  const inject = page.getByTestId('owner-strategy').locator('[data-control="inject"]');
+  await inject.getByRole('slider', { name: '자금 투입 금액', exact: true }).fill('25');
+  // The amount button ("£2.44M 넣기").
+  await inject.getByRole('button', { name: /\d\S* 넣기$/ }).click();
+  await expect(page.getByTestId('owner-message')).toContainText('투입했어요');
   const outcome = page.getByTestId('action-outcome');
   await expect(outcome).toContainText('구단에 자금을 투입했어요');
   await outcome.getByRole('button', { name: /^(확인|알림 닫기)$/ }).click();
   await expect(outcome).toHaveCount(0);
+  await page.goBack();
+  await expect(sheet).toBeVisible();
+  await sheet.getByRole('button', { name: '창 닫기', exact: true }).click();
+  await expect(sheet).toHaveCount(0);
 }
 
 /**

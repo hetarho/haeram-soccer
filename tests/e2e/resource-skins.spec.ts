@@ -155,7 +155,7 @@ for (const theme of readPresentationBaselines().themeRegistry.entries) {
       .filter({ visible: true })
       .first()
       .click();
-    // 경기장 reads the stadium's stage with its art beside its next work (→WEB-14, ECON-32).
+    // 경기장 reads the stadium's stage with its art; its works are set on the board (→WEB-14, ECON-32).
     const facility = (await openArea(page, '경기장')).locator('#investment-facility-stadium');
     await facility.scrollIntoViewIfNeeded();
     const inset = await facility.evaluate((node) => {
