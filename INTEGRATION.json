@@ -4184,10 +4184,10 @@
       "host": "hq-dev1-pve2-vm2",
       "device": "hq-dev1-pve2-vm2",
       "branch": "gusta-session-start-mp02-b0ecdafc",
-      "head": "7abbffb5ff253cb29a28544c7bd1972ed3594237",
+      "head": "bbf30f6539fb4a498b6c19cfcb85584fbb381f82",
       "land": "main",
       "status": "working",
-      "at": "2026-12-02T06:36:29.986Z",
+      "at": "2026-12-02T06:36:47.497Z",
       "agentChecks": [],
       "verificationCommands": []
     }
