@@ -1,0 +1,108 @@
+{
+  "snapshot": {
+    "samples": 3,
+    "main": {
+      "ratio": 0.9244,
+      "lo": 0.8522,
+      "hi": 1.0706,
+      "call": "no difference",
+      "baseMedianMs": 892.4410000000003,
+      "candidateMedianMs": 820.7619999999997
+    },
+    "wall": {
+      "ratio": 1.0131,
+      "lo": 0.9825,
+      "hi": 1.0742,
+      "call": "no difference",
+      "baseMedianMs": 1026.976521,
+      "candidateMedianMs": 1011.6713159999999
+    },
+    "phaseMediansMs": {
+      "readCopy": [
+        14.088529000000108,
+        12.628232000000025
+      ],
+      "rowFingerprints": [
+        46.70078000000012,
+        51.53757300000052
+      ],
+      "rosterContext": [
+        6.739113999999972,
+        6.971892999999909
+      ],
+      "squadProfiles": [
+        52.33311999999978,
+        64.33753699999943
+      ],
+      "snapshotStringify": [
+        57.63834300000008,
+        14.373411000000033
+      ],
+      "firstHelperPost": [
+        180.51570600000014,
+        149.4503250000007
+      ],
+      "helperTransport": [
+        16.80953099999988,
+        18.899611999999706
+      ]
+    }
+  },
+  "delta": {
+    "samples": 12,
+    "main": {
+      "ratio": 0.9713,
+      "lo": 0.9383,
+      "hi": 1.007,
+      "call": "no difference",
+      "baseMedianMs": 460.60799999999927,
+      "candidateMedianMs": 436.91550000000007
+    },
+    "wall": {
+      "ratio": 0.9949,
+      "lo": 0.9652,
+      "hi": 1.0156,
+      "call": "no difference",
+      "baseMedianMs": 545.5135295,
+      "candidateMedianMs": 498.9577300000001
+    },
+    "phaseMediansMs": {
+      "readCopy": [
+        8.649344500000552,
+        4.852376999999706
+      ],
+      "rowFingerprints": [
+        52.14025850000053,
+        52.21790899999996
+      ],
+      "rosterContext": [
+        5.673312000000806,
+        3.8311319999997977
+      ],
+      "squadProfiles": [
+        18.123590000000604,
+        18.6093594999993
+      ],
+      "patchAssembly": [
+        3.1722784999997202,
+        1.943893499999831
+      ],
+      "patchStringify": [
+        17.1051350000007,
+        15.44676249999975
+      ],
+      "firstHelperPost": [
+        113.89293950000001,
+        101.00454800000034
+      ],
+      "helperTransport": [
+        1.0841494999999668,
+        1.238412000000153
+      ]
+    }
+  },
+  "sameHash": true,
+  "hashes": [
+    "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246"
+  ]
+}

@@ -1,0 +1,53 @@
+--- a/apps/web/src/runtime/fixtureReplica.ts
++++ b/apps/web/src/runtime/fixtureReplica.ts
+@@ -52,6 +52,41 @@
+   JSON.stringify([copy.seed, copy.year, copy.playerClub, copy.matchModel]);
+ const textsOf = <T>(entries: [string, T][]) =>
+   new Map(entries.map(([id, value]) => [id, JSON.stringify(value)]));
++function registryText(rows: Map<string, string>) {
++  const fields = [];
++  for (const [id, text] of rows) fields.push(`${JSON.stringify(id)}:${text}`);
++  return `{${fields.join(',')}}`;
++}
++
++/** Compose the JSON copy with the same encoded records compared for this revision. */
++function snapshotText(
++  copy: FixtureReadCopy,
++  clubs: Map<string, string>,
++  people: Map<string, string>,
++  squads: Map<string, string>,
++) {
++  const fields = [];
++  for (const [key, value] of Object.entries(copy)) {
++    if (value === undefined) continue;
++    let text: string;
++    switch (key) {
++      case 'clubs':
++        text = `[${[...clubs.values()].join(',')}]`;
++        break;
++      case 'people':
++        text = registryText(people);
++        break;
++      case 'squads':
++        text = registryText(squads);
++        break;
++      default:
++        text = JSON.stringify(value);
++    }
++    fields.push(`${JSON.stringify(key)}:${text}`);
++  }
++  return `{${fields.join(',')}}`;
++}
++
+ function changes<T>(
+   entries: [string, T][],
+   texts: Map<string, string>,
+@@ -182,7 +217,7 @@
+     return {
+       base: previous?.revision ?? 0,
+       patch,
+-      snapshot: () => (snapshot ??= JSON.stringify(copy)),
++      snapshot: () => (snapshot ??= snapshotText(copy, clubTexts, peopleTexts, squadTexts)),
+     };
+   }
+ }

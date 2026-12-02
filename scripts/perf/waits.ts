@@ -7,16 +7,19 @@
  * save's cold moves, row diff and SQLite write — by timing the host's own methods in place.
  *
  *   tsx scripts/perf/waits.ts [--seed records-room-journey] [--steps 40] [--decade 1930]
- *     [--tree <repo root>] [--out <result.json>]
+ *     [--tree <repo root>] [--helpers 0] [--out <result.json>]
  *
  * `--tree` loads the host from another checkout of this repository (its `node_modules` linked), so
  * a baseline and a candidate run the same driver; the game database is `node:sqlite` in memory, the
  * schema the browser's OPFS database shares. OPFS write speed is not measured here.
  */
 import { createHash } from 'node:crypto';
+import { once } from 'node:events';
 import { cpus, loadavg } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { Worker } from 'node:worker_threads';
+import type { HelperJob, HelperPort, HelperReply } from '../../apps/web/src/runtime/helperPool';
 
 const args = process.argv.slice(2);
 const flag = (name: string, fallback?: string) => {
@@ -27,6 +30,9 @@ const tree = resolve(flag('--tree', '.')!);
 const seed = flag('--seed', 'records-room-journey')!;
 const steps = Number(flag('--steps', '40'));
 const decade = Number(flag('--decade', '1930'));
+const helperCount = Number(flag('--helpers', '0'));
+if (!Number.isSafeInteger(helperCount) || helperCount < 0)
+  throw new RangeError('invalid-helper-count');
 const load = async <T>(path: string): Promise<T> =>
   (await import(pathToFileURL(resolve(tree, path)).href)) as T;
 
@@ -78,6 +84,49 @@ const host = new Host(() => {}, {
   gameFiles: { list: games.list, remove: games.remove },
   databaseBytes: games.bytes,
 });
+const workers: Worker[] = [];
+// Start the same worker implementation with a Node port. Startup is outside measured requests.
+const helperEntry = new URL(
+  `data:text/javascript,${encodeURIComponent(`
+    import { parentPort, workerData } from 'node:worker_threads';
+    const { serve } = await import(workerData);
+    serve(parentPort);
+    parentPort.postMessage('ready');
+  `)}`,
+);
+let requestStarted = 0;
+async function createHelperPort(): Promise<HelperPort> {
+  const worker = new Worker(helperEntry, {
+    workerData: pathToFileURL(resolve(tree, 'apps/web/src/runtime/fixtureHelper.ts')).href,
+  });
+  workers.push(worker);
+  await once(worker, 'message');
+  const port: HelperPort = {
+    onmessage: null,
+    postMessage(job: HelperJob) {
+      if (spent.firstHelperPost === undefined) {
+        spent.firstHelperPost = performance.now() - requestStarted;
+      }
+      spent.helperSnapshotPosts = (spent.helperSnapshotPosts ?? 0) + Number(job.copy !== undefined);
+      spent.helperPosts = (spent.helperPosts ?? 0) + 1;
+      const before = performance.now();
+      worker.postMessage(job);
+      spent.helperTransport = (spent.helperTransport ?? 0) + performance.now() - before;
+    },
+  };
+  worker.on('message', (data: HelperReply) => port.onmessage?.({ data }));
+  worker.on('error', () => host.helpers?.disable());
+  worker.unref();
+  return port;
+}
+if (helperCount > 0) {
+  const { HelperPool } = await load<typeof import('../../apps/web/src/runtime/helperPool')>(
+    'apps/web/src/runtime/helperPool.ts',
+  );
+  host.helpers = new HelperPool(
+    await Promise.all(Array.from({ length: helperCount }, createHelperPort)),
+  );
+}
 let n = 0;
 const req = (body: unknown, viewBase?: number) => ({
   protocol: 1,
@@ -91,15 +140,18 @@ let viewSeq: number | undefined;
 /** One request as the client sends it, with its parts' times and the reply's clone cost. */
 async function measure(kind: string, body: unknown) {
   reset();
-  const t = performance.now();
+  const t = (requestStarted = performance.now());
   const reply = await host.handle(req(body, viewSeq));
   const ms = performance.now() - t;
   if (!reply.ok) throw new Error(`${kind}: ${reply.error}`);
+  if (helperCount > 0 && !host.helpers.active)
+    throw new Error(JSON.stringify({ code: 'fixture-helper-fallback', kind, ...spent }));
   if (reply.viewSeq !== undefined) viewSeq = reply.viewSeq;
   const c = performance.now();
   const posted = forPosting(reply);
   structuredClone(posted);
-  const cloneMs = performance.now() - c;
+  const received = performance.now();
+  const cloneMs = received - c;
   // What the client receives, for comparing a candidate's replies with the baseline's.
   const { file, ...rest } = posted as { file?: Uint8Array };
   const replyHash = createHash('sha256')
@@ -107,7 +159,7 @@ async function measure(kind: string, body: unknown) {
     .update(file ?? new Uint8Array())
     .digest('hex')
     .slice(0, 16);
-  return { kind, ms, cloneMs, replyHash, ...spent, reply };
+  return { kind, ms, postedMs: received - t, cloneMs, replyHash, ...spent, reply };
 }
 
 const started = performance.now();
@@ -170,7 +222,7 @@ const memoryHash = createHash('sha256')
   .digest('hex')
   .slice(0, 16);
 // The game closed, opened again, exported and imported as a new game.
-await measure('close', { type: 'close-game' });
+const closed = await measure('close', { type: 'close-game' });
 const opened = await measure('open-game', { type: 'open-game', gameId: 'g' });
 const reopenedHash = createHash('sha256')
   .update(worldFacts({ ...host.world, receiptIds: [] }))
@@ -183,12 +235,13 @@ const imported = await measure('import-game', {
   gameId: 'h',
   file,
 });
-for (const r of [opened, exported, imported]) rows.push({ step: steps, ...strip(r) });
+for (const r of [closed, opened, exported, imported]) rows.push({ step: steps, ...strip(r) });
 const report = {
   tree,
   seed,
   decade,
   steps,
+  helperCount,
   startMs,
   hash,
   memoryHash,
@@ -205,3 +258,4 @@ const report = {
 const out = flag('--out');
 if (out) (await import('node:fs')).writeFileSync(out, JSON.stringify(report) + '\n');
 console.log(JSON.stringify({ hash, memoryHash, reopenedHash, startMs }));
+await Promise.all(workers.map((worker) => worker.terminate()));

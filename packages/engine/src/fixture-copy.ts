@@ -55,6 +55,14 @@ export function seasonPlayerJobs(
   );
 }
 
+function copyPersonField<K extends (typeof FIXTURE_PERSON_READ_KEYS)[number]>(
+  row: FixtureReadPerson,
+  person: PersonCareer,
+  key: K,
+) {
+  if (key in person) row[key] = person[key];
+}
+
 /**
  * The copy a helper computes a round's other fixtures from. Its people are those in memory only:
  * an inactive one is a stub that just reserves his ID, and a person kept only as a cold row of
@@ -72,8 +80,7 @@ export function readCopy(w: World): FixtureReadCopy {
       Object.entries(w.people).map(([id, person]) => {
         const row: FixtureReadPerson = { id: person.id, playing: person.playing };
         if (person.playing === 'active') {
-          for (const key of FIXTURE_PERSON_READ_KEYS)
-            if (key in person) Object.assign(row, { [key]: person[key] });
+          for (const key of FIXTURE_PERSON_READ_KEYS) copyPersonField(row, person, key);
           const jobs = seasonPlayerJobs(person, w.year);
           if (jobs.length) row.employment = jobs;
         }
@@ -99,17 +106,33 @@ export function fixtureRosterKey(copy: FixtureReadCopy): string {
 export function fixtureRosterContext(copy: FixtureReadCopy): string {
   return JSON.stringify(rosterContext(copy));
 }
-function rosterContext(copy: FixtureReadCopy) {
+
+/** The inputs outside the people and squad registries, shared by the key and the replica. */
+export function fixtureRosterHeader(copy: FixtureReadCopy) {
   return [
     copy.seed,
     copy.year,
     copy.squads !== undefined,
     copy.clubs.map((c) => [c.id, c.country, c.strength, c.tier]),
-    Object.values(copy.people ?? {}).map((p) =>
-      p.playing === 'active'
-        ? [...FIXTURE_PERSON_READ_KEYS.map((key) => p[key]), p.employment]
-        : [p.id, p.playing],
-    ),
     (copy.freeAgents ?? []).map((p) => p.id),
+  ] as const;
+}
+
+/** Takes the person's roster inputs in their declared order, including absent fields. */
+export function fixtureRosterPerson(person: FixtureReadPerson) {
+  return person.playing === 'active'
+    ? [...FIXTURE_PERSON_READ_KEYS.map((key) => person[key]), person.employment]
+    : [person.id, person.playing];
+}
+
+function rosterContext(copy: FixtureReadCopy) {
+  const [seed, year, hasSquads, clubs, freeAgents] = fixtureRosterHeader(copy);
+  return [
+    seed,
+    year,
+    hasSquads,
+    clubs,
+    Object.values(copy.people ?? {}).map(fixtureRosterPerson),
+    freeAgents,
   ];
 }

@@ -5,7 +5,7 @@
  * its matched requests, over rounds a trimmed mean with a 95% bootstrap interval (`stats.ts`).
  *
  *   tsx scripts/perf/waits-pair.ts --base <tree> --candidate <tree> [--rounds 6] [--steps 20]
- *     [--seed records-room-journey] [--decade 1930] [--out <dir>] [--analyse]
+ *     [--seed records-room-journey] [--decade 1930] [--helpers 0] [--out <dir>] [--analyse]
  *
  * `--analyse` runs nothing: it reads the complete rounds an earlier run left in `--out`.
  */
@@ -27,6 +27,7 @@ let rounds = Number(flag('--rounds', '6'));
 const steps = flag('--steps', '20')!,
   seed = flag('--seed', 'records-room-journey')!,
   decade = flag('--decade', '1930')!,
+  helpers = Number(flag('--helpers', '0')),
   out = resolve(flag('--out', '.tmp/waits-pair')!);
 mkdirSync(out, { recursive: true });
 const driver = resolve(import.meta.dirname, 'waits.ts');
@@ -35,20 +36,26 @@ interface Row {
   kind: string;
   step: number;
   ms: number;
+  postedMs?: number;
+  replyHash: string;
+  helperPosts?: number;
+  helperSnapshotPosts?: number;
   [part: string]: unknown;
 }
 interface Report {
   hash: string;
+  memoryHash: string;
   reopenedHash: string;
+  helperCount?: number;
   rows: Row[];
   environment: { loadavg: number[] };
 }
-function runOnce(tree: string, file: string): Report {
+function runOnce(tree: string, file: string, helperCount: number): Report {
   execFileSync(
     process.execPath,
     [
       ...['--import', 'tsx', driver, '--tree', tree, '--seed', seed, '--steps', steps],
-      ...['--decade', decade, '--out', file],
+      ...['--decade', decade, '--out', file, '--helpers', String(helperCount)],
     ],
     { stdio: ['ignore', 'ignore', 'inherit'] },
   );
@@ -69,10 +76,42 @@ for (let round = 0; !analyse && round < rounds; round++) {
   const order = round % 2 ? (['candidate', 'base'] as const) : (['base', 'candidate'] as const);
   for (const side of order) {
     const load = loadavg()[0]!;
-    const report = runOnce(side === 'base' ? base : candidate, join(out, `${side}-${round}.json`));
+    const report = runOnce(
+      side === 'base' ? base : candidate,
+      join(out, `${side}-${round}.json`),
+      helpers,
+    );
     runs.push({ round, side, report, load });
     console.error(`round ${round} ${side} hash ${report.hash} load ${load.toFixed(1)}`);
   }
+}
+const serialPath = join(out, 'serial.json');
+const useHelpers = runs[0]?.report.helperCount ?? 0;
+let serial: Report | undefined;
+if (useHelpers && !analyse) serial = runOnce(base, serialPath, 0);
+if (useHelpers && analyse && existsSync(serialPath))
+  serial = JSON.parse(readFileSync(serialPath, 'utf8')) as Report;
+const signature = (report: Report) =>
+  JSON.stringify([
+    report.hash,
+    report.memoryHash,
+    report.reopenedHash,
+    report.rows.map(({ kind, step, replyHash }) => [kind, step, replyHash]),
+  ]);
+const expected = runs[0] && signature(runs[0].report);
+const matches = (report: Report) =>
+  report.hash === report.reopenedHash && signature(report) === expected;
+const parity = runs.every(({ report }) => matches(report));
+const serialParity = serial && matches(serial);
+const topology = (report: Report) =>
+  JSON.stringify([
+    report.helperCount,
+    report.rows.map(({ helperPosts, helperSnapshotPosts }) => [helperPosts, helperSnapshotPosts]),
+  ]);
+if (useHelpers) {
+  const expectedTopology = topology(runs[0]!.report);
+  if (runs.some(({ report }) => topology(report) !== expectedTopology))
+    throw new Error('fixture-helper-topology');
 }
 const kinds = [
   'next-event',
@@ -96,8 +135,14 @@ const indexed = (rows: Row[]) => {
     }),
   );
 };
+/** Measure visible-reply elapsed separately for requests dispatching a snapshot or a delta. */
+function caseOf(row: Row) {
+  if (row.helperPosts) return row.helperSnapshotPosts ? 'helper-cold' : 'helper-warm';
+}
+if (useHelpers) kinds.push('helper-cold', 'helper-warm');
 const calls: Record<string, unknown> = {};
 for (const kind of kinds) {
+  const helperCase = kind === 'helper-cold' || kind === 'helper-warm';
   const logs: number[] = [];
   const medians = { base: [] as number[], candidate: [] as number[] };
   for (let round = 0; round < rounds; round++) {
@@ -107,12 +152,14 @@ for (const kind of kinds) {
       cRows = indexed(c.rows),
       pairs: number[] = [];
     for (const [at, row] of bRows) {
-      if (row.kind !== kind) continue;
+      if ((helperCase ? caseOf(row) : row.kind) !== kind) continue;
       const other = cRows.get(at);
       if (other) {
-        pairs.push(Math.log(other.ms / row.ms));
-        medians.base.push(row.ms);
-        medians.candidate.push(other.ms);
+        const a = helperCase ? row.postedMs! : row.ms;
+        const b = helperCase ? other.postedMs! : other.ms;
+        pairs.push(Math.log(b / a));
+        medians.base.push(a);
+        medians.candidate.push(b);
       }
     }
     if (pairs.length) logs.push(median(pairs));
@@ -133,9 +180,14 @@ const summary = {
   decade: Number(decade),
   steps: Number(steps),
   rounds,
+  helpers: useHelpers,
+  parity,
+  serialParity,
   hashes,
   loads: runs.map((r) => Number(r.load.toFixed(2))),
   calls,
 };
 writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 console.log(JSON.stringify(summary, null, 2));
+if (useHelpers && (!parity || !serialParity || !calls['helper-cold'] || !calls['helper-warm']))
+  throw new Error(JSON.stringify({ code: 'fixture-helper-evidence', parity, serialParity }));

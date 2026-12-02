@@ -1,0 +1,108 @@
+--- a/apps/web/src/runtime/fixtureReplica.ts
++++ b/apps/web/src/runtime/fixtureReplica.ts
+@@ -87,6 +87,25 @@
+   return `{${fields.join(',')}}`;
+ }
+ 
++function profileText(players: Player[]) {
++  return JSON.stringify(
++    players.map(({ attrs, developed, ...profile }) => {
++      void attrs;
++      void developed;
++      return profile;
++    }),
++  );
++}
++
++function attributeTextsOf(players: Player[]) {
++  return textsOf(
++    players.map((p): [string, unknown] => [
++      p.id,
++      [ATTRIBUTES.map((a) => p.attrs[a]), p.developed ?? null],
++    ]),
++  );
++}
++
+ function changes<T>(
+   entries: [string, T][],
+   texts: Map<string, string>,
+@@ -138,43 +157,36 @@
+         : JSON.stringify(people.map(([, person]) => fixtureRosterPerson(person)));
+     const profiles = new Map<string, string>();
+     const attributeTexts = new Map<string, Map<string, string>>();
++    const previousColumns = new Map<string, Map<string, string>>();
++    // The first snapshot needs only the complete row fingerprints. Compare profile and
++    // attribute columns when a warm row changes, using immutable JSON from its prior revision.
+     for (const [id, players] of squads) {
+-      if (previous && squadTexts.get(id) === previous.squads.get(id)) {
+-        profiles.set(id, previous.profiles.get(id)!);
+-        attributeTexts.set(id, previous.attributes.get(id)!);
++      const beforeText = previous?.squads.get(id);
++      if (!previous || beforeText === undefined) continue;
++      const beforeProfile = previous.profiles.get(id);
++      const beforeAttributes = previous.attributes.get(id);
++      if (squadTexts.get(id) === beforeText) {
++        if (beforeProfile !== undefined) profiles.set(id, beforeProfile);
++        if (beforeAttributes) attributeTexts.set(id, beforeAttributes);
+         continue;
+       }
+-      profiles.set(
+-        id,
+-        JSON.stringify(
+-          players.map(({ attrs, developed, ...profile }) => {
+-            void attrs;
+-            void developed;
+-            return profile;
+-          }),
+-        ),
+-      );
+-      attributeTexts.set(
+-        id,
+-        textsOf(
+-          players.map((p): [string, unknown] => [
+-            p.id,
+-            [ATTRIBUTES.map((a) => p.attrs[a]), p.developed ?? null],
+-          ]),
+-        ),
+-      );
++      const before =
++        beforeProfile === undefined || !beforeAttributes
++          ? (JSON.parse(beforeText) as Player[])
++          : undefined;
++      const profile = profileText(players);
++      profiles.set(id, profile);
++      if (profile === (beforeProfile ?? profileText(before!))) {
++        previousColumns.set(id, beforeAttributes ?? attributeTextsOf(before!));
++        attributeTexts.set(id, attributeTextsOf(players));
++      }
+     }
+     let patch: string | undefined;
+     if (previous && peopleChanges) {
+       const squadChanges = changes(squads, squadTexts, previous.squads);
+       // No put, drop or reorder: the same squad texts in the same order, i.e. the same key part.
+       const squadsChanged = hasChanges(squadChanges);
+-      const columns = new Set(
+-        squadChanges.put
+-          .filter(([id]) => profiles.get(id) === previous.profiles.get(id))
+-          .map(([id]) => id),
+-      );
+-      squadChanges.put = squadChanges.put.filter(([id]) => !columns.has(id));
++      squadChanges.put = squadChanges.put.filter(([id]) => !previousColumns.has(id));
+       const { clubs: _clubs, people: _people, squads: _squads, ...state } = copy;
+       void _clubs;
+       void _people;
+@@ -186,12 +198,12 @@
+         hasPeople: copy.people !== undefined,
+         squads: squadChanges,
+         attributes: squads
+-          .filter(([id]) => columns.has(id))
++          .filter(([id]) => previousColumns.has(id))
+           .map(([id, players]) => [
+             id,
+             players
+               .filter(
+-                (p) => attributeTexts.get(id)!.get(p.id) !== previous.attributes.get(id)?.get(p.id),
++                (p) => attributeTexts.get(id)!.get(p.id) !== previousColumns.get(id)!.get(p.id),
+               )
+               .map((p) => [p.id, ATTRIBUTES.map((a) => p.attrs[a]), p.developed ?? null]),
+           ]),

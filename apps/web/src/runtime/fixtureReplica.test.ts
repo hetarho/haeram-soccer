@@ -229,6 +229,13 @@ describe('ordered fixture replicas', () => {
     step(() => (source.squads!.a![0]!.attrs.pace += 1), true);
     step(() => (source.squads = { b: source.squads!.b!, a: source.squads!.a! }), true);
     step(() => (source.people!.q!.name = 'Person only'), true);
+    step(() => {
+      source.people!.q!.employment = [
+        { role: 'player', club: 'b', from: { year: source.year, day: 300 } },
+      ];
+    }, true);
+    step(() => (source.people = { q: source.people!.q!, p: source.people!.p! }), true);
+    step(() => undefined, false);
     step(() => (source.calendar = { day: 9 }), false);
     step(() => (source.freeAgents = [{ id: 'free' }]), true);
     step(() => delete source.squads, true);

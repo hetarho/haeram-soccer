@@ -74,7 +74,6 @@
 | T1148 | Automatic mode delegates every business responsibility | WEB STAFF | - | todo |
 | T1149 | Ballon d'Or top-ten ranking with 더 보기 | PLAYER HIST WEB | - | todo |
 | T1150 | One player sheet for every player | WEB | - | todo |
-| T1155 | Reduce fixture helper first-post work | ARCH | - | todo |
 | T1156 | Skip provably feasible unobserved attribution pairing | ARCH | - | todo |
 | T1157 | Balance the fixture helper critical path | ARCH | T1155 T1156 | todo |
 | T1158 | Profile and trim the final match-day settlement | ARCH | T1157 | todo |
@@ -96,6 +95,7 @@
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 
 ## next
+- gusta-implement-task T1147 T1148 T1149
 - mp02 (261202, match-day performance): `gusta-implement-task T1155`, then T1156, T1157, T1158 and T1159. The host owns independent review and the shared release gate.
 - ob02 (261202, owner request via gusta-showcase): integration branch work/ob02 — T1147–T1150 (office gathers facility works and the injection, automatic mode delegates all, Ballon d'Or top ten, one player sheet) plus the club-link fix c49d3cf8f; then a 5-variant showcase of strategy/delegation builds on that base, the picked main merging into work/ob02 before it lands.
 - tr02 (261202, owner request): T1146 corrected the eleven machine-translated packs message by message against ko-KR (51–75% of each pack changed; independent sample review 2.6% residual, fixed). Branch cleanup the same night deleted every remote and local branch already reflected in main; kept main, gusta, gusta-integration and wip/natural-football (its untested pace work was deliberately left out of nf14). Follow-ups: the Korean particles 이/가/을/를/로/으로 are concatenated to names in packages/engine/src/match/commentary.ts:72 and apps/web/src/entities/match/lib/materialView.ts:66, so other locales cannot render those sentences correctly; that needs a code change, not a pack fix.

@@ -1,0 +1,2511 @@
+{
+  "base": "/tmp/haeram-t1155.a6RGYzsf/phase-base",
+  "candidate": "/tmp/haeram-t1155.a6RGYzsf/phase-snapshot",
+  "modes": [
+    "helpers",
+    "helpers"
+  ],
+  "procs": 3,
+  "days": 36,
+  "warm": 0,
+  "seed": "perf-261027",
+  "machine": {
+    "node": "v24.22.1",
+    "cpu": "Intel(R) Xeon(R) Silver 4214 CPU @ 2.20GHz",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "bundles": [
+    "609b4bb80d498e9647a20a55bc2426ed40df600529ed14a8914bdf6d28f63a28",
+    "1727f2ad0b39726f662e9084c23685b2e5c347d5028c62c13de1cc51bb5ecb2a"
+  ],
+  "sameHash": true,
+  "hashes": [
+    "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246"
+  ],
+  "total": {
+    "wall": {
+      "ratio": 1.0187,
+      "lo": 0.972,
+      "hi": 1.0701,
+      "call": "no difference"
+    },
+    "processCpu": {
+      "ratio": 0.9982,
+      "lo": 0.9852,
+      "hi": 1.0125,
+      "call": "no difference"
+    },
+    "mainCpu": {
+      "ratio": 0.9769,
+      "lo": 0.9556,
+      "hi": 1.0068,
+      "call": "no difference"
+    }
+  },
+  "own": {
+    "wall": {
+      "ratio": 0.9968,
+      "lo": 0.9858,
+      "hi": 1.0156,
+      "call": "no difference"
+    },
+    "processCpu": {
+      "ratio": 0.9999,
+      "lo": 0.9829,
+      "hi": 1.0327,
+      "call": "no difference"
+    },
+    "mainCpu": {
+      "ratio": 0.9679,
+      "lo": 0.9383,
+      "hi": 1.0104,
+      "call": "no difference"
+    }
+  },
+  "load1": [
+    6.1,
+    5.69,
+    5.58,
+    4.92
+  ],
+  "rssMax": 1902366720,
+  "runs": [
+    {
+      "pairs": [
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 683.9622049999998,
+            "process": 1190.2920000000004,
+            "main": 683.233
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 757.239955,
+            "process": 1222.8999999999996,
+            "main": 755.2089999999998
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.5871070000002874,
+            "process": 2.6909999999998035,
+            "main": 1.5489999999999782
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.3927449999996497,
+            "process": 1.5170000000007349,
+            "main": 1.3789999999999054
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 31.088089999999738,
+            "process": 54.175999999999476,
+            "main": 30.863000000000284
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 28.309552999999596,
+            "process": 46.96599999999944,
+            "main": 28.282000000000153
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.027059000000008,
+            "process": 10.288000000000466,
+            "main": 4.936000000000149
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.244443000000047,
+            "process": 9.964000000000851,
+            "main": 5.2280000000000655
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.8498650000001362,
+            "process": 0.943000000000211,
+            "main": 0.8440000000000509
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.826872000000094,
+            "process": 2.9770000000007713,
+            "main": 0.8209999999999127
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.06531199999972,
+            "process": 26.510999999999513,
+            "main": 20.981000000000222
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.80922099999998,
+            "process": 29.042999999999665,
+            "main": 21.798999999999978
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "snapshot",
+              "snapshot"
+            ],
+            "phases": {
+              "readCopy": 14.088529000000108,
+              "rowFingerprints": 46.70078000000012,
+              "rosterContext": 7.0129870000000665,
+              "squadProfiles": 52.33311999999978,
+              "snapshotStringify": 57.63834300000008,
+              "firstHelperPost": 180.51570600000014,
+              "helperTransport": 16.80953099999988
+            },
+            "wall": 1026.976521,
+            "process": 4455.298,
+            "main": 892.4410000000003
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "snapshot",
+              "snapshot"
+            ],
+            "phases": {
+              "readCopy": 10.501573999999891,
+              "rowFingerprints": 51.53757300000052,
+              "rosterContext": 6.971892999999909,
+              "squadProfiles": 64.33753699999943,
+              "snapshotStringify": 13.547249999999622,
+              "firstHelperPost": 149.4503250000007,
+              "helperTransport": 14.32431600000018
+            },
+            "wall": 1011.6713159999999,
+            "process": 4188.5689999999995,
+            "main": 772.6329999999998
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5325860000002649,
+            "process": 0.4930000000003929,
+            "main": 0.4920000000001892
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.48964599999999336,
+            "process": 0.4859999999989668,
+            "main": 0.4849999999996726
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.277517999999873,
+            "process": 30.017000000001644,
+            "main": 21.269000000000233
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.359858000000713,
+            "process": 28.207000000000335,
+            "main": 21.25300000000061
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.7283720000004905,
+            "process": 0.7229999999999563,
+            "main": 0.7240000000001601
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.9445330000007743,
+            "process": 1.1640000000006694,
+            "main": 0.9099999999998545
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4493689999999333,
+            "process": 0.5570000000006985,
+            "main": 0.4290000000000873
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4367529999999533,
+            "process": 0.4319999999988795,
+            "main": 0.43099999999958527
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.32272599999942,
+            "process": 25.534999999999854,
+            "main": 20.300000000000182
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 25.351995999999417,
+            "process": 43.04199999999946,
+            "main": 25.197000000000116
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3951489999999467,
+            "process": 0.3919999999998254,
+            "main": 0.3930000000000291
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3847139999998035,
+            "process": 0.5159999999996217,
+            "main": 0.3820000000005166
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 9.71736299999975,
+              "rowFingerprints": 47.32716399999936,
+              "rosterContext": 6.368806999999833,
+              "squadProfiles": 1.6825679999992644,
+              "patchAssembly": 3.2291189999996277,
+              "patchStringify": 2.8149050000001807,
+              "firstHelperPost": 72.11580400000003,
+              "helperTransport": 0.48666599999978644
+            },
+            "wall": 460.816554,
+            "process": 1980.5819999999985,
+            "main": 459.46099999999933
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 5.534993000000213,
+              "rowFingerprints": 46.586073999999826,
+              "rosterContext": 2.115606000000298,
+              "squadProfiles": 1.7510899999997491,
+              "patchAssembly": 2.0324909999999363,
+              "patchStringify": 3.0687580000003436,
+              "firstHelperPost": 62.10010700000021,
+              "helperTransport": 0.7987000000002809
+            },
+            "wall": 422.3421760000001,
+            "process": 1885.5009999999984,
+            "main": 412.683
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.094187000000602,
+            "process": 24.376000000000204,
+            "main": 19.081999999999425
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.319056999999702,
+            "process": 28.921000000002095,
+            "main": 19.188000000000102
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 519.01451,
+            "process": 771.706000000002,
+            "main": 510.0129999999999
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 536.0633049999997,
+            "process": 806,
+            "main": 533.027
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.41305300000021816,
+            "process": 0.40499999999883585,
+            "main": 0.40499999999974534
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4549830000005386,
+            "process": 0.4510000000009313,
+            "main": 0.45100000000002183
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.064919000000373,
+            "process": 23.73199999999997,
+            "main": 18.96900000000005
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.309871000000385,
+            "process": 26.96600000000035,
+            "main": 20.300000000000182
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.390585000000101,
+            "process": 0.386000000002241,
+            "main": 0.3859999999995125
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3626300000005358,
+            "process": 0.3600000000005821,
+            "main": 0.3600000000005821
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3232830000006288,
+            "process": 0.3209999999999127,
+            "main": 0.3209999999999127
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.32823999999982334,
+            "process": 0.32599999999729334,
+            "main": 0.32600000000002183
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.627355000000534,
+              "rowFingerprints": 44.04219699999976,
+              "rosterContext": 5.570387000000665,
+              "squadProfiles": 34.773471999999856,
+              "patchAssembly": 1.8932040000008783,
+              "patchStringify": 36.83260700000028,
+              "firstHelperPost": 132.48841699999957,
+              "helperTransport": 5.112155999999231
+            },
+            "wall": 553.3420060000008,
+            "process": 1437.8100000000013,
+            "main": 461.7549999999992
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 5.247100000000501,
+              "rowFingerprints": 46.11560599999939,
+              "rosterContext": 6.035062999999354,
+              "squadProfiles": 35.66997199999969,
+              "patchAssembly": 1.3313120000002527,
+              "patchStringify": 35.60602900000049,
+              "firstHelperPost": 130.86150699999962,
+              "helperTransport": 2.5081630000004225
+            },
+            "wall": 603.4338779999998,
+            "process": 1504.5750000000007,
+            "main": 444.6710000000003
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4154820000003383,
+            "process": 0.41200000000026193,
+            "main": 0.4110000000000582
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.368612000000212,
+            "process": 0.8540000000029977,
+            "main": 0.36599999999998545
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.28900900000007823,
+            "process": 0.2890000000006694,
+            "main": 0.2890000000006694
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3365059999996447,
+            "process": 0.33299999999871943,
+            "main": 0.33399999999983265
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 22.253971000000092,
+            "process": 30.93800000000192,
+            "main": 22.09600000000046
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 18.573069000000032,
+            "process": 20.847999999998137,
+            "main": 18.563000000000102
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.169081000000006,
+            "process": 8.257999999997992,
+            "main": 5.1599999999998545
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.363572000000204,
+            "process": 8.889000000002852,
+            "main": 5.350999999999658
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4614919999985432,
+            "process": 0.45500000000174623,
+            "main": 0.45600000000013097
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.38731100000040897,
+            "process": 0.5509999999994761,
+            "main": 0.3850000000002183
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 18.81877700000041,
+            "process": 22.228000000002794,
+            "main": 18.809000000000196
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.68946800000049,
+            "process": 23.706999999998516,
+            "main": 19.679000000000087
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.0911640000013,
+              "rowFingerprints": 52.37258400000064,
+              "rosterContext": 5.409819999998945,
+              "squadProfiles": 1.7096200000014505,
+              "patchAssembly": 2.424371000000974,
+              "patchStringify": 3.8499009999995906,
+              "firstHelperPost": 74.5663999999997,
+              "helperTransport": 0.44369900000128837
+            },
+            "wall": 372.5383350000011,
+            "process": 1110.0020000000004,
+            "main": 369.0020000000004
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.456213999999818,
+              "rowFingerprints": 55.29676800000016,
+              "rosterContext": 1.0447179999991931,
+              "squadProfiles": 1.7602160000005824,
+              "patchAssembly": 1.6325539999998,
+              "patchStringify": 4.404548999998951,
+              "firstHelperPost": 69.23383100000137,
+              "helperTransport": 0.4701249999980064
+            },
+            "wall": 370.1107570000004,
+            "process": 1107.9779999999992,
+            "main": 365.71599999999944
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.32598499999949127,
+            "process": 0.32400000000052387,
+            "main": 0.32400000000052387
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4647530000002007,
+            "process": 0.45899999999892316,
+            "main": 0.4580000000005384
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 27.782758999999714,
+            "process": 35.12299999999959,
+            "main": 27.770000000000437
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 29.052777000000788,
+            "process": 36.74500000000262,
+            "main": 29.034999999999854
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 357.411564,
+            "process": 545.706000000002,
+            "main": 357.3060000000005
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 351.14948000000004,
+            "process": 528.5139999999992,
+            "main": 350.6319999999996
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [],
+            "phases": {},
+            "wall": 284.25858400000106,
+            "process": 429.7469999999994,
+            "main": 282.0450000000001
+          },
+          "b": {
+            "label": "own",
+            "posted": [],
+            "phases": {},
+            "wall": 276.94368399999985,
+            "process": 415.94200000000274,
+            "main": 275.0699999999997
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5591570000015054,
+            "process": 0.5529999999998836,
+            "main": 0.5540000000000873
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5484029999988707,
+            "process": 0.5449999999982538,
+            "main": 0.5450000000000728
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5245660000000498,
+            "process": 0.8400000000001455,
+            "main": 0.5200000000004366
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5849220000000059,
+            "process": 2.7049999999981083,
+            "main": 0.5799999999999272
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.67133400000057,
+              "rowFingerprints": 56.13283600000068,
+              "rosterContext": 6.060197000000699,
+              "squadProfiles": 68.38270000000011,
+              "patchAssembly": 10.963189000000057,
+              "patchStringify": 27.378249999999753,
+              "firstHelperPost": 178.39724999999999,
+              "helperTransport": 6.6279279999998835
+            },
+            "wall": 553.9525080000003,
+            "process": 1574.7549999999974,
+            "main": 525.728000000001
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 5.411971999999878,
+              "rowFingerprints": 66.93928999999844,
+              "rosterContext": 6.064895999999862,
+              "squadProfiles": 62.88110500000039,
+              "patchAssembly": 10.555167999998957,
+              "patchStringify": 29.952620000000024,
+              "firstHelperPost": 183.05385399999977,
+              "helperTransport": 1.7608300000010786
+            },
+            "wall": 562.6487029999989,
+            "process": 1615.6550000000025,
+            "main": 480.66400000000067
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5141469999998662,
+            "process": 0.8240000000005239,
+            "main": 0.510999999998603
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.44449400000121386,
+            "process": 0.44099999999889405,
+            "main": 0.4400000000005093
+          }
+        }
+      ],
+      "hashes": [
+        "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246",
+        "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246"
+      ],
+      "startupMs": 2300.291287,
+      "rss": 1902366720
+    },
+    {
+      "pairs": [
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 700.1219839999999,
+            "process": 1105.7340000000004,
+            "main": 697.8699999999999
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 653.995887,
+            "process": 1065.3669999999993,
+            "main": 652.1789999999999
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.289828999999827,
+            "process": 1.41399999999976,
+            "main": 1.2770000000000437
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.5223559999999452,
+            "process": 3.212000000000444,
+            "main": 1.51299999999992
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 27.910589000000073,
+            "process": 42.13499999999931,
+            "main": 27.880999999999858
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 28.034448999999768,
+            "process": 43.037999999999556,
+            "main": 28.00500000000011
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.19079499999998,
+            "process": 9.271999999999935,
+            "main": 5.179999999999836
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 4.830307000000175,
+            "process": 9.195999999999913,
+            "main": 4.821999999999662
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.9965930000003027,
+            "process": 4.208999999999833,
+            "main": 0.9880000000002838
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.9166500000001179,
+            "process": 1.0300000000006548,
+            "main": 0.9099999999998545
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 22.695016000000123,
+            "process": 29.764000000000124,
+            "main": 22.684000000000196
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.94453199999998,
+            "process": 27.630999999999403,
+            "main": 21.848999999999705
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "snapshot",
+              "snapshot"
+            ],
+            "phases": {
+              "readCopy": 13.875920999999835,
+              "rowFingerprints": 50.64069000000018,
+              "rosterContext": 6.739113999999972,
+              "squadProfiles": 60.42777500000011,
+              "snapshotStringify": 57.83652599999914,
+              "firstHelperPost": 191.878917,
+              "helperTransport": 7.620423000000301
+            },
+            "wall": 976.0609590000004,
+            "process": 4019.723,
+            "main": 774.598
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "snapshot",
+              "snapshot"
+            ],
+            "phases": {
+              "readCopy": 13.927384000000075,
+              "rowFingerprints": 46.20906300000024,
+              "rosterContext": 5.769647000000077,
+              "squadProfiles": 50.89222000000018,
+              "snapshotStringify": 14.373411000000033,
+              "firstHelperPost": 133.84592199999997,
+              "helperTransport": 18.899611999999706
+            },
+            "wall": 958.9463809999997,
+            "process": 4292.144,
+            "main": 829.3050000000003
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.42512099999930797,
+            "process": 2.084999999999127,
+            "main": 0.3919999999998254
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5874499999999898,
+            "process": 0.713000000001557,
+            "main": 0.5830000000005384
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.38774100000046,
+            "process": 27.269000000000233,
+            "main": 20.3779999999997
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.66174299999966,
+            "process": 28.147000000000844,
+            "main": 20.6220000000003
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.7985630000002857,
+            "process": 1.2920000000012806,
+            "main": 0.7910000000001673
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.8009540000002744,
+            "process": 0.7960000000002765,
+            "main": 0.7950000000000728
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3863760000003822,
+            "process": 0.3830000000016298,
+            "main": 0.3829999999998108
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4013119999999617,
+            "process": 1.1520000000000437,
+            "main": 0.3829999999998108
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.040891999999985,
+            "process": 24.028999999998632,
+            "main": 20.02100000000064
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 24.8040460000002,
+            "process": 40.79699999999866,
+            "main": 24.73700000000008
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4231979999995019,
+            "process": 0.5520000000014988,
+            "main": 0.42000000000007276
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.39860500000031607,
+            "process": 0.3960000000006403,
+            "main": 0.3959999999997308
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 10.816146000000117,
+              "rowFingerprints": 68.50897299999997,
+              "rosterContext": 7.192763000000014,
+              "squadProfiles": 1.80151399999977,
+              "patchAssembly": 3.557264000000032,
+              "patchStringify": 3.233604000000014,
+              "firstHelperPost": 96.21284000000014,
+              "helperTransport": 0.38491899999917223
+            },
+            "wall": 478.83571799999936,
+            "process": 2025.671000000002,
+            "main": 445.09499999999935
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.950372000000243,
+              "rowFingerprints": 42.649859999999535,
+              "rosterContext": 1.564118999999664,
+              "squadProfiles": 1.6138840000003256,
+              "patchAssembly": 1.8552959999997256,
+              "patchStringify": 2.7754830000003494,
+              "firstHelperPost": 56.34759800000029,
+              "helperTransport": 0.3720970000003945
+            },
+            "wall": 429.887154,
+            "process": 1930.161,
+            "main": 429.15999999999985
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.807827999999972,
+            "process": 34.455000000001746,
+            "main": 20.791000000000167
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.40701700000045,
+            "process": 25.537000000000262,
+            "main": 20.389000000000124
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 607.5037860000002,
+            "process": 884.2849999999999,
+            "main": 604.1400000000003
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 576.6485410000005,
+            "process": 826.4840000000004,
+            "main": 575.192
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5446280000005572,
+            "process": 0.5390000000006694,
+            "main": 0.5390000000006694
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.42998700000043755,
+            "process": 0.6460000000006403,
+            "main": 0.42700000000058935
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 23.253254000000197,
+            "process": 31.42699999999968,
+            "main": 23.09900000000016
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 22.31799299999966,
+            "process": 26.71099999999933,
+            "main": 22.215000000000146
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4916720000001078,
+            "process": 0.489000000001397,
+            "main": 0.488999999999578
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4329490000000078,
+            "process": 0.43100000000049477,
+            "main": 0.43000000000029104
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3395620000001145,
+            "process": 0.33699999999953434,
+            "main": 0.33699999999953434
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3476970000001529,
+            "process": 0.3460000000013679,
+            "main": 0.3460000000004584
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 9.278313999999227,
+              "rowFingerprints": 54.77262200000041,
+              "rosterContext": 6.393277999999555,
+              "squadProfiles": 46.11659099999997,
+              "patchAssembly": 2.490529000000606,
+              "patchStringify": 38.38385500000004,
+              "firstHelperPost": 158.4876120000008,
+              "helperTransport": 2.7549359999993612
+            },
+            "wall": 609.6371190000009,
+            "process": 1556.3650000000016,
+            "main": 469.9840000000004
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 6.396287999999913,
+              "rowFingerprints": 53.45402800000011,
+              "rosterContext": 9.289553000000524,
+              "squadProfiles": 62.50699600000007,
+              "patchAssembly": 2.7135379999999714,
+              "patchStringify": 56.28151700000035,
+              "firstHelperPost": 191.69085600000017,
+              "helperTransport": 8.421628000000055
+            },
+            "wall": 647.4685849999996,
+            "process": 1565.566999999999,
+            "main": 540.9310000000005
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.38619399999879533,
+            "process": 0.7759999999980209,
+            "main": 0.38400000000001455
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.37725999999929627,
+            "process": 0.375,
+            "main": 0.375
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3208200000008219,
+            "process": 0.3179999999993015,
+            "main": 0.318000000000211
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.2654180000008637,
+            "process": 0.2640000000028522,
+            "main": 0.2640000000001237
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.36416199999985,
+            "process": 31.06800000000294,
+            "main": 21.105000000000473
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 17.829546000000846,
+            "process": 20.13300000000163,
+            "main": 17.818999999999505
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.544128999999884,
+            "process": 8.800999999999476,
+            "main": 5.5330000000003565
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.430777999999918,
+            "process": 8.743999999998778,
+            "main": 5.417000000000371
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4094660000009753,
+            "process": 0.6490000000012515,
+            "main": 0.40599999999994907
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4440649999996822,
+            "process": 0.44100000000253203,
+            "main": 0.44099999999980355
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 18.858494000000064,
+            "process": 22.8650000000016,
+            "main": 18.84600000000046
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 18.420379999999568,
+            "process": 21.824000000000524,
+            "main": 18.39300000000003
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 7.613858999999138,
+              "rowFingerprints": 45.53950600000098,
+              "rosterContext": 5.555311000000074,
+              "squadProfiles": 1.6582029999990482,
+              "patchAssembly": 2.2635100000006787,
+              "patchStringify": 3.7333249999992404,
+              "firstHelperPost": 67.00377300000036,
+              "helperTransport": 0.4686489999985497
+            },
+            "wall": 380.83328000000074,
+            "process": 1127.0210000000006,
+            "main": 352.2970000000005
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.602348999998867,
+              "rowFingerprints": 52.306845999999496,
+              "rosterContext": 0.8558450000000448,
+              "squadProfiles": 1.7281820000007428,
+              "patchAssembly": 1.610649000000194,
+              "patchStringify": 3.762420999999449,
+              "firstHelperPost": 65.53008000000045,
+              "helperTransport": 0.4689929999985907
+            },
+            "wall": 358.70746899999904,
+            "process": 1091.3769999999968,
+            "main": 349.90699999999924
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4365240000006452,
+            "process": 0.4309999999968568,
+            "main": 0.4319999999988795
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.33333700000002864,
+            "process": 0.3319999999985157,
+            "main": 0.3320000000003347
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 28.747403999999733,
+            "process": 35.84899999999834,
+            "main": 28.645000000000437
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 26.743271000001187,
+            "process": 32.78399999999965,
+            "main": 26.730999999999767
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 344.6686659999996,
+            "process": 501.3349999999991,
+            "main": 344.380000000001
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 338.09022000000004,
+            "process": 509.1189999999988,
+            "main": 336.90499999999884
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [],
+            "phases": {},
+            "wall": 275.18924999999945,
+            "process": 399.1650000000009,
+            "main": 274.1769999999997
+          },
+          "b": {
+            "label": "own",
+            "posted": [],
+            "phases": {},
+            "wall": 274.64476899999863,
+            "process": 432.23799999999756,
+            "main": 274.20600000000013
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.6581480000004376,
+            "process": 0.6500000000014552,
+            "main": 0.6500000000014552
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4668369999999413,
+            "process": 0.46299999999973807,
+            "main": 0.46299999999973807
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4793359999985114,
+            "process": 2.224999999998545,
+            "main": 0.47599999999874854
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5129519999991317,
+            "process": 1.1479999999974098,
+            "main": 0.5090000000000146
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.449141999999483,
+              "rowFingerprints": 52.81718000000001,
+              "rosterContext": 5.79887299999973,
+              "squadProfiles": 58.8335130000014,
+              "patchAssembly": 10.536599000000933,
+              "patchStringify": 26.93263400000069,
+              "firstHelperPost": 164.26880399999936,
+              "helperTransport": 1.7089820000001055
+            },
+            "wall": 542.5413239999998,
+            "process": 1540.3619999999974,
+            "main": 451.22500000000036
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.030345999999554,
+              "rowFingerprints": 52.12897200000043,
+              "rosterContext": 6.115936000000147,
+              "squadProfiles": 56.322470999999496,
+              "patchAssembly": 9.454573000000892,
+              "patchStringify": 26.488976000000548,
+              "firstHelperPost": 155.30954200000087,
+              "helperTransport": 2.27408099999775
+            },
+            "wall": 536.6150560000005,
+            "process": 1632.9349999999977,
+            "main": 460.64400000000023
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.41879899999912595,
+            "process": 0.41599999999743886,
+            "main": 0.4149999999990541
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5066370000004099,
+            "process": 0.7710000000006403,
+            "main": 0.5030000000006112
+          }
+        }
+      ],
+      "hashes": [
+        "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246",
+        "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246"
+      ],
+      "startupMs": 2248.656678,
+      "rss": 1870450688
+    },
+    {
+      "pairs": [
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 712.3000899999997,
+            "process": 1175.54,
+            "main": 710.9259999999999
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 676.1940680000002,
+            "process": 1081.6359999999995,
+            "main": 674.194
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.487188999999944,
+            "process": 2.993999999999687,
+            "main": 1.4719999999997526
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.0223379999997633,
+            "process": 1.006999999999607,
+            "main": 1.0070000000000618
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 26.22944600000028,
+            "process": 38.03200000000015,
+            "main": 26.210999999999785
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 26.60563400000001,
+            "process": 40.978000000000065,
+            "main": 26.59999999999991
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 4.52599199999986,
+            "process": 8.907000000000153,
+            "main": 4.492000000000189
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 4.847115000000031,
+            "process": 12.90099999999984,
+            "main": 4.82300000000032
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.7952740000000631,
+            "process": 0.9089999999996508,
+            "main": 0.7899999999999636
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.7970580000001064,
+            "process": 3.02599999999984,
+            "main": 0.7920000000003711
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.401414999999815,
+            "process": 25.787999999999556,
+            "main": 20.393999999999778
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 20.5588359999997,
+            "process": 27.266999999999825,
+            "main": 20.55199999999968
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "snapshot",
+              "snapshot"
+            ],
+            "phases": {
+              "readCopy": 17.36101000000008,
+              "rowFingerprints": 46.382392999999865,
+              "rosterContext": 5.931120999999621,
+              "squadProfiles": 48.61541100000022,
+              "snapshotStringify": 55.16365399999995,
+              "firstHelperPost": 175.957496,
+              "helperTransport": 17.01327500000025
+            },
+            "wall": 1039.6089320000006,
+            "process": 4555.755999999999,
+            "main": 963.1409999999996
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "snapshot",
+              "snapshot"
+            ],
+            "phases": {
+              "readCopy": 12.628232000000025,
+              "rowFingerprints": 64.10091400000056,
+              "rosterContext": 8.50768699999935,
+              "squadProfiles": 70.5342499999997,
+              "snapshotStringify": 20.233916000000136,
+              "firstHelperPost": 179.13930699999946,
+              "helperTransport": 23.178538000001026
+            },
+            "wall": 1116.7781049999994,
+            "process": 4409.503000000001,
+            "main": 820.7619999999997
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 1.0730649999995876,
+            "process": 3.0390000000006694,
+            "main": 1.0779999999995198
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.6632290000006833,
+            "process": 0.657999999999447,
+            "main": 0.657999999999447
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 34.65349100000003,
+            "process": 41.30199999999968,
+            "main": 34.621000000000095
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 25.36022099999991,
+            "process": 33.271999999999025,
+            "main": 25.34900000000016
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.922907999999552,
+            "process": 1.606999999999971,
+            "main": 0.9160000000001673
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.9253029999999853,
+            "process": 1.485000000000582,
+            "main": 0.9180000000005748
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4848009999996066,
+            "process": 0.8040000000000873,
+            "main": 0.4669999999996435
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4143839999996999,
+            "process": 0.4099999999998545,
+            "main": 0.4099999999998545
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.984105999999883,
+            "process": 27.092999999998938,
+            "main": 21.97099999999955
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 21.31885500000044,
+            "process": 25.777000000000044,
+            "main": 21.304000000000087
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.41581200000018725,
+            "process": 0.41300000000046566,
+            "main": 0.4139999999997599
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.45492100000046776,
+            "process": 0.5769999999993161,
+            "main": 0.45100000000002183
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 9.087336000000505,
+              "rowFingerprints": 44.13767199999984,
+              "rosterContext": 5.451353000000381,
+              "squadProfiles": 1.6224569999994856,
+              "patchAssembly": 3.1154379999998127,
+              "patchStringify": 2.7217659999996613,
+              "firstHelperPost": 67.04559800000061,
+              "helperTransport": 0.36595199999919714
+            },
+            "wall": 433.25561800000014,
+            "process": 1913.8400000000001,
+            "main": 432.7610000000004
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 10.417970999999852,
+              "rowFingerprints": 52.9265749999995,
+              "rosterContext": 2.1117539999995643,
+              "squadProfiles": 1.8183200000003126,
+              "patchAssembly": 2.0888919999997597,
+              "patchStringify": 3.03163399999994,
+              "firstHelperPost": 73.47147700000005,
+              "helperTransport": 0.4402730000001611
+            },
+            "wall": 461.3004039999996,
+            "process": 1937.1139999999978,
+            "main": 421.3879999999999
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.709571000000324,
+            "process": 25.523999999997613,
+            "main": 19.698999999999614
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.115498000000116,
+            "process": 27.3179999999993,
+            "main": 19.087999999999738
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 492.18789899999956,
+            "process": 734.0320000000029,
+            "main": 489.1729999999998
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 524.2026130000004,
+            "process": 779.6450000000004,
+            "main": 521.2550000000001
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3958970000003319,
+            "process": 0.3930000000000291,
+            "main": 0.3930000000000291
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.46965999999974883,
+            "process": 0.8109999999978754,
+            "main": 0.464999999999236
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 18.839626999999382,
+            "process": 23.29899999999907,
+            "main": 18.83100000000013
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 24.241092000000208,
+            "process": 41.98500000000058,
+            "main": 23.765000000000327
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.34131600000000617,
+            "process": 0.3389999999999418,
+            "main": 0.3389999999999418
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.35007799999948475,
+            "process": 0.34799999999813735,
+            "main": 0.34799999999995634
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.2853799999993498,
+            "process": 0.28399999999965075,
+            "main": 0.28399999999965075
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3200010000000475,
+            "process": 0.3070000000006985,
+            "main": 0.3070000000006985
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.479395999999724,
+              "rowFingerprints": 44.48539900000014,
+              "rosterContext": 5.254687999999987,
+              "squadProfiles": 33.43670300000031,
+              "patchAssembly": 1.7989589999997406,
+              "patchStringify": 37.35824000000048,
+              "firstHelperPost": 131.57303899999988,
+              "helperTransport": 5.062318000000232
+            },
+            "wall": 565.2768680000008,
+            "process": 1481.0679999999993,
+            "main": 467.78300000000036
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.754381999999168,
+              "rowFingerprints": 45.22132699999929,
+              "rosterContext": 5.546657999999297,
+              "squadProfiles": 34.9683729999997,
+              "patchAssembly": 1.4137530000007246,
+              "patchStringify": 35.66859099999965,
+              "firstHelperPost": 128.53761900000063,
+              "helperTransport": 2.423336999998355
+            },
+            "wall": 1040.2293680000002,
+            "process": 2313.399999999998,
+            "main": 607.9730000000009
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5150240000002668,
+            "process": 0.511000000002241,
+            "main": 0.510999999998603
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5360270000001037,
+            "process": 1.092000000000553,
+            "main": 0.5300000000006548
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.31231099999968137,
+            "process": 0.3110000000015134,
+            "main": 0.31199999999989814
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.337865999999849,
+            "process": 0.3359999999993306,
+            "main": 0.3349999999991269
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 23.23747899999944,
+            "process": 32.22999999999956,
+            "main": 22.78399999999965
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.880159999998796,
+            "process": 22.667999999997846,
+            "main": 19.80500000000029
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.304046000001108,
+            "process": 8.38799999999901,
+            "main": 5.293999999999869
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 5.7902889999986655,
+            "process": 9.404999999998836,
+            "main": 5.778000000000247
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4746319999994739,
+            "process": 0.47000000000116415,
+            "main": 0.46999999999934516
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.38918499999999767,
+            "process": 0.5519999999996799,
+            "main": 0.385999999998603
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.880699000001187,
+            "process": 23.843000000000757,
+            "main": 19.868999999998778
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 19.470562000000427,
+            "process": 23.54399999999805,
+            "main": 19.45600000000013
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.46088299999974,
+              "rowFingerprints": 51.90793300000041,
+              "rosterContext": 5.591550000001007,
+              "squadProfiles": 2.810477000000901,
+              "patchAssembly": 4.148542999999336,
+              "patchStringify": 7.277636000000712,
+              "firstHelperPost": 80.87450600000011,
+              "helperTransport": 0.4720159999997122
+            },
+            "wall": 548.4857350000002,
+            "process": 1752.6899999999987,
+            "main": 521.7489999999998
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.252088999999614,
+              "rowFingerprints": 48.37414399999943,
+              "rosterContext": 1.028266999999687,
+              "squadProfiles": 2.250345999998899,
+              "patchAssembly": 1.7122509999990143,
+              "patchStringify": 3.958292999999685,
+              "firstHelperPost": 62.17910699999993,
+              "helperTransport": 0.3014100000000326
+            },
+            "wall": 363.1574669999991,
+            "process": 1090.7710000000006,
+            "main": 345.47999999999956
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.3441820000007283,
+            "process": 0.3430000000007567,
+            "main": 0.342000000000553
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5071410000000469,
+            "process": 0.4930000000022119,
+            "main": 0.4920000000001892
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 28.948985999999422,
+            "process": 35.95800000000236,
+            "main": 28.85699999999997
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 29.009469000000536,
+            "process": 37.58899999999994,
+            "main": 28.92500000000109
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 334.9407719999999,
+            "process": 505.4470000000001,
+            "main": 332.89500000000044
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 349.28421399999934,
+            "process": 515.3250000000007,
+            "main": 348.98399999999856
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [],
+            "phases": {},
+            "wall": 280.11123600000064,
+            "process": 458.0809999999983,
+            "main": 279.5519999999997
+          },
+          "b": {
+            "label": "own",
+            "posted": [],
+            "phases": {},
+            "wall": 265.88868999999977,
+            "process": 391.54799999999886,
+            "main": 264.8349999999991
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.47835699999995995,
+            "process": 0.47599999999874854,
+            "main": 0.4750000000003638
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5906020000002172,
+            "process": 0.8700000000026193,
+            "main": 0.5869999999995343
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4974239999992278,
+            "process": 0.7250000000021828,
+            "main": 0.49499999999898137
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.5194179999998596,
+            "process": 2.305000000000291,
+            "main": 0.5159999999996217
+          }
+        },
+        {
+          "label": "own",
+          "a": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 8.816514000000097,
+              "rowFingerprints": 53.34270800000013,
+              "rosterContext": 5.755074000000604,
+              "squadProfiles": 63.15899499999978,
+              "patchAssembly": 10.742566999999326,
+              "patchStringify": 27.51853100000153,
+              "firstHelperPost": 170.14101499999924,
+              "helperTransport": 1.6816330000001471
+            },
+            "wall": 567.6882559999995,
+            "process": 1597.492000000002,
+            "main": 481.6080000000002
+          },
+          "b": {
+            "label": "own",
+            "posted": [
+              "delta",
+              "delta"
+            ],
+            "phases": {
+              "readCopy": 4.098410999999032,
+              "rowFingerprints": 52.551321000000826,
+              "rosterContext": 6.038539999999557,
+              "squadProfiles": 58.95245299999988,
+              "patchAssembly": 9.952916999998706,
+              "patchStringify": 28.273333999999522,
+              "firstHelperPost": 160.6220229999999,
+              "helperTransport": 1.6781240000000253
+            },
+            "wall": 549.8906820000011,
+            "process": 1601.0769999999975,
+            "main": 465.0819999999985
+          }
+        },
+        {
+          "label": "other",
+          "a": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.6171990000002552,
+            "process": 0.9329999999972642,
+            "main": 0.6119999999991705
+          },
+          "b": {
+            "label": "other",
+            "posted": [],
+            "phases": {},
+            "wall": 0.4247379999997065,
+            "process": 0.4219999999986612,
+            "main": 0.4220000000004802
+          }
+        }
+      ],
+      "hashes": [
+        "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246",
+        "a44e05e66531e6d7c510af33f243a771a981051d128f1cb972dd2fd1dc8ad246"
+      ],
+      "startupMs": 2223.954982,
+      "rss": 1853759488
+    }
+  ]
+}

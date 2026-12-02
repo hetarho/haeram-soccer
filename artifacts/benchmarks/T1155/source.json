@@ -1,0 +1,119 @@
+{
+  "reference": "50521041caa4ec90fe1c1adc1f18a2a2f07ec4d1",
+  "sharedLockfileSHA256": "a87391a20ae0188dfd50786c13f3b1c4b097cc628eb04718aad1d2c0f38570c8",
+  "node": "v24.22.1",
+  "pnpm": "10.34.6",
+  "hostInputs": {
+    "seed": "records-room-journey",
+    "decade": 1930,
+    "steps": 10,
+    "helpers": 2,
+    "backend": "node:sqlite in memory"
+  },
+  "engineInputs": {
+    "seed": "perf-261027",
+    "year": 1950,
+    "warmupDays": 0,
+    "helpers": 2
+  },
+  "sourcePatches": {
+    "lazy-squad-profiles.diff": "f4126be5ea06c251be69772cde9015971a4111d726a8548bdacbdca4d2361e8e",
+    "projection-reuse.diff": "3936fe81f22268d39a47917da3e84ed3e7293098b7a27fe33845e944a12569ad",
+    "snapshot-reuse.diff": "9235b7a348cb45c64b9eb5f79444f9be749fe42dca655a0821fff7675ad60d64",
+    "waits-final.diff": "100f94a0f90f25a2a669a64be0bf54f5da929696d40f4f4ce61b2151f20daf83",
+    "waits.diff": "1686d345e1c13687a5e5dcda31c2c4c9d7ce69bdf2e32e614948fb695dce446f"
+  },
+  "hostProjectionAttempt": {
+    "requestedPairs": 8,
+    "validPairs": 3,
+    "failedRun": "baseline of pair 4 fell back to serial at the first match day",
+    "oneMinuteLoadDuringFailureApprox": 45,
+    "unpairedCandidate4SHA256": "e32ea0f5cafe8e0eaab8974aea3759a95cabfc180f8b93a3e369c62cbcc4b8dc",
+    "excludedLogSHA256": "11261a5ec9011f7b6121ec76cf24a9c3aa8fab6e2f0a7f6df8bb1310f98001ee"
+  },
+  "buildTools": {
+    "tsx": "4.23.15",
+    "esbuild": "0.28.2",
+    "nodeSqlite": "3.53.4"
+  },
+  "hostRuns": {
+    "host-projection": {
+      "plannedRounds": 8,
+      "completeRounds": 3,
+      "driver": "waits.diff",
+      "patches": [
+        "projection-reuse.diff"
+      ]
+    },
+    "host-projection-repeat": {
+      "plannedRounds": 4,
+      "completeRounds": 4,
+      "driver": "waits-final.diff plus final topology check",
+      "patches": [
+        "projection-reuse.diff"
+      ]
+    },
+    "host-snapshot": {
+      "plannedRounds": 6,
+      "completeRounds": 6,
+      "driver": "waits-final.diff",
+      "patches": [
+        "projection-reuse.diff",
+        "snapshot-reuse.diff"
+      ]
+    },
+    "host-snapshot-repeat": {
+      "plannedRounds": 8,
+      "completeRounds": 8,
+      "driver": "waits-final.diff",
+      "patches": [
+        "projection-reuse.diff",
+        "snapshot-reuse.diff"
+      ]
+    },
+    "host-lazy": {
+      "plannedRounds": 6,
+      "completeRounds": 6,
+      "driver": "waits-final.diff",
+      "patches": [
+        "projection-reuse.diff",
+        "snapshot-reuse.diff",
+        "lazy-squad-profiles.diff"
+      ]
+    }
+  },
+  "engineRuns": {
+    "projection": {
+      "processes": 6,
+      "days": 29,
+      "bundleHashes": [
+        "609b4bb80d498e9647a20a55bc2426ed40df600529ed14a8914bdf6d28f63a28",
+        "ede22532dcab8820f2537f3dc9eb5e85e0eb4f3d3b6347f974fc8f1dc05fc65b"
+      ],
+      "rawReceiptSHA256": "dfe67fd334f401dc1109a9d2a97a6c97196962ae28a154936f643b8d4e492444"
+    },
+    "snapshot": {
+      "processes": 3,
+      "days": 36,
+      "bundleHashes": [
+        "609b4bb80d498e9647a20a55bc2426ed40df600529ed14a8914bdf6d28f63a28",
+        "1727f2ad0b39726f662e9084c23685b2e5c347d5028c62c13de1cc51bb5ecb2a"
+      ],
+      "rawReceiptSHA256": "d317bd21ccb91d0601e6be299d5940021808b3ea4888908a532987bc877a602c"
+    },
+    "lazy": {
+      "processes": 3,
+      "days": 36,
+      "bundleHashes": [
+        "609b4bb80d498e9647a20a55bc2426ed40df600529ed14a8914bdf6d28f63a28",
+        "2e55791ff1bbc893c657bd6d47ca882eeed3cafc2902fd046906887300ffaae8"
+      ],
+      "rawReceiptSHA256": "884c13067140cfcc35c9b4190619f883470a014cebf42e9c107aad019e3680c3"
+    }
+  },
+  "retainedApplicationPatch": "projection-reuse.diff",
+  "retainedDriverSHA256": {
+    "scripts/perf/waits.ts": "a959cd34097954d57c8ba145aeb53591de92f37bf84fe91047a7980bd90f4bbd",
+    "scripts/perf/waits-pair.ts": "4ff959f1751d3d9d04a8fddec76b7c1d5f823793e9604ea18abeef989a92d943"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "base": "/tmp/haeram-t1155.a6RGYzsf/base",
+  "candidate": "/tmp/haeram-t1155.a6RGYzsf/lazy-squad-profiles",
+  "seed": "records-room-journey",
+  "decade": 1930,
+  "steps": 10,
+  "rounds": 6,
+  "helpers": 2,
+  "parity": true,
+  "serialParity": true,
+  "hashes": [
+    "base:8323c8c4af244806:8323c8c4af244806",
+    "candidate:8323c8c4af244806:8323c8c4af244806"
+  ],
+  "loads": [
+    18.99,
+    22.84,
+    22.7,
+    20.04,
+    17.29,
+    18.31,
+    19.75,
+    21.44,
+    22.17,
+    20.78,
+    16.54,
+    14.25
+  ],
+  "calls": {
+    "next-event": {
+      "ratio": 1.1263,
+      "lo": 0.9072,
+      "hi": 1.3874,
+      "call": "no difference",
+      "samples": 30,
+      "baseMedianMs": 1249.2987245000004,
+      "candidateMedianMs": 1314.6193005000005
+    },
+    "advance-days": {
+      "ratio": 0.9953,
+      "lo": 0.7086,
+      "hi": 1.2462,
+      "call": "no difference",
+      "samples": 30,
+      "baseMedianMs": 1828.9774685000011,
+      "candidateMedianMs": 1765.7024965
+    },
+    "save": {
+      "ratio": 1.1378,
+      "lo": 0.9382,
+      "hi": 1.3525,
+      "call": "no difference",
+      "samples": 60,
+      "baseMedianMs": 111.24397450000106,
+      "candidateMedianMs": 130.42649749999873
+    },
+    "stopped-reads": {
+      "ratio": 1.1709,
+      "lo": 0.9957,
+      "hi": 1.3701,
+      "call": "no difference",
+      "samples": 60,
+      "baseMedianMs": 24.16512799999873,
+      "candidateMedianMs": 29.954874000000018
+    },
+    "decision": {
+      "ratio": 1.0713,
+      "lo": 0.9244,
+      "hi": 1.2653,
+      "call": "no difference",
+      "samples": 12,
+      "baseMedianMs": 85.25642749999952,
+      "candidateMedianMs": 100.16956950000167
+    },
+    "decision-save": {
+      "ratio": 1.1289,
+      "lo": 0.8844,
+      "hi": 1.3683,
+      "call": "no difference",
+      "samples": 12,
+      "baseMedianMs": 113.5901759999997,
+      "candidateMedianMs": 126.51835849999861
+    },
+    "open-game": {
+      "ratio": 1.0525,
+      "lo": 0.9695,
+      "hi": 1.1521,
+      "call": "no difference",
+      "samples": 6,
+      "baseMedianMs": 1209.1544605000026,
+      "candidateMedianMs": 1217.447351499999
+    },
+    "export-game": {
+      "ratio": 0.8812,
+      "lo": 0.7557,
+      "hi": 1.0648,
+      "call": "no difference",
+      "samples": 6,
+      "baseMedianMs": 733.574120000003,
+      "candidateMedianMs": 617.3549740000017
+    },
+    "import-game": {
+      "ratio": 0.8937,
+      "lo": 0.6747,
+      "hi": 1.1749,
+      "call": "no difference",
+      "samples": 6,
+      "baseMedianMs": 1734.6164829999998,
+      "candidateMedianMs": 1335.5164539999987
+    },
+    "helper-cold": {
+      "ratio": 0.9294,
+      "lo": 0.6503,
+      "hi": 1.188,
+      "call": "no difference",
+      "samples": 6,
+      "baseMedianMs": 3560.437686,
+      "candidateMedianMs": 2746.3291659999995
+    },
+    "helper-warm": {
+      "ratio": 1.0082,
+      "lo": 0.7281,
+      "hi": 1.2538,
+      "call": "no difference",
+      "samples": 24,
+      "baseMedianMs": 1768.8067565000001,
+      "candidateMedianMs": 1440.0074289999993
+    }
+  }
+}

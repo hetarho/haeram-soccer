@@ -2,7 +2,8 @@ import type { Club, Player } from '../../../../packages/contracts/src/types';
 import { ATTRIBUTES } from '../../../../packages/contracts/src/player';
 import {
   FIXTURE_READ_KEYS,
-  fixtureRosterContext,
+  fixtureRosterHeader,
+  fixtureRosterPerson,
   type FixtureReadCopy,
   type FixtureReadPerson,
 } from '../../../../packages/engine/src/fixture-copy';
@@ -33,6 +34,8 @@ interface Changes<T> {
   drop: string[];
   order?: string[];
 }
+const hasChanges = <T>({ put, drop, order }: Changes<T>) =>
+  put.length > 0 || drop.length > 0 || order !== undefined;
 type Dynamic = Omit<FixtureReadCopy, 'clubs' | 'people' | 'squads'>;
 interface Patch {
   state: Dynamic;
@@ -68,8 +71,9 @@ export class FixtureReplicaWriter {
   private previous?: {
     revision: number;
     identity: string;
-    /** `fixtureRosterKey` is this context plus `squads` below, compared text by text. */
-    rosterContext: string;
+    /** The three parts of `fixtureRosterKey`, compared independently. */
+    rosterHeader: string;
+    rosterPeople: string;
     clubs: Map<string, string>;
     people: Map<string, string>;
     squads: Map<string, string>;
@@ -87,9 +91,16 @@ export class FixtureReplicaWriter {
       peopleTexts = textsOf(people),
       squadTexts = textsOf(squads);
     if (clubTexts.size !== clubs.length) throw new Error('Duplicate fixture-copy club');
-    const key = identity(copy),
-      rosterContext = fixtureRosterContext(copy);
+    const key = identity(copy);
     const previous = this.previous?.identity === key ? this.previous : undefined;
+    const peopleChanges = previous && changes(people, peopleTexts, previous.people);
+    const rosterHeader = JSON.stringify(fixtureRosterHeader(copy));
+    // Equal ordered rows carry identical roster inputs. For edited rows, use the exact projection
+    // because a changed wire row can carry data the roster does not read.
+    const rosterPeople =
+      previous && peopleChanges && !hasChanges(peopleChanges)
+        ? previous.rosterPeople
+        : JSON.stringify(people.map(([, person]) => fixtureRosterPerson(person)));
     const profiles = new Map<string, string>();
     const attributeTexts = new Map<string, Map<string, string>>();
     for (const [id, players] of squads) {
@@ -119,13 +130,10 @@ export class FixtureReplicaWriter {
       );
     }
     let patch: string | undefined;
-    if (previous) {
+    if (previous && peopleChanges) {
       const squadChanges = changes(squads, squadTexts, previous.squads);
       // No put, drop or reorder: the same squad texts in the same order, i.e. the same key part.
-      const squadsChanged =
-        squadChanges.put.length > 0 ||
-        squadChanges.drop.length > 0 ||
-        squadChanges.order !== undefined;
+      const squadsChanged = hasChanges(squadChanges);
       const columns = new Set(
         squadChanges.put
           .filter(([id]) => profiles.get(id) === previous.profiles.get(id))
@@ -139,7 +147,7 @@ export class FixtureReplicaWriter {
       patch = JSON.stringify({
         state,
         clubs: changes(clubs, clubTexts, previous.clubs),
-        people: changes(people, peopleTexts, previous.people),
+        people: peopleChanges,
         hasPeople: copy.people !== undefined,
         squads: squadChanges,
         attributes: squads
@@ -153,13 +161,17 @@ export class FixtureReplicaWriter {
               .map((p) => [p.id, ATTRIBUTES.map((a) => p.attrs[a]), p.developed ?? null]),
           ]),
         hasSquads: copy.squads !== undefined,
-        rosterChanged: previous.rosterContext !== rosterContext || squadsChanged,
+        rosterChanged:
+          previous.rosterHeader !== rosterHeader ||
+          previous.rosterPeople !== rosterPeople ||
+          squadsChanged,
       } satisfies Patch);
     }
     this.previous = {
       revision,
       identity: key,
-      rosterContext,
+      rosterHeader,
+      rosterPeople,
       clubs: clubTexts,
       people: peopleTexts,
       squads: squadTexts,
