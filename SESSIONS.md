@@ -1,11 +1,6 @@
 # SESSIONS
 > Running sessions, their claims, the inbox and the log. Written by the gusta CLI on its own branch; never merged into a code branch.
 
-## active
-| tag | host | mode | since | at | doing | branch | commit | session |
-|---|---|---|---|---|---|---|---|---|
-| chd01 | ihaelam-ui-MacBookPro | pair | 2026-12-01T15:50Z | 2026-12-01T15:50Z | - | design/chd01 | febcc50793cc | 26e14533f61d22c8de16f0e7 |
-
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
 - 261113 decided T864: 시장 초기값 선택: 첫날·중간날·마지막 날 3회 정산, 개선 폭 4, 임대 23세 이하, 일반 이동 창구당 3회를 채택했습니다. 대안은 매일 정산 또는 더 큰 이동 한도였으나 T864의 제한된 정산과 T866 보정을 유지했습니다. 강제 매각은 급여 한도와 인원·라인 최소를 우선하고, 개막 0일 이동은 개막 상태를 남긴 뒤 첫 진행에서 정산합니다. 성장만으로 XI를 다시 고르지 않는 기존 계약을 복구했습니다.
@@ -322,8 +317,34 @@
 - 261201 decided T1138: desk02 takeover 261201: desk01-board on hq-dev1 stopped at 18:55 KST (owner: credits ran out) with T1137/T1140/T1141/T1143 integrated and T1138/T1139/T1142/T1144 uncommitted to results. Fast-forwarded the session to the desk01 branch and merged its pushed worker branches (lane board-strategies for T1138+T1139, task T1142, task T1144) as the starting point instead of redoing them; units finish and verify each task from that code. Workers run on Claude (orchestrator provider, AGENTS.md) with a separate review session.
 - 261201 suggest T1144: de-DE translates 결재함 as 'Zahlungsbox' / short 'Bezahlt' (paid) and the count 건 as 'Gun' (copy.ApprovalButtons.db3f925b1f 'Zahlungsbox · Standby {p0}Gun {p1}' and the short office-menu label), already on main 4b22d3ef4 before desk01. Seen in the desk02 360px German walkthrough; the row fits, but the words are wrong. Worth a translation pass over the approval-queue labels in the 11 non-Korean packs (other languages may carry the same literal 건).
 - 261201 suggest T1144: desk02 walkthrough on 30f23f61a: in 1 of 13 one-off Chromium runs (the first run on a freshly started preview server, 1 worker) the reviewed row was not focused within 5 s after 결재함으로 returned to the queue; 10 consecutive repeats passed. That return focus predates T1144. If office-club-journeys.spec.ts or approval-requests.spec.ts flakes on toBeFocused after 결재함으로 in CI, look at the focus timing of the queue's re-render, not at T1144's close-to-launcher path.
+- 261202 decided review/matchday-performance-261202: 어떤 순서와 시간으로 실험할까? → F1과 F3를 먼저 검증하고 그 결과로 F2를 조정한 뒤 F4에서 남은 정산 비용을 측정. 각 실험에 45분을 배정해 단위 마감 전에 결과 기록과 영향 검사를 할 시간을 둔다 (alt: F2부터 조정 | F2와 F4 통합). 전송 및 경기 계산이 바뀐 뒤에 조정해야 결과를 해석할 수 있다.
+- 261202 decided T1155: 첫 헬퍼 발송에서 유지할 변경 → 선수 필드를 직접 복사하고 순서와 행 직렬화가 같은 선수 레지스트리의 기존 무효화 문맥을 재사용합니다. 낮은 부하 재시험의 초기 응답 비율은 0.938 [0.886, 0.979]이고 직렬 대조군의 응답과 재개 기록까지 일치했습니다. 대안인 스냅샷 조립과 선수단 지문 지연은 응답 시간 개선을 확인하지 못했으며, 지문 지연은 이후 라운드에 비용을 더했습니다.
+- 261202 decided T1156: 비관전 매칭의 입증 방법 → 선수 행 순서대로 양쪽 크레딧 묶음을 함께 소진하고 모든 묶음의 공통 출전 시간이 양수일 때만 생략 (대안: 최대 매칭 재계산 | 합계와 개별 자격만 검사). 전체 매칭을 할당 없이 증명하며, 증명하지 못한 경우 기존 재추첨을 보존합니다.
+- 261202 decided T1157: 엔진 몫 비교 범위 → 전체 경기의 약 5%를 두세 헬퍼에서 엔진으로 옮기는 연속 분담을 시험합니다 (alt: 경기별 비용 추정 | 기존 분담 계측만). 헬퍼 수와 정산 순서를 고정하고 배분 효과를 먼저 분리합니다.
+- 261202 decided T1158: 마지막 정산의 중복 작업을 어디서 줄일까요 → 명단 재결합의 선수 ID 맵에 직접 삽입해 임시 배열을 없애는 한 가지 변경을 시험합니다 (대안: 가변 선수단의 맵을 장기 캐시 | 경기 결과 검증과 시장 갱신을 재배치). 출전 순서와 킥오프 시점 검사를 보존하며 헬퍼 발송 전에 새 작업을 추가하지 않습니다.
+
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1149 | ob02 | work/ob02 | 2a6dc1852bdd | 2026-12-02T01:13Z |
+| T1147 | ob02 | work/ob02 | 4de0d76c786e | 2026-12-02T01:34Z |
+| T1150 | ob02 | work/ob02 | 59b476703a81 | 2026-12-02T02:27Z |
+| T1148 | ob02 | work/ob02 | 22d1dae74310 | 2026-12-02T03:38Z |
 
 ## log
+- 261202 T1159 done
+- 261202 T1158 done
+- 261202 T1157 done
+- 261202 T1156 done
+- 261202 T1155 done
+- 261202 gusta-create-task review/matchday-performance-261202 converted F1–F4 to T1155 T1156 T1157 T1158 and conditional release T1159
+- 261202 gusta-create-task review/matchday-performance-261202 start
+- 261202 gusta-review-code matchday-performance-261202 measured and left findings open
+- 261202 gusta-review-code matchday-performance-261202 start
+- 261202 T1148 done
+- 261202 T1150 done
+- 261202 T1147 done
+- 261202 T1149 done
 - 261201 chd01 landed with tr02 T1146 as 0.8.38 (a127038bf, verify:batch passed); CI 46690311704 failed one journey reading effects on the board, f61698b2b fixed it, CI 46694047204 green
 - 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
@@ -331,16 +352,3 @@
 - 261201 T1146 done
 - 261201 fix e2e: contract-talks/cups-and-club read the saved direct guide instead of the removed plan row (CI 46654850059)
 - 261201 T1144 done
-- 261201 T1145 done
-- 261201 T1142 done
-- 261201 T1139 done
-- 261201 T1138 done
-- 261201 T1140 integrated
-- 261201 T1136 complete. Five Chromium shards passed on f17aa5b35, all seven restored browser journeys passed, and production returned the matching 0.8.36 assets.
-- 261201 T1132–T1135 complete. Verified 0.8.36 on main and the public Netlify site, including a repeat Ballon d’Or winner at two clubs and persistence on reload. See spec/reports/261201-tr01.md.
-- 261201 T1141 integrated
-- 261201 T1137 integrated
-- 261201 T1143 integrated
-- 261201 gusta-update-ssot WEB ECON and gusta-create-task: owner strategy board, finance and decision guidance, scouts at b4ecc26b2
-- 261201 T1136 done
-- 261201 tr01 observed the owner sequence pg01 first and alone. The tr01 child and ready evidence are retained for the next gate. After pg01 lands, sync main and run release:prepare for the next compatible patch before resubmitting tr01 with its original award-club acceptance.
