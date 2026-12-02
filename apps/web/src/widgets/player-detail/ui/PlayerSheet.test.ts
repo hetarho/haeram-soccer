@@ -15,6 +15,8 @@ import type { LocalePack } from '../../../presentation/contracts';
 import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
+import { worldMarketFixture } from '../../../../../../packages/engine/src/world-market.testkit';
+import { useClubDetail } from '../../../entities/club';
 import type { GameClient } from '../../../runtime/client';
 import type { Read } from '../../../shared/lib';
 import { PlayerSheet } from './PlayerSheet';
@@ -22,9 +24,6 @@ import { PlayerSheet } from './PlayerSheet';
 vi.mock('../../../shared/ui/Dialog', () => ({
   Dialog: ({ children, label }: { children: ReactNode; label: string }) =>
     createElement('section', { 'aria-label': label }, children),
-}));
-vi.mock('../../../entities/club', () => ({
-  ClubLink: ({ id }: { id: string }) => createElement('button', { 'data-club': id }, id),
 }));
 vi.mock('../../../features/person-career', () => ({
   PersonCareerLink: () => createElement('button', { 'data-section': 'person-career' }),
@@ -57,6 +56,7 @@ afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
   setTextLocale();
+  useClubDetail.getState().reset();
   vi.unstubAllGlobals();
 });
 
@@ -77,7 +77,8 @@ function player(extra: Partial<Player> = {}): Player {
     ...extra,
   } as Player;
 }
-const line = { year: 1955, club: 'rival', appearances: 20, goals: 4, assists: 2 };
+// The fixture's clubs: ours ('own'), another ('foreign') and a representative one.
+const line = { year: 1955, club: 'foreign', appearances: 20, goals: 4, assists: 2 };
 /** The sections in the one order WEB-59 gives, as each kind's sheet marks them. */
 const ORDER = [
   'header',
@@ -120,8 +121,8 @@ async function show({
   onClose?: () => void;
 }) {
   const w = {
+    ...worldMarketFixture(),
     year: 1960,
-    playerClub: 'ours',
     players: record ? [record] : [],
     history: [{ year: 1955, ballonDor: [{ id: ID }] }],
     ...extra,
@@ -142,17 +143,20 @@ async function show({
 }
 const ready = (value: PlayerProfileRead): Read<PlayerProfileRead> => ({ status: 'ready', value });
 const header = () => container.querySelector('[data-testid="player-header"]')!;
+/** The real club link in the header, by the club it names. */
+const clubLink = (club: string) =>
+  header().querySelector<HTMLButtonElement>(`button[aria-label="${club} 팀 정보"]`);
 
 describe('one player sheet for every player (→WEB-59)', () => {
   it('lays out a current player of ours: our club, his profile, club totals, record and detail', async () => {
     const own = player();
     await show({
       record: own,
-      read: ready({ player: own, kind: 'own', club: 'ours', lines: [line] }),
+      read: ready({ player: own, kind: 'own', club: 'own', lines: [line] }),
     });
     expect(sections()).toEqual(ORDER);
-    expect(header().textContent).toBe('CM · 30세 · 에이전트 3등급 · ours');
-    expect(header().querySelector('[data-club="ours"]')).not.toBeNull();
+    expect(header().textContent).toBe('CM · 30세 · 에이전트 3등급 · own');
+    expect(clubLink('own')).not.toBeNull();
     expect(container.querySelector('output')!.getAttribute('data-own')).toBe('true');
     expect(container.querySelector('section[aria-label="우리 클럽 통산"]')!.textContent).toContain(
       '현역',
@@ -169,10 +173,10 @@ describe('one player sheet for every player (→WEB-59)', () => {
     const live = player({ attrs: { passing: 71 } as Player['attrs'] });
     await show({
       record: left,
-      read: ready({ player: live, kind: 'squad', club: 'rival', lines: [line] }),
+      read: ready({ player: live, kind: 'squad', club: 'foreign', lines: [line] }),
     });
     expect(sections()).toEqual(ORDER);
-    expect(header().querySelector('[data-club="rival"]')).not.toBeNull();
+    expect(clubLink('foreign')).not.toBeNull();
     // His profile now, as the scout reads anyone not ours (→PLAYER-18).
     expect(container.querySelector('output')!.textContent).toBe('Synthetic Player: 71');
     expect(container.querySelector('output')!.getAttribute('data-own')).toBe('false');
@@ -186,6 +190,30 @@ describe('one player sheet for every player (→WEB-59)', () => {
     );
   });
 
+  it('shows a current player’s record and everything after it only once the read settles', async () => {
+    const own = player();
+    await show({ record: own, read: { status: 'loading' } });
+    // What the view holds shows at once; nothing below it waits to be pushed down.
+    expect(sections()).toEqual(['header', 'honours', 'profile', 'club-career', 'person-career']);
+    expect(container.querySelector('[role="status"]')).toBeNull();
+    // A read kept from another player is not his.
+    const other = { ...player(), id: 'someone-else' };
+    await show({
+      record: own,
+      read: ready({ player: other, kind: 'squad', club: 'foreign', lines: [line] }),
+    });
+    expect(sections()).toEqual(['header', 'honours', 'profile', 'club-career', 'person-career']);
+    await show({
+      record: own,
+      read: ready({ player: own, kind: 'own', club: 'own', lines: [line] }),
+    });
+    expect(sections()).toEqual(ORDER);
+    // A failed read leaves out only the lines it would have brought.
+    await show({ record: own, read: { status: 'failed', error: 'synthetic' } });
+    expect(sections()).toEqual(ORDER.filter((key) => key !== 'record'));
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+  });
+
   it('waits for a former player read before showing anything that would shift', async () => {
     await show({ record: player({ status: 'sold' }), read: { status: 'loading' } });
     expect(sections()).toEqual(['person-career']);
@@ -195,13 +223,13 @@ describe('one player sheet for every player (→WEB-59)', () => {
 
   it('shows another club’s player in the same order, without our sections, a ban when he has one', async () => {
     const other = player({ agent: undefined });
-    await show({ read: ready({ player: other, kind: 'squad', club: 'rival', lines: [line] }) });
+    await show({ read: ready({ player: other, kind: 'squad', club: 'foreign', lines: [line] }) });
     expect(sections()).toEqual(['header', 'honours', 'profile', 'record', 'person-career']);
-    expect(header().textContent).toBe('CM · 30세 · rival');
+    expect(header().textContent).toBe('CM · 30세 · foreign');
     await show({
-      read: ready({ player: other, kind: 'squad', club: 'rival', lines: [line] }),
+      read: ready({ player: other, kind: 'squad', club: 'foreign', lines: [line] }),
       w: {
-        discipline: { bans: [{ player: ID, club: 'rival', matches: 2, scope: 'league' }] },
+        discipline: { bans: [{ player: ID, club: 'foreign', matches: 2, scope: 'league' }] },
       } as Partial<World>,
     });
     expect(sections()).toEqual([
@@ -221,13 +249,14 @@ describe('one player sheet for every player (→WEB-59)', () => {
     'shows a %s player in the same layout',
     async (kind) => {
       const onClose = vi.fn();
+      const club = kind === 'representative' ? 'representative' : 'foreign';
       await show({
         onClose,
         read: ready({
           player: player(),
           kind,
-          ...(kind === 'free' ? {} : { club: 'rival' }),
-          ...(kind === 'retired' ? { retired: { year: 1959, club: 'rival' } } : {}),
+          ...(kind === 'free' ? {} : { club }),
+          ...(kind === 'retired' ? { retired: { year: 1959, club } } : {}),
           lines: kind === 'representative' ? [] : [line],
         }),
       });
@@ -241,14 +270,14 @@ describe('one player sheet for every player (→WEB-59)', () => {
         kind === 'free'
           ? '자유계약'
           : kind === 'retired'
-            ? '은퇴 · 1959/60 · rival'
-            : '대표 구단 · rival',
+            ? '은퇴 · 1959/60 · foreign'
+            : '대표 구단 · representative',
       );
       if (kind !== 'free') {
-        // His club opens its team sheet on top; the player sheet stays open (→WEB-58).
-        await act(async () =>
-          header().querySelector<HTMLButtonElement>('[data-club="rival"]')!.click(),
-        );
+        // His club, a real link, opens its team sheet on the club host's stack; the player
+        // sheet stays open under it (→WEB-58).
+        await act(async () => clubLink(club)!.click());
+        expect(useClubDetail.getState().ids).toEqual([club]);
         expect(onClose).not.toHaveBeenCalled();
       }
       await act(async () => setTextLocale(loaded(english)));

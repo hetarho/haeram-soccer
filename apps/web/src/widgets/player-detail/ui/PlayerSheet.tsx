@@ -47,7 +47,9 @@ import s from '../../../shared/ui/styles/App.module.css';
  *
  * `record` is his row among our players, current or former: the club totals and the tracked
  * detail. `read` is the worker's read of him as he is now; for a current player of ours the view's
- * row is already that, and the read adds his season-and-club lines.
+ * row is already that, and the read adds his season-and-club lines. Nothing shown moves when the
+ * read arrives: anyone not ours now waits for it, and a current player's sections from his record
+ * by season and club on appear together once it has settled.
  */
 export function PlayerSheet({
   w,
@@ -74,11 +76,14 @@ export function PlayerSheet({
 }) {
   useTextLocale();
   const current = record?.status === 'active' ? record : undefined;
-  const found = read.status === 'ready' ? read.value : undefined;
+  // A read kept from before (another season's, or the last player's while his loads) counts only
+  // when it is his.
+  const found = read.status === 'ready' && read.value.player.id === id ? read.value : undefined;
+  const settled = !!found || read.status === 'failed';
   const player = current ?? found?.player;
   const name = player?.name ?? record?.name ?? sourceMessage('team.column.player');
   // A player not ours now waits for the read, so the sheet never shifts under a late header.
-  const waiting = !current && read.status === 'loading';
+  const waiting = !current && !settled;
   // A club named in the sheet opens its team sheet on top of this one (→WEB-58); closing the
   // player sheet on the same click would unmount the link before its own handler ran.
   const clubLink = (club: string) => <ClubLink w={w} id={club} crest={14} />;
@@ -101,7 +106,7 @@ export function PlayerSheet({
   const training = current ? playerCallLine(w, current) : undefined;
   const lines = found?.lines ?? [];
   return (
-    <Dialog label={localizeValue(name)} fixed top onClose={onClose}>
+    <Dialog label={localizeValue(name)} fixed onClose={onClose}>
       {localizeValue(
         waiting && (
           <p className={a.note} role="status">
@@ -182,7 +187,7 @@ export function PlayerSheet({
       )}
       {localizeValue(lines.length > 0 && <SeasonLines w={w} lines={lines} />)}
       {localizeValue(
-        !waiting && record && (
+        settled && record && (
           <Detail
             w={w}
             record={record}
@@ -194,7 +199,7 @@ export function PlayerSheet({
         ),
       )}
       {localizeValue(
-        !waiting && <Discipline w={w} id={id} record={record} current={current} tally={tally} />,
+        settled && <Discipline w={w} id={id} record={record} current={current} tally={tally} />,
       )}
       <PersonCareerLink id={id} name={name} client={client} />
       <button onClick={onClose}>{richMessage('copy.EventCenter.1e8c10206f')}</button>

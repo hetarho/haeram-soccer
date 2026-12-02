@@ -6871,6 +6871,7 @@
     "player.record.retirementNews": "{player} stopt als speler",
     "player.record.lastClub": "Laatste club: {club}",
     "player.sheet.header": "{position} · {age} jaar · Agent klasse {agent} · {club}",
+    "market.candidate.review": "{position} · Details {name} bekijken",
     "naturalFootball.title": "Vergelijking van voetbalbewegingen",
     "naturalFootball.baseline": "Bestaande versie",
     "naturalFootball.improved": "Verbeterd",

@@ -36,8 +36,11 @@ export function OpenPlayerDetail({ id, client }: { id: string; client: GameClien
   const close = usePlayerDetail((state) => state.close);
   const tallies = useGameState((state) => state.view?.tallies.players);
   const record = w?.players.find((p) => p.id === id);
-  const read = useRead(w ? `${w.id}:${w.year}:${id}` : undefined, () =>
-    client.playerProfile(id, club),
+  // A new season reads him again; the last answer stays shown until the new one arrives.
+  const read = useRead(
+    w ? `${w.id}:${w.year}:${id}` : undefined,
+    () => client.playerProfile(id, club),
+    { keep: true },
   );
   if (!w) return null;
   return (

@@ -45,7 +45,9 @@ const layers: HTMLElement[] = [];
 /**
  * How many dialogs a dialog opens inside. React attaches a nested dialog's layer and runs its
  * effects before its parent's, so the stack orders layers by depth, never by mount order: a sheet
- * opened inside a review stays above it and keeps the focus.
+ * opened inside a review stays above it and keeps the focus. A dialog mounted outside the open
+ * ones — a global team or player sheet from its host at the shell (→WEB-58, WEB-59), or a page's
+ * dialog a sheet hands over to — takes the depth above every open layer, so it never opens behind.
  */
 const DialogDepth = createContext(0);
 /** Context to retain in secondary sheets opened inside a decision form. */
@@ -127,7 +129,6 @@ export function Dialog({
   picker = false,
   summary,
   actions: footerActions,
-  top = false,
 }: {
   label: string;
   children: ReactNode;
@@ -145,17 +146,12 @@ export function Dialog({
   /** Persistent context below the title, above the scrolling body. */
   summary?: ReactNode;
   actions?: ReactNode;
-  /**
-   * A global sheet (a team or player sheet, →WEB-58, WEB-59): its host is mounted at the shell,
-   * outside every dialog, so it opens above every dialog open when it mounts — a club named in a
-   * career opened from a sheet stays on top — and dialogs it opens stack above it.
-   */
-  top?: boolean;
 }) {
   useTextLocale();
   const nested = useContext(DialogDepth);
-  // Fixed at mount: a sheet stays where it opened while others open above and close.
-  const [depth] = useState(() => (top ? Math.max(nested, aboveOpenLayers()) : nested));
+  // Above its parent and every open layer, fixed at mount: it stays where it opened while others
+  // open above it and close.
+  const [depth] = useState(() => Math.max(nested, aboveOpenLayers()));
   const contextNote = useContext(DialogContextNote);
   const element = useRef<HTMLElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);

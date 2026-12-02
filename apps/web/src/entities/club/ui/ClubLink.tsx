@@ -46,7 +46,10 @@ export function ClubLink({
       aria-label={displayMessage('copy.ClubLink.0c731fa20a', { p0: club.name })}
       onClick={(event) => {
         event.currentTarget.focus();
-        openClub(id);
+        // Named inside its own team sheet, the club is the top layer already; named anywhere
+        // else while its sheet is open, a layer covers that sheet, which comes back on top.
+        const sheet = event.currentTarget.closest('[data-club-sheet]');
+        openClub(id, sheet?.getAttribute('data-club-sheet') !== id);
       }}
     >
       {localizeValue(!mirror && mark)}

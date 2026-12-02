@@ -35,6 +35,7 @@ export function ClubDetail({
   actions,
   onClose,
   testId,
+  club,
   children,
 }: {
   name: string;
@@ -52,6 +53,8 @@ export function ClubDetail({
   actions?: ReactNode;
   onClose: () => void;
   testId?: string;
+  /** The club's id: a club link inside its own sheet knows that sheet is the top layer. */
+  club?: string;
   /** Dialogs the sheet opens (a coach's career): mounted inside it, so they stack above it. */
   children?: ReactNode;
 }) {
@@ -69,7 +72,6 @@ export function ClubDetail({
       label={localizeValue(name)}
       wide
       fixed
-      top
       onClose={onClose}
       actions={actions}
       summary={
@@ -92,7 +94,7 @@ export function ClubDetail({
         </div>
       }
     >
-      <div ref={panel} data-testid={testId}>
+      <div ref={panel} data-testid={testId} data-club-sheet={club}>
         <TabPanel idPrefix={idPrefix} value={tab}>
           <div className={s.panel}>
             {localizeValue(tab === 'overview' && overview)}

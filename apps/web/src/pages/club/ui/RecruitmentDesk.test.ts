@@ -176,6 +176,7 @@ function elements(node: ReactNode): ReactElement<Record<string, unknown>>[] {
     ...elements((node.props.actions as ReactNode) ?? null),
   ];
 }
+const review = `${offer.player.position} · External Player 상세 보기`;
 const control = (label: string) =>
   elements(tree).find((node) => node.props['aria-label'] === label)!;
 const submit = () =>
@@ -231,7 +232,8 @@ describe('paged whole-world recruitment desk', () => {
     expect(source).toContain('aria-label="foreign 팀 정보"');
     expect(source).toContain('<span>foreign</span></button> · 스페인 1부');
     expect(source).toContain('해외');
-    expect(markup).toContain('aria-label="External Player 상세 보기"');
+    // The review is named by the position code its badge shows, then the player (label in name).
+    expect(markup).toContain(`aria-label="${offer.player.position} · External Player 상세 보기"`);
     expect(markup).toContain('aria-label="영입 필터"');
     expect(markup).toContain('aria-label="이적 협상 · 0건 진행 중"');
     expect(markup).not.toContain('<article');
@@ -280,7 +282,8 @@ describe('paged whole-world recruitment desk', () => {
       expect(markup).toContain(`data-candidate-id="${candidate.player.id}" data-line="${line}"`);
       // The review stays on the row's own action: the row, and for the keyboard the button its
       // shared family badge sits in (→WEB-113), which holds nothing else to press.
-      const inspector = control(`${candidate.player.name} 상세 보기`);
+      const inspector = control(`${position} · ${candidate.player.name} 상세 보기`);
+      expect(inspector.props['data-ui']).toBe('link');
       const badge = elements(inspector).find((node) => node.type === PositionBadge)!;
       expect(badge.props.position).toBe(position);
       const review = renderToStaticMarkup(inspector);
@@ -329,19 +332,24 @@ describe('paged whole-world recruitment desk', () => {
     (control('영입 필터').props.onClick as () => void)();
     expect(render()).toContain('전 세계 현역 선수·자유계약 선수');
   });
-  it('opens the player sheet from a candidate name without opening his review (→WEB-59)', async () => {
-    render();
-    const row = elements(tree).find((node) => node.props['data-candidate-id'] === 'external')!;
-    const link = elements(row).find((node) => node.type === PlayerLink)!;
+  it('opens the player sheet from a name pressed in its row, and the review elsewhere on it (→WEB-59)', async () => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
     const host = document.createElement('div');
     document.body.append(host);
     const root = createRoot(host);
-    await act(async () => root.render(link));
-    await act(async () => host.querySelector('button')!.click());
+    await act(async () => root.render(createElement(Capture)));
+    const row = host.querySelector('[data-candidate-id="external"]')!;
+    const name = row.querySelector<HTMLButtonElement>(
+      'button[aria-label="External Player 선수 기록"]',
+    )!;
+    await act(async () => name.click());
     expect(usePlayerDetail.getState()).toMatchObject({ id: 'external', club: 'foreign' });
+    // The press reached the row too, which leaves a control's press to the control.
     expect(choices['world-market-viewing']).toBeUndefined();
     usePlayerDetail.getState().close();
+    await act(async () => row.querySelectorAll('td')[1]!.click());
+    expect(choices['world-market-viewing']).toEqual(offer.target);
+    expect(usePlayerDetail.getState().id).toBeUndefined();
     await act(async () => root.unmount());
     host.remove();
     vi.unstubAllGlobals();
@@ -595,7 +603,7 @@ describe('paged whole-world recruitment desk', () => {
   });
   it('selects a player by identity and signs a selected free agent through the existing command', () => {
     render();
-    (control('External Player 상세 보기').props.onClick as () => void)();
+    (control(review).props.onClick as () => void)();
     expect(choices['world-market-viewing']).toEqual(offer.target);
     reads.detail = detail();
     reads.detail.offer = {
@@ -711,7 +719,7 @@ describe('paged whole-world recruitment desk', () => {
   it('keeps inspection enabled during automatic play and rejects a late command from another game', async () => {
     reads.blocked = true;
     render();
-    expect(control('External Player 상세 보기').props.disabled).toBeUndefined();
+    expect(control(review).props.disabled).toBeUndefined();
     reads.blocked = false;
     choices['world-market-bidding'] = { target: offer.target, asking: offer.fee };
     reads.detail = detail();

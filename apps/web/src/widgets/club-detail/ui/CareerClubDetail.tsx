@@ -372,6 +372,7 @@ function CareerClubDetail({
       onPerson={(person) => setCareer(person)}
       onClose={onClose}
       testId="team-sheet"
+      club={id}
     >
       {localizeValue(
         career && <PersonCareer id={career} client={client} onClose={() => setCareer(undefined)} />,

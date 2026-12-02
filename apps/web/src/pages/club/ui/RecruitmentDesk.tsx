@@ -1166,16 +1166,18 @@ export function RecruitmentDesk({
                   <td>
                     {/*
                      * His name opens his player sheet as every name does (→WEB-59); the review
-                     * and bid stay on the row's own action — the row itself, or the button its
-                     * position badge sits in for the keyboard.
+                     * and bid stay on the row's own action — the row itself, or for the keyboard
+                     * the button his position badge sits in, named by the code it shows.
                      */}
                     <div className={s.playerName}>
                       <span className={s.playerIdentity}>
                         <button
                           type="button"
+                          data-ui="link"
                           className={s.reviewAction}
-                          aria-label={displayMessage('copy.RecruitmentDesk.96683230cc', {
-                            p0: player.name,
+                          aria-label={displayMessage('market.candidate.review', {
+                            position: player.position,
+                            name: player.name,
                           })}
                           onClick={() => setViewing(offer.target)}
                         >

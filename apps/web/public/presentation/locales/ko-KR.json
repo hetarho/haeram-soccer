@@ -6868,6 +6868,7 @@
     "player.record.retirementNews": "{player}, 선수 생활 은퇴",
     "player.record.lastClub": "마지막 구단: {club}",
     "player.sheet.header": "{position} · {age}세 · 에이전트 {agent}등급 · {club}",
+    "market.candidate.review": "{position} · {name} 상세 보기",
     "naturalFootball.title": "축구 움직임 비교",
     "naturalFootball.baseline": "기존 버전",
     "naturalFootball.improved": "개선 버전",

@@ -6871,6 +6871,7 @@
     "player.record.retirementNews": "{player} retires from playing",
     "player.record.lastClub": "Last club: {club}",
     "player.sheet.header": "{position} · Age {age} · Agent grade {agent} · {club}",
+    "market.candidate.review": "{position} · View {name} details",
     "naturalFootball.title": "Football movement comparison",
     "naturalFootball.baseline": "Baseline",
     "naturalFootball.improved": "Improved",

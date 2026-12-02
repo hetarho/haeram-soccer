@@ -6868,6 +6868,7 @@
     "player.record.retirementNews": "{player} pensiun sebagai pemain",
     "player.record.lastClub": "Klub terakhir: {club}",
     "player.sheet.header": "{position} · {age} thn · Agen kelas {agent} · {club}",
+    "market.candidate.review": "{position} · Lihat detail {name}",
     "naturalFootball.title": "Perbandingan gerakan sepak bola",
     "naturalFootball.baseline": "Versi awal",
     "naturalFootball.improved": "Ditingkatkan",

@@ -659,28 +659,43 @@
   font-size: 14px;
   line-height: 20px;
 }
-/* His name opens his player sheet (→WEB-59): bold on one line, its box no taller than the line. */
+/*
+ * His name opens his player sheet (→WEB-59): bold on one line, its box no taller than the line so
+ * the row keeps its height, and ::after carries the hit area to 44 px (→WEB-17), 44 px wide too
+ * for a short name.
+ */
 .desk .candidateTable .playerText .candidateName {
   min-height: 0;
   font-size: 14px;
   line-height: 20px;
   font-weight: 700;
 }
+.desk .candidateTable .playerText .candidateName::after {
+  inset: calc((100% - 44px) / 2) 0;
+  min-width: 44px;
+}
 .candidateName > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The row's own action for the keyboard: the candidate review, around his position badge. */
-.reviewAction {
+/*
+ * The row's own action for the keyboard: the candidate review, around his position badge. No
+ * chrome of its own and no phone minimum, so the row is as tall as before (→WEB-112).
+ */
+.desk .candidateTable .reviewAction {
   display: inline-grid;
   flex: none;
   place-items: center;
   align-self: stretch;
   min-height: 0;
   padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
-.desk .candidateTable .reviewAction > span {
+.desk .candidateTable .playerName .reviewAction > span {
   text-decoration: none;
 }
 .playerName small {
