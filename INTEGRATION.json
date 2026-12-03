@@ -4387,7 +4387,7 @@
       "host": "hq-dev1-pve2-vm2",
       "pid": 2756681
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
     "cohort": [
@@ -4507,16 +4507,241 @@
     "at": "2026-12-03T00:56:53.444Z",
     "deadline": "2026-12-03T01:56:41.333Z",
     "candidate": "0b88c1eea2768911e8a918c986319b13111b9770",
-    "checks": [],
+    "checks": [
+      {
+        "command": "verification-plan:scripts/verification-plan.json",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 1873521,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "commit": "0b88c1eea2768911e8a918c986319b13111b9770",
+        "tree": "4b902062c578e54c9f353781f5119b37878ddbe6",
+        "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a2d3311-d778-4a14-93bb-92d030e1c165.log",
+        "tail": [
+          "      Tests  2 failed | 4722 passed | 3 skipped (4727)",
+          "   Start at  09:58:38",
+          "   Duration  1784.97s (tests 95%, import 4%)",
+          "",
+          "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/vitest-results.json",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2762440,\"started\":\"2026-12-03T00:58:37.483Z\",\"exitCode\":1,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-03T01:28:24.225Z\",\"elapsedMs\":1786745,\"commandExitCode\":1,\"afterExitCode\":1}",
+          "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/report.json\"}",
+          " ELIFECYCLE  Command failed with exit code 1."
+        ],
+        "failedTests": [
+          "× every progression mode records the same facts (ENG haeram-demo) 316654ms",
+          "× keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career) 482067ms",
+          "FAIL  |integration| packages/engine/src/calendar.progression-eng.test.ts > persistent season calendar > every progression mode records the same facts (ENG haeram-demo)",
+          "FAIL  |integration| packages/engine/src/feature-replay.retained-batch.test.ts > keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career)"
+        ],
+        "plan": {
+          "source": "scripts/verification-plan.json",
+          "checks": [
+            "verify-batch"
+          ]
+        },
+        "checks": [
+          {
+            "id": "verify-batch",
+            "command": "pnpm run verify:batch",
+            "inputs": [
+              "*.json",
+              "*.mjs",
+              "*.toml",
+              "*.ts",
+              "*.yaml",
+              ".github",
+              ".gitignore",
+              ".node-version",
+              ".prettierignore",
+              "apps",
+              "artifacts",
+              "packages",
+              "patches",
+              "scripts",
+              "tests"
+            ],
+            "inputFingerprint": "799e4e1ffd1ca1596f42915a55aa71cd4748d51ce89fa5dea17aa0a0748bc284",
+            "executionFingerprint": "a1339986dfb1f3e192413ff97a0d28b871d32669bf5214e56c0d6e4f49911590",
+            "ok": false,
+            "status": "failed",
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1873104,
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a2d3311-d778-4a14-93bb-92d030e1c165.log",
+            "failedTests": [
+              "× every progression mode records the same facts (ENG haeram-demo) 316654ms",
+              "× keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career) 482067ms",
+              "FAIL  |integration| packages/engine/src/calendar.progression-eng.test.ts > persistent season calendar > every progression mode records the same facts (ENG haeram-demo)",
+              "FAIL  |integration| packages/engine/src/feature-replay.retained-batch.test.ts > keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career)"
+            ],
+            "tail": [
+              "      Tests  2 failed | 4722 passed | 3 skipped (4727)",
+              "   Start at  09:58:38",
+              "   Duration  1784.97s (tests 95%, import 4%)",
+              "",
+              "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2762440,\"started\":\"2026-12-03T00:58:37.483Z\",\"exitCode\":1,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-03T01:28:24.225Z\",\"elapsedMs\":1786745,\"commandExitCode\":1,\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/report.json\"}",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "failedCheckIds": [
+          "verify-batch"
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "0b88c1eea2768911e8a918c986319b13111b9770",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1873521,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "commit": "0b88c1eea2768911e8a918c986319b13111b9770",
+            "tree": "4b902062c578e54c9f353781f5119b37878ddbe6",
+            "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a2d3311-d778-4a14-93bb-92d030e1c165.log",
+            "tail": [
+              "      Tests  2 failed | 4722 passed | 3 skipped (4727)",
+              "   Start at  09:58:38",
+              "   Duration  1784.97s (tests 95%, import 4%)",
+              "",
+              "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2762440,\"started\":\"2026-12-03T00:58:37.483Z\",\"exitCode\":1,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-03T01:28:24.225Z\",\"elapsedMs\":1786745,\"commandExitCode\":1,\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/report.json\"}",
+              " ELIFECYCLE  Command failed with exit code 1."
+            ],
+            "failedTests": [
+              "× every progression mode records the same facts (ENG haeram-demo) 316654ms",
+              "× keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career) 482067ms",
+              "FAIL  |integration| packages/engine/src/calendar.progression-eng.test.ts > persistent season calendar > every progression mode records the same facts (ENG haeram-demo)",
+              "FAIL  |integration| packages/engine/src/feature-replay.retained-batch.test.ts > keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career)"
+            ],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "799e4e1ffd1ca1596f42915a55aa71cd4748d51ce89fa5dea17aa0a0748bc284",
+                "executionFingerprint": "a1339986dfb1f3e192413ff97a0d28b871d32669bf5214e56c0d6e4f49911590",
+                "ok": false,
+                "status": "failed",
+                "exitCode": 1,
+                "cached": false,
+                "timedOut": false,
+                "cancelled": false,
+                "stale": false,
+                "ms": 1873104,
+                "log": "/home/deep/haeram/haeram-soccor/.git/gusta/v1/logs/check-6a2d3311-d778-4a14-93bb-92d030e1c165.log",
+                "failedTests": [
+                  "× every progression mode records the same facts (ENG haeram-demo) 316654ms",
+                  "× keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career) 482067ms",
+                  "FAIL  |integration| packages/engine/src/calendar.progression-eng.test.ts > persistent season calendar > every progression mode records the same facts (ENG haeram-demo)",
+                  "FAIL  |integration| packages/engine/src/feature-replay.retained-batch.test.ts > keeps identical ordered facts across batch/manual paths with profile/history reads and save reloads (retained career)"
+                ],
+                "tail": [
+                  "      Tests  2 failed | 4722 passed | 3 skipped (4727)",
+                  "   Start at  09:58:38",
+                  "   Duration  1784.97s (tests 95%, import 4%)",
+                  "",
+                  "JSON report written to /home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/vitest-results.json",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"failed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2762440,\"started\":\"2026-12-03T00:58:37.483Z\",\"exitCode\":1,\"stdoutPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-03T01:28:24.225Z\",\"elapsedMs\":1786745,\"commandExitCode\":1,\"afterExitCode\":1}",
+                  "{\"event\":\"verification-finished\",\"status\":\"failed\",\"passed\":false,\"exitCode\":1,\"report\":\"/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266/.tmp/verification/2026-12-03T00-57-12-334Z-2758621/report.json\"}",
+                  " ELIFECYCLE  Command failed with exit code 1."
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": false,
+                  "escalated": false
+                }
+              }
+            ],
+            "failedCheckIds": [
+              "verify-batch"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-03T01:28:25.972Z"
+      }
+    ],
     "path": "/home/deep/haeram/.gusta-worktrees/haeram-soccor-17cecd52/integration-762d3f33-76e3-4abf-86ea-99b77d3aa266",
     "branch": "integration/762d3f33-76e3-4abf-86ea-99b77d3aa266",
     "version": {
       "skipped": "manual",
       "from": "0.8.40",
       "to": "0.8.41"
-    }
+    },
+    "ciCommands": [
+      "pnpm exec tsx scripts/chromium-shard.ts 1/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 2/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 3/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
+      "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
+    ]
   },
   "history": [
     {
