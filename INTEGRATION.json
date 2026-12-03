@@ -4385,9 +4385,9 @@
     "via": "merge",
     "executor": {
       "host": "hq-dev1-pve2-vm2",
-      "pid": 2756681
+      "pid": 2836384
     },
-    "phase": "failed",
+    "phase": "checking",
     "land": "main",
     "base": "3c640d84d1f76be6c395683f1ac4d58ff3580551",
     "cohort": [
@@ -4506,7 +4506,7 @@
     ],
     "at": "2026-12-03T00:56:53.444Z",
     "deadline": "2026-12-03T01:56:41.333Z",
-    "candidate": "0b88c1eea2768911e8a918c986319b13111b9770",
+    "candidate": "a12f23ef5414f30a03b7cbe09a831c69b04c197f",
     "checks": [
       {
         "command": "verification-plan:scripts/verification-plan.json",
