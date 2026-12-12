@@ -350,6 +350,7 @@
 | T1169 | work | gusta-session-self-improve-tk12-1ee4e2ba | ef7af50c5719 | 2026-12-12T09:18Z |
 
 ## log
+- 261212 T1169 8f81c10fb Claude qr12 approved, integrated ef7af50c5. Follow up script/touches shuffle. T1170 ledger_worker/td70 assigned.
 - 261212 T1169 integrated
 - 261212 T1168 529cc4d11 Claude qr11 approved, integrated be83b6593. T1169 shuffle_worker/td69 ec606a4c assigned.
 - 261212 T1168 integrated
@@ -369,4 +370,3 @@
 - 261212 scout_toolkit and scout_presentation completed. Verified proposed kernels and watched match presentation costs at d8ae1787a. gusta-create-task review/reusable-simulation-261212 start.
 - 261212 Codex scouts scout_toolkit and scout_presentation check disjoint reusable algorithms and motion/timeline sources at d8ae1787a. WIP CI afed4479b not triggered by branch filter.
 - 261212 T1163 e2c075b1f T1162 c6c2ccfa4 Claude qr05/06 integrated, checkpoint afed4479b. T1164 dc455b70 spans_worker/td64 measures against d8ae1787a.
-- 261212 T1162 integrated
