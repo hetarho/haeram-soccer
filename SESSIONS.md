@@ -356,6 +356,7 @@
 | T1173 | work | gusta-session-self-improve-tk12-1ee4e2ba | 00d967ae84e3 | 2026-12-12T10:17Z |
 
 ## log
+- 261212 Read-only scout_staging completed. Checked qr16 and cited imports and tests at 35dec9fc5, gate unchanged. Recorded as review/staging-geometry-261212.
 - 261212 Read-only /root/scout_staging qr16 architectural follow-up check at 35dec9fc5, no writes or profiling.
 - 261212 T1173 qr16 00d967ae8 reviewed and integrated. Assigned /root/example_worker T1174 codex-td74 attempt 52d45217-fabb-45b7-8d91-493ff64e672d.
 - 261212 T1173 integrated
@@ -375,4 +376,3 @@
 - 261212 T1169 integrated
 - 261212 T1168 529cc4d11 Claude qr11 approved, integrated be83b6593. T1169 shuffle_worker/td69 ec606a4c assigned.
 - 261212 T1168 integrated
-- 261212 gusta-create-task review/toolkit-boundaries-261212 T1173–T1176. Explicit portable RNG reference, runnable developer example, numeric leaves and two gated market day variants.
