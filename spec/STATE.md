@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| toolkit-boundaries-261212 | converted@261212 |
 | reusable-simulation-261212 | converted@261212 |
 | attribution-weights-261212 | converted@261212 |
 | engine-toolkit-261212 | converted@261212 |
@@ -78,6 +79,10 @@
 | T1170 | Classify budget entries once and share exact owner totals | ARCH | - | todo |
 | T1171 | Share the unmirrored conversion from metres to playback units | ARCH | - | todo |
 | T1172 | Reuse performed events as a watched match advances | ARCH | T1171 | todo |
+| T1173 | Keep numeric pitch geometry independent of message resources | ARCH | T1172 | todo |
+| T1174 | Pin portable random words and demonstrate independent engine operations | ARCH | T1168 T1169 T1173 | todo |
+| T1175 | Answer a scouting membership question without rebuilding the lineup | ARCH | T1174 | todo |
+| T1176 | Read shortlist picks only for actionable mediation requests | ARCH | T1175 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
