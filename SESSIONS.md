@@ -338,8 +338,10 @@
 |---|---|---|---|---|
 | T1161 | work | gusta-session-self-improve-tk12-1ee4e2ba | 828696ea1a41 | 2026-12-12T07:26Z |
 | T1160 | work | gusta-session-self-improve-tk12-1ee4e2ba | e20a8660b159 | 2026-12-12T07:29Z |
+| T1163 | work | gusta-session-self-improve-tk12-1ee4e2ba | e2c075b1fc15 | 2026-12-12T07:45Z |
 
 ## log
+- 261212 T1163 integrated
 - 261212 T1163 bbb06cf67 approved by Claude qr05. Host serializes checks after load-sensitive progression timeouts. Review of 68 cases and 21646 fixtures, no timing conclusion.
 - 261212 gusta-create-task review/attribution-weights-261212 T1166 and T1167 approved. Each requires independent review and exact parity, after T1165.
 - 261212 gusta-create-task review/attribution-weights-261212 start. Codex scout_throughput completed and sources checked. Two bounded variants before the combined comparison.
@@ -359,4 +361,3 @@
 - 261202 T1155 done
 - 261202 gusta-create-task review/matchday-performance-261202 converted F1–F4 to T1155 T1156 T1157 T1158 and conditional release T1159
 - 261202 gusta-create-task review/matchday-performance-261202 start
-- 261202 gusta-review-code matchday-performance-261202 measured and left findings open
