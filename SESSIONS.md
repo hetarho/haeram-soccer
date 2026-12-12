@@ -332,6 +332,7 @@
 - 261202 decided T1148: showcase clubgame 5안(구단 덱·철학 트리·부지 경영·운영 규칙서·이해관계자 정치) → 구단주 지시로 모두 폐기하고 공통 작업 T1147–T1150만 반영합니다. 원격 브랜치 ab/clubgame/a–e를 삭제했고 SHA는 STATE next의 ob02 줄에 남겼습니다.
 
 ## log
+- 261212 gusta-create-task review/engine-toolkit-261212 start. Two scouts finished, six proposals checked against acf048846201.
 - 261212 gusta-self-improve tk12: read-only Codex scout_compute (aggregate, match) and scout_cohesion (other engine boundaries), acf048846201, until 14:00Z. Reusable engine operations, no output changes.
 - 261202 T1159 done
 - 261202 T1158 done
@@ -351,4 +352,3 @@
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
 - 261201 design strategy board: tiles open by ›, effects page, compact theme choice plates, delegated settings take back after a warning; clubhouse office entrance as one card
 - 261201 T1146 done
-- 261201 fix e2e: contract-talks/cups-and-club read the saved direct guide instead of the removed plan row (CI 46654850059)
