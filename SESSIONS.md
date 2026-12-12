@@ -333,6 +333,7 @@
 - 261212 decided review/engine-toolkit-261212: 261212 local self-improve delegation until 23:00 KST, acf048846201. F1–F3/F6 remove duplicated probability and grouping work and world import cycles. F4/F5 keep only measured aggregate CPU reductions under ARCH-34 with equal outputs (alt: leave unconfirmed optimizations out). Internal engine reuse only, no rule, precision, save, public API or gate changes.
 - 261212 decided review/attribution-weights-261212: tk12 direct delegation until 23:00 KST. F1 direct move indices and F2 smaller band-specific caches have repeated work at e20a8660b. Measure separately on the preceding retained tree. Require exact output and ARCH-34 CPU evidence (alt: discard an unproven variant). No persistent policy, API or rules changes.
 - 261212 decided review/reusable-simulation-261212: Bounded tk12 delegation until 23:00 KST. Adopt F1–F4 for shared circle fixtures, deterministic shuffles, ledger totals and point units at d8ae1787a, and F5 only on exact frame parity and measured ARCH-34 CPU gains (alt: keep full recomputation). No API, saved fact or rules changes.
+- 261212 decided review/toolkit-boundaries-261212: Direct tk12 scope through 23:00 KST. At 768b3318a accept F1 numeric geometry without message data and F2 portable stream checks plus a runnable internal example. Limit F3 and F4 to strictly equivalent scouting reads with ARCH-34 ordinary-day gains (alt: keep current selection/search). No API or cache policy change.
 
 ## unlanded
 | id | tag | branch | commit | at |
