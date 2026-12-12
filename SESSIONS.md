@@ -366,6 +366,7 @@
 | T1179 | work | gusta-session-self-improve-tk12-1ee4e2ba | 017c8fd9d5e1 | 2026-12-12T12:07Z |
 
 ## log
+- 261212 T1179 by version_worker integrated 017c8fd9d after approval by claude-qr22. Candidate 0.8.43 includes prior 0.8.42. 22 approved units complete.
 - 261212 T1179 integrated
 - 261212 T1176 qr19 180dcb1b7, combined same-label comparison reviewed and integrated. Assigned /root/version_worker T1179 codex-td79 attempt b13b4117-e275-4e7c-8ec3-3eae0025933d.
 - 261212 Combined ARCH-34 measurements finished at 180dcb1b7. Supplementary parity-only check before version prep on fixed T1156-independent and tk12-경기⚽ seeds, view 400 days incl every published reply, staging full, two processes, no warmup. Both sides same fixed refs. No performance inference or selection.
@@ -385,4 +386,3 @@
 - 261212 gusta-create-task review/portable-example-261212 start. Reserved T1181 before compatible prep.
 - 261212 Recorded separate reviewer qr17 proposed interleaved vectors and executable guide tests. Verified evidence at 7a2bc3717. No runtime change.
 - 261212 T1174 qr17 7a2bc3717 reviewed and integrated. Assigned /root/staging_math_worker T1180 codex-td80 attempt 65e7e7f8-3ac8-4439-835c-a00c941d9006.
-- 261212 T1174 integrated
