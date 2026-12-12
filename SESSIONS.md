@@ -351,8 +351,10 @@
 | T1169 | work | gusta-session-self-improve-tk12-1ee4e2ba | ef7af50c5719 | 2026-12-12T09:18Z |
 | T1170 | work | gusta-session-self-improve-tk12-1ee4e2ba | a894e42dc8c0 | 2026-12-12T09:34Z |
 | T1171 | work | gusta-session-self-improve-tk12-1ee4e2ba | 9efcff9c9208 | 2026-12-12T09:47Z |
+| T1172 | work | gusta-session-self-improve-tk12-1ee4e2ba | a4d0406219cb | 2026-12-12T10:04Z |
 
 ## log
+- 261212 T1172 integrated
 - 261212 Combined comparison fixed now for retained tree versus acf048846 before SAVE-10 version metadata. Node 24.22.1 perf-261027, serial ARCH-34 workload/procs/reps/warm aggregate 12/10/4, own-match 8/12/4, staging 6/2/1, staging-first 8/8/3, day 4/60/0. If time, view 4/60/6, history-five 4/1/0. Require matching hashes, CPU CI below one to claim speed, report paired wall, no retries to select improvements.
 - 261212 T1171 qr14 9efcff9c9 reviewed and integrated. Assigned /root/beats_worker T1172 codex-td72 attempt 6eb9e820-b584-4353-a00f-27462b23216f.
 - 261212 T1171 integrated
@@ -372,4 +374,3 @@
 - 261212 T1167 8c35a234b independent review qr10 integrated 768b3318a. T1168 schedule_worker/td68 6fd5d810 assigned.
 - 261212 T1167 integrated
 - 261212 T1166 memory observation added during T1167. Three variants × six independent processes with identical aggregate hashes, overlapping peak RSS ranges.
-- 261212 T1166 7e3b66f42 reviewed qr09 integrated 24aa55376. Measure memory separately based on review. T1167 Codex role_worker/td67 assigned.
