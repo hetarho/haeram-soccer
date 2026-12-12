@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T12:05:28.826Z",
-  "sourceCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+  "snapshotAt": "2026-12-12T12:09:04.777Z",
+  "sourceCommit": "ddb009e697df7d52a40255b6efef4f423498b900",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "ddb009e697df7d52a40255b6efef4f423498b900",
+      "at": "2026-12-12T12:09:01.150Z",
+      "verified": false,
+      "owner": {
+        "tag": "tk12",
+        "branch": "gusta-session-self-improve-tk12-1ee4e2ba"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -1625,6 +1644,9 @@
       "submittedBase": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
       "submissionId": "201ce384-5ed0-417d-b557-d61c6b8755cc",
       "submittedAt": "2026-12-12T12:04:42.183Z",
+      "integratedCommit": "017c8fd9d5e18d110a017b416d31df8812e5ea21",
+      "integratedAt": "2026-12-12T12:07:45.286Z",
+      "cleanedAt": "2026-12-12T12:07:59.612Z",
       "risk": null,
       "review": {
         "id": "299bd610-9e1b-4b09-bcab-a199d1349a61",
@@ -1658,6 +1680,13 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T12:02:09.410Z",
           "finishedAt": "2026-12-12T12:04:41.935Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T12:05:31.450Z",
+          "finishedAt": "2026-12-12T12:07:44.724Z"
         }
       ]
     }
@@ -6877,6 +6906,96 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1914,
+      "at": "2026-12-12T12:07:44.947Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T12:05:31.450Z",
+            "finishedAt": "2026-12-12T12:07:44.724Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1915,
+      "at": "2026-12-12T12:07:45.286Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "017c8fd9d5e18d110a017b416d31df8812e5ea21",
+        "integratedAt": "2026-12-12T12:07:45.286Z"
+      }
+    },
+    {
+      "sequence": 1916,
+      "at": "2026-12-12T12:07:54.840Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1917,
+      "at": "2026-12-12T12:07:59.612Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T12:07:59.612Z"
+      }
+    },
+    {
+      "sequence": 1918,
+      "at": "2026-12-12T12:09:01.172Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "ddb009e697df7d52a40255b6efef4f423498b900",
+          "at": "2026-12-12T12:09:01.150Z",
+          "verified": false,
+          "owner": {
+            "tag": "tk12",
+            "branch": "gusta-session-self-improve-tk12-1ee4e2ba"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
