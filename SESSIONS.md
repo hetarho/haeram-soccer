@@ -342,8 +342,10 @@
 | T1163 | work | gusta-session-self-improve-tk12-1ee4e2ba | e2c075b1fc15 | 2026-12-12T07:45Z |
 | T1162 | work | gusta-session-self-improve-tk12-1ee4e2ba | c6c2ccfa40b7 | 2026-12-12T07:48Z |
 | T1164 | work | gusta-session-self-improve-tk12-1ee4e2ba | 211be31bc600 | 2026-12-12T08:04Z |
+| T1165 | work | gusta-session-self-improve-tk12-1ee4e2ba | f926216d8ea8 | 2026-12-12T08:19Z |
 
 ## log
+- 261212 T1165 integrated
 - 261212 T1164 aff41e811 reviewed Claude qr07 and integrated 211be31bc. T1165 Codex attempts_worker/td65 cfae10c2 compares failed attempts against it.
 - 261212 T1164 integrated
 - 261212 gusta-create-task review/reusable-simulation-261212 T1168–T1172: three reusable simulation kernels, playback coordinates and conditional staged events.
@@ -363,4 +365,3 @@
 - 261212 tk12 T1160 Codex draw_worker/codex-td60 fa589690 and T1161 Codex discipline_worker/codex-td61 e230c6a4. Review all by Claude. gu12 gate holds planning commit 7ace2243e.
 - 261212 gusta-create-task review/engine-toolkit-261212 complete: T1160–T1165. Provider Codex, Claude independent review (usage 7% weekly). Structural work followed by serialized ARCH-34 comparisons.
 - 261212 gusta-create-task review/engine-toolkit-261212 start. Two scouts finished, six proposals checked against acf048846201.
-- 261212 gusta-self-improve tk12: read-only Codex scout_compute (aggregate, match) and scout_cohesion (other engine boundaries), acf048846201, until 14:00Z. Reusable engine operations, no output changes.
