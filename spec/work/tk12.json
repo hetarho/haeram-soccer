@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:01:52.445Z",
-  "sourceCommit": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
+  "snapshotAt": "2026-12-12T08:17:22.747Z",
+  "sourceCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -32,22 +32,14 @@
   },
   "summary": {
     "total": 13,
-    "completed": 5,
-    "remaining": 8,
+    "completed": 6,
+    "remaining": 7,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 8
+    "unassigned": 7
   },
   "tasks": [
-    {
-      "id": "T1165",
-      "title": "Compute failed-attempt attribution only for consumed ranges",
-      "dep": [
-        "T1164"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1166",
       "title": "Index fitted weights by the move position",
@@ -428,6 +420,9 @@
       "submittedBase": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
       "submissionId": "3ac156b8-ceac-4d95-b78e-1d59588607ee",
       "submittedAt": "2026-12-12T08:00:51.520Z",
+      "integratedCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+      "integratedAt": "2026-12-12T08:04:00.500Z",
+      "cleanedAt": "2026-12-12T08:04:12.876Z",
       "risk": null,
       "review": {
         "id": "83ca1329-f7e1-4ece-91bf-f56c5e4db7a6",
@@ -472,6 +467,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T07:57:58.880Z",
           "finishedAt": "2026-12-12T08:00:51.232Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T08:01:55.243Z",
+          "finishedAt": "2026-12-12T08:03:59.844Z"
+        }
+      ]
+    },
+    {
+      "id": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "group": "tk12",
+      "taskId": "T1165",
+      "tasks": [
+        "T1165"
+      ],
+      "lane": null,
+      "owner": "codex-td65",
+      "contributors": [
+        "codex-td65"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T08:04:13.188Z",
+      "startCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+      "verifiedCommit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+      "submittedBase": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+      "submissionId": "633e5221-5b6b-4902-a11a-df15deba984a",
+      "submittedAt": "2026-12-12T08:15:55.874Z",
+      "risk": null,
+      "review": {
+        "id": "ef3f8dbf-09c6-41e5-8125-21e61a8377a3",
+        "owner": "claude-qr08",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1165 approved. Reviewed diff 211be31..259cc61 (packages/engine/src/aggregate/players.ts, players.unit.test.ts, task file) and the surrounding attributeSide, SideLines buffers, trace creation and callers. The hoisted actorCounts reads the same failed-attempt layout as before. Offside draws use their own afterOffsides copy and other groups read the live own.attempts/own.completed buffers. Nothing mutates those buffers between their fill (players.ts:876-877) and both range reads (:930, :952); the winners' multinomial writes opp.split. The base's recorded?.offsidePairs subtraction for no-offside groups was unreachable, because every trace is created fresh (match.ts:276, lab/match.ts:104, script/recount.ts:53) with emptyTraceMove entries. Output length equals the old own.rows.map length. Draw, pairing and trace order are unchanged. Each recovery range still owns a new array. The new unit case covers multiple offsides, interceptions, touchline and byline exits and recoveries in one group, checks expandGroup, and checks that traced and untraced runs match. Evidence: work counts 64,208→551 distributions in 150 fixtures with equal digests and range requests. The parity run against the immediate pre-task base 211be31 matched 300 fixtures across 2 seeds and 3 eras with identical record, trace, stream and player hashes. One fixed ARCH-34 run (12×10×4, perf-261027, M1 Max, Node 24.22.1) had the same hash 27e39ab4b7599692 on both sides, CPU 0.9794 [0.9724, 0.9872] (faster) and wall 0.9902 [0.9783, 1.0065]. The measured tree and patch SHA-256 are recorded. Task tier d453b534 passed. Integration tests and the combined workload comparison are honestly handed to the host.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1165 timing.json / ab.json load1",
+            "message": "The single ARCH-34 run had one-minute loads of 12.2–18.2 on a 10-core host, despite the 'no concurrent heavy jobs' note. Paired alternation keeps the CPU interval valid and its upper bound is 0.9872. The host's combined aggregate comparison against acf048846 on a quieter machine should confirm that the ~2% CPU gain holds. No change is needed for this submission."
+          }
+        ],
+        "commit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+        "baseCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+        "submissionId": "633e5221-5b6b-4902-a11a-df15deba984a",
+        "createdAt": "2026-12-12T08:16:09.277Z",
+        "finishedAt": "2026-12-12T08:17:17.299Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1165",
+          "commit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+          "at": "2026-12-12T08:15:55.840Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T08:13:06.454Z",
+              "finishedAt": "2026-12-12T08:15:55.613Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T08:13:06.454Z",
+          "finishedAt": "2026-12-12T08:15:55.613Z"
         }
       ]
     }
@@ -1795,6 +1859,226 @@
       "group": "tk12",
       "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
       "taskId": "T1164",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1722,
+      "at": "2026-12-12T08:04:00.077Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T08:01:55.243Z",
+            "finishedAt": "2026-12-12T08:03:59.844Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1723,
+      "at": "2026-12-12T08:04:00.500Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+        "integratedAt": "2026-12-12T08:04:00.500Z"
+      }
+    },
+    {
+      "sequence": 1724,
+      "at": "2026-12-12T08:04:07.371Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1725,
+      "at": "2026-12-12T08:04:12.876Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T08:04:12.876Z"
+      }
+    },
+    {
+      "sequence": 1726,
+      "at": "2026-12-12T08:04:13.188Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+        "group": "tk12",
+        "taskId": "T1165",
+        "tasks": [
+          "T1165"
+        ],
+        "lane": null,
+        "owner": "codex-td65",
+        "contributors": [
+          "codex-td65"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:04:13.188Z",
+        "startCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90"
+      }
+    },
+    {
+      "sequence": 1727,
+      "at": "2026-12-12T08:04:17.775Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1728,
+      "at": "2026-12-12T08:13:06.245Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1729,
+      "at": "2026-12-12T08:15:55.874Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+        "submittedBase": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+        "submissionId": "633e5221-5b6b-4902-a11a-df15deba984a",
+        "submittedAt": "2026-12-12T08:15:55.874Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1165",
+            "commit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+            "at": "2026-12-12T08:15:55.840Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T08:13:06.454Z",
+                "finishedAt": "2026-12-12T08:15:55.613Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T08:13:06.454Z",
+            "finishedAt": "2026-12-12T08:15:55.613Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1730,
+      "at": "2026-12-12T08:16:09.277Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "ef3f8dbf-09c6-41e5-8125-21e61a8377a3",
+          "owner": "claude-qr08",
+          "status": "reviewing",
+          "commit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+          "baseCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+          "submissionId": "633e5221-5b6b-4902-a11a-df15deba984a",
+          "createdAt": "2026-12-12T08:16:09.277Z"
+        }
+      }
+    },
+    {
+      "sequence": 1731,
+      "at": "2026-12-12T08:17:17.299Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "ef3f8dbf-09c6-41e5-8125-21e61a8377a3",
+          "owner": "claude-qr08",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1165 approved. Reviewed diff 211be31..259cc61 (packages/engine/src/aggregate/players.ts, players.unit.test.ts, task file) and the surrounding attributeSide, SideLines buffers, trace creation and callers. The hoisted actorCounts reads the same failed-attempt layout as before. Offside draws use their own afterOffsides copy and other groups read the live own.attempts/own.completed buffers. Nothing mutates those buffers between their fill (players.ts:876-877) and both range reads (:930, :952); the winners' multinomial writes opp.split. The base's recorded?.offsidePairs subtraction for no-offside groups was unreachable, because every trace is created fresh (match.ts:276, lab/match.ts:104, script/recount.ts:53) with emptyTraceMove entries. Output length equals the old own.rows.map length. Draw, pairing and trace order are unchanged. Each recovery range still owns a new array. The new unit case covers multiple offsides, interceptions, touchline and byline exits and recoveries in one group, checks expandGroup, and checks that traced and untraced runs match. Evidence: work counts 64,208→551 distributions in 150 fixtures with equal digests and range requests. The parity run against the immediate pre-task base 211be31 matched 300 fixtures across 2 seeds and 3 eras with identical record, trace, stream and player hashes. One fixed ARCH-34 run (12×10×4, perf-261027, M1 Max, Node 24.22.1) had the same hash 27e39ab4b7599692 on both sides, CPU 0.9794 [0.9724, 0.9872] (faster) and wall 0.9902 [0.9783, 1.0065]. The measured tree and patch SHA-256 are recorded. Task tier d453b534 passed. Integration tests and the combined workload comparison are honestly handed to the host.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1165 timing.json / ab.json load1",
+              "message": "The single ARCH-34 run had one-minute loads of 12.2–18.2 on a 10-core host, despite the 'no concurrent heavy jobs' note. Paired alternation keeps the CPU interval valid and its upper bound is 0.9872. The host's combined aggregate comparison against acf048846 on a quieter machine should confirm that the ~2% CPU gain holds. No change is needed for this submission."
+            }
+          ],
+          "commit": "259cc61b8fb2931eb4bc7fecf6e7b79675b604cd",
+          "baseCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+          "submissionId": "633e5221-5b6b-4902-a11a-df15deba984a",
+          "createdAt": "2026-12-12T08:16:09.277Z",
+          "finishedAt": "2026-12-12T08:17:17.299Z"
+        }
+      }
+    },
+    {
+      "sequence": 1732,
+      "at": "2026-12-12T08:17:17.615Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

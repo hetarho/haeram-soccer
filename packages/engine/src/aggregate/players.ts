@@ -677,6 +677,32 @@ export function attributePlayerFacts(
   return { sides: out, shots: credits.sort((a, b) => a.side - b.side || a.shot - b.shot) };
 }
 
+/**
+ * Passers or runners of a range of failed attempts, in the line order used by script expansion.
+ * An offside draw leaves the remaining counts ready. Otherwise read just the lines needed for
+ * this range. Each range owns its result because recovery credit comes after the other moves.
+ */
+function actorCounts(
+  attempts: readonly number[],
+  completed: readonly number[],
+  afterOffsides: readonly number[] | undefined,
+  offset: number,
+  count: number,
+): number[] {
+  const counts = Array<number>(attempts.length).fill(0);
+  const end = offset + count;
+  let start = 0;
+  for (let line = 0; line < attempts.length && start < end; line++) {
+    const failed = afterOffsides ? afterOffsides[line]! : attempts[line]! - completed[line]!;
+    const next = start + failed;
+    const from = Math.max(start, offset),
+      to = Math.min(next, end);
+    if (to > from) counts[line] = to - from;
+    start = next;
+  }
+  return counts;
+}
+
 function attributeSide(
   r: Rng,
   period: AggregatePeriod,
@@ -859,31 +885,29 @@ function attributeSide(
       if (attempts[line]! > 0)
         creditMove(own.rows[line]!, traits, attempts[line]!, completed[line]!, broke[line]!);
     const recorded = moveTrace?.[index];
-    // Without a trace, only offside pairs are needed for the failed-attempt deductions below.
-    let offsidePairs = recorded?.offsidePairs;
     if (recorded) {
       recorded.attempts = attempts.slice();
       recorded.completed = completed.slice();
       recorded.broke = broke.slice();
     }
+    let afterOffsides: number[] | undefined;
     if (move.offside > 0) {
       let offside: number[];
       if (placed) {
         offside = own.split.fill(0);
-        const failed = attempts.map((a, line) => a - completed[line]!);
+        afterOffsides = attempts.map((a, line) => a - completed[line]!);
         const receivers = own.weightsAt(period, ROLES.offside, move.to, true);
-        offsidePairs = [];
-        if (recorded) recorded.offsidePairs = offsidePairs;
+        if (recorded) recorded.offsidePairs = [];
         for (let k = 0; k < move.offside; k++) {
-          const actor = weightedIndex(r, failed);
-          failed[actor]!--;
+          const actor = weightedIndex(r, afterOffsides);
+          afterOffsides[actor]!--;
           const eligible = receivers.map((w, line) => {
             const span = commonSpan(ownSpans[actor]!, ownSpans[line]!);
             return line !== actor && span.to > span.from ? w : 0;
           });
           const receiver = weightedIndex(r, eligible);
           offside[receiver]!++;
-          offsidePairs.push({ actor, receiver });
+          recorded?.offsidePairs?.push({ actor, receiver });
         }
       } else {
         offside = multinomialInto(r, move.offside, own.weights(period, ROLES.offside), own.split);
@@ -892,24 +916,6 @@ function attributeSide(
         own.rows[line]!.detail[PD.offsides]! += offside[line]!;
       if (recorded) recorded.offside = offside.slice();
     }
-    // This is the same failed-attempt order the detail expands, after its explicit offsides.
-    const failures = placed ? attempts.map((a, line) => a - completed[line]!) : [];
-    if (offsidePairs) for (const pair of offsidePairs) failures[pair.actor]!--;
-    // The failed attempts laid out line by line, `failures[line]` each: how many of positions
-    // `offset`..`offset + count` fall on each line, read without building the layout (T983).
-    const actorCounts = (offset: number, count: number) => {
-      const counts = own.rows.map(() => 0);
-      const end = offset + count;
-      let start = 0;
-      for (let line = 0; line < failures.length && start < end; line++) {
-        const next = start + failures[line]!;
-        const from = Math.max(start, offset),
-          to = Math.min(next, end);
-        if (to > from) counts[line]! += to - from;
-        start = next;
-      }
-      return counts;
-    };
     // The ball won from this group: interceptions where the pass was played to, tackles on a
     // failed carry or take-on where it started; in the winner's high-turnover zone (MATCH-13) each
     // starts a high turnover, as does a loose ball recovered there (ledger.ts `looseBalls`).
@@ -920,7 +926,15 @@ function attributeSide(
         loose.push(traits.toBand, k);
         looseMoves?.push(index);
         if (placed)
-          looseActors.push(actorCounts(move.intercepted + move.outTouch + move.outByline, k));
+          looseActors.push(
+            actorCounts(
+              attempts,
+              completed,
+              afterOffsides,
+              move.intercepted + move.outTouch + move.outByline,
+              k,
+            ),
+          );
       }
     }
     const won = pass ? move.intercepted : move.attempts - move.completed;
@@ -935,7 +949,7 @@ function attributeSide(
         opp.split,
       );
       if (placed) {
-        const actors = actorCounts(0, won);
+        const actors = actorCounts(attempts, completed, afterOffsides, 0, won);
         if (recorded || !canPairInLineOrder(actors, split, ownSpans, oppSpans)) {
           const pairs = pairParticipants(
             actors,
