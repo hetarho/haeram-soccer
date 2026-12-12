@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { units as eventUnits } from '../staging/frame-events';
+import { MATCH_MOTION_CONFIG, toUnits as motionUnits } from './motion';
 import {
   attackFrame,
   bandOf,
@@ -17,6 +19,7 @@ import {
   toUnits,
   type Point,
 } from './pitch';
+import { SPOTS } from './spots';
 
 describe('grid pitch', () => {
   it('maps every lane and band edge to the right cell', () => {
@@ -82,6 +85,31 @@ describe('grid pitch', () => {
     expect(y2).toBeCloseTo(75, 9);
     expect(toUnits([21, 17], 3)).toEqual(toUnits([21, 17], 1));
     expect(toUnits([21, 17], 4)).toEqual(toUnits([21, 17], 2));
+  });
+
+  it('keeps all formation spots unmirrored even at map indices 2 and 4', () => {
+    for (const tactic of ['balanced', 'possession', 'counter', 'press'] as const) {
+      expect(MATCH_MOTION_CONFIG.formations[tactic]).toEqual(
+        SPOTS[tactic].map((p) => toUnits(p, 1)),
+      );
+    }
+  });
+
+  it('returns fresh unclamped playback coordinates for motion and events', () => {
+    for (const p of [
+      [0, 0],
+      [105, 68],
+      [-8, -1.72],
+      [107, -3],
+      [-2, 70],
+    ] as const) {
+      const x = (p[0] * 100) / 105;
+      const y = (p[1] * 100) / 68;
+      const pairs = [motionUnits(p), eventUnits(p), toUnits(p, 1), toUnits(p, 3)];
+      for (const pair of pairs) expect(pair).toEqual([x, y]);
+      expect(new Set(pairs).size).toBe(pairs.length);
+      for (const period of [2, 4] as const) expect(toUnits(p, period)).toEqual([100 - x, 100 - y]);
+    }
   });
 
   it('knows the penalty box and goal area', () => {

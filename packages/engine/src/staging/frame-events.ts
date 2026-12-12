@@ -3,12 +3,12 @@ import type { ScriptBeat } from '../../../contracts/src/match-script';
 import { message as sourceMessage } from '../../../contracts/src/messages';
 import type { MatchEvent } from '../../../contracts/src/types';
 import { describe, type CommentaryEntry } from '../match/commentary';
-import { attackFrame, cellOf } from '../match/pitch';
+import { attackFrame, cellOf, playbackUnits as units } from '../match/pitch';
 import { isPassLike, isRestartKind } from '../script/types';
 import type { StageEvent, StagingId } from './staging';
-import type { Vec } from './types';
 
-export const units = (p: Vec): [number, number] => [(p[0] * 100) / 105, (p[1] * 100) / 68];
+export { units };
+
 export interface FrameIdentity {
   ids: [string[], string[]];
   names: [string[], string[]];
