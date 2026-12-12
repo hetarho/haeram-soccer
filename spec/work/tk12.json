@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:43:41.174Z",
-  "sourceCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+  "snapshotAt": "2026-12-12T10:53:15.318Z",
+  "sourceCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -41,12 +41,12 @@
   },
   "summary": {
     "total": 22,
-    "completed": 17,
-    "remaining": 5,
+    "completed": 18,
+    "remaining": 4,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 5
+    "unassigned": 4
   },
   "tasks": [
     {
@@ -62,14 +62,6 @@
       "title": "Read shortlist picks only for actionable mediation requests",
       "dep": [
         "T1175"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "T1177",
-      "title": "Use the same shuffle for script minute distribution",
-      "dep": [
-        "T1169"
       ],
       "status": "todo"
     },
@@ -1307,6 +1299,9 @@
       "submittedBase": "0c70d29859fc76396a459cbe3725ddcdea39f942",
       "submissionId": "7c55292d-2b05-45ff-b836-8cf1544642ad",
       "submittedAt": "2026-12-12T10:42:40.848Z",
+      "integratedCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+      "integratedAt": "2026-12-12T10:43:50.548Z",
+      "cleanedAt": "2026-12-12T10:44:01.500Z",
       "risk": null,
       "review": {
         "id": "05ed1da2-f39f-4456-a219-cca97f5bf8d8",
@@ -1356,6 +1351,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T10:41:59.436Z",
           "finishedAt": "2026-12-12T10:42:40.556Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T10:43:44.210Z",
+          "finishedAt": "2026-12-12T10:43:50.009Z"
+        }
+      ]
+    },
+    {
+      "id": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "group": "tk12",
+      "taskId": "T1177",
+      "tasks": [
+        "T1177"
+      ],
+      "lane": null,
+      "owner": "codex-td77",
+      "contributors": [
+        "codex-td77"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:44:01.841Z",
+      "startCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+      "verifiedCommit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+      "submittedBase": "ba378be67c5517f8dfac1f38519f50426b50566b",
+      "submissionId": "6602be40-2c83-416b-9b79-14ea7126241d",
+      "submittedAt": "2026-12-12T10:52:26.712Z",
+      "risk": null,
+      "review": {
+        "id": "3e224f5a-1b58-4242-aa50-0d3f7f021576",
+        "owner": "claude-qr20",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1177 approved (reviewer claude-qr20, review 3e224f5a, base ba378be67 → submission bd5b59d01). I compared the diff with the implementation. The inline loop that was removed from touches.ts:38-43 matches shuffle.ts:4-9 exactly: it runs from i = length-1 down to 1, calls integer(rng, 0, i) and swaps out[i] with out[j]. The result is the same permutation from the same draws and the same number of draws. Each stream gets its own seed as before: `${seed}:script:deal:${side}` for events and `fouls:${side}` for fouls, with the copy made before the shuffle (`[...ids]`). The loop order is unchanged: side 0 then side 1, events before fouls on each side. Fixed minutes are also unchanged. Shot sources and booked fouls are set before the open rows are collected, and dealFixed and the production writer are untouched. The import graph keeps ARCH-33/ARCH-4 leaf status because shuffle.ts imports only primitives. No new export or entry point was added, and the module's exports are the same. The new test pins baseline values for four unfixed events and four unfixed fouls on each side. Its expected permutations differ by side and between deal and fouls labels, so it catches swapped labels, which the in-memory negative control in parity.json confirms. The existing test at touches.test.ts:65 still pins the fixed shot-source minutes. The parity evidence compared assignments against the immediate baseline: 128 seeds × 8 fixtures, with all 338,304 event minutes, 52,736 foul minutes, 5,888 pinned events, 512 pinned fouls and 381,056 draws matching, along with stream labels and next draws. The ARCH-30 task tier result is recorded. The submission makes no speed claim, and integration and browser checks are honestly handed off to the host batch and CI.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/script/touches.test.ts:78-89 (T1177)",
+            "message": "Optional: the new pinned case has only open rows. The off-repo parity harness covers rows with fixed and open minutes mixed together, and the test at line 65 covers fixed shot sources alone. One booked foul or shot-sourced event in this fixture would also pin in-repo that fixed rows are left out of the shuffled pool (and so out of all.length). Not required for approval."
+          }
+        ],
+        "commit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+        "baseCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+        "submissionId": "6602be40-2c83-416b-9b79-14ea7126241d",
+        "createdAt": "2026-12-12T10:52:35.829Z",
+        "finishedAt": "2026-12-12T10:53:10.736Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1177",
+          "commit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+          "at": "2026-12-12T10:52:26.679Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T10:49:44.655Z",
+              "finishedAt": "2026-12-12T10:52:26.473Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T10:49:44.655Z",
+          "finishedAt": "2026-12-12T10:52:26.473Z"
         }
       ]
     }
@@ -5483,6 +5547,226 @@
       "group": "tk12",
       "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
       "taskId": "T1181",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1859,
+      "at": "2026-12-12T10:43:50.226Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T10:43:44.210Z",
+            "finishedAt": "2026-12-12T10:43:50.009Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1860,
+      "at": "2026-12-12T10:43:50.549Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+        "integratedAt": "2026-12-12T10:43:50.548Z"
+      }
+    },
+    {
+      "sequence": 1861,
+      "at": "2026-12-12T10:43:56.307Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1862,
+      "at": "2026-12-12T10:44:01.500Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T10:44:01.500Z"
+      }
+    },
+    {
+      "sequence": 1863,
+      "at": "2026-12-12T10:44:01.841Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+        "group": "tk12",
+        "taskId": "T1177",
+        "tasks": [
+          "T1177"
+        ],
+        "lane": null,
+        "owner": "codex-td77",
+        "contributors": [
+          "codex-td77"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:44:01.841Z",
+        "startCommit": "ba378be67c5517f8dfac1f38519f50426b50566b"
+      }
+    },
+    {
+      "sequence": 1864,
+      "at": "2026-12-12T10:44:06.765Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1865,
+      "at": "2026-12-12T10:49:44.431Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1866,
+      "at": "2026-12-12T10:52:26.712Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+        "submittedBase": "ba378be67c5517f8dfac1f38519f50426b50566b",
+        "submissionId": "6602be40-2c83-416b-9b79-14ea7126241d",
+        "submittedAt": "2026-12-12T10:52:26.712Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1177",
+            "commit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+            "at": "2026-12-12T10:52:26.679Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T10:49:44.655Z",
+                "finishedAt": "2026-12-12T10:52:26.473Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T10:49:44.655Z",
+            "finishedAt": "2026-12-12T10:52:26.473Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1867,
+      "at": "2026-12-12T10:52:35.829Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "3e224f5a-1b58-4242-aa50-0d3f7f021576",
+          "owner": "claude-qr20",
+          "status": "reviewing",
+          "commit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+          "baseCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+          "submissionId": "6602be40-2c83-416b-9b79-14ea7126241d",
+          "createdAt": "2026-12-12T10:52:35.829Z"
+        }
+      }
+    },
+    {
+      "sequence": 1868,
+      "at": "2026-12-12T10:53:10.736Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "3e224f5a-1b58-4242-aa50-0d3f7f021576",
+          "owner": "claude-qr20",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1177 approved (reviewer claude-qr20, review 3e224f5a, base ba378be67 → submission bd5b59d01). I compared the diff with the implementation. The inline loop that was removed from touches.ts:38-43 matches shuffle.ts:4-9 exactly: it runs from i = length-1 down to 1, calls integer(rng, 0, i) and swaps out[i] with out[j]. The result is the same permutation from the same draws and the same number of draws. Each stream gets its own seed as before: `${seed}:script:deal:${side}` for events and `fouls:${side}` for fouls, with the copy made before the shuffle (`[...ids]`). The loop order is unchanged: side 0 then side 1, events before fouls on each side. Fixed minutes are also unchanged. Shot sources and booked fouls are set before the open rows are collected, and dealFixed and the production writer are untouched. The import graph keeps ARCH-33/ARCH-4 leaf status because shuffle.ts imports only primitives. No new export or entry point was added, and the module's exports are the same. The new test pins baseline values for four unfixed events and four unfixed fouls on each side. Its expected permutations differ by side and between deal and fouls labels, so it catches swapped labels, which the in-memory negative control in parity.json confirms. The existing test at touches.test.ts:65 still pins the fixed shot-source minutes. The parity evidence compared assignments against the immediate baseline: 128 seeds × 8 fixtures, with all 338,304 event minutes, 52,736 foul minutes, 5,888 pinned events, 512 pinned fouls and 381,056 draws matching, along with stream labels and next draws. The ARCH-30 task tier result is recorded. The submission makes no speed claim, and integration and browser checks are honestly handed off to the host batch and CI.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/script/touches.test.ts:78-89 (T1177)",
+              "message": "Optional: the new pinned case has only open rows. The off-repo parity harness covers rows with fixed and open minutes mixed together, and the test at line 65 covers fixed shot sources alone. One booked foul or shot-sourced event in this fixture would also pin in-repo that fixed rows are left out of the shuffled pool (and so out of all.length). Not required for approval."
+            }
+          ],
+          "commit": "bd5b59d0181ba470e1d4f4f3cbadb63ba343ae09",
+          "baseCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+          "submissionId": "6602be40-2c83-416b-9b79-14ea7126241d",
+          "createdAt": "2026-12-12T10:52:35.829Z",
+          "finishedAt": "2026-12-12T10:53:10.736Z"
+        }
+      }
+    },
+    {
+      "sequence": 1869,
+      "at": "2026-12-12T10:53:11.021Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

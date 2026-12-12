@@ -1,8 +1,9 @@
 // Touches of a fitted script (T820): every settled attempt, shot and foul dealt a minute, then
 // gathered into players' spells on the ball. Pure functions of the settled match and the seed; the
-// only randomness is `createRng(seed)`'s forks (-> ARCH-5).
+// minute deal uses separate seeded streams for each side's events and fouls (→ARCH-5).
 import { SCRIPT_CONFIG } from './config';
-import { random, integer } from '../primitives';
+import { random } from '../primitives';
+import { shuffleInPlace } from '../shuffle';
 import { EV, EVENT_KINDS, EVENT_RESULTS, FO, SH, SHOT_KINDS } from './codes';
 import type { MatchDetail as Settled } from './detail';
 import type { TeamId } from './types';
@@ -37,10 +38,7 @@ export const isCarryEvent = (row: readonly number[]): boolean =>
 function shuffled(ids: number[], seed: string, label: string): number[] {
   const rng = random(`${seed}:script:${label}`);
   const out = [...ids];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = integer(rng, 0, i);
-    [out[i], out[j]] = [out[j]!, out[i]!];
-  }
+  shuffleInPlace(out, rng);
   return out;
 }
 
