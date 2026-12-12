@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:50:23.611Z",
-  "sourceCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+  "snapshotAt": "2026-12-12T09:03:52.236Z",
+  "sourceCommit": "dace32c938f80a4381e0998bf80e493b9f7c1a53",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -27,27 +27,23 @@
       "T1169",
       "T1170",
       "T1171",
-      "T1172"
+      "T1172",
+      "T1173",
+      "T1174",
+      "T1175",
+      "T1176"
     ]
   },
   "summary": {
-    "total": 13,
-    "completed": 8,
-    "remaining": 5,
+    "total": 17,
+    "completed": 9,
+    "remaining": 8,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 5
+    "unassigned": 8
   },
   "tasks": [
-    {
-      "id": "T1168",
-      "title": "Use one circle schedule for domestic and European groups",
-      "dep": [
-        "T1163"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1169",
       "title": "Share the deterministic shuffle across four game systems",
@@ -71,6 +67,40 @@
       "title": "Reuse performed events as a watched match advances",
       "dep": [
         "T1171"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1173",
+      "title": "Keep numeric pitch geometry independent of message resources",
+      "dep": [
+        "T1172"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1174",
+      "title": "Pin portable random words and demonstrate independent engine operations",
+      "dep": [
+        "T1168",
+        "T1169",
+        "T1173"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1175",
+      "title": "Answer a scouting membership question without rebuilding the lineup",
+      "dep": [
+        "T1174"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1176",
+      "title": "Read shortlist picks only for actionable mediation requests",
+      "dep": [
+        "T1175"
       ],
       "status": "todo"
     }
@@ -630,6 +660,9 @@
       "submittedBase": "24aa55376fad8891508fd432e236a02fe0caafc8",
       "submissionId": "ce9685f0-01de-4ce4-a56a-9194407b2f2c",
       "submittedAt": "2026-12-12T08:49:20.823Z",
+      "integratedCommit": "768b3318a08b3ece1455c44525fb6dd2fda2f42f",
+      "integratedAt": "2026-12-12T08:52:42.282Z",
+      "cleanedAt": "2026-12-12T08:52:54.035Z",
       "risk": null,
       "review": {
         "id": "e863c61d-4381-406f-8e66-26b90dc0afe9",
@@ -674,6 +707,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T08:46:47.368Z",
           "finishedAt": "2026-12-12T08:49:20.348Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T08:50:26.615Z",
+          "finishedAt": "2026-12-12T08:52:41.495Z"
+        }
+      ]
+    },
+    {
+      "id": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "group": "tk12",
+      "taskId": "T1168",
+      "tasks": [
+        "T1168"
+      ],
+      "lane": null,
+      "owner": "codex-td68",
+      "contributors": [
+        "codex-td68"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T08:52:54.350Z",
+      "startCommit": "768b3318a08b3ece1455c44525fb6dd2fda2f42f",
+      "verifiedCommit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+      "submittedBase": "dace32c938f80a4381e0998bf80e493b9f7c1a53",
+      "submissionId": "ffdd060e-f360-4726-b54b-e721045df89d",
+      "submittedAt": "2026-12-12T09:02:50.684Z",
+      "risk": null,
+      "review": {
+        "id": "684a5ea8-f3ee-4d7c-92b3-0f3fc1635545",
+        "owner": "claude-qr11",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1168 approved (reviewer claude-qr11, review 684a5ea8). The diff from dace32c9 to 529cc4d1 replaces both per-round ring.splice rotations with one shared function, forEachRoundRobinPair. It works out positions from an offset, and I checked by hand that it matches the original circle method. After r rotations, position p≥1 held original index ((p−1−r) mod (n−1))+1. The new at() gives the same value: p−r when that is positive, otherwise p−r+cycle, which stays within 1..cycle because r<cycle. For odd sizes the virtual bye is participants[length], which is undefined. It is skipped by the == null check, the same way the old null pad was. Position zero stays fixed. The venue flip ((offset%2===1) !== returnLeg), slot indices with gaps at byes, round counts, and global round conversion Math.floor(round*globalRounds/rounds)+1 all match the originals. Fixture IDs, groupKey and country are still taken from the post-swap home club. Edge cases also match: 0 or 1 participants produce nothing (the old size-1 ring [x,null] gave no pairs), European partial groups still work, and blank European IDs are still dropped by the caller's home && away check. My hand trace of the new [4,0,7,1] unit case matches the original rotation. The europe.ts emptyTable import now comes from league-fixtures, which season.ts already re-exported, so it is the same function and one fewer orchestration import. forEachRoundRobinPair is not added to the package barrel, because index.ts re-exports season, which re-exports only named symbols. league-fixtures still imports only the primitives module at runtime. Evidence reviewed: the task result, the README recipe, and the claims of a differential comparison over sizes 0–48 and the 1950 catalog (8,502 fixtures, digest matched) plus task-tier check-8de38969 passing. This is a structural change with no speed claim, so the ARCH-34 timing requirement does not apply. world.test.ts, europe.test.ts and the batch are correctly handed off to the host.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1168 .tmp/t1168/compare.mjs",
+            "message": "The differential comparison script and its digests exist only in the untracked .tmp folder for the host to collect. If later reviews need to rerun the parity check, consider keeping the recipe and digests in versioned artifacts. This does not block approval because this is not a calibration experiment under ARCH-33."
+          }
+        ],
+        "commit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+        "baseCommit": "dace32c938f80a4381e0998bf80e493b9f7c1a53",
+        "submissionId": "ffdd060e-f360-4726-b54b-e721045df89d",
+        "createdAt": "2026-12-12T09:03:01.990Z",
+        "finishedAt": "2026-12-12T09:03:48.527Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1168",
+          "commit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+          "at": "2026-12-12T09:02:50.652Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T08:59:56.469Z",
+              "finishedAt": "2026-12-12T09:02:50.408Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T08:59:56.469Z",
+          "finishedAt": "2026-12-12T09:02:50.408Z"
         }
       ]
     }
@@ -2667,6 +2769,255 @@
       "group": "tk12",
       "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
       "taskId": "T1167",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1755,
+      "at": "2026-12-12T08:52:41.915Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T08:50:26.615Z",
+            "finishedAt": "2026-12-12T08:52:41.495Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1756,
+      "at": "2026-12-12T08:52:42.282Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "768b3318a08b3ece1455c44525fb6dd2fda2f42f",
+        "integratedAt": "2026-12-12T08:52:42.282Z"
+      }
+    },
+    {
+      "sequence": 1757,
+      "at": "2026-12-12T08:52:48.348Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1758,
+      "at": "2026-12-12T08:52:54.035Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T08:52:54.035Z"
+      }
+    },
+    {
+      "sequence": 1759,
+      "at": "2026-12-12T08:52:54.350Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+        "group": "tk12",
+        "taskId": "T1168",
+        "tasks": [
+          "T1168"
+        ],
+        "lane": null,
+        "owner": "codex-td68",
+        "contributors": [
+          "codex-td68"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:52:54.350Z",
+        "startCommit": "768b3318a08b3ece1455c44525fb6dd2fda2f42f"
+      }
+    },
+    {
+      "sequence": 1760,
+      "at": "2026-12-12T08:53:00.014Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1761,
+      "at": "2026-12-12T08:58:56.107Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1160",
+          "T1161",
+          "T1162",
+          "T1163",
+          "T1164",
+          "T1165",
+          "T1166",
+          "T1167",
+          "T1168",
+          "T1169",
+          "T1170",
+          "T1171",
+          "T1172",
+          "T1173",
+          "T1174",
+          "T1175",
+          "T1176"
+        ]
+      }
+    },
+    {
+      "sequence": 1762,
+      "at": "2026-12-12T08:59:56.287Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1763,
+      "at": "2026-12-12T09:02:50.684Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+        "submittedBase": "dace32c938f80a4381e0998bf80e493b9f7c1a53",
+        "submissionId": "ffdd060e-f360-4726-b54b-e721045df89d",
+        "submittedAt": "2026-12-12T09:02:50.684Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1168",
+            "commit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+            "at": "2026-12-12T09:02:50.652Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T08:59:56.469Z",
+                "finishedAt": "2026-12-12T09:02:50.408Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T08:59:56.469Z",
+            "finishedAt": "2026-12-12T09:02:50.408Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1764,
+      "at": "2026-12-12T09:03:01.990Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "684a5ea8-f3ee-4d7c-92b3-0f3fc1635545",
+          "owner": "claude-qr11",
+          "status": "reviewing",
+          "commit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+          "baseCommit": "dace32c938f80a4381e0998bf80e493b9f7c1a53",
+          "submissionId": "ffdd060e-f360-4726-b54b-e721045df89d",
+          "createdAt": "2026-12-12T09:03:01.990Z"
+        }
+      }
+    },
+    {
+      "sequence": 1765,
+      "at": "2026-12-12T09:03:48.527Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "684a5ea8-f3ee-4d7c-92b3-0f3fc1635545",
+          "owner": "claude-qr11",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1168 approved (reviewer claude-qr11, review 684a5ea8). The diff from dace32c9 to 529cc4d1 replaces both per-round ring.splice rotations with one shared function, forEachRoundRobinPair. It works out positions from an offset, and I checked by hand that it matches the original circle method. After r rotations, position p≥1 held original index ((p−1−r) mod (n−1))+1. The new at() gives the same value: p−r when that is positive, otherwise p−r+cycle, which stays within 1..cycle because r<cycle. For odd sizes the virtual bye is participants[length], which is undefined. It is skipped by the == null check, the same way the old null pad was. Position zero stays fixed. The venue flip ((offset%2===1) !== returnLeg), slot indices with gaps at byes, round counts, and global round conversion Math.floor(round*globalRounds/rounds)+1 all match the originals. Fixture IDs, groupKey and country are still taken from the post-swap home club. Edge cases also match: 0 or 1 participants produce nothing (the old size-1 ring [x,null] gave no pairs), European partial groups still work, and blank European IDs are still dropped by the caller's home && away check. My hand trace of the new [4,0,7,1] unit case matches the original rotation. The europe.ts emptyTable import now comes from league-fixtures, which season.ts already re-exported, so it is the same function and one fewer orchestration import. forEachRoundRobinPair is not added to the package barrel, because index.ts re-exports season, which re-exports only named symbols. league-fixtures still imports only the primitives module at runtime. Evidence reviewed: the task result, the README recipe, and the claims of a differential comparison over sizes 0–48 and the 1950 catalog (8,502 fixtures, digest matched) plus task-tier check-8de38969 passing. This is a structural change with no speed claim, so the ARCH-34 timing requirement does not apply. world.test.ts, europe.test.ts and the batch are correctly handed off to the host.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1168 .tmp/t1168/compare.mjs",
+              "message": "The differential comparison script and its digests exist only in the untracked .tmp folder for the host to collect. If later reviews need to rerun the parity check, consider keeping the recipe and digests in versioned artifacts. This does not block approval because this is not a calibration experiment under ARCH-33."
+            }
+          ],
+          "commit": "529cc4d1123e7d1548974c5cff811ea488822c60",
+          "baseCommit": "dace32c938f80a4381e0998bf80e493b9f7c1a53",
+          "submissionId": "ffdd060e-f360-4726-b54b-e721045df89d",
+          "createdAt": "2026-12-12T09:03:01.990Z",
+          "finishedAt": "2026-12-12T09:03:48.527Z"
+        }
+      }
+    },
+    {
+      "sequence": 1766,
+      "at": "2026-12-12T09:03:48.763Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6fd5d810-cbde-42de-8bdf-03d564984ff4",
+      "taskId": "T1168",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -74,7 +74,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1168 | Use one circle schedule for domestic and European groups | ARCH | T1163 | todo |
 | T1169 | Share the deterministic shuffle across four game systems | ARCH | - | todo |
 | T1170 | Classify budget entries once and share exact owner totals | ARCH | - | todo |
 | T1171 | Share the unmirrored conversion from metres to playback units | ARCH | - | todo |
@@ -98,7 +97,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 13 | 8 | 5 | 0 | 0 | 0 | 2026-12-12T08:50:23.611Z | [history](work/tk12.json) |
+| tk12 | 2 | 17 | 9 | 8 | 0 | 0 | 0 | 2026-12-12T09:03:52.236Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks

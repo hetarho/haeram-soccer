@@ -11,7 +11,7 @@ import { broadcastQuote } from './quotes';
 import type { MatchResult } from './finance';
 import { clubOf } from './player-state';
 import { initialElo } from './world';
-import { emptyTable } from './season';
+import { emptyTable, forEachRoundRobinPair } from './league-fixtures';
 import { credit } from './transactions';
 import { installMissingIdentities } from './club-identity';
 import { currentDay, ROUND_INTERVAL_DAYS, SEASON_ROUNDS } from './calendar';
@@ -130,19 +130,9 @@ export function leaguePhasePairs(ids: string[], games: number) {
 function groupPairs(ids: string[], size: number, double: boolean) {
   const result: [string, string, number][] = [];
   for (let g = 0; g < ids.length; g += size) {
-    const ring: (string | null)[] = ids.slice(g, g + size);
-    if (ring.length % 2) ring.push(null);
-    const n = ring.length;
-    for (let r = 0; r < (n - 1) * (double ? 2 : 1); r++) {
-      for (let i = 0; i < n / 2; i++) {
-        let a = ring[i],
-          b = ring[n - 1 - i];
-        if (!a || !b) continue;
-        if (((r % (n - 1)) % 2 === 1) !== r >= n - 1) [a, b] = [b, a];
-        result.push([a, b, r + 1]);
-      }
-      ring.splice(1, 0, ring.pop()!);
-    }
+    forEachRoundRobinPair(ids.slice(g, g + size), double, (home, away, round) => {
+      if (home && away) result.push([home, away, round + 1]);
+    });
   }
   return result;
 }
