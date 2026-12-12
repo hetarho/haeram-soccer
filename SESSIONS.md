@@ -333,6 +333,7 @@
 - 261212 decided review/engine-toolkit-261212: 261212 local self-improve delegation until 23:00 KST, acf048846201. F1–F3/F6 remove duplicated probability and grouping work and world import cycles. F4/F5 keep only measured aggregate CPU reductions under ARCH-34 with equal outputs (alt: leave unconfirmed optimizations out). Internal engine reuse only, no rule, precision, save, public API or gate changes.
 
 ## log
+- 261212 tk12 T1160 Codex draw_worker/codex-td60 fa589690 and T1161 Codex discipline_worker/codex-td61 e230c6a4. Review all by Claude. gu12 gate holds planning commit 7ace2243e.
 - 261212 gusta-create-task review/engine-toolkit-261212 complete: T1160–T1165. Provider Codex, Claude independent review (usage 7% weekly). Structural work followed by serialized ARCH-34 comparisons.
 - 261212 gusta-create-task review/engine-toolkit-261212 start. Two scouts finished, six proposals checked against acf048846201.
 - 261212 gusta-self-improve tk12: read-only Codex scout_compute (aggregate, match) and scout_cohesion (other engine boundaries), acf048846201, until 14:00Z. Reusable engine operations, no output changes.
@@ -352,4 +353,3 @@
 - 261201 chd01 landed with tr02 T1146 as 0.8.38 (a127038bf, verify:batch passed); CI 46690311704 failed one journey reading effects on the board, f61698b2b fixed it, CI 46694047204 green
 - 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
 - 261201 gusta-update-ssot WEB start (design chd01 fb889f610)
-- 261201 design strategy board: tiles open by ›, effects page, compact theme choice plates, delegated settings take back after a warning; clubhouse office entrance as one card
