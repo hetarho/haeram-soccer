@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import type { Player, World } from '../../contracts/src/types';
+import { strictArrivalStart } from './arrival-selection';
+import { adaptationStart } from './player';
+import { ownStarters } from './world';
 import { ATTRIBUTES } from '../../contracts/src/player';
 import { canonical } from '../../contracts/src/index';
 import { marketCandidate, worldMarketFixture } from './world-market.testkit';
@@ -107,6 +111,54 @@ describe('likely takers in the chief scout list (→CLUB-51)', () => {
         (BigInt(offer.player.wage) * 2n).toString(),
       );
     }
+  });
+
+  it('matches a fresh XI for strict wins, exclusions, tied slots and replacements', () => {
+    const { w, stars } = fixture();
+    for (const player of w.players)
+      player.adaptation = adaptationStart(player.personality.adaptability, 'domestic');
+    const keeper = ownStarters(w)[0]!;
+    const context = termsSearchContext(w);
+    const check = (
+      world: World,
+      player: Player,
+      strict?: boolean,
+      search = termsSearchContext(world),
+    ) => {
+      const offer = {
+        player,
+        fee: '0',
+        loanFee: '0',
+        freeAgent: true,
+        available: true,
+        foreign: false,
+      };
+      const arriving = {
+        ...player,
+        adaptation: adaptationStart(player.personality.adaptability, 'domestic'),
+      };
+      const fresh = ownStarters({
+        ...world,
+        players: [...world.players.filter((p) => p.id !== player.id), arriving],
+      });
+      const owned = world.players.some((p) => p.id === player.id && p.status === 'active');
+      const expected = !owned && fresh.some((p) => p.id === player.id);
+      expect(strictArrivalStart(world, offer, search.arrivals())).toBe(strict);
+      expect(resolvedTermsContext(world, { player, offer, step: 1 }, search).wouldStart).toBe(
+        expected,
+      );
+    };
+    check(w, stars, true, context);
+    check(w, { ...stars, fatigue: 800 }, false, context);
+    check(w, { ...keeper, id: ' ' + keeper.id }, undefined, context);
+    check(w, { ...keeper, id: keeper.id + '-twin' }, undefined, context);
+    check(w, keeper, undefined, context);
+    check(w, { ...stars, injury: { year: w.year, day: 400, label: 'test' } });
+    check(w, { ...stars, fatigue: Number.NaN });
+    check({ ...w, players: [...w.players, { ...stars, status: 'sold' }] }, stars);
+    check({ ...w, players: [...w.players, { ...keeper }] }, stars);
+    check({ ...w, players: w.players.slice(0, 7) }, stars);
+    check({ ...w, tactic: 'press' }, stars, undefined, context);
   });
 
   it('refreshes both caches for same-revision reputation, tactic, XI and Europe changes', () => {

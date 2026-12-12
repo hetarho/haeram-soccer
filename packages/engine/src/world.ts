@@ -466,6 +466,7 @@ import {
 } from './lineup';
 export { lineup, selectionValue, xiRating };
 import { isInjured } from './player-state';
+import { compareArrival } from './arrival-selection';
 export { injuryDaysLeft, isInjured } from './player-state';
 /**
  * The own club's starting XI: the manager's automatic choice among fit players (→CLUB-6); an
@@ -551,18 +552,9 @@ export function startersWithArrival(w: World, arriving: Player, base?: ArrivalBa
   const known = base?.w === w ? base : undefined;
   if (known?.floor && arriving.status === 'active' && !known.active.has(arriving.id)) {
     if (isInjured(w, arriving)) return [...known.xi];
-    const slots = formationOf(w.tactic),
-      width = slots.length,
-      multiplier = ownMultiplier(arriving),
-      row = new Float64Array(width);
-    let below = true,
-      finite = true;
-    for (let s = 0; s < width; s++) {
-      const value = selectionValue(arriving, slots[s]!, w.manager, w.year, multiplier);
-      row[s] = value;
-      if (!(value < known.floor[s]!)) below = false;
-      if (!Number.isFinite(value)) finite = false;
-    }
+    const width = formationOf(w.tactic).length,
+      row = new Float64Array(width),
+      { below, finite } = compareArrival(w, arriving, known.floor, row);
     if (below) return [...known.xi];
     if (finite && known.fit && known.values) {
       const n = known.fit.length,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T11:02:16.327Z",
-  "sourceCommit": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
+  "snapshotAt": "2026-12-12T11:18:29.553Z",
+  "sourceCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -41,22 +41,14 @@
   },
   "summary": {
     "total": 22,
-    "completed": 19,
-    "remaining": 3,
+    "completed": 20,
+    "remaining": 2,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T1175",
-      "title": "Answer a scouting membership question without rebuilding the lineup",
-      "dep": [
-        "T1174"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1176",
       "title": "Read shortlist picks only for actionable mediation requests",
@@ -1444,6 +1436,9 @@
       "submittedBase": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
       "submissionId": "94dc09c5-4bf8-47e5-a1c4-6e91c2dde91a",
       "submittedAt": "2026-12-12T11:01:11.084Z",
+      "integratedCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+      "integratedAt": "2026-12-12T11:02:27.682Z",
+      "cleanedAt": "2026-12-12T11:02:38.266Z",
       "risk": null,
       "review": {
         "id": "32e9fe4e-2afd-44c4-b28e-f54da3d27569",
@@ -1477,6 +1472,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T11:00:36.042Z",
           "finishedAt": "2026-12-12T11:01:10.841Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T11:02:19.887Z",
+          "finishedAt": "2026-12-12T11:02:27.099Z"
+        }
+      ]
+    },
+    {
+      "id": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "group": "tk12",
+      "taskId": "T1175",
+      "tasks": [
+        "T1175"
+      ],
+      "lane": null,
+      "owner": "codex-td75",
+      "contributors": [
+        "codex-td75"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T11:02:38.625Z",
+      "startCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+      "verifiedCommit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+      "submittedBase": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+      "submissionId": "560855d5-67cb-4946-a13a-6b5c313ae464",
+      "submittedAt": "2026-12-12T11:16:37.468Z",
+      "risk": null,
+      "review": {
+        "id": "99390374-45a7-4e46-8ba4-78fd493bb84e",
+        "owner": "claude-qr18",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1175 approved. I reviewed the diff from 8fbdbcdbd to a7713ae45 (new arrival-selection.ts plus changes to personal-terms.ts, recruitment.ts, world.ts and scout-likely.unit.test.ts) against lineup.ts bestFreePairs/sortedPairs, world.ts arrivalBase/startersWithArrival/chooseStarters, recruitmentSelection and termsSearchContext.\n\nThe strict comparison is sound. arrivalBase only sets floor when the base XI fills every slot with finite values. In that case bestFreePairs chooses the same picks in the same order until the arrival wins a pair. If the arrival is strictly above floor[s] at any slot s, a pair of his beats the base pick at the turn slot s was filled, so he is selected by then. If he is strictly below every floor, then at each turn his value at every free slot is below that slot's floor, which is at most the current pick's value, so he is never chosen. Ties between his value at one slot and another slot's pick are harmless: they decide where he lands, not whether he is chosen. The only tie that could matter is with the same slot's floor (decided by ID), and that falls back.\n\nThese cases all return undefined and use the unchanged recruitmentSelection path: a tie with a floor, a non-finite or NaN value or floor, a stale or different world, a missing or short floor/fit/values, a length mismatch with the current tactic, an arrival that is not active, injured or already active, any same-ID row (returning or inactive), and an active-count mismatch (duplicate active IDs or in-place mutation). Each check is conservative, and the fallback is the existing code, so a shortcut answer always equals the old willStart.\n\nThe world.ts refactor keeps the old computation exactly (same slots, multiplier, row, below and finite). recruitment.ts uses the same arrivingPlayer adaptation as before. There is no index or world re-export and no runtime import cycle: arrival-selection imports only types from world and recruitment. The full recruitmentSelection and startersWithArrival consumers are unchanged.\n\nThe committed unit test covers a strict win, a strict exclusion, ties in both ID directions, an already-owned player, injury, NaN fatigue, a returning sold ID, duplicate active IDs, a short squad and a stale world from a tactic change, with each answer checked against a fresh ownStarters.\n\nEvidence: the instrumented counts on the same seed and day hash b5e347e04e7c16e9 show both sides answered the same 15,500 terms queries. Fit-matrix pairings fell from 1,699 to 0. The shortcut answered 1,699 yes and 13,793 no; the existing path answered 1,699 by pairing and 13,801 by the below-floor exit. The 8 calls that still use the existing path are below-floor. The parity harness (4,248 cases, 36 markets, 1,872 offers) reports equal selection, terms, offers, likelihood, API and world hashes.\n\nARCH-34 day measurement against the immediate base 8fbdbcdbd on Node 24.22.1, M1 Max, perf-261027, 4×60 days, no warm-up, load 5.51–5.75, with world hashes equal:\n- Ordinary days: CPU ×0.9211 [0.9109, 0.9315], with the upper bound below 1. Wall ×0.9166.\n- Own match days: CPU ×1.0042 [0.9962, 1.0129], not wholly above 1.\n\nThe retained variant therefore meets the day gate. The submission notes say the ARCH-30 task tier passed on measured tree ae465154 and that the submission's package diff matches candidate.patch byte for byte; I did not re-run either check.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/arrival-selection.ts:43-71 (T1175)",
+            "message": "strictArrivalStart is correct only while bestFreePairs keeps its current order (value descending, then slot ascending across slots, then ID within a slot). It is also correct only while arrivalBase sets floor only for a complete, finite XI. Neither lineup.ts nor arrivalBase points back to this dependency. Consider a one-line note at lineup.ts bestFreePairs so a future solver change re-checks this shortcut. The large 4,248-case parity harness lives only in .tmp/t1175, so the committed unit test is the lasting guard. Optional."
+          }
+        ],
+        "commit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+        "baseCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+        "submissionId": "560855d5-67cb-4946-a13a-6b5c313ae464",
+        "createdAt": "2026-12-12T11:16:46.709Z",
+        "finishedAt": "2026-12-12T11:18:23.218Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1175",
+          "commit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+          "at": "2026-12-12T11:16:37.433Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T11:14:09.162Z",
+              "finishedAt": "2026-12-12T11:16:37.226Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T11:14:09.162Z",
+          "finishedAt": "2026-12-12T11:16:37.226Z"
         }
       ]
     }
@@ -6038,6 +6102,226 @@
       "group": "tk12",
       "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
       "taskId": "T1178",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1881,
+      "at": "2026-12-12T11:02:27.302Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T11:02:19.887Z",
+            "finishedAt": "2026-12-12T11:02:27.099Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1882,
+      "at": "2026-12-12T11:02:27.682Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+        "integratedAt": "2026-12-12T11:02:27.682Z"
+      }
+    },
+    {
+      "sequence": 1883,
+      "at": "2026-12-12T11:02:32.836Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1884,
+      "at": "2026-12-12T11:02:38.266Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T11:02:38.266Z"
+      }
+    },
+    {
+      "sequence": 1885,
+      "at": "2026-12-12T11:02:38.625Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "05d4373d-c3cd-4d26-b146-2a314b645943",
+        "group": "tk12",
+        "taskId": "T1175",
+        "tasks": [
+          "T1175"
+        ],
+        "lane": null,
+        "owner": "codex-td75",
+        "contributors": [
+          "codex-td75"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T11:02:38.625Z",
+        "startCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a"
+      }
+    },
+    {
+      "sequence": 1886,
+      "at": "2026-12-12T11:02:44.052Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1887,
+      "at": "2026-12-12T11:14:08.979Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1888,
+      "at": "2026-12-12T11:16:37.468Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+        "submittedBase": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+        "submissionId": "560855d5-67cb-4946-a13a-6b5c313ae464",
+        "submittedAt": "2026-12-12T11:16:37.468Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1175",
+            "commit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+            "at": "2026-12-12T11:16:37.433Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T11:14:09.162Z",
+                "finishedAt": "2026-12-12T11:16:37.226Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T11:14:09.162Z",
+            "finishedAt": "2026-12-12T11:16:37.226Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1889,
+      "at": "2026-12-12T11:16:46.709Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "99390374-45a7-4e46-8ba4-78fd493bb84e",
+          "owner": "claude-qr18",
+          "status": "reviewing",
+          "commit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+          "baseCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+          "submissionId": "560855d5-67cb-4946-a13a-6b5c313ae464",
+          "createdAt": "2026-12-12T11:16:46.709Z"
+        }
+      }
+    },
+    {
+      "sequence": 1890,
+      "at": "2026-12-12T11:18:23.218Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "99390374-45a7-4e46-8ba4-78fd493bb84e",
+          "owner": "claude-qr18",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1175 approved. I reviewed the diff from 8fbdbcdbd to a7713ae45 (new arrival-selection.ts plus changes to personal-terms.ts, recruitment.ts, world.ts and scout-likely.unit.test.ts) against lineup.ts bestFreePairs/sortedPairs, world.ts arrivalBase/startersWithArrival/chooseStarters, recruitmentSelection and termsSearchContext.\n\nThe strict comparison is sound. arrivalBase only sets floor when the base XI fills every slot with finite values. In that case bestFreePairs chooses the same picks in the same order until the arrival wins a pair. If the arrival is strictly above floor[s] at any slot s, a pair of his beats the base pick at the turn slot s was filled, so he is selected by then. If he is strictly below every floor, then at each turn his value at every free slot is below that slot's floor, which is at most the current pick's value, so he is never chosen. Ties between his value at one slot and another slot's pick are harmless: they decide where he lands, not whether he is chosen. The only tie that could matter is with the same slot's floor (decided by ID), and that falls back.\n\nThese cases all return undefined and use the unchanged recruitmentSelection path: a tie with a floor, a non-finite or NaN value or floor, a stale or different world, a missing or short floor/fit/values, a length mismatch with the current tactic, an arrival that is not active, injured or already active, any same-ID row (returning or inactive), and an active-count mismatch (duplicate active IDs or in-place mutation). Each check is conservative, and the fallback is the existing code, so a shortcut answer always equals the old willStart.\n\nThe world.ts refactor keeps the old computation exactly (same slots, multiplier, row, below and finite). recruitment.ts uses the same arrivingPlayer adaptation as before. There is no index or world re-export and no runtime import cycle: arrival-selection imports only types from world and recruitment. The full recruitmentSelection and startersWithArrival consumers are unchanged.\n\nThe committed unit test covers a strict win, a strict exclusion, ties in both ID directions, an already-owned player, injury, NaN fatigue, a returning sold ID, duplicate active IDs, a short squad and a stale world from a tactic change, with each answer checked against a fresh ownStarters.\n\nEvidence: the instrumented counts on the same seed and day hash b5e347e04e7c16e9 show both sides answered the same 15,500 terms queries. Fit-matrix pairings fell from 1,699 to 0. The shortcut answered 1,699 yes and 13,793 no; the existing path answered 1,699 by pairing and 13,801 by the below-floor exit. The 8 calls that still use the existing path are below-floor. The parity harness (4,248 cases, 36 markets, 1,872 offers) reports equal selection, terms, offers, likelihood, API and world hashes.\n\nARCH-34 day measurement against the immediate base 8fbdbcdbd on Node 24.22.1, M1 Max, perf-261027, 4×60 days, no warm-up, load 5.51–5.75, with world hashes equal:\n- Ordinary days: CPU ×0.9211 [0.9109, 0.9315], with the upper bound below 1. Wall ×0.9166.\n- Own match days: CPU ×1.0042 [0.9962, 1.0129], not wholly above 1.\n\nThe retained variant therefore meets the day gate. The submission notes say the ARCH-30 task tier passed on measured tree ae465154 and that the submission's package diff matches candidate.patch byte for byte; I did not re-run either check.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/arrival-selection.ts:43-71 (T1175)",
+              "message": "strictArrivalStart is correct only while bestFreePairs keeps its current order (value descending, then slot ascending across slots, then ID within a slot). It is also correct only while arrivalBase sets floor only for a complete, finite XI. Neither lineup.ts nor arrivalBase points back to this dependency. Consider a one-line note at lineup.ts bestFreePairs so a future solver change re-checks this shortcut. The large 4,248-case parity harness lives only in .tmp/t1175, so the committed unit test is the lasting guard. Optional."
+            }
+          ],
+          "commit": "a7713ae45c52230825a236a4b9f1119bb5ff5521",
+          "baseCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+          "submissionId": "560855d5-67cb-4946-a13a-6b5c313ae464",
+          "createdAt": "2026-12-12T11:16:46.709Z",
+          "finishedAt": "2026-12-12T11:18:23.218Z"
+        }
+      }
+    },
+    {
+      "sequence": 1891,
+      "at": "2026-12-12T11:18:23.518Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
