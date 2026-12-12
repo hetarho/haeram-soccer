@@ -351,6 +351,7 @@
 | T1169 | work | gusta-session-self-improve-tk12-1ee4e2ba | ef7af50c5719 | 2026-12-12T09:18Z |
 
 ## log
+- 261212 gusta-create-task review/engine-parity-261212 start. Reserve T1177 to T1179.
 - 261212 Recorded scout_parity and qr09, qr10 and qr12 follow-ups in review/engine-parity-261212 with required compatible preparation, reviewed raw evidence at ef7af50c5.
 - 261212 scout_parity reads ef7af50c5 for exact remaining shuffle sites and justified test coverage after P3 observations in qr09/10/12.
 - 261212 T1169 8f81c10fb Claude qr12 approved, integrated ef7af50c5. Follow up script/touches shuffle. T1170 ledger_worker/td70 assigned.
@@ -370,4 +371,3 @@
 - 261212 T1164 aff41e811 reviewed Claude qr07 and integrated 211be31bc. T1165 Codex attempts_worker/td65 cfae10c2 compares failed attempts against it.
 - 261212 T1164 integrated
 - 261212 gusta-create-task review/reusable-simulation-261212 T1168–T1172: three reusable simulation kernels, playback coordinates and conditional staged events.
-- 261212 scout_toolkit and scout_presentation completed. Verified proposed kernels and watched match presentation costs at d8ae1787a. gusta-create-task review/reusable-simulation-261212 start.
