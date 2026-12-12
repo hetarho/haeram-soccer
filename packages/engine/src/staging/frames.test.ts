@@ -6,12 +6,14 @@ import { M } from '../match/record';
 import { sampleDetail, smallDetail } from '../../../../tests/fixtures/match-script';
 import { writeScript } from '../script/write';
 import { clockRates, stageAll, stageFrames } from './frames';
-import { matchSecond } from './frame-clock';
+import { indexBeatEvents } from './beat-events';
+import { clockRatesByBeat, matchSecond } from './frame-clock';
+import { beatPresenter } from './frame-events';
 import { pictureAt, ownership, timedEvents, timedFrames } from './frame-samples';
 import { frameTestInputs } from './frames.testkit';
 import { matchScript, scriptOf } from './script.testkit';
 import { demoFixture } from './squads.testkit';
-import { advance, createStaging } from './staging';
+import { advance, createStaging, type StageEvent } from './staging';
 
 const hand = matchScript(
   scriptOf(demoFixture(), [
@@ -144,6 +146,59 @@ describe('staged match frames', () => {
     );
     for (const frame of frames)
       for (const t of frame.ballTimes!) expect(t).toBeGreaterThanOrEqual(frame.startSeconds!);
+  });
+
+  it('retains simultaneous incidents as a beat completes across advances', () => {
+    const beat = hand.beats[1];
+    const present = beatPresenter({ ids: [['p0', 'p1'], []], names: [['A', 'B'], []] });
+    const event: StageEvent = {
+      beat: beat.index,
+      kind: 'begin',
+      actor: { side: 0, line: 0 },
+      team: 0,
+      t: 1,
+      at: [30, 34],
+    };
+    const byBeat = indexBeatEvents([event]);
+    const current = () => present(beat, byBeat.get(beat.index)!);
+    expect(current().events).toEqual([]);
+    const contact: StageEvent = { ...event, kind: 'receive', t: 3, at: [40, 34] };
+    indexBeatEvents([contact, { ...contact, kind: 'card', card: 'yellow' }], byBeat);
+    expect(current().end).toEqual(contact);
+    expect(current().events.map((e) => e.value.kind)).toEqual(['pass', 'card']);
+    indexBeatEvents(
+      [
+        { ...contact, kind: 'injury' },
+        { ...contact, kind: 'exit' },
+        { ...contact, kind: 'sub', other: { side: 0, line: 1 } },
+        { ...contact, kind: 'whistle', actor: null, t: 4 },
+      ],
+      byBeat,
+    );
+    expect(current().events.map((e) => [e.at, e.value.kind])).toEqual([
+      [3, 'pass'],
+      [3, 'card'],
+      [3, 'injury'],
+      [3, 'sub'],
+      [4, 'whistle'],
+    ]);
+    expect(current().events[3].value.receiver).toBe('p1');
+  });
+
+  it('refits a new right anchor after earlier beats have already been indexed', () => {
+    const { events } = advance(createStaging(hand, input.sides), Infinity);
+    const last = events.findIndex(
+      (e) => e.beat === hand.beats.at(-1)!.index && e.kind === 'whistle',
+    );
+    expect(last).toBeGreaterThan(0);
+    const before = events.slice(0, last);
+    const byBeat = indexBeatEvents(before);
+    const partial = clockRatesByBeat(hand, byBeat);
+    expect(partial).toEqual(clockRates(hand, { frames: [], events: before }));
+    indexBeatEvents(events.slice(last), byBeat);
+    const final = clockRatesByBeat(hand, byBeat);
+    expect(final).toEqual(clockRates(hand, { frames: [], events }));
+    expect(final.at(-1)!.endSeconds).toBeGreaterThan(partial.at(-1)!.endSeconds);
   });
 
   it('the holder list names who has the ball and nobody while it flies or lies', () => {
