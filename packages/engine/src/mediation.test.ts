@@ -80,6 +80,31 @@ describe('actual financial recruitment mediation', () => {
       expect(detectMediations(w), mode).toHaveLength(0);
     }
   });
+  it.each([true, false])(
+    'keeps the next request after a covered one with its pick listed: %s',
+    (listed) => {
+      const { w, offer } = fixture();
+      const forward = transferOffers(w).find(
+        (o) => o.available && lineOf(o.player.position) === 'FW',
+      )!.player;
+      w.recruitmentArrivals = [
+        {
+          player: offer.player.id,
+          name: offer.player.name,
+          position: offer.player.position,
+          positions: offer.player.positions,
+          at: { year: w.year, day: 0 },
+        },
+      ];
+      const target = { kind: 'short', line: 'FW' } as const;
+      const request = { ...target, pick: forward.id };
+      w.shortlist!.requests.push(request);
+      if (listed) w.shortlist!.entries.push({ playerId: forward.id, line: 'FW' });
+      const before = structuredClone(w.shortlist);
+      expect(detectMediations(w).map((m) => m.target)).toEqual([listed ? request : target]);
+      expect(w.shortlist).toEqual(before);
+    },
+  );
   it('deduplicates by target, not pick, while allowing independent targets and a changed manager', () => {
     const { w } = fixture();
     w.shortlist!.requests.push({ kind: 'short', line: 'FW' });
