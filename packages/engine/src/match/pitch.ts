@@ -135,9 +135,17 @@ export function goalAngle(p: Point, math: MatchMath = PORTABLE_MATH): number {
   return Math.abs(high - low);
 }
 
+/** A fresh pair in playback units, unmirrored and unclamped for velocities and off-pitch points. */
+export function playbackUnits(p: Point): [number, number] {
+  return [(p[0] * 100) / PITCH.length, (p[1] * 100) / PITCH.width];
+}
+
 /** Playback units (0–100 on both axes); periods 2 and 4 are mirrored (100 − u). */
 export function toUnits(p: Point, period: 1 | 2 | 3 | 4): [number, number] {
-  const x = (p[0] * 100) / PITCH.length;
-  const y = (p[1] * 100) / PITCH.width;
-  return period === 2 || period === 4 ? [100 - x, 100 - y] : [x, y];
+  const units = playbackUnits(p);
+  if (period === 2 || period === 4) {
+    units[0] = 100 - units[0];
+    units[1] = 100 - units[1];
+  }
+  return units;
 }

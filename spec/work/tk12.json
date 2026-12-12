@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T09:32:30.809Z",
-  "sourceCommit": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
+  "snapshotAt": "2026-12-12T09:45:30.385Z",
+  "sourceCommit": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -39,20 +39,14 @@
   },
   "summary": {
     "total": 20,
-    "completed": 11,
-    "remaining": 9,
+    "completed": 12,
+    "remaining": 8,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 9
+    "unassigned": 8
   },
   "tasks": [
-    {
-      "id": "T1171",
-      "title": "Share the unmirrored conversion from metres to playback units",
-      "dep": [],
-      "status": "todo"
-    },
     {
       "id": "T1172",
       "title": "Reuse performed events as a watched match advances",
@@ -899,6 +893,9 @@
       "submittedBase": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
       "submissionId": "94286d69-8d9b-4df5-83c9-d9cc3dfe0ee7",
       "submittedAt": "2026-12-12T09:31:21.564Z",
+      "integratedCommit": "a894e42dc8c05094468cf24ab7e51b980711fb78",
+      "integratedAt": "2026-12-12T09:34:51.333Z",
+      "cleanedAt": "2026-12-12T09:35:05.369Z",
       "risk": null,
       "review": {
         "id": "e8e9daa4-4f67-433f-946c-1201c97d81a9",
@@ -938,6 +935,69 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T09:28:32.688Z",
           "finishedAt": "2026-12-12T09:31:21.306Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T09:32:34.128Z",
+          "finishedAt": "2026-12-12T09:34:50.801Z"
+        }
+      ]
+    },
+    {
+      "id": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "group": "tk12",
+      "taskId": "T1171",
+      "tasks": [
+        "T1171"
+      ],
+      "lane": null,
+      "owner": "codex-td71",
+      "contributors": [
+        "codex-td71"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:35:06.526Z",
+      "startCommit": "a894e42dc8c05094468cf24ab7e51b980711fb78",
+      "verifiedCommit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+      "submittedBase": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
+      "submissionId": "0dbbe8cf-f9d2-466e-8106-ec7fb89d466a",
+      "submittedAt": "2026-12-12T09:44:39.042Z",
+      "risk": null,
+      "review": {
+        "id": "28fd2de6-72ef-4f6d-9e5a-a64472f63e89",
+        "owner": "claude-qr14",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1171 approved. Diff 68f608a...dba3916 reviewed (pitch.ts, motion.ts, frame-events.ts, pitch.test.ts and the task file), with the task acceptance, F4 notes, ARCH-4/30/33/34 and the .tmp/t1171 evidence (parity.json, ab.json). pitch.ts:139 adds playbackUnits(p), a one-argument function that reads only p and builds a new [x, y] on every call with (p*100)/PITCH.length and (p*100)/PITCH.width (105 and 68). That is the same arithmetic order as the old motion.ts version and the old frame-events literals. So SPOTS.*.map(toUnits) at motion.ts:30–33 ignores the map index and array arguments: indices 2 and 4 are never read as a period, and nothing is mirrored. toUnits(p, period) now builds on that pair and mutates only its own fresh array for periods 2 and 4 (100 − u), so its results are unchanged. Existing names stay the same: motion.ts re-exports toUnits and frame-events.ts re-exports units, and frame-samples.ts:124–179 and frame-events.ts:148–186 call them with one argument. Package-barrel check: engine package.json exports only src/index.ts, and that file has no star export of match/pitch. match.ts re-exports only MATCH_MOTION_CONFIG and teamMotionProfile from match/motion. playbackUnits is therefore not a new package export, which fits the unchanged export count of 800 in the evidence. pitch.ts is already a read leaf that web imports, and motion.ts already imported pitch, so the runtime import closures do not change (the 4/10/7/18 path counts match). The parity run used the immediate pre-task base a894e42 (T1170 integration, the parent of the submission). Formations, projections, frames, samples, events and track points all hashed the same, and the ab.mjs staging hash was a2876ac32d978ff7 on both sides. This is a parity-only task and makes no speed claim, so the ARCH-34 speed rule does not apply. ARCH-30 task tier passed. frames.match.test.ts is correctly handed off to the host batch as not run here.",
+        "findings": [],
+        "commit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+        "baseCommit": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
+        "submissionId": "0dbbe8cf-f9d2-466e-8106-ec7fb89d466a",
+        "createdAt": "2026-12-12T09:44:45.918Z",
+        "finishedAt": "2026-12-12T09:45:26.668Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1171",
+          "commit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+          "at": "2026-12-12T09:44:39.006Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T09:42:02.618Z",
+              "finishedAt": "2026-12-12T09:44:38.780Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T09:42:02.618Z",
+          "finishedAt": "2026-12-12T09:44:38.780Z"
         }
       ]
     }
@@ -3652,6 +3712,232 @@
       "group": "tk12",
       "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
       "taskId": "T1170",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1790,
+      "at": "2026-12-12T09:34:51.006Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T09:32:34.128Z",
+            "finishedAt": "2026-12-12T09:34:50.801Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1791,
+      "at": "2026-12-12T09:34:51.333Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a894e42dc8c05094468cf24ab7e51b980711fb78",
+        "integratedAt": "2026-12-12T09:34:51.333Z"
+      }
+    },
+    {
+      "sequence": 1792,
+      "at": "2026-12-12T09:34:56.097Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1793,
+      "at": "2026-12-12T09:35:05.370Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T09:35:05.369Z"
+      }
+    },
+    {
+      "sequence": 1794,
+      "at": "2026-12-12T09:35:06.526Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+        "group": "tk12",
+        "taskId": "T1171",
+        "tasks": [
+          "T1171"
+        ],
+        "lane": null,
+        "owner": "codex-td71",
+        "contributors": [
+          "codex-td71"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:35:06.526Z",
+        "startCommit": "a894e42dc8c05094468cf24ab7e51b980711fb78"
+      }
+    },
+    {
+      "sequence": 1795,
+      "at": "2026-12-12T09:35:17.538Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1796,
+      "at": "2026-12-12T09:37:55.523Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1797,
+      "at": "2026-12-12T09:42:02.406Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1798,
+      "at": "2026-12-12T09:44:39.042Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+        "submittedBase": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
+        "submissionId": "0dbbe8cf-f9d2-466e-8106-ec7fb89d466a",
+        "submittedAt": "2026-12-12T09:44:39.042Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1171",
+            "commit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+            "at": "2026-12-12T09:44:39.006Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T09:42:02.618Z",
+                "finishedAt": "2026-12-12T09:44:38.780Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T09:42:02.618Z",
+            "finishedAt": "2026-12-12T09:44:38.780Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1799,
+      "at": "2026-12-12T09:44:45.918Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "28fd2de6-72ef-4f6d-9e5a-a64472f63e89",
+          "owner": "claude-qr14",
+          "status": "reviewing",
+          "commit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+          "baseCommit": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
+          "submissionId": "0dbbe8cf-f9d2-466e-8106-ec7fb89d466a",
+          "createdAt": "2026-12-12T09:44:45.918Z"
+        }
+      }
+    },
+    {
+      "sequence": 1800,
+      "at": "2026-12-12T09:45:26.668Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "28fd2de6-72ef-4f6d-9e5a-a64472f63e89",
+          "owner": "claude-qr14",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1171 approved. Diff 68f608a...dba3916 reviewed (pitch.ts, motion.ts, frame-events.ts, pitch.test.ts and the task file), with the task acceptance, F4 notes, ARCH-4/30/33/34 and the .tmp/t1171 evidence (parity.json, ab.json). pitch.ts:139 adds playbackUnits(p), a one-argument function that reads only p and builds a new [x, y] on every call with (p*100)/PITCH.length and (p*100)/PITCH.width (105 and 68). That is the same arithmetic order as the old motion.ts version and the old frame-events literals. So SPOTS.*.map(toUnits) at motion.ts:30–33 ignores the map index and array arguments: indices 2 and 4 are never read as a period, and nothing is mirrored. toUnits(p, period) now builds on that pair and mutates only its own fresh array for periods 2 and 4 (100 − u), so its results are unchanged. Existing names stay the same: motion.ts re-exports toUnits and frame-events.ts re-exports units, and frame-samples.ts:124–179 and frame-events.ts:148–186 call them with one argument. Package-barrel check: engine package.json exports only src/index.ts, and that file has no star export of match/pitch. match.ts re-exports only MATCH_MOTION_CONFIG and teamMotionProfile from match/motion. playbackUnits is therefore not a new package export, which fits the unchanged export count of 800 in the evidence. pitch.ts is already a read leaf that web imports, and motion.ts already imported pitch, so the runtime import closures do not change (the 4/10/7/18 path counts match). The parity run used the immediate pre-task base a894e42 (T1170 integration, the parent of the submission). Formations, projections, frames, samples, events and track points all hashed the same, and the ab.mjs staging hash was a2876ac32d978ff7 on both sides. This is a parity-only task and makes no speed claim, so the ARCH-34 speed rule does not apply. ARCH-30 task tier passed. frames.match.test.ts is correctly handed off to the host batch as not run here.",
+          "findings": [],
+          "commit": "dba3916efcc59209b1b1f9fbf22d1835904d7b2e",
+          "baseCommit": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
+          "submissionId": "0dbbe8cf-f9d2-466e-8106-ec7fb89d466a",
+          "createdAt": "2026-12-12T09:44:45.918Z",
+          "finishedAt": "2026-12-12T09:45:26.668Z"
+        }
+      }
+    },
+    {
+      "sequence": 1801,
+      "at": "2026-12-12T09:45:26.921Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
