@@ -6,9 +6,10 @@
  * season in progress reads the books so far.
  */
 import { message as sourceMessage } from '../../contracts/src/messages';
-import type { Event, TransferFact, World } from '../../contracts/src/types';
+import type { TransferFact, World } from '../../contracts/src/types';
 import { eventsInSeason } from './season-index';
 import { eventsOfYear } from './events';
+import { LedgerTotal, ownerLedgerTotals } from './ledger-totals';
 import { ownSeasons } from './player-state';
 
 export type BudgetGroup = 'income' | 'fixed' | 'spend';
@@ -157,10 +158,6 @@ export function budgetYears(w: World): number[] {
   );
 }
 
-function sum(events: readonly Event[]) {
-  return events.reduce((total, event) => total + BigInt(event.amount!), 0n);
-}
-
 /** One season's books grouped for the owner (→`BUDGET_LINES`). */
 export function seasonBudget(
   w: World,
@@ -168,30 +165,35 @@ export function seasonBudget(
   facts: readonly TransferFact[] = (w.transfers?.facts ?? []).filter((fact) => fact.year === year),
 ): SeasonBudget {
   const archive = year === w.year ? undefined : ownSeasons(w).find((s) => s.year === year);
-  const currency = archive?.currency ?? w.currency,
-    entries = eventsOfYear(w, year).filter(
-      (event) => event.amount !== undefined && event.currency === currency && ruleOf(event.kind),
-    );
+  const currency = archive?.currency ?? w.currency;
+  const amounts = new Map<LineRule, LedgerTotal>();
+  for (const event of eventsOfYear(w, year)) {
+    const { amount } = event;
+    if (amount === undefined || event.currency !== currency) continue;
+    const rule = ruleOf(event.kind);
+    if (!rule) continue;
+    let total = amounts.get(rule);
+    if (!total) amounts.set(rule, (total = new LedgerTotal()));
+    total.add(amount);
+  }
   const lines: BudgetLine[] = [];
+  const totals = { income: 0n, fixed: 0n, spend: 0n };
   for (const rule of BUDGET_LINES) {
-    const amount = sum(entries.filter((event) => ruleOf(event.kind) === rule));
-    if (amount !== 0n)
-      lines.push({
-        key: rule.key,
-        group: rule.group,
-        label: rule.label,
-        amount: amount.toString(),
-      });
+    const amount = amounts.get(rule)?.read() ?? 0n;
+    if (amount === 0n) continue;
+    totals[rule.group] += amount;
+    lines.push({
+      key: rule.key,
+      group: rule.group,
+      label: rule.label,
+      amount: amount.toString(),
+    });
   }
   const income = BigInt(archive?.income ?? w.income),
     expense = BigInt(archive?.expense ?? w.expense);
-  const total = (group: BudgetGroup) =>
-    lines
-      .filter((line) => line.group === group)
-      .reduce((all, line) => all + BigInt(line.amount), 0n);
   // A total the kept entries do not explain (books from before the ledger kept every line).
-  const unexplainedIncome = income - total('income'),
-    unexplainedExpense = expense - total('fixed') - total('spend');
+  const unexplainedIncome = income - totals.income,
+    unexplainedExpense = expense - totals.fixed - totals.spend;
   if (unexplainedIncome !== 0n)
     lines.push({
       key: 'olderIncome',
@@ -223,8 +225,8 @@ export function seasonBudget(
     cash: archive?.cash ?? w.cash,
     rank: archive?.rank,
     lines,
-    fixed: total('fixed').toString(),
-    spent: (expense - total('fixed')).toString(),
+    fixed: totals.fixed.toString(),
+    spent: (expense - totals.fixed).toString(),
     transfers: {
       in: moves('in').length,
       inFees: fees('in'),
@@ -250,15 +252,5 @@ export function clubBudgets(w: World): SeasonBudget[] {
 
 /** The owner's own money this season so far, from its ledger entries (→OWNER-7/8/9/11). */
 export function ownerSeasonFlows(w: World) {
-  const flow = (kind: string) =>
-    eventsInSeason(w, w.year)
-      .filter((event) => event.kind === kind && event.amount && event.currency === w.currency)
-      .reduce((sum, event) => sum + BigInt(event.amount!), 0n)
-      .toString();
-  return {
-    business: flow('owner-business'),
-    living: flow('owner-living'),
-    injected: flow('owner-injection'),
-    dividend: flow('owner-dividend'),
-  };
+  return ownerLedgerTotals(eventsInSeason(w, w.year), w.currency);
 }
