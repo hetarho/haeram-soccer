@@ -72,6 +72,7 @@ describe('runtime architecture boundaries', () => {
     'quotes',
     'market-prices',
     'player-state',
+    'discipline',
     'tactics',
     'calendar',
     'staff-info',
