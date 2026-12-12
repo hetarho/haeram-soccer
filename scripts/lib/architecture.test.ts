@@ -91,7 +91,14 @@ describe('runtime architecture boundaries', () => {
     for (const forbidden of ['world', 'season', 'transfers', 'managerMarket', 'match'])
       expect(files, forbidden).not.toContain(`packages/engine/src/${forbidden}.ts`);
   });
-  it.each(['match/pitch-geometry', 'match/baselines', 'match/record', 'script/cells'])(
+  it.each([
+    'match/pitch-geometry',
+    'match/baselines',
+    'match/record',
+    'script/cells',
+    'staging/pitch',
+    'staging/shape',
+  ])(
     '%s uses pitch geometry without message resources or match and campaign orchestration',
     (leaf) => {
       const files = closure(`packages/engine/src/${leaf}.ts`);
