@@ -343,6 +343,7 @@
 | T1162 | work | gusta-session-self-improve-tk12-1ee4e2ba | c6c2ccfa40b7 | 2026-12-12T07:48Z |
 
 ## log
+- 261212 gusta-create-task review/reusable-simulation-261212 T1168–T1172: three reusable simulation kernels, playback coordinates and conditional staged events.
 - 261212 scout_toolkit and scout_presentation completed. Verified proposed kernels and watched match presentation costs at d8ae1787a. gusta-create-task review/reusable-simulation-261212 start.
 - 261212 Codex scouts scout_toolkit and scout_presentation check disjoint reusable algorithms and motion/timeline sources at d8ae1787a. WIP CI afed4479b not triggered by branch filter.
 - 261212 T1163 e2c075b1f T1162 c6c2ccfa4 Claude qr05/06 integrated, checkpoint afed4479b. T1164 dc455b70 spans_worker/td64 measures against d8ae1787a.
@@ -362,4 +363,3 @@
 - 261212 gusta-self-improve tk12: read-only Codex scout_compute (aggregate, match) and scout_cohesion (other engine boundaries), acf048846201, until 14:00Z. Reusable engine operations, no output changes.
 - 261202 T1159 done
 - 261202 T1158 done
-- 261202 T1157 done
