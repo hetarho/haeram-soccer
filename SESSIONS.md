@@ -362,6 +362,7 @@
 | T1177 | work | gusta-session-self-improve-tk12-1ee4e2ba | 29091845b588 | 2026-12-12T10:55Z |
 
 ## log
+- 261212 T1177 qr20 29091845b reviewed and integrated. Assigned /root/attribution_test_worker T1178 codex-td78 attempt 4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1.
 - 261212 T1177 integrated
 - 261212 T1181 qr24 ba378be67 reviewed and integrated. Assigned /root/script_shuffle_worker T1177 codex-td77 attempt ffe6337d-7ea9-419b-bfe0-8b598a6716d9.
 - 261212 T1181 integrated
@@ -381,4 +382,3 @@
 - 261212 Scoped diagnostic adjunct to T1172. /root/beats_worker reads the fixed 9efcff9c9/a4d040621 objects and T1172 raw evidence, sole writable scratch .tmp/tk12/evidence/beat-memory. No worktree edits, code trial or timing.
 - 261212 T1172 qr15 a4d040621 reviewed and integrated. Assigned /root/geometry_worker T1173 codex-td73 attempt 0432b766-e112-49c0-a8d9-ce860d9fde81.
 - 261212 T1172 integrated
-- 261212 Combined comparison fixed now for retained tree versus acf048846 before SAVE-10 version metadata. Node 24.22.1 perf-261027, serial ARCH-34 workload/procs/reps/warm aggregate 12/10/4, own-match 8/12/4, staging 6/2/1, staging-first 8/8/3, day 4/60/0. If time, view 4/60/6, history-five 4/1/0. Require matching hashes, CPU CI below one to claim speed, report paired wall, no retries to select improvements.
