@@ -29,14 +29,17 @@ import {
   type PlaceTable,
 } from './place';
 import {
-  binomialDraw,
-  exposures,
+  boundedSplitInto,
   multinomialDraw,
   multinomialInto,
+  weightedIndex,
+  type Rng,
+} from './draws';
+import {
+  exposures,
   playedMinutes,
   recordLines,
   sideDraw,
-  weightedIndex,
   type AggregateExposure,
 } from './participation';
 import { creditMove, creditShot, creditWin, creditCard, moveTraits } from './count';
@@ -60,7 +63,6 @@ import type {
   AggregateTraceMove,
 } from './types';
 
-type Rng = () => number;
 type Table = Readonly<Record<Line, number>>;
 
 /** MATCH-13's zones as the ledger reads them (ledger.ts `sideCounters`). */
@@ -581,47 +583,6 @@ class SideLines {
   }
 }
 
-/**
- * Splits `k` over `counts` so that no part exceeds its count: a hypergeometric draw, unit by unit
- * when there are few units, otherwise by clamped sequential binomials.
- */
-function within(r: Rng, k: number, counts: readonly number[], out: number[]): number[] {
-  // Into a buffer built like multinomialDraw's result, so both arrays this splits share one
-  // element kind; zeroed first, the same draws as a fresh array (T326).
-  let total = 0;
-  for (let i = 0; i < counts.length; i++) {
-    out[i] = 0;
-    total += counts[i]!;
-  }
-  if (k <= 0) return out;
-  if (k <= 4) {
-    for (let unit = 0; unit < k; unit++) {
-      let u = Math.floor(r() * total);
-      for (let i = 0; i < counts.length; i++) {
-        const free = counts[i]! - out[i]!;
-        if (u < free) {
-          out[i]!++;
-          break;
-        }
-        u -= free;
-      }
-      total--;
-    }
-    return out;
-  }
-  for (let i = 0; i < counts.length && k > 0; i++) {
-    const c = counts[i]!;
-    if (c === 0) continue;
-    const low = Math.max(0, k - (total - c)),
-      high = Math.min(c, k);
-    const x = Math.min(high, Math.max(low, binomialDraw(r, c, k / total)));
-    out[i] = x;
-    k -= x;
-    total -= c;
-  }
-  return out;
-}
-
 /** A move group without pinned completions. */
 const NO_PINS: readonly number[] = [];
 
@@ -879,12 +840,12 @@ function attributeSide(
         ? own.takerWeights(period, move.setPiece === 'corner' ? 'corner' : 'freeKick')
         : own.weights(period, moveRole(move)));
     const attempts = multinomialInto(r, move.attempts - pins.length, weights, own.attempts);
-    const completed = within(r, move.completed - pins.length, attempts, own.completed);
+    const completed = boundedSplitInto(r, move.completed - pins.length, attempts, own.completed);
     for (const line of pins) {
       attempts[line]!++;
       completed[line]!++;
     }
-    const broke = within(r, move.lineBreaking, completed, own.broke);
+    const broke = boundedSplitInto(r, move.lineBreaking, completed, own.broke);
     const traits = moveTraits(move);
     for (let line = 0; line < n; line++)
       if (attempts[line]! > 0)

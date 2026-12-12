@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:24:08.132Z",
-  "sourceCommit": "89ee128939beee465c46ae98d31b30dfd10f6bdd",
+  "snapshotAt": "2026-12-12T07:26:48.289Z",
+  "sourceCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -25,27 +25,21 @@
   },
   "summary": {
     "total": 6,
-    "completed": 1,
-    "remaining": 5,
-    "running": 1,
-    "review": 1,
+    "completed": 2,
+    "remaining": 4,
+    "running": 2,
+    "review": 0,
     "blocked": 0,
-    "unassigned": 3
+    "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T1160",
-      "title": "Share deterministic probability draws outside the participation planner",
-      "dep": [],
-      "status": "approved"
-    },
     {
       "id": "T1162",
       "title": "Make seeded club stature available without world generation",
       "dep": [
         "T1161"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "T1163",
@@ -85,7 +79,7 @@
       "contributors": [
         "codex-td60"
       ],
-      "status": "approved",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:00:30.417Z",
       "startCommit": "7ace2243eced9a9eab1931dfa69840683b6c67b0",
@@ -149,6 +143,8 @@
       "submittedBase": "7ace2243eced9a9eab1931dfa69840683b6c67b0",
       "submissionId": "7dc10aa7-841b-4c2c-9af7-d3165ef515a7",
       "submittedAt": "2026-12-12T07:23:02.711Z",
+      "integratedCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
+      "integratedAt": "2026-12-12T07:26:33.709Z",
       "risk": null,
       "review": {
         "id": "16896142-16b0-48fa-b492-891ef39f9bc6",
@@ -221,6 +217,13 @@
           "finishedAt": "2026-12-12T07:23:02.536Z",
           "cached": "2026-12-12T07:14:26.682Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T07:24:12.020Z",
+          "finishedAt": "2026-12-12T07:26:33.141Z"
+        }
       ]
     },
     {
@@ -238,6 +241,22 @@
       "status": "doing",
       "createdAt": "2026-12-12T07:14:52.453Z",
       "startCommit": "7ace2243eced9a9eab1931dfa69840683b6c67b0"
+    },
+    {
+      "id": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "group": "tk12",
+      "taskId": "T1162",
+      "tasks": [
+        "T1162"
+      ],
+      "lane": null,
+      "owner": "codex-td62",
+      "contributors": [
+        "codex-td62"
+      ],
+      "status": "doing",
+      "createdAt": "2026-12-12T07:26:38.793Z",
+      "startCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66"
     }
   ],
   "history": [
@@ -820,6 +839,92 @@
       "group": "tk12",
       "attemptId": "e230c6a4-bf5e-4435-a73e-a63f310aec78",
       "taskId": "T1161",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1684,
+      "at": "2026-12-12T07:26:33.419Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "e230c6a4-bf5e-4435-a73e-a63f310aec78",
+      "taskId": "T1161",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T07:24:12.020Z",
+            "finishedAt": "2026-12-12T07:26:33.141Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1685,
+      "at": "2026-12-12T07:26:33.709Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "e230c6a4-bf5e-4435-a73e-a63f310aec78",
+      "taskId": "T1161",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
+        "integratedAt": "2026-12-12T07:26:33.709Z"
+      }
+    },
+    {
+      "sequence": 1686,
+      "at": "2026-12-12T07:26:38.793Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+        "group": "tk12",
+        "taskId": "T1162",
+        "tasks": [
+          "T1162"
+        ],
+        "lane": null,
+        "owner": "codex-td62",
+        "contributors": [
+          "codex-td62"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:26:38.793Z",
+        "startCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66"
+      }
+    },
+    {
+      "sequence": 1687,
+      "at": "2026-12-12T07:26:44.647Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1688,
+      "at": "2026-12-12T07:26:44.891Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "fa589690-fe93-42e3-8649-95fea80c7862",
+      "taskId": "T1160",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

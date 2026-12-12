@@ -71,7 +71,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1160 | Share deterministic probability draws outside the participation planner | ARCH | - | todo |
 | T1162 | Make seeded club stature available without world generation | ARCH | T1161 | todo |
 | T1163 | Share stable league grouping across four simulation consumers | ARCH | - | todo |
 | T1164 | Reuse each side’s playing spans within one fixture period | ARCH | T1160 T1162 T1163 | todo |
@@ -91,11 +90,10 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 6 | 1 | 5 | 1 | 1 | 0 | 2026-12-12T07:24:08.132Z | [history](work/tk12.json) |
+| tk12 | 2 | 6 | 2 | 4 | 2 | 0 | 0 | 2026-12-12T07:26:48.289Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks
-- gusta-implement-task T1160
 - mp02 (261202, match-day performance): T1155–T1159 landed as 0.8.39 (reports/261202-mp02).
 - ob02 (261202, owner request): T1147–T1150 from work/ob02 land as 0.8.40 through the MacBook's shared gate (session gusta-session-start-ob02-e5712033). The first batch failed on 7 tests still reading an owner-held season under T1148's all-delegated default (repaired with manual-mode test worlds) and 10 load timeouts that pass alone. The owner discarded the 5-variant strategy/delegation showcase built on ob02; its branches were deleted (ab/clubgame/a b629f46c7f4c, b 0552fc7d39ea, c 09353bb5b55a, d f901cb612335, e ff4d527ca40d).
 - tr02 (261202, owner request): T1146 corrected the eleven machine-translated packs message by message against ko-KR (51–75% of each pack changed; independent sample review 2.6% residual, fixed). Branch cleanup the same night deleted every remote and local branch already reflected in main; kept main, gusta, gusta-integration and wip/natural-football (its untested pace work was deliberately left out of nf14). Follow-ups: the Korean particles 이/가/을/를/로/으로 are concatenated to names in packages/engine/src/match/commentary.ts:72 and apps/web/src/entities/match/lib/materialView.ts:66, so other locales cannot render those sentences correctly; that needs a code change, not a pack fix.

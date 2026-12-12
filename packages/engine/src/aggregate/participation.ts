@@ -8,12 +8,13 @@ import { message as sourceMessage } from '../../../contracts/src/messages';
  */
 import type { Incident } from '../../../contracts/src/types';
 import type { Line } from '../../../contracts/src/player';
-import { cos, exp, log, pow } from '../portable-math';
+import { log } from '../portable-math';
 import { CHANGES_CONFIG, inMatchFatigue } from '../match/changes';
 import { INTERVAL_STAMPS } from '../match-model';
 import type { EraRules } from '../match/rules';
 import { AGGREGATE_CONFIG, AGGREGATE_PARTICIPATION_CONFIG as PC } from './config';
 import { participationIssues } from './input';
+import { poissonDraw, weightedIndex, type Rng } from './draws';
 import type {
   AggregateInput,
   AggregateLength,
@@ -30,7 +31,15 @@ import type {
   AggregateTeamFacts,
 } from './types';
 
-type Rng = () => number;
+export {
+  normalDraw,
+  poissonDraw,
+  binomialDraw,
+  noneOf,
+  multinomialDraw,
+  multinomialInto,
+  weightedIndex,
+} from './draws';
 
 /**
  * One side's own sequence of a stream family, so the two sides never copy each other's draws and
@@ -46,124 +55,6 @@ export function sideDraw(
 ): Rng {
   // `names` only interpolates the family, so the side rides on it into the middle of the name.
   return streams.draw(`${family}:side${side}` as AggregateStreamFamily, period);
-}
-
-// Grouped draws, as the kernel draws them: each costs about its result.
-export function normalDraw(r: Rng) {
-  const u = Math.max(1e-12, r()),
-    v = r();
-  return Math.sqrt(-2 * log(u)) * cos(2 * Math.PI * v);
-}
-export function poissonDraw(r: Rng, mean: number): number {
-  if (!(mean > 0)) return 0;
-  if (mean > 30) return Math.max(0, Math.round(mean + Math.sqrt(mean) * normalDraw(r)));
-  const u = r();
-  let k = 0,
-    p = exp(-mean),
-    cdf = p;
-  while (u > cdf && k < 200) {
-    k++;
-    p *= mean / k;
-    cdf += p;
-  }
-  return k;
-}
-export function binomialDraw(r: Rng, n: number, p: number): number {
-  if (n <= 0 || !(p > 0)) return 0;
-  if (p >= 1) return n;
-  if (p > 0.5) return n - binomialDraw(r, n, 1 - p);
-  const mean = n * p;
-  if (mean > 15) {
-    const k = Math.round(mean + Math.sqrt(mean * (1 - p)) * normalDraw(r));
-    return Math.min(n, Math.max(0, k));
-  }
-  const ratio = p / (1 - p),
-    u = r();
-  let k = 0,
-    pk = noneOf(1 - p, n),
-    cdf = pk;
-  while (u > cdf && k < n) {
-    pk *= ((n - k) / (k + 1)) * ratio;
-    k++;
-    cdf += pk;
-  }
-  return k;
-}
-/**
- * `q ** n`, the chance that none of `n` trials succeeds: one or two trials by product, which
- * equals the power exactly (IEEE pow returns x for y = 1 and x·x for y = 2), without the power's
- * cost on the many groups of one or two (T326).
- */
-export const noneOf = (q: number, n: number) => (n === 1 ? q : n === 2 ? q * q : pow(q, n));
-/**
- * Splits `n` over `weights` exactly, all of it when any weight is positive: unit by unit when
- * there are fewer units than weights, otherwise by sequential binomials.
- */
-export function multinomialDraw(r: Rng, n: number, weights: ArrayLike<number>): number[] {
-  return multinomialInto(r, n, weights, Array<number>(weights.length).fill(0));
-}
-/**
- * `multinomialDraw` into a caller's buffer of the weights' length, zeroed first: the same draws,
- * without a new array for each split (T326).
- */
-export function multinomialInto(
-  r: Rng,
-  n: number,
-  weights: ArrayLike<number>,
-  out: number[],
-): number[] {
-  let rest = 0,
-    positive = 0,
-    last = -1;
-  for (let i = 0; i < weights.length; i++) {
-    out[i] = 0;
-    if (weights[i]! > 0) {
-      rest += weights[i]!;
-      positive++;
-      last = i;
-    }
-  }
-  if (n <= 0 || last < 0) return out;
-  if (n <= positive) {
-    for (let k = 0; k < n; k++) {
-      let u = r() * rest,
-        chosen = last;
-      for (let i = 0; i < last; i++) {
-        const w = weights[i]!;
-        if (w > 0 && (u -= w) < 0) {
-          chosen = i;
-          break;
-        }
-      }
-      out[chosen]!++;
-    }
-    return out;
-  }
-  let left = n;
-  for (let i = 0; i <= last && left > 0; i++) {
-    const w = weights[i]!;
-    if (!(w > 0)) continue;
-    const k = i === last || w >= rest ? left : binomialDraw(r, left, w / rest);
-    out[i] = k;
-    left -= k;
-    rest -= w;
-  }
-  return out;
-}
-/** An index drawn by weight, or -1 when no weight is positive. */
-export function weightedIndex(r: Rng, weights: readonly number[]): number {
-  let total = 0;
-  for (const w of weights) if (w > 0) total += w;
-  if (!(total > 0)) return -1;
-  let u = r() * total,
-    chosen = -1;
-  for (let i = 0; i < weights.length; i++) {
-    const w = weights[i]!;
-    if (!(w > 0)) continue;
-    chosen = i;
-    if ((u -= w) < 0) break;
-  }
-  return chosen;
 }
 
 /**

@@ -11,11 +11,17 @@ import { MATCH_MODEL_REVISIONS } from '../../../contracts/src/match-model';
 import { CELL_BASELINES } from '../match/baselines';
 import { cellBand, cellLane } from '../match/pitch';
 import { clamp, random } from '../primitives';
-import { cos, exp, log, tanh } from '../portable-math';
+import { exp, tanh } from '../portable-math';
 import { AGGREGATE_CONFIG as C } from './config';
 import { participationIssues, sideCards, sideUnits, type AggregateUnits } from './input';
 import { deriveTeamFacts, inBoxCell, inGoalAreaCell } from './ledger';
-import { noneOf } from './participation';
+import {
+  binomialDraw as binomial,
+  normalDraw as normal,
+  poissonDraw as poisson,
+  sequentialMultinomial,
+  type Rng,
+} from './draws';
 import type {
   AggregateFouls,
   AggregateInput,
@@ -30,8 +36,6 @@ import type {
   AggregateStreams,
   AggregateTeamFacts,
 } from './types';
-
-type Rng = () => number;
 
 /**
  * The candidate model's named streams for one fixture: `<seed>:<revision>:aggregate:<family>
@@ -48,63 +52,6 @@ export function aggregateStreams(
   const names = (family: AggregateStreamFamily, period?: AggregatePeriod) =>
     `${seed}:${revision}:aggregate:${family}${period ? `:${period}` : ''}:${fixture}`;
   return { names, draw: (family, period) => random(names(family, period)) };
-}
-
-// Grouped draws: each costs about its result, never one draw per action.
-function normal(r: Rng) {
-  const u = Math.max(1e-12, r()),
-    v = r();
-  return Math.sqrt(-2 * log(u)) * cos(2 * Math.PI * v);
-}
-function poisson(r: Rng, mean: number): number {
-  if (!(mean > 0)) return 0;
-  if (mean > 30) return Math.max(0, Math.round(mean + Math.sqrt(mean) * normal(r)));
-  const u = r();
-  let k = 0,
-    p = exp(-mean),
-    cdf = p;
-  while (u > cdf && k < 200) {
-    k++;
-    p *= mean / k;
-    cdf += p;
-  }
-  return k;
-}
-function binomial(r: Rng, n: number, p: number): number {
-  if (n <= 0 || !(p > 0)) return 0;
-  if (p >= 1) return n;
-  if (p > 0.5) return n - binomial(r, n, 1 - p);
-  const mean = n * p;
-  if (mean > 15) {
-    const k = Math.round(mean + Math.sqrt(mean * (1 - p)) * normal(r));
-    return Math.min(n, Math.max(0, k));
-  }
-  const ratio = p / (1 - p),
-    u = r();
-  let k = 0,
-    pk = noneOf(1 - p, n),
-    cdf = pk;
-  while (u > cdf && k < n) {
-    pk *= ((n - k) / (k + 1)) * ratio;
-    k++;
-    cdf += pk;
-  }
-  return k;
-}
-/** Splits `n` over `weights` by sequential binomials. */
-function multinomial(r: Rng, n: number, weights: readonly number[]): number[] {
-  const out = weights.map(() => 0);
-  let left = n,
-    rest = weights.reduce((a, b) => a + b, 0);
-  for (let i = 0; i < weights.length && left > 0; i++) {
-    const w = weights[i]!;
-    if (!(w > 0)) continue;
-    const k = i === weights.length - 1 || w >= rest ? left : binomial(r, left, w / rest);
-    out[i] = k;
-    left -= k;
-    rest -= w;
-  }
-  return out;
 }
 
 const cell = (band: number, lane: number) => band * 5 + lane;
@@ -238,7 +185,7 @@ function passesAndCarries(m: Match, p: Period, side: AggregateSide, r: Rng) {
   const mean = C.passes.perMatch * (span / 90) * m.latent.tempo * tactic.tempo * p.share[side];
   const attempts = Math.max(0, Math.round(mean * exp(C.passes.sideSd * normal(r))));
   const tilt = C.territory.dominance * (p.share[side] - 0.5) * 2;
-  const origins = multinomial(
+  const origins = sequentialMultinomial(
     r,
     attempts,
     PASS_WEIGHT.map((w, c) => w * exp((tilt * (cellBand(c) - 3.5)) / 3.5)),
@@ -546,7 +493,7 @@ function foulsOn(m: Match, p: Period, side: AggregateSide, r: Rng) {
   const weights = actions.map((a, c) => a * C.fouls.band[cellBand(c)]!);
   // A side with no actions at all is still fouled where play mostly is.
   if (!weights.some((w) => w > 0)) weights[cell(3, 2)] = 1;
-  multinomial(r, n, weights).forEach((k, c) => {
+  sequentialMultinomial(r, n, weights).forEach((k, c) => {
     if (k > 0)
       m.sides[side].fouled.push({
         period: p.period,
