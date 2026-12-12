@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| staging-geometry-261212 | converted@261212 |
 | engine-parity-261212 | converted@261212 |
 | toolkit-boundaries-261212 | converted@261212 |
 | reusable-simulation-261212 | converted@261212 |
@@ -80,7 +81,8 @@
 | T1176 | Read shortlist picks only for actionable mediation requests | ARCH | T1175 | todo |
 | T1177 | Use the same shuffle for script minute distribution | ARCH | T1169 | todo |
 | T1178 | Distinguish set piece and offside attribution errors in tests | ARCH | T1166 T1167 | todo |
-| T1179 | Prepare the compatible engine patch for shared verification | ARCH SAVE | T1176 T1177 T1178 | todo |
+| T1179 | Prepare the compatible engine patch for shared verification | ARCH SAVE | T1176 T1177 T1178 T1180 | todo |
+| T1180 | Use geometry without labels in staging pitch and shape calculations | ARCH | T1173 T1174 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
