@@ -342,6 +342,7 @@
 - 261212 decided review/toolkit-boundaries-261212: Final parity clarification. Source at scripts/perf/workloads.ts:176-218 hashes final world only despite ab.mjs comment. Authorize evidence-only check of every posted reply on both fixed 400-day seeds against same-label acf048846 and 180dcb1b7. No runtime or tracked edits or timing.
 
 ## log
+- 261212 Separate final report fact audit 90d2b196-... confirmed receipt IDs and ratios. Clarified 5ms filter, version origins and Node-only constraints. Final example archive has 22 sources, 16 type-only contracts, no manifest, standalone commands and 17,190-byte Node example. Extracted and verified in a folder without a package manifest.
 - 261212 Final factual audit of the report and receipts assigned to a separate read-only Claude session before publication of the report.
 - 261212 800 daily responses and 2 initial views matched by waits format and semantic equality. V8 binary differences observed and identified as noncanonical. 1930/1950/2000 helper and serial parity, real synthetic .41 and .42 activation, isolated example validated. No new production changes.
 - 261212 Assigned /root/reply_probe bounded 400-day posted-reply validation in untracked .tmp/tk12/evidence/replies only. QA profiled via /root/profile_reader.
@@ -361,4 +362,3 @@
 - 261212 T1178 qr21 8fbdbcdbd reviewed and integrated. Assigned /root/membership_worker T1175 codex-td75 attempt 05d4373d-c3cd-4d26-b146-2a314b645943.
 - 261212 T1178 integrated
 - 261212 T1177 qr20 29091845b reviewed and integrated. Assigned /root/attribution_test_worker T1178 codex-td78 attempt 4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1.
-- 261212 T1177 integrated
