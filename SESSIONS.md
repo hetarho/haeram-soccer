@@ -355,6 +355,7 @@
 | T1172 | work | gusta-session-self-improve-tk12-1ee4e2ba | a4d0406219cb | 2026-12-12T10:04Z |
 
 ## log
+- 261212 Scoped diagnostic adjunct to T1172. /root/beats_worker reads the fixed 9efcff9c9/a4d040621 objects and T1172 raw evidence, sole writable scratch .tmp/tk12/evidence/beat-memory. No worktree edits, code trial or timing.
 - 261212 T1172 qr15 a4d040621 reviewed and integrated. Assigned /root/geometry_worker T1173 codex-td73 attempt 0432b766-e112-49c0-a8d9-ce860d9fde81.
 - 261212 T1172 integrated
 - 261212 Combined comparison fixed now for retained tree versus acf048846 before SAVE-10 version metadata. Node 24.22.1 perf-261027, serial ARCH-34 workload/procs/reps/warm aggregate 12/10/4, own-match 8/12/4, staging 6/2/1, staging-first 8/8/3, day 4/60/0. If time, view 4/60/6, history-five 4/1/0. Require matching hashes, CPU CI below one to claim speed, report paired wall, no retries to select improvements.
@@ -374,4 +375,3 @@
 - 261212 scout_reuse and scout_simulation_cost completed, proposals and old data checked. gusta-create-task review/toolkit-boundaries-261212 start. Internal contracts and conditional scouting work only.
 - 261212 Read-only Codex scout_reuse (standalone engine consumption) and scout_simulation_cost (season cost) on 768b3318a, exclude T1160–T1172.
 - 261212 T1167 8c35a234b independent review qr10 integrated 768b3318a. T1168 schedule_worker/td68 6fd5d810 assigned.
-- 261212 T1167 integrated
