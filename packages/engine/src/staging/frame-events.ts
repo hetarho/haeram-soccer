@@ -52,6 +52,32 @@ export interface StagedMatchEvent {
   value: Omit<MatchEvent, 't'>;
 }
 
+/** A playback owns its script, identity and append-only event lists. Cache only staged facts:
+ * later clock anchors can change the match second of a previously translated event. */
+export function beatPresenter(identity: FrameIdentity) {
+  const cache = new Map<
+    ScriptBeat,
+    {
+      source: readonly StageEvent[];
+      count: number;
+      end: StageEvent | undefined;
+      events: StagedMatchEvent[];
+    }
+  >();
+  return (beat: ScriptBeat, events: readonly StageEvent[]) => {
+    const previous = cache.get(beat);
+    if (previous?.source === events && previous.count === events.length) return previous;
+    const presentation = {
+      source: events,
+      count: events.length,
+      end: actionEnd(beat, events),
+      events: beatEvents(beat, events, identity),
+    };
+    cache.set(beat, presentation);
+    return presentation;
+  };
+}
+
 export function beatEvents(
   b: ScriptBeat,
   events: readonly StageEvent[],

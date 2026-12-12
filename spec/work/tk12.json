@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T09:45:30.385Z",
-  "sourceCommit": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
+  "snapshotAt": "2026-12-12T10:03:45.595Z",
+  "sourceCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -39,22 +39,14 @@
   },
   "summary": {
     "total": 20,
-    "completed": 12,
-    "remaining": 8,
+    "completed": 13,
+    "remaining": 7,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 8
+    "unassigned": 7
   },
   "tasks": [
-    {
-      "id": "T1172",
-      "title": "Reuse performed events as a watched match advances",
-      "dep": [
-        "T1171"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1173",
       "title": "Keep numeric pitch geometry independent of message resources",
@@ -965,6 +957,9 @@
       "submittedBase": "68f608ac881bdea298bfc5ead3aa5c05ed3bcf1a",
       "submissionId": "0dbbe8cf-f9d2-466e-8106-ec7fb89d466a",
       "submittedAt": "2026-12-12T09:44:39.042Z",
+      "integratedCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+      "integratedAt": "2026-12-12T09:47:44.549Z",
+      "cleanedAt": "2026-12-12T09:47:54.257Z",
       "risk": null,
       "review": {
         "id": "28fd2de6-72ef-4f6d-9e5a-a64472f63e89",
@@ -998,6 +993,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T09:42:02.618Z",
           "finishedAt": "2026-12-12T09:44:38.780Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T09:45:33.245Z",
+          "finishedAt": "2026-12-12T09:47:44.049Z"
+        }
+      ]
+    },
+    {
+      "id": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "group": "tk12",
+      "taskId": "T1172",
+      "tasks": [
+        "T1172"
+      ],
+      "lane": null,
+      "owner": "codex-td72",
+      "contributors": [
+        "codex-td72"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:47:54.570Z",
+      "startCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+      "verifiedCommit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+      "submittedBase": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+      "submissionId": "3954590c-7bf6-4745-af9e-0bde438a2c0c",
+      "submittedAt": "2026-12-12T10:02:21.734Z",
+      "risk": null,
+      "review": {
+        "id": "675b64f8-2de2-4ee6-a747-6342320b2588",
+        "owner": "claude-qr15",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1172 approved (base 9efcff9c9, submission c5a03fefa). I read the full diff and the code it touches: staging.ts advance, frame-events.ts beatEvents/actionEnd/beatPresenter, frame-clock.ts clockRatesByBeat and frames.ts stageFrames.\n\nCorrectness:\n- advance() builds fresh StageEvent objects for each chunk from an append-only eventCursor and never rewrites events it has already returned. So indexBeatEvents keeps per-beat lists equal in content and order to the old rebuild from raw.events. A beat's list only grows, so the cache key (same list object plus same length) refreshes a beat whenever late cards, subs, injuries, exits or whistles arrive.\n- Clock rates are still fitted again on every advance, so late anchors move match seconds correctly. The cache holds only staged facts: at, period, the translated value and the actionEnd event.\n- Skipping beats with no events or period 5 gives the same result as before. beatEvents returns [] for period 5, and returns [] when there are no events because actionEnd finds nothing.\n- Events are still pushed in script order and then stable-sorted by time, so the order of equal-time events is unchanged.\n- The cache's yielded values share only primitives and the describe() string; from/to are copied before each yield. Each event goes out in at most one minute, so a consumer that mutates a yielded frame cannot reach later output.\n- Both the cache and the index live inside one generator, so nothing is shared across playbacks, and their memory is bounded by the match's events, which raw.events already holds.\n- clockRates keeps its public signature. No localization, contract or save surface changed.\n\nEvidence:\n- Parity on 4 fixtures (second yellow, injury, subs, extra time, a 10-kick shootout) across 420 minutes. Also checked: stopping and resuming the generator, mutating yielded events, and a reverse-arrival tie at the same instant. First-minute and full hashes are equal.\n- Work counters: grouped rows 598,527→5,985, translations 164,772→1,882, commentary calls 87,246→1,806. These were counted in runs kept separate from the timings.\n- ARCH-34 run with ab.mjs against the proper base 9efcff9c9 (Node 24.22.1, perf-261027). Full staging: CPU 0.8980 [0.8803, 0.9188], so the upper bound is below 1, with hash a2876ac32d978ff7 on both sides. Staging-first: CPU 0.9814 [0.9613, 1.0044], no startup loss, hash 8c6bb2b3eef500d7 on both sides.\n- The timings were taken on tree 64d97d2f. According to the result note, that tree differs from this submission only by the result note, and the note gives the patch SHA. I could not re-hash the patch myself because .tmp/t1172 is not in this frozen checkout.\n- The new unit tests cover a beat that gets more incidents in a later advance, and a new right anchor refitting rates for beats already indexed.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1172 packages/engine/src/staging/frames.ts:123-128",
+            "message": "raw.events is still appended and timed through timedEvents on every advance. Only grouping and presentation became incremental, so timedEvents/ownership/frameStoppages still redo work that grows over the match. This is fine for this patch. A later task could measure that work separately. Memory use was also not measured; the result's limits already say so."
+          }
+        ],
+        "commit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+        "baseCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+        "submissionId": "3954590c-7bf6-4745-af9e-0bde438a2c0c",
+        "createdAt": "2026-12-12T10:02:30.517Z",
+        "finishedAt": "2026-12-12T10:03:42.029Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1172",
+          "commit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+          "at": "2026-12-12T10:02:21.705Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T10:00:38.499Z",
+              "finishedAt": "2026-12-12T10:02:21.495Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T10:00:38.499Z",
+          "finishedAt": "2026-12-12T10:02:21.495Z"
         }
       ]
     }
@@ -3938,6 +4002,226 @@
       "group": "tk12",
       "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
       "taskId": "T1171",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1802,
+      "at": "2026-12-12T09:47:44.234Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T09:45:33.245Z",
+            "finishedAt": "2026-12-12T09:47:44.049Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1803,
+      "at": "2026-12-12T09:47:44.549Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+        "integratedAt": "2026-12-12T09:47:44.549Z"
+      }
+    },
+    {
+      "sequence": 1804,
+      "at": "2026-12-12T09:47:49.269Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1805,
+      "at": "2026-12-12T09:47:54.257Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b256c7bb-eb45-4098-bcc8-4a278b7e1694",
+      "taskId": "T1171",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T09:47:54.257Z"
+      }
+    },
+    {
+      "sequence": 1806,
+      "at": "2026-12-12T09:47:54.570Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "6eb9e820-b584-4353-a00f-27462b23216f",
+        "group": "tk12",
+        "taskId": "T1172",
+        "tasks": [
+          "T1172"
+        ],
+        "lane": null,
+        "owner": "codex-td72",
+        "contributors": [
+          "codex-td72"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:47:54.570Z",
+        "startCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6"
+      }
+    },
+    {
+      "sequence": 1807,
+      "at": "2026-12-12T09:47:59.358Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1808,
+      "at": "2026-12-12T10:00:38.266Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1809,
+      "at": "2026-12-12T10:02:21.734Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+        "submittedBase": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+        "submissionId": "3954590c-7bf6-4745-af9e-0bde438a2c0c",
+        "submittedAt": "2026-12-12T10:02:21.734Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1172",
+            "commit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+            "at": "2026-12-12T10:02:21.705Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T10:00:38.499Z",
+                "finishedAt": "2026-12-12T10:02:21.495Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T10:00:38.499Z",
+            "finishedAt": "2026-12-12T10:02:21.495Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1810,
+      "at": "2026-12-12T10:02:30.517Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "675b64f8-2de2-4ee6-a747-6342320b2588",
+          "owner": "claude-qr15",
+          "status": "reviewing",
+          "commit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+          "baseCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+          "submissionId": "3954590c-7bf6-4745-af9e-0bde438a2c0c",
+          "createdAt": "2026-12-12T10:02:30.517Z"
+        }
+      }
+    },
+    {
+      "sequence": 1811,
+      "at": "2026-12-12T10:03:42.029Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "675b64f8-2de2-4ee6-a747-6342320b2588",
+          "owner": "claude-qr15",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1172 approved (base 9efcff9c9, submission c5a03fefa). I read the full diff and the code it touches: staging.ts advance, frame-events.ts beatEvents/actionEnd/beatPresenter, frame-clock.ts clockRatesByBeat and frames.ts stageFrames.\n\nCorrectness:\n- advance() builds fresh StageEvent objects for each chunk from an append-only eventCursor and never rewrites events it has already returned. So indexBeatEvents keeps per-beat lists equal in content and order to the old rebuild from raw.events. A beat's list only grows, so the cache key (same list object plus same length) refreshes a beat whenever late cards, subs, injuries, exits or whistles arrive.\n- Clock rates are still fitted again on every advance, so late anchors move match seconds correctly. The cache holds only staged facts: at, period, the translated value and the actionEnd event.\n- Skipping beats with no events or period 5 gives the same result as before. beatEvents returns [] for period 5, and returns [] when there are no events because actionEnd finds nothing.\n- Events are still pushed in script order and then stable-sorted by time, so the order of equal-time events is unchanged.\n- The cache's yielded values share only primitives and the describe() string; from/to are copied before each yield. Each event goes out in at most one minute, so a consumer that mutates a yielded frame cannot reach later output.\n- Both the cache and the index live inside one generator, so nothing is shared across playbacks, and their memory is bounded by the match's events, which raw.events already holds.\n- clockRates keeps its public signature. No localization, contract or save surface changed.\n\nEvidence:\n- Parity on 4 fixtures (second yellow, injury, subs, extra time, a 10-kick shootout) across 420 minutes. Also checked: stopping and resuming the generator, mutating yielded events, and a reverse-arrival tie at the same instant. First-minute and full hashes are equal.\n- Work counters: grouped rows 598,527→5,985, translations 164,772→1,882, commentary calls 87,246→1,806. These were counted in runs kept separate from the timings.\n- ARCH-34 run with ab.mjs against the proper base 9efcff9c9 (Node 24.22.1, perf-261027). Full staging: CPU 0.8980 [0.8803, 0.9188], so the upper bound is below 1, with hash a2876ac32d978ff7 on both sides. Staging-first: CPU 0.9814 [0.9613, 1.0044], no startup loss, hash 8c6bb2b3eef500d7 on both sides.\n- The timings were taken on tree 64d97d2f. According to the result note, that tree differs from this submission only by the result note, and the note gives the patch SHA. I could not re-hash the patch myself because .tmp/t1172 is not in this frozen checkout.\n- The new unit tests cover a beat that gets more incidents in a later advance, and a new right anchor refitting rates for beats already indexed.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1172 packages/engine/src/staging/frames.ts:123-128",
+              "message": "raw.events is still appended and timed through timedEvents on every advance. Only grouping and presentation became incremental, so timedEvents/ownership/frameStoppages still redo work that grows over the match. This is fine for this patch. A later task could measure that work separately. Memory use was also not measured; the result's limits already say so."
+            }
+          ],
+          "commit": "c5a03fefa6adecf2687541215488b2d82d0ba726",
+          "baseCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+          "submissionId": "3954590c-7bf6-4745-af9e-0bde438a2c0c",
+          "createdAt": "2026-12-12T10:02:30.517Z",
+          "finishedAt": "2026-12-12T10:03:42.029Z"
+        }
+      }
+    },
+    {
+      "sequence": 1812,
+      "at": "2026-12-12T10:03:42.269Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

@@ -75,7 +75,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1172 | Reuse performed events as a watched match advances | ARCH | T1171 | todo |
 | T1173 | Keep numeric pitch geometry independent of message resources | ARCH | T1172 | todo |
 | T1174 | Pin portable random words and demonstrate independent engine operations | ARCH | T1168 T1169 T1173 | todo |
 | T1175 | Answer a scouting membership question without rebuilding the lineup | ARCH | T1174 | todo |
@@ -98,7 +97,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 20 | 12 | 8 | 0 | 0 | 0 | 2026-12-12T09:45:30.385Z | [history](work/tk12.json) |
+| tk12 | 2 | 20 | 13 | 7 | 0 | 0 | 0 | 2026-12-12T10:03:45.595Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks
