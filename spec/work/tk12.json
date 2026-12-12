@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:53:15.318Z",
-  "sourceCommit": "ba378be67c5517f8dfac1f38519f50426b50566b",
+  "snapshotAt": "2026-12-12T11:02:16.327Z",
+  "sourceCommit": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -41,12 +41,12 @@
   },
   "summary": {
     "total": 22,
-    "completed": 18,
-    "remaining": 4,
+    "completed": 19,
+    "remaining": 3,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 4
+    "unassigned": 3
   },
   "tasks": [
     {
@@ -62,15 +62,6 @@
       "title": "Read shortlist picks only for actionable mediation requests",
       "dep": [
         "T1175"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "T1178",
-      "title": "Distinguish set piece and offside attribution errors in tests",
-      "dep": [
-        "T1166",
-        "T1167"
       ],
       "status": "todo"
     },
@@ -1381,6 +1372,9 @@
       "submittedBase": "ba378be67c5517f8dfac1f38519f50426b50566b",
       "submissionId": "6602be40-2c83-416b-9b79-14ea7126241d",
       "submittedAt": "2026-12-12T10:52:26.712Z",
+      "integratedCommit": "29091845b58838011abff03c3112bf7d5df2fc1f",
+      "integratedAt": "2026-12-12T10:55:28.040Z",
+      "cleanedAt": "2026-12-12T10:55:39.286Z",
       "risk": null,
       "review": {
         "id": "3e224f5a-1b58-4242-aa50-0d3f7f021576",
@@ -1420,6 +1414,69 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T10:49:44.655Z",
           "finishedAt": "2026-12-12T10:52:26.473Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T10:53:18.698Z",
+          "finishedAt": "2026-12-12T10:55:27.532Z"
+        }
+      ]
+    },
+    {
+      "id": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "group": "tk12",
+      "taskId": "T1178",
+      "tasks": [
+        "T1178"
+      ],
+      "lane": null,
+      "owner": "codex-td78",
+      "contributors": [
+        "codex-td78"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:55:39.613Z",
+      "startCommit": "29091845b58838011abff03c3112bf7d5df2fc1f",
+      "verifiedCommit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+      "submittedBase": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
+      "submissionId": "94dc09c5-4bf8-47e5-a1c4-6e91c2dde91a",
+      "submittedAt": "2026-12-12T11:01:11.084Z",
+      "risk": null,
+      "review": {
+        "id": "32e9fe4e-2afd-44c4-b28e-f54da3d27569",
+        "owner": "claude-qr21",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "I approve T1178 with no findings. I compared base bf93fbbf to submission afcb61e4. The commit changes only `packages/engine/src/aggregate/players.unit.test.ts` and the T1178 task record, with no production edits.\n\n**Free kick fallback.** The existing test now runs as `it.each([1, 2])`, so the original one-cross case is still covered. Fixture 6 is a 90-minute match with no substitutions. The shot (source 4) pins one cross. `fitMoves` skips set pieces, so any unpinned attempt goes through the `takerWeights` fallback (`players.ts:885–889`) in both placement modes. The test checks that line 4 takes every attempt without placement, and that the placed attempts array equals the unplaced one. So the extra attempt must reach the taker in both modes.\n\n**Offside destination.** The new test is a valid fixture for this case. `cell = band*5 + lane`, so destinations 32 and 27 are both in lane 2 but in bands 6 and 5. Both passes start at cell 22 and are in the same attribution call. The test supplies a constant draw through the public `streams` argument and reads results from `trace.offsidePairs`. That uses no private helpers and no source-text checks. Passer 7 gets receiver 8 at cell 32 and receiver 6 at cell 27. Because the expected receivers differ, the test fails if the `weightsAt` lookup collapses the two bands or uses the origin cell (`players.ts:913`).\n\n**Earlier tests.** The digest, placement-invariant, offside/intercepted/recovered and box-win tests are unchanged. Each test builds its own fixture, so they stay isolated.\n\n**Evidence I reviewed.** From parity.json and the result section:\n- The clean run passed 7 of 7.\n- Each of four temporary fault controls failed only its intended test. Bypassing the taker without placement gave line 4 one attempt instead of two. Bypassing it with placement made the placed array differ. Aliasing the bands gave receiver 8 for cell 27. Looking up the origin gave receiver 5 for cell 32.\n- No fault injection is committed.\n- ARCH-30 task checks passed on tree 09acb0c5.\n\nThe shared batch and browser CI were not run here; the result section correctly hands them to the integration host. This is a test-only change with no speed claim, so the ARCH-34 performance rules do not apply.",
+        "findings": [],
+        "commit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+        "baseCommit": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
+        "submissionId": "94dc09c5-4bf8-47e5-a1c4-6e91c2dde91a",
+        "createdAt": "2026-12-12T11:01:19.520Z",
+        "finishedAt": "2026-12-12T11:02:12.065Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1178",
+          "commit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+          "at": "2026-12-12T11:01:11.055Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T11:00:36.042Z",
+              "finishedAt": "2026-12-12T11:01:10.841Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T11:00:36.042Z",
+          "finishedAt": "2026-12-12T11:01:10.841Z"
         }
       ]
     }
@@ -5767,6 +5824,220 @@
       "group": "tk12",
       "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
       "taskId": "T1177",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1870,
+      "at": "2026-12-12T10:55:27.726Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T10:53:18.698Z",
+            "finishedAt": "2026-12-12T10:55:27.532Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1871,
+      "at": "2026-12-12T10:55:28.040Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "29091845b58838011abff03c3112bf7d5df2fc1f",
+        "integratedAt": "2026-12-12T10:55:28.040Z"
+      }
+    },
+    {
+      "sequence": 1872,
+      "at": "2026-12-12T10:55:33.267Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1873,
+      "at": "2026-12-12T10:55:39.287Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ffe6337d-7ea9-419b-bfe0-8b598a6716d9",
+      "taskId": "T1177",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T10:55:39.286Z"
+      }
+    },
+    {
+      "sequence": 1874,
+      "at": "2026-12-12T10:55:39.613Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+        "group": "tk12",
+        "taskId": "T1178",
+        "tasks": [
+          "T1178"
+        ],
+        "lane": null,
+        "owner": "codex-td78",
+        "contributors": [
+          "codex-td78"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:55:39.613Z",
+        "startCommit": "29091845b58838011abff03c3112bf7d5df2fc1f"
+      }
+    },
+    {
+      "sequence": 1875,
+      "at": "2026-12-12T10:55:45.471Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1876,
+      "at": "2026-12-12T11:00:35.797Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1877,
+      "at": "2026-12-12T11:01:11.084Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+        "submittedBase": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
+        "submissionId": "94dc09c5-4bf8-47e5-a1c4-6e91c2dde91a",
+        "submittedAt": "2026-12-12T11:01:11.084Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1178",
+            "commit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+            "at": "2026-12-12T11:01:11.055Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T11:00:36.042Z",
+                "finishedAt": "2026-12-12T11:01:10.841Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T11:00:36.042Z",
+            "finishedAt": "2026-12-12T11:01:10.841Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1878,
+      "at": "2026-12-12T11:01:19.521Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "32e9fe4e-2afd-44c4-b28e-f54da3d27569",
+          "owner": "claude-qr21",
+          "status": "reviewing",
+          "commit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+          "baseCommit": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
+          "submissionId": "94dc09c5-4bf8-47e5-a1c4-6e91c2dde91a",
+          "createdAt": "2026-12-12T11:01:19.520Z"
+        }
+      }
+    },
+    {
+      "sequence": 1879,
+      "at": "2026-12-12T11:02:12.065Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "32e9fe4e-2afd-44c4-b28e-f54da3d27569",
+          "owner": "claude-qr21",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "I approve T1178 with no findings. I compared base bf93fbbf to submission afcb61e4. The commit changes only `packages/engine/src/aggregate/players.unit.test.ts` and the T1178 task record, with no production edits.\n\n**Free kick fallback.** The existing test now runs as `it.each([1, 2])`, so the original one-cross case is still covered. Fixture 6 is a 90-minute match with no substitutions. The shot (source 4) pins one cross. `fitMoves` skips set pieces, so any unpinned attempt goes through the `takerWeights` fallback (`players.ts:885–889`) in both placement modes. The test checks that line 4 takes every attempt without placement, and that the placed attempts array equals the unplaced one. So the extra attempt must reach the taker in both modes.\n\n**Offside destination.** The new test is a valid fixture for this case. `cell = band*5 + lane`, so destinations 32 and 27 are both in lane 2 but in bands 6 and 5. Both passes start at cell 22 and are in the same attribution call. The test supplies a constant draw through the public `streams` argument and reads results from `trace.offsidePairs`. That uses no private helpers and no source-text checks. Passer 7 gets receiver 8 at cell 32 and receiver 6 at cell 27. Because the expected receivers differ, the test fails if the `weightsAt` lookup collapses the two bands or uses the origin cell (`players.ts:913`).\n\n**Earlier tests.** The digest, placement-invariant, offside/intercepted/recovered and box-win tests are unchanged. Each test builds its own fixture, so they stay isolated.\n\n**Evidence I reviewed.** From parity.json and the result section:\n- The clean run passed 7 of 7.\n- Each of four temporary fault controls failed only its intended test. Bypassing the taker without placement gave line 4 one attempt instead of two. Bypassing it with placement made the placed array differ. Aliasing the bands gave receiver 8 for cell 27. Looking up the origin gave receiver 5 for cell 32.\n- No fault injection is committed.\n- ARCH-30 task checks passed on tree 09acb0c5.\n\nThe shared batch and browser CI were not run here; the result section correctly hands them to the integration host. This is a test-only change with no speed claim, so the ARCH-34 performance rules do not apply.",
+          "findings": [],
+          "commit": "afcb61e40fb02cf68b4502b671f1c6e47d51a6f7",
+          "baseCommit": "bf93fbbf09914f2844bbdf68af942f152d117f3f",
+          "submissionId": "94dc09c5-4bf8-47e5-a1c4-6e91c2dde91a",
+          "createdAt": "2026-12-12T11:01:19.520Z",
+          "finishedAt": "2026-12-12T11:02:12.065Z"
+        }
+      }
+    },
+    {
+      "sequence": 1880,
+      "at": "2026-12-12T11:02:12.356Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1",
+      "taskId": "T1178",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

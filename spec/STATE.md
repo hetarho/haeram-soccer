@@ -79,7 +79,6 @@
 |---|---|---|---|---|
 | T1175 | Answer a scouting membership question without rebuilding the lineup | ARCH | T1174 | todo |
 | T1176 | Read shortlist picks only for actionable mediation requests | ARCH | T1175 | todo |
-| T1178 | Distinguish set piece and offside attribution errors in tests | ARCH | T1166 T1167 | todo |
 | T1179 | Prepare the compatible engine patch for shared verification | ARCH SAVE | T1176 T1177 T1178 T1180 T1181 | todo |
 
 ## work
@@ -96,7 +95,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 22 | 18 | 4 | 0 | 0 | 0 | 2026-12-12T10:53:15.318Z | [history](work/tk12.json) |
+| tk12 | 2 | 22 | 19 | 3 | 0 | 0 | 0 | 2026-12-12T11:02:16.327Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks
