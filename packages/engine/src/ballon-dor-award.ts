@@ -6,7 +6,6 @@ import { message as sourceMessage } from '../../contracts/src/messages';
 import type {
   BallonDorHonour,
   BallonDorPlace,
-  Club,
   Position,
   SeasonArchive,
   World,
@@ -18,7 +17,7 @@ import { europeFinal } from './europe';
 import { addEvent } from './events';
 import { moneyLabel } from './finance';
 import { M } from './match/record';
-import { groupKey, ranked as rankedClubs } from './league-fixtures';
+import { leagueGroups, ranked as rankedClubs } from './league-fixtures';
 import { overall } from './player-state';
 import { compareIds, ratio } from './primitives';
 import { debit } from './transactions';
@@ -125,14 +124,7 @@ function candidates(w: World): Candidate[] {
 
 /** Actual final places before promotion/relegation, using the same ordering as league titles. */
 function leaguePlacePoints(w: World): Map<string, number> {
-  const groups = new Map<string, Club[]>();
-  for (const club of w.clubs) {
-    if (club.tier !== 0 || club.representative) continue;
-    const key = groupKey(club);
-    const clubs = groups.get(key) ?? [];
-    clubs.push(club);
-    groups.set(key, clubs);
-  }
+  const groups = leagueGroups(w.clubs, (club) => club.tier === 0);
   const points = new Map<string, number>();
   for (const clubs of groups.values())
     rankedClubs(w, clubs).forEach((club, index) => {

@@ -5,6 +5,18 @@ import { compareIds } from './primitives';
 export function groupKey(c: Club) {
   return `${c.country}:${c.tier}:${c.group}`;
 }
+/** Fresh professional groups in first-seen order, with clubs in world order within each group. */
+export function leagueGroups(clubs: readonly Club[], include?: (club: Club) => boolean) {
+  const groups = new Map<string, Club[]>();
+  for (const club of clubs) {
+    if (club.representative || (include && !include(club))) continue;
+    const key = groupKey(club);
+    const group = groups.get(key);
+    if (group) group.push(club);
+    else groups.set(key, [club]);
+  }
+  return groups;
+}
 export function fixturesFor(clubs: Club[], year: number, globalRounds = 46): Fixture[] {
   const ring: (Club | null)[] = [...clubs].sort((a, b) => compareIds(a.id, b.id));
   if (ring.length % 2) ring.push(null);
@@ -33,12 +45,7 @@ export function fixturesFor(clubs: Club[], year: number, globalRounds = 46): Fix
 }
 /** Every professional group's round robin this season (→LEAGUE-1). */
 export function buildSeasonFixtures(w: Pick<World, 'clubs' | 'year'>): Fixture[] {
-  const groups = new Map<string, Club[]>();
-  for (const c of w.clubs)
-    if (!c.representative) {
-      const k = groupKey(c);
-      groups.set(k, [...(groups.get(k) || []), c]);
-    }
+  const groups = leagueGroups(w.clubs);
   const fixtures: Fixture[] = [];
   for (const cs of groups.values()) fixtures.push(...fixturesFor(cs, w.year));
   return fixtures;

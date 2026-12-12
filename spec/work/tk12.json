@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:26:48.289Z",
-  "sourceCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
+  "snapshotAt": "2026-12-12T07:43:45.842Z",
+  "sourceCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -20,17 +20,19 @@
       "T1162",
       "T1163",
       "T1164",
-      "T1165"
+      "T1165",
+      "T1166",
+      "T1167"
     ]
   },
   "summary": {
-    "total": 6,
-    "completed": 2,
-    "remaining": 4,
-    "running": 2,
-    "review": 0,
+    "total": 8,
+    "completed": 3,
+    "remaining": 5,
+    "running": 0,
+    "review": 1,
     "blocked": 0,
-    "unassigned": 2
+    "unassigned": 4
   },
   "tasks": [
     {
@@ -39,13 +41,7 @@
       "dep": [
         "T1161"
       ],
-      "status": "doing"
-    },
-    {
-      "id": "T1163",
-      "title": "Share stable league grouping across four simulation consumers",
-      "dep": [],
-      "status": "doing"
+      "status": "reviewing"
     },
     {
       "id": "T1164",
@@ -62,6 +58,22 @@
       "title": "Compute failed-attempt attribution only for consumed ranges",
       "dep": [
         "T1164"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1166",
+      "title": "Index fitted weights by the move position",
+      "dep": [
+        "T1165"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1167",
+      "title": "Limit placement cache initialization for band-specific roles",
+      "dep": [
+        "T1166"
       ],
       "status": "todo"
     }
@@ -87,6 +99,9 @@
       "submittedBase": "7ace2243eced9a9eab1931dfa69840683b6c67b0",
       "submissionId": "cd0408d2-f055-4a2a-84ee-4beb35ae22a0",
       "submittedAt": "2026-12-12T07:22:13.040Z",
+      "integratedCommit": "e20a8660b1596f8f0cb4b7ec9c9d2914ac56f6b0",
+      "integratedAt": "2026-12-12T07:29:20.473Z",
+      "cleanedAt": "2026-12-12T07:29:41.624Z",
       "risk": null,
       "review": {
         "id": "4b98eba3-517c-4c5d-842c-200cdfd841ba",
@@ -121,6 +136,13 @@
           "startedAt": "2026-12-12T07:19:17.161Z",
           "finishedAt": "2026-12-12T07:22:12.775Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T07:26:50.949Z",
+          "finishedAt": "2026-12-12T07:29:19.794Z"
+        }
       ]
     },
     {
@@ -145,6 +167,7 @@
       "submittedAt": "2026-12-12T07:23:02.711Z",
       "integratedCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
       "integratedAt": "2026-12-12T07:26:33.709Z",
+      "cleanedAt": "2026-12-12T07:27:17.219Z",
       "risk": null,
       "review": {
         "id": "16896142-16b0-48fa-b492-891ef39f9bc6",
@@ -238,9 +261,55 @@
       "contributors": [
         "codex-td63"
       ],
-      "status": "doing",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-12T07:14:52.453Z",
-      "startCommit": "7ace2243eced9a9eab1931dfa69840683b6c67b0"
+      "startCommit": "7ace2243eced9a9eab1931dfa69840683b6c67b0",
+      "verifiedCommit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+      "submittedBase": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+      "submissionId": "269af0d5-dfce-41d9-9481-0820b17d10e8",
+      "submittedAt": "2026-12-12T07:35:43.521Z",
+      "risk": null,
+      "review": {
+        "id": "7351fc4b-8abe-4e29-abb0-0f5a62edf8fb",
+        "owner": "claude-qr05",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1163 approved; no material defect found. Reviewed the exact diff a6e2682…bbb06cf: league-fixtures.ts, season.ts, books.ts, ballon-dor-award.ts, the new league-fixtures.test.ts and the T1163 task result. `leagueGroups` contains the old loop body unchanged. It drops representatives first, applies the optional caller filter, keys on `groupKey` and pushes into a new Map with new arrays. Groups keep first-seen order, clubs keep world order within each group, and the same club objects are reused. It does not mutate its input or keep a cache, and no group array is copied as it grows. Each caller keeps its own filter. Fixtures and books group all non-representative clubs. leagueFinishes also excludes unflagged `euro:` IDs, and award places keep only tier-0 clubs. In the award path the tier check now runs after the representative check, which is harmless because both predicates are pure. books.ts now imports `ranked` from league-fixtures. It is the same function season.ts already re-exported from there, and books.ts has no other import from `./season`. league-fixtures.ts still imports only types and primitives, so it stays independent of season orchestration (ARCH-33). The public `season` re-exports are unchanged, and `leagueGroups` is a new export from an internal module, not a new barrel. Fixture IDs, match order and ranking inputs are identical, so results, the deterministic streams and save formats cannot change. The recorded evidence supports this: a probe over 68 cases (21,646 fixtures, including the full 451-club catalog) matched the old code exactly, the structural metric is 4,251 avoided prefix copies, and the task-tier check passed. The submission makes no CPU claim and is not a performance trial, so ARCH-34 timing does not apply. The world, season, reputation and books integration suites were not run in this unit; the result honestly lists them under limits for the host's shared batch. The only finding is one optional P3 test suggestion.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/league-fixtures.test.ts:45-56 (T1163)",
+            "message": "The new committed unit test checks the filter through a direct `leagueGroups` call. The leagueFinishes and award-place equivalence evidence exists only in the uncommitted probe under `.tmp/t1163/`. Optional: add a small committed assertion that `leagueFinishes` skips an unflagged `euro:` club and that award places include only tier-0 clubs. That would keep the two callers' filters from silently swapping in future edits. Not required for approval."
+          }
+        ],
+        "commit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+        "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+        "submissionId": "269af0d5-dfce-41d9-9481-0820b17d10e8",
+        "createdAt": "2026-12-12T07:35:56.750Z",
+        "finishedAt": "2026-12-12T07:36:30.696Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1163",
+          "commit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+          "at": "2026-12-12T07:35:43.491Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T07:33:15.491Z",
+              "finishedAt": "2026-12-12T07:35:43.292Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T07:33:15.491Z",
+          "finishedAt": "2026-12-12T07:35:43.292Z"
+        }
+      ]
     },
     {
       "id": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
@@ -254,9 +323,45 @@
       "contributors": [
         "codex-td62"
       ],
-      "status": "doing",
+      "status": "reviewing",
+      "reason": null,
       "createdAt": "2026-12-12T07:26:38.793Z",
-      "startCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66"
+      "startCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
+      "verifiedCommit": "df12f6970854e252876d9c21921b81b780f643ac",
+      "submittedBase": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+      "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
+      "submittedAt": "2026-12-12T07:43:26.095Z",
+      "risk": null,
+      "review": {
+        "id": "bdfea425-f125-46f0-8dd7-3e4c8df91aac",
+        "owner": "claude-qr06",
+        "status": "reviewing",
+        "commit": "df12f6970854e252876d9c21921b81b780f643ac",
+        "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+        "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
+        "createdAt": "2026-12-12T07:43:36.652Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1162",
+          "commit": "df12f6970854e252876d9c21921b81b780f643ac",
+          "at": "2026-12-12T07:43:26.046Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T07:40:13.396Z",
+              "finishedAt": "2026-12-12T07:43:25.767Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T07:40:13.396Z",
+          "finishedAt": "2026-12-12T07:43:25.767Z"
+        }
+      ]
     }
   ],
   "history": [
@@ -925,6 +1030,309 @@
       "group": "tk12",
       "attemptId": "fa589690-fe93-42e3-8649-95fea80c7862",
       "taskId": "T1160",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1689,
+      "at": "2026-12-12T07:27:04.520Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "e230c6a4-bf5e-4435-a73e-a63f310aec78",
+      "taskId": "T1161",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1690,
+      "at": "2026-12-12T07:27:17.219Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "e230c6a4-bf5e-4435-a73e-a63f310aec78",
+      "taskId": "T1161",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T07:27:17.219Z"
+      }
+    },
+    {
+      "sequence": 1691,
+      "at": "2026-12-12T07:29:20.143Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "fa589690-fe93-42e3-8649-95fea80c7862",
+      "taskId": "T1160",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T07:26:50.949Z",
+            "finishedAt": "2026-12-12T07:29:19.794Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1692,
+      "at": "2026-12-12T07:29:20.473Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "fa589690-fe93-42e3-8649-95fea80c7862",
+      "taskId": "T1160",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "e20a8660b1596f8f0cb4b7ec9c9d2914ac56f6b0",
+        "integratedAt": "2026-12-12T07:29:20.473Z"
+      }
+    },
+    {
+      "sequence": 1693,
+      "at": "2026-12-12T07:29:35.785Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "fa589690-fe93-42e3-8649-95fea80c7862",
+      "taskId": "T1160",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1694,
+      "at": "2026-12-12T07:29:41.624Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "fa589690-fe93-42e3-8649-95fea80c7862",
+      "taskId": "T1160",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T07:29:41.624Z"
+      }
+    },
+    {
+      "sequence": 1695,
+      "at": "2026-12-12T07:33:15.302Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1696,
+      "at": "2026-12-12T07:33:18.046Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1160",
+          "T1161",
+          "T1162",
+          "T1163",
+          "T1164",
+          "T1165",
+          "T1166",
+          "T1167"
+        ]
+      }
+    },
+    {
+      "sequence": 1697,
+      "at": "2026-12-12T07:35:43.521Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+        "submittedBase": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+        "submissionId": "269af0d5-dfce-41d9-9481-0820b17d10e8",
+        "submittedAt": "2026-12-12T07:35:43.521Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1163",
+            "commit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+            "at": "2026-12-12T07:35:43.491Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T07:33:15.491Z",
+                "finishedAt": "2026-12-12T07:35:43.292Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T07:33:15.491Z",
+            "finishedAt": "2026-12-12T07:35:43.292Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1698,
+      "at": "2026-12-12T07:35:56.750Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7351fc4b-8abe-4e29-abb0-0f5a62edf8fb",
+          "owner": "claude-qr05",
+          "status": "reviewing",
+          "commit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+          "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+          "submissionId": "269af0d5-dfce-41d9-9481-0820b17d10e8",
+          "createdAt": "2026-12-12T07:35:56.750Z"
+        }
+      }
+    },
+    {
+      "sequence": 1699,
+      "at": "2026-12-12T07:36:30.696Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "7351fc4b-8abe-4e29-abb0-0f5a62edf8fb",
+          "owner": "claude-qr05",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1163 approved; no material defect found. Reviewed the exact diff a6e2682…bbb06cf: league-fixtures.ts, season.ts, books.ts, ballon-dor-award.ts, the new league-fixtures.test.ts and the T1163 task result. `leagueGroups` contains the old loop body unchanged. It drops representatives first, applies the optional caller filter, keys on `groupKey` and pushes into a new Map with new arrays. Groups keep first-seen order, clubs keep world order within each group, and the same club objects are reused. It does not mutate its input or keep a cache, and no group array is copied as it grows. Each caller keeps its own filter. Fixtures and books group all non-representative clubs. leagueFinishes also excludes unflagged `euro:` IDs, and award places keep only tier-0 clubs. In the award path the tier check now runs after the representative check, which is harmless because both predicates are pure. books.ts now imports `ranked` from league-fixtures. It is the same function season.ts already re-exported from there, and books.ts has no other import from `./season`. league-fixtures.ts still imports only types and primitives, so it stays independent of season orchestration (ARCH-33). The public `season` re-exports are unchanged, and `leagueGroups` is a new export from an internal module, not a new barrel. Fixture IDs, match order and ranking inputs are identical, so results, the deterministic streams and save formats cannot change. The recorded evidence supports this: a probe over 68 cases (21,646 fixtures, including the full 451-club catalog) matched the old code exactly, the structural metric is 4,251 avoided prefix copies, and the task-tier check passed. The submission makes no CPU claim and is not a performance trial, so ARCH-34 timing does not apply. The world, season, reputation and books integration suites were not run in this unit; the result honestly lists them under limits for the host's shared batch. The only finding is one optional P3 test suggestion.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/league-fixtures.test.ts:45-56 (T1163)",
+              "message": "The new committed unit test checks the filter through a direct `leagueGroups` call. The leagueFinishes and award-place equivalence evidence exists only in the uncommitted probe under `.tmp/t1163/`. Optional: add a small committed assertion that `leagueFinishes` skips an unflagged `euro:` club and that award places include only tier-0 clubs. That would keep the two callers' filters from silently swapping in future edits. Not required for approval."
+            }
+          ],
+          "commit": "bbb06cf6712987c74457b4b4faee7e2bfcc0de13",
+          "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+          "submissionId": "269af0d5-dfce-41d9-9481-0820b17d10e8",
+          "createdAt": "2026-12-12T07:35:56.750Z",
+          "finishedAt": "2026-12-12T07:36:30.696Z"
+        }
+      }
+    },
+    {
+      "sequence": 1700,
+      "at": "2026-12-12T07:40:13.187Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1701,
+      "at": "2026-12-12T07:43:26.095Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "df12f6970854e252876d9c21921b81b780f643ac",
+        "submittedBase": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+        "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
+        "submittedAt": "2026-12-12T07:43:26.095Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1162",
+            "commit": "df12f6970854e252876d9c21921b81b780f643ac",
+            "at": "2026-12-12T07:43:26.046Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T07:40:13.396Z",
+                "finishedAt": "2026-12-12T07:43:25.767Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T07:40:13.396Z",
+            "finishedAt": "2026-12-12T07:43:25.767Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1702,
+      "at": "2026-12-12T07:43:36.652Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "bdfea425-f125-46f0-8dd7-3e4c8df91aac",
+          "owner": "claude-qr06",
+          "status": "reviewing",
+          "commit": "df12f6970854e252876d9c21921b81b780f643ac",
+          "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+          "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
+          "createdAt": "2026-12-12T07:43:36.652Z"
+        }
+      }
+    },
+    {
+      "sequence": 1703,
+      "at": "2026-12-12T07:43:41.793Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

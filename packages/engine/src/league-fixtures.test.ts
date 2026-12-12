@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import type { Club } from '../../contracts/src/types';
+import { buildSeasonFixtures, fixturesFor, leagueGroups } from './league-fixtures';
+
+const club = (id: string, tier = 0, group = 0): Club => ({
+  id,
+  name: id,
+  short: id,
+  country: 'ENG',
+  tier,
+  group,
+  strength: 60,
+  reputation: 50,
+  fans: 500,
+  color: '#000000',
+});
+
+describe('professional league grouping', () => {
+  it('retains group and club order while fixtures use the sorted ring and odd-team byes', () => {
+    const lower = [club('z', 1), club('a', 1), club('m', 1)];
+    const top = [club('euro:home'), club('b')];
+    const clubs = [
+      { ...club('guest'), representative: true },
+      lower[0],
+      top[0],
+      lower[1],
+      top[1],
+      lower[2],
+    ];
+    const before = structuredClone(clubs);
+    const groups = leagueGroups(clubs);
+    expect([...groups]).toEqual([
+      ['ENG:1:0', lower],
+      ['ENG:0:0', top],
+    ]);
+    expect(groups.get('ENG:1:0')![0]).toBe(lower[0]);
+    expect(buildSeasonFixtures({ clubs, year: 1950 })).toEqual([
+      ...fixturesFor(lower, 1950),
+      ...fixturesFor(top, 1950),
+    ]);
+    expect(clubs).toEqual(before);
+  });
+
+  it('applies additional eligibility before creating a group and recomputes membership after a move', () => {
+    const promoted = club('promoted', 1);
+    const top = club('top');
+    const clubs = [promoted, top, club('euro:guest', 0, 1)];
+    const old = leagueGroups(clubs, (c) => !c.id.startsWith('euro:'));
+    expect([...old.keys()]).toEqual(['ENG:1:0', 'ENG:0:0']);
+    promoted.tier = 0;
+    expect(leagueGroups(clubs).get('ENG:0:0')).toEqual([promoted, top]);
+    expect(old.get('ENG:0:0')).toEqual([top]);
+    expect(old.get('ENG:1:0')).toEqual([promoted]);
+    expect(buildSeasonFixtures({ clubs: [], year: 1951 })).toEqual([]);
+  });
+});

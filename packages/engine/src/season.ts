@@ -126,7 +126,7 @@ import {
   recordScorers,
   snapshotScorers,
 } from './scoring';
-import { groupKey, buildSeasonFixtures, emptyTable, ranked } from './league-fixtures';
+import { groupKey, leagueGroups, buildSeasonFixtures, emptyTable, ranked } from './league-fixtures';
 export { emptyTable, ranked } from './league-fixtures';
 export { groupKey, fixturesFor } from './league-fixtures';
 
@@ -173,12 +173,7 @@ export function prepareSeason(w: World, continental = true, lifecycle = true) {
 }
 /** Each played club is ranked within its old division/group, before promotion changes tiers. */
 export function leagueFinishes(w: World) {
-  const groups = new Map<string, Club[]>();
-  for (const club of w.clubs) {
-    if (club.representative || club.id.startsWith('euro:')) continue;
-    const key = groupKey(club);
-    groups.set(key, [...(groups.get(key) ?? []), club]);
-  }
+  const groups = leagueGroups(w.clubs, (club) => !club.id.startsWith('euro:'));
   const finishes = new Map<string, number>();
   for (const clubs of groups.values())
     ranked(w, clubs).forEach((club, index) => {
