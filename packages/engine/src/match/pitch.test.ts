@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { units as eventUnits } from '../staging/frame-events';
 import { MATCH_MOTION_CONFIG, toUnits as motionUnits } from './motion';
-import {
+import * as pitch from './pitch';
+import * as geometry from './pitch-geometry';
+import { SPOTS } from './spots';
+
+const {
   attackFrame,
   bandOf,
   BAND_EDGES,
@@ -17,11 +21,14 @@ import {
   LANE_EDGES,
   laneOf,
   toUnits,
-  type Point,
-} from './pitch';
-import { SPOTS } from './spots';
+} = pitch;
 
 describe('grid pitch', () => {
+  it('exposes the same geometry bindings from the pitch entry point', () => {
+    for (const key of Object.keys(geometry) as (keyof typeof geometry)[])
+      expect(pitch[key], key).toBe(geometry[key]);
+  });
+
   it('maps every lane and band edge to the right cell', () => {
     for (let i = 0; i < 5; i += 1) {
       expect(laneOf(LANE_EDGES[i]!)).toBe(i);
@@ -60,14 +67,14 @@ describe('grid pitch', () => {
   });
 
   it("mirrors points into the away side's attack frame", () => {
-    const p: Point = [30, 10];
+    const p: pitch.Point = [30, 10];
     expect(attackFrame(0, p)).toEqual(p);
     expect(attackFrame(1, p)).toEqual([75, 58]);
     expect(attackFrame(1, attackFrame(1, p))).toEqual(p);
   });
 
   it("measures goal distance and the posts' angle", () => {
-    const spot: Point = [94, 34];
+    const spot: pitch.Point = [94, 34];
     expect(goalDistance(spot)).toBeCloseTo(11, 6);
     expect(goalAngle(spot)).toBeCloseTo(0.642, 3);
     expect(goalDistance([105, 34])).toBe(0);

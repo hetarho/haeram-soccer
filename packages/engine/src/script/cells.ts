@@ -1,6 +1,14 @@
 /** Portable cell geometry in pitch metres. */
 import { SCRIPT_CONFIG } from './config';
-import { BAND_EDGES, LANE_EDGES, PITCH, cellOf, attackFrame as toAttack } from '../match/pitch';
+import {
+  BAND_EDGES,
+  LANE_EDGES,
+  PITCH,
+  cellBand,
+  cellLane,
+  cellOf,
+  attackFrame as toAttack,
+} from '../match/pitch-geometry';
 import { clamp } from '../primitives';
 import type { BeatKind, TeamId, Vec } from './types';
 export const CENTRE: Vec = [PITCH.length / 2, PITCH.width / 2];
@@ -13,8 +21,8 @@ export const dist = (a: Vec, b: Vec) => {
 
 /** A cell's rectangle in the side's attack frame: [x0, x1, y0, y1]. */
 const rectOf = (cell: number): [number, number, number, number] => {
-  const band = Math.floor(cell / 5);
-  const lane = cell % 5;
+  const band = cellBand(cell);
+  const lane = cellLane(cell);
   return [BAND_EDGES[band]!, BAND_EDGES[band + 1]!, LANE_EDGES[lane]!, LANE_EDGES[lane + 1]!];
 };
 
