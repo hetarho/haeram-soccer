@@ -357,8 +357,10 @@
 | T1172 | work | gusta-session-self-improve-tk12-1ee4e2ba | a4d0406219cb | 2026-12-12T10:04Z |
 | T1173 | work | gusta-session-self-improve-tk12-1ee4e2ba | 00d967ae84e3 | 2026-12-12T10:17Z |
 | T1174 | work | gusta-session-self-improve-tk12-1ee4e2ba | 7a2bc3717f86 | 2026-12-12T10:25Z |
+| T1180 | work | gusta-session-self-improve-tk12-1ee4e2ba | 0c70d29859fc | 2026-12-12T10:38Z |
 
 ## log
+- 261212 T1180 integrated
 - 261212 gusta-create-task T1181 finished for two routine toolkit checks. No further expansion planned. Group 22 total with release preparation.
 - 261212 gusta-create-task review/portable-example-261212 start. Reserved T1181 before compatible prep.
 - 261212 Recorded separate reviewer qr17 proposed interleaved vectors and executable guide tests. Verified evidence at 7a2bc3717. No runtime change.
@@ -378,4 +380,3 @@
 - 261212 T1171 integrated
 - 261212 T1170 approved by claude-qr13, integrated a894e42dc. Assigned /root/units_worker T1171 codex-td71 attempt b256c7bb-eb45-4098-bcc8-4a278b7e1694.
 - 261212 T1170 integrated
-- 261212 gusta-create-task finished T1177 T1178 T1179, independent review required. T1170 Codex codex-td70 assigned ae2195f8-fe2d-4596-9308-9dae3194203e.
