@@ -340,6 +340,7 @@
 - 261212 decided review/portable-example-261212: Approve qr17 F1–F2 together for two test files, on fixed 7a2bc3717 evidence. Protect actual small example and mixed-stream parity in routine future checks, with no implementation changes.
 
 ## log
+- 261212 Final validation. /root/scout_durability read-only on 7eea1a7de with a six minute cap to identify a missing longitudinal or cross-version check. Use only synthetic throwaway data, no edits or experiments before proposal.
 - 261212 Landed, verified and pushed 7eea1a7de. GitHub CI 48975134193 success, Chromium 5/5. Remaining validation on this fixed commit only. Extract listed runtime files of T1174 and verify example isolation from the full game and alternate Node runtimes. Local reproducibility artifacts only. No runtime changes, package, API, further code push or deployment.
 - 261212 T1179 by version_worker integrated 017c8fd9d after approval by claude-qr22. Candidate 0.8.43 includes prior 0.8.42. 22 approved units complete.
 - 261212 T1179 integrated
@@ -359,4 +360,3 @@
 - 261212 T1180 integrated
 - 261212 gusta-create-task T1181 finished for two routine toolkit checks. No further expansion planned. Group 22 total with release preparation.
 - 261212 gusta-create-task review/portable-example-261212 start. Reserved T1181 before compatible prep.
-- 261212 Recorded separate reviewer qr17 proposed interleaved vectors and executable guide tests. Verified evidence at 7a2bc3717. No runtime change.
