@@ -73,7 +73,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1164 | Reuse each side’s playing spans within one fixture period | ARCH | T1160 T1162 T1163 | todo |
 | T1165 | Compute failed-attempt attribution only for consumed ranges | ARCH | T1164 | todo |
 | T1166 | Index fitted weights by the move position | ARCH | T1165 | todo |
 | T1167 | Limit placement cache initialization for band-specific roles | ARCH | T1166 | todo |
@@ -97,7 +96,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 7 | 3 | 4 | 0 | 0 | 0 | 2026-12-12T07:46:10.525Z | [history](work/tk12.json) |
+| tk12 | 2 | 13 | 5 | 8 | 0 | 0 | 0 | 2026-12-12T08:01:52.445Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks

@@ -43,7 +43,13 @@ import {
   type AggregateExposure,
 } from './participation';
 import { creditMove, creditShot, creditWin, creditCard, moveTraits } from './count';
-import { canPairInLineOrder, commonSpan, pairParticipants, playingSpan } from './timeline';
+import {
+  canPairInLineOrder,
+  commonSpan,
+  pairParticipants,
+  playingSpan,
+  type PlayingSpan,
+} from './timeline';
 import type {
   AggregateAttribute,
   AggregateAttributionTrace,
@@ -238,6 +244,8 @@ class SideLines {
   private readonly slotLines: number[];
   /** Lines present in each minute asked for, in line order (T326): the stints are fixed here. */
   private readonly presence = new Map<number, readonly { line: number; slot: number }[]>();
+  /** Fixed stints give fouls and moves the same line spans throughout each period. */
+  private readonly spansByPeriod: Partial<Record<AggregatePeriod, readonly PlayingSpan[]>> = {};
   /** The process's place terms for this match's shapes and side, shared by all action roles. */
   private places: PlaceTable | undefined;
   /** Per period, each role's placed weights by its `id`, then by `placeKey` (T941). */
@@ -311,14 +319,14 @@ class SideLines {
     return this.input.sides[this.side].lines.findIndex((l) => l.id === id);
   }
 
-  spans(period: AggregatePeriod) {
+  spans(period: AggregatePeriod): readonly PlayingSpan[] {
     const bounds = AGGREGATE_CONFIG.periods[period];
-    return this.rows.map((_, line) =>
+    return (this.spansByPeriod[period] ??= this.rows.map((_, line) =>
       commonSpan(
         bounds,
         playingSpan(this.participation.stints[this.side].filter((s) => s.line === line)),
       ),
-    );
+    ));
   }
 
   /**

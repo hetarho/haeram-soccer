@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:46:10.525Z",
-  "sourceCommit": "e2c075b1fc1547b4458091f5ac07d44fa0587ac8",
+  "snapshotAt": "2026-12-12T08:01:52.445Z",
+  "sourceCommit": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -22,29 +22,24 @@
       "T1164",
       "T1165",
       "T1166",
-      "T1167"
+      "T1167",
+      "T1168",
+      "T1169",
+      "T1170",
+      "T1171",
+      "T1172"
     ]
   },
   "summary": {
-    "total": 7,
-    "completed": 3,
-    "remaining": 4,
+    "total": 13,
+    "completed": 5,
+    "remaining": 8,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 4
+    "unassigned": 8
   },
   "tasks": [
-    {
-      "id": "T1164",
-      "title": "Reuse each side’s playing spans within one fixture period",
-      "dep": [
-        "T1160",
-        "T1162",
-        "T1163"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1165",
       "title": "Compute failed-attempt attribution only for consumed ranges",
@@ -66,6 +61,40 @@
       "title": "Limit placement cache initialization for band-specific roles",
       "dep": [
         "T1166"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1168",
+      "title": "Use one circle schedule for domestic and European groups",
+      "dep": [
+        "T1163"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1169",
+      "title": "Share the deterministic shuffle across four game systems",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T1170",
+      "title": "Classify budget entries once and share exact owner totals",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T1171",
+      "title": "Share the unmirrored conversion from metres to playback units",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T1172",
+      "title": "Reuse performed events as a watched match advances",
+      "dep": [
+        "T1171"
       ],
       "status": "todo"
     }
@@ -253,7 +282,7 @@
       "contributors": [
         "codex-td63"
       ],
-      "status": "cleaning",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:14:52.453Z",
       "startCommit": "7ace2243eced9a9eab1931dfa69840683b6c67b0",
@@ -263,6 +292,7 @@
       "submittedAt": "2026-12-12T07:35:43.521Z",
       "integratedCommit": "e2c075b1fc1547b4458091f5ac07d44fa0587ac8",
       "integratedAt": "2026-12-12T07:46:00.055Z",
+      "cleanedAt": "2026-12-12T07:46:13.747Z",
       "risk": null,
       "review": {
         "id": "7351fc4b-8abe-4e29-abb0-0f5a62edf8fb",
@@ -332,6 +362,9 @@
       "submittedBase": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
       "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
       "submittedAt": "2026-12-12T07:43:26.095Z",
+      "integratedCommit": "c6c2ccfa40b750704b35e690bcfffcdb986dcdb3",
+      "integratedAt": "2026-12-12T07:48:28.563Z",
+      "cleanedAt": "2026-12-12T07:48:41.520Z",
       "risk": null,
       "review": {
         "id": "bdfea425-f125-46f0-8dd7-3e4c8df91aac",
@@ -365,6 +398,80 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T07:40:13.396Z",
           "finishedAt": "2026-12-12T07:43:25.767Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T07:46:13.943Z",
+          "finishedAt": "2026-12-12T07:48:27.965Z"
+        }
+      ]
+    },
+    {
+      "id": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "group": "tk12",
+      "taskId": "T1164",
+      "tasks": [
+        "T1164"
+      ],
+      "lane": null,
+      "owner": "codex-td64",
+      "contributors": [
+        "codex-td64"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T07:49:07.438Z",
+      "startCommit": "d8ae1787a91ae43d34fc1f88373b74f859a9977c",
+      "verifiedCommit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+      "submittedBase": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
+      "submissionId": "3ac156b8-ceac-4d95-b78e-1d59588607ee",
+      "submittedAt": "2026-12-12T08:00:51.520Z",
+      "risk": null,
+      "review": {
+        "id": "83ca1329-f7e1-4ece-91bf-f56c5e4db7a6",
+        "owner": "claude-qr07",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1164 approved. The submission (aff41e81 on base 036d361b, perf base d8ae1787a) changes one function in production: SideLines.spans in packages/engine/src/aggregate/players.ts:322-330 now builds the spans once per period with ??= into a per-instance Partial<Record<'regulation'|'extra', readonly PlayingSpan[]>>. Each attributePlayerFacts call creates one SideLines per side (players.ts:612-615), so the cache cannot be shared between sides, fixtures or calls. It is keyed by period, matching the acceptance. In SideLines and attributeSide, participation.stints is only read (players.ts:327, 517, 572); the code that writes during attribution changes shot minutes, not stints. This is the same assumption the existing presence cache relies on (line 245). Every consumer of the cached arrays treats them as read-only: commonSpan returns new objects, while canPairInLineOrder and pairParticipants (timeline.ts:37-130) only read. The offside eligibility map (players.ts:881) only reads, and traces store line indices, never span objects. The result and the order and number of draws are therefore unchanged by construction. Evidence reviewed: parity.json ran compare.mjs before timing (07:51:45-07:52:16Z, timing began 07:52:26Z). It covered 2 seeds × 3 eras with 300 records, 108 watched scripts, 36 extra-time games, 21 dismissals, 1,596 substitutions, 56 early-penalty games, 6 legacy ledgers, and 610,936 draws plus next values over 1,358 streams. All 8 base and candidate hashes are identical and the input hashes match. Counts on the same digests 4c8fde1c85f250c8 and 27e39ab4b7599692: builds went from 5,044 to 300 and line spans from 55,484 to 3,300, with the most builds per side and period falling from 24 to 1. ab.json (Node v24.22.1, M1 Max, base d8ae1787a, cand worktree, jobs 1, 12×10 reps with 4 warm-up, seed perf-261027) ran once, with the same output hash 27e39ab4b7599692 on both sides and different bundles. CPU ratio 0.987 [0.9784, 0.9951]; wall 0.9908 [0.979, 0.999]; 120 pairs. The sample distributions agree with the medians reported in the result. The upper CPU bound is below 1 and the variant was measured against the immediate preceding retained base, so keeping it satisfies ARCH-34 and the review recipe. The task-tier check is recorded, and combined integration and own-match/staging/day parity are honestly handed to the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1164 timing.json / ab.json load1",
+            "message": "T1164: the single ab.mjs run had a one-minute load of 6.1-8.8 on a 10-core host. The CPU gain is about 1.3% with an upper bound of 0.9951. The paired, alternating design makes this valid under ARCH-34, and repeating runs is correctly not allowed. When the coordinator runs the combined acf048846 comparison, it should note that this small margin was measured under moderate background load."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/players.ts:322-330 (T1164)",
+            "message": "T1164: the build counts that show one build per side and period come from a scratch esbuild probe in .tmp/t1164 and are not kept in the repository. Correctness does not depend on a test, because the cache cannot change results. Optionally, a comment at the cache could note that stints must not be written for the lifetime of a SideLines, so a future change that writes them during attribution is seen to invalidate both this cache and presence."
+          }
+        ],
+        "commit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+        "baseCommit": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
+        "submissionId": "3ac156b8-ceac-4d95-b78e-1d59588607ee",
+        "createdAt": "2026-12-12T08:01:04.816Z",
+        "finishedAt": "2026-12-12T08:01:48.355Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1164",
+          "commit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+          "at": "2026-12-12T08:00:51.479Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T07:57:58.880Z",
+              "finishedAt": "2026-12-12T08:00:51.232Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T07:57:58.880Z",
+          "finishedAt": "2026-12-12T08:00:51.232Z"
         }
       ]
     }
@@ -1428,6 +1535,270 @@
       "status": "cleaning",
       "changes": {
         "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1709,
+      "at": "2026-12-12T07:46:13.747Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T07:46:13.747Z"
+      }
+    },
+    {
+      "sequence": 1710,
+      "at": "2026-12-12T07:48:28.252Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T07:46:13.943Z",
+            "finishedAt": "2026-12-12T07:48:27.965Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1711,
+      "at": "2026-12-12T07:48:28.563Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "c6c2ccfa40b750704b35e690bcfffcdb986dcdb3",
+        "integratedAt": "2026-12-12T07:48:28.563Z"
+      }
+    },
+    {
+      "sequence": 1712,
+      "at": "2026-12-12T07:48:35.410Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1713,
+      "at": "2026-12-12T07:48:41.520Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T07:48:41.520Z"
+      }
+    },
+    {
+      "sequence": 1714,
+      "at": "2026-12-12T07:49:07.438Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+        "group": "tk12",
+        "taskId": "T1164",
+        "tasks": [
+          "T1164"
+        ],
+        "lane": null,
+        "owner": "codex-td64",
+        "contributors": [
+          "codex-td64"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T07:49:07.438Z",
+        "startCommit": "d8ae1787a91ae43d34fc1f88373b74f859a9977c"
+      }
+    },
+    {
+      "sequence": 1715,
+      "at": "2026-12-12T07:49:12.660Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1716,
+      "at": "2026-12-12T07:54:23.041Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1160",
+          "T1161",
+          "T1162",
+          "T1163",
+          "T1164",
+          "T1165",
+          "T1166",
+          "T1167",
+          "T1168",
+          "T1169",
+          "T1170",
+          "T1171",
+          "T1172"
+        ]
+      }
+    },
+    {
+      "sequence": 1717,
+      "at": "2026-12-12T07:57:58.659Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1718,
+      "at": "2026-12-12T08:00:51.520Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+        "submittedBase": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
+        "submissionId": "3ac156b8-ceac-4d95-b78e-1d59588607ee",
+        "submittedAt": "2026-12-12T08:00:51.520Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1164",
+            "commit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+            "at": "2026-12-12T08:00:51.479Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T07:57:58.880Z",
+                "finishedAt": "2026-12-12T08:00:51.232Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T07:57:58.880Z",
+            "finishedAt": "2026-12-12T08:00:51.232Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1719,
+      "at": "2026-12-12T08:01:04.816Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "83ca1329-f7e1-4ece-91bf-f56c5e4db7a6",
+          "owner": "claude-qr07",
+          "status": "reviewing",
+          "commit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+          "baseCommit": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
+          "submissionId": "3ac156b8-ceac-4d95-b78e-1d59588607ee",
+          "createdAt": "2026-12-12T08:01:04.816Z"
+        }
+      }
+    },
+    {
+      "sequence": 1720,
+      "at": "2026-12-12T08:01:48.355Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "83ca1329-f7e1-4ece-91bf-f56c5e4db7a6",
+          "owner": "claude-qr07",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1164 approved. The submission (aff41e81 on base 036d361b, perf base d8ae1787a) changes one function in production: SideLines.spans in packages/engine/src/aggregate/players.ts:322-330 now builds the spans once per period with ??= into a per-instance Partial<Record<'regulation'|'extra', readonly PlayingSpan[]>>. Each attributePlayerFacts call creates one SideLines per side (players.ts:612-615), so the cache cannot be shared between sides, fixtures or calls. It is keyed by period, matching the acceptance. In SideLines and attributeSide, participation.stints is only read (players.ts:327, 517, 572); the code that writes during attribution changes shot minutes, not stints. This is the same assumption the existing presence cache relies on (line 245). Every consumer of the cached arrays treats them as read-only: commonSpan returns new objects, while canPairInLineOrder and pairParticipants (timeline.ts:37-130) only read. The offside eligibility map (players.ts:881) only reads, and traces store line indices, never span objects. The result and the order and number of draws are therefore unchanged by construction. Evidence reviewed: parity.json ran compare.mjs before timing (07:51:45-07:52:16Z, timing began 07:52:26Z). It covered 2 seeds × 3 eras with 300 records, 108 watched scripts, 36 extra-time games, 21 dismissals, 1,596 substitutions, 56 early-penalty games, 6 legacy ledgers, and 610,936 draws plus next values over 1,358 streams. All 8 base and candidate hashes are identical and the input hashes match. Counts on the same digests 4c8fde1c85f250c8 and 27e39ab4b7599692: builds went from 5,044 to 300 and line spans from 55,484 to 3,300, with the most builds per side and period falling from 24 to 1. ab.json (Node v24.22.1, M1 Max, base d8ae1787a, cand worktree, jobs 1, 12×10 reps with 4 warm-up, seed perf-261027) ran once, with the same output hash 27e39ab4b7599692 on both sides and different bundles. CPU ratio 0.987 [0.9784, 0.9951]; wall 0.9908 [0.979, 0.999]; 120 pairs. The sample distributions agree with the medians reported in the result. The upper CPU bound is below 1 and the variant was measured against the immediate preceding retained base, so keeping it satisfies ARCH-34 and the review recipe. The task-tier check is recorded, and combined integration and own-match/staging/day parity are honestly handed to the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1164 timing.json / ab.json load1",
+              "message": "T1164: the single ab.mjs run had a one-minute load of 6.1-8.8 on a 10-core host. The CPU gain is about 1.3% with an upper bound of 0.9951. The paired, alternating design makes this valid under ARCH-34, and repeating runs is correctly not allowed. When the coordinator runs the combined acf048846 comparison, it should note that this small margin was measured under moderate background load."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/players.ts:322-330 (T1164)",
+              "message": "T1164: the build counts that show one build per side and period come from a scratch esbuild probe in .tmp/t1164 and are not kept in the repository. Correctness does not depend on a test, because the cache cannot change results. Optionally, a comment at the cache could note that stints must not be written for the lifetime of a SideLines, so a future change that writes them during attribution is seen to invalidate both this cache and presence."
+            }
+          ],
+          "commit": "aff41e8118ddb7a1deb2e5311149b9d3704d4ba6",
+          "baseCommit": "036d361bd2fa50935d2e0e3820b1d06cda15de71",
+          "submissionId": "3ac156b8-ceac-4d95-b78e-1d59588607ee",
+          "createdAt": "2026-12-12T08:01:04.816Z",
+          "finishedAt": "2026-12-12T08:01:48.355Z"
+        }
+      }
+    },
+    {
+      "sequence": 1721,
+      "at": "2026-12-12T08:01:48.651Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "dc455b70-6f7b-473e-bdf8-896325bfecd1",
+      "taskId": "T1164",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
