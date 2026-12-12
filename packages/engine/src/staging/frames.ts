@@ -1,5 +1,5 @@
 /** The staged picture in the theatre's existing one-minute contract (MATCH-12, ARCH-7). */
-import type { MatchScript, StagingSide } from '../../../contracts/src/match-script';
+import type { MatchScript, ScriptBeat, StagingSide } from '../../../contracts/src/match-script';
 import { NEUTRAL_FRAME_PACE } from '../../../contracts/src/match-model';
 import { message as sourceMessage } from '../../../contracts/src/messages';
 import type { MatchEvent, MatchFrame, MatchRecord, Player } from '../../../contracts/src/types';
@@ -10,8 +10,20 @@ import { M } from '../match/record';
 import { countScript } from '../script/count';
 import type { MatchDetail } from '../script/detail';
 import { invalidDetail } from '../script/failure';
-import { clockRates, framePeriods, matchSecond, rateAt, type ClockStaging } from './frame-clock';
-import { actionEnd, beatEvents, leadingEvent, type FrameIdentity } from './frame-events';
+import { indexBeatEvents } from './beat-events';
+import {
+  clockRatesByBeat,
+  framePeriods,
+  matchSecond,
+  rateAt,
+  type ClockStaging,
+} from './frame-clock';
+import {
+  beatPresenter,
+  leadingEvent,
+  type FrameIdentity,
+  type StagedMatchEvent,
+} from './frame-events';
 import {
   ballAt,
   frameStoppages,
@@ -92,6 +104,8 @@ export function* stageFrames(
     events: [],
     added: record.added,
   };
+  const byBeat = new Map<number, StageEvent[]>();
+  const present = beatPresenter(identity);
   const periods = framePeriods(script, record.added);
   let emitted = 0;
   const total = periods.reduce((sum, p) => sum + p.minutes, 0);
@@ -107,31 +121,29 @@ export function* stageFrames(
       raw.frames.push(f);
     }
     raw.events.push(...chunk.events);
-    const rates = clockRates(script, raw);
+    indexBeatEvents(chunk.events, byBeat);
+    const rates = clockRatesByBeat(script, byBeat, raw.added);
     if (rates.length) {
       const frames = timedFrames(raw.frames, rates);
       const events = timedEvents(raw.events, rates);
       const owners = ownership(frames, events, script, identity);
       const stops = frameStoppages(script, events);
-      const byBeat = new Map<number, StageEvent[]>();
-      for (const e of raw.events) {
-        const list = byBeat.get(e.beat) ?? [];
-        list.push(e);
-        byBeat.set(e.beat, list);
-      }
-      const presented = script.beats
-        .flatMap((b) => beatEvents(b, byBeat.get(b.index) ?? [], identity))
-        .flatMap((e) => {
+      const presented: (StagedMatchEvent & { time: number })[] = [];
+      const counted: { beat: ScriptBeat; time: number }[] = [];
+      // Script order also breaks ties when two events share a match second.
+      for (const beat of script.beats) {
+        const performed = byBeat.get(beat.index);
+        if (!performed || beat.period === 5) continue;
+        const presentation = present(beat, performed);
+        for (const e of presentation.events) {
           const r = rateAt(rates, e.at);
-          return r && r.period === e.period ? [{ ...e, time: matchSecond(r, e.at) }] : [];
-        })
-        .sort((a, b) => a.time - b.time);
-      const counted = script.beats.flatMap((b) => {
-        if (b.period === 5) return [];
-        const end = actionEnd(b, byBeat.get(b.index) ?? []);
+          if (r && r.period === e.period) presented.push({ ...e, time: matchSecond(r, e.at) });
+        }
+        const end = presentation.end;
         const r = end && rateAt(rates, end.t);
-        return end && r ? [{ beat: b, time: matchSecond(r, end.t) }] : [];
-      });
+        if (end && r) counted.push({ beat, time: matchSecond(r, end.t) });
+      }
+      presented.sort((a, b) => a.time - b.time);
       let ordinal = 0;
       for (const p of periods) {
         const stable = rates.filter((r) => r.period === p.period).at(-1)?.endSeconds ?? -Infinity;
@@ -144,7 +156,13 @@ export function* stageFrames(
             t >= start - 1e-9 && (t < end - 1e-9 || (m === p.minutes - 1 && t <= end + 1e-9));
           const mine: MatchEvent[] = presented
             .filter((e) => e.period === p.period && inside(e.time))
-            .map((e) => ({ ...e.value, t: Math.max(0, Math.min(60, e.time - start)) }));
+            .map((e) => ({
+              ...e.value,
+              // A consumer can change a yielded frame without touching the cached coordinates.
+              from: [...e.value.from],
+              to: [...e.value.to],
+              t: Math.max(0, Math.min(60, e.time - start)),
+            }));
           const keep = events
             .filter(
               (e) =>

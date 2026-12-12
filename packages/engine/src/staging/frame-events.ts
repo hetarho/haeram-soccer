@@ -3,12 +3,12 @@ import type { ScriptBeat } from '../../../contracts/src/match-script';
 import { message as sourceMessage } from '../../../contracts/src/messages';
 import type { MatchEvent } from '../../../contracts/src/types';
 import { describe, type CommentaryEntry } from '../match/commentary';
-import { attackFrame, cellOf } from '../match/pitch';
+import { attackFrame, cellOf, playbackUnits as units } from '../match/pitch-geometry';
 import { isPassLike, isRestartKind } from '../script/types';
 import type { StageEvent, StagingId } from './staging';
-import type { Vec } from './types';
 
-export const units = (p: Vec): [number, number] => [(p[0] * 100) / 105, (p[1] * 100) / 68];
+export { units };
+
 export interface FrameIdentity {
   ids: [string[], string[]];
   names: [string[], string[]];
@@ -50,6 +50,32 @@ export interface StagedMatchEvent {
   period: 1 | 2 | 3 | 4;
   beat: number;
   value: Omit<MatchEvent, 't'>;
+}
+
+/** A playback owns its script, identity and append-only event lists. Cache only staged facts:
+ * later clock anchors can change the match second of a previously translated event. */
+export function beatPresenter(identity: FrameIdentity) {
+  const cache = new Map<
+    ScriptBeat,
+    {
+      source: readonly StageEvent[];
+      count: number;
+      end: StageEvent | undefined;
+      events: StagedMatchEvent[];
+    }
+  >();
+  return (beat: ScriptBeat, events: readonly StageEvent[]) => {
+    const previous = cache.get(beat);
+    if (previous?.source === events && previous.count === events.length) return previous;
+    const presentation = {
+      source: events,
+      count: events.length,
+      end: actionEnd(beat, events),
+      events: beatEvents(beat, events, identity),
+    };
+    cache.set(beat, presentation);
+    return presentation;
+  };
 }
 
 export function beatEvents(

@@ -77,28 +77,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1160 | Share deterministic probability draws outside the participation planner | ARCH | - | todo |
-| T1161 | Read player injuries without loading world creation | ARCH | - | todo |
-| T1162 | Make seeded club stature available without world generation | ARCH | T1161 | todo |
-| T1163 | Share stable league grouping across four simulation consumers | ARCH | - | todo |
-| T1164 | Reuse each side’s playing spans within one fixture period | ARCH | T1160 T1162 T1163 | todo |
-| T1165 | Compute failed-attempt attribution only for consumed ranges | ARCH | T1164 | todo |
-| T1166 | Index fitted weights by the move position | ARCH | T1165 | todo |
-| T1167 | Limit placement cache initialization for band-specific roles | ARCH | T1166 | todo |
-| T1168 | Use one circle schedule for domestic and European groups | ARCH | T1163 | todo |
-| T1169 | Share the deterministic shuffle across four game systems | ARCH | - | todo |
-| T1170 | Classify budget entries once and share exact owner totals | ARCH | - | todo |
-| T1171 | Share the unmirrored conversion from metres to playback units | ARCH | - | todo |
-| T1172 | Reuse performed events as a watched match advances | ARCH | T1171 | todo |
-| T1173 | Keep numeric pitch geometry independent of message resources | ARCH | T1172 | todo |
-| T1174 | Pin portable random words and demonstrate independent engine operations | ARCH | T1168 T1169 T1173 | todo |
-| T1175 | Answer a scouting membership question without rebuilding the lineup | ARCH | T1174 | todo |
-| T1176 | Read shortlist picks only for actionable mediation requests | ARCH | T1175 | todo |
-| T1177 | Use the same shuffle for script minute distribution | ARCH | T1169 | todo |
-| T1178 | Distinguish set piece and offside attribution errors in tests | ARCH | T1166 T1167 | todo |
-| T1179 | Prepare the compatible engine patch for shared verification | ARCH SAVE | T1176 T1177 T1178 T1180 T1181 | todo |
-| T1180 | Use geometry without labels in staging pitch and shape calculations | ARCH | T1173 T1174 | todo |
-| T1181 | Check the documented tournament and interleaved random streams | ARCH | T1174 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -114,9 +92,10 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
+| tk12 | 2 | 22 | 22 | 0 | 0 | 0 | 0 | 2026-12-12T12:09:04.777Z | [history](work/tk12.json) |
 
 ## next
-- gusta-implement-task T1160
+- inspect work board for remaining tasks
 - mp02 (261202, match-day performance): T1155–T1159 landed as 0.8.39 (reports/261202-mp02).
 - ob02 (261202, owner request): T1147–T1150 from work/ob02 land as 0.8.40 through the MacBook's shared gate (session gusta-session-start-ob02-e5712033). The first batch failed on 7 tests still reading an owner-held season under T1148's all-delegated default (repaired with manual-mode test worlds) and 10 load timeouts that pass alone. The owner discarded the 5-variant strategy/delegation showcase built on ob02; its branches were deleted (ab/clubgame/a b629f46c7f4c, b 0552fc7d39ea, c 09353bb5b55a, d f901cb612335, e ff4d527ca40d).
 - tr02 (261202, owner request): T1146 corrected the eleven machine-translated packs message by message against ko-KR (51–75% of each pack changed; independent sample review 2.6% residual, fixed). Branch cleanup the same night deleted every remote and local branch already reflected in main; kept main, gusta, gusta-integration and wip/natural-football (its untested pace work was deliberately left out of nf14). Follow-ups: the Korean particles 이/가/을/를/로/으로 are concatenated to names in packages/engine/src/match/commentary.ts:72 and apps/web/src/entities/match/lib/materialView.ts:66, so other locales cannot render those sentences correctly; that needs a code change, not a pack fix.

@@ -5,40 +5,70 @@ import { compareIds } from './primitives';
 export function groupKey(c: Club) {
   return `${c.country}:${c.tier}:${c.group}`;
 }
-export function fixturesFor(clubs: Club[], year: number, globalRounds = 46): Fixture[] {
-  const ring: (Club | null)[] = [...clubs].sort((a, b) => compareIds(a.id, b.id));
-  if (ring.length % 2) ring.push(null);
-  const n = ring.length;
-  const matches: Fixture[] = [];
-  for (let round = 0; round < (n - 1) * 2; round++) {
-    for (let i = 0; i < n / 2; i++) {
-      let a = ring[i],
-        b = ring[n - 1 - i];
-      if (!a || !b) continue;
-      if (((round % (n - 1)) % 2 === 1) !== round >= n - 1) [a, b] = [b, a];
-      matches.push({
-        id: `${year}:${groupKey(a)}:${round}:${i}`,
-        year,
-        round: Math.floor((round * globalRounds) / ((n - 1) * 2)) + 1,
-        kind: 'league',
-        home: a.id,
-        away: b.id,
-        country: a.country,
-        groupKey: groupKey(a),
-      });
-    }
-    ring.splice(1, 0, ring.pop()!);
+/** Fresh professional groups in first-seen order, with clubs in world order within each group. */
+export function leagueGroups(clubs: readonly Club[], include?: (club: Club) => boolean) {
+  const groups = new Map<string, Club[]>();
+  for (const club of clubs) {
+    if (club.representative || (include && !include(club))) continue;
+    const key = groupKey(club);
+    const group = groups.get(key);
+    if (group) group.push(club);
+    else groups.set(key, [club]);
   }
+  return groups;
+}
+
+/** Circle schedule in input order. Rounds and slots start at zero. Byes leave gaps in the slots. */
+export function forEachRoundRobinPair<T>(
+  participants: readonly T[],
+  double: boolean,
+  visit: (home: T, away: T, round: number, slot: number, rounds: number) => void,
+) {
+  if (participants.length < 2) return;
+  const size = participants.length + (participants.length % 2);
+  const cycle = size - 1;
+  const rounds = cycle * (double ? 2 : 1);
+  // Position zero stays fixed. Rotate the remaining positions right, including a virtual bye.
+  const at = (position: number, offset: number) => {
+    if (position === 0) return participants[0];
+    const source = position - offset;
+    return participants[source > 0 ? source : source + cycle];
+  };
+  for (let round = 0; round < rounds; round++) {
+    const offset = round % cycle;
+    const returnLeg = round >= cycle;
+    const reverse = (offset % 2 === 1) !== returnLeg;
+    for (let slot = 0; slot < size / 2; slot++) {
+      const a = at(slot, offset);
+      const b = at(cycle - slot, offset);
+      if (a == null || b == null) continue;
+      if (reverse) visit(b, a, round, slot, rounds);
+      else visit(a, b, round, slot, rounds);
+    }
+  }
+}
+
+export function fixturesFor(clubs: Club[], year: number, globalRounds = 46): Fixture[] {
+  const ordered = [...clubs].sort((a, b) => compareIds(a.id, b.id));
+  const matches: Fixture[] = [];
+  forEachRoundRobinPair(ordered, true, (home, away, round, slot, rounds) => {
+    const key = groupKey(home);
+    matches.push({
+      id: `${year}:${key}:${round}:${slot}`,
+      year,
+      round: Math.floor((round * globalRounds) / rounds) + 1,
+      kind: 'league',
+      home: home.id,
+      away: away.id,
+      country: home.country,
+      groupKey: key,
+    });
+  });
   return matches;
 }
 /** Every professional group's round robin this season (→LEAGUE-1). */
 export function buildSeasonFixtures(w: Pick<World, 'clubs' | 'year'>): Fixture[] {
-  const groups = new Map<string, Club[]>();
-  for (const c of w.clubs)
-    if (!c.representative) {
-      const k = groupKey(c);
-      groups.set(k, [...(groups.get(k) || []), c]);
-    }
+  const groups = leagueGroups(w.clubs);
   const fixtures: Fixture[] = [];
   for (const cs of groups.values()) fixtures.push(...fixturesFor(cs, w.year));
   return fixtures;

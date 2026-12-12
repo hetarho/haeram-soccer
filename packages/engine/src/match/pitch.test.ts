@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import {
+import { units as eventUnits } from '../staging/frame-events';
+import { MATCH_MOTION_CONFIG, toUnits as motionUnits } from './motion';
+import * as pitch from './pitch';
+import * as geometry from './pitch-geometry';
+import { SPOTS } from './spots';
+
+const {
   attackFrame,
   bandOf,
   BAND_EDGES,
@@ -15,10 +21,14 @@ import {
   LANE_EDGES,
   laneOf,
   toUnits,
-  type Point,
-} from './pitch';
+} = pitch;
 
 describe('grid pitch', () => {
+  it('exposes the same geometry bindings from the pitch entry point', () => {
+    for (const key of Object.keys(geometry) as (keyof typeof geometry)[])
+      expect(pitch[key], key).toBe(geometry[key]);
+  });
+
   it('maps every lane and band edge to the right cell', () => {
     for (let i = 0; i < 5; i += 1) {
       expect(laneOf(LANE_EDGES[i]!)).toBe(i);
@@ -57,14 +67,14 @@ describe('grid pitch', () => {
   });
 
   it("mirrors points into the away side's attack frame", () => {
-    const p: Point = [30, 10];
+    const p: pitch.Point = [30, 10];
     expect(attackFrame(0, p)).toEqual(p);
     expect(attackFrame(1, p)).toEqual([75, 58]);
     expect(attackFrame(1, attackFrame(1, p))).toEqual(p);
   });
 
   it("measures goal distance and the posts' angle", () => {
-    const spot: Point = [94, 34];
+    const spot: pitch.Point = [94, 34];
     expect(goalDistance(spot)).toBeCloseTo(11, 6);
     expect(goalAngle(spot)).toBeCloseTo(0.642, 3);
     expect(goalDistance([105, 34])).toBe(0);
@@ -82,6 +92,31 @@ describe('grid pitch', () => {
     expect(y2).toBeCloseTo(75, 9);
     expect(toUnits([21, 17], 3)).toEqual(toUnits([21, 17], 1));
     expect(toUnits([21, 17], 4)).toEqual(toUnits([21, 17], 2));
+  });
+
+  it('keeps all formation spots unmirrored even at map indices 2 and 4', () => {
+    for (const tactic of ['balanced', 'possession', 'counter', 'press'] as const) {
+      expect(MATCH_MOTION_CONFIG.formations[tactic]).toEqual(
+        SPOTS[tactic].map((p) => toUnits(p, 1)),
+      );
+    }
+  });
+
+  it('returns fresh unclamped playback coordinates for motion and events', () => {
+    for (const p of [
+      [0, 0],
+      [105, 68],
+      [-8, -1.72],
+      [107, -3],
+      [-2, 70],
+    ] as const) {
+      const x = (p[0] * 100) / 105;
+      const y = (p[1] * 100) / 68;
+      const pairs = [motionUnits(p), eventUnits(p), toUnits(p, 1), toUnits(p, 3)];
+      for (const pair of pairs) expect(pair).toEqual([x, y]);
+      expect(new Set(pairs).size).toBe(pairs.length);
+      for (const period of [2, 4] as const) expect(toUnits(p, period)).toEqual([100 - x, 100 - y]);
+    }
   });
 
   it('knows the penalty box and goal area', () => {

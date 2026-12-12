@@ -1,4 +1,5 @@
 import { tierLevel } from './tier-levels';
+import { stature } from './club-stature';
 import { message as sourceMessage } from '../../contracts/src/messages';
 import { continuousSquad } from './npc-continuity';
 import { matchdaySquad } from './persisted-squads';
@@ -253,6 +254,7 @@ export function makeManager(
 }
 import { initialElo } from './elo';
 export { initialElo } from './elo';
+export { stature };
 export { EUROPEAN_CUP_START } from './calendar';
 export { tierLevel, tierStrengthRange } from './tier-levels';
 /**
@@ -262,52 +264,6 @@ export { tierLevel, tierStrengthRange } from './tier-levels';
  */
 export function divisionLevel(tier: number) {
   return tierLevel(tier);
-}
-/**
- * Long-run size of each club relative to its division, stable for the career (→LEAGUE-10). Every
- * country has three giants (+13, +11, +9) and four big clubs (+6, +5, +5, +4), drawn mostly from
- * its upper divisions; of the rest 45% are ordinary (−1 to +1) and the others small (−3 to −5).
- * Real leagues keep a handful of clubs persistently on top.
- */
-const STATURE_TOP = [13, 11, 9, 6, 5, 5, 4] as const;
-const statures = new Map<string, Map<string, number>>();
-export function stature(seed: string, id: string) {
-  const code = id.split(':')[0];
-  const key = `${seed}:${code}`;
-  let table = statures.get(key);
-  if (!table) {
-    const profile = COUNTRIES.find((c) => c.code === code);
-    table = new Map();
-    if (profile) {
-      const ids: { id: string; tier: number }[] = [];
-      profile.groups.forEach((groups, tier) =>
-        groups.forEach((size, group) => {
-          for (let n = 0; n < size; n++) ids.push({ id: `${code}:${tier}:${group}:${n}`, tier });
-        }),
-      );
-      const draw = (entry: string) => random(`${seed}:stature:${entry}`)();
-      const ranked = ids
-        .map((entry) => ({ ...entry, key: entry.tier * 0.35 + draw(entry.id) }))
-        .sort((a, b) => a.key - b.key);
-      ranked.forEach((entry, rank) => {
-        const v = random(`${seed}:stature-size:${entry.id}`)();
-        table!.set(
-          entry.id,
-          rank < STATURE_TOP.length
-            ? STATURE_TOP[rank]
-            : v < 0.55
-              ? Math.round(v * 3.6) - 1
-              : -3 - Math.round((v - 0.55) * 4.4),
-        );
-      });
-    }
-    if (statures.size > 64) statures.clear();
-    statures.set(key, table);
-  }
-  return (
-    table.get(id) ??
-    (id.startsWith('euro:') ? Math.round(random(`${seed}:stature:${id}`)() * 12) - 4 : 0)
-  );
 }
 const colorOf = (r: () => number) =>
   '#' +
@@ -510,6 +466,7 @@ import {
 } from './lineup';
 export { lineup, selectionValue, xiRating };
 import { isInjured } from './player-state';
+import { compareArrival } from './arrival-selection';
 export { injuryDaysLeft, isInjured } from './player-state';
 /**
  * The own club's starting XI: the manager's automatic choice among fit players (→CLUB-6); an
@@ -595,18 +552,9 @@ export function startersWithArrival(w: World, arriving: Player, base?: ArrivalBa
   const known = base?.w === w ? base : undefined;
   if (known?.floor && arriving.status === 'active' && !known.active.has(arriving.id)) {
     if (isInjured(w, arriving)) return [...known.xi];
-    const slots = formationOf(w.tactic),
-      width = slots.length,
-      multiplier = ownMultiplier(arriving),
-      row = new Float64Array(width);
-    let below = true,
-      finite = true;
-    for (let s = 0; s < width; s++) {
-      const value = selectionValue(arriving, slots[s]!, w.manager, w.year, multiplier);
-      row[s] = value;
-      if (!(value < known.floor[s]!)) below = false;
-      if (!Number.isFinite(value)) finite = false;
-    }
+    const width = formationOf(w.tactic).length,
+      row = new Float64Array(width),
+      { below, finite } = compareArrival(w, arriving, known.floor, row);
     if (below) return [...known.xi];
     if (finite && known.fit && known.values) {
       const n = known.fit.length,

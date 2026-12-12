@@ -3,6 +3,7 @@ import type { MatchScript, ScriptBeat } from '../../../contracts/src/match-scrip
 import { LENGTH, OFFSET } from '../match/clock';
 import { invalidDetail } from '../script/failure';
 import type { StageEvent, StageFrame } from './staging';
+import { indexBeatEvents } from './beat-events';
 import { STAGING_CONFIG } from './config';
 
 export interface ClockStaging {
@@ -76,17 +77,20 @@ const finishEvents = new Set<StageEvent['kind']>([
  * An unfinished staging exposes only stretches whose right anchor is already known.
  */
 export function clockRates(script: MatchScript, staging: ClockStaging): ClockRate[] {
+  return clockRatesByBeat(script, indexBeatEvents(staging.events), staging.added);
+}
+
+/** Fit every anchor again when new events arrive, even for beats already presented. */
+export function clockRatesByBeat(
+  script: MatchScript,
+  byBeat: ReadonlyMap<number, readonly StageEvent[]>,
+  added?: readonly number[],
+): ClockRate[] {
   const sources = new Set(
     script.beats.flatMap((b) => (b.source === undefined || b.source < 0 ? [] : [b.source])),
   );
-  const byBeat = new Map<number, StageEvent[]>();
-  for (const e of staging.events) {
-    const list = byBeat.get(e.beat) ?? [];
-    list.push(e);
-    byBeat.set(e.beat, list);
-  }
   const out: ClockRate[] = [];
-  for (const p of framePeriods(script, staging.added)) {
+  for (const p of framePeriods(script, added)) {
     const first = byBeat.get(p.beats[0].index)?.find((e) => e.kind === 'begin');
     if (!first) continue;
     const anchors: { t: number; clock: number; beat?: ScriptBeat }[] = [

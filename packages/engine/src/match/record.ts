@@ -1,6 +1,6 @@
 import { MATERIAL_LAYOUT, REPORT_SLOTS, SHOT_OUTCOMES } from '../material';
 import type { MatchMaterial } from '../../../contracts/src/types';
-import { BAND_EDGES, cellBand, cellLane, inBox, laneOf, PITCH, type Point } from './pitch';
+import { BAND_EDGES, cellBand, cellLane, inBox, laneOf, PITCH, type Point } from './pitch-geometry';
 
 /**
  * What both result paths and the script count by (→MATCH-11, MATCH-13, MATCH-25): the record's

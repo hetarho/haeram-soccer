@@ -103,7 +103,6 @@ export const UI_ORCHESTRATION_IMPORTS: Record<string, string[]> = {
   ],
   'apps/web/src/pages/club/ui/Rich.tsx': [
     'packages/engine/src/contracts.ts',
-    'packages/engine/src/discipline.ts',
     'packages/engine/src/finance.ts',
     'packages/engine/src/investment.ts',
     'packages/engine/src/managerMarket.ts',
@@ -113,7 +112,6 @@ export const UI_ORCHESTRATION_IMPORTS: Record<string, string[]> = {
   ],
   'apps/web/src/pages/club/ui/ScoutShortlist.tsx': ['packages/engine/src/signings.ts'],
   'apps/web/src/features/match-prep/ui/StrategyPanel.tsx': [
-    'packages/engine/src/discipline.ts',
     'packages/engine/src/strategy.ts',
     'packages/engine/src/world.ts',
   ],
@@ -136,8 +134,5 @@ export const UI_ORCHESTRATION_IMPORTS: Record<string, string[]> = {
     'packages/engine/src/strategy.ts',
     'packages/engine/src/world.ts',
   ],
-  'apps/web/src/widgets/player-detail/ui/PlayerSheet.tsx': [
-    'packages/engine/src/contracts.ts',
-    'packages/engine/src/discipline.ts',
-  ],
+  'apps/web/src/widgets/player-detail/ui/PlayerSheet.tsx': ['packages/engine/src/contracts.ts'],
 };

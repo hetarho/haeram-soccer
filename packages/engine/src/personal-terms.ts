@@ -15,6 +15,7 @@ import { divisionFor } from './market-prices';
 import { exp, log } from './portable-math';
 import { clubOf, overall } from './player-state';
 import { recruitmentSelection, type TransferOffer } from './recruitment';
+import { strictArrivalStart } from './arrival-selection';
 import type { AnswerFactor, FactorLine } from './sale-answer';
 import { arrivalBase, clubById, startingSquad, type ArrivalBase } from './world';
 import { clubPlayer, worldMarketOffer } from './world-market';
@@ -254,6 +255,18 @@ export function termsSearchContext(w: World) {
   };
 }
 
+function wouldStart(
+  w: World,
+  offer: TransferOffer,
+  before: readonly Player[],
+  arrivals: ArrivalBase,
+) {
+  return (
+    strictArrivalStart(w, offer, arrivals) ??
+    recruitmentSelection(w, offer, before, arrivals).willStart
+  );
+}
+
 /** Use the resolved source player (including his club history), and the buyer's quote separately. */
 export function resolvedTermsContext(
   w: World,
@@ -280,7 +293,7 @@ export function resolvedTermsContext(
     age: w.year - player.born,
     ...(ourEurope ? { ourEurope } : {}),
     hisEurope: !!club && !!context.europe(club.id),
-    wouldStart: recruitmentSelection(w, offer, context.ownStarters, context.arrivals()).willStart,
+    wouldStart: wouldStart(w, offer, context.ownStarters, context.arrivals()),
     startsNow: !!club && context.starters(club).has(player.id),
     freeAgent: !club,
     loyalty: club ? loyaltyTerm(player, w.year) : 0,

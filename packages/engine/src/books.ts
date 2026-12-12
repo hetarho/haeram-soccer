@@ -28,8 +28,7 @@ import {
 } from './europe';
 import { footballQuote } from './quotes';
 import { sponsorOffers, sponsorSlotOpen } from './sponsors';
-import { ranked } from './season';
-import { groupKey } from './league-fixtures';
+import { groupKey, leagueGroups, ranked } from './league-fixtures';
 import { clubPlayers, stature } from './world';
 import { investLevels } from './persisted-squads';
 import { clubFollowing, facilityStage } from './club-value';
@@ -254,14 +253,7 @@ function seasonIndex(w: World): SeasonIndex {
       if (list) list.push(f);
       else fixtures.set(id, [f]);
     }
-  const groups = new Map<string, Club[]>();
-  for (const c of w.clubs) {
-    if (c.representative) continue;
-    const key = groupKey(c);
-    const list = groups.get(key);
-    if (list) list.push(c);
-    else groups.set(key, [c]);
-  }
+  const groups = leagueGroups(w.clubs);
   const leagues = new Map([...groups].map(([key, clubs]) => [key, ranked(w, clubs)]));
   const reads = BOOK_COMPETITIONS.inForce || BOOK_COMPETITIONS.observe;
   return { fixtures, leagues, ...(reads ? { competitions: competitionIndex(w) } : {}) };

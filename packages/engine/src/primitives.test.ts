@@ -1,7 +1,26 @@
 import { describe, it, expect } from 'vitest';
 import fc from 'fast-check';
-import { random, ratio, scaleBy } from './primitives';
+import { hash, random, ratio, scaleBy } from './primitives';
+import { vectors } from './tests/fixtures/portable-rng.json';
+
 describe('portable primitives', () => {
+  it.each(vectors)(
+    'matches the portable hash and unsigned words for "$seed"',
+    ({ seed, hash: expected, words }) => {
+      expect(hash(seed)).toBe(expected);
+      const draw = random(seed);
+      expect(words.map(() => draw() * 2 ** 32)).toEqual(words);
+    },
+  );
+  it('keeps the portable words in order when seed streams are interleaved', () => {
+    const streams = vectors.map(({ seed, words }) => ({ seed, words, draw: random(seed) }));
+    const length = Math.max(...streams.map(({ words }) => words.length));
+    for (let i = 0; i < length; i++) {
+      for (const { seed, words, draw } of streams) {
+        if (i < words.length) expect(draw() * 2 ** 32, `${seed} word ${i}`).toBe(words[i]);
+      }
+    }
+  });
   it('replays seed streams and has independent streams', () => {
     const a = random('fixture:1901'),
       b = random('fixture:1901');

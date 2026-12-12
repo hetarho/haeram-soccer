@@ -18,6 +18,7 @@ import type { FanDisposition } from '../../contracts/src/owner';
 import { fanMoodAfter, percentOf } from './fan-mood-read';
 import { careerEnded } from './owner';
 import { addEvent } from './events';
+import { ownerLedgerTotals } from './ledger-totals';
 import { pushInbox } from './inbox';
 import { activePlayers, clubOf, overall } from './player-state';
 import { isLeagueMatch, lastSeasonTurnover, seasonTurnover } from './finance';
@@ -156,13 +157,6 @@ function closeDrivers(w: World) {
       detail: sourceMessage('copy.fan_mood.aba5fd4e60', { p0: season.tier + 1 }),
     });
 }
-/** The season's owner money of one event kind, in the money it closed in. */
-function seasonSum(w: World, kind: Event['kind']) {
-  return w.events
-    .filter((e) => e.kind === kind && e.year === w.year && e.currency === w.currency && e.amount)
-    .reduce((sum, e) => sum + BigInt(e.amount!), 0n)
-    .toString();
-}
 /**
  * The season close, from `closeSeason` once promotion and relegation are known: titles, promotion,
  * relegation, last place, then the owner's season record (→OWNER-12, OWNER-17).
@@ -176,10 +170,7 @@ export function fanMoodClose(w: World) {
     year: w.year,
     currency: w.currency,
     fortune: owner.fortune,
-    business: seasonSum(w, 'owner-business'),
-    living: seasonSum(w, 'owner-living'),
-    injected: seasonSum(w, 'owner-injection'),
-    dividend: seasonSum(w, 'owner-dividend'),
+    ...ownerLedgerTotals(w.events, w.currency, w.year),
     fanMood: owner.fanMood,
   };
   owner.seasonRecords.push(record);

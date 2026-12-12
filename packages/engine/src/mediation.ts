@@ -63,14 +63,19 @@ export function detectMediations(w: World): RecruitmentMediation[] {
       window.kind === 'summer'
         ? transferWindowDays(w.year).summerOpen
         : transferWindowDays(w.year).winterOpen;
+  const shortlist = w.shortlist;
+  if (!shortlist || shortlist.year !== w.year) return [];
   const created: RecruitmentMediation[] = [];
-  for (const request of signingRequests(w)) {
-    const key = `${w.manager.id}:${w.year}:${window.kind}:${requestTargetKey(request)}`;
+  let requests: SigningRequest[] | undefined;
+  for (const [index, target] of shortlist.requests.entries()) {
+    const key = `${w.manager.id}:${w.year}:${window.kind}:${requestTargetKey(target)}`;
     if (
       w.mediations?.some((m) => m.key === key) ||
-      requestMet(w, request, { year: w.year, day: opening })
+      requestMet(w, target, { year: w.year, day: opening })
     )
       continue;
+    // Coverage depends on the target alone. Resolving current picks keeps the request order.
+    const request = (requests ??= signingRequests(w))[index]!;
     const candidates = requestCandidates(w, request),
       picked = candidates.find(({ offer }) => offer.player.id === request.pick) ?? candidates[0];
     if (!picked) {

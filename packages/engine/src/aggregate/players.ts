@@ -9,7 +9,7 @@
  */
 import { PD, PLAYER_DETAIL_SIZE } from '../../../contracts/src/detail';
 import type { Line } from '../../../contracts/src/player';
-import { cellBand } from '../match/pitch';
+import { LANE_EDGES, cellBand } from '../match/pitch';
 import { OFFSIDE_CONFIG } from '../match/config';
 import { COUNTER_ZONES, M, mirrorBand } from '../match/record';
 import type { MatchAction } from '../match';
@@ -29,18 +29,27 @@ import {
   type PlaceTable,
 } from './place';
 import {
-  binomialDraw,
-  exposures,
+  boundedSplitInto,
   multinomialDraw,
   multinomialInto,
+  weightedIndex,
+  type Rng,
+} from './draws';
+import {
+  exposures,
   playedMinutes,
   recordLines,
   sideDraw,
-  weightedIndex,
   type AggregateExposure,
 } from './participation';
 import { creditMove, creditShot, creditWin, creditCard, moveTraits } from './count';
-import { canPairInLineOrder, commonSpan, pairParticipants, playingSpan } from './timeline';
+import {
+  canPairInLineOrder,
+  commonSpan,
+  pairParticipants,
+  playingSpan,
+  type PlayingSpan,
+} from './timeline';
 import type {
   AggregateAttribute,
   AggregateAttributionTrace,
@@ -60,7 +69,6 @@ import type {
   AggregateTraceMove,
 } from './types';
 
-type Rng = () => number;
 type Table = Readonly<Record<Line, number>>;
 
 /** MATCH-13's zones as the ledger reads them (ledger.ts `sideCounters`). */
@@ -71,6 +79,9 @@ const LAST_BAND = 7;
 interface Role {
   /** Its index among the roles built here: weights are cached by it (T612). */
   id: number;
+  /** The placement cache covers the role's own band or the entire pitch. */
+  placeOffset: number;
+  placeRows: number;
   table: Table;
   /** `table`'s values by `LINE_INDEX`, read by index instead of by the line's name (T612). */
   byLine: readonly number[];
@@ -82,6 +93,7 @@ interface Role {
 }
 /** A role as written below; `makeRole` gives every role the same fields in one order (T612). */
 interface RoleSpec {
+  band?: number;
   table: Table;
   attribute: AggregateAttribute;
   call?: true;
@@ -103,8 +115,11 @@ const BANDS = Array.from({ length: LAST_BAND + 1 }, (_, band) => band);
 let roleCount = 0;
 /** A line's index in a role's `byLine`. */
 const LINE_INDEX: Readonly<Record<Line, number>> = { GK: 0, DF: 1, MF: 2, FW: 3 };
+const ROWS_PER_BAND = placeKey(LANE_EDGES.length - 1, false);
 const makeRole = (r: RoleSpec): Role => ({
   id: roleCount++,
+  placeOffset: (r.band ?? 0) * ROWS_PER_BAND,
+  placeRows: r.band === undefined ? PLACE_ROWS : ROWS_PER_BAND,
   table: r.table,
   byLine: [r.table.GK, r.table.DF, r.table.MF, r.table.FW],
   attribute: r.attribute,
@@ -118,6 +133,7 @@ function buildRoles() {
   const PASS_ROLES = BANDS.map((band) =>
     [false, true].map((long) =>
       makeRole({
+        band,
         table: byBand(AC.pass, band),
         attribute: 'passing',
         ...(long
@@ -130,6 +146,7 @@ function buildRoles() {
   );
   const CROSS_ROLES = BANDS.map((band) =>
     makeRole({
+      band,
       table: byBand(AC.pass, band),
       attribute: 'crossing',
       action: 'cross',
@@ -137,10 +154,11 @@ function buildRoles() {
     }),
   );
   const CARRY_ROLES = BANDS.map((band) =>
-    makeRole({ table: byBand(AC.pass, band), attribute: 'dribbling', action: 'run' }),
+    makeRole({ band, table: byBand(AC.pass, band), attribute: 'dribbling', action: 'run' }),
   );
   const TAKE_ON_ROLES = BANDS.map((band) =>
     makeRole({
+      band,
       table: {
         GK: 0,
         DF: AC.takeOn.DF * AC.pass.DF[band]!,
@@ -153,7 +171,7 @@ function buildRoles() {
   );
   const DEFEND_ROLES = BANDS.map((band) =>
     (['tackling', 'positioning'] as const).map((attribute) =>
-      makeRole({ table: byBand(AC.defend, band), attribute, action: 'press' }),
+      makeRole({ band, table: byBand(AC.defend, band), attribute, action: 'press' }),
     ),
   );
   return {
@@ -236,9 +254,11 @@ class SideLines {
   private readonly slotLines: number[];
   /** Lines present in each minute asked for, in line order (T326): the stints are fixed here. */
   private readonly presence = new Map<number, readonly { line: number; slot: number }[]>();
+  /** Fixed stints give fouls and moves the same line spans throughout each period. */
+  private readonly spansByPeriod: Partial<Record<AggregatePeriod, readonly PlayingSpan[]>> = {};
   /** The process's place terms for this match's shapes and side, shared by all action roles. */
   private places: PlaceTable | undefined;
-  /** Per period, each role's placed weights by its `id`, then by `placeKey` (T941). */
+  /** Per period, each role's placed weights by its `id`, then by relative `placeKey` (T941). */
   private readonly placedByRole: ((readonly number[] | undefined)[] | undefined)[][] = [
     Array<(readonly number[] | undefined)[] | undefined>(roleCount).fill(undefined),
     Array<(readonly number[] | undefined)[] | undefined>(roleCount).fill(undefined),
@@ -309,14 +329,14 @@ class SideLines {
     return this.input.sides[this.side].lines.findIndex((l) => l.id === id);
   }
 
-  spans(period: AggregatePeriod) {
+  spans(period: AggregatePeriod): readonly PlayingSpan[] {
     const bounds = AGGREGATE_CONFIG.periods[period];
-    return this.rows.map((_, line) =>
+    return (this.spansByPeriod[period] ??= this.rows.map((_, line) =>
       commonSpan(
         bounds,
         playingSpan(this.participation.stints[this.side].filter((s) => s.line === line)),
       ),
-    );
+    ));
   }
 
   /**
@@ -429,10 +449,11 @@ class SideLines {
     const base = this.weights(period, role);
     if (!this.plan.placed) return base;
     const byRole = this.placedByRole[period === 'regulation' ? 0 : 1]!;
-    const byCell = (byRole[role.id] ??= Array<readonly number[] | undefined>(PLACE_ROWS).fill(
+    const byCell = (byRole[role.id] ??= Array<readonly number[] | undefined>(role.placeRows).fill(
       undefined,
     ));
-    const key = placeKey(cell, inPossession);
+    // Subtract a fixed offset so even a lookup outside this band has a distinct key.
+    const key = placeKey(cell, inPossession) - role.placeOffset;
     const cached = byCell[key];
     if (cached) return cached;
     const places = this.placesAt(cell, inPossession);
@@ -458,9 +479,10 @@ class SideLines {
     moves: readonly AggregateMove[],
     pinned: ReadonlyMap<number, readonly number[]>,
     winning = false,
-  ): ReadonlyMap<number, readonly number[]> {
-    const fitted = new Map<number, readonly number[]>();
-    if (!this.plan.placed) return fitted;
+  ): ReadonlyArray<readonly number[] | undefined> {
+    if (!this.plan.placed) return [];
+    // Keep the ledger indices, leaving skipped moves to the existing role or taker fallback.
+    const fitted = Array<readonly number[] | undefined>(moves.length);
     const classes = new Map<string, { index: number; group: PlaceGroup }[]>();
     moves.forEach((move, index) => {
       if (move.period !== period || (!winning && move.setPiece)) return;
@@ -494,7 +516,9 @@ class SideLines {
     });
     for (const list of classes.values()) {
       const weights = fitPlaceWeights(list.map((g) => g.group));
-      list.forEach((g, i) => fitted.set(g.index, weights[i]!));
+      list.forEach((g, i) => {
+        fitted[g.index] = weights[i]!;
+      });
     }
     return fitted;
   }
@@ -581,47 +605,6 @@ class SideLines {
   }
 }
 
-/**
- * Splits `k` over `counts` so that no part exceeds its count: a hypergeometric draw, unit by unit
- * when there are few units, otherwise by clamped sequential binomials.
- */
-function within(r: Rng, k: number, counts: readonly number[], out: number[]): number[] {
-  // Into a buffer built like multinomialDraw's result, so both arrays this splits share one
-  // element kind; zeroed first, the same draws as a fresh array (T326).
-  let total = 0;
-  for (let i = 0; i < counts.length; i++) {
-    out[i] = 0;
-    total += counts[i]!;
-  }
-  if (k <= 0) return out;
-  if (k <= 4) {
-    for (let unit = 0; unit < k; unit++) {
-      let u = Math.floor(r() * total);
-      for (let i = 0; i < counts.length; i++) {
-        const free = counts[i]! - out[i]!;
-        if (u < free) {
-          out[i]!++;
-          break;
-        }
-        u -= free;
-      }
-      total--;
-    }
-    return out;
-  }
-  for (let i = 0; i < counts.length && k > 0; i++) {
-    const c = counts[i]!;
-    if (c === 0) continue;
-    const low = Math.max(0, k - (total - c)),
-      high = Math.min(c, k);
-    const x = Math.min(high, Math.max(low, binomialDraw(r, c, k / total)));
-    out[i] = x;
-    k -= x;
-    total -= c;
-  }
-  return out;
-}
-
 /** A move group without pinned completions. */
 const NO_PINS: readonly number[] = [];
 
@@ -706,6 +689,32 @@ export function attributePlayerFacts(
     }
   }
   return { sides: out, shots: credits.sort((a, b) => a.side - b.side || a.shot - b.shot) };
+}
+
+/**
+ * Passers or runners of a range of failed attempts, in the line order used by script expansion.
+ * An offside draw leaves the remaining counts ready. Otherwise read just the lines needed for
+ * this range. Each range owns its result because recovery credit comes after the other moves.
+ */
+function actorCounts(
+  attempts: readonly number[],
+  completed: readonly number[],
+  afterOffsides: readonly number[] | undefined,
+  offset: number,
+  count: number,
+): number[] {
+  const counts = Array<number>(attempts.length).fill(0);
+  const end = offset + count;
+  let start = 0;
+  for (let line = 0; line < attempts.length && start < end; line++) {
+    const failed = afterOffsides ? afterOffsides[line]! : attempts[line]! - completed[line]!;
+    const next = start + failed;
+    const from = Math.max(start, offset),
+      to = Math.min(next, end);
+    if (to > from) counts[line] = to - from;
+    start = next;
+  }
+  return counts;
 }
 
 function attributeSide(
@@ -874,47 +883,45 @@ function attributeSide(
     if (move.period !== period) continue;
     const pins = pinned.get(index) ?? NO_PINS;
     const weights =
-      actorWeights.get(index) ??
+      actorWeights[index] ??
       (move.setPiece
         ? own.takerWeights(period, move.setPiece === 'corner' ? 'corner' : 'freeKick')
         : own.weights(period, moveRole(move)));
     const attempts = multinomialInto(r, move.attempts - pins.length, weights, own.attempts);
-    const completed = within(r, move.completed - pins.length, attempts, own.completed);
+    const completed = boundedSplitInto(r, move.completed - pins.length, attempts, own.completed);
     for (const line of pins) {
       attempts[line]!++;
       completed[line]!++;
     }
-    const broke = within(r, move.lineBreaking, completed, own.broke);
+    const broke = boundedSplitInto(r, move.lineBreaking, completed, own.broke);
     const traits = moveTraits(move);
     for (let line = 0; line < n; line++)
       if (attempts[line]! > 0)
         creditMove(own.rows[line]!, traits, attempts[line]!, completed[line]!, broke[line]!);
     const recorded = moveTrace?.[index];
-    // Without a trace, only offside pairs are needed for the failed-attempt deductions below.
-    let offsidePairs = recorded?.offsidePairs;
     if (recorded) {
       recorded.attempts = attempts.slice();
       recorded.completed = completed.slice();
       recorded.broke = broke.slice();
     }
+    let afterOffsides: number[] | undefined;
     if (move.offside > 0) {
       let offside: number[];
       if (placed) {
         offside = own.split.fill(0);
-        const failed = attempts.map((a, line) => a - completed[line]!);
+        afterOffsides = attempts.map((a, line) => a - completed[line]!);
         const receivers = own.weightsAt(period, ROLES.offside, move.to, true);
-        offsidePairs = [];
-        if (recorded) recorded.offsidePairs = offsidePairs;
+        if (recorded) recorded.offsidePairs = [];
         for (let k = 0; k < move.offside; k++) {
-          const actor = weightedIndex(r, failed);
-          failed[actor]!--;
+          const actor = weightedIndex(r, afterOffsides);
+          afterOffsides[actor]!--;
           const eligible = receivers.map((w, line) => {
             const span = commonSpan(ownSpans[actor]!, ownSpans[line]!);
             return line !== actor && span.to > span.from ? w : 0;
           });
           const receiver = weightedIndex(r, eligible);
           offside[receiver]!++;
-          offsidePairs.push({ actor, receiver });
+          recorded?.offsidePairs?.push({ actor, receiver });
         }
       } else {
         offside = multinomialInto(r, move.offside, own.weights(period, ROLES.offside), own.split);
@@ -923,24 +930,6 @@ function attributeSide(
         own.rows[line]!.detail[PD.offsides]! += offside[line]!;
       if (recorded) recorded.offside = offside.slice();
     }
-    // This is the same failed-attempt order the detail expands, after its explicit offsides.
-    const failures = placed ? attempts.map((a, line) => a - completed[line]!) : [];
-    if (offsidePairs) for (const pair of offsidePairs) failures[pair.actor]!--;
-    // The failed attempts laid out line by line, `failures[line]` each: how many of positions
-    // `offset`..`offset + count` fall on each line, read without building the layout (T983).
-    const actorCounts = (offset: number, count: number) => {
-      const counts = own.rows.map(() => 0);
-      const end = offset + count;
-      let start = 0;
-      for (let line = 0; line < failures.length && start < end; line++) {
-        const next = start + failures[line]!;
-        const from = Math.max(start, offset),
-          to = Math.min(next, end);
-        if (to > from) counts[line]! += to - from;
-        start = next;
-      }
-      return counts;
-    };
     // The ball won from this group: interceptions where the pass was played to, tackles on a
     // failed carry or take-on where it started; in the winner's high-turnover zone (MATCH-13) each
     // starts a high turnover, as does a loose ball recovered there (ledger.ts `looseBalls`).
@@ -951,7 +940,15 @@ function attributeSide(
         loose.push(traits.toBand, k);
         looseMoves?.push(index);
         if (placed)
-          looseActors.push(actorCounts(move.intercepted + move.outTouch + move.outByline, k));
+          looseActors.push(
+            actorCounts(
+              attempts,
+              completed,
+              afterOffsides,
+              move.intercepted + move.outTouch + move.outByline,
+              k,
+            ),
+          );
       }
     }
     const won = pass ? move.intercepted : move.attempts - move.completed;
@@ -959,22 +956,13 @@ function attributeSide(
       const at = pass ? traits.toBand : traits.fromBand;
       const cell = pass ? move.to : move.from;
       const role = ROLES.defend(LAST_BAND - at, pass ? 'positioning' : 'tackling');
-      const split = multinomialInto(
-        r,
-        won,
-        winnerWeights.get(index) ?? opp.weights(period, role),
-        opp.split,
-      );
+      const winWeights = winnerWeights[index] ?? opp.weights(period, role);
+      const split = multinomialInto(r, won, winWeights, opp.split);
       if (placed) {
-        const actors = actorCounts(0, won);
+        const actors = actorCounts(attempts, completed, afterOffsides, 0, won);
         if (recorded || !canPairInLineOrder(actors, split, ownSpans, oppSpans)) {
-          const pairs = pairParticipants(
-            actors,
-            split,
-            ownSpans,
-            oppSpans,
-            winnerWeights.get(index) ?? opp.weights(period, role),
-            (weights) => weightedIndex(r, weights),
+          const pairs = pairParticipants(actors, split, ownSpans, oppSpans, winWeights, (weights) =>
+            weightedIndex(r, weights),
           );
           split.fill(0);
           for (const pair of pairs) split[pair.other]!++;

@@ -9,6 +9,7 @@ import type {
   World,
 } from '../../contracts/src/types';
 import { compareIds, random } from './primitives';
+import { shuffleInPlace } from './shuffle';
 import { simulateMatch } from './match';
 import type { DecideRule } from './match/rules';
 import { recordMatch } from './season';
@@ -39,10 +40,7 @@ export function splitByes(seeded: readonly string[]) {
 export function openDraw(w: World, clubs: readonly string[], key: string): KnockoutTie[] {
   const r = random(`${w.seed}:draw:${key}`);
   const pool = [...clubs].sort(compareIds);
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(r() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
-  }
+  shuffleInPlace(pool, r);
   const ties: KnockoutTie[] = [];
   for (let i = 0; i + 1 < pool.length; i += 2) ties.push({ home: pool[i], away: pool[i + 1] });
   return ties;

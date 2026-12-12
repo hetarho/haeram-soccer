@@ -2,16 +2,13 @@
 import type { Manager, Tactic } from '../../../contracts/src/types';
 import { FORMATIONS } from '../player';
 import { clamp } from '../primitives';
-import { PITCH } from './pitch';
+import { playbackUnits as toUnits } from './pitch';
 import { SPOTS } from './spots';
 
 type Units = [number, number];
 
-/** Metres in the engine frame as the playback's pitch units, 0–100 along each axis. */
-export const toUnits = (p: readonly [number, number]): Units => [
-  (p[0] * 100) / PITCH.length,
-  (p[1] * 100) / PITCH.width,
-];
+export { toUnits };
+
 const unit = (n: number) => clamp(n, 0, 1);
 
 /**

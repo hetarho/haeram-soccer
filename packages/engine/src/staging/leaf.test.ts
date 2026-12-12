@@ -35,7 +35,7 @@ it('the staging imports no world, season or match orchestration', () => {
       expect(
         path.startsWith(staging) ||
           path.startsWith('packages/contracts/') ||
-          path === 'packages/engine/src/match/pitch.ts' ||
+          path === 'packages/engine/src/match/pitch-geometry.ts' ||
           path === 'packages/engine/src/match/clock.ts' ||
           path === 'packages/engine/src/match/commentary.ts' ||
           path === 'packages/engine/src/match/motion.ts' ||

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Club, SeasonArchive, World } from '../../contracts/src/types';
 import { takeoverFanDisposition } from './fan-disposition';
 import { fanMoodAfter } from './fan-mood-read';
-import { stature } from './world';
+import { stature } from './club-stature';
 
 const club = (id: string) => ({ id }) as Club;
 const world = (seed: string, history: SeasonArchive[] = []) =>

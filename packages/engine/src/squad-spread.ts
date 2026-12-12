@@ -1,6 +1,7 @@
 // WORLD-6 squad age ladder and level spread: pure functions over seeds and numbers.
 import { GENERATED_ATTRIBUTES } from './player';
 import { clamp, integer, random } from './primitives';
+import { shuffleInPlace } from './shuffle';
 /** A generated squad's places: one player of each age from 18 to 35 (→WORLD-6). */
 export const SQUAD_AGES = 18;
 /**
@@ -11,12 +12,8 @@ export const SQUAD_AGES = 18;
 export function ageLadder(seed: string, club: string) {
   const r = random(`${seed}:${club}:age-ladder`);
   const start = integer(r, 0, SQUAD_AGES - 1);
-  // Fisher–Yates, so every engine shuffles alike.
   const order = Array.from({ length: SQUAD_AGES }, (_, i) => i);
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = integer(r, 0, i);
-    [order[i], order[j]] = [order[j]!, order[i]!];
-  }
+  shuffleInPlace(order, r);
   return { start, order };
 }
 /**

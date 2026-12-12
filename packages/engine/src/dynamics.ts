@@ -2,7 +2,7 @@
 import type { Club, World } from '../../contracts/src/types';
 import { cohesionAfterSummer } from './adaptation';
 import { clamp, random } from './primitives';
-import { stature } from './world';
+import { stature } from './club-stature';
 
 export const EVOLUTION = {
   /** Share of the gap to its level a club closes each summer. */
