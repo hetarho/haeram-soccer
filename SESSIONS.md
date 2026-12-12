@@ -331,6 +331,7 @@
 - 261202 suggest WEB-120 T1148: 자동 모드 전부 위임 기본값에서 ENG seed finance 커리어가 1956년(6시즌째)에 팬 판정(ended: fans)으로 끝납니다. 같은 커리어를 WEB-45 기본(구단주 직접 보유)으로 두면 8시즌을 넘깁니다. 위임 담당자의 운영 품질이 자동 진행 플레이어를 6시즌 만에 탈락시키는지 측정하는 읽기를 제안합니다 (재현: simulatedWorld(CAREER finance, seasons 8)).
 - 261202 decided T1148: showcase clubgame 5안(구단 덱·철학 트리·부지 경영·운영 규칙서·이해관계자 정치) → 구단주 지시로 모두 폐기하고 공통 작업 T1147–T1150만 반영합니다. 원격 브랜치 ab/clubgame/a–e를 삭제했고 SHA는 STATE next의 ob02 줄에 남겼습니다.
 - 261212 decided review/engine-toolkit-261212: 261212 local self-improve delegation until 23:00 KST, acf048846201. F1–F3/F6 remove duplicated probability and grouping work and world import cycles. F4/F5 keep only measured aggregate CPU reductions under ARCH-34 with equal outputs (alt: leave unconfirmed optimizations out). Internal engine reuse only, no rule, precision, save, public API or gate changes.
+- 261212 decided review/attribution-weights-261212: tk12 direct delegation until 23:00 KST. F1 direct move indices and F2 smaller band-specific caches have repeated work at e20a8660b. Measure separately on the preceding retained tree. Require exact output and ARCH-34 CPU evidence (alt: discard an unproven variant). No persistent policy, API or rules changes.
 
 ## unlanded
 | id | tag | branch | commit | at |
