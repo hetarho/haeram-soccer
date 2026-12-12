@@ -346,8 +346,10 @@
 | T1165 | work | gusta-session-self-improve-tk12-1ee4e2ba | f926216d8ea8 | 2026-12-12T08:19Z |
 | T1166 | work | gusta-session-self-improve-tk12-1ee4e2ba | 24aa55376fad | 2026-12-12T08:38Z |
 | T1167 | work | gusta-session-self-improve-tk12-1ee4e2ba | 768b3318a08b | 2026-12-12T08:52Z |
+| T1168 | work | gusta-session-self-improve-tk12-1ee4e2ba | be83b6593b7b | 2026-12-12T09:06Z |
 
 ## log
+- 261212 T1168 integrated
 - 261212 gusta-create-task review/toolkit-boundaries-261212 T1173–T1176. Explicit portable RNG reference, runnable developer example, numeric leaves and two gated market day variants.
 - 261212 scout_reuse and scout_simulation_cost completed, proposals and old data checked. gusta-create-task review/toolkit-boundaries-261212 start. Internal contracts and conditional scouting work only.
 - 261212 Read-only Codex scout_reuse (standalone engine consumption) and scout_simulation_cost (season cost) on 768b3318a, exclude T1160–T1172.
@@ -367,4 +369,3 @@
 - 261212 T1162 integrated
 - 261212 T1163 integrated
 - 261212 T1163 bbb06cf67 approved by Claude qr05. Host serializes checks after load-sensitive progression timeouts. Review of 68 cases and 21646 fixtures, no timing conclusion.
-- 261212 gusta-create-task review/attribution-weights-261212 T1166 and T1167 approved. Each requires independent review and exact parity, after T1165.
