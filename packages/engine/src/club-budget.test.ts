@@ -99,4 +99,65 @@ describe('the club budget season by season', () => {
       dividend: '0',
     });
   });
+
+  it('classifies each eligible entry once, keeping line order and both current shortfalls', () => {
+    const w = world();
+    const classified: string[] = [];
+    const row = (kind: string, amount?: string, currency = w.currency) => ({
+      year: w.year,
+      round: 1,
+      title: '',
+      detail: '',
+      currency,
+      amount,
+      get kind() {
+        classified.push(kind);
+        return kind;
+      },
+    });
+    w.events = [
+      row('owner-dividend', '10'),
+      row('sponsor:kit', '-5'),
+      row('sponsor:shirt', '7'),
+      row('sponsor', 'invalid'),
+      row('operating-cost', '6'),
+      row('match-cost', '0'),
+      row('gate', '9007199254740993'),
+      row('gate', ''),
+      row('gate'),
+      row('gate', 'invalid', 'other'),
+    ];
+    w.income = '9007199254740997';
+    w.expense = '18';
+    const budget = seasonBudget(w, w.year);
+    expect(classified).toEqual([
+      'owner-dividend',
+      'sponsor:kit',
+      'sponsor:shirt',
+      'sponsor',
+      'operating-cost',
+      'match-cost',
+      'gate',
+      'gate',
+    ]);
+    expect(budget.lines.map(({ key, amount }) => [key, amount])).toEqual([
+      ['gate', '9007199254740993'],
+      ['sponsors', '2'],
+      ['running', '6'],
+      ['dividend', '10'],
+      ['olderIncome', '2'],
+      ['olderExpense', '2'],
+    ]);
+    expect(budget).toMatchObject({ fixed: '6', spent: '12' });
+    w.events[0].amount = '11';
+    expect(ownerSeasonFlows(w).dividend).toBe('11');
+    expect(seasonBudget(w, w.year).lines.at(-1)?.amount).toBe('1');
+  });
+
+  it('reports malformed amounts in budget order even when recorded in reverse', () => {
+    const w = world();
+    addEvent(w, 'facility', '', '', 'invalid-spending');
+    addEvent(w, 'league-share', '', '', 'invalid-income');
+    expect(() => seasonBudget(w, w.year)).toThrow('invalid-income');
+  });
 });

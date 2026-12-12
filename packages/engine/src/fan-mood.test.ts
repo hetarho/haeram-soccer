@@ -209,10 +209,16 @@ describe('the season close and its record (→OWNER-12, OWNER-17)', () => {
       },
     ]);
     w.ended = 'owner';
+    const excluded = { kind: 'owner-living', title: '', detail: '', round: 1, amount: 'invalid' };
+    w.events.push(
+      { ...excluded, year: w.year - 1, currency: w.currency },
+      { ...excluded, year: w.year, currency: 'other' },
+    );
     const before = mood(w);
     archive(w, { rank: 1 });
     fanMoodClose(w);
     expect(w.owner!.seasonRecords).toHaveLength(2);
+    expect(w.owner!.seasonRecords[1]).toEqual(w.owner!.seasonRecords[0]);
     expect(mood(w)).toBe(before);
   });
 });

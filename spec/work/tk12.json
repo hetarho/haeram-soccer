@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T09:15:49.185Z",
-  "sourceCommit": "916b4e80cac58c669af54f34f2e21e9bbcd0a7dd",
+  "snapshotAt": "2026-12-12T09:32:30.809Z",
+  "sourceCommit": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -31,25 +31,22 @@
       "T1173",
       "T1174",
       "T1175",
-      "T1176"
+      "T1176",
+      "T1177",
+      "T1178",
+      "T1179"
     ]
   },
   "summary": {
-    "total": 17,
-    "completed": 10,
-    "remaining": 7,
+    "total": 20,
+    "completed": 11,
+    "remaining": 9,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 7
+    "unassigned": 9
   },
   "tasks": [
-    {
-      "id": "T1170",
-      "title": "Classify budget entries once and share exact owner totals",
-      "dep": [],
-      "status": "todo"
-    },
     {
       "id": "T1171",
       "title": "Share the unmirrored conversion from metres to playback units",
@@ -95,6 +92,33 @@
       "title": "Read shortlist picks only for actionable mediation requests",
       "dep": [
         "T1175"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1177",
+      "title": "Use the same shuffle for script minute distribution",
+      "dep": [
+        "T1169"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1178",
+      "title": "Distinguish set piece and offside attribution errors in tests",
+      "dep": [
+        "T1166",
+        "T1167"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1179",
+      "title": "Prepare the compatible engine patch for shared verification",
+      "dep": [
+        "T1176",
+        "T1177",
+        "T1178"
       ],
       "status": "todo"
     }
@@ -803,6 +827,9 @@
       "submittedBase": "916b4e80cac58c669af54f34f2e21e9bbcd0a7dd",
       "submissionId": "75fda11a-fd08-41aa-a004-ce0804685bbe",
       "submittedAt": "2026-12-12T09:15:07.427Z",
+      "integratedCommit": "ef7af50c5719de14f792da53c3a151dcca039e29",
+      "integratedAt": "2026-12-12T09:18:07.468Z",
+      "cleanedAt": "2026-12-12T09:18:20.909Z",
       "risk": null,
       "review": {
         "id": "82a1b01f-abf7-4179-8f5d-a14efa851d46",
@@ -842,6 +869,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T09:12:30.577Z",
           "finishedAt": "2026-12-12T09:15:07.182Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T09:15:52.146Z",
+          "finishedAt": "2026-12-12T09:18:06.928Z"
+        }
+      ]
+    },
+    {
+      "id": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "group": "tk12",
+      "taskId": "T1170",
+      "tasks": [
+        "T1170"
+      ],
+      "lane": null,
+      "owner": "codex-td70",
+      "contributors": [
+        "codex-td70"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T09:18:21.221Z",
+      "startCommit": "ef7af50c5719de14f792da53c3a151dcca039e29",
+      "verifiedCommit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+      "submittedBase": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
+      "submissionId": "94286d69-8d9b-4df5-83c9-d9cc3dfe0ee7",
+      "submittedAt": "2026-12-12T09:31:21.564Z",
+      "risk": null,
+      "review": {
+        "id": "e8e9daa4-4f67-433f-946c-1201c97d81a9",
+        "owner": "claude-qr13",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1170 approved. I reviewed the T1170 diff at bdcccbcab against base 1e363d6, reading the current club-budget.ts, fan-mood.ts, ledger-totals.ts, events.ts (eventsOfYear) and their importers. I checked the task's acceptance and result, the REVIEW F3 scope, ARCH-4/30/34, and parity.json measured against the immediate parent ef7af50c5. Accounting stays exact. Each eligible row goes to the first matching rule once, with no change to the predicates for including a row: the budget still requires amount !== undefined, so '' adds 0n and null still fails, and the owner totals still require a truthy amount. Unknown kinds are rejected before any conversion. Adding BigInt values in a different order gives the same result. Line totals are summed only from non-zero lines, as before. Income and expense are converted after the lines, so errors still come out in the same order as before. Malformed amounts are reported in the same order. LedgerTotal keeps only the first error per rule, in ledger order, and read() is called in BUDGET_LINES order. So the first error thrown is the one the old per-rule reduce would have thrown, and the club-budget test covers a ledger recorded in reverse order. The owner projections still read business, living, injected and dividend in that order, which matches both old call sites. The office still has no year filter and the close still filters by w.year. The keys of the season-close record keep their positions. Record-store access stays at the existing call sites, with eventsOfYear once per budget and eventsInSeason or w.events once per projection, and no cache is added. club-budget stays a UI read leaf because ledger-totals imports only types, and engine exports are unchanged. This is a structural operation-count task, not an ARCH-34 performance trial. No speed claim is made, and parity.json shows matching output, world and read hashes on 128 worlds plus 8 edge cases. Integration and browser checks were not run in this task; the result hands them to the host batch and browser CI.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/ledger-totals.ts:39-44 (T1170)",
+            "message": "ownerLedgerTotals now checks year/currency before amount and kind, while the old code checked kind first. This makes no observable difference for plain records, only for accessor-instrumented ones. Optionally say in the comment that the check order is not part of the contract, so later edits don't depend on it."
+          }
+        ],
+        "commit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+        "baseCommit": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
+        "submissionId": "94286d69-8d9b-4df5-83c9-d9cc3dfe0ee7",
+        "createdAt": "2026-12-12T09:31:28.418Z",
+        "finishedAt": "2026-12-12T09:32:26.463Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1170",
+          "commit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+          "at": "2026-12-12T09:31:21.530Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T09:28:32.688Z",
+              "finishedAt": "2026-12-12T09:31:21.306Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T09:28:32.688Z",
+          "finishedAt": "2026-12-12T09:31:21.306Z"
         }
       ]
     }
@@ -3304,6 +3400,258 @@
       "group": "tk12",
       "attemptId": "ec606a4c-c57c-4616-bf8c-fa8e983acd2c",
       "taskId": "T1169",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1778,
+      "at": "2026-12-12T09:18:07.146Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ec606a4c-c57c-4616-bf8c-fa8e983acd2c",
+      "taskId": "T1169",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T09:15:52.146Z",
+            "finishedAt": "2026-12-12T09:18:06.928Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1779,
+      "at": "2026-12-12T09:18:07.468Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ec606a4c-c57c-4616-bf8c-fa8e983acd2c",
+      "taskId": "T1169",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "ef7af50c5719de14f792da53c3a151dcca039e29",
+        "integratedAt": "2026-12-12T09:18:07.468Z"
+      }
+    },
+    {
+      "sequence": 1780,
+      "at": "2026-12-12T09:18:15.791Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ec606a4c-c57c-4616-bf8c-fa8e983acd2c",
+      "taskId": "T1169",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1781,
+      "at": "2026-12-12T09:18:20.909Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ec606a4c-c57c-4616-bf8c-fa8e983acd2c",
+      "taskId": "T1169",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T09:18:20.909Z"
+      }
+    },
+    {
+      "sequence": 1782,
+      "at": "2026-12-12T09:18:21.221Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+        "group": "tk12",
+        "taskId": "T1170",
+        "tasks": [
+          "T1170"
+        ],
+        "lane": null,
+        "owner": "codex-td70",
+        "contributors": [
+          "codex-td70"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T09:18:21.221Z",
+        "startCommit": "ef7af50c5719de14f792da53c3a151dcca039e29"
+      }
+    },
+    {
+      "sequence": 1783,
+      "at": "2026-12-12T09:18:26.989Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1784,
+      "at": "2026-12-12T09:24:56.343Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1160",
+          "T1161",
+          "T1162",
+          "T1163",
+          "T1164",
+          "T1165",
+          "T1166",
+          "T1167",
+          "T1168",
+          "T1169",
+          "T1170",
+          "T1171",
+          "T1172",
+          "T1173",
+          "T1174",
+          "T1175",
+          "T1176",
+          "T1177",
+          "T1178",
+          "T1179"
+        ]
+      }
+    },
+    {
+      "sequence": 1785,
+      "at": "2026-12-12T09:28:32.453Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1786,
+      "at": "2026-12-12T09:31:21.564Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+        "submittedBase": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
+        "submissionId": "94286d69-8d9b-4df5-83c9-d9cc3dfe0ee7",
+        "submittedAt": "2026-12-12T09:31:21.564Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1170",
+            "commit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+            "at": "2026-12-12T09:31:21.530Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T09:28:32.688Z",
+                "finishedAt": "2026-12-12T09:31:21.306Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T09:28:32.688Z",
+            "finishedAt": "2026-12-12T09:31:21.306Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1787,
+      "at": "2026-12-12T09:31:28.419Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e8e9daa4-4f67-433f-946c-1201c97d81a9",
+          "owner": "claude-qr13",
+          "status": "reviewing",
+          "commit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+          "baseCommit": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
+          "submissionId": "94286d69-8d9b-4df5-83c9-d9cc3dfe0ee7",
+          "createdAt": "2026-12-12T09:31:28.418Z"
+        }
+      }
+    },
+    {
+      "sequence": 1788,
+      "at": "2026-12-12T09:32:26.464Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e8e9daa4-4f67-433f-946c-1201c97d81a9",
+          "owner": "claude-qr13",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1170 approved. I reviewed the T1170 diff at bdcccbcab against base 1e363d6, reading the current club-budget.ts, fan-mood.ts, ledger-totals.ts, events.ts (eventsOfYear) and their importers. I checked the task's acceptance and result, the REVIEW F3 scope, ARCH-4/30/34, and parity.json measured against the immediate parent ef7af50c5. Accounting stays exact. Each eligible row goes to the first matching rule once, with no change to the predicates for including a row: the budget still requires amount !== undefined, so '' adds 0n and null still fails, and the owner totals still require a truthy amount. Unknown kinds are rejected before any conversion. Adding BigInt values in a different order gives the same result. Line totals are summed only from non-zero lines, as before. Income and expense are converted after the lines, so errors still come out in the same order as before. Malformed amounts are reported in the same order. LedgerTotal keeps only the first error per rule, in ledger order, and read() is called in BUDGET_LINES order. So the first error thrown is the one the old per-rule reduce would have thrown, and the club-budget test covers a ledger recorded in reverse order. The owner projections still read business, living, injected and dividend in that order, which matches both old call sites. The office still has no year filter and the close still filters by w.year. The keys of the season-close record keep their positions. Record-store access stays at the existing call sites, with eventsOfYear once per budget and eventsInSeason or w.events once per projection, and no cache is added. club-budget stays a UI read leaf because ledger-totals imports only types, and engine exports are unchanged. This is a structural operation-count task, not an ARCH-34 performance trial. No speed claim is made, and parity.json shows matching output, world and read hashes on 128 worlds plus 8 edge cases. Integration and browser checks were not run in this task; the result hands them to the host batch and browser CI.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/ledger-totals.ts:39-44 (T1170)",
+              "message": "ownerLedgerTotals now checks year/currency before amount and kind, while the old code checked kind first. This makes no observable difference for plain records, only for accessor-instrumented ones. Optionally say in the comment that the check order is not part of the contract, so later edits don't depend on it."
+            }
+          ],
+          "commit": "bdcccbcab8dd3f3761f92fdb0de0da7f127e55c7",
+          "baseCommit": "1e363d6bb75fbfc5754955da5e72b2fc7fd78d5d",
+          "submissionId": "94286d69-8d9b-4df5-83c9-d9cc3dfe0ee7",
+          "createdAt": "2026-12-12T09:31:28.418Z",
+          "finishedAt": "2026-12-12T09:32:26.463Z"
+        }
+      }
+    },
+    {
+      "sequence": 1789,
+      "at": "2026-12-12T09:32:26.721Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ae2195f8-fe2d-4596-9308-9dae3194203e",
+      "taskId": "T1170",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
