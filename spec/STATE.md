@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| attribution-weights-261212 | converted@261212 |
 | engine-toolkit-261212 | converted@261212 |
 | matchday-performance-261202 | converted@261202 |
 | owner-strategy-261201 | converted@261201 |
@@ -75,6 +76,8 @@
 | T1163 | Share stable league grouping across four simulation consumers | ARCH | - | todo |
 | T1164 | Reuse each side’s playing spans within one fixture period | ARCH | T1160 T1162 T1163 | todo |
 | T1165 | Compute failed-attempt attribution only for consumed ranges | ARCH | T1164 | todo |
+| T1166 | Index fitted weights by the move position | ARCH | T1165 | todo |
+| T1167 | Limit placement cache initialization for band-specific roles | ARCH | T1166 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
