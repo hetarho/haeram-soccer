@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:17:22.747Z",
-  "sourceCommit": "211be31bc600f3ee8a813560eebefa62c9f59d90",
+  "snapshotAt": "2026-12-12T08:35:58.322Z",
+  "sourceCommit": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -32,22 +32,14 @@
   },
   "summary": {
     "total": 13,
-    "completed": 6,
-    "remaining": 7,
+    "completed": 7,
+    "remaining": 6,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 7
+    "unassigned": 6
   },
   "tasks": [
-    {
-      "id": "T1166",
-      "title": "Index fitted weights by the move position",
-      "dep": [
-        "T1165"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1167",
       "title": "Limit placement cache initialization for band-specific roles",
@@ -497,6 +489,9 @@
       "submittedBase": "211be31bc600f3ee8a813560eebefa62c9f59d90",
       "submissionId": "633e5221-5b6b-4902-a11a-df15deba984a",
       "submittedAt": "2026-12-12T08:15:55.874Z",
+      "integratedCommit": "f926216d8ea8c546acc43efbcd40e003e5f52b4d",
+      "integratedAt": "2026-12-12T08:19:45.341Z",
+      "cleanedAt": "2026-12-12T08:19:59.368Z",
       "risk": null,
       "review": {
         "id": "ef3f8dbf-09c6-41e5-8125-21e61a8377a3",
@@ -536,6 +531,80 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T08:13:06.454Z",
           "finishedAt": "2026-12-12T08:15:55.613Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T08:17:26.131Z",
+          "finishedAt": "2026-12-12T08:19:44.633Z"
+        }
+      ]
+    },
+    {
+      "id": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "group": "tk12",
+      "taskId": "T1166",
+      "tasks": [
+        "T1166"
+      ],
+      "lane": null,
+      "owner": "codex-td66",
+      "contributors": [
+        "codex-td66"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T08:19:59.678Z",
+      "startCommit": "f926216d8ea8c546acc43efbcd40e003e5f52b4d",
+      "verifiedCommit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+      "submittedBase": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
+      "submissionId": "d31c2a81-f43f-4696-b721-8ada35929c76",
+      "submittedAt": "2026-12-12T08:34:52.485Z",
+      "risk": null,
+      "review": {
+        "id": "b045c89a-d894-43bb-8a40-b12fa34010c9",
+        "owner": "claude-qr09",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1166 approved. The only code change is in packages/engine/src/aggregate/players.ts, between base a75525dd and submission 7e3b66f42. It swaps the fitted-result Map for an array indexed by move position and reuses the chosen winner weights. Fitted values, fit order and fallbacks are unchanged.\n\nWhat I checked in the code:\n- fitMoves is only called at players.ts:867–868 (searched the packages directory), so the return-type change from ReadonlyMap to ReadonlyArray reaches no other consumer.\n- The class Map, insertion order, fitPlaceWeights call and pin handling are unchanged.\n- Sparse indexing works the same as before. Index `moves.length` is the length of `ledger.moves`, and the loop at :870 reads the same indices. Unset slots read as undefined, just as `Map.get` did, so `??` still falls back to takerWeights, weights or opp.weights. The unplaced case returns `[]`, which also always falls back, just as the empty Map did.\n- Reusing the winner weights is safe. opp.weights (:403–417) is a pure cached read. multinomialInto (draws.ts:80) and pairParticipants (timeline.ts:72) only read their weights argument. So handing the same reference to both calls changes no value or RNG draw.\n\nEvidence I reviewed:\n- Counters across 150 fixtures (300 tables per side). Actors: 61,124 inserts, 63,657 reads and 2,533 absent slots (1,568 set pieces and 965 fully pinned). Winners: 6,785 inserts and reads and 56,872 unused slots. The fitted SHA-256 is equal on both sides.\n- The mixed watched and unwatched probe cut winner reads from 83,706 to 63,789, with equal fitted hashes, 103,561 out-of-period slots and 28 unplaced traversals.\n- parity.json matches on every hash. It covers 300 matches, two seeds, three eras, 108 scripts, 36 extra times, 21 dismissals, six legacy ledgers, 610,936 draws and the next value of all 1,358 RNG streams.\n- The single ARCH-34 A/B run compared against the correct immediate pre-task base, f926216d8, which is T1165's integration commit. Setup: Apple M1 Max, Node 24.22.1, perf-261027, 12 processes × 10 reps, 4 warm-ups. Load average was 5.3–10.0. The hash 27e39ab4b7599692 is equal on both sides. The CPU ratio is 0.9763 [0.9695, 0.9844], so the upper bound is below 1. The wall ratio is 0.9767 [0.9695, 0.9848].\n- Prettier cleanup: the measured tree 4af3ab1d and the formatted tree 209d518b both produce the A/B bundle 71cf8a36…, which matches the cand bundle prefix in ab.json. The only source difference is the wrapping of the pairParticipants callback, so reusing the timing without a new A/B run is justified.\n- Task tier check-3ff8b33a passed on the formatted tree.\n\nLimits:\n- The timing is for aggregate processing only. Memory was not measured.\n- The host still owns combined parity and the batch run, including players.place and players.pairs.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/players.ts:474 (T1166)",
+            "message": "Memory was not measured. Each fitMoves call now allocates a holey array of length moves.length per side and period. The winner arrays are mostly empty: 56,872 of 63,657 slots across 150 fixtures. These arrays are short-lived and small (a few hundred pointers per table), so the risk is low. Still, the task result and the host's final batch should keep stating that the ARCH-34 gain covers CPU and wall time only, not allocation or GC pressure."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/players.unit.test.ts (T1166)",
+            "message": "The sparse-index fallback paths (set pieces, fully pinned moves, empty winners and unplaced games returning []) are only covered by the scratch .tmp/t1166 counter harness and existing parity, not by a test kept in the repository. This is optional because current tests and parity already cover the behavior. A future change to the fitted container would be easier to check if one small unit case asserted that absent indices fall back to the role or taker weights."
+          }
+        ],
+        "commit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+        "baseCommit": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
+        "submissionId": "d31c2a81-f43f-4696-b721-8ada35929c76",
+        "createdAt": "2026-12-12T08:35:01.666Z",
+        "finishedAt": "2026-12-12T08:35:54.755Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1166",
+          "commit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+          "at": "2026-12-12T08:34:52.451Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T08:32:04.739Z",
+              "finishedAt": "2026-12-12T08:34:52.225Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T08:32:04.739Z",
+          "finishedAt": "2026-12-12T08:34:52.225Z"
         }
       ]
     }
@@ -2079,6 +2148,231 @@
       "group": "tk12",
       "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
       "taskId": "T1165",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1733,
+      "at": "2026-12-12T08:19:44.956Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T08:17:26.131Z",
+            "finishedAt": "2026-12-12T08:19:44.633Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1734,
+      "at": "2026-12-12T08:19:45.341Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "f926216d8ea8c546acc43efbcd40e003e5f52b4d",
+        "integratedAt": "2026-12-12T08:19:45.341Z"
+      }
+    },
+    {
+      "sequence": 1735,
+      "at": "2026-12-12T08:19:53.104Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1736,
+      "at": "2026-12-12T08:19:59.368Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "cfae10c2-22ae-4bc1-a6e3-317c95222590",
+      "taskId": "T1165",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T08:19:59.368Z"
+      }
+    },
+    {
+      "sequence": 1737,
+      "at": "2026-12-12T08:19:59.678Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+        "group": "tk12",
+        "taskId": "T1166",
+        "tasks": [
+          "T1166"
+        ],
+        "lane": null,
+        "owner": "codex-td66",
+        "contributors": [
+          "codex-td66"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:19:59.678Z",
+        "startCommit": "f926216d8ea8c546acc43efbcd40e003e5f52b4d"
+      }
+    },
+    {
+      "sequence": 1738,
+      "at": "2026-12-12T08:20:05.426Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1739,
+      "at": "2026-12-12T08:32:04.551Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1740,
+      "at": "2026-12-12T08:34:52.485Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+        "submittedBase": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
+        "submissionId": "d31c2a81-f43f-4696-b721-8ada35929c76",
+        "submittedAt": "2026-12-12T08:34:52.485Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1166",
+            "commit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+            "at": "2026-12-12T08:34:52.451Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T08:32:04.739Z",
+                "finishedAt": "2026-12-12T08:34:52.225Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T08:32:04.739Z",
+            "finishedAt": "2026-12-12T08:34:52.225Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1741,
+      "at": "2026-12-12T08:35:01.666Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b045c89a-d894-43bb-8a40-b12fa34010c9",
+          "owner": "claude-qr09",
+          "status": "reviewing",
+          "commit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+          "baseCommit": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
+          "submissionId": "d31c2a81-f43f-4696-b721-8ada35929c76",
+          "createdAt": "2026-12-12T08:35:01.666Z"
+        }
+      }
+    },
+    {
+      "sequence": 1742,
+      "at": "2026-12-12T08:35:54.755Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b045c89a-d894-43bb-8a40-b12fa34010c9",
+          "owner": "claude-qr09",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1166 approved. The only code change is in packages/engine/src/aggregate/players.ts, between base a75525dd and submission 7e3b66f42. It swaps the fitted-result Map for an array indexed by move position and reuses the chosen winner weights. Fitted values, fit order and fallbacks are unchanged.\n\nWhat I checked in the code:\n- fitMoves is only called at players.ts:867–868 (searched the packages directory), so the return-type change from ReadonlyMap to ReadonlyArray reaches no other consumer.\n- The class Map, insertion order, fitPlaceWeights call and pin handling are unchanged.\n- Sparse indexing works the same as before. Index `moves.length` is the length of `ledger.moves`, and the loop at :870 reads the same indices. Unset slots read as undefined, just as `Map.get` did, so `??` still falls back to takerWeights, weights or opp.weights. The unplaced case returns `[]`, which also always falls back, just as the empty Map did.\n- Reusing the winner weights is safe. opp.weights (:403–417) is a pure cached read. multinomialInto (draws.ts:80) and pairParticipants (timeline.ts:72) only read their weights argument. So handing the same reference to both calls changes no value or RNG draw.\n\nEvidence I reviewed:\n- Counters across 150 fixtures (300 tables per side). Actors: 61,124 inserts, 63,657 reads and 2,533 absent slots (1,568 set pieces and 965 fully pinned). Winners: 6,785 inserts and reads and 56,872 unused slots. The fitted SHA-256 is equal on both sides.\n- The mixed watched and unwatched probe cut winner reads from 83,706 to 63,789, with equal fitted hashes, 103,561 out-of-period slots and 28 unplaced traversals.\n- parity.json matches on every hash. It covers 300 matches, two seeds, three eras, 108 scripts, 36 extra times, 21 dismissals, six legacy ledgers, 610,936 draws and the next value of all 1,358 RNG streams.\n- The single ARCH-34 A/B run compared against the correct immediate pre-task base, f926216d8, which is T1165's integration commit. Setup: Apple M1 Max, Node 24.22.1, perf-261027, 12 processes × 10 reps, 4 warm-ups. Load average was 5.3–10.0. The hash 27e39ab4b7599692 is equal on both sides. The CPU ratio is 0.9763 [0.9695, 0.9844], so the upper bound is below 1. The wall ratio is 0.9767 [0.9695, 0.9848].\n- Prettier cleanup: the measured tree 4af3ab1d and the formatted tree 209d518b both produce the A/B bundle 71cf8a36…, which matches the cand bundle prefix in ab.json. The only source difference is the wrapping of the pairParticipants callback, so reusing the timing without a new A/B run is justified.\n- Task tier check-3ff8b33a passed on the formatted tree.\n\nLimits:\n- The timing is for aggregate processing only. Memory was not measured.\n- The host still owns combined parity and the batch run, including players.place and players.pairs.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/players.ts:474 (T1166)",
+              "message": "Memory was not measured. Each fitMoves call now allocates a holey array of length moves.length per side and period. The winner arrays are mostly empty: 56,872 of 63,657 slots across 150 fixtures. These arrays are short-lived and small (a few hundred pointers per table), so the risk is low. Still, the task result and the host's final batch should keep stating that the ARCH-34 gain covers CPU and wall time only, not allocation or GC pressure."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/players.unit.test.ts (T1166)",
+              "message": "The sparse-index fallback paths (set pieces, fully pinned moves, empty winners and unplaced games returning []) are only covered by the scratch .tmp/t1166 counter harness and existing parity, not by a test kept in the repository. This is optional because current tests and parity already cover the behavior. A future change to the fitted container would be easier to check if one small unit case asserted that absent indices fall back to the role or taker weights."
+            }
+          ],
+          "commit": "7e3b66f42b2c1c380bdcf7eb18e71eb4e0f14ecc",
+          "baseCommit": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
+          "submissionId": "d31c2a81-f43f-4696-b721-8ada35929c76",
+          "createdAt": "2026-12-12T08:35:01.666Z",
+          "finishedAt": "2026-12-12T08:35:54.755Z"
+        }
+      }
+    },
+    {
+      "sequence": 1743,
+      "at": "2026-12-12T08:35:54.983Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
