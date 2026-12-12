@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:03:45.595Z",
-  "sourceCommit": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
+  "snapshotAt": "2026-12-12T10:14:40.535Z",
+  "sourceCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -39,22 +39,14 @@
   },
   "summary": {
     "total": 20,
-    "completed": 13,
-    "remaining": 7,
+    "completed": 14,
+    "remaining": 6,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 7
+    "unassigned": 6
   },
   "tasks": [
-    {
-      "id": "T1173",
-      "title": "Keep numeric pitch geometry independent of message resources",
-      "dep": [
-        "T1172"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1174",
       "title": "Pin portable random words and demonstrate independent engine operations",
@@ -1023,6 +1015,9 @@
       "submittedBase": "9efcff9c9208a3666c9f2d907b348d2dba29cda6",
       "submissionId": "3954590c-7bf6-4745-af9e-0bde438a2c0c",
       "submittedAt": "2026-12-12T10:02:21.734Z",
+      "integratedCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+      "integratedAt": "2026-12-12T10:04:53.686Z",
+      "cleanedAt": "2026-12-12T10:05:04.622Z",
       "risk": null,
       "review": {
         "id": "675b64f8-2de2-4ee6-a747-6342320b2588",
@@ -1062,6 +1057,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T10:00:38.499Z",
           "finishedAt": "2026-12-12T10:02:21.495Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T10:03:48.530Z",
+          "finishedAt": "2026-12-12T10:04:53.246Z"
+        }
+      ]
+    },
+    {
+      "id": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "group": "tk12",
+      "taskId": "T1173",
+      "tasks": [
+        "T1173"
+      ],
+      "lane": null,
+      "owner": "codex-td73",
+      "contributors": [
+        "codex-td73"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:05:04.931Z",
+      "startCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+      "verifiedCommit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+      "submittedBase": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+      "submissionId": "bebeb84f-cd40-4c25-bf9d-a61ab8fc73e1",
+      "submittedAt": "2026-12-12T10:13:41.107Z",
+      "risk": null,
+      "review": {
+        "id": "d2e53720-6b7b-4aa4-8e2a-18f18767ebfb",
+        "owner": "claude-qr16",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1173 (submission 43b8da1d, base a4d04062) is approved. I found no material defect. Numeric pitch geometry moved verbatim into match/pitch-geometry.ts, which imports only portable-math. match/pitch.ts keeps cellName and the label resources and re-exports the geometry with `export *`, so all 21 runtime geometry bindings are the same objects and pitch.test.ts asserts that identity. Every localization ID is unchanged, and the parameterized labels still pass `{ p0: side }` exactly as before. baselines.ts, record.ts and script/cells.ts now import from pitch-geometry. In cells.ts, `Math.floor(cell / 5)` and `cell % 5` became cellBand and cellLane, which compute the same values. Evidence reviewed: the exact diff, the current pitch.ts and pitch-geometry.ts files, architecture.test.ts with its closure helper, the ORCHESTRATION list in scripts/lib/ui-engine-exceptions.ts, contracts/src/messages.ts, and the parity README and parity.json for the 40 cells, 120 labels, 57 points × 4 periods and 1,600 pairs, which share SHA-256 f4fc5181…. Source-graph guard: all four numeric leaves are checked against world.ts, season.ts, match.ts, aggregate/engine.ts, script/write.ts, staging/staging.ts, contracts messages.ts and source-messages.ts. All of those files exist, so the guard is real. The closure counts (6→4 and 7→5) match the result. Unchanged as required: the UI entry points (apps/web and tests/fixtures still import match/pitch), the staging imports, and the package root barrel, which never exported pitch. There is no speed claim, so ARCH-34 does not apply. The shared integration batch is honestly handed off to the host. I ran nothing, as instructed; the parity, unit and task-tier results come from the submission's evidence.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/staging/pitch.ts:3-4 (T1173 follow-up)",
+            "message": "staging/pitch.ts still imports PITCH and attackFrame from match/pitch, so every staging module that uses it still loads message resources. The task said not to change staging imports, so this is correctly out of scope. A later task could point it at match/pitch-geometry and add staging to the new graph guard."
+          }
+        ],
+        "commit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+        "baseCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+        "submissionId": "bebeb84f-cd40-4c25-bf9d-a61ab8fc73e1",
+        "createdAt": "2026-12-12T10:13:49.763Z",
+        "finishedAt": "2026-12-12T10:14:36.534Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1173",
+          "commit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+          "at": "2026-12-12T10:13:41.074Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T10:10:58.662Z",
+              "finishedAt": "2026-12-12T10:13:40.859Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T10:10:58.662Z",
+          "finishedAt": "2026-12-12T10:13:40.859Z"
         }
       ]
     }
@@ -4222,6 +4286,226 @@
       "group": "tk12",
       "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
       "taskId": "T1172",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1813,
+      "at": "2026-12-12T10:04:53.414Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T10:03:48.530Z",
+            "finishedAt": "2026-12-12T10:04:53.246Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1814,
+      "at": "2026-12-12T10:04:53.686Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+        "integratedAt": "2026-12-12T10:04:53.686Z"
+      }
+    },
+    {
+      "sequence": 1815,
+      "at": "2026-12-12T10:04:59.683Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1816,
+      "at": "2026-12-12T10:05:04.622Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "6eb9e820-b584-4353-a00f-27462b23216f",
+      "taskId": "T1172",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T10:05:04.622Z"
+      }
+    },
+    {
+      "sequence": 1817,
+      "at": "2026-12-12T10:05:04.932Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+        "group": "tk12",
+        "taskId": "T1173",
+        "tasks": [
+          "T1173"
+        ],
+        "lane": null,
+        "owner": "codex-td73",
+        "contributors": [
+          "codex-td73"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:05:04.931Z",
+        "startCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5"
+      }
+    },
+    {
+      "sequence": 1818,
+      "at": "2026-12-12T10:05:09.688Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1819,
+      "at": "2026-12-12T10:10:58.423Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1820,
+      "at": "2026-12-12T10:13:41.107Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+        "submittedBase": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+        "submissionId": "bebeb84f-cd40-4c25-bf9d-a61ab8fc73e1",
+        "submittedAt": "2026-12-12T10:13:41.107Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1173",
+            "commit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+            "at": "2026-12-12T10:13:41.074Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T10:10:58.662Z",
+                "finishedAt": "2026-12-12T10:13:40.859Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T10:10:58.662Z",
+            "finishedAt": "2026-12-12T10:13:40.859Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1821,
+      "at": "2026-12-12T10:13:49.763Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d2e53720-6b7b-4aa4-8e2a-18f18767ebfb",
+          "owner": "claude-qr16",
+          "status": "reviewing",
+          "commit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+          "baseCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+          "submissionId": "bebeb84f-cd40-4c25-bf9d-a61ab8fc73e1",
+          "createdAt": "2026-12-12T10:13:49.763Z"
+        }
+      }
+    },
+    {
+      "sequence": 1822,
+      "at": "2026-12-12T10:14:36.534Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d2e53720-6b7b-4aa4-8e2a-18f18767ebfb",
+          "owner": "claude-qr16",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1173 (submission 43b8da1d, base a4d04062) is approved. I found no material defect. Numeric pitch geometry moved verbatim into match/pitch-geometry.ts, which imports only portable-math. match/pitch.ts keeps cellName and the label resources and re-exports the geometry with `export *`, so all 21 runtime geometry bindings are the same objects and pitch.test.ts asserts that identity. Every localization ID is unchanged, and the parameterized labels still pass `{ p0: side }` exactly as before. baselines.ts, record.ts and script/cells.ts now import from pitch-geometry. In cells.ts, `Math.floor(cell / 5)` and `cell % 5` became cellBand and cellLane, which compute the same values. Evidence reviewed: the exact diff, the current pitch.ts and pitch-geometry.ts files, architecture.test.ts with its closure helper, the ORCHESTRATION list in scripts/lib/ui-engine-exceptions.ts, contracts/src/messages.ts, and the parity README and parity.json for the 40 cells, 120 labels, 57 points × 4 periods and 1,600 pairs, which share SHA-256 f4fc5181…. Source-graph guard: all four numeric leaves are checked against world.ts, season.ts, match.ts, aggregate/engine.ts, script/write.ts, staging/staging.ts, contracts messages.ts and source-messages.ts. All of those files exist, so the guard is real. The closure counts (6→4 and 7→5) match the result. Unchanged as required: the UI entry points (apps/web and tests/fixtures still import match/pitch), the staging imports, and the package root barrel, which never exported pitch. There is no speed claim, so ARCH-34 does not apply. The shared integration batch is honestly handed off to the host. I ran nothing, as instructed; the parity, unit and task-tier results come from the submission's evidence.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/staging/pitch.ts:3-4 (T1173 follow-up)",
+              "message": "staging/pitch.ts still imports PITCH and attackFrame from match/pitch, so every staging module that uses it still loads message resources. The task said not to change staging imports, so this is correctly out of scope. A later task could point it at match/pitch-geometry and add staging to the new graph guard."
+            }
+          ],
+          "commit": "43b8da1dbe11d9d5db5a3ca00c62c298b87a7c27",
+          "baseCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+          "submissionId": "bebeb84f-cd40-4c25-bf9d-a61ab8fc73e1",
+          "createdAt": "2026-12-12T10:13:49.763Z",
+          "finishedAt": "2026-12-12T10:14:36.534Z"
+        }
+      }
+    },
+    {
+      "sequence": 1823,
+      "at": "2026-12-12T10:14:36.798Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

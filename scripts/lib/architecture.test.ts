@@ -91,6 +91,21 @@ describe('runtime architecture boundaries', () => {
     for (const forbidden of ['world', 'season', 'transfers', 'managerMarket', 'match'])
       expect(files, forbidden).not.toContain(`packages/engine/src/${forbidden}.ts`);
   });
+  it.each(['match/pitch-geometry', 'match/baselines', 'match/record', 'script/cells'])(
+    '%s uses pitch geometry without message resources or match and campaign orchestration',
+    (leaf) => {
+      const files = closure(`packages/engine/src/${leaf}.ts`);
+      for (const forbidden of [
+        ...ORCHESTRATION,
+        'packages/engine/src/aggregate/engine.ts',
+        'packages/engine/src/script/write.ts',
+        'packages/engine/src/staging/staging.ts',
+        'packages/contracts/src/messages.ts',
+        'packages/contracts/src/source-messages.ts',
+      ])
+        expect(files, forbidden).not.toContain(forbidden);
+    },
+  );
   it('reads promotion wages without contract signing or match settlement', () => {
     const files = closure('packages/engine/src/market-prices.ts');
     for (const forbidden of ['contracts', 'academy', 'aggregate/engine'])
