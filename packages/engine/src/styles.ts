@@ -1,6 +1,7 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 import type { Manager, ManagerStyle, ManagerTrait, Tactic, World } from '../../contracts/src/types';
-import { integer, random } from './primitives';
+import { random } from './primitives';
+import { shuffleInPlace } from './shuffle';
 import { MANAGER_CAREER } from './coaching';
 
 /** Everything a manager's school changes, as additions or multipliers (→STAFF-14). */
@@ -232,9 +233,6 @@ export function managerTerm(m: Pick<Manager, 'style'>) {
 export function candidateStyles(seed: string, year: number): ManagerStyle[] {
   const r = random(`${seed}:manager-style:${year}`);
   const order = [...MANAGER_STYLES];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = integer(r, 0, i);
-    [order[i], order[j]] = [order[j], order[i]];
-  }
+  shuffleInPlace(order, r);
   return order;
 }

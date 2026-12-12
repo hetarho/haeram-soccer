@@ -18,6 +18,7 @@ import { addEvent } from './events';
 import { applyClubIdentity } from './identity-operations';
 import { fanMoodIdentity } from './fan-mood';
 import { random } from './primitives';
+import { shuffleInPlace } from './shuffle';
 import { debit } from './transactions';
 
 export { DESIGNERS, designFee, redrawFee };
@@ -48,12 +49,8 @@ export function designDrafts(seed: string, colours: IdentityColours, count: numb
   const r = random(seed);
   const pick = <T>(list: readonly T[]) => list[Math.floor(r() * list.length)]!;
   const [main, sub = contrast(colours[0]), accent] = colours;
-  // Fisher–Yates, so every engine shuffles alike.
   const homes: ShirtPattern[] = [...SHIRT_PATTERNS];
-  for (let i = homes.length - 1; i > 0; i--) {
-    const j = Math.floor(r() * (i + 1));
-    [homes[i], homes[j]] = [homes[j]!, homes[i]!];
-  }
+  shuffleInPlace(homes, r);
   const drafts: ClubIdentity[] = [];
   for (let i = 0; i < count; i++) {
     const trim = r() < 0.5 ? (accent ?? sub) : undefined;
