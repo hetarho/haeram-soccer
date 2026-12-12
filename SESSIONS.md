@@ -332,6 +332,7 @@
 - 261202 decided T1148: showcase clubgame 5안(구단 덱·철학 트리·부지 경영·운영 규칙서·이해관계자 정치) → 구단주 지시로 모두 폐기하고 공통 작업 T1147–T1150만 반영합니다. 원격 브랜치 ab/clubgame/a–e를 삭제했고 SHA는 STATE next의 ob02 줄에 남겼습니다.
 - 261212 decided review/engine-toolkit-261212: 261212 local self-improve delegation until 23:00 KST, acf048846201. F1–F3/F6 remove duplicated probability and grouping work and world import cycles. F4/F5 keep only measured aggregate CPU reductions under ARCH-34 with equal outputs (alt: leave unconfirmed optimizations out). Internal engine reuse only, no rule, precision, save, public API or gate changes.
 - 261212 decided review/attribution-weights-261212: tk12 direct delegation until 23:00 KST. F1 direct move indices and F2 smaller band-specific caches have repeated work at e20a8660b. Measure separately on the preceding retained tree. Require exact output and ARCH-34 CPU evidence (alt: discard an unproven variant). No persistent policy, API or rules changes.
+- 261212 decided review/reusable-simulation-261212: Bounded tk12 delegation until 23:00 KST. Adopt F1–F4 for shared circle fixtures, deterministic shuffles, ledger totals and point units at d8ae1787a, and F5 only on exact frame parity and measured ARCH-34 CPU gains (alt: keep full recomputation). No API, saved fact or rules changes.
 
 ## unlanded
 | id | tag | branch | commit | at |
