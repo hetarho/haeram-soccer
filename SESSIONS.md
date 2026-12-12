@@ -346,6 +346,7 @@
 | T1166 | work | gusta-session-self-improve-tk12-1ee4e2ba | 24aa55376fad | 2026-12-12T08:38Z |
 
 ## log
+- 261212 T1166 7e3b66f42 reviewed qr09 integrated 24aa55376. Measure memory separately based on review. T1167 Codex role_worker/td67 assigned.
 - 261212 T1166 integrated
 - 261212 T1165 259cc61b8 independently approved by Claude qr08, integrated f926216d8. T1166 Codex fit_worker/td66 to compare next single variant.
 - 261212 T1165 integrated
@@ -365,4 +366,3 @@
 - 261212 plan 5652c73f3 merged as 89ee12893, tree unchanged. T1161 independent Claude qr04 approved, integrated 828696ea1. T1162 Codex stature_worker/td62 d1574dc5.
 - 261212 T1161 integrated
 - 261212 T1160 09328a307 reviewed Claude qr03 approved. T1161 24c4abc0a Claude qr02 approved, automatic merged check timed out under load, resubmitting for fresh review. Codex grouping_worker/td63 T1163 72e0a54c.
-- 261212 tk12 T1160 Codex draw_worker/codex-td60 fa589690 and T1161 Codex discipline_worker/codex-td61 e230c6a4. Review all by Claude. gu12 gate holds planning commit 7ace2243e.
