@@ -75,6 +75,19 @@ describe('script fitted touches (T820)', () => {
     expect(touches).toHaveLength(3);
   });
 
+  it("deals each side's events and fouls in a separate seeded order", () => {
+    const sides = [0, 1, 0, 1, 0, 1, 0, 1];
+    const s = make(
+      sides.map((side, i) => [side, Math.floor(i / 2), 0, 0, 17, 22, 5, 0, 0, -1]),
+      [],
+      sides.map((side) => [side, 17, 3, 4, -1]),
+    );
+    expect(dealMinutes(s, 'script')).toEqual({
+      events: [22, 0, 67, 67, 0, 45, 45, 22],
+      fouls: [45, 22, 22, 0, 67, 45, 0, 67],
+    });
+  });
+
   it('dealFixed keeps the minutes the record states and floats every other row (T822)', () => {
     const s = smallSettled();
     const minutes = dealFixed(s);
