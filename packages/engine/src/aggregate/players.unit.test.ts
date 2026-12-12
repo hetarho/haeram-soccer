@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { PD } from '../../../contracts/src/detail';
 import { M } from '../match/record';
+import { expandGroup } from '../script/expand';
 import { countPlayerFacts } from './count';
 import { deriveTeamFacts } from './ledger';
 import { attributePlayerFacts } from './players';
@@ -93,6 +94,41 @@ describe('small, isolated player attribution', () => {
       aggregateStreams(placed.input.seed, placed.input.fixture),
     );
     expect(noTrace).toEqual(placed.players);
+  });
+
+  it('keeps offside, intercepted and recovered passes distinct within one group', () => {
+    const { input, plan, participation, facts } = attributionFixture();
+    const move = facts.ledger.sides[0].moves[0]!;
+    // The opponent recovers two passes high up the pitch after two more went out of play.
+    Object.assign(move, {
+      from: 6,
+      to: 12,
+      attempts: 13,
+      completed: 5,
+      offside: 2,
+      intercepted: 2,
+      outTouch: 1,
+      outByline: 1,
+      recovered: 2,
+    });
+    const run = (trace?: AggregateAttributionTrace) =>
+      attributePlayerFacts(
+        input,
+        { ...plan, placed: true },
+        participation,
+        deriveTeamFacts(facts.ledger),
+        aggregateStreams(input.seed, input.fixture),
+        trace,
+      );
+    const trace: AggregateAttributionTrace = { moves: [[], []], fouls: [[], []] };
+    const watched = run(trace);
+    const split = trace.moves[0][0]!;
+    expect(split.offsidePairs).toHaveLength(2);
+    expect(split.wins).toHaveLength(2);
+    expect(split.recoveries).toHaveLength(2);
+    // Expansion checks the passer of each pair against its remaining attempts in line order.
+    expect(expandGroup(move, split)).toHaveLength(move.attempts);
+    expect(run()).toEqual(watched);
   });
 
   it('counts the winning defender, using the pass destination and the take-on origin', () => {
