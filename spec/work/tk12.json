@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:25:27.083Z",
-  "sourceCommit": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
+  "snapshotAt": "2026-12-12T10:35:53.976Z",
+  "sourceCommit": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -35,12 +35,13 @@
       "T1177",
       "T1178",
       "T1179",
-      "T1180"
+      "T1180",
+      "T1181"
     ]
   },
   "summary": {
-    "total": 21,
-    "completed": 15,
+    "total": 22,
+    "completed": 16,
     "remaining": 6,
     "running": 0,
     "review": 0,
@@ -88,15 +89,15 @@
         "T1176",
         "T1177",
         "T1178",
-        "T1180"
+        "T1180",
+        "T1181"
       ],
       "status": "todo"
     },
     {
-      "id": "T1180",
-      "title": "Use geometry without labels in staging pitch and shape calculations",
+      "id": "T1181",
+      "title": "Check the documented tournament and interleaved random streams",
       "dep": [
-        "T1173",
         "T1174"
       ],
       "status": "todo"
@@ -1160,6 +1161,9 @@
       "submittedBase": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
       "submissionId": "840fedca-21d2-4b24-a1fd-93ab6988c267",
       "submittedAt": "2026-12-12T10:23:19.963Z",
+      "integratedCommit": "7a2bc3717f864274b877ad7809ec95e8b69acc7a",
+      "integratedAt": "2026-12-12T10:25:38.061Z",
+      "cleanedAt": "2026-12-12T10:25:47.818Z",
       "risk": null,
       "review": {
         "id": "b9ef00e4-fa53-4eff-8e23-4df94fdddf1e",
@@ -1204,6 +1208,80 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T10:22:44.084Z",
           "finishedAt": "2026-12-12T10:23:19.682Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T10:25:29.857Z",
+          "finishedAt": "2026-12-12T10:25:37.616Z"
+        }
+      ]
+    },
+    {
+      "id": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "group": "tk12",
+      "taskId": "T1180",
+      "tasks": [
+        "T1180"
+      ],
+      "lane": null,
+      "owner": "codex-td80",
+      "contributors": [
+        "codex-td80"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:25:48.140Z",
+      "startCommit": "7a2bc3717f864274b877ad7809ec95e8b69acc7a",
+      "verifiedCommit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+      "submittedBase": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
+      "submissionId": "fab0509b-f395-4672-86a0-07850b346823",
+      "submittedAt": "2026-12-12T10:34:58.746Z",
+      "risk": null,
+      "review": {
+        "id": "b554af31-42ac-4235-b905-0a253e458027",
+        "owner": "claude-qr23",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1180 (commit 135b90324, start 7a2bc3717) is approved with no P1 or P2 defects. I checked it read-only. staging/pitch.ts, shape.ts and frame-events.ts now import from match/pitch-geometry.ts instead of match/pitch.ts. The geometry file defines every binding these modules use: PITCH, attackFrame, cellOf, playbackUnits, BAND_EDGES, LANE_EDGES, cellBand, cellLane and toEngine. match/pitch.ts re-exports the geometry module whole (`export * from './pitch-geometry'`), so these are the same objects and behaviour cannot change. Staging PITCH re-export is preserved. frame-events.ts still imports source messages and match/commentary, so its message dependencies are unchanged. Allowlist check: leaf.test.ts:38 swaps match/pitch.ts for match/pitch-geometry.ts one for one, leaving 13 direct entries, so the allowlist was not widened. Every remaining staging reference to match/pitch.ts is in test files except staging/vec.ts:1, which is a type-only import. source-graph runtimeImports drops type-only imports, so removing the entry is safe. The indirect bans are unchanged: the transitive season/world/match.ts regex, the external-package ban, the script-leaf test, and the ORCHESTRATION, engine/write/staging and messages/source-messages bans in architecture.test.ts:94-115. That table only gains staging/pitch and staging/shape. The reported closures fit the code: pitch drops from 7 to 4 files and shape from 9 to 6, and the dropped files are pitch.ts, messages.ts and source-messages.ts. Evidence reviewed: parity.json shows 21 geometry bindings identical, 880 team and period orientations, and 7,040 formation placements, with one matching SHA-256 for start and candidate. ab.json and parity.json were run against the correct start, 7a2bc3717, with the prescribed command (seed perf-261027, 2 processes, 1 rep, no warm-up). Staging hash a2876ac32d978ff7 and first-minute staging hash 8c6bb2b3eef500d7 match exactly. This is a structural change, not a speed trial: it makes no speed claim and ARCH-34 speed was not required. The task-tier receipt reports typecheck, lint, format, i18n for 12 locales and 2,278 affected unit tests as passing. The host still owns frames.match.test.ts, integration and browser CI; these are recorded as not run, not counted as passed.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/staging/vec.ts:1 (T1180, outside touches)",
+            "message": "Optional follow-up: vec.ts still names match/pitch.ts, the module that holds the labels, in a type-only import of Point. It does not affect the runtime closure or the tests, but pointing it at match/pitch-geometry would make staging name the geometry module consistently. Leave it out of this task's scope."
+          },
+          {
+            "priority": "P3",
+            "where": "ab.json staging wall time (T1180)",
+            "message": "For information only: the parity run showed wall time 'slower' (1.0216, interval 1.001–1.043) while CPU showed no difference. The machine was busy (load average about 7.8) and there was only one rep per process. The task makes no speed claim and the output hashes match, so nothing needs to change. Do not cite this run as performance evidence either way."
+          }
+        ],
+        "commit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+        "baseCommit": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
+        "submissionId": "fab0509b-f395-4672-86a0-07850b346823",
+        "createdAt": "2026-12-12T10:35:06.694Z",
+        "finishedAt": "2026-12-12T10:35:50.129Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1180",
+          "commit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+          "at": "2026-12-12T10:34:58.712Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T10:32:23.257Z",
+              "finishedAt": "2026-12-12T10:34:58.511Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T10:32:23.257Z",
+          "finishedAt": "2026-12-12T10:34:58.511Z"
         }
       ]
     }
@@ -4842,6 +4920,265 @@
       "group": "tk12",
       "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
       "taskId": "T1174",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1836,
+      "at": "2026-12-12T10:25:37.783Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T10:25:29.857Z",
+            "finishedAt": "2026-12-12T10:25:37.616Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1837,
+      "at": "2026-12-12T10:25:38.061Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "7a2bc3717f864274b877ad7809ec95e8b69acc7a",
+        "integratedAt": "2026-12-12T10:25:38.061Z"
+      }
+    },
+    {
+      "sequence": 1838,
+      "at": "2026-12-12T10:25:43.190Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1839,
+      "at": "2026-12-12T10:25:47.818Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T10:25:47.818Z"
+      }
+    },
+    {
+      "sequence": 1840,
+      "at": "2026-12-12T10:25:48.140Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+        "group": "tk12",
+        "taskId": "T1180",
+        "tasks": [
+          "T1180"
+        ],
+        "lane": null,
+        "owner": "codex-td80",
+        "contributors": [
+          "codex-td80"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:25:48.140Z",
+        "startCommit": "7a2bc3717f864274b877ad7809ec95e8b69acc7a"
+      }
+    },
+    {
+      "sequence": 1841,
+      "at": "2026-12-12T10:25:53.019Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1842,
+      "at": "2026-12-12T10:27:11.846Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1160",
+          "T1161",
+          "T1162",
+          "T1163",
+          "T1164",
+          "T1165",
+          "T1166",
+          "T1167",
+          "T1168",
+          "T1169",
+          "T1170",
+          "T1171",
+          "T1172",
+          "T1173",
+          "T1174",
+          "T1175",
+          "T1176",
+          "T1177",
+          "T1178",
+          "T1179",
+          "T1180",
+          "T1181"
+        ]
+      }
+    },
+    {
+      "sequence": 1843,
+      "at": "2026-12-12T10:32:23.048Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1844,
+      "at": "2026-12-12T10:34:58.746Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+        "submittedBase": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
+        "submissionId": "fab0509b-f395-4672-86a0-07850b346823",
+        "submittedAt": "2026-12-12T10:34:58.746Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1180",
+            "commit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+            "at": "2026-12-12T10:34:58.712Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T10:32:23.257Z",
+                "finishedAt": "2026-12-12T10:34:58.511Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T10:32:23.257Z",
+            "finishedAt": "2026-12-12T10:34:58.511Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1845,
+      "at": "2026-12-12T10:35:06.694Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b554af31-42ac-4235-b905-0a253e458027",
+          "owner": "claude-qr23",
+          "status": "reviewing",
+          "commit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+          "baseCommit": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
+          "submissionId": "fab0509b-f395-4672-86a0-07850b346823",
+          "createdAt": "2026-12-12T10:35:06.694Z"
+        }
+      }
+    },
+    {
+      "sequence": 1846,
+      "at": "2026-12-12T10:35:50.133Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b554af31-42ac-4235-b905-0a253e458027",
+          "owner": "claude-qr23",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1180 (commit 135b90324, start 7a2bc3717) is approved with no P1 or P2 defects. I checked it read-only. staging/pitch.ts, shape.ts and frame-events.ts now import from match/pitch-geometry.ts instead of match/pitch.ts. The geometry file defines every binding these modules use: PITCH, attackFrame, cellOf, playbackUnits, BAND_EDGES, LANE_EDGES, cellBand, cellLane and toEngine. match/pitch.ts re-exports the geometry module whole (`export * from './pitch-geometry'`), so these are the same objects and behaviour cannot change. Staging PITCH re-export is preserved. frame-events.ts still imports source messages and match/commentary, so its message dependencies are unchanged. Allowlist check: leaf.test.ts:38 swaps match/pitch.ts for match/pitch-geometry.ts one for one, leaving 13 direct entries, so the allowlist was not widened. Every remaining staging reference to match/pitch.ts is in test files except staging/vec.ts:1, which is a type-only import. source-graph runtimeImports drops type-only imports, so removing the entry is safe. The indirect bans are unchanged: the transitive season/world/match.ts regex, the external-package ban, the script-leaf test, and the ORCHESTRATION, engine/write/staging and messages/source-messages bans in architecture.test.ts:94-115. That table only gains staging/pitch and staging/shape. The reported closures fit the code: pitch drops from 7 to 4 files and shape from 9 to 6, and the dropped files are pitch.ts, messages.ts and source-messages.ts. Evidence reviewed: parity.json shows 21 geometry bindings identical, 880 team and period orientations, and 7,040 formation placements, with one matching SHA-256 for start and candidate. ab.json and parity.json were run against the correct start, 7a2bc3717, with the prescribed command (seed perf-261027, 2 processes, 1 rep, no warm-up). Staging hash a2876ac32d978ff7 and first-minute staging hash 8c6bb2b3eef500d7 match exactly. This is a structural change, not a speed trial: it makes no speed claim and ARCH-34 speed was not required. The task-tier receipt reports typecheck, lint, format, i18n for 12 locales and 2,278 affected unit tests as passing. The host still owns frames.match.test.ts, integration and browser CI; these are recorded as not run, not counted as passed.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/staging/vec.ts:1 (T1180, outside touches)",
+              "message": "Optional follow-up: vec.ts still names match/pitch.ts, the module that holds the labels, in a type-only import of Point. It does not affect the runtime closure or the tests, but pointing it at match/pitch-geometry would make staging name the geometry module consistently. Leave it out of this task's scope."
+            },
+            {
+              "priority": "P3",
+              "where": "ab.json staging wall time (T1180)",
+              "message": "For information only: the parity run showed wall time 'slower' (1.0216, interval 1.001–1.043) while CPU showed no difference. The machine was busy (load average about 7.8) and there was only one rep per process. The task makes no speed claim and the output hashes match, so nothing needs to change. Do not cite this run as performance evidence either way."
+            }
+          ],
+          "commit": "135b90324f4132ed99d218abbecf6b841528d6c0",
+          "baseCommit": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
+          "submissionId": "fab0509b-f395-4672-86a0-07850b346823",
+          "createdAt": "2026-12-12T10:35:06.694Z",
+          "finishedAt": "2026-12-12T10:35:50.129Z"
+        }
+      }
+    },
+    {
+      "sequence": 1847,
+      "at": "2026-12-12T10:35:50.525Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

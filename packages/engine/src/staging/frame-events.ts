@@ -3,7 +3,7 @@ import type { ScriptBeat } from '../../../contracts/src/match-script';
 import { message as sourceMessage } from '../../../contracts/src/messages';
 import type { MatchEvent } from '../../../contracts/src/types';
 import { describe, type CommentaryEntry } from '../match/commentary';
-import { attackFrame, cellOf, playbackUnits as units } from '../match/pitch';
+import { attackFrame, cellOf, playbackUnits as units } from '../match/pitch-geometry';
 import { isPassLike, isRestartKind } from '../script/types';
 import type { StageEvent, StagingId } from './staging';
 

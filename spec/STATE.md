@@ -82,7 +82,6 @@
 | T1177 | Use the same shuffle for script minute distribution | ARCH | T1169 | todo |
 | T1178 | Distinguish set piece and offside attribution errors in tests | ARCH | T1166 T1167 | todo |
 | T1179 | Prepare the compatible engine patch for shared verification | ARCH SAVE | T1176 T1177 T1178 T1180 T1181 | todo |
-| T1180 | Use geometry without labels in staging pitch and shape calculations | ARCH | T1173 T1174 | todo |
 | T1181 | Check the documented tournament and interleaved random streams | ARCH | T1174 | todo |
 
 ## work
@@ -99,7 +98,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 21 | 15 | 6 | 0 | 0 | 0 | 2026-12-12T10:25:27.083Z | [history](work/tk12.json) |
+| tk12 | 2 | 22 | 16 | 6 | 0 | 0 | 0 | 2026-12-12T10:35:53.976Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks
