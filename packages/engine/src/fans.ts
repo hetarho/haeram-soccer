@@ -1,6 +1,6 @@
 import type { Club, World } from '../../contracts/src/types';
 import { clubOf } from './player-state';
-import { stature } from './world';
+import { stature } from './club-stature';
 import { FAN_MOOD } from './owner-config';
 import { clamp } from './primitives';
 import { pow } from './portable-math';

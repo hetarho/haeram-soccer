@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { evolveClubs, EVOLUTION, levelOf } from './dynamics';
 import { npcBooksFixture } from './npc-books.testkit';
 import { random } from './primitives';
-import { stature } from './world';
+import { stature } from './club-stature';
 
 describe('scripted representative summers', () => {
   it('leaves a playable club strength, project and debt untouched, even on event draws', () => {

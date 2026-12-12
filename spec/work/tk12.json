@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T07:43:45.842Z",
-  "sourceCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+  "snapshotAt": "2026-12-12T07:46:10.525Z",
+  "sourceCommit": "e2c075b1fc1547b4458091f5ac07d44fa0587ac8",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -26,23 +26,15 @@
     ]
   },
   "summary": {
-    "total": 8,
+    "total": 7,
     "completed": 3,
-    "remaining": 5,
+    "remaining": 4,
     "running": 0,
-    "review": 1,
+    "review": 0,
     "blocked": 0,
     "unassigned": 4
   },
   "tasks": [
-    {
-      "id": "T1162",
-      "title": "Make seeded club stature available without world generation",
-      "dep": [
-        "T1161"
-      ],
-      "status": "reviewing"
-    },
     {
       "id": "T1164",
       "title": "Reuse each side’s playing spans within one fixture period",
@@ -261,7 +253,7 @@
       "contributors": [
         "codex-td63"
       ],
-      "status": "integrated",
+      "status": "cleaning",
       "reason": null,
       "createdAt": "2026-12-12T07:14:52.453Z",
       "startCommit": "7ace2243eced9a9eab1931dfa69840683b6c67b0",
@@ -269,6 +261,8 @@
       "submittedBase": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
       "submissionId": "269af0d5-dfce-41d9-9481-0820b17d10e8",
       "submittedAt": "2026-12-12T07:35:43.521Z",
+      "integratedCommit": "e2c075b1fc1547b4458091f5ac07d44fa0587ac8",
+      "integratedAt": "2026-12-12T07:46:00.055Z",
       "risk": null,
       "review": {
         "id": "7351fc4b-8abe-4e29-abb0-0f5a62edf8fb",
@@ -309,6 +303,13 @@
           "startedAt": "2026-12-12T07:33:15.491Z",
           "finishedAt": "2026-12-12T07:35:43.292Z"
         }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T07:43:48.874Z",
+          "finishedAt": "2026-12-12T07:45:59.410Z"
+        }
       ]
     },
     {
@@ -323,7 +324,7 @@
       "contributors": [
         "codex-td62"
       ],
-      "status": "reviewing",
+      "status": "integrated",
       "reason": null,
       "createdAt": "2026-12-12T07:26:38.793Z",
       "startCommit": "828696ea1a41ca0fd113f0051ba5b4cebc47ac66",
@@ -335,11 +336,15 @@
       "review": {
         "id": "bdfea425-f125-46f0-8dd7-3e4c8df91aac",
         "owner": "claude-qr06",
-        "status": "reviewing",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1162 approved. I reviewed the diff from a6e26826 to df12f697. The stature lookup moved verbatim from world.ts into club-stature.ts, including STATURE_TOP, the single module-level cache, the `${seed}:${code}` key, the clear when the cache exceeds 64 entries, the draw names, the 0.35 tier sort key and the euro/unknown fallback. world.ts imports that binding and re-exports it, so there is still one cache. Other engine consumers that import from './world' (books, transfers, club-value, npc-market and others) work unchanged. world.ts still needs COUNTRIES for generateClubs and is the only file that imports it. dynamics.ts, fans.ts and fan-disposition.ts and their two unit tests now import from club-stature. The existing architecture leaf test now checks that club-stature, dynamics, fans and fan-disposition do not reach world, season, transfers, managerMarket or match. None of these modules is listed in UI_ORCHESTRATION_IMPORTS, so that list's \"only shrinks\" check is unaffected. The new club-stature.test.ts pins seed vectors for a giant, a split tier, euro, unknown-country and absent-domestic IDs, and checks that values are recomputed identically after the cache is cleared (19 extra seeds × about 5 keys is more than 64). The task result records before/after closure counts (239→19, 239→21, 240→13, 10 for the new module) and says no speedup is claimed. It also records matching hashes over 5,472 lookups and 4,510 generateClubs records across 12 seed passes, and a task-tier vibe check that passed typecheck, lint, format, i18n and 1,912 affected tests. It hands off the integration-stage fans/world tests honestly. This is a structural task, so no ARCH-34 performance trial applies. I found no P1 or P2 defects.",
+        "findings": [],
         "commit": "df12f6970854e252876d9c21921b81b780f643ac",
         "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
         "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
-        "createdAt": "2026-12-12T07:43:36.652Z"
+        "createdAt": "2026-12-12T07:43:36.652Z",
+        "finishedAt": "2026-12-12T07:46:05.519Z"
       },
       "steps": [
         {
@@ -1337,6 +1342,92 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1704,
+      "at": "2026-12-12T07:45:59.745Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T07:43:48.874Z",
+            "finishedAt": "2026-12-12T07:45:59.410Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1705,
+      "at": "2026-12-12T07:46:00.055Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "e2c075b1fc1547b4458091f5ac07d44fa0587ac8",
+        "integratedAt": "2026-12-12T07:46:00.055Z"
+      }
+    },
+    {
+      "sequence": 1706,
+      "at": "2026-12-12T07:46:05.519Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "bdfea425-f125-46f0-8dd7-3e4c8df91aac",
+          "owner": "claude-qr06",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1162 approved. I reviewed the diff from a6e26826 to df12f697. The stature lookup moved verbatim from world.ts into club-stature.ts, including STATURE_TOP, the single module-level cache, the `${seed}:${code}` key, the clear when the cache exceeds 64 entries, the draw names, the 0.35 tier sort key and the euro/unknown fallback. world.ts imports that binding and re-exports it, so there is still one cache. Other engine consumers that import from './world' (books, transfers, club-value, npc-market and others) work unchanged. world.ts still needs COUNTRIES for generateClubs and is the only file that imports it. dynamics.ts, fans.ts and fan-disposition.ts and their two unit tests now import from club-stature. The existing architecture leaf test now checks that club-stature, dynamics, fans and fan-disposition do not reach world, season, transfers, managerMarket or match. None of these modules is listed in UI_ORCHESTRATION_IMPORTS, so that list's \"only shrinks\" check is unaffected. The new club-stature.test.ts pins seed vectors for a giant, a split tier, euro, unknown-country and absent-domestic IDs, and checks that values are recomputed identically after the cache is cleared (19 extra seeds × about 5 keys is more than 64). The task result records before/after closure counts (239→19, 239→21, 240→13, 10 for the new module) and says no speedup is claimed. It also records matching hashes over 5,472 lookups and 4,510 generateClubs records across 12 seed passes, and a task-tier vibe check that passed typecheck, lint, format, i18n and 1,912 affected tests. It hands off the integration-stage fans/world tests honestly. This is a structural task, so no ARCH-34 performance trial applies. I found no P1 or P2 defects.",
+          "findings": [],
+          "commit": "df12f6970854e252876d9c21921b81b780f643ac",
+          "baseCommit": "a6e26826136d7ed7dbfad1f80ede91de0024ba62",
+          "submissionId": "36deea5a-4b3b-4f39-98ff-45138a3540f4",
+          "createdAt": "2026-12-12T07:43:36.652Z",
+          "finishedAt": "2026-12-12T07:46:05.519Z"
+        }
+      }
+    },
+    {
+      "sequence": 1707,
+      "at": "2026-12-12T07:46:05.791Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "d1574dc5-fe0a-4961-af74-b1fe77760e5b",
+      "taskId": "T1162",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1708,
+      "at": "2026-12-12T07:46:06.445Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "72e0a54c-489a-4577-b6e7-6f4f6dfdce65",
+      "taskId": "T1163",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
       }
     }
   ]

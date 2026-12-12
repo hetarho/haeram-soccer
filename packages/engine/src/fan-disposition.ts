@@ -3,7 +3,7 @@ import type { FanDisposition } from '../../contracts/src/owner';
 import type { Club, World } from '../../contracts/src/types';
 import { FAN_DISPOSITION } from './owner-config';
 import { clamp, integer, random } from './primitives';
-import { stature } from './world';
+import { stature } from './club-stature';
 
 /** The latest available closed seasons, including across the wartime gap. */
 export function takeoverFanDisposition(w: World, club: Club): FanDisposition {
