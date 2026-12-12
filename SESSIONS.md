@@ -359,8 +359,10 @@
 | T1174 | work | gusta-session-self-improve-tk12-1ee4e2ba | 7a2bc3717f86 | 2026-12-12T10:25Z |
 | T1180 | work | gusta-session-self-improve-tk12-1ee4e2ba | 0c70d29859fc | 2026-12-12T10:38Z |
 | T1181 | work | gusta-session-self-improve-tk12-1ee4e2ba | ba378be67c55 | 2026-12-12T10:43Z |
+| T1177 | work | gusta-session-self-improve-tk12-1ee4e2ba | 29091845b588 | 2026-12-12T10:55Z |
 
 ## log
+- 261212 T1177 integrated
 - 261212 T1181 qr24 ba378be67 reviewed and integrated. Assigned /root/script_shuffle_worker T1177 codex-td77 attempt ffe6337d-7ea9-419b-bfe0-8b598a6716d9.
 - 261212 T1181 integrated
 - 261212 T1180 qr23 0c70d2985 reviewed and integrated. Assigned /root/example_tests_worker T1181 codex-td81 attempt ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef.
@@ -380,4 +382,3 @@
 - 261212 T1172 qr15 a4d040621 reviewed and integrated. Assigned /root/geometry_worker T1173 codex-td73 attempt 0432b766-e112-49c0-a8d9-ce860d9fde81.
 - 261212 T1172 integrated
 - 261212 Combined comparison fixed now for retained tree versus acf048846 before SAVE-10 version metadata. Node 24.22.1 perf-261027, serial ARCH-34 workload/procs/reps/warm aggregate 12/10/4, own-match 8/12/4, staging 6/2/1, staging-first 8/8/3, day 4/60/0. If time, view 4/60/6, history-five 4/1/0. Require matching hashes, CPU CI below one to claim speed, report paired wall, no retries to select improvements.
-- 261212 T1171 qr14 9efcff9c9 reviewed and integrated. Assigned /root/beats_worker T1172 codex-td72 attempt 6eb9e820-b584-4353-a00f-27462b23216f.
