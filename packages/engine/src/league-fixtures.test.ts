@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { Club } from '../../contracts/src/types';
-import { buildSeasonFixtures, fixturesFor, leagueGroups } from './league-fixtures';
+import {
+  buildSeasonFixtures,
+  fixturesFor,
+  forEachRoundRobinPair,
+  leagueGroups,
+} from './league-fixtures';
 
 const club = (id: string, tier = 0, group = 0): Club => ({
   id,
@@ -52,5 +57,33 @@ describe('professional league grouping', () => {
     expect(old.get('ENG:0:0')).toEqual([top]);
     expect(old.get('ENG:1:0')).toEqual([promoted]);
     expect(buildSeasonFixtures({ clubs: [], year: 1951 })).toEqual([]);
+  });
+});
+
+describe('circle schedules', () => {
+  it('uses the supplied participants in order for a single leg', () => {
+    const ids = Object.freeze([4, 0, 7, 1]);
+    const pairs: number[][] = [];
+    forEachRoundRobinPair(ids, false, (home, away, round) => pairs.push([home, away, round]));
+    expect(pairs).toEqual([
+      [4, 1, 0],
+      [0, 7, 0],
+      [7, 4, 1],
+      [0, 1, 1],
+      [4, 0, 2],
+      [7, 1, 2],
+    ]);
+  });
+
+  it('preserves bye slots in fixture IDs and reverses venues on the return leg', () => {
+    const fixtures = fixturesFor([club('z'), club('a'), club('m')], 1950);
+    expect(fixtures.map(({ id, round, home, away }) => [id, round, home, away])).toEqual([
+      ['1950:ENG:0:0:0:1', 1, 'm', 'z'],
+      ['1950:ENG:0:0:1:0', 8, 'z', 'a'],
+      ['1950:ENG:0:0:2:0', 16, 'a', 'm'],
+      ['1950:ENG:0:0:3:1', 24, 'z', 'm'],
+      ['1950:ENG:0:0:4:0', 31, 'a', 'z'],
+      ['1950:ENG:0:0:5:0', 39, 'm', 'a'],
+    ]);
   });
 });
