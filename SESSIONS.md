@@ -353,8 +353,10 @@
 | T1170 | work | gusta-session-self-improve-tk12-1ee4e2ba | a894e42dc8c0 | 2026-12-12T09:34Z |
 | T1171 | work | gusta-session-self-improve-tk12-1ee4e2ba | 9efcff9c9208 | 2026-12-12T09:47Z |
 | T1172 | work | gusta-session-self-improve-tk12-1ee4e2ba | a4d0406219cb | 2026-12-12T10:04Z |
+| T1173 | work | gusta-session-self-improve-tk12-1ee4e2ba | 00d967ae84e3 | 2026-12-12T10:17Z |
 
 ## log
+- 261212 T1173 integrated
 - 261212 Scoped diagnostic adjunct to T1172. /root/beats_worker reads the fixed 9efcff9c9/a4d040621 objects and T1172 raw evidence, sole writable scratch .tmp/tk12/evidence/beat-memory. No worktree edits, code trial or timing.
 - 261212 T1172 qr15 a4d040621 reviewed and integrated. Assigned /root/geometry_worker T1173 codex-td73 attempt 0432b766-e112-49c0-a8d9-ce860d9fde81.
 - 261212 T1172 integrated
@@ -374,4 +376,3 @@
 - 261212 gusta-create-task review/toolkit-boundaries-261212 T1173–T1176. Explicit portable RNG reference, runnable developer example, numeric leaves and two gated market day variants.
 - 261212 scout_reuse and scout_simulation_cost completed, proposals and old data checked. gusta-create-task review/toolkit-boundaries-261212 start. Internal contracts and conditional scouting work only.
 - 261212 Read-only Codex scout_reuse (standalone engine consumption) and scout_simulation_cost (season cost) on 768b3318a, exclude T1160–T1172.
-- 261212 T1167 8c35a234b independent review qr10 integrated 768b3318a. T1168 schedule_worker/td68 6fd5d810 assigned.
