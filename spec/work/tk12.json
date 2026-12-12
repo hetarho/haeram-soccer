@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T11:40:32.869Z",
-  "sourceCommit": "1312fabdd981b213427100d998bb36e72e4194b1",
+  "snapshotAt": "2026-12-12T12:05:28.826Z",
+  "sourceCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -41,27 +41,14 @@
   },
   "summary": {
     "total": 22,
-    "completed": 21,
-    "remaining": 1,
+    "completed": 22,
+    "remaining": 0,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 1
+    "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T1179",
-      "title": "Prepare the compatible engine patch for shared verification",
-      "dep": [
-        "T1176",
-        "T1177",
-        "T1178",
-        "T1180",
-        "T1181"
-      ],
-      "status": "todo"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "fa589690-fe93-42e3-8649-95fea80c7862",
@@ -1566,6 +1553,9 @@
       "submittedBase": "1312fabdd981b213427100d998bb36e72e4194b1",
       "submissionId": "f40dd4d5-e08e-4bcd-ac6a-b0ed09bc0f76",
       "submittedAt": "2026-12-12T11:37:05.097Z",
+      "integratedCommit": "180dcb1b7bf04a5cbe4ddd2e2b5727de408ed728",
+      "integratedAt": "2026-12-12T11:42:36.541Z",
+      "cleanedAt": "2026-12-12T11:42:52.212Z",
       "risk": null,
       "review": {
         "id": "908016b4-de96-49a4-b160-04a06d32c077",
@@ -1605,6 +1595,69 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T11:34:42.790Z",
           "finishedAt": "2026-12-12T11:37:04.856Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T11:40:35.737Z",
+          "finishedAt": "2026-12-12T11:42:36.085Z"
+        }
+      ]
+    },
+    {
+      "id": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "group": "tk12",
+      "taskId": "T1179",
+      "tasks": [
+        "T1179"
+      ],
+      "lane": null,
+      "owner": "codex-td79",
+      "contributors": [
+        "codex-td79"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T11:56:28.934Z",
+      "startCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+      "verifiedCommit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+      "submittedBase": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+      "submissionId": "201ce384-5ed0-417d-b557-d61c6b8755cc",
+      "submittedAt": "2026-12-12T12:04:42.183Z",
+      "risk": null,
+      "review": {
+        "id": "299bd610-9e1b-4b09-bcab-a199d1349a61",
+        "owner": "claude-qr22",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1179 approved (reviewer claude-qr22, review 299bd610, base ec89e3c61 → submission 50f98cd58). The production diff contains exactly the six permitted files. It moves the root, apps/web, packages/catalogs, packages/contracts and packages/engine manifests from 0.8.42 to 0.8.43. In packages/contracts/src/versions.ts, CURRENT_ENGINE_VERSION becomes 0.8.43 and the only list change appends '0.8.42' to COMPATIBLE_ENGINE_VERSIONS. The 42 earlier labels 0.8.0–0.8.41 are unchanged. No lockfile, rules or version-policy source, match model or schema file changed. The edit matches what scripts/release-version.ts produces. That script uses the same RELEASE_MANIFESTS list and RULES_SOURCE, bumps only the highest patch on the same major.minor, adds the previous current label without duplicates and keeps the order. The five manifests are all the packages in pnpm-workspace.yaml (apps/web and packages/*) plus the root, so they stay aligned as SAVE-10 requires. A repository search outside spec/ finds no other 0.8.42 or 0.8.43 reference that would need updating. In upgradeWorldRules, SUPPORTED_ENGINE_VERSIONS is still CURRENT plus the compatible list. A 0.8.42 save therefore still activates, and changing only metadata and revision remains the contract. The match model stays scripted-aggregate-11 and the schema file is not in the diff. Measurement evidence in spec/reports/261212-tk12.md compares the retained changes on the same label (0.8.42, acf048846 → 180dcb1b7) with ARCH-34 ab.mjs paired intervals and matching hashes. The task claims no speed from the version change, which is correct. AGENTS.md is followed: release:prepare was used rather than a root-only bump, and the remote main e2db04358 recorded at preparation is an ancestor of the base. I did not rerun any checks, by instruction. The task-tier result (2,264 tests in 242 files, 12 locales, typecheck, lint, format), the synthetic activation over 43 labels, and the patch SHA addbef4b… are the worker's own records. The shared verify:batch, the five Chromium CI shards and re-preparation after any later main sync are still with the host and correctly listed as pending.",
+        "findings": [],
+        "commit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+        "baseCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+        "submissionId": "201ce384-5ed0-417d-b557-d61c6b8755cc",
+        "createdAt": "2026-12-12T12:04:52.176Z",
+        "finishedAt": "2026-12-12T12:05:24.962Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1179",
+          "commit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+          "at": "2026-12-12T12:04:42.145Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T12:02:09.410Z",
+              "finishedAt": "2026-12-12T12:04:41.935Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T12:02:09.410Z",
+          "finishedAt": "2026-12-12T12:04:41.935Z"
         }
       ]
     }
@@ -6606,6 +6659,220 @@
       "group": "tk12",
       "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
       "taskId": "T1176",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1903,
+      "at": "2026-12-12T11:42:36.260Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T11:40:35.737Z",
+            "finishedAt": "2026-12-12T11:42:36.085Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1904,
+      "at": "2026-12-12T11:42:36.541Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "180dcb1b7bf04a5cbe4ddd2e2b5727de408ed728",
+        "integratedAt": "2026-12-12T11:42:36.541Z"
+      }
+    },
+    {
+      "sequence": 1905,
+      "at": "2026-12-12T11:42:47.669Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1906,
+      "at": "2026-12-12T11:42:52.212Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T11:42:52.212Z"
+      }
+    },
+    {
+      "sequence": 1907,
+      "at": "2026-12-12T11:56:28.934Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+        "group": "tk12",
+        "taskId": "T1179",
+        "tasks": [
+          "T1179"
+        ],
+        "lane": null,
+        "owner": "codex-td79",
+        "contributors": [
+          "codex-td79"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T11:56:28.934Z",
+        "startCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0"
+      }
+    },
+    {
+      "sequence": 1908,
+      "at": "2026-12-12T11:56:34.934Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1909,
+      "at": "2026-12-12T12:02:09.223Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1910,
+      "at": "2026-12-12T12:04:42.184Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+        "submittedBase": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+        "submissionId": "201ce384-5ed0-417d-b557-d61c6b8755cc",
+        "submittedAt": "2026-12-12T12:04:42.183Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1179",
+            "commit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+            "at": "2026-12-12T12:04:42.145Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T12:02:09.410Z",
+                "finishedAt": "2026-12-12T12:04:41.935Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T12:02:09.410Z",
+            "finishedAt": "2026-12-12T12:04:41.935Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1911,
+      "at": "2026-12-12T12:04:52.176Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "299bd610-9e1b-4b09-bcab-a199d1349a61",
+          "owner": "claude-qr22",
+          "status": "reviewing",
+          "commit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+          "baseCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+          "submissionId": "201ce384-5ed0-417d-b557-d61c6b8755cc",
+          "createdAt": "2026-12-12T12:04:52.176Z"
+        }
+      }
+    },
+    {
+      "sequence": 1912,
+      "at": "2026-12-12T12:05:24.962Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "299bd610-9e1b-4b09-bcab-a199d1349a61",
+          "owner": "claude-qr22",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1179 approved (reviewer claude-qr22, review 299bd610, base ec89e3c61 → submission 50f98cd58). The production diff contains exactly the six permitted files. It moves the root, apps/web, packages/catalogs, packages/contracts and packages/engine manifests from 0.8.42 to 0.8.43. In packages/contracts/src/versions.ts, CURRENT_ENGINE_VERSION becomes 0.8.43 and the only list change appends '0.8.42' to COMPATIBLE_ENGINE_VERSIONS. The 42 earlier labels 0.8.0–0.8.41 are unchanged. No lockfile, rules or version-policy source, match model or schema file changed. The edit matches what scripts/release-version.ts produces. That script uses the same RELEASE_MANIFESTS list and RULES_SOURCE, bumps only the highest patch on the same major.minor, adds the previous current label without duplicates and keeps the order. The five manifests are all the packages in pnpm-workspace.yaml (apps/web and packages/*) plus the root, so they stay aligned as SAVE-10 requires. A repository search outside spec/ finds no other 0.8.42 or 0.8.43 reference that would need updating. In upgradeWorldRules, SUPPORTED_ENGINE_VERSIONS is still CURRENT plus the compatible list. A 0.8.42 save therefore still activates, and changing only metadata and revision remains the contract. The match model stays scripted-aggregate-11 and the schema file is not in the diff. Measurement evidence in spec/reports/261212-tk12.md compares the retained changes on the same label (0.8.42, acf048846 → 180dcb1b7) with ARCH-34 ab.mjs paired intervals and matching hashes. The task claims no speed from the version change, which is correct. AGENTS.md is followed: release:prepare was used rather than a root-only bump, and the remote main e2db04358 recorded at preparation is an ancestor of the base. I did not rerun any checks, by instruction. The task-tier result (2,264 tests in 242 files, 12 locales, typecheck, lint, format), the synthetic activation over 43 labels, and the patch SHA addbef4b… are the worker's own records. The shared verify:batch, the five Chromium CI shards and re-preparation after any later main sync are still with the host and correctly listed as pending.",
+          "findings": [],
+          "commit": "50f98cd5800f25c46eb530e9a489ae228a173c74",
+          "baseCommit": "ec89e3c61178a380f05f7a175472fcb87dde44f0",
+          "submissionId": "201ce384-5ed0-417d-b557-d61c6b8755cc",
+          "createdAt": "2026-12-12T12:04:52.176Z",
+          "finishedAt": "2026-12-12T12:05:24.962Z"
+        }
+      }
+    },
+    {
+      "sequence": 1913,
+      "at": "2026-12-12T12:05:25.245Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "b13b4117-e275-4e7c-8ec3-3eae0025933d",
+      "taskId": "T1179",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
