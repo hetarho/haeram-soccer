@@ -332,7 +332,13 @@
 - 261202 decided T1148: showcase clubgame 5안(구단 덱·철학 트리·부지 경영·운영 규칙서·이해관계자 정치) → 구단주 지시로 모두 폐기하고 공통 작업 T1147–T1150만 반영합니다. 원격 브랜치 ab/clubgame/a–e를 삭제했고 SHA는 STATE next의 ob02 줄에 남겼습니다.
 - 261212 decided review/engine-toolkit-261212: 261212 local self-improve delegation until 23:00 KST, acf048846201. F1–F3/F6 remove duplicated probability and grouping work and world import cycles. F4/F5 keep only measured aggregate CPU reductions under ARCH-34 with equal outputs (alt: leave unconfirmed optimizations out). Internal engine reuse only, no rule, precision, save, public API or gate changes.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1161 | work | gusta-session-self-improve-tk12-1ee4e2ba | 828696ea1a41 | 2026-12-12T07:26Z |
+
 ## log
+- 261212 T1161 integrated
 - 261212 T1160 09328a307 reviewed Claude qr03 approved. T1161 24c4abc0a Claude qr02 approved, automatic merged check timed out under load, resubmitting for fresh review. Codex grouping_worker/td63 T1163 72e0a54c.
 - 261212 tk12 T1160 Codex draw_worker/codex-td60 fa589690 and T1161 Codex discipline_worker/codex-td61 e230c6a4. Review all by Claude. gu12 gate holds planning commit 7ace2243e.
 - 261212 gusta-create-task review/engine-toolkit-261212 complete: T1160–T1165. Provider Codex, Claude independent review (usage 7% weekly). Structural work followed by serialized ARCH-34 comparisons.
@@ -352,4 +358,3 @@
 - 261202 T1147 done
 - 261202 T1149 done
 - 261201 chd01 landed with tr02 T1146 as 0.8.38 (a127038bf, verify:batch passed); CI 46690311704 failed one journey reading effects on the board, f61698b2b fixed it, CI 46694047204 green
-- 261201 gusta-update-ssot WEB r240 (WEB-11/116, flow Office) reflects design chd01 fb889f610; no tasks
