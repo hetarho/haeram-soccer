@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:14:40.535Z",
-  "sourceCommit": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
+  "snapshotAt": "2026-12-12T10:25:27.083Z",
+  "sourceCommit": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -34,12 +34,13 @@
       "T1176",
       "T1177",
       "T1178",
-      "T1179"
+      "T1179",
+      "T1180"
     ]
   },
   "summary": {
-    "total": 20,
-    "completed": 14,
+    "total": 21,
+    "completed": 15,
     "remaining": 6,
     "running": 0,
     "review": 0,
@@ -47,16 +48,6 @@
     "unassigned": 6
   },
   "tasks": [
-    {
-      "id": "T1174",
-      "title": "Pin portable random words and demonstrate independent engine operations",
-      "dep": [
-        "T1168",
-        "T1169",
-        "T1173"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1175",
       "title": "Answer a scouting membership question without rebuilding the lineup",
@@ -96,7 +87,17 @@
       "dep": [
         "T1176",
         "T1177",
-        "T1178"
+        "T1178",
+        "T1180"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "T1180",
+      "title": "Use geometry without labels in staging pitch and shape calculations",
+      "dep": [
+        "T1173",
+        "T1174"
       ],
       "status": "todo"
     }
@@ -1087,6 +1088,9 @@
       "submittedBase": "a4d0406219cb9cea7d36247fb4cd31b068ea7ad5",
       "submissionId": "bebeb84f-cd40-4c25-bf9d-a61ab8fc73e1",
       "submittedAt": "2026-12-12T10:13:41.107Z",
+      "integratedCommit": "00d967ae84e333a742af0c14380fdefb97125a50",
+      "integratedAt": "2026-12-12T10:17:10.651Z",
+      "cleanedAt": "2026-12-12T10:17:23.096Z",
       "risk": null,
       "review": {
         "id": "d2e53720-6b7b-4aa4-8e2a-18f18767ebfb",
@@ -1126,6 +1130,80 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T10:10:58.662Z",
           "finishedAt": "2026-12-12T10:13:40.859Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T10:14:43.570Z",
+          "finishedAt": "2026-12-12T10:17:09.705Z"
+        }
+      ]
+    },
+    {
+      "id": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "group": "tk12",
+      "taskId": "T1174",
+      "tasks": [
+        "T1174"
+      ],
+      "lane": null,
+      "owner": "codex-td74",
+      "contributors": [
+        "codex-td74"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:17:23.457Z",
+      "startCommit": "00d967ae84e333a742af0c14380fdefb97125a50",
+      "verifiedCommit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+      "submittedBase": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
+      "submissionId": "840fedca-21d2-4b24-a1fd-93ab6988c267",
+      "submittedAt": "2026-12-12T10:23:19.963Z",
+      "risk": null,
+      "review": {
+        "id": "b9ef00e4-fa53-4eff-8e23-4df94fdddf1e",
+        "owner": "claude-qr17",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1174 (Codex), commit 97d9f2d0b against base 2695712e3: approved. I read the full diff and checked it against primitives.ts, shuffle.ts, league-fixtures.ts, aggregate/draws.ts, portable-math.ts, source-graph.ts, the architecture test, the root tsconfig, the package and Vitest configuration, and the root README. I also reviewed the T1174 result, parity.json and the evidence README.\n\nSeed math: the guide's FNV-1a over UTF-16 code units, the zero hash replaced by 1, the three xorshift32 steps with a zero-fill shift between them, and the scaling by 2^32 all match primitives.ts. I recomputed three fixture values by hand and all three agree. The first word for the empty seed (state 0x811C9DC5) is 0x4622A677 = 1176675959. The seed `sXbssr` hashes to exactly 0, reaching 0x72 just before the final 'r' (0x72), so that byte cancels it. Starting from state 1, its first word is 0x42021 = 270369.\n\nVector portability: every value fits in an unsigned 32-bit integer, so any JSON parser reads it exactly, and `draw() * 2**32` recovers each word exactly. In `café`, the é is the single composed character U+00E9, and Ω is U+03A9 (not the Ohm sign). The trophy's two UTF-16 units are named in the guide, which also warns against normalization.\n\nStandalone use: the example imports only internal paths relative to itself. The root package pins tsx and requires Node 24.22.1 or newer, and the root tsconfig typechecks `packages/` with Node types. Its weighted allocation of 12 slots over 5 teams uses sequential binomials. Their tail chances use the portable `pow`, and the normal approximation (and its `log`/`cos`) never runs at these sizes, so the documented result should be the same on every host. The bye lookup is correct, and the guide's notes on copying before shuffling, slot gaps at a bye, and the cleared output buffer match the code. The guide correctly says that importing the package root (index.ts) loads world, season and match. The new graph test pins the exact runtime closure: the example plus five engine modules, with no external packages. Type-only contract imports are correctly left out.\n\nThe run-twice repeatability, separate-stream and alternate-seed results are host evidence I did not rerun, as instructed. No production code, exports, package manifests or save formats changed.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/primitives.test.ts:7-20 (T1174)",
+            "message": "The vectors test creates a fresh generator for each seed, so it never interleaves streams. The only committed check of stream independence is still `random('world')() !== random('match')()`. The interleaved check exists only in the scratch .tmp/t1174/verify.ts. A port that kept generator state in a shared module variable would still pass these vector tests. Optional: draw the six vector streams round-robin in the committed test and compare each against its fixture words."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/README.md:10-13 (T1174)",
+            "message": "The guide quotes exact example output for seed `cup`: E–B and A–C in round one, D's bye, and slots 7/2/1/1/1. No committed test pins those values, so a later change to shuffle, scheduling or multinomial logic could leave the README out of date without any failure. Optional: assert the documented first round and slot counts in a small unit test, or describe the result in terms of properties instead of exact values."
+          }
+        ],
+        "commit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+        "baseCommit": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
+        "submissionId": "840fedca-21d2-4b24-a1fd-93ab6988c267",
+        "createdAt": "2026-12-12T10:23:28.733Z",
+        "finishedAt": "2026-12-12T10:25:23.264Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1174",
+          "commit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+          "at": "2026-12-12T10:23:19.931Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T10:22:44.084Z",
+              "finishedAt": "2026-12-12T10:23:19.682Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T10:22:44.084Z",
+          "finishedAt": "2026-12-12T10:23:19.682Z"
         }
       ]
     }
@@ -4506,6 +4584,264 @@
       "group": "tk12",
       "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
       "taskId": "T1173",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1824,
+      "at": "2026-12-12T10:17:10.197Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T10:14:43.570Z",
+            "finishedAt": "2026-12-12T10:17:09.705Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1825,
+      "at": "2026-12-12T10:17:10.651Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "00d967ae84e333a742af0c14380fdefb97125a50",
+        "integratedAt": "2026-12-12T10:17:10.651Z"
+      }
+    },
+    {
+      "sequence": 1826,
+      "at": "2026-12-12T10:17:17.159Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1827,
+      "at": "2026-12-12T10:17:23.096Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "0432b766-e112-49c0-a8d9-ce860d9fde81",
+      "taskId": "T1173",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T10:17:23.096Z"
+      }
+    },
+    {
+      "sequence": 1828,
+      "at": "2026-12-12T10:17:23.457Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "52d45217-fabb-45b7-8d91-493ff64e672d",
+        "group": "tk12",
+        "taskId": "T1174",
+        "tasks": [
+          "T1174"
+        ],
+        "lane": null,
+        "owner": "codex-td74",
+        "contributors": [
+          "codex-td74"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:17:23.457Z",
+        "startCommit": "00d967ae84e333a742af0c14380fdefb97125a50"
+      }
+    },
+    {
+      "sequence": 1829,
+      "at": "2026-12-12T10:17:30.753Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1830,
+      "at": "2026-12-12T10:19:53.727Z",
+      "type": "group",
+      "group": "tk12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1160",
+          "T1161",
+          "T1162",
+          "T1163",
+          "T1164",
+          "T1165",
+          "T1166",
+          "T1167",
+          "T1168",
+          "T1169",
+          "T1170",
+          "T1171",
+          "T1172",
+          "T1173",
+          "T1174",
+          "T1175",
+          "T1176",
+          "T1177",
+          "T1178",
+          "T1179",
+          "T1180"
+        ]
+      }
+    },
+    {
+      "sequence": 1831,
+      "at": "2026-12-12T10:22:43.878Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1832,
+      "at": "2026-12-12T10:23:19.963Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+        "submittedBase": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
+        "submissionId": "840fedca-21d2-4b24-a1fd-93ab6988c267",
+        "submittedAt": "2026-12-12T10:23:19.963Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1174",
+            "commit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+            "at": "2026-12-12T10:23:19.931Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T10:22:44.084Z",
+                "finishedAt": "2026-12-12T10:23:19.682Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T10:22:44.084Z",
+            "finishedAt": "2026-12-12T10:23:19.682Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1833,
+      "at": "2026-12-12T10:23:28.733Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b9ef00e4-fa53-4eff-8e23-4df94fdddf1e",
+          "owner": "claude-qr17",
+          "status": "reviewing",
+          "commit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+          "baseCommit": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
+          "submissionId": "840fedca-21d2-4b24-a1fd-93ab6988c267",
+          "createdAt": "2026-12-12T10:23:28.733Z"
+        }
+      }
+    },
+    {
+      "sequence": 1834,
+      "at": "2026-12-12T10:25:23.264Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b9ef00e4-fa53-4eff-8e23-4df94fdddf1e",
+          "owner": "claude-qr17",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1174 (Codex), commit 97d9f2d0b against base 2695712e3: approved. I read the full diff and checked it against primitives.ts, shuffle.ts, league-fixtures.ts, aggregate/draws.ts, portable-math.ts, source-graph.ts, the architecture test, the root tsconfig, the package and Vitest configuration, and the root README. I also reviewed the T1174 result, parity.json and the evidence README.\n\nSeed math: the guide's FNV-1a over UTF-16 code units, the zero hash replaced by 1, the three xorshift32 steps with a zero-fill shift between them, and the scaling by 2^32 all match primitives.ts. I recomputed three fixture values by hand and all three agree. The first word for the empty seed (state 0x811C9DC5) is 0x4622A677 = 1176675959. The seed `sXbssr` hashes to exactly 0, reaching 0x72 just before the final 'r' (0x72), so that byte cancels it. Starting from state 1, its first word is 0x42021 = 270369.\n\nVector portability: every value fits in an unsigned 32-bit integer, so any JSON parser reads it exactly, and `draw() * 2**32` recovers each word exactly. In `café`, the é is the single composed character U+00E9, and Ω is U+03A9 (not the Ohm sign). The trophy's two UTF-16 units are named in the guide, which also warns against normalization.\n\nStandalone use: the example imports only internal paths relative to itself. The root package pins tsx and requires Node 24.22.1 or newer, and the root tsconfig typechecks `packages/` with Node types. Its weighted allocation of 12 slots over 5 teams uses sequential binomials. Their tail chances use the portable `pow`, and the normal approximation (and its `log`/`cos`) never runs at these sizes, so the documented result should be the same on every host. The bye lookup is correct, and the guide's notes on copying before shuffling, slot gaps at a bye, and the cleared output buffer match the code. The guide correctly says that importing the package root (index.ts) loads world, season and match. The new graph test pins the exact runtime closure: the example plus five engine modules, with no external packages. Type-only contract imports are correctly left out.\n\nThe run-twice repeatability, separate-stream and alternate-seed results are host evidence I did not rerun, as instructed. No production code, exports, package manifests or save formats changed.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/primitives.test.ts:7-20 (T1174)",
+              "message": "The vectors test creates a fresh generator for each seed, so it never interleaves streams. The only committed check of stream independence is still `random('world')() !== random('match')()`. The interleaved check exists only in the scratch .tmp/t1174/verify.ts. A port that kept generator state in a shared module variable would still pass these vector tests. Optional: draw the six vector streams round-robin in the committed test and compare each against its fixture words."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/README.md:10-13 (T1174)",
+              "message": "The guide quotes exact example output for seed `cup`: E–B and A–C in round one, D's bye, and slots 7/2/1/1/1. No committed test pins those values, so a later change to shuffle, scheduling or multinomial logic could leave the README out of date without any failure. Optional: assert the documented first round and slot counts in a small unit test, or describe the result in terms of properties instead of exact values."
+            }
+          ],
+          "commit": "97d9f2d0b2e751d544253b46ebd878a426792dbb",
+          "baseCommit": "2695712e38ddb840d2327c76ca66a9d3827f5ef1",
+          "submissionId": "840fedca-21d2-4b24-a1fd-93ab6988c267",
+          "createdAt": "2026-12-12T10:23:28.733Z",
+          "finishedAt": "2026-12-12T10:25:23.264Z"
+        }
+      }
+    },
+    {
+      "sequence": 1835,
+      "at": "2026-12-12T10:25:23.578Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "52d45217-fabb-45b7-8d91-493ff64e672d",
+      "taskId": "T1174",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
