@@ -7,7 +7,8 @@ import { SEASON_ROUNDS, nextOwnFixture } from './calendar';
 import { operatingCost } from './transactions';
 import { clubOf, fatigueLoad, formationOf, lineOfPlayer, overall, slotOvr } from './player-state';
 import { arrivalBase, startersWithArrival, startingSquad, type ArrivalBase } from './world';
-import { adaptationMultiplier, adaptationStart, ADAPTATION_NEUTRAL } from './player';
+import { adaptationMultiplier, ADAPTATION_NEUTRAL } from './player';
+import { arrivingPlayer } from './arrival-selection';
 import { lineupSummary, npcTactic, tacticalProfile } from './strategy';
 
 /** What a recruitment read needs of a candidate, a scout's find or a world-market row alike. */
@@ -62,14 +63,7 @@ export function recruitmentSelection(
   const alreadyOwned = w.players.some(
     (player) => player.id === offer.player.id && player.status === 'active',
   );
-  // He arrives at the adaptation his signing starts him at (→PLAYER-11), not settled.
-  const arriving = {
-    ...offer.player,
-    adaptation: adaptationStart(
-      offer.player.personality.adaptability,
-      offer.foreign ? 'abroad' : 'domestic',
-    ),
-  };
+  const arriving = arrivingPlayer(offer);
   // A returning player replaces his retained historical row rather than adding a second ID.
   const after = alreadyOwned ? before : startersWithArrival(w, arriving, arrivals);
   return {
