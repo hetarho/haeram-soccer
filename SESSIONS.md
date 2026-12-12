@@ -342,6 +342,7 @@
 | T1162 | work | gusta-session-self-improve-tk12-1ee4e2ba | c6c2ccfa40b7 | 2026-12-12T07:48Z |
 
 ## log
+- 261212 Codex scouts scout_toolkit and scout_presentation check disjoint reusable algorithms and motion/timeline sources at d8ae1787a. WIP CI afed4479b not triggered by branch filter.
 - 261212 T1163 e2c075b1f T1162 c6c2ccfa4 Claude qr05/06 integrated, checkpoint afed4479b. T1164 dc455b70 spans_worker/td64 measures against d8ae1787a.
 - 261212 T1162 integrated
 - 261212 T1163 integrated
@@ -361,4 +362,3 @@
 - 261202 T1158 done
 - 261202 T1157 done
 - 261202 T1156 done
-- 261202 T1155 done
