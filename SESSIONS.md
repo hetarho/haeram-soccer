@@ -342,6 +342,7 @@
 - 261212 decided review/toolkit-boundaries-261212: Final parity clarification. Source at scripts/perf/workloads.ts:176-218 hashes final world only despite ab.mjs comment. Authorize evidence-only check of every posted reply on both fixed 400-day seeds against same-label acf048846 and 180dcb1b7. No runtime or tracked edits or timing.
 
 ## log
+- 261212 Assigned /root/reply_probe bounded 400-day posted-reply validation in untracked .tmp/tk12/evidence/replies only. QA profiled via /root/profile_reader.
 - 261212 At 22:37 final diagnostics only. Supplemental 0.8.43 reference CPU profile on current shipped runtime for aggregate, own-match, staging and host view. Use existing scripts/perf/profile.mjs with fresh scratch on two predetermined seeds, no timing comparison, edits or new variant. Summarize future hypotheses only with disclosed sampling limits.
 - 261212 1930 helper cold/warm and serial control matched across 59 replies with SQLite save/reopen/export/import. Extend same-label validation to larger historic worlds, fixed 1950 with two helpers and 2000 with three, 16 steps, two serial AB/BA rounds and a no-helper control per era, perf-261027. Parity only. Separate waits.ts invocations for 15 minute command budget. No runtime edits.
 - 261212 Assigned /root/activation_probe sole scratch .tmp/tk12/evidence/activation for final compatible persistence evidence, T1179 supplemental only. No repository edits. Fixed e2db04358 acf048846 7eea1a7de.
@@ -361,4 +362,3 @@
 - 261212 T1177 integrated
 - 261212 T1181 qr24 ba378be67 reviewed and integrated. Assigned /root/script_shuffle_worker T1177 codex-td77 attempt ffe6337d-7ea9-419b-bfe0-8b598a6716d9.
 - 261212 T1181 integrated
-- 261212 T1180 qr23 0c70d2985 reviewed and integrated. Assigned /root/example_tests_worker T1181 codex-td81 attempt ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef.
