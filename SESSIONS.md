@@ -336,6 +336,7 @@
 - 261212 decided review/toolkit-boundaries-261212: Direct tk12 scope through 23:00 KST. At 768b3318a accept F1 numeric geometry without message data and F2 portable stream checks plus a runnable internal example. Limit F3 and F4 to strictly equivalent scouting reads with ARCH-34 ordinary-day gains (alt: keep current selection/search). No API or cache policy change.
 - 261212 decided review/engine-parity-261212: Approve F1–2 of scout_parity for a duplicated shuffle and two observable attribution regressions, F3 to comply with AGENTS.md and SAVE-10. Bounded by tk12 delegation, branch, linked touches and time to 23:00 KST. No behavior changes, no additional public APIs or deployment.
 - 261212 decided review/reusable-simulation-261212: F5 validation follow-up on approved qr15 and integrated T1172 only. Measure possible memory cost of retaining events as the recorded limitation, using fixed commits, unchanged output hashes, isolated fresh Node processes and temporary evidence only. No code change, timing re-trial, package, dependency or policy change.
+- 261212 decided review/staging-geometry-261212: Approve F1 of scout_staging and qr16 for three consumers, an exact allowlist swap and two new transitive restrictions. After T1174 and before release. Evidence and bounded rollback in the linked task and report. This improves toolkit reuse without relaxing staging dependencies.
 
 ## unlanded
 | id | tag | branch | commit | at |
