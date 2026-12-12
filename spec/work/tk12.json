@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T08:35:58.322Z",
-  "sourceCommit": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
+  "snapshotAt": "2026-12-12T08:50:23.611Z",
+  "sourceCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -32,22 +32,14 @@
   },
   "summary": {
     "total": 13,
-    "completed": 7,
-    "remaining": 6,
+    "completed": 8,
+    "remaining": 5,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 6
+    "unassigned": 5
   },
   "tasks": [
-    {
-      "id": "T1167",
-      "title": "Limit placement cache initialization for band-specific roles",
-      "dep": [
-        "T1166"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1168",
       "title": "Use one circle schedule for domestic and European groups",
@@ -561,6 +553,9 @@
       "submittedBase": "a75525dd0cff7dfb62f2cdf97899a76f6617cc82",
       "submissionId": "d31c2a81-f43f-4696-b721-8ada35929c76",
       "submittedAt": "2026-12-12T08:34:52.485Z",
+      "integratedCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+      "integratedAt": "2026-12-12T08:38:01.047Z",
+      "cleanedAt": "2026-12-12T08:38:14.372Z",
       "risk": null,
       "review": {
         "id": "b045c89a-d894-43bb-8a40-b12fa34010c9",
@@ -605,6 +600,80 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T08:32:04.739Z",
           "finishedAt": "2026-12-12T08:34:52.225Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T08:36:01.203Z",
+          "finishedAt": "2026-12-12T08:38:00.425Z"
+        }
+      ]
+    },
+    {
+      "id": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "group": "tk12",
+      "taskId": "T1167",
+      "tasks": [
+        "T1167"
+      ],
+      "lane": null,
+      "owner": "codex-td67",
+      "contributors": [
+        "codex-td67"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T08:38:14.674Z",
+      "startCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+      "verifiedCommit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+      "submittedBase": "24aa55376fad8891508fd432e236a02fe0caafc8",
+      "submissionId": "ce9685f0-01de-4ce4-a56a-9194407b2f2c",
+      "submittedAt": "2026-12-12T08:49:20.823Z",
+      "risk": null,
+      "review": {
+        "id": "e863c61d-4381-406f-8e66-26b90dc0afe9",
+        "owner": "claude-qr10",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1167 (claude-qr10, review e863c61d, base 24aa55376 → 8c35a234b): approved. Only packages/engine/src/aggregate/players.ts changes in production. The other file is the task record. Slot and key logic: ROWS_PER_BAND = placeKey(5,false) = 10, which comes from LANE_EDGES and the existing placeKey (cell*2+possession). Pass, cross, carry, take-on and defend roles take offset band*10 and get 10 rows. through, offside, shot, outsideShot and header have no band, so they keep offset 0 and the full PLACE_ROWS (80). The key is the absolute placeKey minus a per-role constant, so it maps one-to-one. Different keys can't share a slot, including the same lane in different bands. An out-of-band lookup gets a negative or ≥10 key, which is a distinct array property or appended index. So it stays correct, with only a possible slowdown. I checked every weightsAt and pickAt caller. moveRole uses cellBand(move.from) with cell move.from. fitMoves winners use defend(7−band) with opposingCell(39−cell), and the band of that cell is 7−band. attributeFouls uses carry(band) with f.cell and defend(7−band) with opposingCell(f.cell). So in-band callers always hit the in-band range, which matches the zero out-of-range count in the evidence. Lab refresh: buildRoles resets roleCount, rebuilds the same id order with new offsets and clears the place tables. SideLines sizes placedByRole per match, so lifetime is unchanged. Periods and possession are still separate dimensions. Evidence reviewed: baseline and candidate counts (999,120→158,980 slots at 150 fixtures; 6,480→1,020 at one fixture; identical 37,781 hits, 37,345 misses, through, offside, tackle and interception counts, and hashes). Focused 19,520-key parity has identical hashes across trees, including override, restore and refresh. parity.json is equal across 300 fixtures, 2 seeds and 3 eras, covering extra time, shootouts, dismissals, legacy traces, 610,936 draws and 1,358 streams. ARCH-34 used the prescribed ab.mjs recipe against the immediate pre-task base 24aa55376 (T1166 integrated), Node 24.22.1, 12×10, warm 4. Hash 27e39ab4b7599692 matches on both sides. CPU ratio 0.9924 [0.9880, 0.9977], upper bound below 1, so retention is justified. Wall 0.9903 is secondary. Task-tier check 9b8bdebb passed. memory.json is a separate observation and no memory improvement is claimed; that matches the stated limits. I did not recompute the measured tree hash 9b0acbf against the submission; I relied on the matching patch fingerprint and the identical diff.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/players.ts:455-457 (T1167)",
+            "message": "An out-of-band lookup is correct but slow: a negative key becomes a named property and a key ≥10 grows a holey array. If a future caller ever pairs a band role with a cell outside its band, nothing will flag the slowdown. Optional: make the comment say callers are expected to stay in-band, or add a cheap unit test that pins one out-of-band lookup as distinct and equal to the full-pitch computation."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/engine/src/aggregate/players.unit.test.ts (T1167)",
+            "message": "The 19,520-key aliasing and refresh checks live only in the worker's .tmp/t1167/focused.mjs harness, and the listed test file was left unchanged. That is acceptable under the acceptance, but a small in-repo test would protect the band-offset contract from future edits: the same lane in adjacent bands gives distinct values, and refreshAttributionRoles keeps the offsets. It should check results, not the implementation."
+          }
+        ],
+        "commit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+        "baseCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+        "submissionId": "ce9685f0-01de-4ce4-a56a-9194407b2f2c",
+        "createdAt": "2026-12-12T08:49:33.238Z",
+        "finishedAt": "2026-12-12T08:50:19.024Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1167",
+          "commit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+          "at": "2026-12-12T08:49:20.752Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T08:46:47.368Z",
+              "finishedAt": "2026-12-12T08:49:20.348Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T08:46:47.368Z",
+          "finishedAt": "2026-12-12T08:49:20.348Z"
         }
       ]
     }
@@ -2373,6 +2442,231 @@
       "group": "tk12",
       "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
       "taskId": "T1166",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1744,
+      "at": "2026-12-12T08:38:00.738Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T08:36:01.203Z",
+            "finishedAt": "2026-12-12T08:38:00.425Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1745,
+      "at": "2026-12-12T08:38:01.047Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+        "integratedAt": "2026-12-12T08:38:01.047Z"
+      }
+    },
+    {
+      "sequence": 1746,
+      "at": "2026-12-12T08:38:09.154Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1747,
+      "at": "2026-12-12T08:38:14.372Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9a9ab8e3-5fd5-4246-a634-db3e4db08e19",
+      "taskId": "T1166",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T08:38:14.372Z"
+      }
+    },
+    {
+      "sequence": 1748,
+      "at": "2026-12-12T08:38:14.674Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+        "group": "tk12",
+        "taskId": "T1167",
+        "tasks": [
+          "T1167"
+        ],
+        "lane": null,
+        "owner": "codex-td67",
+        "contributors": [
+          "codex-td67"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T08:38:14.674Z",
+        "startCommit": "24aa55376fad8891508fd432e236a02fe0caafc8"
+      }
+    },
+    {
+      "sequence": 1749,
+      "at": "2026-12-12T08:38:19.695Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1750,
+      "at": "2026-12-12T08:46:47.181Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1751,
+      "at": "2026-12-12T08:49:20.823Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+        "submittedBase": "24aa55376fad8891508fd432e236a02fe0caafc8",
+        "submissionId": "ce9685f0-01de-4ce4-a56a-9194407b2f2c",
+        "submittedAt": "2026-12-12T08:49:20.823Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1167",
+            "commit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+            "at": "2026-12-12T08:49:20.752Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T08:46:47.368Z",
+                "finishedAt": "2026-12-12T08:49:20.348Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T08:46:47.368Z",
+            "finishedAt": "2026-12-12T08:49:20.348Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1752,
+      "at": "2026-12-12T08:49:33.239Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "e863c61d-4381-406f-8e66-26b90dc0afe9",
+          "owner": "claude-qr10",
+          "status": "reviewing",
+          "commit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+          "baseCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+          "submissionId": "ce9685f0-01de-4ce4-a56a-9194407b2f2c",
+          "createdAt": "2026-12-12T08:49:33.238Z"
+        }
+      }
+    },
+    {
+      "sequence": 1753,
+      "at": "2026-12-12T08:50:19.024Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "e863c61d-4381-406f-8e66-26b90dc0afe9",
+          "owner": "claude-qr10",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1167 (claude-qr10, review e863c61d, base 24aa55376 → 8c35a234b): approved. Only packages/engine/src/aggregate/players.ts changes in production. The other file is the task record. Slot and key logic: ROWS_PER_BAND = placeKey(5,false) = 10, which comes from LANE_EDGES and the existing placeKey (cell*2+possession). Pass, cross, carry, take-on and defend roles take offset band*10 and get 10 rows. through, offside, shot, outsideShot and header have no band, so they keep offset 0 and the full PLACE_ROWS (80). The key is the absolute placeKey minus a per-role constant, so it maps one-to-one. Different keys can't share a slot, including the same lane in different bands. An out-of-band lookup gets a negative or ≥10 key, which is a distinct array property or appended index. So it stays correct, with only a possible slowdown. I checked every weightsAt and pickAt caller. moveRole uses cellBand(move.from) with cell move.from. fitMoves winners use defend(7−band) with opposingCell(39−cell), and the band of that cell is 7−band. attributeFouls uses carry(band) with f.cell and defend(7−band) with opposingCell(f.cell). So in-band callers always hit the in-band range, which matches the zero out-of-range count in the evidence. Lab refresh: buildRoles resets roleCount, rebuilds the same id order with new offsets and clears the place tables. SideLines sizes placedByRole per match, so lifetime is unchanged. Periods and possession are still separate dimensions. Evidence reviewed: baseline and candidate counts (999,120→158,980 slots at 150 fixtures; 6,480→1,020 at one fixture; identical 37,781 hits, 37,345 misses, through, offside, tackle and interception counts, and hashes). Focused 19,520-key parity has identical hashes across trees, including override, restore and refresh. parity.json is equal across 300 fixtures, 2 seeds and 3 eras, covering extra time, shootouts, dismissals, legacy traces, 610,936 draws and 1,358 streams. ARCH-34 used the prescribed ab.mjs recipe against the immediate pre-task base 24aa55376 (T1166 integrated), Node 24.22.1, 12×10, warm 4. Hash 27e39ab4b7599692 matches on both sides. CPU ratio 0.9924 [0.9880, 0.9977], upper bound below 1, so retention is justified. Wall 0.9903 is secondary. Task-tier check 9b8bdebb passed. memory.json is a separate observation and no memory improvement is claimed; that matches the stated limits. I did not recompute the measured tree hash 9b0acbf against the submission; I relied on the matching patch fingerprint and the identical diff.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/players.ts:455-457 (T1167)",
+              "message": "An out-of-band lookup is correct but slow: a negative key becomes a named property and a key ≥10 grows a holey array. If a future caller ever pairs a band role with a cell outside its band, nothing will flag the slowdown. Optional: make the comment say callers are expected to stay in-band, or add a cheap unit test that pins one out-of-band lookup as distinct and equal to the full-pitch computation."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/engine/src/aggregate/players.unit.test.ts (T1167)",
+              "message": "The 19,520-key aliasing and refresh checks live only in the worker's .tmp/t1167/focused.mjs harness, and the listed test file was left unchanged. That is acceptable under the acceptance, but a small in-repo test would protect the band-offset contract from future edits: the same lane in adjacent bands gives distinct values, and refreshAttributionRoles keeps the offsets. It should check results, not the implementation."
+            }
+          ],
+          "commit": "8c35a234b1b3ea9c798fe7d532465e0f1671eacc",
+          "baseCommit": "24aa55376fad8891508fd432e236a02fe0caafc8",
+          "submissionId": "ce9685f0-01de-4ce4-a56a-9194407b2f2c",
+          "createdAt": "2026-12-12T08:49:33.238Z",
+          "finishedAt": "2026-12-12T08:50:19.024Z"
+        }
+      }
+    },
+    {
+      "sequence": 1754,
+      "at": "2026-12-12T08:50:19.281Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "9e855353-cb0c-402f-97ba-94b22b1b15b8",
+      "taskId": "T1167",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {

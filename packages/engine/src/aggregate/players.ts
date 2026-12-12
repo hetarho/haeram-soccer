@@ -9,7 +9,7 @@
  */
 import { PD, PLAYER_DETAIL_SIZE } from '../../../contracts/src/detail';
 import type { Line } from '../../../contracts/src/player';
-import { cellBand } from '../match/pitch';
+import { LANE_EDGES, cellBand } from '../match/pitch';
 import { OFFSIDE_CONFIG } from '../match/config';
 import { COUNTER_ZONES, M, mirrorBand } from '../match/record';
 import type { MatchAction } from '../match';
@@ -79,6 +79,9 @@ const LAST_BAND = 7;
 interface Role {
   /** Its index among the roles built here: weights are cached by it (T612). */
   id: number;
+  /** The placement cache covers the role's own band or the entire pitch. */
+  placeOffset: number;
+  placeRows: number;
   table: Table;
   /** `table`'s values by `LINE_INDEX`, read by index instead of by the line's name (T612). */
   byLine: readonly number[];
@@ -90,6 +93,7 @@ interface Role {
 }
 /** A role as written below; `makeRole` gives every role the same fields in one order (T612). */
 interface RoleSpec {
+  band?: number;
   table: Table;
   attribute: AggregateAttribute;
   call?: true;
@@ -111,8 +115,11 @@ const BANDS = Array.from({ length: LAST_BAND + 1 }, (_, band) => band);
 let roleCount = 0;
 /** A line's index in a role's `byLine`. */
 const LINE_INDEX: Readonly<Record<Line, number>> = { GK: 0, DF: 1, MF: 2, FW: 3 };
+const ROWS_PER_BAND = placeKey(LANE_EDGES.length - 1, false);
 const makeRole = (r: RoleSpec): Role => ({
   id: roleCount++,
+  placeOffset: (r.band ?? 0) * ROWS_PER_BAND,
+  placeRows: r.band === undefined ? PLACE_ROWS : ROWS_PER_BAND,
   table: r.table,
   byLine: [r.table.GK, r.table.DF, r.table.MF, r.table.FW],
   attribute: r.attribute,
@@ -126,6 +133,7 @@ function buildRoles() {
   const PASS_ROLES = BANDS.map((band) =>
     [false, true].map((long) =>
       makeRole({
+        band,
         table: byBand(AC.pass, band),
         attribute: 'passing',
         ...(long
@@ -138,6 +146,7 @@ function buildRoles() {
   );
   const CROSS_ROLES = BANDS.map((band) =>
     makeRole({
+      band,
       table: byBand(AC.pass, band),
       attribute: 'crossing',
       action: 'cross',
@@ -145,10 +154,11 @@ function buildRoles() {
     }),
   );
   const CARRY_ROLES = BANDS.map((band) =>
-    makeRole({ table: byBand(AC.pass, band), attribute: 'dribbling', action: 'run' }),
+    makeRole({ band, table: byBand(AC.pass, band), attribute: 'dribbling', action: 'run' }),
   );
   const TAKE_ON_ROLES = BANDS.map((band) =>
     makeRole({
+      band,
       table: {
         GK: 0,
         DF: AC.takeOn.DF * AC.pass.DF[band]!,
@@ -161,7 +171,7 @@ function buildRoles() {
   );
   const DEFEND_ROLES = BANDS.map((band) =>
     (['tackling', 'positioning'] as const).map((attribute) =>
-      makeRole({ table: byBand(AC.defend, band), attribute, action: 'press' }),
+      makeRole({ band, table: byBand(AC.defend, band), attribute, action: 'press' }),
     ),
   );
   return {
@@ -248,7 +258,7 @@ class SideLines {
   private readonly spansByPeriod: Partial<Record<AggregatePeriod, readonly PlayingSpan[]>> = {};
   /** The process's place terms for this match's shapes and side, shared by all action roles. */
   private places: PlaceTable | undefined;
-  /** Per period, each role's placed weights by its `id`, then by `placeKey` (T941). */
+  /** Per period, each role's placed weights by its `id`, then by relative `placeKey` (T941). */
   private readonly placedByRole: ((readonly number[] | undefined)[] | undefined)[][] = [
     Array<(readonly number[] | undefined)[] | undefined>(roleCount).fill(undefined),
     Array<(readonly number[] | undefined)[] | undefined>(roleCount).fill(undefined),
@@ -439,10 +449,11 @@ class SideLines {
     const base = this.weights(period, role);
     if (!this.plan.placed) return base;
     const byRole = this.placedByRole[period === 'regulation' ? 0 : 1]!;
-    const byCell = (byRole[role.id] ??= Array<readonly number[] | undefined>(PLACE_ROWS).fill(
+    const byCell = (byRole[role.id] ??= Array<readonly number[] | undefined>(role.placeRows).fill(
       undefined,
     ));
-    const key = placeKey(cell, inPossession);
+    // Subtract a fixed offset so even a lookup outside this band has a distinct key.
+    const key = placeKey(cell, inPossession) - role.placeOffset;
     const cached = byCell[key];
     if (cached) return cached;
     const places = this.placesAt(cell, inPossession);
