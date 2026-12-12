@@ -330,6 +330,7 @@
 - 261202 decided T1147 T1148 T1149 T1150: ob02 반영 순서: showcase 5안(ab/clubgame/a–e) 선택을 기다리지 않고 T1147–T1150을 먼저 main에 0.8.40 compatible patch로 반영 (대안: 선택안을 work/ob02에 합친 뒤 반영). 시안 선택은 사용자 판단이고 네 태스크는 시안과 독립이며 시안 브랜치는 ob02 위에 있어 나중에 그대로 합칠 수 있습니다.
 - 261202 suggest WEB-120 T1148: 자동 모드 전부 위임 기본값에서 ENG seed finance 커리어가 1956년(6시즌째)에 팬 판정(ended: fans)으로 끝납니다. 같은 커리어를 WEB-45 기본(구단주 직접 보유)으로 두면 8시즌을 넘깁니다. 위임 담당자의 운영 품질이 자동 진행 플레이어를 6시즌 만에 탈락시키는지 측정하는 읽기를 제안합니다 (재현: simulatedWorld(CAREER finance, seasons 8)).
 - 261202 decided T1148: showcase clubgame 5안(구단 덱·철학 트리·부지 경영·운영 규칙서·이해관계자 정치) → 구단주 지시로 모두 폐기하고 공통 작업 T1147–T1150만 반영합니다. 원격 브랜치 ab/clubgame/a–e를 삭제했고 SHA는 STATE next의 ob02 줄에 남겼습니다.
+- 261212 decided review/engine-toolkit-261212: 261212 local self-improve delegation until 23:00 KST, acf048846201. F1–F3/F6 remove duplicated probability and grouping work and world import cycles. F4/F5 keep only measured aggregate CPU reductions under ARCH-34 with equal outputs (alt: leave unconfirmed optimizations out). Internal engine reuse only, no rule, precision, save, public API or gate changes.
 
 ## log
 - 261212 gusta-create-task review/engine-toolkit-261212 start. Two scouts finished, six proposals checked against acf048846201.
