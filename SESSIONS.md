@@ -365,6 +365,7 @@
 | T1176 | work | gusta-session-self-improve-tk12-1ee4e2ba | 180dcb1b7bf0 | 2026-12-12T11:42Z |
 
 ## log
+- 261212 Combined ARCH-34 measurements finished at 180dcb1b7. Supplementary parity-only check before version prep on fixed T1156-independent and tk12-경기⚽ seeds, view 400 days incl every published reply, staging full, two processes, no warmup. Both sides same fixed refs. No performance inference or selection.
 - 261212 T1176 by mediation_worker, claude-qr19 approval, integrated 180dcb1b7. No further optimizations. Begin combined comparison before T1179.
 - 261212 T1176 integrated
 - 261212 T1175 qr18 505938c16 reviewed and integrated. Assigned /root/mediation_worker T1176 codex-td76 attempt 61f37593-da95-46e5-89d1-aad38c5ded91.
@@ -384,4 +385,3 @@
 - 261212 T1174 integrated
 - 261212 gusta-create-task T1180 finished. Serialized after T1174. Group expanded before T1179 compatible preparation.
 - 261212 gusta-create-task review/staging-geometry-261212 start. Reserved T1180, include it before T1179.
-- 261212 Read-only scout_staging completed. Checked qr16 and cited imports and tests at 35dec9fc5, gate unchanged. Recorded as review/staging-geometry-261212.
