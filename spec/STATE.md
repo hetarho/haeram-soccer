@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| reusable-simulation-261212 | converted@261212 |
 | attribution-weights-261212 | converted@261212 |
 | engine-toolkit-261212 | converted@261212 |
 | matchday-performance-261202 | converted@261202 |
@@ -80,6 +81,11 @@
 | T1165 | Compute failed-attempt attribution only for consumed ranges | ARCH | T1164 | todo |
 | T1166 | Index fitted weights by the move position | ARCH | T1165 | todo |
 | T1167 | Limit placement cache initialization for band-specific roles | ARCH | T1166 | todo |
+| T1168 | Use one circle schedule for domestic and European groups | ARCH | T1163 | todo |
+| T1169 | Share the deterministic shuffle across four game systems | ARCH | - | todo |
+| T1170 | Classify budget entries once and share exact owner totals | ARCH | - | todo |
+| T1171 | Share the unmirrored conversion from metres to playback units | ARCH | - | todo |
+| T1172 | Reuse performed events as a watched match advances | ARCH | T1171 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
