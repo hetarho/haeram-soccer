@@ -339,6 +339,7 @@
 | T1160 | work | gusta-session-self-improve-tk12-1ee4e2ba | e20a8660b159 | 2026-12-12T07:29Z |
 
 ## log
+- 261212 gusta-create-task review/attribution-weights-261212 start. Codex scout_throughput completed and sources checked. Two bounded variants before the combined comparison.
 - 261212 T1160 integrated e20a8660b. Read-only Codex scout_throughput checks prior aggregate dominant costs and exclusions at that fixed tree.
 - 261212 T1160 integrated
 - 261212 plan 5652c73f3 merged as 89ee12893, tree unchanged. T1161 independent Claude qr04 approved, integrated 828696ea1. T1162 Codex stature_worker/td62 d1574dc5.
@@ -358,4 +359,3 @@
 - 261202 gusta-review-code matchday-performance-261202 measured and left findings open
 - 261202 gusta-review-code matchday-performance-261202 start
 - 261202 T1148 done
-- 261202 T1150 done
