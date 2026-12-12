@@ -338,6 +338,7 @@
 | T1161 | work | gusta-session-self-improve-tk12-1ee4e2ba | 828696ea1a41 | 2026-12-12T07:26Z |
 
 ## log
+- 261212 plan 5652c73f3 merged as 89ee12893, tree unchanged. T1161 independent Claude qr04 approved, integrated 828696ea1. T1162 Codex stature_worker/td62 d1574dc5.
 - 261212 T1161 integrated
 - 261212 T1160 09328a307 reviewed Claude qr03 approved. T1161 24c4abc0a Claude qr02 approved, automatic merged check timed out under load, resubmitting for fresh review. Codex grouping_worker/td63 T1163 72e0a54c.
 - 261212 tk12 T1160 Codex draw_worker/codex-td60 fa589690 and T1161 Codex discipline_worker/codex-td61 e230c6a4. Review all by Claude. gu12 gate holds planning commit 7ace2243e.
@@ -357,4 +358,3 @@
 - 261202 T1150 done
 - 261202 T1147 done
 - 261202 T1149 done
-- 261201 chd01 landed with tr02 T1146 as 0.8.38 (a127038bf, verify:batch passed); CI 46690311704 failed one journey reading effects on the board, f61698b2b fixed it, CI 46694047204 green
