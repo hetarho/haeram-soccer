@@ -77,7 +77,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1176 | Read shortlist picks only for actionable mediation requests | ARCH | T1175 | todo |
 | T1179 | Prepare the compatible engine patch for shared verification | ARCH SAVE | T1176 T1177 T1178 T1180 T1181 | todo |
 
 ## work
@@ -94,7 +93,7 @@
 | si01-improve | 2 | 12 | 12 | 0 | 0 | 0 | 0 | 2026-11-30T19:12:59.725Z | [history](work/si01-improve.json) |
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
-| tk12 | 2 | 22 | 20 | 2 | 0 | 0 | 0 | 2026-12-12T11:18:29.553Z | [history](work/tk12.json) |
+| tk12 | 2 | 22 | 21 | 1 | 0 | 0 | 0 | 2026-12-12T11:40:32.869Z | [history](work/tk12.json) |
 
 ## next
 - inspect work board for remaining tasks

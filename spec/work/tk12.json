@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T11:18:29.553Z",
-  "sourceCommit": "8fbdbcdbd8561d6d6537f38386461562333be46a",
+  "snapshotAt": "2026-12-12T11:40:32.869Z",
+  "sourceCommit": "1312fabdd981b213427100d998bb36e72e4194b1",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -41,22 +41,14 @@
   },
   "summary": {
     "total": 22,
-    "completed": 20,
-    "remaining": 2,
+    "completed": 21,
+    "remaining": 1,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 2
+    "unassigned": 1
   },
   "tasks": [
-    {
-      "id": "T1176",
-      "title": "Read shortlist picks only for actionable mediation requests",
-      "dep": [
-        "T1175"
-      ],
-      "status": "todo"
-    },
     {
       "id": "T1179",
       "title": "Prepare the compatible engine patch for shared verification",
@@ -1502,6 +1494,9 @@
       "submittedBase": "8fbdbcdbd8561d6d6537f38386461562333be46a",
       "submissionId": "560855d5-67cb-4946-a13a-6b5c313ae464",
       "submittedAt": "2026-12-12T11:16:37.468Z",
+      "integratedCommit": "505938c16357ab849086c24a202209fca6de4842",
+      "integratedAt": "2026-12-12T11:20:39.667Z",
+      "cleanedAt": "2026-12-12T11:20:49.928Z",
       "risk": null,
       "review": {
         "id": "99390374-45a7-4e46-8ba4-78fd493bb84e",
@@ -1541,6 +1536,75 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T11:14:09.162Z",
           "finishedAt": "2026-12-12T11:16:37.226Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T11:18:33.595Z",
+          "finishedAt": "2026-12-12T11:20:39.098Z"
+        }
+      ]
+    },
+    {
+      "id": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "group": "tk12",
+      "taskId": "T1176",
+      "tasks": [
+        "T1176"
+      ],
+      "lane": null,
+      "owner": "codex-td76",
+      "contributors": [
+        "codex-td76"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T11:20:50.277Z",
+      "startCommit": "505938c16357ab849086c24a202209fca6de4842",
+      "verifiedCommit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+      "submittedBase": "1312fabdd981b213427100d998bb36e72e4194b1",
+      "submissionId": "f40dd4d5-e08e-4bcd-ac6a-b0ed09bc0f76",
+      "submittedAt": "2026-12-12T11:37:05.097Z",
+      "risk": null,
+      "review": {
+        "id": "908016b4-de96-49a4-b160-04a06d32c077",
+        "owner": "claude-qr19",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1176 approved. Reviewed the exact diff 1312fabd...93865108 (mediation.ts, mediation.test.ts and the task result). Its code hunks match .tmp/t1176/candidate.patch, with the same blob IDs 20ddb0beb..b89743ced and 41eeb2f64..e4221a5fd. Correctness: signingRequests maps shortlist.requests 1:1 in order, so indexing the resolved request by `index` is safe. Nothing in the engine mutates shortlist.requests in place. The stale-year early return equals the old empty loop. requestTargetKey, requestCoverage, meetsRequest (signing-core.ts:89) and recruitmentProjection ignore pick, never read transferOffers and write nothing. Picks are therefore resolved before any write in the loop, as before, and stored requests stay unchanged. Later reads: in the no-survivor path detectMediations now writes nothing. The deferred first search stays guarded by listKey, freeAgents identity and revision, and revision only advances at end of day or after a command. The squad listing made later that day (makeRoom) changes only own transfer stance, which the search never reads. On non-look days the baseline already searched first at this later point. Parity evidence: 174 focused scenarios with 36 intervening changes and 6 reloads hashed identically (575cca3b...). The 144-day query comparison and 48 fresh copies agree, and all 60-day world hashes are b5e347e04e7c16e9. Counted work: 4 guarded checks paid misses, 3 of those were only moved later in the day and 1 search was saved on day 27. Reads fell 45→41 and misses 13→12. Timing used the proper base 505938c16 with the prescribed ab.mjs arguments on Node 24.22.1 at load 6.09–8.01. Ordinary-day CPU was 0.9808 [0.9744, 0.9861]. Own-match CPU was 1.0011 [0.9960, 1.0102], not wholly above 1. day27.json shows the causal saving in all 4 processes, about 5.5→0.3 ms. The ARCH-30 task tier passed on the measured tree. Integration, the batch and browser CI remain with the host.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "spec/tasks/T1176.mediation-search.md result (outcome)",
+            "message": "T1176: The reported ordinary-day CPU ratio of ×0.9808 is a per-process median over about 15 qualifying ordinary days. Only day 27 changed work: about 5.3 ms saved per process, a day27 ratio of about 0.04–0.06. A single day cannot shift a median by 2%, and the other days did identical work on both sides. Most of the 0.98 is therefore bundle or noise difference rather than the avoided search. The gate still passes, and the day-27 saving is real in every process. Consider stating in the result that the time actually saved is one search of about 5.3 ms CPU per 60-day career, and that the median ratio does not quantify the saving."
+          }
+        ],
+        "commit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+        "baseCommit": "1312fabdd981b213427100d998bb36e72e4194b1",
+        "submissionId": "f40dd4d5-e08e-4bcd-ac6a-b0ed09bc0f76",
+        "createdAt": "2026-12-12T11:37:13.949Z",
+        "finishedAt": "2026-12-12T11:40:28.837Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1176",
+          "commit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+          "at": "2026-12-12T11:37:05.061Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T11:34:42.790Z",
+              "finishedAt": "2026-12-12T11:37:04.856Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T11:34:42.790Z",
+          "finishedAt": "2026-12-12T11:37:04.856Z"
         }
       ]
     }
@@ -6322,6 +6386,226 @@
       "group": "tk12",
       "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
       "taskId": "T1175",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1892,
+      "at": "2026-12-12T11:20:39.351Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T11:18:33.595Z",
+            "finishedAt": "2026-12-12T11:20:39.098Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1893,
+      "at": "2026-12-12T11:20:39.667Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "505938c16357ab849086c24a202209fca6de4842",
+        "integratedAt": "2026-12-12T11:20:39.667Z"
+      }
+    },
+    {
+      "sequence": 1894,
+      "at": "2026-12-12T11:20:44.829Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1895,
+      "at": "2026-12-12T11:20:49.928Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "05d4373d-c3cd-4d26-b146-2a314b645943",
+      "taskId": "T1175",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T11:20:49.928Z"
+      }
+    },
+    {
+      "sequence": 1896,
+      "at": "2026-12-12T11:20:50.278Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "61f37593-da95-46e5-89d1-aad38c5ded91",
+        "group": "tk12",
+        "taskId": "T1176",
+        "tasks": [
+          "T1176"
+        ],
+        "lane": null,
+        "owner": "codex-td76",
+        "contributors": [
+          "codex-td76"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T11:20:50.277Z",
+        "startCommit": "505938c16357ab849086c24a202209fca6de4842"
+      }
+    },
+    {
+      "sequence": 1897,
+      "at": "2026-12-12T11:20:55.834Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1898,
+      "at": "2026-12-12T11:34:42.612Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1899,
+      "at": "2026-12-12T11:37:05.097Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+        "submittedBase": "1312fabdd981b213427100d998bb36e72e4194b1",
+        "submissionId": "f40dd4d5-e08e-4bcd-ac6a-b0ed09bc0f76",
+        "submittedAt": "2026-12-12T11:37:05.097Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1176",
+            "commit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+            "at": "2026-12-12T11:37:05.061Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T11:34:42.790Z",
+                "finishedAt": "2026-12-12T11:37:04.856Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T11:34:42.790Z",
+            "finishedAt": "2026-12-12T11:37:04.856Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1900,
+      "at": "2026-12-12T11:37:13.949Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "908016b4-de96-49a4-b160-04a06d32c077",
+          "owner": "claude-qr19",
+          "status": "reviewing",
+          "commit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+          "baseCommit": "1312fabdd981b213427100d998bb36e72e4194b1",
+          "submissionId": "f40dd4d5-e08e-4bcd-ac6a-b0ed09bc0f76",
+          "createdAt": "2026-12-12T11:37:13.949Z"
+        }
+      }
+    },
+    {
+      "sequence": 1901,
+      "at": "2026-12-12T11:40:28.837Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "908016b4-de96-49a4-b160-04a06d32c077",
+          "owner": "claude-qr19",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1176 approved. Reviewed the exact diff 1312fabd...93865108 (mediation.ts, mediation.test.ts and the task result). Its code hunks match .tmp/t1176/candidate.patch, with the same blob IDs 20ddb0beb..b89743ced and 41eeb2f64..e4221a5fd. Correctness: signingRequests maps shortlist.requests 1:1 in order, so indexing the resolved request by `index` is safe. Nothing in the engine mutates shortlist.requests in place. The stale-year early return equals the old empty loop. requestTargetKey, requestCoverage, meetsRequest (signing-core.ts:89) and recruitmentProjection ignore pick, never read transferOffers and write nothing. Picks are therefore resolved before any write in the loop, as before, and stored requests stay unchanged. Later reads: in the no-survivor path detectMediations now writes nothing. The deferred first search stays guarded by listKey, freeAgents identity and revision, and revision only advances at end of day or after a command. The squad listing made later that day (makeRoom) changes only own transfer stance, which the search never reads. On non-look days the baseline already searched first at this later point. Parity evidence: 174 focused scenarios with 36 intervening changes and 6 reloads hashed identically (575cca3b...). The 144-day query comparison and 48 fresh copies agree, and all 60-day world hashes are b5e347e04e7c16e9. Counted work: 4 guarded checks paid misses, 3 of those were only moved later in the day and 1 search was saved on day 27. Reads fell 45→41 and misses 13→12. Timing used the proper base 505938c16 with the prescribed ab.mjs arguments on Node 24.22.1 at load 6.09–8.01. Ordinary-day CPU was 0.9808 [0.9744, 0.9861]. Own-match CPU was 1.0011 [0.9960, 1.0102], not wholly above 1. day27.json shows the causal saving in all 4 processes, about 5.5→0.3 ms. The ARCH-30 task tier passed on the measured tree. Integration, the batch and browser CI remain with the host.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T1176.mediation-search.md result (outcome)",
+              "message": "T1176: The reported ordinary-day CPU ratio of ×0.9808 is a per-process median over about 15 qualifying ordinary days. Only day 27 changed work: about 5.3 ms saved per process, a day27 ratio of about 0.04–0.06. A single day cannot shift a median by 2%, and the other days did identical work on both sides. Most of the 0.98 is therefore bundle or noise difference rather than the avoided search. The gate still passes, and the day-27 saving is real in every process. Consider stating in the result that the time actually saved is one search of about 5.3 ms CPU per 60-day career, and that the median ratio does not quantify the saving."
+            }
+          ],
+          "commit": "93865108d6b1bd7af8ad02dca45848e67764dfd9",
+          "baseCommit": "1312fabdd981b213427100d998bb36e72e4194b1",
+          "submissionId": "f40dd4d5-e08e-4bcd-ac6a-b0ed09bc0f76",
+          "createdAt": "2026-12-12T11:37:13.949Z",
+          "finishedAt": "2026-12-12T11:40:28.837Z"
+        }
+      }
+    },
+    {
+      "sequence": 1902,
+      "at": "2026-12-12T11:40:29.167Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "61f37593-da95-46e5-89d1-aad38c5ded91",
+      "taskId": "T1176",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
