@@ -131,6 +131,27 @@ describe('small, isolated player attribution', () => {
     expect(run()).toEqual(watched);
   });
 
+  it('distinguishes offside receivers in different bands of the same lane', () => {
+    const { input, plan, participation, facts } = attributionFixture();
+    const moves = facts.ledger.sides[0].moves;
+    const through = moves[3]!;
+    // Same passer and draw, from cell 22 to the central lane in the box or one band short.
+    Object.assign(through, { to: 32, attempts: 1, completed: 0, lineBreaking: 0, offside: 1 });
+    const nearIndex = moves.length;
+    moves.push({ ...through, to: 27 });
+    const trace: AggregateAttributionTrace = { moves: [[], []], fouls: [[], []] };
+    attributePlayerFacts(
+      input,
+      { ...plan, placed: true },
+      participation,
+      deriveTeamFacts(facts.ledger),
+      { ...aggregateStreams(input.seed, input.fixture), draw: () => () => 0.5 },
+      trace,
+    );
+    expect(trace.moves[0][3]!.offsidePairs).toEqual([{ actor: 7, receiver: 8 }]);
+    expect(trace.moves[0][nearIndex]!.offsidePairs).toEqual([{ actor: 7, receiver: 6 }]);
+  });
+
   it('counts the winning defender, using the pass destination and the take-on origin', () => {
     const { input, plan, participation, facts } = attributionFixture();
     const { ledger } = facts;
@@ -166,15 +187,15 @@ describe('small, isolated player attribution', () => {
     }
   });
 
-  it('keeps a set-piece taker and the booked fouler while placing the other fouls', () => {
+  it.each([1, 2])('keeps the taker and booked fouler (free kicks %i)', (attempts) => {
     const m = attributionFixture(6);
     const ledger = m.facts.ledger;
     const delivery = ledger.sides[0].moves[4]!;
     Object.assign(delivery, {
       setPiece: 'freeKick',
-      attempts: 1,
-      completed: 1,
-      lineBreaking: 1,
+      attempts,
+      completed: attempts,
+      lineBreaking: attempts,
       intercepted: 0,
     });
     ledger.sides[0].shots[0]!.kind = 'freeKick';
@@ -208,6 +229,8 @@ describe('small, isolated player attribution', () => {
     const old = run(false),
       placed = run(true);
     expect(placed.players.shots).toEqual(old.players.shots);
+    // The shot pins one cross. Line 4 must also take the second free kick when present.
+    expect(old.trace.moves[0][4]!.attempts[4]).toBe(attempts);
     expect(placed.trace.moves[0][4]!.attempts).toEqual(old.trace.moves[0][4]!.attempts);
     expect(placed.trace.fouls[0][0]!.booked).toHaveLength(1);
     expect(placed.trace.fouls[0][0]!.booked[0]!.fouler).toBe(6);
