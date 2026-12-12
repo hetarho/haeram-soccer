@@ -468,9 +468,10 @@ class SideLines {
     moves: readonly AggregateMove[],
     pinned: ReadonlyMap<number, readonly number[]>,
     winning = false,
-  ): ReadonlyMap<number, readonly number[]> {
-    const fitted = new Map<number, readonly number[]>();
-    if (!this.plan.placed) return fitted;
+  ): ReadonlyArray<readonly number[] | undefined> {
+    if (!this.plan.placed) return [];
+    // Keep the ledger indices, leaving skipped moves to the existing role or taker fallback.
+    const fitted = Array<readonly number[] | undefined>(moves.length);
     const classes = new Map<string, { index: number; group: PlaceGroup }[]>();
     moves.forEach((move, index) => {
       if (move.period !== period || (!winning && move.setPiece)) return;
@@ -504,7 +505,9 @@ class SideLines {
     });
     for (const list of classes.values()) {
       const weights = fitPlaceWeights(list.map((g) => g.group));
-      list.forEach((g, i) => fitted.set(g.index, weights[i]!));
+      list.forEach((g, i) => {
+        fitted[g.index] = weights[i]!;
+      });
     }
     return fitted;
   }
@@ -869,7 +872,7 @@ function attributeSide(
     if (move.period !== period) continue;
     const pins = pinned.get(index) ?? NO_PINS;
     const weights =
-      actorWeights.get(index) ??
+      actorWeights[index] ??
       (move.setPiece
         ? own.takerWeights(period, move.setPiece === 'corner' ? 'corner' : 'freeKick')
         : own.weights(period, moveRole(move)));
@@ -942,22 +945,13 @@ function attributeSide(
       const at = pass ? traits.toBand : traits.fromBand;
       const cell = pass ? move.to : move.from;
       const role = ROLES.defend(LAST_BAND - at, pass ? 'positioning' : 'tackling');
-      const split = multinomialInto(
-        r,
-        won,
-        winnerWeights.get(index) ?? opp.weights(period, role),
-        opp.split,
-      );
+      const winWeights = winnerWeights[index] ?? opp.weights(period, role);
+      const split = multinomialInto(r, won, winWeights, opp.split);
       if (placed) {
         const actors = actorCounts(attempts, completed, afterOffsides, 0, won);
         if (recorded || !canPairInLineOrder(actors, split, ownSpans, oppSpans)) {
-          const pairs = pairParticipants(
-            actors,
-            split,
-            ownSpans,
-            oppSpans,
-            winnerWeights.get(index) ?? opp.weights(period, role),
-            (weights) => weightedIndex(r, weights),
+          const pairs = pairParticipants(actors, split, ownSpans, oppSpans, winWeights, (weights) =>
+            weightedIndex(r, weights),
           );
           split.fill(0);
           for (const pair of pairs) split[pair.other]!++;
