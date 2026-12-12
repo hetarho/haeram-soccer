@@ -341,6 +341,7 @@
 - 261212 decided review/engine-parity-261212: Supplement F3 on fixed 7eea1a7de using synthetic prior-version SQLite bytes and exports only. Verified scout_durability references T1062/capture.ts, memoryGames(), host.ts writerUpgrade and waits-pair. Check 0.8.41 and 0.8.42 first-write activation, unchanged facts, repeated open and 0.8.43 subsequent save/reopen. Scratch-only measurement, no source, settings, private saves or re-publication. Additional 0.8.42 helper-vs-serial parity is separate from CI. 15 minutes per command.
 
 ## log
+- 261212 Assigned /root/activation_probe sole scratch .tmp/tk12/evidence/activation for final compatible persistence evidence, T1179 supplemental only. No repository edits. Fixed e2db04358 acf048846 7eea1a7de.
 - 261212 Final validation. /root/scout_durability read-only on 7eea1a7de with a six minute cap to identify a missing longitudinal or cross-version check. Use only synthetic throwaway data, no edits or experiments before proposal.
 - 261212 Landed, verified and pushed 7eea1a7de. GitHub CI 48975134193 success, Chromium 5/5. Remaining validation on this fixed commit only. Extract listed runtime files of T1174 and verify example isolation from the full game and alternate Node runtimes. Local reproducibility artifacts only. No runtime changes, package, API, further code push or deployment.
 - 261212 T1179 by version_worker integrated 017c8fd9d after approval by claude-qr22. Candidate 0.8.43 includes prior 0.8.42. 22 approved units complete.
@@ -360,4 +361,3 @@
 - 261212 T1180 qr23 0c70d2985 reviewed and integrated. Assigned /root/example_tests_worker T1181 codex-td81 attempt ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef.
 - 261212 T1180 integrated
 - 261212 gusta-create-task T1181 finished for two routine toolkit checks. No further expansion planned. Group 22 total with release preparation.
-- 261212 gusta-create-task review/portable-example-261212 start. Reserved T1181 before compatible prep.
