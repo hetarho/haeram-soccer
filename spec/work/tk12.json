@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-12T10:35:53.976Z",
-  "sourceCommit": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
+  "snapshotAt": "2026-12-12T10:43:41.174Z",
+  "sourceCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
   "group": {
     "id": "tk12",
     "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
@@ -41,12 +41,12 @@
   },
   "summary": {
     "total": 22,
-    "completed": 16,
-    "remaining": 6,
+    "completed": 17,
+    "remaining": 5,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 6
+    "unassigned": 5
   },
   "tasks": [
     {
@@ -91,14 +91,6 @@
         "T1178",
         "T1180",
         "T1181"
-      ],
-      "status": "todo"
-    },
-    {
-      "id": "T1181",
-      "title": "Check the documented tournament and interleaved random streams",
-      "dep": [
-        "T1174"
       ],
       "status": "todo"
     }
@@ -1238,6 +1230,9 @@
       "submittedBase": "4f60e8677e2c0f472fc5ef1f421c6cf2298ee574",
       "submissionId": "fab0509b-f395-4672-86a0-07850b346823",
       "submittedAt": "2026-12-12T10:34:58.746Z",
+      "integratedCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+      "integratedAt": "2026-12-12T10:38:12.998Z",
+      "cleanedAt": "2026-12-12T10:38:23.074Z",
       "risk": null,
       "review": {
         "id": "b554af31-42ac-4235-b905-0a253e458027",
@@ -1282,6 +1277,85 @@
           "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
           "startedAt": "2026-12-12T10:32:23.257Z",
           "finishedAt": "2026-12-12T10:34:58.511Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+          "startedAt": "2026-12-12T10:35:57.224Z",
+          "finishedAt": "2026-12-12T10:38:12.475Z"
+        }
+      ]
+    },
+    {
+      "id": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "group": "tk12",
+      "taskId": "T1181",
+      "tasks": [
+        "T1181"
+      ],
+      "lane": null,
+      "owner": "codex-td81",
+      "contributors": [
+        "codex-td81"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-12T10:38:23.430Z",
+      "startCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+      "verifiedCommit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+      "submittedBase": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+      "submissionId": "7c55292d-2b05-45ff-b836-8cf1544642ad",
+      "submittedAt": "2026-12-12T10:42:40.848Z",
+      "risk": null,
+      "review": {
+        "id": "05ed1da2-f39f-4456-a219-cca97f5bf8d8",
+        "owner": "claude-qr24",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1181 approved. Reviewed diff 0c70d2985..94a92bbe6 (packages/engine/src/primitives.test.ts, new scripts/lib/tournament-example.test.ts, task record), packages/engine/examples/tournament.ts, packages/engine/README.md:10-13, vitest.config.ts and tests/config/test-tiers.ts (scripts/**/*.test.ts is in the unit project and the new file is not listed as integration), root package.json (tsx 4.23.15 devDependency, node >=24.22.1), plus the T1181 evidence (parity.json, negative-control counts 2 failed/14 passed then 16/16, task-tier pass on tree e0ec455d). Only test files changed, so there is no production, fixture or example edit and no performance claim; ARCH-34 does not apply. The interleaved check builds one generator per fixture vector, advances them round-robin and compares every unsigned word in order with a labeled message. It keeps the hash, per-seed and replay checks, and the recorded shared-stream control shows it catches a mixed stream. Portability and isolation: the example runs once with process.execPath and `--import tsx`. Node resolves that from the repository root cwd, where tsx is a root devDependency, so the test needs no shell, package manager, PATH lookup or global binary. It passes no argv, so the example's own `?? 'cup'` default applies whatever the user's arguments. Stdin is ignored, the output is captured and the run is locale-independent. Default-seed coverage matches the guide: home-first E–B and A–C with D's bye, exact counts 7/2/1/1/1 (summing to the 12 slots), five rounds that each partition all five teams, ten unique unordered meetings and one bye per team. The training-count swap control shows the allocation check catches a wrong result. Only minor suggestions remain.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "scripts/lib/tournament-example.test.ts:5 (T1181)",
+            "message": "The example runs in a child process, so Vitest's module graph does not link this test to packages/engine/examples/tournament.ts or the helpers it uses (primitives, shuffle, league-fixtures, aggregate/draws). The task tier's `vitest --changed` will skip this test when only those files change. It still runs in the full unit run in verify:batch, so the check is not lost. Optional fix: add a type-only or side-effect-free import of the used modules, or note the batch-only selection in the limits."
+          },
+          {
+            "priority": "P3",
+            "where": "scripts/lib/tournament-example.test.ts:5-13 (T1181)",
+            "message": "execFileSync has no `timeout`. A hung child would block the worker synchronously, and Vitest's 30 s testTimeout cannot interrupt it. Optional: pass an explicit timeout (for example 20000 ms) so a hang fails fast."
+          },
+          {
+            "priority": "P3",
+            "where": "scripts/lib/tournament-example.test.ts:5-13 (T1181)",
+            "message": "The child inherits the full process.env, including any NODE_OPTIONS such as an inspector flag, and tsx's default compile cache in os.tmpdir(). Neither can change the deterministic output, but an explicit minimal env would make the isolation claim stricter. Optional only."
+          }
+        ],
+        "commit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+        "baseCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+        "submissionId": "7c55292d-2b05-45ff-b836-8cf1544642ad",
+        "createdAt": "2026-12-12T10:42:48.976Z",
+        "finishedAt": "2026-12-12T10:43:35.529Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1181",
+          "commit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+          "at": "2026-12-12T10:42:40.812Z",
+          "verification": [
+            {
+              "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+              "startedAt": "2026-12-12T10:41:59.436Z",
+              "finishedAt": "2026-12-12T10:42:40.556Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+          "startedAt": "2026-12-12T10:41:59.436Z",
+          "finishedAt": "2026-12-12T10:42:40.556Z"
         }
       ]
     }
@@ -5179,6 +5253,236 @@
       "group": "tk12",
       "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
       "taskId": "T1180",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1848,
+      "at": "2026-12-12T10:38:12.670Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests --maxWorkers=3",
+            "startedAt": "2026-12-12T10:35:57.224Z",
+            "finishedAt": "2026-12-12T10:38:12.475Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1849,
+      "at": "2026-12-12T10:38:12.998Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+        "integratedAt": "2026-12-12T10:38:12.998Z"
+      }
+    },
+    {
+      "sequence": 1850,
+      "at": "2026-12-12T10:38:18.011Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1851,
+      "at": "2026-12-12T10:38:23.074Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "65e7e7f8-3ac8-4439-835c-a00c941d9006",
+      "taskId": "T1180",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-12T10:38:23.074Z"
+      }
+    },
+    {
+      "sequence": 1852,
+      "at": "2026-12-12T10:38:23.430Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+        "group": "tk12",
+        "taskId": "T1181",
+        "tasks": [
+          "T1181"
+        ],
+        "lane": null,
+        "owner": "codex-td81",
+        "contributors": [
+          "codex-td81"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-12T10:38:23.430Z",
+        "startCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942"
+      }
+    },
+    {
+      "sequence": 1853,
+      "at": "2026-12-12T10:38:28.993Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1854,
+      "at": "2026-12-12T10:41:59.223Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1855,
+      "at": "2026-12-12T10:42:40.848Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+        "submittedBase": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+        "submissionId": "7c55292d-2b05-45ff-b836-8cf1544642ad",
+        "submittedAt": "2026-12-12T10:42:40.848Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1181",
+            "commit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+            "at": "2026-12-12T10:42:40.812Z",
+            "verification": [
+              {
+                "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+                "startedAt": "2026-12-12T10:41:59.436Z",
+                "finishedAt": "2026-12-12T10:42:40.556Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "/Users/ihaelam/.npm/_npx/89474623f59d1e80/node_modules/.bin/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\"",
+            "startedAt": "2026-12-12T10:41:59.436Z",
+            "finishedAt": "2026-12-12T10:42:40.556Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1856,
+      "at": "2026-12-12T10:42:48.976Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "05ed1da2-f39f-4456-a219-cca97f5bf8d8",
+          "owner": "claude-qr24",
+          "status": "reviewing",
+          "commit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+          "baseCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+          "submissionId": "7c55292d-2b05-45ff-b836-8cf1544642ad",
+          "createdAt": "2026-12-12T10:42:48.976Z"
+        }
+      }
+    },
+    {
+      "sequence": 1857,
+      "at": "2026-12-12T10:43:35.530Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "05ed1da2-f39f-4456-a219-cca97f5bf8d8",
+          "owner": "claude-qr24",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1181 approved. Reviewed diff 0c70d2985..94a92bbe6 (packages/engine/src/primitives.test.ts, new scripts/lib/tournament-example.test.ts, task record), packages/engine/examples/tournament.ts, packages/engine/README.md:10-13, vitest.config.ts and tests/config/test-tiers.ts (scripts/**/*.test.ts is in the unit project and the new file is not listed as integration), root package.json (tsx 4.23.15 devDependency, node >=24.22.1), plus the T1181 evidence (parity.json, negative-control counts 2 failed/14 passed then 16/16, task-tier pass on tree e0ec455d). Only test files changed, so there is no production, fixture or example edit and no performance claim; ARCH-34 does not apply. The interleaved check builds one generator per fixture vector, advances them round-robin and compares every unsigned word in order with a labeled message. It keeps the hash, per-seed and replay checks, and the recorded shared-stream control shows it catches a mixed stream. Portability and isolation: the example runs once with process.execPath and `--import tsx`. Node resolves that from the repository root cwd, where tsx is a root devDependency, so the test needs no shell, package manager, PATH lookup or global binary. It passes no argv, so the example's own `?? 'cup'` default applies whatever the user's arguments. Stdin is ignored, the output is captured and the run is locale-independent. Default-seed coverage matches the guide: home-first E–B and A–C with D's bye, exact counts 7/2/1/1/1 (summing to the 12 slots), five rounds that each partition all five teams, ten unique unordered meetings and one bye per team. The training-count swap control shows the allocation check catches a wrong result. Only minor suggestions remain.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "scripts/lib/tournament-example.test.ts:5 (T1181)",
+              "message": "The example runs in a child process, so Vitest's module graph does not link this test to packages/engine/examples/tournament.ts or the helpers it uses (primitives, shuffle, league-fixtures, aggregate/draws). The task tier's `vitest --changed` will skip this test when only those files change. It still runs in the full unit run in verify:batch, so the check is not lost. Optional fix: add a type-only or side-effect-free import of the used modules, or note the batch-only selection in the limits."
+            },
+            {
+              "priority": "P3",
+              "where": "scripts/lib/tournament-example.test.ts:5-13 (T1181)",
+              "message": "execFileSync has no `timeout`. A hung child would block the worker synchronously, and Vitest's 30 s testTimeout cannot interrupt it. Optional: pass an explicit timeout (for example 20000 ms) so a hang fails fast."
+            },
+            {
+              "priority": "P3",
+              "where": "scripts/lib/tournament-example.test.ts:5-13 (T1181)",
+              "message": "The child inherits the full process.env, including any NODE_OPTIONS such as an inspector flag, and tsx's default compile cache in os.tmpdir(). Neither can change the deterministic output, but an explicit minimal env would make the isolation claim stricter. Optional only."
+            }
+          ],
+          "commit": "94a92bbe6bc18786747ff0f67201c22c3d0c57f0",
+          "baseCommit": "0c70d29859fc76396a459cbe3725ddcdea39f942",
+          "submissionId": "7c55292d-2b05-45ff-b836-8cf1544642ad",
+          "createdAt": "2026-12-12T10:42:48.976Z",
+          "finishedAt": "2026-12-12T10:43:35.529Z"
+        }
+      }
+    },
+    {
+      "sequence": 1858,
+      "at": "2026-12-12T10:43:35.868Z",
+      "type": "attempt",
+      "group": "tk12",
+      "attemptId": "ebf1f6e1-4ebc-49f7-9d25-bbb68abd61ef",
+      "taskId": "T1181",
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
