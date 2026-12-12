@@ -361,8 +361,10 @@
 | T1181 | work | gusta-session-self-improve-tk12-1ee4e2ba | ba378be67c55 | 2026-12-12T10:43Z |
 | T1177 | work | gusta-session-self-improve-tk12-1ee4e2ba | 29091845b588 | 2026-12-12T10:55Z |
 | T1178 | work | gusta-session-self-improve-tk12-1ee4e2ba | 8fbdbcdbd856 | 2026-12-12T11:02Z |
+| T1175 | work | gusta-session-self-improve-tk12-1ee4e2ba | 505938c16357 | 2026-12-12T11:20Z |
 
 ## log
+- 261212 T1175 integrated
 - 261212 T1178 qr21 8fbdbcdbd reviewed and integrated. Assigned /root/membership_worker T1175 codex-td75 attempt 05d4373d-c3cd-4d26-b146-2a314b645943.
 - 261212 T1178 integrated
 - 261212 T1177 qr20 29091845b reviewed and integrated. Assigned /root/attribution_test_worker T1178 codex-td78 attempt 4e5a4b00-b4d6-4eb6-a8f1-bb08cf8564d1.
@@ -382,4 +384,3 @@
 - 261212 Read-only /root/scout_staging qr16 architectural follow-up check at 35dec9fc5, no writes or profiling.
 - 261212 T1173 qr16 00d967ae8 reviewed and integrated. Assigned /root/example_worker T1174 codex-td74 attempt 52d45217-fabb-45b7-8d91-493ff64e672d.
 - 261212 T1173 integrated
-- 261212 Scoped diagnostic adjunct to T1172. /root/beats_worker reads the fixed 9efcff9c9/a4d040621 objects and T1172 raw evidence, sole writable scratch .tmp/tk12/evidence/beat-memory. No worktree edits, code trial or timing.
