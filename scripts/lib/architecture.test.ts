@@ -106,6 +106,18 @@ describe('runtime architecture boundaries', () => {
         expect(files, forbidden).not.toContain(forbidden);
     },
   );
+  it('runs the tournament example using only the portable engine helpers', () => {
+    const files = closure('packages/engine/examples/tournament.ts');
+    expect(files).toEqual([
+      'packages/engine/examples/tournament.ts',
+      'packages/engine/src/aggregate/draws.ts',
+      'packages/engine/src/league-fixtures.ts',
+      'packages/engine/src/portable-math.ts',
+      'packages/engine/src/primitives.ts',
+      'packages/engine/src/shuffle.ts',
+    ]);
+    expect(packages(files)).toEqual([]);
+  });
   it('reads promotion wages without contract signing or match settlement', () => {
     const files = closure('packages/engine/src/market-prices.ts');
     for (const forbidden of ['contracts', 'academy', 'aggregate/engine'])

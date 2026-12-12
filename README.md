@@ -29,6 +29,9 @@ pnpm run preview
 HTTPS or localhost is required for browser saving and exclusive-tab ownership. Export a
 `.haeram-save.json` file to back up a career or move it between browsers or origins.
 
+The [engine guide](packages/engine/README.md) shows how to run a seeded tournament without a
+browser, reuse the scheduling and allocation helpers, and check a port of the random generator.
+
 Current product rules and architecture are maintained in [spec/ssot/](spec/ssot/), with the
 [architecture](spec/ssot/ARCH.md) defining dependency boundaries, deployment and verification.
 [spec/STATE.md](spec/STATE.md) records current work, and completed task files retain
