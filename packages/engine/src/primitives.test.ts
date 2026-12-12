@@ -12,6 +12,15 @@ describe('portable primitives', () => {
       expect(words.map(() => draw() * 2 ** 32)).toEqual(words);
     },
   );
+  it('keeps the portable words in order when seed streams are interleaved', () => {
+    const streams = vectors.map(({ seed, words }) => ({ seed, words, draw: random(seed) }));
+    const length = Math.max(...streams.map(({ words }) => words.length));
+    for (let i = 0; i < length; i++) {
+      for (const { seed, words, draw } of streams) {
+        if (i < words.length) expect(draw() * 2 ** 32, `${seed} word ${i}`).toBe(words[i]);
+      }
+    }
+  });
   it('replays seed streams and has independent streams', () => {
     const a = random('fixture:1901'),
       b = random('fixture:1901');
