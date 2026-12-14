@@ -564,7 +564,9 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     w.approvalWaits = { a: 1, b: 5, c: 2 };
     const markup = line(w);
     expect(markup).toContain('결재 대기 3건');
-    expect(markup).toContain('가장 급한 결재의 기한: <bdi>D-2</bdi>');
+    expect(markup).toMatch(
+      /<span class="_agendaProse_[^"]*">가장 급한 결재의 기한: <\/span><bdi>D-2<\/bdi>/,
+    );
     expect(markup.match(/<button/g)).toHaveLength(1);
     expect(markup).toMatch(/<button[^>]*>결재함<\/button>/);
   });
@@ -576,7 +578,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).toContain('data-agenda="match-eve"');
     expect(markup).toContain('경기 전날 보고');
     expect(markup).toMatch(
-      /내일 <button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button>전 보고가 올라왔어요\./,
+      /<span class="_agendaProse_[^"]*">내일 <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전 보고가 올라왔어요\.<\/span>/,
     );
     const [report, ...more] = actions(w, automatic).filter(isAction);
     expect(more).toHaveLength(0);
@@ -635,7 +637,8 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
 
   it('keeps one structure and set of classes whatever the line states or offers', () => {
     const shape = (markup: string) =>
-      [...markup.matchAll(/class="([^"]*_agenda[A-Za-z]*_[^"]*)"/g)].map((m) => m[1]);
+      // Its parts in order of first appearance; a sentence may hold more than one prose run.
+      [...new Set([...markup.matchAll(/class="([^"]*_agenda[A-Za-z]*_[^"]*)"/g)].map((m) => m[1]))];
     vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
     vi.mocked(overdueSummary).mockReturnValue({ overdue: 1, morale: 2 });
     const overdue = shape(line(at('manual', 6)));
@@ -652,7 +655,15 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
       shape(line(at('manual'))),
     ];
     const parts = cases[0].filter((name) => !/ClubLink|link/i.test(name));
-    for (const part of ['agenda', 'agendaLead', 'agendaText', 'agendaNote', 'agendaActions'])
+    for (const part of [
+      'agenda',
+      'agendaLead',
+      'agendaText',
+      'agendaStatement',
+      'agendaProse',
+      'agendaNote',
+      'agendaActions',
+    ])
       expect(
         parts.some((name) => name.includes(`_${part}_`)),
         part,
@@ -665,7 +676,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     const automatic = line(at('automatic'));
     expect(automatic).toContain('결재·보고 없음');
     expect(automatic).toMatch(
-      /다음 경기는 1950년 8월 8일 <button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button>전이에요\./,
+      /<span class="_agendaProse_[^"]*">다음 경기는 1950년 8월 8일 <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전이에요\.<\/span>/,
     );
     expect(automatic).toContain('자동 모드에서는 모든 업무를 위임해요.');
     expect(automatic).not.toContain('data-agenda-action');

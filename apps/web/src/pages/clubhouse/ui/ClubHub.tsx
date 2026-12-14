@@ -1,6 +1,6 @@
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
-import { useEffect, useId, useState } from 'react';
+import { isValidElement, useEffect, useId, useState, type ReactNode } from 'react';
 import type { Fixture, World } from '../../../../../../packages/contracts/src/types';
 import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 import {
@@ -373,6 +373,30 @@ export function OfficeTeam({ w }: { w: World }) {
  * shown day's facts, with at most one action. It reads while the clock runs, as the controls'
  * 결재함 does, and states a report only once the clock has stopped on its day (→WEB-97).
  */
+/**
+ * The line's sentence as laid out on its one row: each run of prose is its own clipped span, so a
+ * long sentence gives up its prose and never the club link inside it (→WEB-11/58).
+ */
+function lineSentence(sentence: ReactNode) {
+  const parts = Array.isArray(sentence) ? sentence : [sentence];
+  const runs: ReactNode[][] = [];
+  for (const part of parts) {
+    const prose = !isValidElement(part);
+    const last = runs.at(-1);
+    if (prose && last && !isValidElement(last[0])) last.push(part);
+    else runs.push([part]);
+  }
+  return runs.map((run, index) =>
+    isValidElement(run[0]) ? (
+      run[0]
+    ) : (
+      <span key={`prose-${index}`} className={s.agendaProse}>
+        {run}
+      </span>
+    ),
+  );
+}
+
 export function OwnerLine({
   w,
   controller,
@@ -477,7 +501,7 @@ export function OwnerLine({
     >
       <b className={s.agendaLead}>{view.lead}</b>
       <p className={s.agendaText}>
-        <span>{view.statement}</span>{' '}
+        <span className={s.agendaStatement}>{lineSentence(view.statement)}</span>
         <span className={s.agendaNote}>{'note' in view && view.note}</span>
       </p>
       <div className={s.agendaActions}>

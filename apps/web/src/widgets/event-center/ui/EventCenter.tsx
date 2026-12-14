@@ -9,7 +9,7 @@ import { richMessage } from '../../../presentation/LocalizedMessage';
 import { eventDesk } from '../../../shared/routing/eventRouting';
 import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
-import { memo, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { memo, useEffect, useId, useRef, type ReactNode } from 'react';
 import type {
   InboxItem,
   Player,
@@ -55,6 +55,7 @@ import { fadeOutOnRemove } from '../../../shared/ui/motion';
 import { watchNextMatch } from '../lib/watch';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { MatchReportCard } from './MatchReportCard';
+import { useEventDialog } from '../model/dialog';
 import {
   NewsQuietToggle,
   NewsList,
@@ -223,7 +224,8 @@ export const EventCenter = memo(function EventCenter({
   compact?: boolean;
   /**
    * Home splits the center (→WEB-11): the shell keeps its dialogs and pill (`dialogs`) and the
-   * hub places the inline card under its first line (`card`). Each part keeps its own state.
+   * hub places the inline card under its first line (`card`). The open dialog is one shared
+   * state: only the shell's part opens or closes it, and the card reads it.
    */
   part?: 'dialogs' | 'card';
 }) {
@@ -235,7 +237,10 @@ export const EventCenter = memo(function EventCenter({
   // still to be shown.
   const stopping = useGameState((state) => !!state.clockRunning);
   const running = useProgression(controller, (state) => state.running) || stopping;
-  const [opened, setOpened] = useState<string>();
+  const opened = useEventDialog((state) => state.opened);
+  const setOpened = useEventDialog((state) => state.setOpened);
+  // The hub's card only reads: requests, page changes and the eve's own opening are the shell's.
+  const owner = part !== 'card';
   const eventRequest = useProgression(controller, (state) => state.eventRequest);
   const previousRequest = useRef(eventRequest);
   const page = useNavigation((state) => state.page);
@@ -256,16 +261,19 @@ export const EventCenter = memo(function EventCenter({
   // report behind its pill instead of opening it over the office.
   const reportOn = !!w && settingsOf(w).observations.matchEve;
   const quietDay = useRef<string>(undefined);
-  useEffect(() => setOpened(undefined), [page]);
+  useEffect(() => {
+    if (owner) setOpened(undefined);
+  }, [owner, page, setOpened]);
   useEffect(() => {
     const requested = eventRequest !== previousRequest.current;
     previousRequest.current = eventRequest;
+    if (!owner) return;
     if (eveKey && (requested || eveKey !== quietDay.current)) setOpened(eveKey);
     else if (resumeKey && requested) setOpened(resumeKey);
-  }, [eveKey, resumeKey, eventRequest]);
+  }, [owner, eveKey, resumeKey, eventRequest, setOpened]);
   useEffect(() => {
-    if (!reportOn) quietDay.current = key;
-  }, [reportOn, key]);
+    if (owner && !reportOn) quietDay.current = key;
+  }, [owner, reportOn, key]);
   if (!w || page === 'business' || running || (!events.length && !resumeOpen)) return null;
   const inDialog = compact || eve || resumeOpen;
   if ((part === 'card' && inDialog) || (part === 'dialogs' && !inDialog)) return null;

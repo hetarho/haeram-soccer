@@ -93,24 +93,50 @@
 }
 .agendaText {
   grid-area: text;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   min-width: 0;
-  block-size: 32px;
+  block-size: 44px;
   margin: 0;
-  overflow: hidden;
-  padding-block: 6px;
+  /* Clipped sideways only, so the club link's full 44 px row is never cut. */
+  overflow-x: clip;
   font-size: 13px;
   line-height: 20px;
   color: var(--text);
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.agendaNote {
-  color: var(--text-muted);
+.agendaStatement {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
 }
-/* The opponent's name is its club link (→WEB-58), sized as NEXT MATCH's. */
-.agendaText .agendaClub {
-  max-width: none;
-  vertical-align: middle;
+/* Prose gives way first; the club link inside the sentence never does (→WEB-58). */
+.agendaProse {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+.agendaNote {
+  flex: 0 1000 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+}
+/* The opponent's name is its club link, a 44 px box like NEXT MATCH's; a long name ellipsizes
+   inside it. */
+.agendaStatement > .agendaClub {
+  flex: none;
+  max-width: 100%;
+}
+.agendaClub > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .agendaActions {
   grid-area: actions;
@@ -138,10 +164,10 @@
 @media (max-width: 760px) {
   .agenda {
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 44px 32px;
+    grid-template-rows: 44px 44px;
     grid-template-areas: 'lead actions' 'text text';
     row-gap: 4px;
-    block-size: 80px;
+    block-size: 92px;
   }
 }
 
