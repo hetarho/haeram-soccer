@@ -8,7 +8,7 @@ import {
   openApprovalInbox,
 } from '../../../shared/routing/state';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
-import { useEventDialog } from '../../../widgets/event-center';
+import { useEventDialog } from '../../../widgets/event-center/logic';
 import { useLineLaunchers, type LineDialog } from './lineLaunchers';
 
 let root: Root, container: HTMLDivElement, chrome: HTMLDivElement;
@@ -131,4 +131,29 @@ it('takes no closing for a request that opened nothing', async () => {
   await render({});
   await dropFocus();
   expect(document.activeElement).toBe(document.body);
+});
+
+it('returns the menu’s guide to the HUD menu: the menu row left with the menu (→WEB-16)', async () => {
+  /** The shell's menu: its 가이드 row closes the menu and opens the guide through the registry. */
+  function Shell({ menu, guideOpen }: { menu: boolean; guideOpen: boolean }) {
+    const launch = useLineLaunchers(guideOpen);
+    return menu
+      ? createElement('button', {
+          'data-menu-row': '',
+          onClick: () => {
+            const row = document.activeElement;
+            launch('guide', row instanceof HTMLElement ? row : document.body, onGuide);
+          },
+        })
+      : null;
+  }
+  await act(async () => root.render(createElement(Shell, { menu: true, guideOpen: false })));
+  const row = container.querySelector<HTMLButtonElement>('[data-menu-row]')!;
+  row.focus();
+  await act(async () => row.click());
+  expect(onGuide).toHaveBeenCalledOnce();
+  await act(async () => root.render(createElement(Shell, { menu: false, guideOpen: true })));
+  await act(async () => root.render(createElement(Shell, { menu: false, guideOpen: false })));
+  await dropFocus();
+  expect(document.activeElement).toBe(control('[data-hud-menu]'));
 });

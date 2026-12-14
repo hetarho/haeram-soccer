@@ -10,7 +10,7 @@ import type { ProgressionController, ProgressionState } from '../../../runtime/p
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
 import { useNavigation } from '../../../shared/routing/state';
-import { useEventDialog } from '../model/dialog';
+import { useEventDialog } from '../lib/dialog';
 import { EventCenter } from './EventCenter';
 
 const watch = vi.hoisted(() => ({ resume: undefined as MatchPlayback | undefined }));

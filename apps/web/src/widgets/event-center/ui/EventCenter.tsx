@@ -55,7 +55,7 @@ import { fadeOutOnRemove } from '../../../shared/ui/motion';
 import { watchNextMatch } from '../lib/watch';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { MatchReportCard } from './MatchReportCard';
-import { revealOnce, useEventDialog } from '../model/dialog';
+import { revealOnce, useEventDialog } from '../lib/dialog';
 import {
   NewsQuietToggle,
   NewsList,

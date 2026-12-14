@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { APPROVAL_INBOX_OPENER } from '../../../shared/routing/state';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
-import { useEventDialog } from '../../../widgets/event-center';
+import { useEventDialog } from '../../../widgets/event-center/logic';
 
 /** The dialogs home's line opens: 결재함, the match-eve report and the guide. */
 export type LineDialog = 'inbox' | 'report' | 'guide';
@@ -23,8 +23,9 @@ const FALLBACK: Record<LineDialog, () => HTMLElement | null | undefined> = {
 };
 
 /**
- * The line's one launcher registry. Each of its buttons opens its dialog through `launch`, which
- * remembers that button; the dialog itself returns focus to it as for any launcher. The button can
+ * The launcher registry of home's line, which the shell's menu shares for the guide. Each button
+ * opens its dialog through `launch`, which remembers that button (the document when focus was on
+ * no control, so none takes it back); the dialog itself returns focus to it as for any launcher. The button can
  * go while its dialog is open — resolving the last request, starting the clock from the report or
  * the first match played behind the guide turns the line to another matter — and a disconnected
  * launcher takes no focus back. So once that dialog has actually opened and then closed, and focus
@@ -46,7 +47,7 @@ export function useLineLaunchers(guideOpen: boolean) {
     }
     if (!entry.opened) return;
     launched.current = undefined;
-    if (entry.button.isConnected) return;
+    if (entry.button.isConnected && entry.button !== document.body) return;
     // After the dialog's own return (one frame), only a focus left on the document moves.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
