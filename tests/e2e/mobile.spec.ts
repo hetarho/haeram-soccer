@@ -133,7 +133,7 @@ test('floating warnings leave the HUD and content fixed on low and phone screens
 }) => {
   await page.setViewportSize({ width: 844, height: 390 });
   const fixture = careerWorld({ country: 'ENG', seed: 'low-screen-hud' });
-  // Debt retains its status band; the manager choice floats above the current page.
+  // The debt band opens the budget and the manager choice floats above the current page.
   fixture.cash = '-1';
   fixture.critical = MANAGER_GONE;
   await page.goto('/');
@@ -147,7 +147,10 @@ test('floating warnings leave the HUD and content fixed on low and phone screens
       mimeType: 'application/octet-stream',
       buffer: Buffer.from(await saveFileOf(fixture)),
     });
-  await expect(page.getByTestId('cash-alarm')).toBeVisible();
+  const cashAlarm = page.getByRole('button', { name: /^자금 위기/ });
+  await expect(cashAlarm).toBeVisible();
+  await expect(cashAlarm).toHaveAttribute('aria-haspopup', 'dialog');
+  expect((await cashAlarm.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   const alerts = page.getByTestId('runtime-alerts');
   await expect(alerts).toContainText('감독이 떠났어요');
   expect(

@@ -1,10 +1,17 @@
-import { createElement, type ReactNode } from 'react';
+// @vitest-environment happy-dom
+import { act, createElement, Fragment, type ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Event, SeasonArchive, World } from '../../../../../packages/contracts/src/types';
-import { financialBreakdown } from '../../../../../packages/engine/src/finance';
+import { financialBreakdown, operatingCosts } from '../../../../../packages/engine/src/finance';
 import { careerWorld } from '../../../../../packages/engine/src/career.testkit';
-import { SEASON_END_DAY, seasonDayOf } from '../../../../../packages/engine/src/calendar';
+import {
+  SEASON_END_DAY,
+  SEASON_ROUNDS,
+  seasonDayOf,
+} from '../../../../../packages/engine/src/calendar';
+import { CASH_WARNING_ROUNDS } from '../../../../../packages/engine/src/settlement';
 import {
   FAN_MOOD,
   FFP,
@@ -25,6 +32,8 @@ import { CashAlarm } from '../../widgets/cash-alarm';
 import { ClubOverview } from '../../widgets/club-overview';
 import { GameOver } from '../../pages/game-over';
 import { HudCash } from './HudCash';
+import { useTaskMemory } from '../../shared/routing/taskMemory';
+import styles from '../../shared/ui/styles/App.module.css';
 import { ClubBudget, OwnerSheetBody, OwnerStrategyBody } from '../../entities/office';
 import { seasonBooks } from '../../entities/player';
 import {
@@ -64,7 +73,24 @@ vi.mock('../../runtime/store', async (original) => ({
   useGameState: (selector: (state: ClientState) => unknown) => selector(gameStore.getState()),
 }));
 vi.mock('../../shared/ui/Dialog', () => ({
-  Dialog: ({ children }: { children: ReactNode }) => createElement('section', null, children),
+  Dialog: ({
+    children,
+    summary,
+    label,
+    onClose,
+  }: {
+    children: ReactNode;
+    summary?: ReactNode;
+    label: string;
+    onClose: () => void;
+  }) =>
+    createElement(
+      'section',
+      { role: 'dialog', 'aria-label': label },
+      createElement('button', { 'data-test-close': '', onClick: onClose }),
+      summary,
+      children,
+    ),
 }));
 
 /** A career without owner state, as a hand-built world holds it (T670's no-owner cases). */
@@ -506,7 +532,7 @@ describe('팬 민심 and the crises (→OWNER-12–15, WEB-56)', () => {
     expect(markup).toContain('data-testid="fans-crisis"');
     expect(markup).toContain('role="status"');
     expect(markup).not.toContain('role="dialog"');
-    // A founded career's cash band stays exactly as it was.
+    // A founded career uses the same debt wording and budget entry.
     const plain = founded();
     plain.cash = '-1';
     show(plain);
@@ -516,6 +542,75 @@ describe('팬 민심 and the crises (→OWNER-12–15, WEB-56)', () => {
     expect(band).not.toContain('파산');
     expect(band).not.toContain('crisis');
   });
+});
+
+it.each([
+  [0, '위험', undefined],
+  [CASH_WARNING_ROUNDS - 1, '주의', undefined],
+  [CASH_WARNING_ROUNDS, '보통', undefined],
+  [40, '안정', undefined],
+  [-1, '적자', undefined],
+  [40, '주의', 2],
+] as const)('shows one cash grade for runway %i with stage %j', (weeks, grade, stage) => {
+  const w = owned();
+  const annual = BigInt(operatingCosts(w).annual);
+  const rounds = BigInt(SEASON_ROUNDS);
+  w.cash = weeks < 0 ? '-1' : ((annual * BigInt(weeks) + rounds - 1n) / rounds).toString();
+  if (stage) w.distress = { stage, overHalfRounds: 8 };
+  const view = { world: w, office: officeRead(w), finance: financialBreakdown(w) } as View;
+  show(w, { view });
+  const alarm = renderToStaticMarkup(createElement(CashAlarm));
+  const hud = renderToStaticMarkup(createElement(HudCash));
+  const overview = renderToStaticMarkup(createElement(ClubOverview, { w }));
+  const warning = grade !== '보통' && grade !== '안정';
+  expect(alarm.includes('data-testid="cash-alarm"')).toBe(warning);
+  expect(hud.includes(weeks < 0 ? styles.hudCashNegative : styles.hudCashWarn)).toBe(warning);
+  expect(overview).toMatch(new RegExp(`자금 여력 [^<]* · ${grade}<`));
+});
+
+it('opens the shared club budget from the cash band while the calendar runs', async () => {
+  const w = owned();
+  w.cash = '-1';
+  w.owner!.fanCrisis = { rounds: 2 };
+  w.owner!.ownerCrisis = { since: { year: w.year, day: 1 } };
+  w.owner!.fortune = '-1000';
+  show(w, { clockRunning: true });
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+  const find = (selector: string) => container.querySelector<HTMLElement>(selector)!;
+  const press = (selector: string) => act(async () => find(selector).click());
+  const budgetTab = '#money-tab-club';
+  try {
+    await act(async () =>
+      root.render(createElement(Fragment, null, createElement(HudCash), createElement(CashAlarm))),
+    );
+    const band = find('button[data-testid="cash-alarm"]') as HTMLButtonElement;
+    expect(band.disabled).toBe(false);
+    expect(band.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(band.textContent).toContain('자금 위기');
+    for (const crisis of ['owner', 'fans']) {
+      const status = find(`[data-testid="${crisis}-crisis"]`);
+      expect(status.getAttribute('role')).toBe('status');
+      expect(status.tagName).toBe('DIV');
+    }
+    await press('[data-testid="hud-cash"]');
+    expect(find('[role="dialog"]').getAttribute('aria-label')).toBe('자금 관리');
+    expect(find(budgetTab).getAttribute('aria-selected')).toBe('true');
+    await press('#money-tab-owner');
+    expect(find('#money-tab-owner').getAttribute('aria-selected')).toBe('true');
+    await press('[data-test-close]');
+    await press('[data-testid="cash-alarm"]');
+    expect(find('[role="dialog"]').getAttribute('aria-label')).toBe('자금 관리');
+    expect(find(budgetTab).getAttribute('aria-selected')).toBe('true');
+    expect(gameStore.getState().clockRunning).toBe(true);
+  } finally {
+    await act(async () => root.unmount());
+    container.remove();
+    useTaskMemory.getState().activate('cash-band-test-complete');
+    vi.unstubAllGlobals();
+  }
 });
 
 describe('the HUD and the 구단주 sheet (→WEB-114, WEB-97)', () => {

@@ -2,6 +2,9 @@ import { worldMarketFixture } from '../../../../../../packages/engine/src/world-
 import { describe, expect, it } from 'vitest';
 import { careerWorld } from '../../../../../../packages/engine/src/career.testkit';
 import { rating } from '../../../../../../packages/engine/src/world';
+import { operatingCosts } from '../../../../../../packages/engine/src/finance';
+import { SEASON_ROUNDS } from '../../../../../../packages/engine/src/calendar';
+import { CASH_WARNING_ROUNDS } from '../../../../../../packages/engine/src/settlement';
 import { ownLeagueIds } from '../../league/@x/player';
 import { squadRegistration } from './squadRegistration';
 import {
@@ -69,6 +72,23 @@ describe('team state', () => {
     expect(runwayText(65)).toBe('약 15개월');
     expect(runwayText(999)).toBe('1년 이상');
   });
+
+  it.each([
+    [4, '위험', 'bad', true],
+    [5, '주의', 'warn', true],
+    [CASH_WARNING_ROUNDS - 1, '주의', 'warn', true],
+    [CASH_WARNING_ROUNDS, '보통', 'ok', false],
+    [30, '안정', 'good', false],
+  ] as const)(
+    'grades %i weeks as %s at the same thresholds as the cash band',
+    (runway, status, tone, attention) => {
+      const w = world();
+      const annual = BigInt(operatingCosts(w).annual);
+      const rounds = BigInt(SEASON_ROUNDS);
+      w.cash = ((annual * BigInt(runway) + rounds - 1n) / rounds).toString();
+      expect(cashState(w)).toMatchObject({ runway, status, tone, attention });
+    },
+  );
 });
 
 describe('registration-aware squad state', () => {

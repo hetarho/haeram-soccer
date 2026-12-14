@@ -2390,6 +2390,13 @@
   color: var(--danger);
   font-weight: 700;
 }
+button.cashAlarm {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 44px;
+  text-align: start;
+  cursor: pointer;
+}
 
 /* The records room's panels keep the page's gap; on phones each panel's own margin spaces them. */
 @media (min-width: 761px) {

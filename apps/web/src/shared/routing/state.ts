@@ -263,6 +263,14 @@ export function openClubOverview() {
     values: { ...memory.values, 'club-summary-open': true },
   }));
 }
+export const CLUB_BUDGET_OPEN = 'club-budget-open';
+/** The shared money dialog opens on the club budget from either cash entry. */
+export function openClubBudget(world: string) {
+  useTaskMemory.getState().activate(world);
+  useTaskMemory.setState((memory) => ({
+    values: { ...memory.values, [CLUB_BUDGET_OPEN]: true },
+  }));
+}
 
 /** Explicit action links select their canonical workflow, never the last unrelated subview. */
 export function openPersonnel(home: PersonnelHome, market = false) {
