@@ -104,3 +104,45 @@ test('saved direct guidance and delegated spending use the same board without an
   expect(after.bids).toEqual(w.bids);
   expect(after.calendar).toEqual(w.calendar);
 });
+
+test('a board popover states the drafted step’s cost, then what the change moved, at 360x740', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto('/');
+  await startCareer(page);
+  const board = (await openOfficePage(page)).getByTestId('strategy-board');
+  // An owner-held dial: dragging drafts a step (input) before it settles (change).
+  const scouting = board.locator('[data-card-control="policy:globalScouting"]');
+  await scouting.getByRole('button').first().click();
+  const popover = scouting.getByRole('group');
+  const slider = popover.getByRole('slider');
+  await slider.evaluate((input: HTMLInputElement) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '2');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const cost = popover.getByTestId('board-step-cost');
+  await expect(cost).toContainText('이 항목 연간 투자');
+  await expect(cost).toContainText('다음 라운드 지출');
+  await expect(cost).toContainText('증가');
+  await expect(popover.getByTestId('board-step-preview')).toBeInViewport();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+  await slider.dispatchEvent('change');
+  const result = popover.getByTestId('board-step-result');
+  await expect(result).toContainText(/^적용됨 · .+ → .+$/);
+  await expect(result.locator('li')).toHaveCount(0);
+  await expect(popover.getByTestId('board-step-preview')).toHaveCount(0);
+  await expect(result).toBeInViewport();
+  await page.keyboard.press('Escape');
+  await expect(popover).toHaveCount(0);
+
+  // A delegated request: its 단장 re-plans the rows he sets, and the popover names them.
+  const request = board.locator('[data-card-control="request:recruitment"]');
+  await request.getByRole('button').first().click();
+  await request.getByRole('group').getByRole('slider').fill('3');
+  const moved = request.getByTestId('board-step-result');
+  await expect(moved).toContainText('함께 바뀐 설정');
+  await expect(moved.locator('li')).toHaveText([/^영입 기조 · /, /^단장·감독 지원 · /]);
+  await expect(moved).toBeInViewport();
+  expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+});

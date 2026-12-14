@@ -444,7 +444,8 @@ const FLAGS = new Set<keyof BuildEffects>([
   'scoutNeverPotentialFirst',
   'scoutNoAbroad',
 ]);
-function effectsSummary(effects: Partial<BuildEffects>) {
+/** What a build card does, in the words its editor states under the choices. */
+export function effectsSummary(effects: Partial<BuildEffects>) {
   return (
     (Object.entries(effects) as [keyof BuildEffects, number][])
       .map(([key, value]) =>
@@ -460,6 +461,15 @@ function effectsSummary(effects: Partial<BuildEffects>) {
       )
       .join(' · ') || sourceMessage('copy.ClubSettingControl.cbae18adeb')
   );
+}
+/** The sale bars a 매각 기조 card sets, as its editor states them under the choices. */
+export function salePreview(value: string) {
+  return richMessage('copy.ClubSettingControl.8121b862dd', {
+    p0: number(SALE_BARS[value][0]),
+    p1: ' ',
+    p2: number(SALE_BARS[value][1]),
+    p3: value === 'hold' ? sourceMessage('copy.ClubSettingControl.3918694a9e') : '',
+  });
 }
 export function BuildSetting({
   w,
@@ -495,18 +505,7 @@ export function BuildSetting({
           : sourceMessage('copy.ClubSettingControl.4eb84c564a')
       }
       preview={
-        slot === 'market'
-          ? (value) => (
-              <p className={s.summary}>
-                {richMessage('copy.ClubSettingControl.8121b862dd', {
-                  p0: SALE_BARS[value][0],
-                  p1: ' ',
-                  p2: SALE_BARS[value][1],
-                  p3: value === 'hold' ? sourceMessage('copy.ClubSettingControl.3918694a9e') : '',
-                })}
-              </p>
-            )
-          : undefined
+        slot === 'market' ? (value) => <p className={s.summary}>{salePreview(value)}</p> : undefined
       }
     />
   );

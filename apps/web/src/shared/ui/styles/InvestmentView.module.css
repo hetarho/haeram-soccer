@@ -528,6 +528,8 @@
   display: grid;
   gap: 14px;
   min-width: 0;
+  /* Its popovers size from the board's width, not the window's. */
+  container-type: inline-size;
 }
 .boardHeader {
   display: flex;
@@ -708,7 +710,7 @@
   top: calc(100% + 8px);
   inset-inline-start: -4px;
   z-index: 20;
-  inline-size: min(320px, calc(100vw - 24px));
+  inline-size: min(20rem, calc(100cqi - 16px));
   padding: 12px 16px 4px;
   border: 1px solid var(--popover-edge);
   border-radius: 14px;
@@ -772,6 +774,74 @@
 }
 .popoverChoices {
   margin-block: 10px 12px;
+}
+/* Under the control: what the drafted step does and costs, then what the change moved. */
+.stepPreview {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin-block: 0 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stepPreview > p {
+  margin: 0;
+}
+/* One fact a row, as the cost rows read: long labels wrap beside their figure. */
+.stepPreview .supportFacts,
+.stepCost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+}
+.stepPreview .supportFacts > div,
+.stepCost > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+  min-width: 0;
+}
+.stepPreview .supportFacts dt,
+.stepCost dt {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.stepPreview .supportFacts dd,
+.stepCost dd {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stepResult {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin-block: 0 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stepResult:empty {
+  margin: 0;
+}
+.stepResult p,
+.stepResult ul {
+  margin: 0;
+}
+.stepResult ul {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 1.2em;
+}
+.movedTitle {
+  color: var(--text-muted);
 }
 .popoverLock {
   display: flex;

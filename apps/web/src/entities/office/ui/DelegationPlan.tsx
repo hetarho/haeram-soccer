@@ -27,7 +27,8 @@ import s from './DelegationPlan.module.css';
 export type DelegatePlan = OfficeRead['delegation'][BudgetResponsibility]['plan'];
 
 /** How the 단장 heard the request, in one sentence that says why when he moved off it. */
-function responseLine(plan: DelegatePlan) {
+/** How the delegated person answers a request: followed, tempered or raised. */
+export function responseLine(plan: DelegatePlan) {
   const level = requestLabel(plan.key, plan.level);
   if (plan.response === 'followed')
     return displayMessage('delegation.response.followed', { level });

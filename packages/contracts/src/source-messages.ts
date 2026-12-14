@@ -7158,6 +7158,13 @@ export const sourceMessages = {
   'office.strategy.title': '구단 전략판',
   'office.strategy.effects': '적용 중인 효과',
   'office.strategy.open': '전략판에서 {setting} 열기',
+  'office.strategy.stepCost': '{setting} 비용 · 적용 중인 단계 대비',
+  'office.strategy.costMore': '{amount} 증가',
+  'office.strategy.costLess': '{amount} 감소',
+  'office.strategy.costSame': '변동 없음',
+  'office.strategy.applied': '적용됨 · {from} → {to}',
+  'office.strategy.moved': '함께 바뀐 설정',
+  'office.strategy.movedRow': '{setting} · {from} → {to}',
   'office.link.group': '구단주 사무실로, {group} 설정',
   'office.strategy.debutInfluence': '전략판의 데뷔 시점',
   'office.strategy.feeInfluence':
