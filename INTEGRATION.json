@@ -4407,14 +4407,20 @@
       "branch": "gusta-session-self-improve-tk12-1ee4e2ba",
       "head": "086dd6ee68af01397254c52309372adcf0c7b63b",
       "land": "main",
-      "status": "ready",
-      "at": "2026-12-12T13:57:25.876Z",
+      "status": "landed",
+      "at": "2026-12-14T18:17:01.506Z",
       "agentChecks": [],
       "verificationCommands": [
         "pnpm run verify:batch"
       ],
-      "landed": "7eea1a7de5e2d3fb4a3b474496a3f65be442430e",
-      "reason": "session-ended"
+      "landed": "974a42125c13aa1c36d8f3820232b9fe043bfa23",
+      "reason": "session-ended",
+      "reconciled": {
+        "at": "2026-12-14T18:17:01.506Z",
+        "from": "ready",
+        "reason": "head-in-land",
+        "verified": false
+      }
     },
     "c609c58e7efcc1156de6245e": {
       "id": "c609c58e7efcc1156de6245e",
