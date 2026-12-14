@@ -372,9 +372,21 @@ export function OfficeTeam({ w }: { w: World }) {
  * shown day's facts, with at most one action. It reads while the clock runs, as the controls'
  * 결재함 does, and states a report only once the clock has stopped on its day (→WEB-97).
  */
-export function OwnerLine({ w, controller }: { w: World; controller: ProgressionController }) {
+export function OwnerLine({
+  w,
+  controller,
+  onGuide,
+}: {
+  w: World;
+  controller: ProgressionController;
+  /** Opens the first-session guide the menu opens; offered until the first match (→WEB-16). */
+  onGuide?: () => void;
+}) {
   const locale = useTextLocale();
   const shown = useGameState((state) => state.view?.world) ?? w;
+  const debut = useGameState(
+    (state) => !!state.view?.milestones?.goals.some((goal) => goal.id === 'debut' && goal.done),
+  );
   const stopping = useGameState((state) => !!state.clockRunning);
   const running = useProgression(controller, (state) => state.running) || stopping;
   const observing = !!useUnfinishedPlayback();
@@ -465,7 +477,22 @@ export function OwnerLine({ w, controller }: { w: World; controller: Progression
           </>
         )}
       </p>
-      {view.action && <div className={s.agendaActions}>{view.action}</div>}
+      {(view.action || (onGuide && !debut)) && (
+        <div className={s.agendaActions}>
+          {view.action}
+          {onGuide && !debut && (
+            <button
+              type="button"
+              data-ui="secondary"
+              data-agenda-guide
+              aria-haspopup="dialog"
+              onClick={onGuide}
+            >
+              {richMessage('shell.guide')}
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }
@@ -474,11 +501,13 @@ export function ClubHub({
   w,
   client,
   controller,
+  onGuide,
 }: {
   w: World;
   client: GameClient;
   /** The clock the line reads and reopens a report through; a story without one has no line. */
   controller?: ProgressionController;
+  onGuide?: () => void;
 }) {
   useTextLocale();
   // Home stays mounted while hidden: only leaving it matters, not moves between other pages.
@@ -498,7 +527,7 @@ export function ClubHub({
       data-home-active={!away}
       aria-label={displayMessage('copy.ClubHub.463aec347d')}
     >
-      {controller && <OwnerLine w={w} controller={controller} />}
+      {controller && <OwnerLine w={w} controller={controller} onGuide={onGuide} />}
       <SeasonCard w={w} active={!away} />
       <NextMatchCard w={w} onPrepare={() => setPreparing(true)} />
       <OfficeEntrance w={w} />

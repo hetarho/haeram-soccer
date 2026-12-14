@@ -340,9 +340,12 @@ const ConnectedStart = memo(function ConnectedStart({
 const ConnectedDashboard = memo(function ConnectedDashboard({
   client,
   controller,
+  onGuide,
 }: {
   client: GameClient;
   controller: ProgressionController;
+  /** Opens the same guide as the menu (→WEB-16). */
+  onGuide: () => void;
 }) {
   useTextLocale();
   const state = useContentState();
@@ -356,7 +359,7 @@ const ConnectedDashboard = memo(function ConnectedDashboard({
         </div>
       }
     >
-      <ClubHub w={w} client={client} controller={controller} />
+      <ClubHub w={w} client={client} controller={controller} onGuide={onGuide} />
     </Suspense>
   );
 });
@@ -782,6 +785,8 @@ export function App() {
   // Club records stand alone; league and cups keep their this-season and past-records tabs.
   const changingView = contentPage !== page;
   const openMenu = useCallback(() => setMoreOpen(true), []);
+  // The menu and home's first line open the one guide; nothing opens it by itself (→WEB-16).
+  const openGuide = useCallback(() => setGuideOpen(true), []);
   useEffect(() => {
     try {
       if (!isSecureContext || !crypto.subtle || !crypto.randomUUID)
@@ -1182,7 +1187,11 @@ export function App() {
                           hidden={contentPage !== 'dashboard'}
                           inert={changingView}
                         >
-                          <ConnectedDashboard client={client} controller={controller} />
+                          <ConnectedDashboard
+                            client={client}
+                            controller={controller}
+                            onGuide={openGuide}
+                          />
                         </div>
                       ),
                     )}
@@ -1271,7 +1280,7 @@ export function App() {
           <AppMenu
             onClose={() => setMoreOpen(false)}
             onNews={() => showNews('notifications')}
-            onGuide={() => setGuideOpen(true)}
+            onGuide={openGuide}
             onGlossary={showGlossary}
             controller={playing ? controller : undefined}
             saveTools={

@@ -1,11 +1,82 @@
 import { displayMessage, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
+import { useLocale } from '../../../presentation/react';
+import type { ReactNode } from 'react';
 import type { ClubGoal } from '../../../../../../packages/engine/src/goals';
+import { settingsOf } from '../../../../../../packages/engine/src/responsibilities';
+import { useGameState } from '../../../runtime/store';
+import { useNewsSheet } from '../../../features/news-feed';
+import {
+  openOwnerOffice,
+  openPrimary,
+  openStrategyBoard,
+  openTeam,
+} from '../../../shared/routing/state';
 import { Dialog } from '../../../shared/ui/Dialog';
+import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import s from './PlayGuide.module.css';
+
+/**
+ * 클럽 키우기 가이드 (→WEB-16): the owner's loop in five steps, each with one action that closes the
+ * guide and opens the surface it names. No action sends a game command or moves the calendar; a
+ * step marks completion only from its actual milestone.
+ */
 export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () => void }) {
   useTextLocale();
-  const done = (id: string) => goals.some((goal) => goal.id === id && goal.done);
+  const { t } = useLocale();
+  const automatic = useGameState(
+    (state) => !state.view || settingsOf(state.view.world).mode === 'automatic',
+  );
+  const mark = (id: string) =>
+    goals.some((goal) => goal.id === id && goal.done) && (
+      <span>{richMessage('copy.PlayGuide.11b5ab8eb3')}</span>
+    );
+  const delegation = displayMessage('copy.ApprovalButtons.df74662f55'),
+    board = displayMessage('office.strategy.title'),
+    news = displayMessage('shell.news'),
+    team = displayMessage('navigation.team');
+  const steps: { title: ReactNode; body: ReactNode; action: string; open: () => void }[] = [
+    {
+      title: richMessage('guide.step.decide.title'),
+      body: automatic
+        ? richMessage('guide.step.decide.automatic', { delegation })
+        : richMessage('guide.step.decide.manual', {
+            inbox: displayMessage('copy.ApprovalButtons.216a759610'),
+            delegation,
+          }),
+      action: delegation,
+      open: openOwnerOffice,
+    },
+    {
+      title: richMessage('guide.step.direction.title'),
+      body: richMessage('guide.step.direction', { board }),
+      action: board,
+      open: () => openStrategyBoard(),
+    },
+    {
+      title: richMessage('guide.step.advance.title', { mark: mark('debut') }),
+      body: richMessage('guide.step.advance', {
+        nextEvent: displayMessage('copy.ProgressControls.dde292aa5d', { p0: '' }),
+        nextMatch: displayMessage('copy.ClubHub.c0ee2913e3'),
+      }),
+      // Home holds NEXT MATCH and the controls; the guide itself never moves the calendar.
+      action: t('navigation.dashboard'),
+      open: () => openPrimary('dashboard'),
+    },
+    {
+      title: richMessage('guide.step.read.title'),
+      body: richMessage('guide.step.read', { news, board }),
+      action: news,
+      // The same sheet the HUD and the menu open (→WEB-51).
+      open: () => useNewsSheet.getState().show('notifications'),
+    },
+    {
+      title: richMessage('guide.step.growth.title', { mark: mark('player-growth') }),
+      body: richMessage('guide.step.growth', { team }),
+      action: team,
+      open: () => openTeam(),
+    },
+  ];
   return (
     <Dialog
       label={displayMessage('shell.guide')}
@@ -17,56 +88,27 @@ export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () =
       }
     >
       <ol className={s.steps}>
-        <li>
-          <b>01</b>
-          <div>
-            <h3>{richMessage('copy.PlayGuide.d6619eb2fb')}</h3>
-            <p>
-              {richMessage('copy.PlayGuide.703b11909e', {
-                nextMatch: displayMessage('copy.ClubHub.c0ee2913e3'),
-                preparationReport: displayMessage('copy.ClubHub.f2bef7802a'),
-              })}
-            </p>
-          </div>
-        </li>
-        <li>
-          <b>02</b>
-          <div>
-            <h3>
-              {richMessage('copy.PlayGuide.7efdf1935b', {
-                p0: done('debut') && <span>{richMessage('copy.PlayGuide.11b5ab8eb3')}</span>,
-              })}
-            </h3>
-            <p>
-              {richMessage('copy.PlayGuide.f4e9df43a5', {
-                delegation: displayMessage('copy.ApprovalButtons.df74662f55'),
-                matchEveReport: displayMessage('copy.OwnerOfficeView.281583de02'),
-                receiveReport: displayMessage('copy.OwnerOfficeView.1febc223bb'),
-                nextEvent: displayMessage('copy.ProgressControls.dde292aa5d', { p0: '' }),
-                nextMatch: displayMessage('copy.ClubHub.c0ee2913e3'),
-                watch: displayMessage('copy.EventCenter.b451a320e0'),
-              })}
-            </p>
-          </div>
-        </li>
-        <li>
-          <b>03</b>
-          <div>
-            <h3>
-              {richMessage('copy.PlayGuide.5865b44e97', {
-                p0: done('player-growth') && (
-                  <span>{richMessage('copy.PlayGuide.11b5ab8eb3')}</span>
-                ),
-              })}
-            </h3>
-            <p>
-              {richMessage('copy.PlayGuide.79cff096ac', {
-                team: displayMessage('navigation.team'),
-                office: displayMessage('copy.catalog.9a8019d09c'),
-              })}
-            </p>
-          </div>
-        </li>
+        {steps.map((step, index) => (
+          <li key={index} data-guide-step={index + 1}>
+            <b>{String(index + 1).padStart(2, '0')}</b>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+              <button
+                type="button"
+                data-ui="secondary"
+                className={s.go}
+                onClick={() => {
+                  onClose();
+                  step.open();
+                }}
+              >
+                {step.action}
+                <PixelIcon name="chevronRight" size={16} />
+              </button>
+            </div>
+          </li>
+        ))}
       </ol>
       <p data-surface="inset" className={s.note}>
         {richMessage('copy.PlayGuide.680d5e9edd')}

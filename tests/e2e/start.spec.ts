@@ -5,6 +5,7 @@ import { generateHistory } from '../../packages/engine/src/history';
 import { takeOver } from '../../packages/engine/src/takeover';
 import type { World } from '../../packages/contracts/src/types';
 import { settle, viewGeometry } from './layout';
+import { clubhouseTab } from './competition-navigation';
 import { openPersonnel } from './personnel-navigation';
 import {
   filterListing,
@@ -207,13 +208,30 @@ test('the owner adds to the club’s opening cash, and the guide reads the takeo
   await openGuide();
   const guide = page.getByRole('dialog', { name: '클럽 키우기 가이드' });
   await expect(page.getByRole('dialog')).toHaveCount(1);
+  // The owner's loop in five steps (→WEB-16): who decides in this mode, direction, advancing,
+  // reading and adjusting, and growth; each step's one action names the surface it opens.
   const steps = guide.getByRole('listitem');
-  await expect(steps).toHaveCount(3);
+  await expect(steps).toHaveCount(5);
   await expect(steps).toContainText([
-    /NEXT MATCH.*상세 리포트.*감독이 고른 선발 11명.*유니폼/,
-    /하단.*위임 설정.*경기 전날 보고.*보고받기.*자동 모드.*▶.*수동 모드.*다음 이벤트.*NEXT MATCH.*관전하기/,
-    /팀.*1군과 유소년 선수.*감독과 코치.*구단주 사무실.*구단 전략판/,
+    /누가 결정하나요.*자동 모드.*단장과 스태프가 결정.*위임 설정/,
+    /구단의 방향을 정해요.*구단 전략판/,
+    /경기까지 날짜를 넘겨요.*▶.*다음 이벤트.*경기 전날 보고.*NEXT MATCH/,
+    /결과를 읽고 조정해요.*알림·뉴스.*리그 순위표.*구단 전략판/,
+    /선수의 성장을 지켜봐요.*팀/,
   ]);
+  for (const [index, surface] of [
+    '위임 설정',
+    '구단 전략판',
+    '클럽하우스',
+    '알림·뉴스',
+    '팀',
+  ].entries()) {
+    const action = steps.nth(index).getByRole('button');
+    await expect(action).toHaveCount(1);
+    await expect(action).toHaveText(surface);
+  }
+  // A new career already receives the match-eve report; no step asks to turn it on.
+  await expect(guide).not.toContainText('보고받기');
   await expect(guide.getByText('완료 ✓', { exact: true })).toHaveCount(0);
   const close = guide.getByRole('button', { name: '가이드 확인 마치기', exact: true });
   await settle(page);
@@ -222,5 +240,18 @@ test('the owner adds to the club’s opening cash, and the guide reads the takeo
   expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(844);
   await close.click();
   await expect(guide).toBeHidden();
+  // Until the first match, home's first line offers the same guide; a step's action closes it and
+  // opens its surface without moving the calendar (→WEB-11/16).
+  await clubhouseTab(page).click();
+  await page
+    .getByTestId('club-hub')
+    .getByRole('region', { name: '구단주 현안', exact: true })
+    .getByRole('button', { name: '클럽 키우기 가이드', exact: true })
+    .click();
+  await expect(guide).toBeVisible();
+  await expect(steps).toHaveCount(5);
+  await steps.nth(4).getByRole('button').click();
+  await expect(guide).toBeHidden();
+  await expect(page).toHaveURL(/\/team\?view=players$/);
   expect(await exportWorld(page)).toEqual(funded);
 });

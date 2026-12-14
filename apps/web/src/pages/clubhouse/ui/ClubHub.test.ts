@@ -640,4 +640,45 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
       renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() })),
     ).not.toContain('data-home-part="agenda"');
   });
+
+  it('offers the menu’s guide beside the matter until the first match, never opening it itself (→WEB-16)', () => {
+    const onGuide = vi.fn();
+    const offered = (w: World, debut: boolean) => {
+      gameStore.setState({
+        view: {
+          world: w,
+          milestones: { goals: [{ id: 'debut', done: debut }] },
+        } as unknown as View,
+      });
+      return renderToStaticMarkup(
+        createElement(ClubHub, { w, client, controller: clock(), onGuide }),
+      );
+    };
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
+    const waiting = at('manual', 6);
+    const first = offered(waiting, false);
+    const line = first.slice(
+      first.indexOf('data-home-part="agenda"'),
+      first.indexOf('season-card'),
+    );
+    // The matter keeps its one action; the guide sits beside it, a quieter button.
+    expect(line).toMatch(/<button[^>]*data-ui="primary"[^>]*>결재함<\/button>/);
+    expect(line).toMatch(/<button[^>]*data-ui="secondary"[^>]*>클럽 키우기 가이드<\/button>/);
+    expect(onGuide).not.toHaveBeenCalled();
+    gameStore.setState({
+      view: { world: waiting, milestones: { goals: [{ id: 'debut', done: false }] } } as never,
+    });
+    const guide = buttons(
+      captureRender(() => OwnerLine({ w: waiting, controller: clock(), onGuide })),
+    ).at(-1)!;
+    press(guide);
+    expect(onGuide).toHaveBeenCalledOnce();
+    // Nothing waiting: the offer is the line's only control.
+    vi.mocked(approvalRequests).mockReturnValue([]);
+    expect(offered(at('automatic'), false).match(/<button[^>]*data-agenda-guide/g)).toHaveLength(1);
+    // Once the first match is played the offer is gone; the menu keeps the guide.
+    for (const w of [at('automatic'), at('manual', 6)])
+      expect(offered(w, true)).not.toContain('클럽 키우기 가이드');
+    expect(onGuide).toHaveBeenCalledOnce();
+  });
 });

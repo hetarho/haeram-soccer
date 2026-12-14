@@ -16,9 +16,9 @@
 .steps {
   list-style: none;
   padding: 0;
-  margin: 22px 0;
+  margin: 18px 0;
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 .steps li {
   display: flex;
@@ -50,6 +50,14 @@
   line-height: 1.7;
   color: var(--text-muted);
   margin: 0;
+}
+/* Each step's one way to its surface: a quiet button under its text, full touch height. */
+.steps button.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 8px;
 }
 .note {
   padding: 12px;
