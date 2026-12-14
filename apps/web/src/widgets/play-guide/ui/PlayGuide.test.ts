@@ -19,6 +19,12 @@ import {
 import { teamAddress } from '../../../shared/routing/teamNavigation';
 import { useNewsSheet } from '../../../features/news-feed';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
+import arabic from '../../../../public/presentation/locales/ar-SA.json';
+import registryData from '../../../../public/presentation/locales/index.json';
+import { validateLocalePack } from '../../../presentation/contracts';
+import { createLoadedLocale } from '../../../presentation/locale';
+import { validateRegistry } from '../../../presentation/registry';
+import { setTextLocale } from '../../../presentation/text';
 import { PlayGuide } from './PlayGuide';
 
 vi.mock('../../../shared/routing/state', async (original) => ({
@@ -130,6 +136,25 @@ describe('클럽 키우기 가이드 (→WEB-16)', () => {
     expect(manual[2]).toContain('‘NEXT MATCH’');
     expect(manual[3]).toContain('‘알림·뉴스’');
     expect(manual[4]).toContain('유망주의 성장은 ‘팀’ › ‘유소년’ 목록의 ‘성장’ 열에서 봐요.');
+  });
+
+  it('numbers its steps two places wide in the reader’s own digits', () => {
+    const badges = (markup: string) =>
+      steps(markup).map((step) => step.match(/^<b>(.*?)<\/b>/)![1]);
+    expect(badges(render())).toEqual(['01', '02', '03', '04', '05']);
+    const baseline = validateLocalePack(korean);
+    setTextLocale(
+      createLoadedLocale(
+        validateRegistry(registryData, 'locale'),
+        validateLocalePack(arabic, baseline),
+        baseline,
+      ),
+    );
+    try {
+      expect(badges(render())).toEqual(['٠١', '٠٢', '٠٣', '٠٤', '٠٥']);
+    } finally {
+      setTextLocale(undefined);
+    }
   });
 
   it('gives each step one action that closes the guide and opens the surface it names', () => {

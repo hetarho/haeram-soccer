@@ -33,7 +33,14 @@ export function PlayGuide({
   onNews: () => void;
   onClose: () => void;
 }) {
-  useTextLocale();
+  const locale = useTextLocale();
+  /** Step numbers in the reader's digits, two places wide (01–05). */
+  const stepNumber = (value: number) =>
+    locale?.formatters.decimal(value, {
+      useGrouping: false,
+      minimumIntegerDigits: 2,
+      maximumFractionDigits: 0,
+    }) ?? String(value).padStart(2, '0');
   const watching = useProgression(controller, (state) => state.watching);
   const { t } = useLocale();
   const automatic = useGameState(
@@ -109,7 +116,7 @@ export function PlayGuide({
       <ol className={s.steps}>
         {steps.map((step, index) => (
           <li key={index} data-guide-step={index + 1}>
-            <b>{String(index + 1).padStart(2, '0')}</b>
+            <b>{stepNumber(index + 1)}</b>
             <div>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
