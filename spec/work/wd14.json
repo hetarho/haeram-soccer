@@ -1,0 +1,2829 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-14T15:15:12.590Z",
+  "sourceCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+  "group": {
+    "id": "wd14",
+    "branch": "gusta-session-self-improve-wd14-18b1e7c2",
+    "status": "active",
+    "createdAt": "2026-12-14T12:41:56.566Z",
+    "limits": {
+      "workers": 3,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1182",
+      "T1183",
+      "T1184",
+      "T1185",
+      "T1186"
+    ]
+  },
+  "summary": {
+    "total": 5,
+    "completed": 2,
+    "remaining": 3,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 3
+  },
+  "tasks": [
+    {
+      "id": "T1184",
+      "title": "Show a board step's cost before it applies and what moved after",
+      "dep": [],
+      "status": "todo"
+    },
+    {
+      "id": "T1185",
+      "title": "Name the who-decides modal 위임 설정 at every entry",
+      "dep": [],
+      "lane": "names-and-cash",
+      "status": "todo"
+    },
+    {
+      "id": "T1186",
+      "title": "Open the money dialog from the cash band and grade the runway alike",
+      "dep": [
+        "T1185"
+      ],
+      "lane": "names-and-cash",
+      "status": "todo"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "group": "wd14",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "lane": "home-next-action",
+      "owner": "w-home",
+      "contributors": [
+        "w-home"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-14T12:42:16.222Z",
+      "startCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+      "verifiedCommit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321",
+      "submittedBase": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+      "submissionId": "77de75a3-7d4a-4a79-8848-f5f8f7a052aa",
+      "submittedAt": "2026-12-14T15:09:32.928Z",
+      "risk": null,
+      "review": {
+        "id": "c0dd92fa-33ad-4ecf-ba4c-2b26f2fcaf83",
+        "owner": "r-codex",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "All four seventh-review findings are resolved. The guide preview opens the Team academy directory with its growth column, both Home previews host the approval queue, the menu-launched guide returns focus to the HUD menu, and both result lines match the validated total of 7,094 messages across 12 locales. Focused unit checks and lint on changed files passed, with browser journeys left to CI.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "apps/web/src/design-system/client.ts:129",
+            "message": "T1182: If either Home preview is given an automatic match-eve sample that shows 보고 열기, clicking it will throw because the preview controller lacks openMatchReport. The current sample never renders that action. If the sample is extended to cover it, have the preview controller raise eventRequest without sending a command."
+          }
+        ],
+        "commit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321",
+        "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+        "submissionId": "77de75a3-7d4a-4a79-8848-f5f8f7a052aa",
+        "createdAt": "2026-12-14T15:09:43.026Z",
+        "finishedAt": "2026-12-14T15:15:02.493Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/app/ui/App.tsx:1117",
+              "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/app/ui/App.tsx:1307",
+              "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+            },
+            {
+              "priority": "P2",
+              "where": "tests/e2e/progression-settings.spec.ts:159",
+              "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+              "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+            },
+            {
+              "priority": "P2",
+              "where": "packages/contracts/src/source-messages.ts:7174",
+              "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+              "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+            },
+            {
+              "priority": "P2",
+              "where": "packages/contracts/src/source-messages.ts:3929",
+              "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+              "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+            }
+          ],
+          "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+          "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+          "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+          "createdAt": "2026-12-14T13:07:32.870Z",
+          "finishedAt": "2026-12-14T13:13:51.291Z",
+          "invalidatedAt": "2026-12-14T13:32:41.706Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+              "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+              "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+              "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1452",
+              "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+            }
+          ],
+          "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+          "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+          "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+          "createdAt": "2026-12-14T13:36:06.735Z",
+          "finishedAt": "2026-12-14T13:42:04.567Z",
+          "invalidatedAt": "2026-12-14T13:48:48.786Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+              "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+              "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+            }
+          ],
+          "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+          "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+          "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+          "createdAt": "2026-12-14T13:50:25.735Z",
+          "finishedAt": "2026-12-14T13:57:04.897Z",
+          "invalidatedAt": "2026-12-14T14:02:21.745Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:560",
+              "message": "T1182: On mobile, scroll down to the investment cards while automatic play runs and let a transfer window open. The clock stops, but the new event card appears above the visible area inside the home scroll pane. The shell provides no pill for this stop, so the owner can miss both the reason and the action. Keep the single card directly below the owner line and make it discoverable from the current scroll position."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:96",
+              "message": "T1182/T1183: On an automatic match eve before debut, use a 600px owner-line container and a 40px root font size. The one-row layout activates, but its 13rem text minimum, 96px actions minimum and 24px of gaps require 640px. The container clips the guide button to at most 4px of usable width. Select the stacked layout whenever the column minimums exceed the available width."
+            }
+          ],
+          "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+          "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+          "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+          "createdAt": "2026-12-14T14:03:08.248Z",
+          "finishedAt": "2026-12-14T14:09:04.821Z",
+          "invalidatedAt": "2026-12-14T14:19:10.063Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "a7f725e1-91dd-4742-aab1-7968658cfa12",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The 600px layout now stacks at a 40px root font, and a window stop reveals its card when Home is already visible. The submitted commit passed the recorded task checks, and code inspection found two remaining issues with card discovery and focus return.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:594",
+              "message": "T1182. Scroll Home down to the investment cards, leave for Team while automatic play runs, let a transfer window open, then return Home. ClubHub mounts the card as soon as the route changes, while App can still hide Home behind the deferred page. The reveal is recorded even though scrollIntoView has no visible target, so the card can stay above the restored scroll position after the shell pill disappears. Run the reveal after Home is visible and scroll restoration has finished, then record it as complete."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:447",
+              "message": "T1182. With one approval waiting on a quiet day, open 결재함 from the owner line, resolve the last request, then close the refreshed queue with Escape. The line removes its button when it changes to nothing waiting. The dialog's only return target is that disconnected button, so keyboard focus falls back to the document. Return focus to the persistent transport 결재함 button when the original launcher disappears."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:112",
+              "message": "T1183. Open the guide in Arabic and its step badges still use ASCII 01–05 because the numbers bypass locale formatting. Use the shared number formatter with two-digit padding if the badges are retained."
+            }
+          ],
+          "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+          "createdAt": "2026-12-14T14:21:03.910Z",
+          "finishedAt": "2026-12-14T14:26:50.590Z",
+          "invalidatedAt": "2026-12-14T14:35:26.718Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "21c467cf-d2a2-4d85-ab89-414af72c444c",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The submission addresses the fifth review’s guide badge formatting, ordinary approval dismissal, and deferred reveal guard. All 12 locale packs and changed-file lint passed, while the actual scroll restoration remains unverified.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:544",
+              "message": "T1183: Open the guide from Home while automatic play is approaching the first match, let debut complete, then dismiss the guide. Closing it removes the launcher in the same render, before Dialog attempts to restore focus on the next frame, so focus falls to the document. Track the actual launcher and restore focus to a persistent control when it has expired. Opening the guide from the menu after debut should also leave the Home offer absent."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/lib/lineLaunchers.ts:8",
+              "message": "T1182: Navigate from the owner office to Home, open the line’s approval queue, resolve the last request, then close the queue with browser Back. The office toolbar reappears before the transport in DOM order, and both render an approval-inbox button, so the fallback can focus the toolbar instead of the persistent transport button. Scope the lookup to the season transport."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:479",
+              "message": "T1182: In Arabic, a waiting approval shows D-3 in the Home line because the deadline is interpolated as a preformatted ASCII string. Preserve the queue’s D-n notation, pass the numeric days remaining to the presentation layer, and render it through a message resource and the shared locale number formatter."
+            },
+            {
+              "priority": "P2",
+              "where": "tests/e2e/growth-core.spec.ts:64",
+              "message": "T1182: The task hands real scroll restoration to CI, but the unit tests supply the shown signal themselves and the browser journey only checks that an event group renders. That assertion passes when the card is above the scrollport. Extend an existing window-stop journey to record a nonzero Home scroll, reach the stop off Home, and verify on return that the card is in the scrollport after restoration. Leave execution to CI."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1451",
+              "message": "T1183: In the design-system guide preview, press 위임 설정, 구단 전략판, 클럽하우스 or 팀 › 유소년. The guide closes, but the preview keeps rendering the glossary story and has no host for those destinations. Wire the four actions to their corresponding sample surfaces, as the news action already does, while keeping them inside the preview."
+            }
+          ],
+          "commit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "571e493c-a0cd-4117-af88-6c5ced01bc75",
+          "createdAt": "2026-12-14T14:36:06.120Z",
+          "finishedAt": "2026-12-14T14:42:41.562Z",
+          "invalidatedAt": "2026-12-14T14:52:34.765Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "7fb79f5b-a9bc-4b60-b9ca-fa53c3ad3dd1",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Four sixth-review findings are resolved: guide focus after debut, approval focus scoping, localized deadlines, and the scroll-restoration journey handed to CI. The guide preview still opens the wrong growth surface, and the new approval action in the Home preview opens nothing.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1497",
+              "message": "T1183: In the workbench guide, click 팀 › 유소년. The preview renders the detailed academy management page, which lacks the Team directory’s 성장 column. The game correctly opens /team?view=academy. Render that same list with the academy tab selected inside the preview, and verify the growth column is present after clicking the step."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1216",
+              "message": "T1182: The Home story’s sample career has pending contract approvals. Clicking the owner line’s 결재함 sets the approval dialog request, but the story mounts no approval inbox host. The same action is inert in the guide’s Home sample. Mount the sample-backed approval inbox in both previews so the button opens the queue."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/app/ui/App.tsx:1335",
+              "message": "T1183: With the guide already loaded, reopen it from the HUD menu and dismiss it with Escape. The menu row unmounts during the handoff, so the guide can return focus to the document. This predates the lane. Use the HUD menu button as the return target for the menu-launched guide."
+            },
+            {
+              "priority": "P3",
+              "where": "T1182",
+              "message": "T1182 and T1183: Both result lines report 7,093 messages. The exact submitted commit’s verification receipt reports 7,094 across 12 locales, which the independent validator also confirmed. Update both result lines to match the receipt."
+            }
+          ],
+          "commit": "c37febd41211c0e11423f22b8e67ca08a9cb8189",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "46bdea22-dd53-471e-ae4d-0169dc5897dc",
+          "createdAt": "2026-12-14T14:54:12.232Z",
+          "finishedAt": "2026-12-14T15:00:51.909Z",
+          "invalidatedAt": "2026-12-14T15:09:02.196Z",
+          "invalidationReason": "new submission"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T1182",
+          "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+          "at": "2026-12-14T13:07:11.717Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-12-14T13:05:36.804Z",
+              "finishedAt": "2026-12-14T13:07:11.490Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T1183",
+          "commit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321",
+          "at": "2026-12-14T15:09:32.898Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-12-14T15:09:02.410Z",
+              "finishedAt": "2026-12-14T15:09:32.665Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-14T15:09:02.410Z",
+          "finishedAt": "2026-12-14T15:09:32.665Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1919,
+      "at": "2026-12-14T12:41:56.633Z",
+      "type": "group",
+      "group": "wd14",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "wd14",
+        "branch": "gusta-session-self-improve-wd14-18b1e7c2",
+        "status": "preparing",
+        "createdAt": "2026-12-14T12:41:56.566Z",
+        "limits": {
+          "workers": 3,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1182",
+          "T1183",
+          "T1184",
+          "T1185",
+          "T1186"
+        ]
+      }
+    },
+    {
+      "sequence": 1920,
+      "at": "2026-12-14T12:41:56.716Z",
+      "type": "group",
+      "group": "wd14",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 1921,
+      "at": "2026-12-14T12:42:16.222Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1182",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+        "group": "wd14",
+        "taskId": "T1182",
+        "tasks": [
+          "T1182",
+          "T1183"
+        ],
+        "lane": "home-next-action",
+        "owner": "w-home",
+        "contributors": [
+          "w-home"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-14T12:42:16.222Z",
+        "startCommit": "252a143550a73d82e42f404c000ab206f6081cc1"
+      }
+    },
+    {
+      "sequence": 1922,
+      "at": "2026-12-14T12:42:22.048Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1182",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1923,
+      "at": "2026-12-14T13:05:36.625Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1182",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1924,
+      "at": "2026-12-14T13:07:11.743Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "taskId": "T1183",
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+        "submittedBase": "252a143550a73d82e42f404c000ab206f6081cc1",
+        "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+        "submittedAt": "2026-12-14T13:07:11.743Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T13:05:36.804Z",
+            "finishedAt": "2026-12-14T13:07:11.490Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1925,
+      "at": "2026-12-14T13:07:32.870Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+          "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+          "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+          "createdAt": "2026-12-14T13:07:32.870Z"
+        }
+      }
+    },
+    {
+      "sequence": 1926,
+      "at": "2026-12-14T13:13:51.291Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+        "review": {
+          "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/app/ui/App.tsx:1117",
+              "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/app/ui/App.tsx:1307",
+              "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+            },
+            {
+              "priority": "P2",
+              "where": "tests/e2e/progression-settings.spec.ts:159",
+              "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+              "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+            },
+            {
+              "priority": "P2",
+              "where": "packages/contracts/src/source-messages.ts:7174",
+              "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+              "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+            },
+            {
+              "priority": "P2",
+              "where": "packages/contracts/src/source-messages.ts:3929",
+              "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+              "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+            }
+          ],
+          "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+          "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+          "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+          "createdAt": "2026-12-14T13:07:32.870Z",
+          "finishedAt": "2026-12-14T13:13:51.291Z"
+        }
+      }
+    },
+    {
+      "sequence": 1927,
+      "at": "2026-12-14T13:32:41.707Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1928,
+      "at": "2026-12-14T13:34:13.171Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+        "submissionId": "0bf42ef0-4de0-4912-99e2-db71511c9358",
+        "submittedAt": "2026-12-14T13:34:13.171Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "at": "2026-12-14T13:34:13.143Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:32:41.894Z",
+                "finishedAt": "2026-12-14T13:34:12.895Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T13:32:41.894Z",
+            "finishedAt": "2026-12-14T13:34:12.895Z"
+          }
+        ],
+        "verifiedCommit": "fc289a446c3f810022a673d741bf502c421458d2"
+      }
+    },
+    {
+      "sequence": 1929,
+      "at": "2026-12-14T13:34:17.775Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null
+      }
+    },
+    {
+      "sequence": 1930,
+      "at": "2026-12-14T13:35:49.230Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+        "submittedAt": "2026-12-14T13:35:49.230Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "at": "2026-12-14T13:35:49.206Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:34:17.967Z",
+                "finishedAt": "2026-12-14T13:35:48.972Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T13:34:17.967Z",
+            "finishedAt": "2026-12-14T13:35:48.972Z"
+          }
+        ],
+        "verifiedCommit": "fc289a446c3f810022a673d741bf502c421458d2"
+      }
+    },
+    {
+      "sequence": 1931,
+      "at": "2026-12-14T13:36:06.735Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+          "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+          "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+          "createdAt": "2026-12-14T13:36:06.735Z"
+        }
+      }
+    },
+    {
+      "sequence": 1932,
+      "at": "2026-12-14T13:42:04.568Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+        "review": {
+          "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+              "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+              "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+              "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1452",
+              "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+            }
+          ],
+          "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+          "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+          "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+          "createdAt": "2026-12-14T13:36:06.735Z",
+          "finishedAt": "2026-12-14T13:42:04.567Z"
+        }
+      }
+    },
+    {
+      "sequence": 1933,
+      "at": "2026-12-14T13:48:48.787Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+                "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+                "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+                "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1452",
+                "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+              }
+            ],
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+            "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+            "createdAt": "2026-12-14T13:36:06.735Z",
+            "finishedAt": "2026-12-14T13:42:04.567Z",
+            "invalidatedAt": "2026-12-14T13:48:48.786Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1934,
+      "at": "2026-12-14T13:50:11.981Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+        "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+        "submittedAt": "2026-12-14T13:50:11.981Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+            "at": "2026-12-14T13:50:11.928Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:48:49.222Z",
+                "finishedAt": "2026-12-14T13:50:11.500Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T13:48:49.222Z",
+            "finishedAt": "2026-12-14T13:50:11.500Z"
+          }
+        ],
+        "verifiedCommit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6"
+      }
+    },
+    {
+      "sequence": 1935,
+      "at": "2026-12-14T13:50:25.736Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+          "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+          "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+          "createdAt": "2026-12-14T13:50:25.735Z"
+        }
+      }
+    },
+    {
+      "sequence": 1936,
+      "at": "2026-12-14T13:57:04.898Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+        "review": {
+          "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+              "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+              "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+            }
+          ],
+          "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+          "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+          "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+          "createdAt": "2026-12-14T13:50:25.735Z",
+          "finishedAt": "2026-12-14T13:57:04.897Z"
+        }
+      }
+    },
+    {
+      "sequence": 1937,
+      "at": "2026-12-14T14:02:21.745Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+                "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+                "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+                "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1452",
+                "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+              }
+            ],
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+            "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+            "createdAt": "2026-12-14T13:36:06.735Z",
+            "finishedAt": "2026-12-14T13:42:04.567Z",
+            "invalidatedAt": "2026-12-14T13:48:48.786Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+                "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+                "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+              }
+            ],
+            "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+            "createdAt": "2026-12-14T13:50:25.735Z",
+            "finishedAt": "2026-12-14T13:57:04.897Z",
+            "invalidatedAt": "2026-12-14T14:02:21.745Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1938,
+      "at": "2026-12-14T14:02:48.868Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+        "submittedAt": "2026-12-14T14:02:48.868Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+            "at": "2026-12-14T14:02:48.842Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T14:02:21.926Z",
+                "finishedAt": "2026-12-14T14:02:48.636Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T14:02:21.926Z",
+            "finishedAt": "2026-12-14T14:02:48.636Z"
+          }
+        ],
+        "verifiedCommit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e"
+      }
+    },
+    {
+      "sequence": 1939,
+      "at": "2026-12-14T14:03:08.248Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+          "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+          "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+          "createdAt": "2026-12-14T14:03:08.248Z"
+        }
+      }
+    },
+    {
+      "sequence": 1940,
+      "at": "2026-12-14T14:09:04.821Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+        "review": {
+          "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:560",
+              "message": "T1182: On mobile, scroll down to the investment cards while automatic play runs and let a transfer window open. The clock stops, but the new event card appears above the visible area inside the home scroll pane. The shell provides no pill for this stop, so the owner can miss both the reason and the action. Keep the single card directly below the owner line and make it discoverable from the current scroll position."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:96",
+              "message": "T1182/T1183: On an automatic match eve before debut, use a 600px owner-line container and a 40px root font size. The one-row layout activates, but its 13rem text minimum, 96px actions minimum and 24px of gaps require 640px. The container clips the guide button to at most 4px of usable width. Select the stacked layout whenever the column minimums exceed the available width."
+            }
+          ],
+          "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+          "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+          "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+          "createdAt": "2026-12-14T14:03:08.248Z",
+          "finishedAt": "2026-12-14T14:09:04.821Z"
+        }
+      }
+    },
+    {
+      "sequence": 1941,
+      "at": "2026-12-14T14:19:10.063Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+                "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+                "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+                "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1452",
+                "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+              }
+            ],
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+            "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+            "createdAt": "2026-12-14T13:36:06.735Z",
+            "finishedAt": "2026-12-14T13:42:04.567Z",
+            "invalidatedAt": "2026-12-14T13:48:48.786Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+                "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+                "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+              }
+            ],
+            "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+            "createdAt": "2026-12-14T13:50:25.735Z",
+            "finishedAt": "2026-12-14T13:57:04.897Z",
+            "invalidatedAt": "2026-12-14T14:02:21.745Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:560",
+                "message": "T1182: On mobile, scroll down to the investment cards while automatic play runs and let a transfer window open. The clock stops, but the new event card appears above the visible area inside the home scroll pane. The shell provides no pill for this stop, so the owner can miss both the reason and the action. Keep the single card directly below the owner line and make it discoverable from the current scroll position."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:96",
+                "message": "T1182/T1183: On an automatic match eve before debut, use a 600px owner-line container and a 40px root font size. The one-row layout activates, but its 13rem text minimum, 96px actions minimum and 24px of gaps require 640px. The container clips the guide button to at most 4px of usable width. Select the stacked layout whenever the column minimums exceed the available width."
+              }
+            ],
+            "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+            "createdAt": "2026-12-14T14:03:08.248Z",
+            "finishedAt": "2026-12-14T14:09:04.821Z",
+            "invalidatedAt": "2026-12-14T14:19:10.063Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1942,
+      "at": "2026-12-14T14:20:42.848Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+        "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+        "submittedAt": "2026-12-14T14:20:42.848Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+            "at": "2026-12-14T14:20:42.821Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T14:19:10.280Z",
+                "finishedAt": "2026-12-14T14:20:42.577Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T14:19:10.280Z",
+            "finishedAt": "2026-12-14T14:20:42.577Z"
+          }
+        ],
+        "verifiedCommit": "77b5553dcd7c90ad287fb8215fdde34337a055ab"
+      }
+    },
+    {
+      "sequence": 1943,
+      "at": "2026-12-14T14:21:03.910Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "a7f725e1-91dd-4742-aab1-7968658cfa12",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+          "createdAt": "2026-12-14T14:21:03.910Z"
+        }
+      }
+    },
+    {
+      "sequence": 1944,
+      "at": "2026-12-14T14:26:50.590Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The 600px layout now stacks at a 40px root font, and a window stop reveals its card when Home is already visible. The submitted commit passed the recorded task checks, and code inspection found two remaining issues with card discovery and focus return.",
+        "review": {
+          "id": "a7f725e1-91dd-4742-aab1-7968658cfa12",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The 600px layout now stacks at a 40px root font, and a window stop reveals its card when Home is already visible. The submitted commit passed the recorded task checks, and code inspection found two remaining issues with card discovery and focus return.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:594",
+              "message": "T1182. Scroll Home down to the investment cards, leave for Team while automatic play runs, let a transfer window open, then return Home. ClubHub mounts the card as soon as the route changes, while App can still hide Home behind the deferred page. The reveal is recorded even though scrollIntoView has no visible target, so the card can stay above the restored scroll position after the shell pill disappears. Run the reveal after Home is visible and scroll restoration has finished, then record it as complete."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:447",
+              "message": "T1182. With one approval waiting on a quiet day, open 결재함 from the owner line, resolve the last request, then close the refreshed queue with Escape. The line removes its button when it changes to nothing waiting. The dialog's only return target is that disconnected button, so keyboard focus falls back to the document. Return focus to the persistent transport 결재함 button when the original launcher disappears."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:112",
+              "message": "T1183. Open the guide in Arabic and its step badges still use ASCII 01–05 because the numbers bypass locale formatting. Use the shared number formatter with two-digit padding if the badges are retained."
+            }
+          ],
+          "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+          "createdAt": "2026-12-14T14:21:03.910Z",
+          "finishedAt": "2026-12-14T14:26:50.590Z"
+        }
+      }
+    },
+    {
+      "sequence": 1945,
+      "at": "2026-12-14T14:35:26.718Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+                "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+                "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+                "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1452",
+                "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+              }
+            ],
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+            "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+            "createdAt": "2026-12-14T13:36:06.735Z",
+            "finishedAt": "2026-12-14T13:42:04.567Z",
+            "invalidatedAt": "2026-12-14T13:48:48.786Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+                "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+                "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+              }
+            ],
+            "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+            "createdAt": "2026-12-14T13:50:25.735Z",
+            "finishedAt": "2026-12-14T13:57:04.897Z",
+            "invalidatedAt": "2026-12-14T14:02:21.745Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:560",
+                "message": "T1182: On mobile, scroll down to the investment cards while automatic play runs and let a transfer window open. The clock stops, but the new event card appears above the visible area inside the home scroll pane. The shell provides no pill for this stop, so the owner can miss both the reason and the action. Keep the single card directly below the owner line and make it discoverable from the current scroll position."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:96",
+                "message": "T1182/T1183: On an automatic match eve before debut, use a 600px owner-line container and a 40px root font size. The one-row layout activates, but its 13rem text minimum, 96px actions minimum and 24px of gaps require 640px. The container clips the guide button to at most 4px of usable width. Select the stacked layout whenever the column minimums exceed the available width."
+              }
+            ],
+            "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+            "createdAt": "2026-12-14T14:03:08.248Z",
+            "finishedAt": "2026-12-14T14:09:04.821Z",
+            "invalidatedAt": "2026-12-14T14:19:10.063Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "a7f725e1-91dd-4742-aab1-7968658cfa12",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The 600px layout now stacks at a 40px root font, and a window stop reveals its card when Home is already visible. The submitted commit passed the recorded task checks, and code inspection found two remaining issues with card discovery and focus return.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:594",
+                "message": "T1182. Scroll Home down to the investment cards, leave for Team while automatic play runs, let a transfer window open, then return Home. ClubHub mounts the card as soon as the route changes, while App can still hide Home behind the deferred page. The reveal is recorded even though scrollIntoView has no visible target, so the card can stay above the restored scroll position after the shell pill disappears. Run the reveal after Home is visible and scroll restoration has finished, then record it as complete."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:447",
+                "message": "T1182. With one approval waiting on a quiet day, open 결재함 from the owner line, resolve the last request, then close the refreshed queue with Escape. The line removes its button when it changes to nothing waiting. The dialog's only return target is that disconnected button, so keyboard focus falls back to the document. Return focus to the persistent transport 결재함 button when the original launcher disappears."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:112",
+                "message": "T1183. Open the guide in Arabic and its step badges still use ASCII 01–05 because the numbers bypass locale formatting. Use the shared number formatter with two-digit padding if the badges are retained."
+              }
+            ],
+            "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+            "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+            "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+            "createdAt": "2026-12-14T14:21:03.910Z",
+            "finishedAt": "2026-12-14T14:26:50.590Z",
+            "invalidatedAt": "2026-12-14T14:35:26.718Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1946,
+      "at": "2026-12-14T14:35:53.902Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "571e493c-a0cd-4117-af88-6c5ced01bc75",
+        "submittedAt": "2026-12-14T14:35:53.902Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a",
+            "at": "2026-12-14T14:35:53.878Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T14:35:26.901Z",
+                "finishedAt": "2026-12-14T14:35:53.672Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T14:35:26.901Z",
+            "finishedAt": "2026-12-14T14:35:53.672Z"
+          }
+        ],
+        "verifiedCommit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a"
+      }
+    },
+    {
+      "sequence": 1947,
+      "at": "2026-12-14T14:36:06.120Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "21c467cf-d2a2-4d85-ab89-414af72c444c",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "571e493c-a0cd-4117-af88-6c5ced01bc75",
+          "createdAt": "2026-12-14T14:36:06.120Z"
+        }
+      }
+    },
+    {
+      "sequence": 1948,
+      "at": "2026-12-14T14:42:41.562Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "The submission addresses the fifth review’s guide badge formatting, ordinary approval dismissal, and deferred reveal guard. All 12 locale packs and changed-file lint passed, while the actual scroll restoration remains unverified.",
+        "review": {
+          "id": "21c467cf-d2a2-4d85-ab89-414af72c444c",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "The submission addresses the fifth review’s guide badge formatting, ordinary approval dismissal, and deferred reveal guard. All 12 locale packs and changed-file lint passed, while the actual scroll restoration remains unverified.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:544",
+              "message": "T1183: Open the guide from Home while automatic play is approaching the first match, let debut complete, then dismiss the guide. Closing it removes the launcher in the same render, before Dialog attempts to restore focus on the next frame, so focus falls to the document. Track the actual launcher and restore focus to a persistent control when it has expired. Opening the guide from the menu after debut should also leave the Home offer absent."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/lib/lineLaunchers.ts:8",
+              "message": "T1182: Navigate from the owner office to Home, open the line’s approval queue, resolve the last request, then close the queue with browser Back. The office toolbar reappears before the transport in DOM order, and both render an approval-inbox button, so the fallback can focus the toolbar instead of the persistent transport button. Scope the lookup to the season transport."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:479",
+              "message": "T1182: In Arabic, a waiting approval shows D-3 in the Home line because the deadline is interpolated as a preformatted ASCII string. Preserve the queue’s D-n notation, pass the numeric days remaining to the presentation layer, and render it through a message resource and the shared locale number formatter."
+            },
+            {
+              "priority": "P2",
+              "where": "tests/e2e/growth-core.spec.ts:64",
+              "message": "T1182: The task hands real scroll restoration to CI, but the unit tests supply the shown signal themselves and the browser journey only checks that an event group renders. That assertion passes when the card is above the scrollport. Extend an existing window-stop journey to record a nonzero Home scroll, reach the stop off Home, and verify on return that the card is in the scrollport after restoration. Leave execution to CI."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1451",
+              "message": "T1183: In the design-system guide preview, press 위임 설정, 구단 전략판, 클럽하우스 or 팀 › 유소년. The guide closes, but the preview keeps rendering the glossary story and has no host for those destinations. Wire the four actions to their corresponding sample surfaces, as the news action already does, while keeping them inside the preview."
+            }
+          ],
+          "commit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "571e493c-a0cd-4117-af88-6c5ced01bc75",
+          "createdAt": "2026-12-14T14:36:06.120Z",
+          "finishedAt": "2026-12-14T14:42:41.562Z"
+        }
+      }
+    },
+    {
+      "sequence": 1949,
+      "at": "2026-12-14T14:52:34.765Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+                "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+                "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+                "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1452",
+                "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+              }
+            ],
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+            "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+            "createdAt": "2026-12-14T13:36:06.735Z",
+            "finishedAt": "2026-12-14T13:42:04.567Z",
+            "invalidatedAt": "2026-12-14T13:48:48.786Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+                "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+                "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+              }
+            ],
+            "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+            "createdAt": "2026-12-14T13:50:25.735Z",
+            "finishedAt": "2026-12-14T13:57:04.897Z",
+            "invalidatedAt": "2026-12-14T14:02:21.745Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:560",
+                "message": "T1182: On mobile, scroll down to the investment cards while automatic play runs and let a transfer window open. The clock stops, but the new event card appears above the visible area inside the home scroll pane. The shell provides no pill for this stop, so the owner can miss both the reason and the action. Keep the single card directly below the owner line and make it discoverable from the current scroll position."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:96",
+                "message": "T1182/T1183: On an automatic match eve before debut, use a 600px owner-line container and a 40px root font size. The one-row layout activates, but its 13rem text minimum, 96px actions minimum and 24px of gaps require 640px. The container clips the guide button to at most 4px of usable width. Select the stacked layout whenever the column minimums exceed the available width."
+              }
+            ],
+            "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+            "createdAt": "2026-12-14T14:03:08.248Z",
+            "finishedAt": "2026-12-14T14:09:04.821Z",
+            "invalidatedAt": "2026-12-14T14:19:10.063Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "a7f725e1-91dd-4742-aab1-7968658cfa12",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The 600px layout now stacks at a 40px root font, and a window stop reveals its card when Home is already visible. The submitted commit passed the recorded task checks, and code inspection found two remaining issues with card discovery and focus return.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:594",
+                "message": "T1182. Scroll Home down to the investment cards, leave for Team while automatic play runs, let a transfer window open, then return Home. ClubHub mounts the card as soon as the route changes, while App can still hide Home behind the deferred page. The reveal is recorded even though scrollIntoView has no visible target, so the card can stay above the restored scroll position after the shell pill disappears. Run the reveal after Home is visible and scroll restoration has finished, then record it as complete."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:447",
+                "message": "T1182. With one approval waiting on a quiet day, open 결재함 from the owner line, resolve the last request, then close the refreshed queue with Escape. The line removes its button when it changes to nothing waiting. The dialog's only return target is that disconnected button, so keyboard focus falls back to the document. Return focus to the persistent transport 결재함 button when the original launcher disappears."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:112",
+                "message": "T1183. Open the guide in Arabic and its step badges still use ASCII 01–05 because the numbers bypass locale formatting. Use the shared number formatter with two-digit padding if the badges are retained."
+              }
+            ],
+            "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+            "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+            "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+            "createdAt": "2026-12-14T14:21:03.910Z",
+            "finishedAt": "2026-12-14T14:26:50.590Z",
+            "invalidatedAt": "2026-12-14T14:35:26.718Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "21c467cf-d2a2-4d85-ab89-414af72c444c",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The submission addresses the fifth review’s guide badge formatting, ordinary approval dismissal, and deferred reveal guard. All 12 locale packs and changed-file lint passed, while the actual scroll restoration remains unverified.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:544",
+                "message": "T1183: Open the guide from Home while automatic play is approaching the first match, let debut complete, then dismiss the guide. Closing it removes the launcher in the same render, before Dialog attempts to restore focus on the next frame, so focus falls to the document. Track the actual launcher and restore focus to a persistent control when it has expired. Opening the guide from the menu after debut should also leave the Home offer absent."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/lib/lineLaunchers.ts:8",
+                "message": "T1182: Navigate from the owner office to Home, open the line’s approval queue, resolve the last request, then close the queue with browser Back. The office toolbar reappears before the transport in DOM order, and both render an approval-inbox button, so the fallback can focus the toolbar instead of the persistent transport button. Scope the lookup to the season transport."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:479",
+                "message": "T1182: In Arabic, a waiting approval shows D-3 in the Home line because the deadline is interpolated as a preformatted ASCII string. Preserve the queue’s D-n notation, pass the numeric days remaining to the presentation layer, and render it through a message resource and the shared locale number formatter."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/growth-core.spec.ts:64",
+                "message": "T1182: The task hands real scroll restoration to CI, but the unit tests supply the shown signal themselves and the browser journey only checks that an event group renders. That assertion passes when the card is above the scrollport. Extend an existing window-stop journey to record a nonzero Home scroll, reach the stop off Home, and verify on return that the card is in the scrollport after restoration. Leave execution to CI."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1451",
+                "message": "T1183: In the design-system guide preview, press 위임 설정, 구단 전략판, 클럽하우스 or 팀 › 유소년. The guide closes, but the preview keeps rendering the glossary story and has no host for those destinations. Wire the four actions to their corresponding sample surfaces, as the news action already does, while keeping them inside the preview."
+              }
+            ],
+            "commit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a",
+            "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+            "submissionId": "571e493c-a0cd-4117-af88-6c5ced01bc75",
+            "createdAt": "2026-12-14T14:36:06.120Z",
+            "finishedAt": "2026-12-14T14:42:41.562Z",
+            "invalidatedAt": "2026-12-14T14:52:34.765Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1950,
+      "at": "2026-12-14T14:53:57.545Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "46bdea22-dd53-471e-ae4d-0169dc5897dc",
+        "submittedAt": "2026-12-14T14:53:57.545Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "c37febd41211c0e11423f22b8e67ca08a9cb8189",
+            "at": "2026-12-14T14:53:57.519Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T14:52:34.945Z",
+                "finishedAt": "2026-12-14T14:53:57.290Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T14:52:34.945Z",
+            "finishedAt": "2026-12-14T14:53:57.290Z"
+          }
+        ],
+        "verifiedCommit": "c37febd41211c0e11423f22b8e67ca08a9cb8189"
+      }
+    },
+    {
+      "sequence": 1951,
+      "at": "2026-12-14T14:54:12.232Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "7fb79f5b-a9bc-4b60-b9ca-fa53c3ad3dd1",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "c37febd41211c0e11423f22b8e67ca08a9cb8189",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "46bdea22-dd53-471e-ae4d-0169dc5897dc",
+          "createdAt": "2026-12-14T14:54:12.232Z"
+        }
+      }
+    },
+    {
+      "sequence": 1952,
+      "at": "2026-12-14T15:00:51.909Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "Four sixth-review findings are resolved: guide focus after debut, approval focus scoping, localized deadlines, and the scroll-restoration journey handed to CI. The guide preview still opens the wrong growth surface, and the new approval action in the Home preview opens nothing.",
+        "review": {
+          "id": "7fb79f5b-a9bc-4b60-b9ca-fa53c3ad3dd1",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "Four sixth-review findings are resolved: guide focus after debut, approval focus scoping, localized deadlines, and the scroll-restoration journey handed to CI. The guide preview still opens the wrong growth surface, and the new approval action in the Home preview opens nothing.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1497",
+              "message": "T1183: In the workbench guide, click 팀 › 유소년. The preview renders the detailed academy management page, which lacks the Team directory’s 성장 column. The game correctly opens /team?view=academy. Render that same list with the academy tab selected inside the preview, and verify the growth column is present after clicking the step."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/design-system/stories.tsx:1216",
+              "message": "T1182: The Home story’s sample career has pending contract approvals. Clicking the owner line’s 결재함 sets the approval dialog request, but the story mounts no approval inbox host. The same action is inert in the guide’s Home sample. Mount the sample-backed approval inbox in both previews so the button opens the queue."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/app/ui/App.tsx:1335",
+              "message": "T1183: With the guide already loaded, reopen it from the HUD menu and dismiss it with Escape. The menu row unmounts during the handoff, so the guide can return focus to the document. This predates the lane. Use the HUD menu button as the return target for the menu-launched guide."
+            },
+            {
+              "priority": "P3",
+              "where": "T1182",
+              "message": "T1182 and T1183: Both result lines report 7,093 messages. The exact submitted commit’s verification receipt reports 7,094 across 12 locales, which the independent validator also confirmed. Update both result lines to match the receipt."
+            }
+          ],
+          "commit": "c37febd41211c0e11423f22b8e67ca08a9cb8189",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "46bdea22-dd53-471e-ae4d-0169dc5897dc",
+          "createdAt": "2026-12-14T14:54:12.232Z",
+          "finishedAt": "2026-12-14T15:00:51.909Z"
+        }
+      }
+    },
+    {
+      "sequence": 1953,
+      "at": "2026-12-14T15:09:02.196Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1ab356f9-60e4-4b71-96c5-7587baa647ba",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The wd14 receipt records passing task checks for both tasks on 8fc0e7f39, including all 12 locale packs, and the archive step supplies the result SHAs. I read the cited decisions using the cached GUSTA CLI and reviewed the browser journeys by inspection.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1117",
+                "message": "T1182: Stop on a transfer-window opening with an unread report and no match-eve report. EventCenter renders the inline report card above the entire ClubHub, so the agenda is below it even when a higher-priority approval is waiting. Put the agenda first in the rendered home and keep the window card and its action reachable below it."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/App.tsx:1307",
+                "message": "T1183: With match-eve reports disabled, open the guide while automatic play is running and let the first match settle. App passes milestone goals from an unsubscribed snapshot, and PlayGuide subscribes only to mode, so the debut mark can stay stale while the guide remains open. Subscribe the guide to the shown milestones and verify the mark updates in the same open instance."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/progression-settings.spec.ts:159",
+                "message": "T1182 and T1183: At 360px during uninterrupted play, a longer next opponent can wrap the agenda, and removing the guide offer on debut can collapse its action row. Both can move NEXT MATCH and its preparation control vertically. Subtracting the season card's top cancels that movement in the x10 test. Preserve the viewport position and its original assertion, or get an explicit product decision allowing the shift."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:397",
+                "message": "T1182: On a match eve or when nothing waits, the opponent is plain text and cannot open its team sheet. WEB-58 and the web guidance require club names to open the shared sheet. Resolve how that requirement fits WEB-11's one-action limit before accepting this exception."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:7174",
+                "message": "T1182: With overdue approvals and morale below baseline, morale can rise after a round because the overdue deduction is one term in the calculation. The agenda promises a net drop of that amount every round. Describe the per-round penalty accurately in the source and all packs, and align Indonesian and Turkish with the queue's round terminology."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:530",
+                "message": "T1182: The design-system Home story omits the controller, so the shared ClubHub silently drops its first block in that preview. Keep the agenda visible for the sample world to meet WEB-103. If wiring the story requires editing it, adjust the task's touches first."
+              },
+              {
+                "priority": "P2",
+                "where": "packages/contracts/src/source-messages.ts:3929",
+                "message": "T1183: The growth step opens the first-team list, which shows fatigue, and its copy lists the sections of Team without identifying where growth is displayed. Name the Youth tab's growth column in the localized step so the owner can find the measure WEB-16 promises."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:71",
+                "message": "T1183: The direct store call reaches the same notifications sheet as the menu in the game. In the standalone glossary preview, clicking it closes the guide and changes the store, but the preview has no CommunicationsCenter to open the sheet. Use the host-provided action from the task notes when wiring the preview."
+              }
+            ],
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "baseCommit": "252a143550a73d82e42f404c000ab206f6081cc1",
+            "submissionId": "d9d1faa7-c74c-4595-a230-bd59a4f86cbe",
+            "createdAt": "2026-12-14T13:07:32.870Z",
+            "finishedAt": "2026-12-14T13:13:51.291Z",
+            "invalidatedAt": "2026-12-14T13:32:41.706Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "4bb44949-5f2d-467a-9343-26f01f15016d",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Earlier findings 1, 2, 3, 5, 6 and 7 are resolved, including restoration of the original x10 viewport assertion. Findings 4 and 8 are partially resolved, the recorded task gate passed for the submitted commit, the 12-locale validation and lint passed independently, and browser journeys remain with CI.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:238",
+                "message": "T1182: On Home with an unfinished observation and an unread window-opening report on the shown day, press 다음 이벤트 and dismiss the resume dialog. Both EventCenter instances process the request, but dismissal clears only the shell's state. The hub still considers the resume dialog open and suppresses the window card, leaving the owner line reporting an event with no visible action. Share the dialog state across both render locations and verify that dismissal restores exactly one inline card."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:94",
+                "message": "T1182, earlier finding 4: Both fixture cases now render the shared ClubLink, but its 44px button sits inside a 32px container with hidden overflow. Its pointer target is clipped vertically, and on narrow layouts a long sentence can clip the opponent entirely. Keep the fixed line height and text clamp while reserving a visible, usable hit area for the team-sheet link in both cases."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:72",
+                "message": "T1183: During an automatic observation entered from the match-eve report, open the guide from Settings and choose 클럽하우스. The route change makes LiveSeason end the watch, and the controller restarts automatic progression. The mocked route test misses this side effect. Have the task owner reconcile the guide's no-start acceptance with WEB-18's existing watch-exit behavior, then verify the chosen behavior through the real route."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1452",
+                "message": "T1183, earlier finding 8: PlayGuide now calls only its host callback, and App wires it correctly. In the design-system guide preview, pressing 알림·뉴스 closes the guide and sets the news store, but that story mounts no CommunicationsCenter to display it. Wire the preview callback to a local host so the action opens the named surface."
+              }
+            ],
+            "commit": "fc289a446c3f810022a673d741bf502c421458d2",
+            "baseCommit": "e2f200017bb149b0d211c7909d5bd0c88b93f65d",
+            "submissionId": "7cda053c-2317-4049-b6d1-d935b43b156f",
+            "createdAt": "2026-12-14T13:36:06.735Z",
+            "finishedAt": "2026-12-14T13:42:04.567Z",
+            "invalidatedAt": "2026-12-14T13:48:48.786Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "7dbdcebe-f4f7-4faa-b43b-d7e848bda6c6",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The resume-dialog dismissal now restores exactly one inline card, the guide stays read-only during a watched match, and the design-system news action opens its sheet. The club link has its full 44px height, but horizontal clipping remains after the passing task gate and five isolated unit-file checks.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/widgets/event-center/ui/EventCenter.tsx:264",
+                "message": "T1182: In manual mode, use 다음 이벤트 to resume an unfinished match, then return home before playback finishes. Entering the match unmounts the shell without clearing the shared resume key. On return, EventCenter mounts the stale resume dialog and takes focus before its effect clears the key. Clear the dialog state when its shell unmounts so returning home leaves focus alone and the resume dialog waits for another 다음 이벤트 request."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:67",
+                "message": "T1182 and T1183: On the first automatic match eve in French, the report and guide buttons can overflow the owner line at 360px. Just above the 760px breakpoint, the desktop sidebar and the widths of the heading and buttons can collapse the text column and hide the opponent link. Keep the fixed line height and prose clamp while reserving a usable hit area for the club link in both fixture cases and keeping both actions reachable."
+              }
+            ],
+            "commit": "3c2adfb6e0e32c532c074ac301747fa65f05dde6",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "e4760cab-19ca-49e0-b664-2e5ceab0aba6",
+            "createdAt": "2026-12-14T13:50:25.735Z",
+            "finishedAt": "2026-12-14T13:57:04.897Z",
+            "invalidatedAt": "2026-12-14T14:02:21.745Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "6ceee62e-f5b3-49fd-9f0f-d342f4213e3c",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The stale resume dialog is fixed, and the container query addresses both reported widths at the default text size. All 105 focused unit tests, ESLint and validation of all 12 locale packs passed using the implementation worktree’s dependencies. Code inspection found two remaining layout regressions.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:560",
+                "message": "T1182: On mobile, scroll down to the investment cards while automatic play runs and let a transfer window open. The clock stops, but the new event card appears above the visible area inside the home scroll pane. The shell provides no pill for this stop, so the owner can miss both the reason and the action. Keep the single card directly below the owner line and make it discoverable from the current scroll position."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.module.css:96",
+                "message": "T1182/T1183: On an automatic match eve before debut, use a 600px owner-line container and a 40px root font size. The one-row layout activates, but its 13rem text minimum, 96px actions minimum and 24px of gaps require 640px. The container clips the guide button to at most 4px of usable width. Select the stacked layout whenever the column minimums exceed the available width."
+              }
+            ],
+            "commit": "a7d5ed0817759412f2a7da6ae7633f4ebc1c8d2e",
+            "baseCommit": "282e8df09d6f441f0ab696f56b010f2b6d003b8d",
+            "submissionId": "8dfc754c-34c8-4c3d-b95d-d00b60033c61",
+            "createdAt": "2026-12-14T14:03:08.248Z",
+            "finishedAt": "2026-12-14T14:09:04.821Z",
+            "invalidatedAt": "2026-12-14T14:19:10.063Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "a7f725e1-91dd-4742-aab1-7968658cfa12",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The 600px layout now stacks at a 40px root font, and a window stop reveals its card when Home is already visible. The submitted commit passed the recorded task checks, and code inspection found two remaining issues with card discovery and focus return.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:594",
+                "message": "T1182. Scroll Home down to the investment cards, leave for Team while automatic play runs, let a transfer window open, then return Home. ClubHub mounts the card as soon as the route changes, while App can still hide Home behind the deferred page. The reveal is recorded even though scrollIntoView has no visible target, so the card can stay above the restored scroll position after the shell pill disappears. Run the reveal after Home is visible and scroll restoration has finished, then record it as complete."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:447",
+                "message": "T1182. With one approval waiting on a quiet day, open 결재함 from the owner line, resolve the last request, then close the refreshed queue with Escape. The line removes its button when it changes to nothing waiting. The dialog's only return target is that disconnected button, so keyboard focus falls back to the document. Return focus to the persistent transport 결재함 button when the original launcher disappears."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/widgets/play-guide/ui/PlayGuide.tsx:112",
+                "message": "T1183. Open the guide in Arabic and its step badges still use ASCII 01–05 because the numbers bypass locale formatting. Use the shared number formatter with two-digit padding if the badges are retained."
+              }
+            ],
+            "commit": "77b5553dcd7c90ad287fb8215fdde34337a055ab",
+            "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+            "submissionId": "9c3d31d7-ec88-48ec-a83e-af6f54105cd3",
+            "createdAt": "2026-12-14T14:21:03.910Z",
+            "finishedAt": "2026-12-14T14:26:50.590Z",
+            "invalidatedAt": "2026-12-14T14:35:26.718Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "21c467cf-d2a2-4d85-ab89-414af72c444c",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "The submission addresses the fifth review’s guide badge formatting, ordinary approval dismissal, and deferred reveal guard. All 12 locale packs and changed-file lint passed, while the actual scroll restoration remains unverified.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:544",
+                "message": "T1183: Open the guide from Home while automatic play is approaching the first match, let debut complete, then dismiss the guide. Closing it removes the launcher in the same render, before Dialog attempts to restore focus on the next frame, so focus falls to the document. Track the actual launcher and restore focus to a persistent control when it has expired. Opening the guide from the menu after debut should also leave the Home offer absent."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/lib/lineLaunchers.ts:8",
+                "message": "T1182: Navigate from the owner office to Home, open the line’s approval queue, resolve the last request, then close the queue with browser Back. The office toolbar reappears before the transport in DOM order, and both render an approval-inbox button, so the fallback can focus the toolbar instead of the persistent transport button. Scope the lookup to the season transport."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/clubhouse/ui/ClubHub.tsx:479",
+                "message": "T1182: In Arabic, a waiting approval shows D-3 in the Home line because the deadline is interpolated as a preformatted ASCII string. Preserve the queue’s D-n notation, pass the numeric days remaining to the presentation layer, and render it through a message resource and the shared locale number formatter."
+              },
+              {
+                "priority": "P2",
+                "where": "tests/e2e/growth-core.spec.ts:64",
+                "message": "T1182: The task hands real scroll restoration to CI, but the unit tests supply the shown signal themselves and the browser journey only checks that an event group renders. That assertion passes when the card is above the scrollport. Extend an existing window-stop journey to record a nonzero Home scroll, reach the stop off Home, and verify on return that the card is in the scrollport after restoration. Leave execution to CI."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1451",
+                "message": "T1183: In the design-system guide preview, press 위임 설정, 구단 전략판, 클럽하우스 or 팀 › 유소년. The guide closes, but the preview keeps rendering the glossary story and has no host for those destinations. Wire the four actions to their corresponding sample surfaces, as the news action already does, while keeping them inside the preview."
+              }
+            ],
+            "commit": "2b7924ebbb19dd72574e66c9db4842b7b66ea88a",
+            "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+            "submissionId": "571e493c-a0cd-4117-af88-6c5ced01bc75",
+            "createdAt": "2026-12-14T14:36:06.120Z",
+            "finishedAt": "2026-12-14T14:42:41.562Z",
+            "invalidatedAt": "2026-12-14T14:52:34.765Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "7fb79f5b-a9bc-4b60-b9ca-fa53c3ad3dd1",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "Four sixth-review findings are resolved: guide focus after debut, approval focus scoping, localized deadlines, and the scroll-restoration journey handed to CI. The guide preview still opens the wrong growth surface, and the new approval action in the Home preview opens nothing.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1497",
+                "message": "T1183: In the workbench guide, click 팀 › 유소년. The preview renders the detailed academy management page, which lacks the Team directory’s 성장 column. The game correctly opens /team?view=academy. Render that same list with the academy tab selected inside the preview, and verify the growth column is present after clicking the step."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/design-system/stories.tsx:1216",
+                "message": "T1182: The Home story’s sample career has pending contract approvals. Clicking the owner line’s 결재함 sets the approval dialog request, but the story mounts no approval inbox host. The same action is inert in the guide’s Home sample. Mount the sample-backed approval inbox in both previews so the button opens the queue."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/app/ui/App.tsx:1335",
+                "message": "T1183: With the guide already loaded, reopen it from the HUD menu and dismiss it with Escape. The menu row unmounts during the handoff, so the guide can return focus to the document. This predates the lane. Use the HUD menu button as the return target for the menu-launched guide."
+              },
+              {
+                "priority": "P3",
+                "where": "T1182",
+                "message": "T1182 and T1183: Both result lines report 7,093 messages. The exact submitted commit’s verification receipt reports 7,094 across 12 locales, which the independent validator also confirmed. Update both result lines to match the receipt."
+              }
+            ],
+            "commit": "c37febd41211c0e11423f22b8e67ca08a9cb8189",
+            "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+            "submissionId": "46bdea22-dd53-471e-ae4d-0169dc5897dc",
+            "createdAt": "2026-12-14T14:54:12.232Z",
+            "finishedAt": "2026-12-14T15:00:51.909Z",
+            "invalidatedAt": "2026-12-14T15:09:02.196Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1954,
+      "at": "2026-12-14T15:09:32.928Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "77de75a3-7d4a-4a79-8848-f5f8f7a052aa",
+        "submittedAt": "2026-12-14T15:09:32.928Z",
+        "steps": [
+          {
+            "taskId": "T1182",
+            "commit": "8fc0e7f39221557d4c30b4f7f7bf9a6aa15ed5cb",
+            "at": "2026-12-14T13:07:11.717Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T13:05:36.804Z",
+                "finishedAt": "2026-12-14T13:07:11.490Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1183",
+            "commit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321",
+            "at": "2026-12-14T15:09:32.898Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T15:09:02.410Z",
+                "finishedAt": "2026-12-14T15:09:32.665Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T15:09:02.410Z",
+            "finishedAt": "2026-12-14T15:09:32.665Z"
+          }
+        ],
+        "verifiedCommit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321"
+      }
+    },
+    {
+      "sequence": 1955,
+      "at": "2026-12-14T15:09:43.026Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c0dd92fa-33ad-4ecf-ba4c-2b26f2fcaf83",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "77de75a3-7d4a-4a79-8848-f5f8f7a052aa",
+          "createdAt": "2026-12-14T15:09:43.026Z"
+        }
+      }
+    },
+    {
+      "sequence": 1956,
+      "at": "2026-12-14T15:15:02.493Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c0dd92fa-33ad-4ecf-ba4c-2b26f2fcaf83",
+          "owner": "r-codex",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "All four seventh-review findings are resolved. The guide preview opens the Team academy directory with its growth column, both Home previews host the approval queue, the menu-launched guide returns focus to the HUD menu, and both result lines match the validated total of 7,094 messages across 12 locales. Focused unit checks and lint on changed files passed, with browser journeys left to CI.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "apps/web/src/design-system/client.ts:129",
+              "message": "T1182: If either Home preview is given an automatic match-eve sample that shows 보고 열기, clicking it will throw because the preview controller lacks openMatchReport. The current sample never renders that action. If the sample is extended to cover it, have the preview controller raise eventRequest without sending a command."
+            }
+          ],
+          "commit": "040573d8c36348f9cfce0fc55f4064fbcbc4b321",
+          "baseCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+          "submissionId": "77de75a3-7d4a-4a79-8848-f5f8f7a052aa",
+          "createdAt": "2026-12-14T15:09:43.026Z",
+          "finishedAt": "2026-12-14T15:15:02.493Z"
+        }
+      }
+    },
+    {
+      "sequence": 1957,
+      "at": "2026-12-14T15:15:08.568Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

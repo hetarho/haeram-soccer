@@ -75,6 +75,25 @@ for (const viewport of [
           element.previousElementSibling?.getAttribute('data-home-part') === 'season-card',
       ),
     ).toBe(true);
+    // Home opens with one line stating what waits for the owner, above the season card; a new
+    // automatic career has nothing waiting and names its first fixture (→WEB-11).
+    const ownerLine = hub.getByRole('region', { name: '구단주 현안', exact: true });
+    await expect(ownerLine).toContainText('결재·보고 없음');
+    await expect(ownerLine).toContainText('자동 모드에서는 모든 업무를 위임해요.');
+    // The line is the hub's first child; an observation's card slot, empty here, may follow it.
+    expect(
+      await hub.evaluate((element) => [
+        element.firstElementChild?.getAttribute('data-home-part'),
+        ...[...element.children]
+          .map((child) => child.getAttribute('data-home-part'))
+          .filter(Boolean)
+          .slice(1, 2),
+      ]),
+    ).toEqual(['agenda', 'season-card']);
+    await expect(hub.getByTestId('event-group')).toHaveCount(0);
+    const lineBox = (await ownerLine.boundingBox())!;
+    expect(lineBox.x + lineBox.width).toBeLessThanOrEqual(viewport.width);
+    expect(lineBox.y + lineBox.height).toBeLessThanOrEqual(progressBox.y);
     if (viewport.width <= 460) {
       // The opponent can use the full width. Date and tactics sit beside the report below it.
       const facts = (await nextCard.getByRole('paragraph').boundingBox())!;

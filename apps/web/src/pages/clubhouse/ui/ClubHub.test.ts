@@ -1,36 +1,49 @@
 import { captureRender } from '../../../shared/lib/render.testkit';
-import { createElement } from 'react';
+import { createElement, isValidElement, type ReactElement } from 'react';
+import { createStore } from 'zustand/vanilla';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import type { ClientState } from '../../../runtime/client';
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
-import { approvalRequests, overdueSummary } from '../../../runtime/progression';
+import {
+  approvalRequests,
+  overdueSummary,
+  type ProgressionController,
+  type ProgressionState,
+} from '../../../runtime/progression';
+import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
+import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import {
   ClubHub,
   ClubSituation,
   NextMatchCard,
   OfficeEntrance,
   OfficeTeam,
+  OwnerLine,
   SeasonCard,
   CupBriefing,
 } from './ClubHub';
 import type { GameClient } from '../../../runtime/client';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import english from '../../../../public/presentation/locales/en-GB.json';
+import arabic from '../../../../public/presentation/locales/ar-SA.json';
+import { setLocaleFormatters } from '../../../presentation/format';
 import localeRegistry from '../../../../public/presentation/locales/index.json';
 import type { LocalePack } from '../../../presentation/contracts';
 import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
 import { clubSituation, type SituationFact } from '../../../entities/player';
-import { openCupSeason } from '../../../shared/routing/state';
+import { openApprovalInbox, openCupSeason } from '../../../shared/routing/state';
 import { ownLeagueProgress } from '../../../entities/league';
+import { EventCenter } from '../../../widgets/event-center';
 
 vi.mock('../../../shared/routing/state', async (original) => ({
   ...(await original<typeof import('../../../shared/routing/state')>()),
   openCupSeason: vi.fn(),
+  openApprovalInbox: vi.fn(),
 }));
 
 vi.mock('../../../presentation/react', async (importOriginal) => ({
@@ -54,6 +67,11 @@ vi.mock('../../../entities/player/lib/teamState', async (importOriginal) => ({
 // The artwork adapter resolves theme resources; these units only place its reserved slot.
 vi.mock('../../../entities/office/ui/FacilityArt', () => ({
   FacilityArt: ({ kind }: { kind: string }) => createElement('span', { 'data-facility-art': kind }),
+}));
+// Match presentation is its own store; the line only asks whether an observation is unfinished.
+vi.mock('../../../runtime/matchView', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../runtime/matchView')>()),
+  useUnfinishedPlayback: vi.fn(() => undefined),
 }));
 // The approval read model is the queue's own; the entrance only states its counts.
 vi.mock('../../../runtime/progression', async (importOriginal) => ({
@@ -365,6 +383,16 @@ describe('home office entrance (→WEB-11/72)', () => {
   });
 });
 
+/** A clock the line reads: stopped unless `running`; its report request is recorded. */
+function clock(running = false) {
+  const store = createStore<ProgressionState>(
+    () => ({ running, eventRequest: 0 }) as ProgressionState,
+  );
+  return { store, openMatchReport: vi.fn() } as unknown as ProgressionController & {
+    openMatchReport: ReturnType<typeof vi.fn>;
+  };
+}
+
 describe('the home briefing and the office team content (→WEB-11/39)', () => {
   const client = {} as GameClient;
   const facts: SituationFact[] = [
@@ -377,10 +405,13 @@ describe('the home briefing and the office team content (→WEB-11/39)', () => {
     gameStore.setState({ clockRunning: true });
     const w = world();
     w.tables = {} as World['tables'];
-    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client }));
-    const season = markup.indexOf('data-home-part="season-card"'),
+    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() }));
+    const line = markup.indexOf('data-home-part="agenda"'),
+      season = markup.indexOf('data-home-part="season-card"'),
       fixture = markup.indexOf('data-home-part="fixture"'),
       office = markup.indexOf('data-home-part="office"');
+    expect(line).toBeGreaterThan(-1);
+    expect(line).toBeLessThan(season);
     expect(season).toBeGreaterThan(-1);
     expect(season).toBeLessThan(fixture);
     expect(fixture).toBeLessThan(office);
@@ -442,5 +473,364 @@ describe('current competition briefing markup', () => {
     expect(markup).toContain('대진 정보 없음');
     expect(markup.match(/data-ui="card"/g)).toHaveLength(2);
     expect(markup.match(/미참가/g)).toHaveLength(1);
+  });
+});
+
+describe("home's first line: what waits for the owner (→WEB-11)", () => {
+  const client = {} as GameClient;
+  /** Our minimal world in `mode`; day 6 is the eve of its day-7 fixture. */
+  const at = (mode: 'automatic' | 'manual', day = 3) => {
+    const w = world();
+    w.settings = { ...defaultSettings(), mode };
+    w.calendar = { day } as World['calendar'];
+    w.tables = {} as World['tables'];
+    return w;
+  };
+  /** The line reads the shown world, as the controls do. */
+  const show = (w: World) => gameStore.setState({ view: { world: w } as View });
+  const line = (w: World, controller = clock()) => {
+    show(w);
+    return renderToStaticMarkup(createElement(OwnerLine, { w, controller }));
+  };
+  const buttons = (node: unknown): ReactElement<{ onClick: (event: unknown) => void }>[] => {
+    if (Array.isArray(node)) return node.flatMap(buttons);
+    if (!isValidElement(node)) return [];
+    const children = buttons((node.props as { children?: unknown }).children);
+    return node.type === 'button' ? [node as never, ...children] : children;
+  };
+  const actions = (w: World, controller = clock()) => {
+    show(w);
+    return buttons(captureRender(() => OwnerLine({ w, controller })));
+  };
+  const isAction = (button: ReactElement) =>
+    (button.props as Record<string, unknown>)['data-agenda-action'] !== undefined;
+  const press = (button: ReactElement<{ onClick: (event: unknown) => void }>) =>
+    button.props.onClick({ currentTarget: { focus: vi.fn() } });
+  const window = (w: World) => {
+    w.settings!.observations.windowOpen = true;
+    w.inbox = [
+      {
+        id: 'window',
+        kind: 'window-open',
+        year: w.year,
+        day: 3,
+        title: '여름 이적시장 개장',
+        detail: '',
+        attention: true,
+      },
+    ] as World['inbox'];
+    return w;
+  };
+  beforeEach(() => {
+    vi.mocked(approvalRequests).mockReturnValue([]);
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 0, morale: 0 });
+    vi.mocked(openApprovalInbox).mockClear();
+  });
+  afterEach(() => vi.mocked(useUnfinishedPlayback).mockReturnValue(undefined));
+
+  it('is the first block of home, above the season card', () => {
+    const w = at('automatic');
+    show(w);
+    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() }));
+    expect(markup).toMatch(
+      /^<section[^>]*data-testid="club-hub"[^>]*><section[^>]*data-home-part="agenda"/,
+    );
+    expect(markup.indexOf('data-home-part="agenda"')).toBeLessThan(
+      markup.indexOf('data-home-part="season-card"'),
+    );
+    expect(markup).toContain('aria-label="구단주 현안"');
+  });
+
+  it('opens 결재함 for overdue approvals, stating their count and the morale they cost', () => {
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }, { id: 'b' }] as ReturnType<
+      typeof approvalRequests
+    >);
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 2, morale: 4 });
+    const w = at('manual', 6);
+    const markup = line(w);
+    expect(markup).toContain('data-agenda="overdue"');
+    expect(markup).toContain('data-tone="warn"');
+    expect(markup).toContain('지연 2');
+    // The queue heading's own terms: what each round costs, never a promised net fall.
+    expect(markup).toContain('기한을 넘긴 결재 2건 · 라운드마다 분위기 −4');
+    expect(markup).not.toContain('떨어져요');
+    const [inbox, ...more] = actions(w);
+    expect(more).toHaveLength(0);
+    press(inbox);
+    expect(openApprovalInbox).toHaveBeenCalledOnce();
+  });
+
+  it('opens 결재함 for waiting approvals, stating their count and the nearest 결재 기한', () => {
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }, { id: 'b' }, { id: 'c' }] as never);
+    const w = at('manual', 6);
+    w.approvalWaits = { a: 1, b: 5, c: 2 };
+    const markup = line(w);
+    expect(markup).toContain('결재 대기 3건');
+    expect(markup).toMatch(
+      /<span class="_agendaProse_[^"]*">가장 급한 결재의 기한: <\/span><bdi>D-2<\/bdi>/,
+    );
+    // The queue's D-n notation with the days in the reader's own digits.
+    const loaded = createLoadedLocale(
+      validateRegistry(localeRegistry, 'locale'),
+      arabic as LocalePack,
+      korean as LocalePack,
+    );
+    setTextLocale(loaded);
+    setLocaleFormatters(loaded.formatters);
+    try {
+      expect(line(w)).toContain('<bdi>D-٢</bdi>');
+    } finally {
+      setTextLocale();
+      setLocaleFormatters();
+    }
+    expect(markup.match(/<button/g)).toHaveLength(1);
+    expect(markup).toMatch(
+      /<button[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
+    );
+  });
+
+  it('opens a match-eve report in automatic mode only, through the clock and with no command', () => {
+    const automatic = clock();
+    const w = at('automatic', 6);
+    const markup = line(w, automatic);
+    expect(markup).toContain('data-agenda="match-eve"');
+    expect(markup).toContain('경기 전날 보고');
+    expect(markup).toMatch(
+      /<span class="_agendaProse_[^"]*">내일 <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전이에요\.<\/span>/,
+    );
+    const [report, ...more] = actions(w, automatic).filter(isAction);
+    expect(more).toHaveLength(0);
+    press(report);
+    expect(automatic.openMatchReport).toHaveBeenCalledOnce();
+    // Manual mode reopens the report through 다음 이벤트, so the line states it without an action.
+    const manual = line(at('manual', 6));
+    expect(manual).toContain('data-agenda="match-eve"');
+    expect(manual).not.toContain('data-agenda-action');
+  });
+
+  it('states a window-opening report without an action: its own card answers it', () => {
+    const markup = line(window(at('automatic')));
+    expect(markup).toContain('data-agenda="window"');
+    expect(markup).toContain('여름 이적시장 개장 보고가 올라왔어요.');
+    expect(markup).not.toContain('<button');
+  });
+
+  it('lets the card ask for a reveal only while home is shown and restored (→WEB-11/42)', () => {
+    const w = window(at('automatic'));
+    show(w);
+    const card = (shown: boolean) => {
+      const found: ReactElement<{ onShown?: () => void }>[] = [];
+      const walk = (node: unknown) => {
+        if (Array.isArray(node)) return node.forEach(walk);
+        if (!isValidElement(node)) return;
+        if (node.type === EventCenter) found.push(node as never);
+        walk((node.props as { children?: unknown }).children);
+      };
+      walk(captureRender(() => ClubHub({ w, client, controller: clock(), shown })));
+      expect(found).toHaveLength(1);
+      return found[0].props;
+    };
+    expect(card(false).onShown).toBeUndefined();
+    expect(card(true).onShown).toBeTypeOf('function');
+  });
+
+  it('keeps the line first on a window-opening stop, its card once after it and before the season card', () => {
+    const w = window(at('automatic'));
+    show(w);
+    const controller = clock();
+    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client, controller }));
+    expect(markup).toMatch(
+      /^<section[^>]*data-testid="club-hub"[^>]*><section[^>]*data-home-part="agenda"/,
+    );
+    const agenda = markup.indexOf('data-home-part="agenda"'),
+      card = markup.indexOf('data-testid="event-group"'),
+      season = markup.indexOf('data-home-part="season-card"');
+    expect(agenda).toBeLessThan(card);
+    expect(card).toBeLessThan(season);
+    expect(markup.match(/data-testid="event-group"/g)).toHaveLength(1);
+    // The shell's part on home brings no second card above the page; it keeps only dialogs.
+    const shell = renderToStaticMarkup(
+      createElement(EventCenter, { client, controller, part: 'dialogs' }),
+    );
+    expect(shell).toBe('');
+    // No stop, no card: the slot stays empty.
+    const calm = at('automatic');
+    show(calm);
+    const quiet = renderToStaticMarkup(createElement(ClubHub, { w: calm, client, controller }));
+    expect(quiet).not.toContain('event-group');
+  });
+
+  it('names a club as the usual club link, a 44px headline target counted apart from the action (→WEB-58)', () => {
+    const w = at('automatic', 6);
+    const markup = line(w);
+    expect(markup).toContain('aria-label="A Very Long Opponent Athletic Club 팀 정보"');
+    const links = markup.match(/<button data-ui="link"[^>]*>/g) ?? [];
+    expect(links).toHaveLength(1);
+    expect(links[0]).toMatch(/class="[^"]*_large_/);
+    expect(links[0]).not.toContain('data-agenda-action');
+    expect(markup.match(/data-agenda-action/g)).toHaveLength(1);
+    expect(actions(w).filter(isAction)).toHaveLength(1);
+  });
+
+  it('keeps one structure and set of classes whatever the line states or offers', () => {
+    const shape = (markup: string) =>
+      // Its parts in order of first appearance; a sentence may hold more than one prose run.
+      [...new Set([...markup.matchAll(/class="([^"]*_agenda[A-Za-z]*_[^"]*)"/g)].map((m) => m[1]))];
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 1, morale: 2 });
+    const overdue = shape(line(at('manual', 6)));
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 0, morale: 0 });
+    const waiting = shape(line(at('manual', 6)));
+    vi.mocked(approvalRequests).mockReturnValue([]);
+    const cases = [
+      overdue,
+      waiting,
+      shape(line(at('automatic', 6))),
+      shape(line(at('manual', 6))),
+      shape(line(window(at('automatic')))),
+      shape(line(at('automatic'))),
+      shape(line(at('manual'))),
+    ];
+    // Labels sit only inside the controls a case carries; the club link has its own classes.
+    const own = (name: string) => !/ClubLink|link|_agendaLabel_/i.test(name);
+    const parts = cases[0].filter(own);
+    for (const part of [
+      'agenda',
+      'agendaBody',
+      'agendaLead',
+      'agendaText',
+      'agendaStatement',
+      'agendaProse',
+      'agendaNote',
+      'agendaActions',
+    ])
+      expect(
+        parts.some((name) => name.includes(`_${part}_`)),
+        part,
+      ).toBe(true);
+    for (const shown of cases) expect(shown.filter(own)).toEqual(parts);
+  });
+
+  it('says nothing waits with the next fixture, adding the staff-decide statement in automatic only', () => {
+    const automatic = line(at('automatic'));
+    expect(automatic).toContain('결재·보고 없음');
+    expect(automatic).toMatch(
+      /<span class="_agendaProse_[^"]*">다음 경기 (1950년 )?8월 8일 · <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전<\/span>/,
+    );
+    // With a loaded locale the line names month and day only: the HUD shows the year.
+    setTextLocale(
+      createLoadedLocale(
+        validateRegistry(localeRegistry, 'locale'),
+        english as LocalePack,
+        korean as LocalePack,
+      ),
+    );
+    try {
+      const loaded = line(at('automatic'));
+      expect(loaded).toMatch(/>Next match 8 August · <\/span>/);
+      expect(loaded).not.toContain('1950');
+    } finally {
+      setTextLocale();
+    }
+    // The mode's rule sits on its own row, not squeezed beside the sentence.
+    expect(automatic).toMatch(
+      /<p class="_agendaNote_[^"]*">자동 모드에서는 모든 업무를 위임해요\./,
+    );
+    expect(automatic.indexOf('_agendaNote_')).toBeGreaterThan(automatic.indexOf('</p>'));
+    expect(automatic).not.toContain('data-agenda-action');
+    const manual = line(at('manual'));
+    expect(manual).toContain('결재·보고 없음');
+    expect(manual).not.toContain('자동 모드에서는');
+    const empty = at('manual');
+    empty.fixtures = [];
+    expect(line(empty)).toContain('다음 경기 일정은 아직 없어요.');
+  });
+
+  it('shows no countdown, play control or offer to resume an unfinished observation', () => {
+    const w = at('automatic', 6);
+    vi.mocked(useUnfinishedPlayback).mockReturnValue({
+      record: { id: 'live' },
+    } as ReturnType<typeof useUnfinishedPlayback>);
+    const markup = line(w);
+    expect(markup).toContain('data-agenda="clear"');
+    for (const banned of ['D-', '관전', '이어보기', 'data-pixel-icon', '다음 이벤트'])
+      expect(markup, banned).not.toContain(banned);
+    // The only control is the opponent's club link (→WEB-58), not an action.
+    expect(markup.match(/<button/g)).toHaveLength(1);
+    expect(markup).not.toContain('data-agenda-action');
+  });
+
+  it('still reads while the clock runs: 결재함 stays enabled and no report is stated yet', () => {
+    const eve = at('automatic', 6);
+    gameStore.setState({ clockRunning: false });
+    expect(line(eve)).toContain('data-agenda="match-eve"');
+    expect(line(eve, clock(true))).toContain('data-agenda="clear"');
+    // A stop still showing its computed days has not landed on the eve yet (→WEB-97).
+    gameStore.setState({ clockRunning: true });
+    expect(line(eve)).toContain('data-agenda="clear"');
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
+    const waiting = line(at('manual', 6), clock(true));
+    expect(waiting).toContain('data-agenda="waiting"');
+    expect(waiting).toMatch(
+      /<button[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
+    );
+    expect(waiting).not.toContain('disabled');
+  });
+
+  it('is gone once the career has ended, where the game-over page stands instead', () => {
+    const w = at('automatic');
+    w.ended = 'owner';
+    expect(line(w)).toBe('');
+    show(w);
+    expect(
+      renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() })),
+    ).not.toContain('data-home-part="agenda"');
+  });
+
+  it('offers the menu’s guide beside the matter until the first match, never opening it itself (→WEB-16)', () => {
+    const onGuide = vi.fn();
+    const offered = (w: World, debut: boolean, guideOpen = false) => {
+      gameStore.setState({
+        view: {
+          world: w,
+          milestones: { goals: [{ id: 'debut', done: debut }] },
+        } as unknown as View,
+      });
+      return renderToStaticMarkup(
+        createElement(ClubHub, { w, client, controller: clock(), onGuide, guideOpen }),
+      );
+    };
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
+    const waiting = at('manual', 6);
+    const first = offered(waiting, false);
+    const line = first.slice(
+      first.indexOf('data-home-part="agenda"'),
+      first.indexOf('season-card'),
+    );
+    // The matter keeps its one action; the guide sits beside it, a quieter button.
+    expect(line).toMatch(
+      /<button[^>]*data-ui="primary"[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
+    );
+    expect(line).toMatch(
+      /<button[^>]*data-ui="secondary"[^>]*aria-label="클럽 키우기 가이드"[^>]*><span class="_agendaLabel_[^"]*">가이드<\/span><\/button>/,
+    );
+    expect(onGuide).not.toHaveBeenCalled();
+    gameStore.setState({
+      view: { world: waiting, milestones: { goals: [{ id: 'debut', done: false }] } } as never,
+    });
+    const guide = buttons(
+      captureRender(() => OwnerLine({ w: waiting, controller: clock(), onGuide })),
+    ).at(-1)!;
+    press(guide);
+    expect(onGuide).toHaveBeenCalledOnce();
+    // Nothing waiting: the offer is the line's only control.
+    vi.mocked(approvalRequests).mockReturnValue([]);
+    expect(offered(at('automatic'), false).match(/<button[^>]*data-agenda-guide/g)).toHaveLength(1);
+    // Once the first match is played the offer is gone; the menu keeps the guide.
+    for (const w of [at('automatic'), at('manual', 6)])
+      expect(offered(w, true)).not.toContain('클럽 키우기 가이드');
+    // The guide opened from the menu after the first match brings no offer back to the line.
+    expect(offered(at('automatic'), true, true)).not.toContain('data-agenda-guide');
+    expect(onGuide).toHaveBeenCalledOnce();
   });
 });

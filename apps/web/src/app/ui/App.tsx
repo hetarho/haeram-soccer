@@ -45,6 +45,8 @@ import { taskAddress, useTaskMemory } from '../../shared/routing/taskMemory';
 import { ClubCrest } from '../../entities/club';
 import { GameOver } from '../../pages/game-over';
 import { ProgressControls } from '../../widgets/progress-controls';
+import { guideNavigation } from '../../widgets/play-guide/logic';
+import { useLineLaunchers } from '../../pages/clubhouse/logic';
 import { LiveSeason } from '../../pages/journal';
 // The clubhouse loads when a game is ready, outside the start/slot entry.
 const ClubHub = lazy(() =>
@@ -337,7 +339,22 @@ const ConnectedStart = memo(function ConnectedStart({
     />
   );
 });
-const ConnectedDashboard = memo(function ConnectedDashboard({ client }: { client: GameClient }) {
+const ConnectedDashboard = memo(function ConnectedDashboard({
+  client,
+  controller,
+  onGuide,
+  guideOpen,
+  shown,
+}: {
+  client: GameClient;
+  controller: ProgressionController;
+  /** Opens the same guide as the menu (→WEB-16). */
+  onGuide: () => void;
+  /** The guide is open: home's line returns its focus if its offer left meanwhile. */
+  guideOpen: boolean;
+  /** Home is on screen and its scroll restored. */
+  shown: boolean;
+}) {
   useTextLocale();
   const state = useContentState();
   const w = state.view!.world;
@@ -350,7 +367,14 @@ const ConnectedDashboard = memo(function ConnectedDashboard({ client }: { client
         </div>
       }
     >
-      <ClubHub w={w} client={client} />
+      <ClubHub
+        w={w}
+        client={client}
+        controller={controller}
+        onGuide={onGuide}
+        guideOpen={guideOpen}
+        shown={shown}
+      />
     </Suspense>
   );
 });
@@ -423,6 +447,7 @@ const GameHud = memo(function GameHud({
         playing && (
           <button
             data-ui="icon"
+            data-hud-menu
             className={s.hudMenu}
             aria-label={localizeValue(t('shell.menu'))}
             onClick={(event) => {
@@ -776,6 +801,14 @@ export function App() {
   // Club records stand alone; league and cups keep their this-season and past-records tabs.
   const changingView = contentPage !== page;
   const openMenu = useCallback(() => setMoreOpen(true), []);
+  // The menu and home's first line open the one guide; nothing opens it by itself (→WEB-16).
+  const openGuide = useCallback(() => setGuideOpen(true), []);
+  // The menu's row goes with the menu before the guide closes: the HUD menu takes its focus back.
+  const launchGuide = useLineLaunchers(guideOpen);
+  const openMenuGuide = useCallback(() => {
+    const row = document.activeElement;
+    launchGuide('guide', row instanceof HTMLElement ? row : document.body, openGuide);
+  }, [launchGuide, openGuide]);
   useEffect(() => {
     try {
       if (!isSecureContext || !crypto.subtle || !crypto.randomUUID)
@@ -954,6 +987,7 @@ export function App() {
   }, []);
   // The document never scrolls; each view scrolls inside the content region below the HUD.
   const scroller = useRef<HTMLDivElement>(null);
+  const [restoring, setRestoring] = useState(false);
   // Screens slide in from the side of the tab that was chosen, so navigation reads spatially.
   const previousPage = useRef(page);
   useEffect(() => {
@@ -988,7 +1022,12 @@ export function App() {
     const resize = new ResizeObserver(() => root.scrollTo({ top: desired }));
     const body = root.firstElementChild;
     if (desired && body) resize.observe(body);
-    const timer = window.setTimeout(() => resize.disconnect(), 500);
+    // Until the restoring window closes, nothing else may scroll the view (home's reveal waits).
+    setRestoring(!!desired);
+    const timer = window.setTimeout(() => {
+      resize.disconnect();
+      setRestoring(false);
+    }, 500);
     return () => {
       resize.disconnect();
       window.clearTimeout(timer);
@@ -1103,7 +1142,14 @@ export function App() {
         <div ref={scroller} className={s.scroller} data-testid="view-scroller">
           {localizeValue(
             client && controller && playing && !careerOver(w) && page !== 'match' && (
-              <EventCenter client={client} controller={controller} compact={page !== 'dashboard'} />
+              // Home places an observation's inline card under its first line itself (→WEB-11);
+              // the shell keeps only the dialogs and the pill there.
+              <EventCenter
+                client={client}
+                controller={controller}
+                compact={page !== 'dashboard'}
+                part={page === 'dashboard' ? 'dialogs' : undefined}
+              />
             ),
           )}
           {localizeValue(
@@ -1176,7 +1222,13 @@ export function App() {
                           hidden={contentPage !== 'dashboard'}
                           inert={changingView}
                         >
-                          <ConnectedDashboard client={client} />
+                          <ConnectedDashboard
+                            client={client}
+                            controller={controller}
+                            onGuide={openGuide}
+                            guideOpen={guideOpen}
+                            shown={contentPage === 'dashboard' && !changingView && !restoring}
+                          />
                         </div>
                       ),
                     )}
@@ -1265,7 +1317,7 @@ export function App() {
           <AppMenu
             onClose={() => setMoreOpen(false)}
             onNews={() => showNews('notifications')}
-            onGuide={() => setGuideOpen(true)}
+            onGuide={openMenuGuide}
             onGlossary={showGlossary}
             controller={playing ? controller : undefined}
             saveTools={
@@ -1287,9 +1339,13 @@ export function App() {
         ),
       )}
       {localizeValue(
-        guideOpen && w && (
+        guideOpen && w && controller && (
           <Suspense fallback={null}>
-            <PlayGuide goals={state.view!.milestones.goals} onClose={() => setGuideOpen(false)} />
+            <PlayGuide
+              controller={controller}
+              destinations={guideNavigation(() => showNews('notifications'))}
+              onClose={() => setGuideOpen(false)}
+            />
           </Suspense>
         ),
       )}

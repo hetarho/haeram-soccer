@@ -9,7 +9,7 @@ import { richMessage } from '../../../presentation/LocalizedMessage';
 import { eventDesk } from '../../../shared/routing/eventRouting';
 import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
-import { memo, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { memo, useEffect, useId, useRef, type ReactNode } from 'react';
 import type {
   InboxItem,
   Player,
@@ -55,6 +55,7 @@ import { fadeOutOnRemove } from '../../../shared/ui/motion';
 import { watchNextMatch } from '../lib/watch';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { MatchReportCard } from './MatchReportCard';
+import { revealOnce, useEventDialog } from '../lib/dialog';
 import {
   NewsQuietToggle,
   NewsList,
@@ -216,10 +217,24 @@ export const EventCenter = memo(function EventCenter({
   client,
   controller,
   compact = false,
+  part,
+  onShown,
 }: {
   client: GameClient;
   controller: ProgressionController;
   compact?: boolean;
+  /**
+   * Home splits the center (→WEB-11): the shell keeps its dialogs and pill (`dialogs`) and the
+   * hub places the inline card under its first line (`card`). The open dialog is one shared
+   * state: only the shell's part opens or closes it, and the card reads it.
+   */
+  part?: 'dialogs' | 'card';
+  /**
+   * The card part calls it once for each stop's inline card, the first time it is passed while
+   * that card is shown. A host still hidden or restoring its scroll passes none, so nothing is
+   * recorded until it can actually bring the card into view (→WEB-11/42).
+   */
+  onShown?: () => void;
 }) {
   useTextLocale();
   const w = useGameState((state) => state.view?.world);
@@ -229,7 +244,10 @@ export const EventCenter = memo(function EventCenter({
   // still to be shown.
   const stopping = useGameState((state) => !!state.clockRunning);
   const running = useProgression(controller, (state) => state.running) || stopping;
-  const [opened, setOpened] = useState<string>();
+  const opened = useEventDialog((state) => state.opened);
+  const setOpened = useEventDialog((state) => state.setOpened);
+  // The hub's card only reads: requests, page changes and the eve's own opening are the shell's.
+  const owner = part !== 'card';
   const eventRequest = useProgression(controller, (state) => state.eventRequest);
   const previousRequest = useRef(eventRequest);
   const page = useNavigation((state) => state.page);
@@ -250,18 +268,37 @@ export const EventCenter = memo(function EventCenter({
   // report behind its pill instead of opening it over the office.
   const reportOn = !!w && settingsOf(w).observations.matchEve;
   const quietDay = useRef<string>(undefined);
-  useEffect(() => setOpened(undefined), [page]);
+  // The open dialog belongs to the shell's part: it starts closed and closes again whenever its
+  // owner's boundary moves — a page change, another world, a running clock, or the owner leaving
+  // (a match page, an ended career). Nothing it named outlives the owner to reopen on return.
+  const worldId = w?.id;
+  useEffect(() => {
+    if (!owner) return;
+    setOpened(undefined);
+    return () => setOpened(undefined);
+  }, [owner, page, worldId, running, setOpened]);
   useEffect(() => {
     const requested = eventRequest !== previousRequest.current;
     previousRequest.current = eventRequest;
+    if (!owner) return;
     if (eveKey && (requested || eveKey !== quietDay.current)) setOpened(eveKey);
     else if (resumeKey && requested) setOpened(resumeKey);
-  }, [eveKey, resumeKey, eventRequest]);
+  }, [owner, eveKey, resumeKey, eventRequest, setOpened]);
   useEffect(() => {
-    if (!reportOn) quietDay.current = key;
-  }, [reportOn, key]);
-  if (!w || page === 'business' || running || (!events.length && !resumeOpen)) return null;
+    if (owner && !reportOn) quietDay.current = key;
+  }, [owner, reportOn, key]);
+  const shown = !!w && page !== 'business' && !running && (!!events.length || resumeOpen);
   const inDialog = compact || eve || resumeOpen;
+  // The stop's inline card, named by its day and events: home brings it into view once.
+  const inlineCard =
+    part === 'card' && shown && !inDialog
+      ? `${key}:${events.map((item) => item.id).join(',')}`
+      : undefined;
+  useEffect(() => {
+    if (onShown && revealOnce(inlineCard)) onShown();
+  }, [inlineCard, onShown]);
+  if (!w || !shown) return null;
+  if ((part === 'card' && inDialog) || (part === 'dialogs' && !inDialog)) return null;
   const label = resumeOpen
     ? sourceMessage('copy.EventCenter.a2816ca124')
     : eve

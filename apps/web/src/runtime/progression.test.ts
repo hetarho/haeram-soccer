@@ -858,6 +858,32 @@ describe('explicit automatic and manual modes', () => {
     expect(controller.store.getState().eventRequest).toBe(0);
     expect(s.command).not.toHaveBeenCalled();
   });
+  it("home's line reopens a stopped automatic match eve's report without a game command (→WEB-11)", async () => {
+    const eve = structuredClone(w);
+    eve.calendar = { day: 6 };
+    const s = setup(undefined, eve);
+    controller = s.controller;
+    const before = JSON.stringify(eve);
+    controller.openMatchReport();
+    controller.openMatchReport();
+    expect(controller.store.getState()).toMatchObject({ eventRequest: 2, running: false });
+    // A running clock states no report yet (→WEB-97); manual mode reopens through 다음 이벤트.
+    controller.store.setState({ running: true });
+    controller.openMatchReport();
+    controller.store.setState({ running: false });
+    const manual = structuredClone(eve);
+    manual.settings!.mode = 'manual';
+    gameStore.publish({ ...gameStore.getSnapshot(), view: { world: manual } as View });
+    controller.openMatchReport();
+    // Away from an eve there is no report to open.
+    const quiet = structuredClone(w);
+    gameStore.publish({ ...gameStore.getSnapshot(), view: { world: quiet } as View });
+    controller.openMatchReport();
+    expect(controller.store.getState().eventRequest).toBe(2);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(s.command).not.toHaveBeenCalled();
+    expect(JSON.stringify(eve)).toBe(before);
+  });
   it('an arriving sale offer waits in the 결재함 without stopping the running clock (→WEB-42)', async () => {
     const s = setup();
     controller = s.controller;

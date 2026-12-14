@@ -1,7 +1,7 @@
 .hub {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'header' 'fixture' 'state' 'areas';
+  grid-template-areas: 'agenda' 'event' 'header' 'fixture' 'state' 'areas';
   align-content: start;
   gap: 16px;
   width: 100%;
@@ -53,6 +53,168 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--display);
+}
+
+/*
+ * Home's first line (→WEB-11): the game's briefing strip on the shared inset surface — a bold
+ * lead with its controls, the matter in one sentence, and the mode's rule on its own small row.
+ *
+ * It keeps one block size for its own width whatever it states or offers, so nothing below it
+ * moves. The arrangement follows the line's inline size (a container query in rem, the unit its
+ * minimums use, so a larger root font size switches to the stacked rows instead of clipping):
+ * - stacked (< 40rem): [lead | controls] 44px, [sentence] 44px, [note, two lines] 32px;
+ * - one row (≥ 40rem): [lead | sentence | controls] 44px, [note, one line] 16px. Its minimums —
+ *   the sentence's 13rem and two 0.75rem gaps — leave 25.5rem for lead and controls, shared
+ *   equally, so each control gets at least 12.75rem ≥ two 44px buttons and an 8px gap.
+ * In the stacked rows the controls take at most 65% of the row (≥ 2 × 44px + 8px from a 148px
+ * line), so the lead keeps the rest. Buttons shrink to a clipped label, each at least 44px; the
+ * club link keeps its 44px box while the prose around it clips first. In Korean at 360px (~322px
+ * inside the strip) the lead, '보고 열기' and '가이드' (≈ 98 + 81 + 66px) and the idle sentence
+ * '다음 경기 8월 8일 · ⚽ Lancaster Meadow C1전' (≈ 290px) fit whole; longer names and locales
+ * clip with an ellipsis instead of pushing anything out.
+ */
+.agenda {
+  grid-area: agenda;
+  container: owner-line / inline-size;
+  min-width: 0;
+  overflow: hidden;
+  padding: 4px 10px;
+  border-radius: var(--card-radius);
+  background: var(--surface-grain, none) var(--surface-2);
+}
+.agendaBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) fit-content(65%);
+  grid-template-rows: 44px 44px 32px;
+  grid-template-areas: 'lead actions' 'text text' 'note note';
+  align-items: center;
+  column-gap: 8px;
+  block-size: 120px;
+  min-width: 0;
+}
+.agendaLead {
+  grid-area: lead;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 20px;
+  color: var(--accent-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agenda[data-tone='warn'] .agendaLead {
+  color: var(--danger);
+}
+.agendaText {
+  grid-area: text;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  block-size: 44px;
+  margin: 0;
+  /* Clipped sideways only, so the club link's full 44 px row is never cut. */
+  overflow-x: clip;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.agendaStatement {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  min-width: 0;
+}
+/* Prose gives way first; the club link inside the sentence never does (→WEB-58). */
+.agendaProse {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+/* The mode's rule: small but legible, clamped to its reserved lines. */
+.agendaNote {
+  grid-area: note;
+  display: -webkit-box;
+  align-self: start;
+  min-width: 0;
+  max-block-size: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--label-size, 12px);
+  line-height: 16px;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+/* The opponent's name is its club link, a 44 px box like NEXT MATCH's; a long name ellipsizes
+   inside it. */
+.agendaStatement > .agendaClub {
+  flex: none;
+  min-width: 44px;
+  max-width: 100%;
+}
+.agendaClub > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The controls share the lead's row and shrink to a clipped label, each still a 44 px target. */
+.agendaActions {
+  grid-area: actions;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+.hub .agendaActions > button {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  max-width: 100%;
+  block-size: 44px;
+  min-height: 44px;
+}
+.agendaLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The one-row arrangement, declared after the stacked rules it replaces. */
+@container owner-line (min-width: 40rem) {
+  .agendaBody {
+    grid-template-columns: minmax(0, max-content) minmax(13rem, 1fr) fit-content(100%);
+    grid-template-rows: 44px 16px;
+    grid-template-areas: 'lead text actions' 'note note note';
+    column-gap: 0.75rem;
+    row-gap: 4px;
+    block-size: 64px;
+  }
+  .agendaNote {
+    display: block;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+    white-space: nowrap;
+  }
+}
+/* An observation's inline card sits under the line; with none, its slot takes no space. */
+.agendaEvent {
+  grid-area: event;
+  min-width: 0;
+}
+.agendaEvent:empty {
+  display: none;
+}
+.hub:has(> .agendaEvent:empty) {
+  grid-template-areas: 'agenda' 'header' 'fixture' 'state' 'areas';
 }
 
 .areas {

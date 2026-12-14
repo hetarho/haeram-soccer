@@ -78,8 +78,6 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1182 | State what waits for the owner on home's first line | WEB ARCH | - | todo |
-| T1183 | Explain the owner's loop in the guide and offer it on home | WEB ARCH | T1182 | todo |
 | T1184 | Show a board step's cost before it applies and what moved after | WEB ARCH | - | todo |
 | T1185 | Name the who-decides modal 위임 설정 at every entry | WEB ARCH | - | todo |
 | T1186 | Open the money dialog from the cash band and grade the runway alike | WEB ARCH | T1185 | todo |
@@ -99,9 +97,9 @@
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 | tk12 | 2 | 22 | 22 | 0 | 0 | 0 | 0 | 2026-12-12T12:09:04.777Z | [history](work/tk12.json) |
+| wd14 | 3 | 5 | 2 | 3 | 0 | 0 | 0 | 2026-12-14T15:15:12.590Z | [history](work/wd14.json) |
 
 ## next
-- gusta-implement-task T1182
 - wd14 (261214, owner request through gusta-self-improve): review/owner-next-action-261214 F1–F5 became WEB r243 and T1182–T1186; r244 settles the home line's club names, height, order with event cards and overdue wording after the review of T1182/T1183, and r245 makes the guide read-only while a match is watched (their acceptance grew, all five tasks at base WEB@245). Units: lane home-next-action (T1182 → T1183), T1184 alone, lane names-and-cash (T1185 → T1186). All three share the message resource and the locale packs, so they are assigned one after another. F6–F12 wait for the owner.
 - inspect work board for remaining tasks
 - mp02 (261202, match-day performance): T1155–T1159 landed as 0.8.39 (reports/261202-mp02).
