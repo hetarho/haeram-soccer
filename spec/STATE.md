@@ -97,7 +97,7 @@
 | wd14 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-14T18:16:09.282Z | [history](work/wd14.json) |
 
 ## next
-- wd14 (261214, owner request through gusta-self-improve): review/owner-next-action-261214 F1–F5 became WEB r243 and T1182–T1186; r244 settles the home line's club names, height, order with event cards and overdue wording after the review of T1182/T1183, and r245 makes the guide read-only while a match is watched (their acceptance grew, all five tasks at base WEB@245). Units: lane home-next-action (T1182 → T1183), T1184 alone, lane names-and-cash (T1185 → T1186). All three share the message resource and the locale packs, so they are assigned one after another. F6–F12 wait for the owner.
+- wd14 (261215): T1182–T1186 are integrated and archived. Findings F6–F12 in review/owner-next-action-261214 wait for the owner. See [report](reports/261215-wd14.md).
 - inspect work board for remaining tasks
 - mp02 (261202, match-day performance): T1155–T1159 landed as 0.8.39 (reports/261202-mp02).
 - ob02 (261202, owner request): T1147–T1150 from work/ob02 land as 0.8.40 through the MacBook's shared gate (session gusta-session-start-ob02-e5712033). The first batch failed on 7 tests still reading an owner-held season under T1148's all-delegated default (repaired with manual-mode test worlds) and 10 load timeouts that pass alone. The owner discarded the 5-variant strategy/delegation showcase built on ob02; its branches were deleted (ab/clubgame/a b629f46c7f4c, b 0552fc7d39ea, c 09353bb5b55a, d f901cb612335, e ff4d527ca40d).
