@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-14T15:15:12.590Z",
-  "sourceCommit": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
+  "snapshotAt": "2026-12-14T17:52:19.750Z",
+  "sourceCommit": "cb1d73fe1f58539a7fb938473ede708a7d377686",
   "group": {
     "id": "wd14",
     "branch": "gusta-session-self-improve-wd14-18b1e7c2",
@@ -20,7 +20,43 @@
       "T1184",
       "T1185",
       "T1186"
-    ]
+    ],
+    "lastRun": {
+      "id": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "codex",
+          "model": null,
+          "version": "codex-cli 0.172.0"
+        },
+        "reviewer": {
+          "provider": "codex",
+          "model": null,
+          "version": "codex-cli 0.172.0"
+        }
+      },
+      "workers": [
+        {
+          "provider": "codex",
+          "model": null,
+          "version": "codex-cli 0.172.0"
+        }
+      ],
+      "startedAt": "2026-12-14T17:43:43.382Z",
+      "stoppedAt": "2026-12-14T17:52:14.315Z",
+      "dispatched": 1,
+      "outcome": "interrupted",
+      "failures": [
+        {
+          "attempt": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+          "role": "worker",
+          "error": "adapter exited 1: codex 실행 실패 (interrupted)"
+        }
+      ],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
   },
   "summary": {
     "total": 5,
@@ -28,15 +64,15 @@
     "remaining": 3,
     "running": 0,
     "review": 0,
-    "blocked": 0,
-    "unassigned": 3
+    "blocked": 1,
+    "unassigned": 2
   },
   "tasks": [
     {
       "id": "T1184",
       "title": "Show a board step's cost before it applies and what moved after",
       "dep": [],
-      "status": "todo"
+      "status": "blocked"
     },
     {
       "id": "T1185",
@@ -77,6 +113,9 @@
       "submittedBase": "a45a353e704d87f2516530a20c1f3a9580ba3c22",
       "submissionId": "77de75a3-7d4a-4a79-8848-f5f8f7a052aa",
       "submittedAt": "2026-12-14T15:09:32.928Z",
+      "integratedCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+      "integratedAt": "2026-12-14T15:17:05.673Z",
+      "cleanedAt": "2026-12-14T17:52:14.277Z",
       "risk": null,
       "review": {
         "id": "c0dd92fa-33ad-4ecf-ba4c-2b26f2fcaf83",
@@ -382,6 +421,168 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-12-14T15:09:02.410Z",
           "finishedAt": "2026-12-14T15:09:32.665Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-14T15:15:17.427Z",
+          "finishedAt": "2026-12-14T15:17:05.030Z"
+        }
+      ]
+    },
+    {
+      "id": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "group": "wd14",
+      "taskId": "T1184",
+      "tasks": [
+        "T1184"
+      ],
+      "lane": null,
+      "owner": "8190f56f-4177-4a28-b3b1-e0b9cc758c75/worker-1",
+      "contributors": [
+        "w-board",
+        "8190f56f-4177-4a28-b3b1-e0b9cc758c75/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "adapter exited 1: codex 실행 실패 (interrupted)",
+      "createdAt": "2026-12-14T15:17:17.138Z",
+      "startCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+      "submittedBase": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+      "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
+      "submittedAt": "2026-12-14T16:00:34.396Z",
+      "risk": null,
+      "dispatch": {
+        "id": "970e2b0f-faee-46c9-947f-ed61c451d66e",
+        "runner": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+        "role": "worker",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-14T17:43:43.911Z",
+        "finishedAt": "2026-12-14T17:51:54.028Z",
+        "error": "adapter exited 1: codex 실행 실패 (interrupted)",
+        "summary": null
+      },
+      "reviewHistory": [
+        {
+          "id": "22281e33-be99-469f-a2ba-e8c0f7cba0c8",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1184 can send a queued edit after its popover closes, and it can misattribute unrelated row changes. All 23 focused tests passed in a clean checkout of the submitted commit, and I checked the cited decisions in the local SSOT after the CLI lookup failed.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:894",
+              "message": "T1184: Hold the first command, settle a second step, then close the popover or leave the board. The first command's continuation still sends the queued step because unmount leaves the queue intact. A confirmed take-back also sends its dial command after the release resolves. If a slot switch is already in the client queue, the delayed edit can execute in the next career. Invalidate unsent work when the popover closes, the page or world changes, or the clock starts. Check that already admitted commands can settle without issuing a follow-up."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+              "message": "T1184: Publish a change to an unrelated row in the same career between the start and end of a queued edit. The result compares the initial board with the latest client world and reports the unrelated change under Also changed. Use the before and after worlds for each command in the edit, and check that an intervening publication contributes no rows."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:829",
+              "message": "T1184: Settle step 2, then drag to step 3 while the first reply is pending. If step 2 publishes before the second drag ends, the applied-value effect resets the slider to 2 and removes the step 3 preview. Releasing can then settle step 2 again. Preserve the newer draft across the earlier reply and cover the case where that reply arrives before the second release."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1072",
+              "message": "T1184: A delegated request can move from 3 to 4 and back to 3 while a director-controlled row stays changed. The comparison returns both request values and the moved row, but the renderer suppresses the request values because their labels match. Show the old and new control value whenever the comparison returns an applied result with moved rows."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:977",
+              "message": "T1184: Apply a build choice and press the same checked choice again. The second press sends no command, but it clears the result even though the draft never changed. Keep the result when the selected value is unchanged."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:448",
+              "message": "T1184: Draft the selling card in French or Arabic. The helper combines Korean source labels with raw values such as ×3.2 before localization, so the new popover can show Korean labels and unlocalized digits. Resolve the existing effect labels and format each number through the shared presentation helpers before composing the statement. The current build component test checks the send and result only, so verify the draft while its reply is pending."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/shared/ui/styles/InvestmentView.module.css:713",
+              "message": "T1184: At a 480px board width with a 24px root font, the middle column opens a 464px popover from a row with roughly 310px available in either direction. The board-based width cap still lets the popover clip substantially. Clamp its position or width to the available space, and verify the full popover bounds. The browser assertion currently accepts partial viewport intersection."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:466",
+              "message": "T1184 limits the office entity changes to exporting the existing effects summary and plan response. The new sale helper also rewrites the topic editor's rendering and changes its number formatting. Keep that rendering change within the authorized board files or obtain an explicit scope update for the shared editor change."
+            }
+          ],
+          "commit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+          "baseCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+          "submissionId": "e2c4b66b-e362-44fd-8f92-974e6c2b4fd0",
+          "createdAt": "2026-12-14T15:40:18.172Z",
+          "finishedAt": "2026-12-14T15:46:21.065Z",
+          "invalidatedAt": "2026-12-14T15:59:08.364Z",
+          "invalidationReason": "new submission"
+        },
+        {
+          "id": "9a90781a-cc6a-4e2f-967c-f1681878b4e1",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "On 2a2c0f3a, prior findings 1 and 3 remain open in the cases below, and findings 2 and 4–8 are resolved for their reported cases. All 35 focused unit tests, lint, and validation of all 12 locale packs passed on the matching checkout, and the browser journey was reviewed from source.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:895",
+              "message": "T1184, prior finding 1. Queue a second step, then leave via browser Back or keyboard navigation while the first command is pending. App.tsx keeps the old board mounted and inert during the deferred route change. If the reply arrives in that interval, the cleanup has yet to run and live() can send the queued command or the dial command after a take-back. Invalidate the edit when the active route leaves the board and check that boundary before dispatching any follow-up."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+              "message": "T1184, prior finding 3. From step 1, send step 2, queue step 3, then drag back to step 2 and hold. The first reply matches the held value and clears its draft marker. When the queued step 3 applies, its reply replaces the held step and removes its preview. Track which input each send acknowledges so an earlier reply cannot clear a newer draft merely because their values match."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:619",
+              "message": "T1184. In a save with a legacy custom ticket price, settle on a preset and drag back to the custom step while the reply is pending. When the preset applies, the options drop the custom step but the draft retains it. The slider falls back to the cheapest preset while the preview still describes the custom price. Reconcile the draft and any queued selection when its option disappears so the slider, preview, and next commit agree."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1033",
+              "message": "T1184. At 360×740, open a popover low in the scroller and draft a step so the preview aligns its bottom with the visible edge. A later refusal appends the inline alert without changing stating or result, so the reveal effect does not run and the bottom can clip. Recheck viewport fit when the popover grows, while preserving the current focus and avoiding scroll during a drag."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:584",
+              "message": "T1184. In Arabic, draft overseas marketing level 2. Its new board preview renders the literal ASCII figures +0.4 and 20 from the reused summary alongside amounts formatted with Arabic numerals. Route the numerical facts in the shared editor and popover summaries through the shared formatters while preserving the canonical source prose used in saves."
+            }
+          ],
+          "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
+          "baseCommit": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+          "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
+          "createdAt": "2026-12-14T16:01:43.158Z",
+          "finishedAt": "2026-12-14T17:43:23.107Z",
+          "invalidatedAt": "2026-12-14T17:43:43.468Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T1184",
+          "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
+          "at": "2026-12-14T16:00:34.370Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-12-14T15:59:08.551Z",
+              "finishedAt": "2026-12-14T16:00:34.164Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-14T15:59:08.551Z",
+          "finishedAt": "2026-12-14T16:00:34.164Z"
         }
       ]
     }
@@ -2823,6 +3024,737 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1958,
+      "at": "2026-12-14T15:17:05.251Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T15:15:17.427Z",
+            "finishedAt": "2026-12-14T15:17:05.030Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1959,
+      "at": "2026-12-14T15:17:05.673Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+        "integratedAt": "2026-12-14T15:17:05.673Z"
+      }
+    },
+    {
+      "sequence": 1960,
+      "at": "2026-12-14T15:17:17.138Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+        "group": "wd14",
+        "taskId": "T1184",
+        "tasks": [
+          "T1184"
+        ],
+        "lane": null,
+        "owner": "w-board",
+        "contributors": [
+          "w-board"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-14T15:17:17.138Z",
+        "startCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28"
+      }
+    },
+    {
+      "sequence": 1961,
+      "at": "2026-12-14T15:17:22.731Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1962,
+      "at": "2026-12-14T15:38:21.180Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1963,
+      "at": "2026-12-14T15:39:59.473Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+        "submittedBase": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+        "submissionId": "e2c4b66b-e362-44fd-8f92-974e6c2b4fd0",
+        "submittedAt": "2026-12-14T15:39:59.473Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1184",
+            "commit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+            "at": "2026-12-14T15:39:59.446Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T15:38:21.378Z",
+                "finishedAt": "2026-12-14T15:39:59.214Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T15:38:21.378Z",
+            "finishedAt": "2026-12-14T15:39:59.214Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1964,
+      "at": "2026-12-14T15:40:18.172Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "22281e33-be99-469f-a2ba-e8c0f7cba0c8",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+          "baseCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+          "submissionId": "e2c4b66b-e362-44fd-8f92-974e6c2b4fd0",
+          "createdAt": "2026-12-14T15:40:18.172Z"
+        }
+      }
+    },
+    {
+      "sequence": 1965,
+      "at": "2026-12-14T15:46:21.065Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T1184 can send a queued edit after its popover closes, and it can misattribute unrelated row changes. All 23 focused tests passed in a clean checkout of the submitted commit, and I checked the cited decisions in the local SSOT after the CLI lookup failed.",
+        "review": {
+          "id": "22281e33-be99-469f-a2ba-e8c0f7cba0c8",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1184 can send a queued edit after its popover closes, and it can misattribute unrelated row changes. All 23 focused tests passed in a clean checkout of the submitted commit, and I checked the cited decisions in the local SSOT after the CLI lookup failed.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:894",
+              "message": "T1184: Hold the first command, settle a second step, then close the popover or leave the board. The first command's continuation still sends the queued step because unmount leaves the queue intact. A confirmed take-back also sends its dial command after the release resolves. If a slot switch is already in the client queue, the delayed edit can execute in the next career. Invalidate unsent work when the popover closes, the page or world changes, or the clock starts. Check that already admitted commands can settle without issuing a follow-up."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+              "message": "T1184: Publish a change to an unrelated row in the same career between the start and end of a queued edit. The result compares the initial board with the latest client world and reports the unrelated change under Also changed. Use the before and after worlds for each command in the edit, and check that an intervening publication contributes no rows."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:829",
+              "message": "T1184: Settle step 2, then drag to step 3 while the first reply is pending. If step 2 publishes before the second drag ends, the applied-value effect resets the slider to 2 and removes the step 3 preview. Releasing can then settle step 2 again. Preserve the newer draft across the earlier reply and cover the case where that reply arrives before the second release."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1072",
+              "message": "T1184: A delegated request can move from 3 to 4 and back to 3 while a director-controlled row stays changed. The comparison returns both request values and the moved row, but the renderer suppresses the request values because their labels match. Show the old and new control value whenever the comparison returns an applied result with moved rows."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:977",
+              "message": "T1184: Apply a build choice and press the same checked choice again. The second press sends no command, but it clears the result even though the draft never changed. Keep the result when the selected value is unchanged."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:448",
+              "message": "T1184: Draft the selling card in French or Arabic. The helper combines Korean source labels with raw values such as ×3.2 before localization, so the new popover can show Korean labels and unlocalized digits. Resolve the existing effect labels and format each number through the shared presentation helpers before composing the statement. The current build component test checks the send and result only, so verify the draft while its reply is pending."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/shared/ui/styles/InvestmentView.module.css:713",
+              "message": "T1184: At a 480px board width with a 24px root font, the middle column opens a 464px popover from a row with roughly 310px available in either direction. The board-based width cap still lets the popover clip substantially. Clamp its position or width to the available space, and verify the full popover bounds. The browser assertion currently accepts partial viewport intersection."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:466",
+              "message": "T1184 limits the office entity changes to exporting the existing effects summary and plan response. The new sale helper also rewrites the topic editor's rendering and changes its number formatting. Keep that rendering change within the authorized board files or obtain an explicit scope update for the shared editor change."
+            }
+          ],
+          "commit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+          "baseCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+          "submissionId": "e2c4b66b-e362-44fd-8f92-974e6c2b4fd0",
+          "createdAt": "2026-12-14T15:40:18.172Z",
+          "finishedAt": "2026-12-14T15:46:21.065Z"
+        }
+      }
+    },
+    {
+      "sequence": 1966,
+      "at": "2026-12-14T15:59:08.364Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "changes_requested",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "22281e33-be99-469f-a2ba-e8c0f7cba0c8",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1184 can send a queued edit after its popover closes, and it can misattribute unrelated row changes. All 23 focused tests passed in a clean checkout of the submitted commit, and I checked the cited decisions in the local SSOT after the CLI lookup failed.",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:894",
+                "message": "T1184: Hold the first command, settle a second step, then close the popover or leave the board. The first command's continuation still sends the queued step because unmount leaves the queue intact. A confirmed take-back also sends its dial command after the release resolves. If a slot switch is already in the client queue, the delayed edit can execute in the next career. Invalidate unsent work when the popover closes, the page or world changes, or the clock starts. Check that already admitted commands can settle without issuing a follow-up."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+                "message": "T1184: Publish a change to an unrelated row in the same career between the start and end of a queued edit. The result compares the initial board with the latest client world and reports the unrelated change under Also changed. Use the before and after worlds for each command in the edit, and check that an intervening publication contributes no rows."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:829",
+                "message": "T1184: Settle step 2, then drag to step 3 while the first reply is pending. If step 2 publishes before the second drag ends, the applied-value effect resets the slider to 2 and removes the step 3 preview. Releasing can then settle step 2 again. Preserve the newer draft across the earlier reply and cover the case where that reply arrives before the second release."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1072",
+                "message": "T1184: A delegated request can move from 3 to 4 and back to 3 while a director-controlled row stays changed. The comparison returns both request values and the moved row, but the renderer suppresses the request values because their labels match. Show the old and new control value whenever the comparison returns an applied result with moved rows."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:977",
+                "message": "T1184: Apply a build choice and press the same checked choice again. The second press sends no command, but it clears the result even though the draft never changed. Keep the result when the selected value is unchanged."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:448",
+                "message": "T1184: Draft the selling card in French or Arabic. The helper combines Korean source labels with raw values such as ×3.2 before localization, so the new popover can show Korean labels and unlocalized digits. Resolve the existing effect labels and format each number through the shared presentation helpers before composing the statement. The current build component test checks the send and result only, so verify the draft while its reply is pending."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/shared/ui/styles/InvestmentView.module.css:713",
+                "message": "T1184: At a 480px board width with a 24px root font, the middle column opens a 464px popover from a row with roughly 310px available in either direction. The board-based width cap still lets the popover clip substantially. Clamp its position or width to the available space, and verify the full popover bounds. The browser assertion currently accepts partial viewport intersection."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:466",
+                "message": "T1184 limits the office entity changes to exporting the existing effects summary and plan response. The new sale helper also rewrites the topic editor's rendering and changes its number formatting. Keep that rendering change within the authorized board files or obtain an explicit scope update for the shared editor change."
+              }
+            ],
+            "commit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+            "baseCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+            "submissionId": "e2c4b66b-e362-44fd-8f92-974e6c2b4fd0",
+            "createdAt": "2026-12-14T15:40:18.172Z",
+            "finishedAt": "2026-12-14T15:46:21.065Z",
+            "invalidatedAt": "2026-12-14T15:59:08.364Z",
+            "invalidationReason": "new submission"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1967,
+      "at": "2026-12-14T16:00:34.396Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submittedBase": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+        "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
+        "submittedAt": "2026-12-14T16:00:34.396Z",
+        "steps": [
+          {
+            "taskId": "T1184",
+            "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
+            "at": "2026-12-14T16:00:34.370Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T15:59:08.551Z",
+                "finishedAt": "2026-12-14T16:00:34.164Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T15:59:08.551Z",
+            "finishedAt": "2026-12-14T16:00:34.164Z"
+          }
+        ],
+        "verifiedCommit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f"
+      }
+    },
+    {
+      "sequence": 1968,
+      "at": "2026-12-14T16:01:43.158Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9a90781a-cc6a-4e2f-967c-f1681878b4e1",
+          "owner": "r-codex",
+          "status": "reviewing",
+          "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
+          "baseCommit": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+          "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
+          "createdAt": "2026-12-14T16:01:43.158Z"
+        }
+      }
+    },
+    {
+      "sequence": 1969,
+      "at": "2026-12-14T17:43:23.107Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "On 2a2c0f3a, prior findings 1 and 3 remain open in the cases below, and findings 2 and 4–8 are resolved for their reported cases. All 35 focused unit tests, lint, and validation of all 12 locale packs passed on the matching checkout, and the browser journey was reviewed from source.",
+        "review": {
+          "id": "9a90781a-cc6a-4e2f-967c-f1681878b4e1",
+          "owner": "r-codex",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "On 2a2c0f3a, prior findings 1 and 3 remain open in the cases below, and findings 2 and 4–8 are resolved for their reported cases. All 35 focused unit tests, lint, and validation of all 12 locale packs passed on the matching checkout, and the browser journey was reviewed from source.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:895",
+              "message": "T1184, prior finding 1. Queue a second step, then leave via browser Back or keyboard navigation while the first command is pending. App.tsx keeps the old board mounted and inert during the deferred route change. If the reply arrives in that interval, the cleanup has yet to run and live() can send the queued command or the dial command after a take-back. Invalidate the edit when the active route leaves the board and check that boundary before dispatching any follow-up."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+              "message": "T1184, prior finding 3. From step 1, send step 2, queue step 3, then drag back to step 2 and hold. The first reply matches the held value and clears its draft marker. When the queued step 3 applies, its reply replaces the held step and removes its preview. Track which input each send acknowledges so an earlier reply cannot clear a newer draft merely because their values match."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:619",
+              "message": "T1184. In a save with a legacy custom ticket price, settle on a preset and drag back to the custom step while the reply is pending. When the preset applies, the options drop the custom step but the draft retains it. The slider falls back to the cheapest preset while the preview still describes the custom price. Reconcile the draft and any queued selection when its option disappears so the slider, preview, and next commit agree."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1033",
+              "message": "T1184. At 360×740, open a popover low in the scroller and draft a step so the preview aligns its bottom with the visible edge. A later refusal appends the inline alert without changing stating or result, so the reveal effect does not run and the bottom can clip. Recheck viewport fit when the popover grows, while preserving the current focus and avoiding scroll during a drag."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:584",
+              "message": "T1184. In Arabic, draft overseas marketing level 2. Its new board preview renders the literal ASCII figures +0.4 and 20 from the reused summary alongside amounts formatted with Arabic numerals. Route the numerical facts in the shared editor and popover summaries through the shared formatters while preserving the canonical source prose used in saves."
+            }
+          ],
+          "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
+          "baseCommit": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+          "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
+          "createdAt": "2026-12-14T16:01:43.158Z",
+          "finishedAt": "2026-12-14T17:43:23.107Z"
+        }
+      }
+    },
+    {
+      "sequence": 1970,
+      "at": "2026-12-14T17:43:43.401Z",
+      "type": "group",
+      "group": "wd14",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.172.0"
+            },
+            "reviewer": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.172.0"
+            }
+          },
+          "workers": [
+            {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.172.0"
+            }
+          ],
+          "startedAt": "2026-12-14T17:43:43.382Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 1971,
+      "at": "2026-12-14T17:43:43.468Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "owner": "8190f56f-4177-4a28-b3b1-e0b9cc758c75/worker-1",
+        "contributors": [
+          "w-board",
+          "8190f56f-4177-4a28-b3b1-e0b9cc758c75/worker-1"
+        ],
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "22281e33-be99-469f-a2ba-e8c0f7cba0c8",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1184 can send a queued edit after its popover closes, and it can misattribute unrelated row changes. All 23 focused tests passed in a clean checkout of the submitted commit, and I checked the cited decisions in the local SSOT after the CLI lookup failed.",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:894",
+                "message": "T1184: Hold the first command, settle a second step, then close the popover or leave the board. The first command's continuation still sends the queued step because unmount leaves the queue intact. A confirmed take-back also sends its dial command after the release resolves. If a slot switch is already in the client queue, the delayed edit can execute in the next career. Invalidate unsent work when the popover closes, the page or world changes, or the clock starts. Check that already admitted commands can settle without issuing a follow-up."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+                "message": "T1184: Publish a change to an unrelated row in the same career between the start and end of a queued edit. The result compares the initial board with the latest client world and reports the unrelated change under Also changed. Use the before and after worlds for each command in the edit, and check that an intervening publication contributes no rows."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:829",
+                "message": "T1184: Settle step 2, then drag to step 3 while the first reply is pending. If step 2 publishes before the second drag ends, the applied-value effect resets the slider to 2 and removes the step 3 preview. Releasing can then settle step 2 again. Preserve the newer draft across the earlier reply and cover the case where that reply arrives before the second release."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1072",
+                "message": "T1184: A delegated request can move from 3 to 4 and back to 3 while a director-controlled row stays changed. The comparison returns both request values and the moved row, but the renderer suppresses the request values because their labels match. Show the old and new control value whenever the comparison returns an applied result with moved rows."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:977",
+                "message": "T1184: Apply a build choice and press the same checked choice again. The second press sends no command, but it clears the result even though the draft never changed. Keep the result when the selected value is unchanged."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:448",
+                "message": "T1184: Draft the selling card in French or Arabic. The helper combines Korean source labels with raw values such as ×3.2 before localization, so the new popover can show Korean labels and unlocalized digits. Resolve the existing effect labels and format each number through the shared presentation helpers before composing the statement. The current build component test checks the send and result only, so verify the draft while its reply is pending."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/shared/ui/styles/InvestmentView.module.css:713",
+                "message": "T1184: At a 480px board width with a 24px root font, the middle column opens a 464px popover from a row with roughly 310px available in either direction. The board-based width cap still lets the popover clip substantially. Clamp its position or width to the available space, and verify the full popover bounds. The browser assertion currently accepts partial viewport intersection."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/entities/office/ui/ClubSettingControl.tsx:466",
+                "message": "T1184 limits the office entity changes to exporting the existing effects summary and plan response. The new sale helper also rewrites the topic editor's rendering and changes its number formatting. Keep that rendering change within the authorized board files or obtain an explicit scope update for the shared editor change."
+              }
+            ],
+            "commit": "8996dbb68132b6dc4b81e65d9ede4612f865eb0e",
+            "baseCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
+            "submissionId": "e2c4b66b-e362-44fd-8f92-974e6c2b4fd0",
+            "createdAt": "2026-12-14T15:40:18.172Z",
+            "finishedAt": "2026-12-14T15:46:21.065Z",
+            "invalidatedAt": "2026-12-14T15:59:08.364Z",
+            "invalidationReason": "new submission"
+          },
+          {
+            "id": "9a90781a-cc6a-4e2f-967c-f1681878b4e1",
+            "owner": "r-codex",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "On 2a2c0f3a, prior findings 1 and 3 remain open in the cases below, and findings 2 and 4–8 are resolved for their reported cases. All 35 focused unit tests, lint, and validation of all 12 locale packs passed on the matching checkout, and the browser journey was reviewed from source.",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:895",
+                "message": "T1184, prior finding 1. Queue a second step, then leave via browser Back or keyboard navigation while the first command is pending. App.tsx keeps the old board mounted and inert during the deferred route change. If the reply arrives in that interval, the cleanup has yet to run and live() can send the queued command or the dial command after a take-back. Invalidate the edit when the active route leaves the board and check that boundary before dispatching any follow-up."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:868",
+                "message": "T1184, prior finding 3. From step 1, send step 2, queue step 3, then drag back to step 2 and hold. The first reply matches the held value and clears its draft marker. When the queued step 3 applies, its reply replaces the held step and removes its preview. Track which input each send acknowledges so an earlier reply cannot clear a newer draft merely because their values match."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:619",
+                "message": "T1184. In a save with a legacy custom ticket price, settle on a preset and drag back to the custom step while the reply is pending. When the preset applies, the options drop the custom step but the draft retains it. The slider falls back to the cheapest preset while the preview still describes the custom price. Reconcile the draft and any queued selection when its option disappears so the slider, preview, and next commit agree."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:1033",
+                "message": "T1184. At 360×740, open a popover low in the scroller and draft a step so the preview aligns its bottom with the visible edge. A later refusal appends the inline alert without changing stating or result, so the reveal effect does not run and the bottom can clip. Recheck viewport fit when the popover grows, while preserving the current focus and avoiding scroll during a drag."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/club/ui/StrategyBoard.tsx:584",
+                "message": "T1184. In Arabic, draft overseas marketing level 2. Its new board preview renders the literal ASCII figures +0.4 and 20 from the reused summary alongside amounts formatted with Arabic numerals. Route the numerical facts in the shared editor and popover summaries through the shared formatters while preserving the canonical source prose used in saves."
+              }
+            ],
+            "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
+            "baseCommit": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+            "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
+            "createdAt": "2026-12-14T16:01:43.158Z",
+            "finishedAt": "2026-12-14T17:43:23.107Z",
+            "invalidatedAt": "2026-12-14T17:43:43.468Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1972,
+      "at": "2026-12-14T17:43:43.911Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "970e2b0f-faee-46c9-947f-ed61c451d66e",
+          "runner": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-14T17:43:43.911Z"
+        }
+      }
+    },
+    {
+      "sequence": 1973,
+      "at": "2026-12-14T17:43:44.287Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "970e2b0f-faee-46c9-947f-ed61c451d66e",
+          "runner": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-14T17:43:43.911Z"
+        }
+      }
+    },
+    {
+      "sequence": 1974,
+      "at": "2026-12-14T17:51:53.984Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "adapter exited 1: codex 실행 실패 (interrupted)"
+      }
+    },
+    {
+      "sequence": 1975,
+      "at": "2026-12-14T17:51:54.028Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "970e2b0f-faee-46c9-947f-ed61c451d66e",
+          "runner": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-14T17:43:43.911Z",
+          "finishedAt": "2026-12-14T17:51:54.028Z",
+          "error": "adapter exited 1: codex 실행 실패 (interrupted)",
+          "summary": null
+        }
+      }
+    },
+    {
+      "sequence": 1976,
+      "at": "2026-12-14T17:51:54.248Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 1977,
+      "at": "2026-12-14T17:52:14.277Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
+      "taskId": "T1183",
+      "tasks": [
+        "T1182",
+        "T1183"
+      ],
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-14T17:52:14.277Z"
+      }
+    },
+    {
+      "sequence": 1978,
+      "at": "2026-12-14T17:52:14.315Z",
+      "type": "group",
+      "group": "wd14",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "8190f56f-4177-4a28-b3b1-e0b9cc758c75",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.172.0"
+            },
+            "reviewer": {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.172.0"
+            }
+          },
+          "workers": [
+            {
+              "provider": "codex",
+              "model": null,
+              "version": "codex-cli 0.172.0"
+            }
+          ],
+          "startedAt": "2026-12-14T17:43:43.382Z",
+          "stoppedAt": "2026-12-14T17:52:14.315Z",
+          "dispatched": 1,
+          "outcome": "interrupted",
+          "failures": [
+            {
+              "attempt": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+              "role": "worker",
+              "error": "adapter exited 1: codex 실행 실패 (interrupted)"
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
