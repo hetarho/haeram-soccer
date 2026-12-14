@@ -671,8 +671,8 @@ test('the market ends with who answers offers and reads the recruitment level as
   await marketInfo(page);
   await expect(owner).toContainText('자동');
 
-  // The local ownership link opens the office's shared explicit-apply screen, 결재라인 모아보기.
-  await owner.getByRole('button', { name: /결재라인 모아보기$/ }).click();
+  // The local ownership link opens the office's shared explicit-apply screen, 위임 설정.
+  await owner.getByRole('button', { name: /위임 설정$/ }).click();
   const office = page.getByTestId('owner-office');
   for (const name of ['선수 매각', '선수 영입'])
     await expect(

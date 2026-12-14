@@ -18,6 +18,7 @@ import { rating, startingSquad } from '../../../../../../packages/engine/src/wor
 import { MORALE_LABEL, moraleOf, moraleState } from '../../../../../../packages/engine/src/morale';
 import { fixedCostRunway } from '../../../../../../packages/engine/src/investment';
 import { operatingCosts, seasonResult } from '../../../../../../packages/engine/src/finance';
+import { CASH_WARNING_ROUNDS } from '../../../../../../packages/engine/src/settlement';
 import { academySummary } from '../../../../../../packages/engine/src/academy';
 import {
   focusLabel,
@@ -153,24 +154,27 @@ export function seasonBooks(w: World) {
 }
 
 /** Cash is shown in the HUD, whose sheet explains it (→WEB-44); it has no summary tile. */
-export function cashState(w: World): TeamStateItem {
+export function cashState(w: World): TeamStateItem & { runway: number } {
   const runway = fixedCostRunway(w.cash, operatingCosts(w).annual);
   const deficit = BigInt(w.cash) < 0n;
+  const attention = deficit || runway < CASH_WARNING_ROUNDS || !!w.distress?.stage;
+  const tone = deficit || runway < 5 ? 'bad' : attention ? 'warn' : runway < 30 ? 'ok' : 'good';
   return {
     key: 'cash',
+    runway,
     label: sourceMessage('copy.teamState.4e19f743f8'),
     value: deficit ? sourceMessage('copy.teamState.566c315292') : runwayText(runway),
     status: deficit
       ? sourceMessage('copy.teamState.566c315292')
-      : runway >= 30
-        ? sourceMessage('copy.teamState.ab2a3b2d53')
-        : runway >= 12
-          ? sourceMessage('copy.teamState.666599febd')
-          : runway >= 5
-            ? sourceMessage('copy.teamState.acc90fbf66')
-            : sourceMessage('copy.teamState.baaff05e43'),
-    tone: deficit || runway < 5 ? 'bad' : runway < 12 ? 'warn' : runway < 30 ? 'ok' : 'good',
-    attention: deficit || runway < 12,
+      : tone === 'bad'
+        ? sourceMessage('copy.teamState.baaff05e43')
+        : tone === 'warn'
+          ? sourceMessage('copy.teamState.acc90fbf66')
+          : tone === 'ok'
+            ? sourceMessage('copy.teamState.666599febd')
+            : sourceMessage('copy.teamState.ab2a3b2d53'),
+    tone,
+    attention,
   };
 }
 

@@ -705,7 +705,7 @@ test('unseen routed locale and theme change actual resources while game facts, t
     .click();
   await expect(page.getByTestId('club-hub')).toBeVisible();
   await expect(page.locator('img[src$="/__presentation-fixtures/home.svg"]:visible')).toBeVisible();
-  // The owner's office scene heads the 결재라인 overview, opened from the bottom controls.
+  // The owner's office scene heads the 위임 설정 overview, opened from the bottom controls.
   await page
     .locator('[data-ui="season-transport"]')
     .getByRole('button', { name: '위임 설정', exact: true })

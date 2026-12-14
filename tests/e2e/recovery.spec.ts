@@ -251,6 +251,11 @@ test('a new game beside a parked game shows none of its club, cash or bands', as
   const notice = page.getByText('감독이 떠났어요.');
   await expect(alarm).toBeVisible();
   await expect(notice).toBeVisible();
+  await alarm.press('Enter');
+  const budget = page.getByRole('dialog', { name: '자금 관리' });
+  await expect(budget.getByRole('tab', { name: '구단 예산', selected: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(budget).toBeHidden();
   await (await openSaveMenu(page)).getByRole('button', { name: '게임 슬롯', exact: true }).click();
   const slotScreen = page.getByTestId('game-slots');
   await slotScreen

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-14T17:57:43.195Z",
-  "sourceCommit": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
+  "snapshotAt": "2026-12-14T18:13:45.787Z",
+  "sourceCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
   "group": {
     "id": "wd14",
     "branch": "gusta-session-self-improve-wd14-18b1e7c2",
@@ -60,31 +60,14 @@
   },
   "summary": {
     "total": 5,
-    "completed": 3,
-    "remaining": 2,
+    "completed": 5,
+    "remaining": 0,
     "running": 0,
     "review": 0,
     "blocked": 0,
-    "unassigned": 2
+    "unassigned": 0
   },
-  "tasks": [
-    {
-      "id": "T1185",
-      "title": "Name the who-decides modal 위임 설정 at every entry",
-      "dep": [],
-      "lane": "names-and-cash",
-      "status": "todo"
-    },
-    {
-      "id": "T1186",
-      "title": "Open the money dialog from the cash band and grade the runway alike",
-      "dep": [
-        "T1185"
-      ],
-      "lane": "names-and-cash",
-      "status": "todo"
-    }
-  ],
+  "tasks": [],
   "attempts": [
     {
       "id": "8affa4a5-f8f8-4cdf-9060-3ac799d2f51e",
@@ -446,6 +429,8 @@
       "submittedBase": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
       "submissionId": "8ad8585b-2f4d-4577-947a-8cc0f357d699",
       "submittedAt": "2026-12-14T17:56:37.238Z",
+      "integratedCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+      "integratedAt": "2026-12-14T18:00:13.437Z",
       "risk": null,
       "dispatch": {
         "id": "970e2b0f-faee-46c9-947f-ed61c451d66e",
@@ -591,6 +576,105 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-12-14T17:54:57.354Z",
           "finishedAt": "2026-12-14T17:56:36.592Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-14T17:57:50.866Z",
+          "finishedAt": "2026-12-14T18:00:12.752Z"
+        }
+      ]
+    },
+    {
+      "id": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "group": "wd14",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "lane": "names-and-cash",
+      "owner": "codex-wd14",
+      "contributors": [
+        "codex-wd14"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-14T18:00:20.547Z",
+      "startCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+      "verifiedCommit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b",
+      "submittedBase": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+      "submissionId": "08e9c01b-8d28-4d96-9a3b-f777f5e3e44c",
+      "submittedAt": "2026-12-14T18:13:22.355Z",
+      "risk": null,
+      "review": {
+        "id": "f66014b5-193d-4936-8eb5-9c09d6a5bb3c",
+        "owner": "codex-cash-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1185 uses the same delegation settings name across the entries and all 12 packs. T1186 shares the cash warning boundary and opens the same club-budget tab while the clock runs. HUD history restoration again uses local state, while a world-scoped budget request is consumed separately. The regression test protects App's cross-career cleanup and the task-tier checks passed on 429 affected tests for the correction.",
+        "findings": [],
+        "commit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b",
+        "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+        "submissionId": "08e9c01b-8d28-4d96-9a3b-f777f5e3e44c",
+        "createdAt": "2026-12-14T18:13:24.665Z",
+        "finishedAt": "2026-12-14T18:13:34.857Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "58f2e6bb-6a5a-4276-8a28-6a9ba022f4ab",
+          "owner": "codex-cash-review",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1185 meets the one-name and localization contracts in all 12 packs. T1186 shares the cash warning threshold and opens the budget while running, but its mount restore bypasses the existing cross-career navigation cleanup.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/app/ui/HudCash.tsx:111",
+              "message": "T1186: Replace the in-play career while a one-shot route request from the old career is pending. On the new-world commit, HudCash's child effect runs before App's world activation and the initial restore calls the useTaskState setter even without a history marker. Its bare activate(newWorld) overwrites the previous world before activateTaskWorld can clear pending contract talk, staff, control and other one-shot requests. Keep the history restore local or ensure it cannot advance task memory before full App activation, and cover a world switch with a pending request."
+            }
+          ],
+          "commit": "f705b547cf2c6f9ffffccf6edb17ade1e69d6d6a",
+          "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+          "submissionId": "49879cbf-3893-4fb8-b386-d347a483b20b",
+          "createdAt": "2026-12-14T18:10:28.558Z",
+          "finishedAt": "2026-12-14T18:11:05.135Z",
+          "invalidatedAt": "2026-12-14T18:11:16.675Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T1185",
+          "commit": "bb0d8d33a46bd79f46debb0fb9e87cffcd057657",
+          "at": "2026-12-14T18:07:54.370Z",
+          "verification": [
+            {
+              "command": "npx --no-install @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task \"$GUSTA_TASK\"",
+              "startedAt": "2026-12-14T18:06:10.685Z",
+              "finishedAt": "2026-12-14T18:07:54.151Z"
+            }
+          ]
+        },
+        {
+          "taskId": "T1186",
+          "commit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b",
+          "at": "2026-12-14T18:13:22.325Z",
+          "verification": [
+            {
+              "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+              "startedAt": "2026-12-14T18:12:37.737Z",
+              "finishedAt": "2026-12-14T18:13:22.026Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-14T18:12:37.737Z",
+          "finishedAt": "2026-12-14T18:13:22.026Z"
         }
       ]
     }
@@ -3885,6 +3969,459 @@
       "group": "wd14",
       "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
       "taskId": "T1184",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 1985,
+      "at": "2026-12-14T18:00:13.017Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T17:57:50.866Z",
+            "finishedAt": "2026-12-14T18:00:12.752Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1986,
+      "at": "2026-12-14T18:00:13.437Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+        "integratedAt": "2026-12-14T18:00:13.437Z"
+      }
+    },
+    {
+      "sequence": 1987,
+      "at": "2026-12-14T18:00:20.547Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1185",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+        "group": "wd14",
+        "taskId": "T1185",
+        "tasks": [
+          "T1185",
+          "T1186"
+        ],
+        "lane": "names-and-cash",
+        "owner": "codex-wd14",
+        "contributors": [
+          "codex-wd14"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-14T18:00:20.547Z",
+        "startCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3"
+      }
+    },
+    {
+      "sequence": 1988,
+      "at": "2026-12-14T18:00:26.505Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1185",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 1989,
+      "at": "2026-12-14T18:06:10.493Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1185",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1990,
+      "at": "2026-12-14T18:07:54.392Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "verifying",
+      "status": "doing",
+      "changes": {
+        "taskId": "T1186",
+        "status": "doing",
+        "reason": null,
+        "steps": [
+          {
+            "taskId": "T1185",
+            "commit": "bb0d8d33a46bd79f46debb0fb9e87cffcd057657",
+            "at": "2026-12-14T18:07:54.370Z",
+            "verification": [
+              {
+                "command": "npx --no-install @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task \"$GUSTA_TASK\"",
+                "startedAt": "2026-12-14T18:06:10.685Z",
+                "finishedAt": "2026-12-14T18:07:54.151Z"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1991,
+      "at": "2026-12-14T18:09:42.665Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1992,
+      "at": "2026-12-14T18:10:27.307Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "steps": [
+          {
+            "taskId": "T1185",
+            "commit": "bb0d8d33a46bd79f46debb0fb9e87cffcd057657",
+            "at": "2026-12-14T18:07:54.370Z",
+            "verification": [
+              {
+                "command": "npx --no-install @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task \"$GUSTA_TASK\"",
+                "startedAt": "2026-12-14T18:06:10.685Z",
+                "finishedAt": "2026-12-14T18:07:54.151Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1186",
+            "commit": "f705b547cf2c6f9ffffccf6edb17ade1e69d6d6a",
+            "at": "2026-12-14T18:10:27.275Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T18:09:42.856Z",
+                "finishedAt": "2026-12-14T18:10:27.067Z"
+              }
+            ]
+          }
+        ],
+        "verifiedCommit": "f705b547cf2c6f9ffffccf6edb17ade1e69d6d6a",
+        "submittedBase": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+        "submissionId": "49879cbf-3893-4fb8-b386-d347a483b20b",
+        "submittedAt": "2026-12-14T18:10:27.307Z",
+        "risk": null,
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T18:09:42.856Z",
+            "finishedAt": "2026-12-14T18:10:27.067Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1993,
+      "at": "2026-12-14T18:10:28.558Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "58f2e6bb-6a5a-4276-8a28-6a9ba022f4ab",
+          "owner": "codex-cash-review",
+          "status": "reviewing",
+          "commit": "f705b547cf2c6f9ffffccf6edb17ade1e69d6d6a",
+          "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+          "submissionId": "49879cbf-3893-4fb8-b386-d347a483b20b",
+          "createdAt": "2026-12-14T18:10:28.558Z"
+        }
+      }
+    },
+    {
+      "sequence": 1994,
+      "at": "2026-12-14T18:11:05.135Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T1185 meets the one-name and localization contracts in all 12 packs. T1186 shares the cash warning threshold and opens the budget while running, but its mount restore bypasses the existing cross-career navigation cleanup.",
+        "review": {
+          "id": "58f2e6bb-6a5a-4276-8a28-6a9ba022f4ab",
+          "owner": "codex-cash-review",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1185 meets the one-name and localization contracts in all 12 packs. T1186 shares the cash warning threshold and opens the budget while running, but its mount restore bypasses the existing cross-career navigation cleanup.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/app/ui/HudCash.tsx:111",
+              "message": "T1186: Replace the in-play career while a one-shot route request from the old career is pending. On the new-world commit, HudCash's child effect runs before App's world activation and the initial restore calls the useTaskState setter even without a history marker. Its bare activate(newWorld) overwrites the previous world before activateTaskWorld can clear pending contract talk, staff, control and other one-shot requests. Keep the history restore local or ensure it cannot advance task memory before full App activation, and cover a world switch with a pending request."
+            }
+          ],
+          "commit": "f705b547cf2c6f9ffffccf6edb17ade1e69d6d6a",
+          "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+          "submissionId": "49879cbf-3893-4fb8-b386-d347a483b20b",
+          "createdAt": "2026-12-14T18:10:28.558Z",
+          "finishedAt": "2026-12-14T18:11:05.135Z"
+        }
+      }
+    },
+    {
+      "sequence": 1995,
+      "at": "2026-12-14T18:11:16.675Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "58f2e6bb-6a5a-4276-8a28-6a9ba022f4ab",
+            "owner": "codex-cash-review",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1185 meets the one-name and localization contracts in all 12 packs. T1186 shares the cash warning threshold and opens the budget while running, but its mount restore bypasses the existing cross-career navigation cleanup.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/app/ui/HudCash.tsx:111",
+                "message": "T1186: Replace the in-play career while a one-shot route request from the old career is pending. On the new-world commit, HudCash's child effect runs before App's world activation and the initial restore calls the useTaskState setter even without a history marker. Its bare activate(newWorld) overwrites the previous world before activateTaskWorld can clear pending contract talk, staff, control and other one-shot requests. Keep the history restore local or ensure it cannot advance task memory before full App activation, and cover a world switch with a pending request."
+              }
+            ],
+            "commit": "f705b547cf2c6f9ffffccf6edb17ade1e69d6d6a",
+            "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+            "submissionId": "49879cbf-3893-4fb8-b386-d347a483b20b",
+            "createdAt": "2026-12-14T18:10:28.558Z",
+            "finishedAt": "2026-12-14T18:11:05.135Z",
+            "invalidatedAt": "2026-12-14T18:11:16.675Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 1996,
+      "at": "2026-12-14T18:12:37.546Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1997,
+      "at": "2026-12-14T18:13:22.355Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "submissionId": "08e9c01b-8d28-4d96-9a3b-f777f5e3e44c",
+        "submittedAt": "2026-12-14T18:13:22.355Z",
+        "steps": [
+          {
+            "taskId": "T1185",
+            "commit": "bb0d8d33a46bd79f46debb0fb9e87cffcd057657",
+            "at": "2026-12-14T18:07:54.370Z",
+            "verification": [
+              {
+                "command": "npx --no-install @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task \"$GUSTA_TASK\"",
+                "startedAt": "2026-12-14T18:06:10.685Z",
+                "finishedAt": "2026-12-14T18:07:54.151Z"
+              }
+            ]
+          },
+          {
+            "taskId": "T1186",
+            "commit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b",
+            "at": "2026-12-14T18:13:22.325Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T18:12:37.737Z",
+                "finishedAt": "2026-12-14T18:13:22.026Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T18:12:37.737Z",
+            "finishedAt": "2026-12-14T18:13:22.026Z"
+          }
+        ],
+        "verifiedCommit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b"
+      }
+    },
+    {
+      "sequence": 1998,
+      "at": "2026-12-14T18:13:24.665Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f66014b5-193d-4936-8eb5-9c09d6a5bb3c",
+          "owner": "codex-cash-review",
+          "status": "reviewing",
+          "commit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b",
+          "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+          "submissionId": "08e9c01b-8d28-4d96-9a3b-f777f5e3e44c",
+          "createdAt": "2026-12-14T18:13:24.665Z"
+        }
+      }
+    },
+    {
+      "sequence": 1999,
+      "at": "2026-12-14T18:13:34.857Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "f66014b5-193d-4936-8eb5-9c09d6a5bb3c",
+          "owner": "codex-cash-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1185 uses the same delegation settings name across the entries and all 12 packs. T1186 shares the cash warning boundary and opens the same club-budget tab while the clock runs. HUD history restoration again uses local state, while a world-scoped budget request is consumed separately. The regression test protects App's cross-career cleanup and the task-tier checks passed on 429 affected tests for the correction.",
+          "findings": [],
+          "commit": "ec9f17ab3fba3f3d14f049fbf81fc463b080cf1b",
+          "baseCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+          "submissionId": "08e9c01b-8d28-4d96-9a3b-f777f5e3e44c",
+          "createdAt": "2026-12-14T18:13:24.665Z",
+          "finishedAt": "2026-12-14T18:13:34.857Z"
+        }
+      }
+    },
+    {
+      "sequence": 2000,
+      "at": "2026-12-14T18:13:41.752Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
       "previousStatus": "approved",
       "status": "integrating",
       "changes": {
