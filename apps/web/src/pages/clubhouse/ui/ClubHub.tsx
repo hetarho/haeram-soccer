@@ -1,6 +1,15 @@
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
-import { isValidElement, useEffect, useId, useState, type ReactNode } from 'react';
+import {
+  isValidElement,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import type { Fixture, World } from '../../../../../../packages/contracts/src/types';
 import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 import {
@@ -58,6 +67,16 @@ function fixtureDateText(locale: ReturnType<typeof useTextLocale>, w: World, fix
   return (
     locale?.formatters.gameDate(seasonDayUtc(fixture.year, fixtureDay(fixture))) ??
     fixtureDate(w, fixture)
+  );
+}
+
+/** A fixture's month and day in the shared game-date formatter, for the home line. */
+function fixtureDayText(locale: ReturnType<typeof useTextLocale>, w: World, fixture: Fixture) {
+  return (
+    locale?.formatters.gameDate(seasonDayUtc(fixture.year, fixtureDay(fixture)), {
+      month: 'long',
+      day: 'numeric',
+    }) ?? fixtureDate(w, fixture)
   );
 }
 
@@ -401,11 +420,14 @@ export function OwnerLine({
   w,
   controller,
   onGuide,
+  lineRef,
 }: {
   w: World;
   controller: ProgressionController;
   /** Opens the first-session guide the menu opens; offered until the first match (→WEB-16). */
   onGuide?: () => void;
+  /** The hub brings the line into view when a stop's card first appears under it. */
+  lineRef?: Ref<HTMLElement>;
 }) {
   const locale = useTextLocale();
   const shown = useGameState((state) => state.view?.world) ?? w;
@@ -483,7 +505,8 @@ export function OwnerLine({
                 lead: richMessage('home.agenda.clear.lead'),
                 statement: agenda.fixture
                   ? richMessage('home.agenda.clear', {
-                      date: fixtureDateText(locale, shown, agenda.fixture),
+                      // The HUD shows the year: the line names month and day only.
+                      date: fixtureDayText(locale, shown, agenda.fixture),
                       opponent: opponent(agenda.opponent),
                     })
                   : richMessage('home.agenda.clear.noFixture'),
@@ -493,7 +516,9 @@ export function OwnerLine({
   // One structure for every case and control set, so the line keeps its declared height (→WEB-11).
   return (
     <section
+      ref={lineRef}
       className={s.agenda}
+      data-surface="inset"
       data-home-part="agenda"
       data-agenda={agenda.kind}
       data-tone={agenda.kind === 'overdue' ? 'warn' : undefined}
@@ -503,8 +528,9 @@ export function OwnerLine({
         <b className={s.agendaLead}>{view.lead}</b>
         <p className={s.agendaText}>
           <span className={s.agendaStatement}>{lineSentence(view.statement)}</span>
-          <span className={s.agendaNote}>{'note' in view && view.note}</span>
         </p>
+        {/* The mode's rule has its own reserved row; manual mode leaves it blank. */}
+        <p className={s.agendaNote}>{'note' in view && view.note}</p>
         <div className={s.agendaActions}>
           {view.action}
           {onGuide && !debut && (
@@ -513,9 +539,10 @@ export function OwnerLine({
               data-ui="secondary"
               data-agenda-guide
               aria-haspopup="dialog"
+              aria-label={displayMessage('shell.guide')}
               onClick={onGuide}
             >
-              <span className={s.agendaLabel}>{richMessage('shell.guide')}</span>
+              <span className={s.agendaLabel}>{richMessage('home.agenda.guide')}</span>
             </button>
           )}
         </div>
@@ -542,6 +569,10 @@ export function ClubHub({
   const away = useNavigation((state) => state.page !== 'dashboard');
   const [preparing, setPreparing] = useState(false);
   const [cupsOpen, setCupsOpen] = useState(false);
+  // A stop's card lands under the line wherever home was scrolled: bring the line, and the card
+  // right below it, into view once (→WEB-11/42).
+  const line = useRef<HTMLElement>(null);
+  const reveal = useCallback(() => line.current?.scrollIntoView({ block: 'nearest' }), []);
   useEffect(() => {
     if (away && (preparing || cupsOpen)) {
       setPreparing(false);
@@ -555,11 +586,13 @@ export function ClubHub({
       data-home-active={!away}
       aria-label={displayMessage('copy.ClubHub.463aec347d')}
     >
-      <OwnerLine w={w} controller={controller} onGuide={onGuide} />
+      <OwnerLine w={w} controller={controller} onGuide={onGuide} lineRef={line} />
       {/* An observation's inline card and its action follow the line (→WEB-11/42). */}
       <div className={s.agendaEvent}>
         {localizeValue(
-          !away && <EventCenter client={client} controller={controller} part="card" />,
+          !away && (
+            <EventCenter client={client} controller={controller} part="card" onShown={reveal} />
+          ),
         )}
       </div>
       <SeasonCard w={w} active={!away} />

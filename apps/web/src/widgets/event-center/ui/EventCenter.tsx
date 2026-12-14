@@ -55,7 +55,7 @@ import { fadeOutOnRemove } from '../../../shared/ui/motion';
 import { watchNextMatch } from '../lib/watch';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { MatchReportCard } from './MatchReportCard';
-import { useEventDialog } from '../model/dialog';
+import { revealOnce, useEventDialog } from '../model/dialog';
 import {
   NewsQuietToggle,
   NewsList,
@@ -218,6 +218,7 @@ export const EventCenter = memo(function EventCenter({
   controller,
   compact = false,
   part,
+  onShown,
 }: {
   client: GameClient;
   controller: ProgressionController;
@@ -228,6 +229,8 @@ export const EventCenter = memo(function EventCenter({
    * state: only the shell's part opens or closes it, and the card reads it.
    */
   part?: 'dialogs' | 'card';
+  /** The card part calls it once when a stop's inline card first appears (→WEB-11/42). */
+  onShown?: () => void;
 }) {
   useTextLocale();
   const w = useGameState((state) => state.view?.world);
@@ -280,8 +283,17 @@ export const EventCenter = memo(function EventCenter({
   useEffect(() => {
     if (owner && !reportOn) quietDay.current = key;
   }, [owner, reportOn, key]);
-  if (!w || page === 'business' || running || (!events.length && !resumeOpen)) return null;
+  const shown = !!w && page !== 'business' && !running && (!!events.length || resumeOpen);
   const inDialog = compact || eve || resumeOpen;
+  // The stop's inline card, named by its day and events: home brings it into view once.
+  const inlineCard =
+    part === 'card' && shown && !inDialog
+      ? `${key}:${events.map((item) => item.id).join(',')}`
+      : undefined;
+  useEffect(() => {
+    if (revealOnce(inlineCard)) onShown?.();
+  }, [inlineCard, onShown]);
+  if (!w || !shown) return null;
   if ((part === 'card' && inDialog) || (part === 'dialogs' && !inDialog)) return null;
   const label = resumeOpen
     ? sourceMessage('copy.EventCenter.a2816ca124')

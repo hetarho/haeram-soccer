@@ -580,7 +580,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).toContain('data-agenda="match-eve"');
     expect(markup).toContain('경기 전날 보고');
     expect(markup).toMatch(
-      /<span class="_agendaProse_[^"]*">내일 <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전 보고가 올라왔어요\.<\/span>/,
+      /<span class="_agendaProse_[^"]*">내일 <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전이에요\.<\/span>/,
     );
     const [report, ...more] = actions(w, automatic).filter(isAction);
     expect(more).toHaveLength(0);
@@ -680,9 +680,28 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     const automatic = line(at('automatic'));
     expect(automatic).toContain('결재·보고 없음');
     expect(automatic).toMatch(
-      /<span class="_agendaProse_[^"]*">다음 경기는 1950년 8월 8일 <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전이에요\.<\/span>/,
+      /<span class="_agendaProse_[^"]*">다음 경기 (1950년 )?8월 8일 · <\/span><button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button><span class="_agendaProse_[^"]*">전<\/span>/,
     );
-    expect(automatic).toContain('자동 모드에서는 모든 업무를 위임해요.');
+    // With a loaded locale the line names month and day only: the HUD shows the year.
+    setTextLocale(
+      createLoadedLocale(
+        validateRegistry(localeRegistry, 'locale'),
+        english as LocalePack,
+        korean as LocalePack,
+      ),
+    );
+    try {
+      const loaded = line(at('automatic'));
+      expect(loaded).toMatch(/>Next match 8 August · <\/span>/);
+      expect(loaded).not.toContain('1950');
+    } finally {
+      setTextLocale();
+    }
+    // The mode's rule sits on its own row, not squeezed beside the sentence.
+    expect(automatic).toMatch(
+      /<p class="_agendaNote_[^"]*">자동 모드에서는 모든 업무를 위임해요\./,
+    );
+    expect(automatic.indexOf('_agendaNote_')).toBeGreaterThan(automatic.indexOf('</p>'));
     expect(automatic).not.toContain('data-agenda-action');
     const manual = line(at('manual'));
     expect(manual).toContain('결재·보고 없음');
@@ -758,7 +777,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
       /<button[^>]*data-ui="primary"[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
     );
     expect(line).toMatch(
-      /<button[^>]*data-ui="secondary"[^>]*><span class="_agendaLabel_[^"]*">클럽 키우기 가이드<\/span><\/button>/,
+      /<button[^>]*data-ui="secondary"[^>]*aria-label="클럽 키우기 가이드"[^>]*><span class="_agendaLabel_[^"]*">가이드<\/span><\/button>/,
     );
     expect(onGuide).not.toHaveBeenCalled();
     gameStore.setState({

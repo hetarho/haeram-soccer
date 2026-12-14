@@ -74,7 +74,7 @@ beforeEach(() => {
     true,
   );
   useNavigation.setState({ page: 'dashboard' });
-  useEventDialog.setState({ opened: undefined });
+  useEventDialog.setState({ opened: undefined, revealed: undefined });
   container = document.createElement('div');
   document.body.append(container);
   root = createRoot(container);
@@ -83,7 +83,7 @@ afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
   gameStore.setState(initialClientState, true);
-  useEventDialog.setState({ opened: undefined });
+  useEventDialog.setState({ opened: undefined, revealed: undefined });
 });
 
 it('gives the hub its one inline card back when the shell’s resume dialog is dismissed (→WEB-11)', async () => {
@@ -121,4 +121,34 @@ it('gives the hub its one inline card back when the shell’s resume dialog is d
   expect(dialogs()).toHaveLength(0);
   expect(cards()).toHaveLength(1);
   expect(container.querySelectorAll('[data-testid="event-group"]')).toHaveLength(1);
+});
+
+it('asks home once to bring a stop’s new inline card into view, not on rerenders, remounts or scrolling (→WEB-11/42)', async () => {
+  watch.resume = undefined;
+  const store = createStore<ProgressionState>(
+    () => ({ running: false, eventRequest: 0 }) as ProgressionState,
+  );
+  const controller = { store } as unknown as ProgressionController;
+  const client = {} as GameClient;
+  const onShown = vi.fn();
+  const card = () => createElement(EventCenter, { client, controller, part: 'card', onShown });
+  await act(async () => root.render(card()));
+  expect(container.querySelectorAll('[data-testid="event-group"]')).toHaveLength(1);
+  expect(onShown).toHaveBeenCalledOnce();
+  // The same card again: a rerender, the owner scrolling, a remount on returning home.
+  await act(async () => root.render(card()));
+  await act(async () => container.dispatchEvent(new Event('scroll')));
+  await act(async () => root.render(null));
+  await act(async () => root.render(card()));
+  expect(onShown).toHaveBeenCalledOnce();
+  // A running clock hides it; the same stop shown again is not new.
+  await act(async () => store.setState({ running: true }));
+  await act(async () => store.setState({ running: false }));
+  expect(onShown).toHaveBeenCalledOnce();
+  // Another stop's card is new: home brings it into view once more.
+  const next = world();
+  next.calendar = { day: 4 } as World['calendar'];
+  next.inbox = [{ ...next.inbox![0], id: 'window-2', day: 4 }] as World['inbox'];
+  await act(async () => gameStore.setState({ view: { world: next } as View }));
+  expect(onShown).toHaveBeenCalledTimes(2);
 });
