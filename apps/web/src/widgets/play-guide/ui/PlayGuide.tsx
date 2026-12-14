@@ -2,10 +2,8 @@ import { displayMessage, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useLocale } from '../../../presentation/react';
 import type { ReactNode } from 'react';
-import type { ClubGoal } from '../../../../../../packages/engine/src/goals';
 import { settingsOf } from '../../../../../../packages/engine/src/responsibilities';
 import { useGameState } from '../../../runtime/store';
-import { useNewsSheet } from '../../../features/news-feed';
 import {
   openOwnerOffice,
   openPrimary,
@@ -19,22 +17,32 @@ import s from './PlayGuide.module.css';
 /**
  * 클럽 키우기 가이드 (→WEB-16): the owner's loop in five steps, each with one action that closes the
  * guide and opens the surface it names. No action sends a game command or moves the calendar; a
- * step marks completion only from its actual milestone.
+ * step marks completion only from its actual milestone, read live from the shown view.
  */
-export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () => void }) {
+export function PlayGuide({
+  onNews,
+  onClose,
+}: {
+  /** Opens 알림·뉴스 as the host's own menu does. */
+  onNews: () => void;
+  onClose: () => void;
+}) {
   useTextLocale();
   const { t } = useLocale();
   const automatic = useGameState(
     (state) => !state.view || settingsOf(state.view.world).mode === 'automatic',
   );
+  // A milestone landing while the guide is open marks its step at once.
+  const goals = useGameState((state) => state.view?.milestones?.goals);
   const mark = (id: string) =>
-    goals.some((goal) => goal.id === id && goal.done) && (
+    !!goals?.some((goal) => goal.id === id && goal.done) && (
       <span>{richMessage('copy.PlayGuide.11b5ab8eb3')}</span>
     );
   const delegation = displayMessage('copy.ApprovalButtons.df74662f55'),
     board = displayMessage('office.strategy.title'),
     news = displayMessage('shell.news'),
-    team = displayMessage('navigation.team');
+    team = displayMessage('navigation.team'),
+    academy = displayMessage('team.view.academy');
   const steps: { title: ReactNode; body: ReactNode; action: string; open: () => void }[] = [
     {
       title: richMessage('guide.step.decide.title'),
@@ -67,14 +75,18 @@ export function PlayGuide({ goals, onClose }: { goals: ClubGoal[]; onClose: () =
       title: richMessage('guide.step.read.title'),
       body: richMessage('guide.step.read', { news, board }),
       action: news,
-      // The same sheet the HUD and the menu open (→WEB-51).
-      open: () => useNewsSheet.getState().show('notifications'),
+      open: onNews,
     },
     {
+      // Growth reads in 팀's 유소년 list, whose growth column shows it (→WEB-112).
       title: richMessage('guide.step.growth.title', { mark: mark('player-growth') }),
-      body: richMessage('guide.step.growth', { team }),
-      action: team,
-      open: () => openTeam(),
+      body: richMessage('guide.step.growth', {
+        team,
+        academy,
+        growth: displayMessage('team.column.growth'),
+      }),
+      action: displayMessage('guide.step.growth.action', { team, view: academy }),
+      open: () => openTeam('academy'),
     },
   ];
   return (

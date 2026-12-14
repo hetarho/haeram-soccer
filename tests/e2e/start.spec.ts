@@ -217,14 +217,14 @@ test('the owner adds to the club’s opening cash, and the guide reads the takeo
     /구단의 방향을 정해요.*구단 전략판/,
     /경기까지 날짜를 넘겨요.*▶.*다음 이벤트.*경기 전날 보고.*NEXT MATCH/,
     /결과를 읽고 조정해요.*알림·뉴스.*리그 순위표.*구단 전략판/,
-    /선수의 성장을 지켜봐요.*팀/,
+    /선수의 성장을 지켜봐요.*‘팀’ › ‘유소년’ 목록의 ‘성장’ 열/,
   ]);
   for (const [index, surface] of [
     '위임 설정',
     '구단 전략판',
     '클럽하우스',
     '알림·뉴스',
-    '팀',
+    '팀 › 유소년',
   ].entries()) {
     const action = steps.nth(index).getByRole('button');
     await expect(action).toHaveCount(1);
@@ -252,6 +252,6 @@ test('the owner adds to the club’s opening cash, and the guide reads the takeo
   await expect(steps).toHaveCount(5);
   await steps.nth(4).getByRole('button').click();
   await expect(guide).toBeHidden();
-  await expect(page).toHaveURL(/\/team\?view=players$/);
+  await expect(page).toHaveURL(/\/team\?view=academy$/);
   expect(await exportWorld(page)).toEqual(funded);
 });

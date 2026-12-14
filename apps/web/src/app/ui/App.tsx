@@ -1311,7 +1311,10 @@ export function App() {
       {localizeValue(
         guideOpen && w && (
           <Suspense fallback={null}>
-            <PlayGuide goals={state.view!.milestones.goals} onClose={() => setGuideOpen(false)} />
+            <PlayGuide
+              onNews={() => showNews('notifications')}
+              onClose={() => setGuideOpen(false)}
+            />
           </Suspense>
         ),
       )}

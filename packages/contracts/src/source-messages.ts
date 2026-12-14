@@ -3926,7 +3926,8 @@ export const sourceMessages = {
     '경기 결과와 구단 소식은 ‘{news}’에, 순위는 리그 순위표에 쌓여요. 고칠 점이 보이면 ‘{board}’에서 방향을 바꿔요.',
   'guide.step.growth.title': '선수의 성장을 지켜봐요 {mark}',
   'guide.step.growth':
-    '선수는 경기와 훈련을 거치며 시간을 들여 성장해요. 1군과 유소년, 코치진은 ‘{team}’에서 봐요.',
+    '선수는 경기와 훈련을 거치며 시간을 들여 성장해요. 유망주의 성장은 ‘{team}’ › ‘{academy}’ 목록의 ‘{growth}’ 열에서 봐요.',
+  'guide.step.growth.action': '{team} › {view}',
   'copy.PlayerAdvancedStats.9dab98a206': '고급 지표(xG·xA·키패스 등)가 기록된 경기가 아직 없어요.',
   'copy.PlayerAdvancedStats.49edc138c5': '빅찬스 창출',
   'copy.PlayerAdvancedStats.c4f75aa388': '파이널 서드 패스',

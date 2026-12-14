@@ -14,6 +14,7 @@ import {
   openStrategyBoard,
   openTeam,
 } from '../../../shared/routing/state';
+import { teamAddress } from '../../../shared/routing/teamNavigation';
 import { useNewsSheet } from '../../../features/news-feed';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import { PlayGuide } from './PlayGuide';
@@ -52,19 +53,28 @@ vi.mock('../../../shared/ui/Dialog', () => ({
   }) => createElement('section', { 'aria-label': label }, children, actions),
 }));
 
-function career(mode: 'automatic' | 'manual') {
+const goal = (id: string, done: boolean) => ({ id, done }) as ClubGoal;
+const fresh = [goal('debut', false), goal('first-win', false), goal('player-growth', false)];
+/** The shown view the guide reads: the world's mode and its milestones. */
+function career(mode: 'automatic' | 'manual', goals = fresh) {
   gameStore.setState(
     {
       ...initialClientState,
-      view: { world: { settings: { ...defaultSettings(), mode } } as World } as View,
+      view: {
+        world: { settings: { ...defaultSettings(), mode } } as World,
+        milestones: { goals },
+      } as unknown as View,
     },
     true,
   );
 }
-const goal = (id: string, done: boolean) => ({ id, done }) as ClubGoal;
-const fresh = [goal('debut', false), goal('first-win', false), goal('player-growth', false)];
-const render = (goals = fresh, onClose = vi.fn()) =>
-  renderToStaticMarkup(createElement(PlayGuide, { goals, onClose }));
+const onNews = vi.fn();
+/** Renders the guide over the shown view with `goals` as its milestones. */
+const render = (goals = fresh, onClose = vi.fn()) => {
+  const view = gameStore.getState().view!;
+  gameStore.setState({ view: { ...view, milestones: { goals } } as View });
+  return renderToStaticMarkup(createElement(PlayGuide, { onNews, onClose }));
+};
 const steps = (markup: string) =>
   [...markup.matchAll(/<li data-guide-step="\d">(.*?)<\/li>/g)].map(([, step]) => step);
 const actions = (onClose: () => void) => {
@@ -76,7 +86,7 @@ const actions = (onClose: () => void) => {
     if (node.type === 'button' && props['data-ui'] === 'secondary') found.push(node as never);
     walk(props.children);
   };
-  walk(captureRender(() => PlayGuide({ goals: fresh, onClose })));
+  walk(captureRender(() => PlayGuide({ onNews, onClose })));
   return found;
 };
 
@@ -113,7 +123,7 @@ describe('클럽 키우기 가이드 (→WEB-16)', () => {
     expect(manual[2]).toContain('‘다음 이벤트’');
     expect(manual[2]).toContain('‘NEXT MATCH’');
     expect(manual[3]).toContain('‘알림·뉴스’');
-    expect(manual[4]).toContain('‘팀’');
+    expect(manual[4]).toContain('유망주의 성장은 ‘팀’ › ‘유소년’ 목록의 ‘성장’ 열에서 봐요.');
   });
 
   it('gives each step one action that closes the guide and opens the surface it names', () => {
@@ -124,17 +134,22 @@ describe('클럽 키우기 가이드 (→WEB-16)', () => {
       '구단 전략판',
       '클럽하우스',
       '알림·뉴스',
-      '팀',
+      '팀 › 유소년',
     ]);
     const onClose = vi.fn();
     const opened = [
       () => expect(openOwnerOffice).toHaveBeenCalledOnce(),
       () => expect(openStrategyBoard).toHaveBeenCalledOnce(),
       () => expect(openPrimary).toHaveBeenCalledExactlyOnceWith('dashboard'),
-      () => expect(useNewsSheet.getState()).toMatchObject({ open: true, tab: 'notifications' }),
-      () => expect(openTeam).toHaveBeenCalledOnce(),
+      () => expect(onNews).toHaveBeenCalledOnce(),
+      // 유소년's list carries the growth column; 1군's shows fatigue.
+      () => {
+        expect(openTeam).toHaveBeenCalledExactlyOnceWith('academy');
+        expect(teamAddress('academy')).toBe('/team?view=academy');
+      },
     ];
-    const game = gameStore.getState();
+    const game = gameStore.getState(),
+      news = useNewsSheet.getState();
     const buttons = actions(onClose);
     expect(buttons).toHaveLength(5);
     buttons.forEach((button, index) => {
@@ -144,6 +159,8 @@ describe('클럽 키우기 가이드 (→WEB-16)', () => {
     });
     // The guide holds no client or clock: no action sends a command or moves the calendar.
     expect(gameStore.getState()).toBe(game);
+    // 알림·뉴스 goes through the host's own action; the guide touches no news store.
+    expect(useNewsSheet.getState()).toBe(news);
   });
 
   it('never asks to turn on the match-eve report and marks only actual milestones', () => {

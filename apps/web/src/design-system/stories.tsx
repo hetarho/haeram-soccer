@@ -1448,7 +1448,10 @@ export default function StoryRenderer({
             </button>
             {localizeValue(
               open && (
-                <PlayGuide goals={runtime.view.milestones.goals} onClose={() => setOpen(false)} />
+                <PlayGuide
+                  onNews={() => useNewsSheet.getState().show('notifications')}
+                  onClose={() => setOpen(false)}
+                />
               ),
             )}
           </>
