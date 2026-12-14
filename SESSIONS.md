@@ -342,7 +342,14 @@
 - 261214 decided T1182 T1183 WEB-11: Review of the home lane asked how the line fits standing rules → a club name on the line opens its team sheet and is not its one action; the line keeps one height so NEXT MATCH never moves at x10; the line stays first when a window-opening card shows; the overdue case states the per-round deduction as the queue does (alt: plain-text opponent | let the line rewrap and relax the x10 journey | leave the card above the line) — keeps WEB-58 and the existing journey assertion intact; written as WEB r244
 - 261214 decided T1183 WEB-16: A guide step action pressed while a match is watched ends the watch and resumes automatic play → while a match is being watched the guide only reads and its step actions are unavailable, returning when the watch ends (alt: let the action leave the theatre as any navigation does | hide the guide entry during a watch) — the guide must never advance the calendar, and reading it mid-match stays possible; written as WEB r245
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1182 | work | gusta-session-self-improve-wd14-18b1e7c2 | 191213f28138 | 2026-12-14T15:17Z |
+| T1183 | work | gusta-session-self-improve-wd14-18b1e7c2 | 191213f28138 | 2026-12-14T15:17Z |
+
 ## log
+- 261214 T1182 T1183 integrated
 - 261214 gusta-update-ssot WEB done (r245: WEB-16 guide reads only while a match is watched; T1183 +1 acceptance, T1182–T1186 base WEB@245)
 - 261214 gusta-update-ssot WEB start (r245: the guide during a watched match, second review of T1183)
 - 261214 gusta-update-ssot WEB r244: WEB-11✎ home line club names, one height, order with the inline event card, overdue cost as the queue states it; T1182/T1183 acceptance and touches extended, T1182–T1186 at base WEB@244 (T1182/T1183 in flight: worker merges)
@@ -362,4 +369,3 @@
 - 261212 Landed, verified and pushed 7eea1a7de. GitHub CI 48975134193 success, Chromium 5/5. Remaining validation on this fixed commit only. Extract listed runtime files of T1174 and verify example isolation from the full game and alternate Node runtimes. Local reproducibility artifacts only. No runtime changes, package, API, further code push or deployment.
 - 261212 T1179 by version_worker integrated 017c8fd9d after approval by claude-qr22. Candidate 0.8.43 includes prior 0.8.42. 22 approved units complete.
 - 261212 T1179 integrated
-- 261212 T1176 qr19 180dcb1b7, combined same-label comparison reviewed and integrated. Assigned /root/version_worker T1179 codex-td79 attempt b13b4117-e275-4e7c-8ec3-3eae0025933d.
