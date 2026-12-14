@@ -113,7 +113,7 @@ import { CommunicationsCenter } from '../widgets/event-center';
 import { OwnerOffice } from '../app/office/OwnerOfficeView';
 import { GlossaryHost } from '../app/ui/Glossary';
 import { useGlossary } from '../shared/ui/metricGlossary';
-import { PlayGuide } from '../widgets/play-guide';
+import { PlayGuide, type GuideDestinations } from '../widgets/play-guide';
 import { ownLeagueIds } from '../entities/league';
 import { useTheme } from '../presentation/react';
 import app from '../shared/ui/styles/App.module.css';
@@ -1132,6 +1132,8 @@ export default function StoryRenderer({
   const w = runtime.view.world;
   const player = w.players[0];
   const [open, setOpen] = useState(true);
+  // The guide preview's own sample of the surface a step leads to (알림·뉴스 has its own host).
+  const [guideSurface, setGuideSurface] = useState<Exclude<keyof GuideDestinations, 'news'>>();
   const [menu, setMenu] = useState(false);
   const [preparing, setPreparing] = useState(false);
   let content: ReactNode;
@@ -1442,7 +1444,14 @@ export default function StoryRenderer({
       case 'glossary':
         content = (
           <>
-            <button onClick={() => setOpen(true)}>{richMessage('copy.stories.16453c4409')}</button>
+            <button
+              onClick={() => {
+                setGuideSurface(undefined);
+                setOpen(true);
+              }}
+            >
+              {richMessage('copy.stories.16453c4409')}
+            </button>
             <button onClick={() => useGlossary.getState().show('xg')}>
               {richMessage('copy.stories.46370bec2e')}
             </button>
@@ -1450,9 +1459,42 @@ export default function StoryRenderer({
               open && (
                 <PlayGuide
                   controller={controller}
-                  onNews={() => useNewsSheet.getState().show('notifications')}
+                  destinations={{
+                    delegation: () => setGuideSurface('delegation'),
+                    strategy: () => setGuideSurface('strategy'),
+                    home: () => setGuideSurface('home'),
+                    news: () => useNewsSheet.getState().show('notifications'),
+                    academy: () => setGuideSurface('academy'),
+                  }}
                   onClose={() => setOpen(false)}
                 />
+              ),
+            )}
+            {/* Each step's action shows its surface's sample here, as the matching story does. */}
+            {localizeValue(
+              guideSurface === 'delegation' && (
+                <OwnerOffice client={client} controller={controller} />
+              ),
+            )}
+            {localizeValue(
+              guideSurface === 'strategy' && (
+                <OwnerStrategyBody
+                  w={w}
+                  sending={false}
+                  message=""
+                  onCommand={async (command) => {
+                    notify(sourceMessage('copy.stories.bf910f8b7b', { p0: command.type }));
+                    return true;
+                  }}
+                />
+              ),
+            )}
+            {localizeValue(
+              guideSurface === 'home' && <ClubHub w={w} client={client} controller={controller} />,
+            )}
+            {localizeValue(
+              guideSurface === 'academy' && (
+                <Rich page="academy" state={state} client={client} controller={controller} />
               ),
             )}
             {/* The preview's own 알림·뉴스 host, so the guide's step opens it here. */}

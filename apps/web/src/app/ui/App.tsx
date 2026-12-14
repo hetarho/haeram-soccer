@@ -45,6 +45,7 @@ import { taskAddress, useTaskMemory } from '../../shared/routing/taskMemory';
 import { ClubCrest } from '../../entities/club';
 import { GameOver } from '../../pages/game-over';
 import { ProgressControls } from '../../widgets/progress-controls';
+import { guideNavigation } from '../../widgets/play-guide/logic';
 import { LiveSeason } from '../../pages/journal';
 // The clubhouse loads when a game is ready, outside the start/slot entry.
 const ClubHub = lazy(() =>
@@ -348,7 +349,7 @@ const ConnectedDashboard = memo(function ConnectedDashboard({
   controller: ProgressionController;
   /** Opens the same guide as the menu (→WEB-16). */
   onGuide: () => void;
-  /** The guide is open: the line keeps the button that opened it. */
+  /** The guide is open: home's line returns its focus if its offer left meanwhile. */
   guideOpen: boolean;
   /** Home is on screen and its scroll restored. */
   shown: boolean;
@@ -445,6 +446,7 @@ const GameHud = memo(function GameHud({
         playing && (
           <button
             data-ui="icon"
+            data-hud-menu
             className={s.hudMenu}
             aria-label={localizeValue(t('shell.menu'))}
             onClick={(event) => {
@@ -1334,7 +1336,7 @@ export function App() {
           <Suspense fallback={null}>
             <PlayGuide
               controller={controller}
-              onNews={() => showNews('notifications')}
+              destinations={guideNavigation(() => showNews('notifications'))}
               onClose={() => setGuideOpen(false)}
             />
           </Suspense>

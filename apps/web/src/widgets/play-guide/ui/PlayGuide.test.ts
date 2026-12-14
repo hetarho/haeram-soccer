@@ -25,6 +25,7 @@ import { validateLocalePack } from '../../../presentation/contracts';
 import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
+import { guideNavigation } from '../lib/navigation';
 import { PlayGuide } from './PlayGuide';
 
 vi.mock('../../../shared/routing/state', async (original) => ({
@@ -77,6 +78,8 @@ function career(mode: 'automatic' | 'manual', goals = fresh) {
   );
 }
 const onNews = vi.fn();
+/** The shell's wiring (App): the game's own navigation, 알림·뉴스 through the host's menu. */
+const destinations = guideNavigation(onNews);
 /** A clock with no match being watched; the lock itself is driven in PlayGuide.live.test.ts. */
 const controller = {
   store: createStore<ProgressionState>(() => ({ watching: false }) as ProgressionState),
@@ -85,7 +88,7 @@ const controller = {
 const render = (goals = fresh, onClose = vi.fn()) => {
   const view = gameStore.getState().view!;
   gameStore.setState({ view: { ...view, milestones: { goals } } as View });
-  return renderToStaticMarkup(createElement(PlayGuide, { controller, onNews, onClose }));
+  return renderToStaticMarkup(createElement(PlayGuide, { controller, destinations, onClose }));
 };
 const steps = (markup: string) =>
   [...markup.matchAll(/<li data-guide-step="\d">(.*?)<\/li>/g)].map(([, step]) => step);
@@ -98,7 +101,7 @@ const actions = (onClose: () => void) => {
     if (node.type === 'button' && props['data-ui'] === 'secondary') found.push(node as never);
     walk(props.children);
   };
-  walk(captureRender(() => PlayGuide({ controller, onNews, onClose })));
+  walk(captureRender(() => PlayGuide({ controller, destinations, onClose })));
   return found;
 };
 
@@ -192,6 +195,35 @@ describe('클럽 키우기 가이드 (→WEB-16)', () => {
     expect(gameStore.getState()).toBe(game);
     // 알림·뉴스 goes through the host's own action; the guide touches no news store.
     expect(useNewsSheet.getState()).toBe(news);
+  });
+
+  it('leads each step where its host says, so a preview shows its own sample surfaces', () => {
+    const sample = {
+      delegation: vi.fn(),
+      strategy: vi.fn(),
+      home: vi.fn(),
+      news: vi.fn(),
+      academy: vi.fn(),
+    };
+    const found: ReactElement<{ onClick: () => void }>[] = [];
+    const walk = (node: unknown) => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!isValidElement(node)) return;
+      const props = node.props as { children?: unknown; 'data-ui'?: string };
+      if (node.type === 'button' && props['data-ui'] === 'secondary') found.push(node as never);
+      walk(props.children);
+    };
+    walk(captureRender(() => PlayGuide({ controller, destinations: sample, onClose: vi.fn() })));
+    const order = [sample.delegation, sample.strategy, sample.home, sample.news, sample.academy];
+    found.forEach((button, index) => {
+      button.props.onClick();
+      order.forEach((destination, at) =>
+        expect(destination).toHaveBeenCalledTimes(at <= index ? 1 : 0),
+      );
+    });
+    // None of the game's own routes is taken.
+    for (const route of [openOwnerOffice, openStrategyBoard, openPrimary, openTeam])
+      expect(route).not.toHaveBeenCalled();
   });
 
   it('never asks to turn on the match-eve report and marks only actual milestones', () => {

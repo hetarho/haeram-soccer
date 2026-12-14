@@ -5,12 +5,7 @@ import type { ReactNode } from 'react';
 import { settingsOf } from '../../../../../../packages/engine/src/responsibilities';
 import { useGameState } from '../../../runtime/store';
 import { useProgression, type ProgressionController } from '../../../runtime/progression';
-import {
-  openOwnerOffice,
-  openPrimary,
-  openStrategyBoard,
-  openTeam,
-} from '../../../shared/routing/state';
+import type { GuideDestinations } from '../lib/navigation';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import s from './PlayGuide.module.css';
@@ -24,13 +19,13 @@ import s from './PlayGuide.module.css';
  */
 export function PlayGuide({
   controller,
-  onNews,
+  destinations,
   onClose,
 }: {
   /** The clock whose live watch holds the actions. */
   controller: ProgressionController;
-  /** Opens 알림·뉴스 as the host's own menu does. */
-  onNews: () => void;
+  /** Where the steps lead: the game's surfaces (`guideNavigation`), or a preview's samples. */
+  destinations: GuideDestinations;
   onClose: () => void;
 }) {
   const locale = useTextLocale();
@@ -67,13 +62,13 @@ export function PlayGuide({
             delegation,
           }),
       action: delegation,
-      open: openOwnerOffice,
+      open: destinations.delegation,
     },
     {
       title: richMessage('guide.step.direction.title'),
       body: richMessage('guide.step.direction', { board }),
       action: board,
-      open: () => openStrategyBoard(),
+      open: destinations.strategy,
     },
     {
       title: richMessage('guide.step.advance.title', { mark: mark('debut') }),
@@ -83,13 +78,13 @@ export function PlayGuide({
       }),
       // Home holds NEXT MATCH and the controls; the guide itself never moves the calendar.
       action: t('navigation.dashboard'),
-      open: () => openPrimary('dashboard'),
+      open: destinations.home,
     },
     {
       title: richMessage('guide.step.read.title'),
       body: richMessage('guide.step.read', { news, board }),
       action: news,
-      open: onNews,
+      open: destinations.news,
     },
     {
       // Growth reads in 팀's 유소년 list, whose growth column shows it (→WEB-112).
@@ -100,7 +95,7 @@ export function PlayGuide({
         growth: displayMessage('team.column.growth'),
       }),
       action: displayMessage('guide.step.growth.action', { team, view: academy }),
-      open: () => openTeam('academy'),
+      open: destinations.academy,
     },
   ];
   return (

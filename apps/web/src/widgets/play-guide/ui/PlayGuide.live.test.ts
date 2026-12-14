@@ -11,6 +11,7 @@ import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
 import { useNavigation } from '../../../shared/routing/state';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
+import { guideNavigation } from '../lib/navigation';
 import { PlayGuide } from './PlayGuide';
 
 vi.mock('../../../presentation/react', async (importOriginal) => ({
@@ -66,7 +67,7 @@ afterEach(async () => {
 });
 
 it('marks a milestone that lands while the guide is open, in the same instance (→WEB-16)', async () => {
-  const props = { controller, onNews: vi.fn(), onClose: vi.fn() };
+  const props = { controller, destinations: guideNavigation(vi.fn()), onClose: vi.fn() };
   await act(async () => root.render(createElement(PlayGuide, props)));
   const marked = () =>
     [...container.querySelectorAll('li')].map((step) => step.textContent!.includes('완료 ✓'));
@@ -86,7 +87,9 @@ it('only reads while a match is watched: no action moves the route, ends the wat
   await act(async () => useNavigation.getState().setPage('match'));
   await act(async () => controller.setWatching(true));
   const address = location.pathname + location.search;
-  const props = { controller, onNews: vi.fn(), onClose: vi.fn() };
+  // The shell's wiring: the game's own navigation, 알림·뉴스 through the host.
+  const onNews = vi.fn();
+  const props = { controller, destinations: guideNavigation(onNews), onClose: vi.fn() };
   await act(async () => root.render(createElement(PlayGuide, props)));
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('li button')];
   expect(buttons()).toHaveLength(5);
@@ -97,7 +100,7 @@ it('only reads while a match is watched: no action moves the route, ends the wat
   expect(controller.store.getState()).toMatchObject({ watching: true, running: false });
   expect(client.command).not.toHaveBeenCalled();
   expect(client.setWatching).not.toHaveBeenCalledWith(false);
-  expect(props.onNews).not.toHaveBeenCalled();
+  expect(onNews).not.toHaveBeenCalled();
   expect(props.onClose).not.toHaveBeenCalled();
   // The watch ends: the same open guide's actions work again.
   await act(async () => controller.setWatching(false));
