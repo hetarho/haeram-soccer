@@ -261,9 +261,15 @@ export const EventCenter = memo(function EventCenter({
   // report behind its pill instead of opening it over the office.
   const reportOn = !!w && settingsOf(w).observations.matchEve;
   const quietDay = useRef<string>(undefined);
+  // The open dialog belongs to the shell's part: it starts closed and closes again whenever its
+  // owner's boundary moves — a page change, another world, a running clock, or the owner leaving
+  // (a match page, an ended career). Nothing it named outlives the owner to reopen on return.
+  const worldId = w?.id;
   useEffect(() => {
-    if (owner) setOpened(undefined);
-  }, [owner, page, setOpened]);
+    if (!owner) return;
+    setOpened(undefined);
+    return () => setOpened(undefined);
+  }, [owner, page, worldId, running, setOpened]);
   useEffect(() => {
     const requested = eventRequest !== previousRequest.current;
     previousRequest.current = eventRequest;

@@ -568,7 +568,9 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
       /<span class="_agendaProse_[^"]*">가장 급한 결재의 기한: <\/span><bdi>D-2<\/bdi>/,
     );
     expect(markup.match(/<button/g)).toHaveLength(1);
-    expect(markup).toMatch(/<button[^>]*>결재함<\/button>/);
+    expect(markup).toMatch(
+      /<button[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
+    );
   });
 
   it('opens a match-eve report in automatic mode only, through the clock and with no command', () => {
@@ -654,9 +656,12 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
       shape(line(at('automatic'))),
       shape(line(at('manual'))),
     ];
-    const parts = cases[0].filter((name) => !/ClubLink|link/i.test(name));
+    // Labels sit only inside the controls a case carries; the club link has its own classes.
+    const own = (name: string) => !/ClubLink|link|_agendaLabel_/i.test(name);
+    const parts = cases[0].filter(own);
     for (const part of [
       'agenda',
+      'agendaBody',
       'agendaLead',
       'agendaText',
       'agendaStatement',
@@ -668,8 +673,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
         parts.some((name) => name.includes(`_${part}_`)),
         part,
       ).toBe(true);
-    for (const shown of cases)
-      expect(shown.filter((name) => !/ClubLink|link/i.test(name))).toEqual(parts);
+    for (const shown of cases) expect(shown.filter(own)).toEqual(parts);
   });
 
   it('says nothing waits with the next fixture, adding the staff-decide statement in automatic only', () => {
@@ -713,7 +717,9 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
     const waiting = line(at('manual', 6), clock(true));
     expect(waiting).toContain('data-agenda="waiting"');
-    expect(waiting).toMatch(/<button[^>]*>결재함<\/button>/);
+    expect(waiting).toMatch(
+      /<button[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
+    );
     expect(waiting).not.toContain('disabled');
   });
 
@@ -748,8 +754,12 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
       first.indexOf('season-card'),
     );
     // The matter keeps its one action; the guide sits beside it, a quieter button.
-    expect(line).toMatch(/<button[^>]*data-ui="primary"[^>]*>결재함<\/button>/);
-    expect(line).toMatch(/<button[^>]*data-ui="secondary"[^>]*>클럽 키우기 가이드<\/button>/);
+    expect(line).toMatch(
+      /<button[^>]*data-ui="primary"[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
+    );
+    expect(line).toMatch(
+      /<button[^>]*data-ui="secondary"[^>]*><span class="_agendaLabel_[^"]*">클럽 키우기 가이드<\/span><\/button>/,
+    );
     expect(onGuide).not.toHaveBeenCalled();
     gameStore.setState({
       view: { world: waiting, milestones: { goals: [{ id: 'debut', done: false }] } } as never,

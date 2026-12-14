@@ -431,7 +431,7 @@ export function OwnerLine({
         openApprovalInbox(event.currentTarget);
       }}
     >
-      {richMessage('copy.ApprovalButtons.216a759610')}
+      <span className={s.agendaLabel}>{richMessage('copy.ApprovalButtons.216a759610')}</span>
     </button>
   );
   const view =
@@ -468,7 +468,7 @@ export function OwnerLine({
                   aria-haspopup="dialog"
                   onClick={() => controller.openMatchReport()}
                 >
-                  {richMessage('home.agenda.openReport')}
+                  <span className={s.agendaLabel}>{richMessage('home.agenda.openReport')}</span>
                 </button>
               ),
             }
@@ -499,24 +499,26 @@ export function OwnerLine({
       data-tone={agenda.kind === 'overdue' ? 'warn' : undefined}
       aria-label={displayMessage('home.agenda.label')}
     >
-      <b className={s.agendaLead}>{view.lead}</b>
-      <p className={s.agendaText}>
-        <span className={s.agendaStatement}>{lineSentence(view.statement)}</span>
-        <span className={s.agendaNote}>{'note' in view && view.note}</span>
-      </p>
-      <div className={s.agendaActions}>
-        {view.action}
-        {onGuide && !debut && (
-          <button
-            type="button"
-            data-ui="secondary"
-            data-agenda-guide
-            aria-haspopup="dialog"
-            onClick={onGuide}
-          >
-            {richMessage('shell.guide')}
-          </button>
-        )}
+      <div className={s.agendaBody}>
+        <b className={s.agendaLead}>{view.lead}</b>
+        <p className={s.agendaText}>
+          <span className={s.agendaStatement}>{lineSentence(view.statement)}</span>
+          <span className={s.agendaNote}>{'note' in view && view.note}</span>
+        </p>
+        <div className={s.agendaActions}>
+          {view.action}
+          {onGuide && !debut && (
+            <button
+              type="button"
+              data-ui="secondary"
+              data-agenda-guide
+              aria-haspopup="dialog"
+              onClick={onGuide}
+            >
+              <span className={s.agendaLabel}>{richMessage('shell.guide')}</span>
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

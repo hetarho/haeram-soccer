@@ -56,19 +56,25 @@
 }
 
 /*
- * Home's first line (→WEB-11): a bold lead, the matter in a sentence and its one action. A quiet
- * rule marks it, not a card; the warning colour marks overdue approvals as the 결재함 does. It
- * keeps one block size per viewport range whatever it states or offers: its sentence is clamped,
- * never wrapped onto more lines, so nothing below it moves when its content changes.
+ * Home's first line (→WEB-11): a bold lead, the matter in a sentence and its action. A quiet rule
+ * marks it, not a card; the warning colour marks overdue approvals as the 결재함 does.
+ *
+ * It keeps one block size for its own width whatever it states or offers, so nothing below it
+ * moves: the arrangement follows the line's inline size (a container query, since the desktop
+ * sidebar changes the room it has), never the text. Every part fits by construction —
+ * - one row (≥ 600px): lead minmax(0, max-content) + sentence minmax(13rem, 1fr) + actions
+ *   minmax(96px, max-content); the minimums sum to 304px + 24px of gaps, under 600px, and the
+ *   room left is shared by lead and actions, whose labels clip;
+ * - three rows (< 600px; a 360px phone gives ~313px, the narrowest desktop with its sidebar
+ *   ~508px): lead, sentence and actions each take the full width.
+ * Two actions need 2 × 44px + 8px = 96px at most to stay pressable, and the club link keeps its
+ * 44px box inside the sentence's full row while the prose around it clips first. The longest
+ * labels in the 12 packs (fr 'Guide de développement du club', 'Ouvrir le rapport'; id lead
+ * 'Laporan sehari sebelum pertandingan') clip with an ellipsis instead of pushing anything out.
  */
 .agenda {
   grid-area: agenda;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: 'lead text actions';
-  align-items: center;
-  column-gap: 12px;
-  block-size: 56px;
+  container: owner-line / inline-size;
   min-width: 0;
   overflow: hidden;
   padding-inline-start: 12px;
@@ -77,6 +83,25 @@
 .agenda[data-tone='warn'] {
   border-inline-start-color: var(--danger);
 }
+.agendaBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 20px 44px 44px;
+  grid-template-areas: 'lead' 'text' 'actions';
+  align-items: center;
+  row-gap: 4px;
+  block-size: 116px;
+  min-width: 0;
+}
+@container owner-line (min-width: 600px) {
+  .agendaBody {
+    grid-template-columns: minmax(0, max-content) minmax(13rem, 1fr) minmax(96px, max-content);
+    grid-template-rows: 56px;
+    grid-template-areas: 'lead text actions';
+    column-gap: 12px;
+    block-size: 56px;
+  }
+}
 .agendaLead {
   grid-area: lead;
   min-width: 0;
@@ -84,6 +109,7 @@
   font-family: var(--display);
   font-size: 14px;
   font-weight: 800;
+  line-height: 20px;
   color: var(--accent-text);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -131,6 +157,7 @@
    inside it. */
 .agendaStatement > .agendaClub {
   flex: none;
+  min-width: 44px;
   max-width: 100%;
 }
 .agendaClub > span {
@@ -138,14 +165,28 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* The actions share their row and shrink to a clipped label, each still a 44 px target. */
 .agendaActions {
   grid-area: actions;
   display: flex;
   gap: 8px;
+  min-width: 0;
+  overflow: hidden;
 }
 .hub .agendaActions > button {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  max-width: 100%;
   block-size: 44px;
   min-height: 44px;
+}
+.agendaLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 /* An observation's inline card sits under the line; with none, its slot takes no space. */
@@ -158,17 +199,6 @@
 }
 .hub:has(> .agendaEvent:empty) {
   grid-template-areas: 'agenda' 'header' 'fixture' 'state' 'areas';
-}
-/* One height per viewport whatever the line states or offers: long text is clipped, never
-   wrapped, so NEXT MATCH below it never moves. */
-@media (max-width: 760px) {
-  .agenda {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: 44px 44px;
-    grid-template-areas: 'lead actions' 'text text';
-    row-gap: 4px;
-    block-size: 92px;
-  }
 }
 
 .areas {
