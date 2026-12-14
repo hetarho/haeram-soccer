@@ -342,6 +342,7 @@
 - 261214 decided T1182 T1183 WEB-11: Review of the home lane asked how the line fits standing rules → a club name on the line opens its team sheet and is not its one action; the line keeps one height so NEXT MATCH never moves at x10; the line stays first when a window-opening card shows; the overdue case states the per-round deduction as the queue does (alt: plain-text opponent | let the line rewrap and relax the x10 journey | leave the card above the line) — keeps WEB-58 and the existing journey assertion intact; written as WEB r244
 
 ## log
+- 261214 gusta-update-ssot WEB start (r244: review of T1182/T1183 — home line names, height, order with event cards, overdue wording)
 - 261214 gusta-create-task WEB r243 → T1182–T1186 (lane home-next-action T1182→T1183, T1184, lane names-and-cash T1185→T1186); review owner-next-action-261214 converted
 - 261214 gusta-update-ssot WEB r243: WEB-11/16/56/79/116✎ and the 위임 설정 name in WEB-10/18/39/71/72 (review/owner-next-action-261214 F1–F5)
 - 261214 gusta-update-ssot WEB start (review/owner-next-action-261214 F1-F5, r243)
@@ -361,4 +362,3 @@
 - 261212 Combined ARCH-34 measurements finished at 180dcb1b7. Supplementary parity-only check before version prep on fixed T1156-independent and tk12-경기⚽ seeds, view 400 days incl every published reply, staging full, two processes, no warmup. Both sides same fixed refs. No performance inference or selection.
 - 261212 T1176 by mediation_worker, claude-qr19 approval, integrated 180dcb1b7. No further optimizations. Begin combined comparison before T1179.
 - 261212 T1176 integrated
-- 261212 T1175 qr18 505938c16 reviewed and integrated. Assigned /root/mediation_worker T1176 codex-td76 attempt 61f37593-da95-46e5-89d1-aad38c5ded91.
