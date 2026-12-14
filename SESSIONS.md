@@ -347,16 +347,6 @@
 - 261214 decided T1182 T1183 WEB-11: Review of the home lane asked how the line fits standing rules → a club name on the line opens its team sheet and is not its one action; the line keeps one height so NEXT MATCH never moves at x10; the line stays first when a window-opening card shows; the overdue case states the per-round deduction as the queue does (alt: plain-text opponent | let the line rewrap and relax the x10 journey | leave the card above the line) — keeps WEB-58 and the existing journey assertion intact; written as WEB r244
 - 261214 decided T1183 WEB-16: A guide step action pressed while a match is watched ends the watch and resumes automatic play → while a match is being watched the guide only reads and its step actions are unavailable, returning when the watch ends (alt: let the action leave the theatre as any navigation does | hide the guide entry during a watch) — the guide must never advance the calendar, and reading it mid-match stays possible; written as WEB r245
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1182 | work | gusta-session-self-improve-wd14-18b1e7c2 | 191213f28138 | 2026-12-14T15:17Z |
-| T1183 | work | gusta-session-self-improve-wd14-18b1e7c2 | 191213f28138 | 2026-12-14T15:17Z |
-| T1184 | work | gusta-session-self-improve-wd14-18b1e7c2 | 71d335dccf58 | 2026-12-14T18:00Z |
-| T1185 | work | gusta-session-self-improve-wd14-18b1e7c2 | df92f6ad8fbb | 2026-12-14T18:15Z |
-| T1186 | work | gusta-session-self-improve-wd14-18b1e7c2 | df92f6ad8fbb | 2026-12-14T18:15Z |
-| T1187 | wd14 | gusta-session-self-improve-wd14-18b1e7c2 | 2cad65ff49af | 2026-12-14T18:33Z |
-
 ## log
 - 261214 T1187 done
 - 261214 T1185 T1186 integrated
