@@ -86,7 +86,7 @@ async function expectArt(
     .toBe(true);
 }
 
-/** The manager's office scene heads the 결재라인 overview, opened from the bottom controls. */
+/** The manager's office scene heads the 위임 설정 overview, opened from the bottom controls. */
 async function expectOverviewArt(page: Page, era: FacilityEra) {
   const sheet = page.getByRole('dialog', { name: '위임 설정', exact: true });
   await page
@@ -116,7 +116,7 @@ for (const scenario of [
   test(`loads only current ${scenario.era} facility scenes at ${scenario.width}px`, async ({
     page,
   }) => {
-    // Home, the office, six office-section visits and the 결재라인 overview.
+    // Home, the office, six office-section visits and the 위임 설정 overview.
     test.slow();
     const requested = new Set<string>();
     page.on('request', (request) => {

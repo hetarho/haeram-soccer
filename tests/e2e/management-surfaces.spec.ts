@@ -54,7 +54,7 @@ for (const themeId of ['standard', 'pixel']) {
   test(`${themeId}: management cards, transport and choices retain inset content and separate actions`, async ({
     page,
   }) => {
-    // Four widths, each through the office's 결재라인 overview, home, league and 1군 (→WEB-10/39):
+    // Four widths, each through the office's 위임 설정 overview, home, league and 1군 (→WEB-10/39):
     // about 7 s a width on a loaded host.
     test.slow();
     await page.setViewportSize({ width: 390, height: 844 });

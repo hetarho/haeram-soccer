@@ -1,4 +1,11 @@
-import { createElement, type ReactElement, type ReactNode } from 'react';
+import {
+  Children,
+  createElement,
+  isValidElement,
+  type NamedExoticComponent,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createStore } from 'zustand/vanilla';
@@ -6,6 +13,8 @@ import { clubMilestones, transferOffers } from '../../../../../packages/engine/s
 import { careerWorld } from '../../../../../packages/engine/src/career.testkit';
 import { sponsorSlots } from '../../../../../packages/engine/src/operations';
 import { identityOf } from '../../../../../packages/engine/src/club-identity';
+import { currentDay, nextOwnFixture } from '../../../../../packages/engine/src/calendar';
+import { settingsOf } from '../../../../../packages/engine/src/responsibilities';
 import type { ClientState, GameClient } from '../../runtime/client';
 import type { ProgressionController } from '../../runtime/progression';
 import type { View } from '../../runtime/protocol';
@@ -19,6 +28,11 @@ import { ProgressControls } from '../../widgets/progress-controls';
 import { ProgressModeSwitch } from '../../widgets/progress-controls';
 import { RecruitmentDesk } from '../../pages/club';
 import { Rich } from '../../pages/club';
+import { EventCard, EventCenter } from '../../widgets/event-center';
+import { captureRender } from '../../shared/lib/render.testkit';
+import { openOwnerOffice, useNavigation } from '../../shared/routing/state';
+import { useTaskMemory } from '../../shared/routing/taskMemory';
+import { OfficeOverviewHost } from './OfficeOverviewHost';
 import { OwnerOffice } from './OwnerOfficeView';
 import { officeRead } from '../../runtime/officeRead';
 
@@ -229,7 +243,7 @@ describe('management screen calendar locks', () => {
       expect(markup).toContain('aria-label="보고·위임 설정"');
       const entries = buttons(markup);
       expect(entries.filter((button) => button.label.includes('바로 할 수 있는 일'))).toEqual([]);
-      expect(entries.some((button) => button.label === '결재라인 모아보기')).toBe(false);
+      expect(entries.some((button) => button.label.endsWith('위임 설정'))).toBe(false);
     }
     expectLocked(office, /^(직접|자동|전체 직접|전체 자동)$/);
   });
@@ -259,4 +273,66 @@ describe('management screen calendar locks', () => {
     expect(transport.find((button) => button.label === '자동 진행 정지')?.disabled).toBe(false);
     expect(transport.find((button) => button.label === '자동 진행 배속')?.disabled).toBe(false);
   });
+});
+
+it('names the event delegation settings links and the loading state in Korean', () => {
+  const view = gameStore.getState().view!;
+  const settings = settingsOf(view.world);
+  const w = {
+    ...view.world,
+    settings: {
+      ...settings,
+      observations: { ...settings.observations, matchEve: false, windowOpen: true },
+    },
+  };
+  w.inbox = [
+    {
+      id: 'window',
+      kind: 'window-open',
+      year: w.year,
+      day: currentDay(w),
+      title: '이적시장 개장',
+      detail: '',
+      attention: true,
+    },
+  ];
+  const stopped = {
+    store: createStore(() => ({ running: false })),
+  } as unknown as ProgressionController;
+  gameStore.setState({ clockRunning: false, view: { ...view, world: w } });
+  const previousPage = useNavigation.getState().page;
+  useNavigation.setState({ page: 'dashboard' });
+  const findOpener = (node: ReactNode): (() => void) | undefined => {
+    if (!isValidElement<{ children?: ReactNode; onClick?: () => void }>(node)) return;
+    if (node.type === 'button' && node.props.onClick === openOwnerOffice) return node.props.onClick;
+    return Children.toArray(node.props.children).map(findOpener).find(Boolean);
+  };
+  const captureMemo = <P extends object>(component: NamedExoticComponent<P>, props: P) => {
+    const memo = component as typeof component & { type(props: P): ReactNode };
+    return captureRender(() => memo.type(props));
+  };
+  try {
+    const group = captureMemo(EventCenter, { client, controller: stopped });
+    const eve = captureMemo(EventCard, {
+      client,
+      controller: stopped,
+      item: { ...w.inbox[0]!, kind: 'match', ref: nextOwnFixture(w)!.id },
+    });
+    for (const content of [group, eve]) {
+      const html = renderToStaticMarkup(content);
+      expect(html).toMatch(/<button[^>]*>위임 설정<\/button>/);
+      useTaskMemory.setState({ values: {} });
+      const open = findOpener(content);
+      expect(open).toBeDefined();
+      open!();
+      expect(useTaskMemory.getState().values['office-overview']).toBe(true);
+    }
+    drafts['office-overview'] = true;
+    expect(
+      renderToStaticMarkup(createElement(OfficeOverviewHost, { client, controller })),
+    ).toContain('위임 설정을 여는 중…');
+  } finally {
+    useNavigation.setState({ page: previousPage });
+    useTaskMemory.setState({ values: {} });
+  }
 });

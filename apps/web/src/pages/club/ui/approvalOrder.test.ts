@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { Children, createElement, isValidElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import type {
@@ -14,6 +14,8 @@ import type { StopReason } from '../../../../../../packages/engine/src/stopping'
 import type { GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
 import { ApprovalQueue } from './ApprovalQueue';
+import { DecisionOwner } from './DecisionOwner';
+import { captureRender } from '../../../shared/lib/render.testkit';
 import {
   approvalGroups,
   orderApprovals,
@@ -86,6 +88,24 @@ const pressed = (html: string, group: string) => {
 
 afterEach(() => {
   useTaskMemory.getState().activate('reset');
+});
+
+it('opens 위임 설정 from the decision owner label and its chevron', () => {
+  const tree = captureRender(() =>
+    DecisionOwner({ w: world(), decision: 'manager', auto: '자동', owner: '직접' }),
+  );
+  const markup = renderToStaticMarkup(tree);
+  expect(markup).toMatch(/aria-label="[^"]* · 위임 설정"/);
+  expect(markup).toContain('위임 설정<svg');
+  expect(markup).toContain('data-pixel-icon="chevronRight"');
+  const row = Children.toArray(tree.props.children)[0];
+  if (!isValidElement<{ children: ReactNode }>(row)) throw new Error('Expected a decision row');
+  const link = Children.toArray(row.props.children).find(
+    (child) => isValidElement(child) && child.type === 'button',
+  );
+  if (!isValidElement<{ onClick: () => void }>(link)) throw new Error('Expected a settings button');
+  link.props.onClick();
+  expect(useTaskMemory.getState().values['office-overview']).toBe(true);
 });
 
 describe('approval queue order and filters (→WEB-100)', () => {
@@ -213,9 +233,9 @@ describe('approval queue view (→WEB-39/100)', () => {
     expect(html).toContain('late request · 검토하기');
     // The title names the kind, so its rows carry no tag of their own.
     expect(html).not.toContain('data-tagged');
-    // The 결재라인 overview opens from the shared controls, not from the 결재함's heading, and
-    // there are no filters: the titles are the view.
-    expect(html).not.toContain('결재라인 모아보기');
+    // The shared controls open 위임 설정. The queue heading carries no entry, and its titles
+    // organize all requests without filters.
+    expect(html).not.toMatch(/<button[^>]*>위임 설정<\/button>/);
     expect(html).not.toContain('결재함 보기');
     // The lobby's scene, desk cards, team state, room doors and journal are gone.
     for (const gone of [

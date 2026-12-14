@@ -353,7 +353,7 @@ export const EventCenter = memo(function EventCenter({
               className={s.groupOffice}
               onClick={openOwnerOffice}
             >
-              {richMessage('copy.EventCenter.f9197ab2f6')}
+              {richMessage('copy.ApprovalButtons.df74662f55')}
             </button>
           ),
         )}
@@ -463,7 +463,7 @@ export const EventCard = memo(function EventCard({
     return (
       <MatchReportCard w={w} fixture={eve} ref={cardExit}>
         <button data-ui="link" type="button" className={s.stops} onClick={openOwnerOffice}>
-          {richMessage('copy.EventCenter.f9197ab2f6')}
+          {richMessage('copy.ApprovalButtons.df74662f55')}
         </button>
         <div className={s.actions}>
           <button
