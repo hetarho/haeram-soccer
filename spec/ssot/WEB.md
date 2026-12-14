@@ -1,5 +1,5 @@
 # WEB Browser game delivery
-> r244 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r245 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
 - WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Flutter is deferred and there is no game backend.
@@ -82,6 +82,7 @@
   - player growth: growth is earned over time and read in 팀, which the step opens (→~WEB-112).
   - A step shows a completion mark only from an actual milestone — the first match played, earned player growth; a step without one shows none.
   - No step tells the owner to change a setting a new career already has, such as turning the match-eve report on (→~WEB-45).
+  - While a match is being watched the guide only reads: its step actions are unavailable and return when the watch ends. The guide never ends a watch or resumes play; leaving the match is what may resume a running clock (→=WEB-18).
 
 - WEB-17 [o] The match theatre passes 360x740 and390x844 viewport bounds without masking essential overflow; home has no horizontal overflow and scrolls vertically when needed. Supporter count and small text remain readable; all primary buttons and selection controls, including match preparation, recruitment, league exploration and the clock's pace dropdown, have touch targets of at least44 CSS pixels across Chromium, Firefox and Safari. Expanded records/settings may scroll; short screens or accessibility magnification can use necessary vertical scrolling.
 - WEB-18 [o] Management views show an information row below the HUD with league/division, the full calendar date and a prominently sized round of our own division. Current mode and its change action belong to the bottom controls (→WEB-96). The information row shows neither transfer-window copy nor a next-match D-day countdown. Report and delegation preferences live in the office's 위임 설정 modal and relevant personnel and sponsorship workflows (→WEB-79).
@@ -678,6 +679,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r245 261214 WEB-16✎ step actions available during a watched match, where leaving it ended the watch→the guide only reads while a match is watched and never ends a watch or resumes play
 - r244 261214 WEB-11✎ line: club names unspecified→open their team sheet apart from its one action, height unspecified→one per viewport with long text clamped, an observation's inline card unplaced→after the line, overdue case count→count with the queue's per-round morale deduction
 - r243 261214 WEB-11✎ home never said what waits→first line with the most urgent owner matter and one action; WEB-16✎ three tips→five loop steps with actions, offered on home; WEB-116✎ popover: step name→+cost, effect and result; WEB-10/18/39/71/72/79✎ 결재라인 모아보기→위임 설정; WEB-56✎ band a status, runway graded at 12 weeks→opens 구단 예산, graded at 13; flow Home+ Office✎
 - r242 261202 WEB-116✎ a facility factor opened the investment area→the board's group holding that facility's work
