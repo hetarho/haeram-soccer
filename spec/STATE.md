@@ -78,7 +78,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1187 | Read the cash-warning threshold below settlement | ARCH ECON WEB | T1186 | todo |
+| T1187 | Read the cash-warning threshold below settlement | ARCH ECON WEB | T1186 | doing@261214.wd14 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

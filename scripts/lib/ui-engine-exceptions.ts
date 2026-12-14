@@ -68,11 +68,6 @@ export const UI_ORCHESTRATION_IMPORTS: Record<string, string[]> = {
     'packages/engine/src/ops-commercial.ts',
     'packages/engine/src/sponsors.ts',
   ],
-  'apps/web/src/widgets/cash-alarm/ui/CashAlarm.tsx': [
-    'packages/engine/src/finance.ts',
-    'packages/engine/src/investment.ts',
-    'packages/engine/src/settlement.ts',
-  ],
   'apps/web/src/pages/club/ui/ClubStaff.tsx': [
     'packages/engine/src/hiring.ts',
     'packages/engine/src/managerMarket.ts',

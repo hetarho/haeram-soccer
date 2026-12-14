@@ -105,6 +105,9 @@ export const OWNER_LIVING = { season: 0.008 } as const;
 /** The 배당 dial's shares in percent and its default (→OWNER-11). */
 export const OWNER_DIVIDEND = { shares: DIVIDEND_SHARES, start: 0 } as const;
 
+/** Fixed-cost rounds left in cash below which the owner is warned (→ECON-20). */
+export const CASH_WARNING_ROUNDS = 13;
+
 /**
  * UEFA financial fair play (→OWNER-10): from the `start` season, while the club plays its country's
  * top flight, owner money put in over `window` seasons (the current and the two before) may not

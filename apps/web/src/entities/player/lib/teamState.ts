@@ -18,7 +18,7 @@ import { rating, startingSquad } from '../../../../../../packages/engine/src/wor
 import { MORALE_LABEL, moraleOf, moraleState } from '../../../../../../packages/engine/src/morale';
 import { fixedCostRunway } from '../../../../../../packages/engine/src/investment';
 import { operatingCosts, seasonResult } from '../../../../../../packages/engine/src/finance';
-import { CASH_WARNING_ROUNDS } from '../../../../../../packages/engine/src/settlement';
+import { CASH_WARNING_ROUNDS } from '../../../../../../packages/engine/src/owner-config';
 import { academySummary } from '../../../../../../packages/engine/src/academy';
 import {
   focusLabel,

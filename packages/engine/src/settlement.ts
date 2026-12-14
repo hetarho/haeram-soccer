@@ -31,6 +31,7 @@ import {
 import { SEASON_ROUNDS } from './calendar';
 import { driftFans, fanMoodFollowing, MIN_FANS } from './fans';
 import { pushInbox } from './inbox';
+import { CASH_WARNING_ROUNDS } from './owner-config';
 import { marketingFanGain, policyEffects, policyOf } from './policy';
 import { buildEffects } from './build';
 import { credit, debit } from './transactions';
@@ -181,8 +182,8 @@ function settleDistribution(w: World) {
     parachute,
   );
 }
-/** Fixed-cost rounds left in cash below which the owner is warned, once per season. */
-export const CASH_WARNING_ROUNDS = 13;
+export { CASH_WARNING_ROUNDS } from './owner-config';
+
 function cashWarning(w: World, perRound: string) {
   const cash = BigInt(w.cash),
     cost = BigInt(perRound);
