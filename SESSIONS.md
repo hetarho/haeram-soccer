@@ -343,6 +343,7 @@
 - 261214 decided T1183 WEB-16: A guide step action pressed while a match is watched ends the watch and resumes automatic play → while a match is being watched the guide only reads and its step actions are unavailable, returning when the watch ends (alt: let the action leave the theatre as any navigation does | hide the guide entry during a watch) — the guide must never advance the calendar, and reading it mid-match stays possible; written as WEB r245
 
 ## log
+- 261214 gusta-update-ssot WEB start (r245: the guide during a watched match, second review of T1183)
 - 261214 gusta-update-ssot WEB r244: WEB-11✎ home line club names, one height, order with the inline event card, overdue cost as the queue states it; T1182/T1183 acceptance and touches extended, T1182–T1186 at base WEB@244 (T1182/T1183 in flight: worker merges)
 - 261214 gusta-update-ssot WEB start (r244: review of T1182/T1183 — home line names, height, order with event cards, overdue wording)
 - 261214 gusta-create-task WEB r243 → T1182–T1186 (lane home-next-action T1182→T1183, T1184, lane names-and-cash T1185→T1186); review owner-next-action-261214 converted
@@ -362,4 +363,3 @@
 - 261212 T1179 integrated
 - 261212 T1176 qr19 180dcb1b7, combined same-label comparison reviewed and integrated. Assigned /root/version_worker T1179 codex-td79 attempt b13b4117-e275-4e7c-8ec3-3eae0025933d.
 - 261212 Combined ARCH-34 measurements finished at 180dcb1b7. Supplementary parity-only check before version prep on fixed T1156-independent and tk12-경기⚽ seeds, view 400 days incl every published reply, staging full, two processes, no warmup. Both sides same fixed refs. No performance inference or selection.
-- 261212 T1176 by mediation_worker, claude-qr19 approval, integrated 180dcb1b7. No further optimizations. Begin combined comparison before T1179.
