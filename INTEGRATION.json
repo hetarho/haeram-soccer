@@ -4789,7 +4789,8 @@
         "pnpm exec tsx scripts/chromium-shard.ts 4/5 --run",
         "pnpm exec tsx scripts/chromium-shard.ts 5/5 --run"
       ],
-      "held": true
+      "held": true,
+      "published": "2026-12-14T19:25:06.194Z"
     },
     {
       "token": "0124eefc-1e06-4f9b-8fd4-72a7cb401611",
