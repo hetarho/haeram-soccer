@@ -335,6 +335,7 @@
 - 261212 decided review/portable-example-261212: Approve qr17 F1–F2 together for two test files, on fixed 7a2bc3717 evidence. Protect actual small example and mixed-stream parity in routine future checks, with no implementation changes.
 - 261212 decided review/engine-parity-261212: Supplement F3 on fixed 7eea1a7de using synthetic prior-version SQLite bytes and exports only. Verified scout_durability references T1062/capture.ts, memoryGames(), host.ts writerUpgrade and waits-pair. Check 0.8.41 and 0.8.42 first-write activation, unchanged facts, repeated open and 0.8.43 subsequent save/reopen. Scratch-only measurement, no source, settings, private saves or re-publication. Additional 0.8.42 helper-vs-serial parity is separate from CI. 15 minutes per command.
 - 261212 decided review/toolkit-boundaries-261212: Final parity clarification. Source at scripts/perf/workloads.ts:176-218 hashes final world only despite ab.mjs comment. Authorize evidence-only check of every posted reply on both fixed 400-day seeds against same-label acf048846 and 180dcb1b7. No runtime or tracked edits or timing.
+- 261214 decided WEB-11 WEB-83 T1182 review/owner-next-action-261214: home line's match-eve action in manual mode against WEB-83's no persistent launcher → the line states the waiting report with no action there, 다음 이벤트 reopens it; a window-opening report is stated and answered on its own home card (alt: except the home line from WEB-83 | state no report case in manual mode)
 
 ## log
 - 261214 gusta-update-ssot WEB start (review/owner-next-action-261214 F1-F5, r243)
