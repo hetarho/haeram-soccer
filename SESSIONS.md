@@ -338,6 +338,7 @@
 - 261214 decided WEB-11 WEB-83 T1182 review/owner-next-action-261214: home line's match-eve action in manual mode against WEB-83's no persistent launcher → the line states the waiting report with no action there, 다음 이벤트 reopens it; a window-opening report is stated and answered on its own home card (alt: except the home line from WEB-83 | state no report case in manual mode)
 
 ## log
+- 261214 gusta-create-task WEB r243 → T1182–T1186 (lane home-next-action T1182→T1183, T1184, lane names-and-cash T1185→T1186); review owner-next-action-261214 converted
 - 261214 gusta-update-ssot WEB r243: WEB-11/16/56/79/116✎ and the 위임 설정 name in WEB-10/18/39/71/72 (review/owner-next-action-261214 F1–F5)
 - 261214 gusta-update-ssot WEB start (review/owner-next-action-261214 F1-F5, r243)
 - 261212 tk12 complete. 22/22 approved and integrated. 7eea1a7de published and CI success. 086dd6ee6 spec-only report, actions-not-run due to path filter, local archive README carries CI receipt and next. Archive stored under common Git runtime gusta/tk12-evidence. No PR or service deployment.
@@ -357,4 +358,3 @@
 - 261212 T1176 by mediation_worker, claude-qr19 approval, integrated 180dcb1b7. No further optimizations. Begin combined comparison before T1179.
 - 261212 T1176 integrated
 - 261212 T1175 qr18 505938c16 reviewed and integrated. Assigned /root/mediation_worker T1176 codex-td76 attempt 61f37593-da95-46e5-89d1-aad38c5ded91.
-- 261212 T1175 integrated
