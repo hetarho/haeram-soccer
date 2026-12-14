@@ -8,7 +8,7 @@ import type { GameClient } from '../../runtime/client';
 import { useGameState } from '../../runtime/store';
 import { AnimatedMoney } from './AnimatedMoney';
 import { Dialog } from '../../shared/ui/Dialog';
-import { CLUB_BUDGET_OPEN, openClubBudget, openStrategyBoard } from '../../shared/routing/state';
+import { CLUB_BUDGET_REQUEST, openClubBudget, openStrategyBoard } from '../../shared/routing/state';
 import { useTaskState } from '../../shared/routing/taskMemory';
 import { ClubBudget, OwnerFunds } from '../../entities/office';
 import { TabList, TabPanel } from '../../shared/ui/PageTabs';
@@ -96,12 +96,15 @@ export function MoneySheet({
 export function HudCash({ client }: { client?: GameClient } = {}) {
   useTextLocale();
   const w = useGameState((state) => state.view?.world);
-  const worldId = w?.id;
-  const [open, setOpen] = useTaskState(worldId ?? '', CLUB_BUDGET_OPEN, false);
+  const [budgetRequested, setBudgetRequested] = useTaskState(
+    w?.id ?? '',
+    CLUB_BUDGET_REQUEST,
+    false,
+  );
+  const [open, setOpen] = useState(false);
   const [returning, setReturning] = useState<MoneyReturn>();
   const ownerWorld = w?.owner ? w.id : undefined;
   useEffect(() => {
-    if (!worldId) return;
     const restore = () => {
       const origin = history.state?.ownerMoney as MoneyReturn | undefined;
       const match = origin && origin.world === ownerWorld ? origin : undefined;
@@ -111,7 +114,13 @@ export function HudCash({ client }: { client?: GameClient } = {}) {
     restore();
     window.addEventListener('popstate', restore);
     return () => window.removeEventListener('popstate', restore);
-  }, [ownerWorld, worldId, setOpen]);
+  }, [ownerWorld]);
+  useEffect(() => {
+    if (!budgetRequested) return;
+    setBudgetRequested(false);
+    setReturning(undefined);
+    setOpen(true);
+  }, [budgetRequested, setBudgetRequested]);
   const close = () => {
     setOpen(false);
     setReturning(undefined);
@@ -155,7 +164,6 @@ export function HudCash({ client }: { client?: GameClient } = {}) {
         aria-haspopup="dialog"
         onClick={(event) => {
           event.currentTarget.focus();
-          setReturning(undefined);
           openClubBudget(w.id);
         }}
       >

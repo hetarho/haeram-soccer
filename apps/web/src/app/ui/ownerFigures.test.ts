@@ -32,6 +32,7 @@ import { CashAlarm } from '../../widgets/cash-alarm';
 import { ClubOverview } from '../../widgets/club-overview';
 import { GameOver } from '../../pages/game-over';
 import { HudCash } from './HudCash';
+import { activateTaskWorld, usePeopleView } from '../../shared/routing/state';
 import { useTaskMemory } from '../../shared/routing/taskMemory';
 import styles from '../../shared/ui/styles/App.module.css';
 import { ClubBudget, OwnerSheetBody, OwnerStrategyBody } from '../../entities/office';
@@ -582,10 +583,17 @@ it('opens the shared club budget from the cash band while the calendar runs', as
   const find = (selector: string) => container.querySelector<HTMLElement>(selector)!;
   const press = (selector: string) => act(async () => find(selector).click());
   const budgetTab = '#money-tab-club';
+  const previousWorld = 'prior-cash-career';
+  useTaskMemory.getState().activate(previousWorld);
+  usePeopleView.getState().open('candidates');
   try {
     await act(async () =>
       root.render(createElement(Fragment, null, createElement(HudCash), createElement(CashAlarm))),
     );
+    // App activates the world after its HUD mounts, clearing one-shot requests from the old world.
+    expect(useTaskMemory.getState().world).toBe(previousWorld);
+    await act(async () => activateTaskWorld(w.id));
+    expect(usePeopleView.getState().request).toBeUndefined();
     const band = find('button[data-testid="cash-alarm"]') as HTMLButtonElement;
     expect(band.disabled).toBe(false);
     expect(band.getAttribute('aria-haspopup')).toBe('dialog');
