@@ -1,5 +1,5 @@
 # WEB Browser game delivery
-> r243 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
+> r244 | Validate football-enthusiast depth and repeat play in a responsive browser prototype before a paid mobile app.
 
 ## decisions
 - WEB-1 [o] First release is a static, account-free web game with Korean as its default locale (→WEB-90); Flutter is deferred and there is no game backend.
@@ -32,11 +32,14 @@
 
 - WEB-11 [o] 클럽하우스 is the home briefing: one line stating what waits for the owner, the season card, NEXT MATCH, an illustrated entrance to 구단주 사무실 and, under it, the office's investment areas (→!WEB-14). The office menu and current-team figures belong inside the office (→!WEB-10/39/44). The season card only reads, with four equal information slots — round, league rank, season record with points, and active cup count without truncated helper prose — under our league's name, above the league-progress rule; league and cups open from primary navigation (→!WEB-10).
   - The line is home's first block, above the season card. It states the single most urgent owner matter from current facts — the first of the cases below that holds — with at most one action. ← home says what the owner should do before he reads anything else
-    - overdue approvals: their count; the line opens 결재함 as the controls' button does (→!WEB-18/100).
+    - overdue approvals: their count and their cost as the queue's heading states it (→=WEB-100) — the squad-morale deduction applied each settled round (→=STAFF-48), never a promised net fall of morale. The line opens 결재함 as the controls' button does (→!WEB-18/100).
     - waiting approvals: their count and the nearest 결재 기한 as the queue reads it (→=WEB-100); the line opens 결재함.
     - an observation report awaiting the owner (→!WEB-42): the fixture of a match-eve report, else the window that opened. The line opens a match-eve report in automatic mode. It carries no action in manual mode, where 다음 이벤트 reopens that report (→!WEB-83), or for a window-opening report, which is answered on its own home card.
     - nothing waits: the line says so and names the next own fixture's date and opponent. In automatic mode it adds that the staff decide every business matter and that manual mode brings those decisions to the owner (→!WEB-120).
   - The line states facts only: no generic instruction prose, no countdown to a match and no second play control (→!WEB-18), and no offer to resume an unfinished observation (→!WEB-83).
+  - A club named on the line opens its team sheet as a club name does anywhere (→!WEB-58). That link is not the line's action, which stays at most one button.
+  - The line keeps one height on a given viewport whatever it states and whether or not it offers the guide, so a change of its content never moves the blocks below it. Long text is clamped, never wrapped onto more lines.
+  - The line stays home's first block while an observation's inline card shows on home (→=WEB-42): the card and its action follow the line.
   - While the clock runs the line still reads, from the shown day. Its action follows the lock of →!WEB-97: 결재함 opens as it does from the controls, and a report is stated only once the clock has stopped on its day. An ended career shows the game-over page instead (→=WEB-56).
   - Until the career's first match has been played, the line also offers the first-session guide beside the matter (→!WEB-16).
   - Season figures derive from current facts. Do not invent participation or results. Keep the league-progress rule informational.
@@ -675,6 +678,7 @@
 - Presentation: shared preferences → registry-derived locale/theme choice → validated resources → current session presentation, independently of game saves.
 
 ## chg
+- r244 261214 WEB-11✎ line: club names unspecified→open their team sheet apart from its one action, height unspecified→one per viewport with long text clamped, an observation's inline card unplaced→after the line, overdue case count→count with the queue's per-round morale deduction
 - r243 261214 WEB-11✎ home never said what waits→first line with the most urgent owner matter and one action; WEB-16✎ three tips→five loop steps with actions, offered on home; WEB-116✎ popover: step name→+cost, effect and result; WEB-10/18/39/71/72/79✎ 결재라인 모아보기→위임 설정; WEB-56✎ band a status, runway graded at 12 weeks→opens 구단 예산, graded at 13; flow Home+ Office✎
 - r242 261202 WEB-116✎ a facility factor opened the investment area→the board's group holding that facility's work
 - r241 261202 WEB-14✎ facility construction and continuation on the area pages→on the board, area pages read with a 구단주 사무실로 › action; WEB-114✎ 자금 투입 in the money dialog→on the board's owner group, the dialog only reads; WEB-116✎ +facility works and owner capital, take-back unavailable in automatic mode; WEB-120+ automatic mode delegates every business responsibility; WEB-5/45/76/79/96✎ responsibilities independent of the mode→all delegated in automatic, the manual choices restored in manual; WEB-59✎ own and other players' sheets laid out differently, a former player read as he left→one layout for every player, a former player read live, every player list linked alike; WEB-111✎ podium only→podium with 더 보기 to 10th; flow Office✎
