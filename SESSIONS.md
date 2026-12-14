@@ -343,6 +343,7 @@
 - 261214 decided T1183 WEB-16: A guide step action pressed while a match is watched ends the watch and resumes automatic play → while a match is being watched the guide only reads and its step actions are unavailable, returning when the watch ends (alt: let the action leave the theatre as any navigation does | hide the guide entry during a watch) — the guide must never advance the calendar, and reading it mid-match stays possible; written as WEB r245
 
 ## log
+- 261214 gusta-update 0.20.0 → 0.21.0: ARCH r57 (ARCH-3✎ ARCH-4✎ ARCH-18✎ ARCH-21✎ ARCH-22✎ ARCH-23✎ ARCH-30✎ ARCH-35✎) no automated E2E before production; T1189–T1192 created
 - 261214 wd14 0.8.45 cf3a10342 landed on main. Batch passed 4872 tests. Chromium run 49372288124 passed all five jobs.
 - 261214 T1188 done
 - 261214 T1187 done
@@ -362,4 +363,3 @@
 - 261212 800 daily responses and 2 initial views matched by waits format and semantic equality. V8 binary differences observed and identified as noncanonical. 1930/1950/2000 helper and serial parity, real synthetic .41 and .42 activation, isolated example validated. No new production changes.
 - 261212 Assigned /root/reply_probe bounded 400-day posted-reply validation in untracked .tmp/tk12/evidence/replies only. QA profiled via /root/profile_reader.
 - 261212 At 22:37 final diagnostics only. Supplemental 0.8.43 reference CPU profile on current shipped runtime for aggregate, own-match, staging and host view. Use existing scripts/perf/profile.mjs with fresh scratch on two predetermined seeds, no timing comparison, edits or new variant. Summarize future hypotheses only with disclosed sampling limits.
-- 261212 1930 helper cold/warm and serial control matched across 59 replies with SQLite save/reopen/export/import. Extend same-label validation to larger historic worlds, fixed 1950 with two helpers and 2000 with three, 16 steps, two serial AB/BA rounds and a no-helper control per era, perf-261027. Parity only. Separate waits.ts invocations for 15 minute command budget. No runtime edits.
