@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wd14 | ihaelam-ui-MacBookPro | autopilot | 2026-12-14T17:44Z | 2026-12-14T18:30Z | T1187 | gusta-session-self-improve-wd14-18b1e7c2 | 903393735a8b | c609c58e7efcc1156de6245e |
+| wd14 | ihaelam-ui-MacBookPro | autopilot | 2026-12-14T17:44Z | 2026-12-14T18:33Z | - | gusta-session-self-improve-wd14-18b1e7c2 | 2cad65ff49af | c609c58e7efcc1156de6245e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -355,8 +355,10 @@
 | T1184 | work | gusta-session-self-improve-wd14-18b1e7c2 | 71d335dccf58 | 2026-12-14T18:00Z |
 | T1185 | work | gusta-session-self-improve-wd14-18b1e7c2 | df92f6ad8fbb | 2026-12-14T18:15Z |
 | T1186 | work | gusta-session-self-improve-wd14-18b1e7c2 | df92f6ad8fbb | 2026-12-14T18:15Z |
+| T1187 | wd14 | gusta-session-self-improve-wd14-18b1e7c2 | 2cad65ff49af | 2026-12-14T18:33Z |
 
 ## log
+- 261214 T1187 done
 - 261214 T1185 T1186 integrated
 - 261214 T1184 integrated
 - 261214 T1182 T1183 integrated
@@ -376,4 +378,3 @@
 - 261212 1930 helper cold/warm and serial control matched across 59 replies with SQLite save/reopen/export/import. Extend same-label validation to larger historic worlds, fixed 1950 with two helpers and 2000 with three, 16 steps, two serial AB/BA rounds and a no-helper control per era, perf-261027. Parity only. Separate waits.ts invocations for 15 minute command budget. No runtime edits.
 - 261212 Assigned /root/activation_probe sole scratch .tmp/tk12/evidence/activation for final compatible persistence evidence, T1179 supplemental only. No repository edits. Fixed e2db04358 acf048846 7eea1a7de.
 - 261212 Final validation. /root/scout_durability read-only on 7eea1a7de with a six minute cap to identify a missing longitudinal or cross-version check. Use only synthetic throwaway data, no edits or experiments before proposal.
-- 261212 Landed, verified and pushed 7eea1a7de. GitHub CI 48975134193 success, Chromium 5/5. Remaining validation on this fixed commit only. Extract listed runtime files of T1174 and verify example isolation from the full game and alternate Node runtimes. Local reproducibility artifacts only. No runtime changes, package, API, further code push or deployment.
