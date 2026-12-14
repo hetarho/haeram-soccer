@@ -15,7 +15,7 @@
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
-| ARCH | 56 | 56 | - | 1 |
+| ARCH | 57 | 57 | - | 1 |
 | WEB | 245 | 245 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
 | WORLD | 19 | 19 | - | 0 |
@@ -78,6 +78,10 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1189 | Keep save and recovery protections in deterministic tests | ARCH | - | todo |
+| T1190 | Stop the browser-journey CI and drop its plan checks | ARCH | T1189 | todo |
+| T1191 | Remove the automated browser journeys and their runner | ARCH | T1190 | todo |
+| T1192 | Prune journey-only fixtures and align the guides | ARCH | T1191 | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -97,6 +101,8 @@
 | wd14 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-14T18:16:37.999Z | [history](work/wd14.json) |
 
 ## next
+- gusta-implement-task T1189
+- gu15 (261215, gusta 0.21.0): ARCH r57 excludes automated E2E before production. T1189–T1192 keep the save and recovery protections deterministic, then remove the Chromium CI, `tests/e2e` and their wiring. Until T1190 lands, a code push still starts the five Chromium jobs.
 - wd14 (261215): T1182–T1188 are complete and archived. Findings F6–F12 in review/owner-next-action-261214 wait for the owner. See [report](reports/261215-wd14.md).
 - inspect work board for remaining tasks
 - mp02 (261202, match-day performance): T1155–T1159 landed as 0.8.39 (reports/261202-mp02).

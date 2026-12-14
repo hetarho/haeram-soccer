@@ -1,5 +1,5 @@
 # ARCH Web-first game architecture
-> r56 | Deliver a stable, deployable browser demo with recoverable local saves and a planned Flutter migration.
+> r57 | Deliver a stable, deployable browser demo with recoverable local saves and a planned Flutter migration.
 
 ## decisions
 - ARCH-1 [o] Delivery order: complete the playable web demo before Flutter commercial-release work.
@@ -34,7 +34,6 @@
   | `packages/catalogs` | versioned countries, names, competition eras, prices, currencies |
   | `tests/fixtures` | shared simulated test worlds and workloads (→ARCH-21) |
   | `fixtures/portable` | planned: seeds, commands, catalogs, expected facts, save migration cases (→ARCH-20) |
-  | `tests/e2e` | browser journeys, persistence/recovery, built-site smoke checks |
   | `scripts` | verification, measurement and dependency tooling |
   | `spec` | current policies, implementation tasks, standalone state |
   | `apps/flutter` | future Flutter application; do not scaffold in the web milestone |
@@ -45,8 +44,8 @@
   - UI code imports engine values only from read leaves: modules whose runtime import closure reaches no world generation, season or match orchestration (settlement, script writing or staging). Constants, labels and pure reads the UI needs live in such leaves beside their data. ← a label or read pulled through an orchestration module ties the screen and its tests to every engine change
   - Existing UI imports of orchestration modules are listed exceptions guarded by an architecture test: a new UI→orchestration import fails, and so does a listed import that no longer exists, so the list only shrinks. Moving domain reads into the published view instead is a separate measured decision.
   - Web UI source follows Feature-Sliced Design, highest first: app → pages → widgets → features → entities → shared. A layer imports only lower layers; slices of one layer never import each other, except an entity naming another through that entity's `@x/<consumer>.ts` cross-import file; code outside a slice imports only its `index.ts`, which opens with what the slice is for, or the `logic.ts` entry below. A dynamic `import()` names the module file instead of the index, and the build treats layer modules as free of import side effects (a module joins a chunk only when the chunk uses one of its exports), so lazy chunks stay split; a layer module therefore never relies on being imported only for its side effects. `runtime`, `adapters` and `presentation` sit below every layer and never import one, keeping the Worker free of React (→ARCH-6). ESLint enforces the direction; no legacy flat UI folder remains. ← a change and its reading stay inside one cohesive folder behind one public API, and a slice's consumers are visible from its index
-  - Code run outside the Vite build (Playwright specs, test fixtures, scripts) loads only script and JSON modules, never a stylesheet, another asset or a slice index: a module such code reaches imports another slice only through an entity's `@x` file or that slice's `logic.ts`, a second public entry that re-exports only the slice's own `lib/` modules and that its `index.ts` re-exports whole. ← Playwright's Node loader cannot load CSS and an index re-exports components beside its logic, so one import through an index stops every browser spec from loading, and only the release gate loads them
-    - an architecture test walks the runtime import closure of every slice's `logic.ts` and of every web module `tests/e2e` and `tests/fixtures` import, failing on any file other than a script or JSON module and on any slice index; ESLint keeps each `logic.ts` to its own `lib/` and lets a dynamic `import()` name neither entry.
+  - Code run outside the Vite build (test fixtures, scripts) loads only script and JSON modules, never a stylesheet, another asset or a slice index: a module such code reaches imports another slice only through an entity's `@x` file or that slice's `logic.ts`, a second public entry that re-exports only the slice's own `lib/` modules and that its `index.ts` re-exports whole. ← a Node loader cannot load CSS and an index re-exports components beside its logic, so one import through an index stops the importing tool from loading
+    - an architecture test walks the runtime import closure of every slice's `logic.ts` and of every web module `tests/fixtures` imports, failing on any file other than a script or JSON module and on any slice index; ESLint keeps each `logic.ts` to its own `lib/` and lets a dynamic `import()` name neither entry.
 - ARCH-5 [o] A versioned deterministic engine owns game progression.
   - Inputs: world seed, explicit commands and the game day each applies at, engine/rule versions, and catalog versions.
   - Use a documented seeded PRNG with portable test vectors and separately named streams for generation, matches, and other stochastic systems.
@@ -128,7 +127,7 @@
   - Another tab shows that the game is playing elsewhere, with 여기서 이어 하기; it never opens the database or shows a read-only copy.
   - Feature-detect required browser capabilities; unsupported capabilities produce a readable recovery/compatibility path instead of a partial writer.
 - ARCH-18 [o] Web UI supports the browsers and platforms of →!ARCH-35 with responsive desktop and mobile controls.
-  - Browser tests run only on →!ARCH-35's supported browsers and exercise touch-sized mobile layouts.
+  - No automated browser test covers the UI before production (→!ARCH-35). Affected component and logic tests check desktop and touch-sized mobile behaviour; a screen is observed in the supported browser only when a task's acceptance names it.
   - The web demo starts without account creation; after initial assets/catalogs are available, local play does not depend on a network API.
   - Offline reload/service-worker installation is a later scope; do not claim guaranteed offline startup from ordinary HTTP caching.
   - React escapes user text; imported names are data, not executable HTML.
@@ -149,10 +148,10 @@
   - Vitest: deterministic engine, calendars, money, contract effects, IDs, and migrations.
   - fast-check: seeded invariants for league/group capacities, fixture settlement, balance conservation, transitions, and save round trips.
   - Portable fixtures: command sequences and canonical expected facts consumed by the web engine now and the Dart engine later.
-  - Playwright: start and takeover → watch/advance → compare metrics → recruit → save/reload → export/import; include quota, corruption, duplicate-tab, and worker-recovery cases.
+  - Automated browser E2E: none before production (→!ARCH-35). Save/reload, export/import, quota, corruption, duplicate-tab and worker-recovery behaviour keeps deterministic unit, integration or contract cases; a case only a real browser can show is observed once when a task's acceptance names it.
   - Fixture data is synthetic and explicitly marked; tests do not claim the real catalogs are complete merely because a mock world runs.
   - A fast unit test isolates a function or component with minimal prepared data; whole-world progression, host/codec round trips and multi-match statistical checks belong to the integration tier. Every existing case remains in exactly one of unit, integration or contract.
-  - A test simulates only the step it verifies: a world it merely needs in some state (after a season close, some rounds in, a long career) comes from `tests/fixtures/worlds.ts` (`simulatedWorld` for a founding plus seasons and rounds, `cachedWorld` for any other builder), built once per dependency fingerprint and shared across files and runs — locally in one clone-wide store under the Git common directory (`haeram/worlds`), shared by every worktree; on CI in `node_modules/.cache/haeram-worlds`, restored per job; `HAERAM_WORLD_CACHE` overrides both. Cache identities include local transitive runtime imports, builder inputs and relevant toolchain/configuration; unrelated UI/assets/tests do not invalidate engine-only worlds. Generic JSON caching and release constants have no simulation imports. UI-only browser journeys may load versioned validated prepared checkpoints; separate live-engine integration cases retain writer coverage. ← after own-league matches played the grid engine a season cost about 10 s and tests rebuilt the same seasons, so the unit suite took 30–40 minutes
+  - A test simulates only the step it verifies: a world it merely needs in some state (after a season close, some rounds in, a long career) comes from `tests/fixtures/worlds.ts` (`simulatedWorld` for a founding plus seasons and rounds, `cachedWorld` for any other builder), built once per dependency fingerprint and shared across files and runs — locally in one clone-wide store under the Git common directory (`haeram/worlds`), shared by every worktree; on CI in `node_modules/.cache/haeram-worlds`; `HAERAM_WORLD_CACHE` overrides both. Cache identities include local transitive runtime imports, builder inputs and relevant toolchain/configuration; unrelated UI/assets/tests do not invalidate engine-only worlds. Generic JSON caching and release constants have no simulation imports. Live-engine integration cases retain writer coverage. ← after own-league matches played the grid engine a season cost about 10 s and tests rebuilt the same seasons, so the unit suite took 30–40 minutes
 - ARCH-22 [o] Scaffolding must provide these executable verification scripts.
   - `pnpm run typecheck`
   - `pnpm run lint`
@@ -162,17 +161,13 @@
   - `pnpm run test:contract`
   - `pnpm run validate:catalogs`
   - `pnpm run build`
-  - `pnpm run test:e2e`
   - `pnpm run benchmark`
   - `pnpm run verify`
-  - `verify` runs type/lint/format, unit/integration/contract tests, catalog validation, production build, and browser tests; benchmark artifacts are required at the storage and release gates.
+  - `verify` runs type/lint/format, unit/integration/contract tests, catalog validation and production build, the batch gate's scope (→ARCH-30), and no browser test; benchmark artifacts are required at the storage and release gates.
   - Scaffolding implements the scripts; verification reports must identify actual executed commands and must not count planned scripts as passed checks.
 - ARCH-23 [o] CI and release use a reproducible static build.
-  - On every code push GitHub Actions runs only browser journeys against the built preview on each supported browser (→!ARCH-35). Each job uses the pinned toolchain with `pnpm install --frozen-lockfile`, installs only its pinned browser, and restores the simulated test worlds (→!ARCH-21) with a per-shard cache key. Each job retains its test reports and has a 120-minute time limit so a hang cannot hold main's run queue for the platform's six hours.
-  - Chromium runs in five parallel jobs named `e2e (chromium N/5)`. Assign each spec file to exactly one shard by longest-processing-time first, using the committed per-file duration table in worker-minutes and its median for an unlisted file. Break equal weights by path and equal shard loads by shard number. Each job passes only its assigned file list to Playwright and schedules individual tests across two workers. ← main run 45445821150 took 54.0, 27.0 and 28.1 minutes on its three test-count shards (measured 261130). Five duration-balanced shards projected a longest shard of 22 minutes in the two-worker simulation.
-  - Each Chromium job publishes public check-run failure annotations and up to 10 slow-file annotations for files over 60 seconds. Sum test durations across workers for each file. Refresh the committed durations as a separate change from main CI annotations.
-  - The club operations and save export/import journey plays from day one. One other `finishSeason` journey may start on day one if its assertions require it. All others load a seeded save shortly before the last own match and play the final stretch and season close through the UI, preserving their post-close assertions (→!ARCH-21).
-  - No CI job runs the batch gate's deterministic checks (type/lint/format, contract, catalog, presentation, i18n, unit, integration, production build) as a check of its own; they run once on the candidate before the push, on the gate host (→ARCH-30), and the contract fixtures get no second-platform run. The browser jobs build only the preview they test. Locally `pnpm run verify` runs the batch checks and the browser journeys in one go. ← separate checks, unit and integration jobs repeated the batch gate's scope on the same commit, about 41 runner-minutes a push (measured 261119)
+  - Before production (→!ARCH-35) no GitHub Actions workflow runs on a push: no automated browser E2E exists and no second browser is supported. At production a minimal browser journey set (zero is valid) runs in CI only, on the supported browsers.
+  - No CI job runs the batch gate's deterministic checks (type/lint/format, contract, catalog, presentation, i18n, unit, integration, production build); they run once on the candidate before the push, on the gate host (→ARCH-30), and the contract fixtures get no second-platform run. ← separate checks, unit and integration jobs repeated the batch gate's scope on the same commit, about 41 runner-minutes a push (measured 261119)
   - The storage and first-play benchmarks against the production build run only on demand, in their own manually dispatched workflow that retains `apps/web/dist` and the benchmark reports; a storage or release gate task (→ARCH-14) runs `pnpm run benchmark` locally or has the owner dispatch that workflow. ← the 100-season benchmark took about 90 minutes on every push once own-league matches played the grid engine
   - Require verification checks on the protected production branch; Netlify production deploys only that branch and uses the pinned install/build commands.
   - Deploy to Netlify using the same pinned build command and output directory; preview branches do not replace production.
@@ -210,16 +205,16 @@
 - ARCH-29 [o] Owner-scoped data sits behind profile ports: a device profile now (a random device ID, the game-slot index), an account profile later. ← games should follow the owner once sign-in exists (→ARCH-19) without reshaping local data
   - every record carries its owner, a stable ID and an updated time; an account adapter adopts device records on first sign-in and merges by ID and updated time.
   - no sign-in, upload or sync exists now (→WEB-1, →WEB-6).
-- ARCH-30 [o] Verification runs in tiers; no task runs the whole suite or any browser spec. ← the serial suite took about 22 minutes, 15½ of them browser tests, while a task's own checks take about four minutes in a fresh worktree; even the covering Chromium specs made each task too slow
+- ARCH-30 [o] Verification runs in tiers; no task runs the whole suite, and no tier runs an automated browser test before production (→!ARCH-35). ← the serial suite took about 22 minutes while a task's own checks take about four minutes in a fresh worktree
   - plan: `scripts/verification-plan.json`
   - prepare: `pnpm install --frozen-lockfile --offline`
   - Dependencies come only from prepare; no task or batch command installs them, and CI jobs install their own (→ARCH-23). ← a worktree the CLI creates has no ignored dependency folder, so its task checks could not start and the batch command carried its own install
   - The plan declares every task and batch command as its own check with its inputs: code, tests, scripts, artifacts, patches, CI and configuration (every JSON, TypeScript, module, YAML and TOML file in the repository), never Markdown outside those folders such as `spec/` documents, `docs/`, README, AGENTS or skills. `vibe check --tier task|batch` runs the tier's checks in order, records each success on its own and continues past a failure, so recovery reruns only failed, affected or unrun checks and a Markdown-only change reuses earlier successes. ← one chained task command hid which check cost the time (measured 261117 in a fresh worktree: affected units 97 s, typecheck 70 s cold and 7 s warm, format 46 s, lint 24 s, i18n 4 s)
   - task, once before each done commit: `pnpm run typecheck`, `pnpm run lint`, `pnpm run format:check`, `pnpm run validate:i18n`, `pnpm exec vitest run --project unit --changed "$GUSTA_DIFF_BASE" --passWithNoTests`.
-  - Run task commands through `vibe check --tier task`; task acceptance names task-tier checks only. Maintain affected integration and browser tests with the implementation and hand off their commands/specs in result limits; unexecuted checks never count as passed.
+  - Run task commands through `vibe check --tier task`; task acceptance names task-tier checks only. Maintain affected integration tests with the implementation and hand off their commands in result limits; write no browser spec; unexecuted checks never count as passed.
   - batch, before code push or final completion: `pnpm run verify:batch`. It covers type/lint/format, i18n, catalogs, presentation, unit, integration, contract, world warm-up and build; it runs no browser spec.
-  - Builds, integration and full suites belong to the initiating coordinator's final batch gate, including changes to UI, browser journeys, storage and workers.
-  - CI, after code push: GitHub Actions covers every browser journey on the supported browsers (→!ARCH-35) and no deterministic check the batch already ran. The plan mirrors the five Chromium jobs (→~ARCH-23) with one `scripts/chromium-shard.ts` invocation in `--run` mode for each shard from 1/5 to 5/5. Browser journeys run only there. A push touching only `spec/`, `artifacts/` or Markdown starts none. ← the Chromium journeys took about 18 minutes of every local gate
+  - Builds, integration and full suites belong to the initiating coordinator's final batch gate, including changes to UI, storage and workers.
+  - CI: none before production (→!ARCH-35, →ARCH-23). The plan declares no `ci` check and a push starts no workflow. A screen behaviour is observed in the supported browser only when a task's acceptance names it, at the final gate, never by an automated spec.
   - Reuse successful checks only with unchanged definitions, inputs, environment and scope; recovery checks failed, affected or unrun items. An external script is one check unless an explicit verification plan declares its parts; never infer stage-level reuse from a partial script run.
   - A failed batch/group gate is repaired and run again within the original session, deadline and unit limits; cancellation, timeout and unfinished coverage are not passes.
 
@@ -259,6 +254,7 @@
   - a result names the machine, its load, the interval and the hashes; a figure from another machine is context only.
 - ARCH-35 [o] Product stage and support scope. ← the game is not public yet; one browser keeps the gates and CI short until external players arrive
   - product-stage: alpha
+  - Automated E2E follows the stage: before production none is written, run or listed at any verification tier or in CI (→ARCH-30); features on the supported environment are verified by small affected checks, and save and recovery protections keep their deterministic checks (→ARCH-21). At production a minimal set (zero is valid) runs in CI only (→ARCH-23).
   - supported-browsers: current stable Google Chrome, verified on the Chromium build Playwright pins
   - supported-platforms: Chrome on desktop (Windows, macOS, Linux) and Android; mobile layouts are verified with touch-sized viewports in that Chromium, not on devices
   - supported-app-versions: none; one deployed static web build, and saves follow →~SAVE-10
@@ -276,7 +272,7 @@
 - Presentation: locale/theme registry → selected validated JSON pack → shared presentation consumers; a preference change loads resources without issuing a game command.
 - Save: safe game boundary → changed rows → one transaction in the engine worker (→SAVE-3) → committed acknowledgment; season close → backup copy (→SAVE-31).
 - Recovery: startup → capability check → open game database → version/integrity/world validation → play | offer season backup | export/recovery.
-- Verification: task checks per task → batch once on the final candidate before a code push → CI browser journeys after the push (→ARCH-30).
+- Verification: task checks per task → batch once on the final candidate before a code push; no automated browser test before production (→ARCH-30, →ARCH-35).
 - Release: locked install → verification → static build → preview smoke checks → stable production deployment → compatible rollback path.
 - Future mobile: portable contracts/catalogs/fixtures and the save schema → Dart engine parity → Flutter views over native SQLite opening the same game files → commercial-release validation.
 
@@ -289,6 +285,7 @@
 - Current product rules live in `spec/ssot/` (repository-relative path); archived ideation under `spec/ideation/done/` is background, never a current rule.
 
 ## chg
+- r57 261215 ARCH-3✎ ARCH-4✎ ARCH-18✎ ARCH-21✎ ARCH-22✎ ARCH-23✎ ARCH-30✎ ARCH-35✎ Chromium journeys in CI after every code push (five shards, annotations, seeded closes), `tests/e2e`, `test:e2e` and the browser stage of `verify`→no automated E2E written, run or listed before production; no workflow on push, a minimal set in CI at production only
 - r56 261130 ARCH-23✎ 3 Chromium count shards/file scheduling→5 LPT shards/test scheduling (run 45445821150 measured 54.0/27.0/28.1 min, projected max 22 min), slow files 5 min/5→60 s/10 across workers, repeated full seasons→1–2 full seasons plus seeded finishes · ARCH-30✎ 3 count-split CI commands→5 assigned-file commands
 - r55 261130 ARCH-1✎ web demo before optional Supabase hall of fame and Flutter→before Flutter · ARCH-2- Supabase not a runtime dependency · ARCH-19 [o]→[x] hall of fame dropped · ARCH-20✎ Supabase optional hall-of-fame infrastructure→no cloud-save sync · ARCH-24- optional hall of fame milestone · ARCH-26 [?]→[x] · ARCH-27✎ Netlify project and hostname to supply→hrsoccer.netlify.app until a custom domain before launch
 - r54 261124 ARCH-34✎ worker-wait comparison and parity criteria→use the paired waits harness and revert variants that miss the speed or parity criteria
