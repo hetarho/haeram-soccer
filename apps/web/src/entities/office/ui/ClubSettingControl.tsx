@@ -1,4 +1,7 @@
-import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
+import {
+  message as sourceMessage,
+  type SourceMessageId,
+} from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
@@ -27,9 +30,17 @@ import { gameActionsBlocked, useGameState } from '../../../runtime/store';
 import { TICKET_LEVELS } from '../../../shared/routing/ticketLevels';
 import { TOP_TICKET, topTicketSummary } from '../../../../../../packages/engine/src/tickets';
 import { Money } from '../../../shared/ui/Money';
-import { number } from '../../../presentation/format';
+import { decimal, number, signed } from '../../../presentation/format';
 import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
 import s from './ClubSettingControl.module.css';
+
+/** Translate editor prose first, then format its numeric facts for the selected locale. */
+export function settingSummary(source: string) {
+  return localizeValue(source).replace(/\d+(?:\.\d+)?/g, (value) => {
+    const places = value.split('.')[1]?.length ?? 0;
+    return decimal(Number(value), places);
+  });
+}
 
 export function useClubSettingAction(client: GameClient) {
   const blocked = useGameState(gameActionsBlocked);
@@ -271,7 +282,7 @@ function ChoiceSetting<T extends string | number>({
           />
         ),
       )}
-      <p className={s.summary}>{localizeValue(option.summary)}</p>
+      <p className={s.summary}>{settingSummary(option.summary)}</p>
       {localizeValue(preview?.(selected))}
       {localizeValue(
         lock ? (
@@ -405,27 +416,28 @@ export function DirectionSetting({
   );
 }
 
-const EFFECT_LABELS: Record<keyof BuildEffects, string> = {
-  academyIntake: sourceMessage('copy.ClubSettingControl.5f570520eb'),
-  academyPotential: sourceMessage('copy.ClubSettingControl.8b55b3cb94'),
-  youthGrowth: sourceMessage('office.effect.youthGrowth'),
-  scoutPerLine: sourceMessage('office.effect.scoutPerLine'),
-  scoutAbilityShift: sourceMessage('office.effect.scoutAbility'),
-  scoutAbroadExtra: sourceMessage('office.effect.scoutAbroad'),
-  scoutPotentialFirst: sourceMessage('copy.ClubSettingControl.952388e36d'),
-  scoutNeverPotentialFirst: sourceMessage('copy.ClubSettingControl.a13267f2f1'),
-  scoutNoAbroad: sourceMessage('copy.ClubSettingControl.7ae6a08a93'),
-  incomingBids: sourceMessage('copy.ClubSettingControl.9584df4fe3'),
-  saleFee: sourceMessage('copy.ClubSettingControl.6463471d45'),
-  sponsor: sourceMessage('copy.ClubSettingControl.1fff7e705f'),
-  campaignIncome: sourceMessage('copy.ClubSettingControl.96c842807c'),
-  marketingFans: sourceMessage('copy.ClubSettingControl.5d0a29b501'),
-  localBaseRate: sourceMessage('copy.ClubSettingControl.978633c252'),
-  gateDemand: sourceMessage('copy.ClubSettingControl.f8156d6a55'),
-  winFans: sourceMessage('copy.ClubSettingControl.0c3a2e868a'),
-  homeStrength: sourceMessage('copy.ClubSettingControl.ec30e2f1a4'),
-  wage: sourceMessage('copy.ClubSettingControl.7d035efe34'),
-  moraleBaseline: sourceMessage('copy.ClubSettingControl.6a3eb5782b'),
+/** Each effect's label by its message ID, so it resolves by ID in every locale. */
+const EFFECT_LABELS: Record<keyof BuildEffects, SourceMessageId> = {
+  academyIntake: 'copy.ClubSettingControl.5f570520eb',
+  academyPotential: 'copy.ClubSettingControl.8b55b3cb94',
+  youthGrowth: 'office.effect.youthGrowth',
+  scoutPerLine: 'office.effect.scoutPerLine',
+  scoutAbilityShift: 'office.effect.scoutAbility',
+  scoutAbroadExtra: 'office.effect.scoutAbroad',
+  scoutPotentialFirst: 'copy.ClubSettingControl.952388e36d',
+  scoutNeverPotentialFirst: 'copy.ClubSettingControl.a13267f2f1',
+  scoutNoAbroad: 'copy.ClubSettingControl.7ae6a08a93',
+  incomingBids: 'copy.ClubSettingControl.9584df4fe3',
+  saleFee: 'copy.ClubSettingControl.6463471d45',
+  sponsor: 'copy.ClubSettingControl.1fff7e705f',
+  campaignIncome: 'copy.ClubSettingControl.96c842807c',
+  marketingFans: 'copy.ClubSettingControl.5d0a29b501',
+  localBaseRate: 'copy.ClubSettingControl.978633c252',
+  gateDemand: 'copy.ClubSettingControl.f8156d6a55',
+  winFans: 'copy.ClubSettingControl.0c3a2e868a',
+  homeStrength: 'copy.ClubSettingControl.ec30e2f1a4',
+  wage: 'copy.ClubSettingControl.7d035efe34',
+  moraleBaseline: 'copy.ClubSettingControl.6a3eb5782b',
 };
 const MULTIPLIERS = new Set<keyof BuildEffects>([
   'youthGrowth',
@@ -444,22 +456,44 @@ const FLAGS = new Set<keyof BuildEffects>([
   'scoutNeverPotentialFirst',
   'scoutNoAbroad',
 ]);
-function effectsSummary(effects: Partial<BuildEffects>) {
+/** Decimal places a figure needs, at most two: 1, 0.9, 1.12. */
+function places(value: number) {
+  const text = String(Number(value.toFixed(2)));
+  const point = text.indexOf('.');
+  return point < 0 ? 0 : text.length - point - 1;
+}
+/**
+ * What a build card does, in the words its editor states under the choices: each effect's label
+ * resolved in the current locale with its figure through the shared number formatters. Call it
+ * while rendering a component that subscribes with `useTextLocale`.
+ */
+export function effectsSummary(effects: Partial<BuildEffects>) {
   return (
     (Object.entries(effects) as [keyof BuildEffects, number][])
-      .map(([key, value]) =>
-        FLAGS.has(key)
-          ? EFFECT_LABELS[key]
-          : `${EFFECT_LABELS[key]} ${
-              MULTIPLIERS.has(key)
-                ? `×${value}`
-                : key === 'gateDemand'
-                  ? `${value >= 0 ? '+' : ''}${Number((value * 100).toFixed(2))}%`
-                  : `${value >= 0 ? '+' : ''}${value}`
-            }`,
-      )
+      .map(([key, value]) => {
+        if (FLAGS.has(key)) return displayMessage(EFFECT_LABELS[key]);
+        const percent = Number((value * 100).toFixed(2));
+        const figure = MULTIPLIERS.has(key)
+          ? `×${decimal(value, places(value))}`
+          : key === 'gateDemand'
+            ? `${signed(percent, places(percent))}%`
+            : signed(value, places(value));
+        return displayMessage('office.strategy.effectValue', {
+          effect: displayMessage(EFFECT_LABELS[key]),
+          value: figure,
+        });
+      })
       .join(' · ') || sourceMessage('copy.ClubSettingControl.cbae18adeb')
   );
+}
+/** The sale bars a 매각 기조 card sets, as its editor states them under the choices. */
+export function salePreview(value: string) {
+  return richMessage('copy.ClubSettingControl.8121b862dd', {
+    p0: number(SALE_BARS[value][0]),
+    p1: ' ',
+    p2: number(SALE_BARS[value][1]),
+    p3: value === 'hold' ? sourceMessage('copy.ClubSettingControl.3918694a9e') : '',
+  });
 }
 export function BuildSetting({
   w,
@@ -495,18 +529,7 @@ export function BuildSetting({
           : sourceMessage('copy.ClubSettingControl.4eb84c564a')
       }
       preview={
-        slot === 'market'
-          ? (value) => (
-              <p className={s.summary}>
-                {richMessage('copy.ClubSettingControl.8121b862dd', {
-                  p0: SALE_BARS[value][0],
-                  p1: ' ',
-                  p2: SALE_BARS[value][1],
-                  p3: value === 'hold' ? sourceMessage('copy.ClubSettingControl.3918694a9e') : '',
-                })}
-              </p>
-            )
-          : undefined
+        slot === 'market' ? (value) => <p className={s.summary}>{salePreview(value)}</p> : undefined
       }
     />
   );

@@ -528,6 +528,8 @@
   display: grid;
   gap: 14px;
   min-width: 0;
+  /* Its popovers size from the board's width, not the window's. */
+  container-type: inline-size;
 }
 .boardHeader {
   display: flex;
@@ -702,41 +704,36 @@
 .pips > i[data-on] {
   background: var(--accent);
 }
-/* The request popover: only its slider, rising out of the step it opened from. */
+/* The request popover: only its slider, rising out of the step it opened from. Its row places it
+   inside the board (--popover-left/width, from the board's measured box) with its arrow on the
+   row (--popover-arrow); physical sides, so a right-to-left page places it the same way. */
 .requestPopover {
   position: absolute;
   top: calc(100% + 8px);
-  inset-inline-start: -4px;
+  left: var(--popover-left, -4px);
+  right: auto;
   z-index: 20;
-  inline-size: min(320px, calc(100vw - 24px));
+  inline-size: var(--popover-width, min(20rem, calc(100cqi - 16px)));
+  box-sizing: border-box;
   padding: 12px 16px 4px;
   border: 1px solid var(--popover-edge);
   border-radius: 14px;
   background: var(--surface-grain, none) var(--surface);
   box-shadow: var(--popover-shadow, 0 10px 30px rgb(0 0 0 / 0.25));
-  transform-origin: top left;
+  transform-origin: var(--popover-arrow, 28px) 0;
   animation: request-pop 200ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .requestPopover::before {
   content: '';
   position: absolute;
-  inset-block-start: -7px;
-  inset-inline-start: 22px;
+  top: -7px;
+  left: calc(var(--popover-arrow, 28px) - 6px);
   inline-size: 12px;
   block-size: 12px;
-  border-block-start: 1px solid var(--popover-edge);
-  border-inline-start: 1px solid var(--popover-edge);
+  border-top: 1px solid var(--popover-edge);
+  border-left: 1px solid var(--popover-edge);
   background: var(--surface);
   rotate: 45deg;
-}
-.requestPopover[data-align='end'] {
-  inset-inline-start: auto;
-  inset-inline-end: -4px;
-  transform-origin: top right;
-}
-.requestPopover[data-align='end']::before {
-  inset-inline-start: auto;
-  inset-inline-end: 22px;
 }
 @keyframes request-pop {
   from {
@@ -772,6 +769,74 @@
 }
 .popoverChoices {
   margin-block: 10px 12px;
+}
+/* Under the control: what the drafted step does and costs, then what the change moved. */
+.stepPreview {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin-block: 0 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stepPreview > p {
+  margin: 0;
+}
+/* One fact a row, as the cost rows read: long labels wrap beside their figure. */
+.stepPreview .supportFacts,
+.stepCost {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  margin: 0;
+}
+.stepPreview .supportFacts > div,
+.stepCost > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+  min-width: 0;
+}
+.stepPreview .supportFacts dt,
+.stepCost dt {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.stepPreview .supportFacts dd,
+.stepCost dd {
+  margin: 0;
+  margin-inline-start: auto;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.stepResult {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin-block: 0 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.stepResult:empty {
+  margin: 0;
+}
+.stepResult p,
+.stepResult ul {
+  margin: 0;
+}
+.stepResult ul {
+  display: grid;
+  gap: 2px;
+  padding-inline-start: 1.2em;
+}
+.movedTitle {
+  color: var(--text-muted);
 }
 .popoverLock {
   display: flex;

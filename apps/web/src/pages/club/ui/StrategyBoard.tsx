@@ -1,5 +1,17 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react';
-import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
+import {
+  message as sourceMessage,
+  type SourceMessageId,
+} from '../../../../../../packages/contracts/src/messages';
 import type {
   Command,
   DirectionKey,
@@ -10,6 +22,7 @@ import type {
 } from '../../../../../../packages/contracts/src/types';
 import { BUILD_SLOT_INFO, buildPreset, buildOf } from '../../../../../../packages/engine/src/build';
 import {
+  decisionGuide,
   decisionGuideTitle,
   delegateOf,
   requestLabel,
@@ -24,7 +37,6 @@ import {
   DIRECTION_INFO,
   directionOf,
 } from '../../../../../../packages/engine/src/direction';
-import { roundShare } from '../../../../../../packages/engine/src/finance-read';
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
 import {
   POLICY_DEFAULTS,
@@ -37,6 +49,7 @@ import {
   RESPONSIBILITY_KEYS,
   settingsOf,
 } from '../../../../../../packages/engine/src/responsibilities';
+import { TOP_TICKET, topTicketSummary } from '../../../../../../packages/engine/src/tickets';
 import { takeBackPreferences } from '../../../adapters/progressionPreferences';
 import {
   AREA_DELEGATIONS,
@@ -47,21 +60,26 @@ import {
   directionChoices,
   DirectionSetting,
   directionSteps,
+  effectsSummary,
   InvestmentSlider,
   OwnerFunds,
   StrategyRequest,
   PASSIVE_BUILDS,
   PASSIVE_POLICIES,
+  responseLine,
+  salePreview,
   SettingRadioGroup,
   settingLock,
+  settingSummary,
   TicketSetting,
   useClubSettingAction,
 } from '../../../entities/office';
-import { number, percent } from '../../../presentation/format';
+import { decimal, number, percent, signed } from '../../../presentation/format';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import type { GameClient } from '../../../runtime/client';
 import type { OfficeRead } from '../../../runtime/officeRead';
+import { gameStore } from '../../../runtime/store';
 import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
 import { useStoppedRead } from '../../../shared/lib/useStoppedRead';
 import { rowInForce } from '../../../shared/routing/areas';
@@ -74,6 +92,15 @@ import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { Money } from '../../../shared/ui/Money';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 import s from '../../../shared/ui/styles/InvestmentView.module.css';
+import {
+  boardChange,
+  editSpan,
+  type BoardChange,
+  type BoardRow,
+  type BoardStep,
+} from '../lib/boardChange';
+import { popoverPlace, type PopoverPlace } from '../lib/popoverPlace';
+import { spendingRound, stepCostChange, stepFigures, type StepFigures } from '../lib/stepCost';
 import { AREA_FACILITY, FacilityCardValue, FacilityUpgrade } from './FacilityWork';
 import { OfficeEffects } from './OfficeEffects';
 
@@ -103,15 +130,7 @@ function BudgetSetting({
   const option = info.levels.find((one) => one.level === level)!;
   const effects = policyEffects({ ...policy, [policyKey]: level });
   const preview = office.policyCosts[policyKey][level]!;
-  const base = office.policyCosts[policyKey][1]!;
-  const annual =
-    policyKey === 'support'
-      ? preview.expenses
-      : policyKey === 'academy'
-        ? preview.academy
-        : policyKey === 'recruitment' || policyKey === 'tour'
-          ? undefined
-          : (BigInt(preview.annual) - BigInt(base.annual)).toString();
+  const figures = stepFigures(office.policyCosts, policyKey, level, spendingRound(w));
   return (
     <Card
       surface="sheet"
@@ -148,46 +167,24 @@ function BudgetSetting({
                   <Amount w={w} value={preview.expenses} />
                 </dd>
               </div>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.4d46fe50b9')}</dt>
-                <dd>
-                  {localizeValue(effects.goodwill > 0 ? '+' : '')}
-                  {localizeValue(effects.goodwill)}%
-                </dd>
-              </div>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.f5d5d839bb')}</dt>
-                <dd>×{localizeValue(effects.developmentMultiplier)}</dd>
-              </div>
-              <div>
-                <dt>{richMessage('copy.InvestmentTotals.2aa2ff71ea')}</dt>
-                <dd>
-                  {localizeValue(effects.recoveryBonus > 0 ? '+' : '')}
-                  {localizeValue(effects.recoveryBonus)}
-                </dd>
-              </div>
+              <SupportEffects effects={effects} />
             </dl>
           ) : (
             <>
               <b>{localizeValue(option.name)}</b>
-              <p>{localizeValue(option.summary)}</p>
+              <p>{settingSummary(option.summary)}</p>
               {localizeValue(
-                annual !== undefined && (
+                figures?.perRound !== undefined && (
                   <DeskStats
                     label={displayMessage('copy.InvestmentView.767f615ef4', { p0: info.label })}
                     stats={[
                       {
                         label: sourceMessage('copy.InvestmentView.0cdfeb52d0'),
-                        value: <Amount w={w} value={annual} />,
+                        value: <Amount w={w} value={figures.annual} />,
                       },
                       {
                         label: sourceMessage('copy.InvestmentView.131f0bd98f'),
-                        value: (
-                          <Amount
-                            w={w}
-                            value={roundShare(annual, w.round >= 46 ? 0 : w.round + 1)}
-                          />
-                        ),
+                        value: <Amount w={w} value={figures.perRound} />,
                       },
                       {
                         label: sourceMessage('copy.InvestmentView.d0bc06a2f8'),
@@ -253,6 +250,34 @@ function BudgetSetting({
         ),
       )}
     </Card>
+  );
+}
+
+/** What a 선수단 투자 level does, as its editor lists it under its running costs. */
+function SupportEffects({ effects }: { effects: ReturnType<typeof policyEffects> }) {
+  useTextLocale();
+  const multiplier = effects.developmentMultiplier;
+  return (
+    <>
+      <div>
+        <dt>{richMessage('copy.InvestmentTotals.4d46fe50b9')}</dt>
+        <dd>{signed(effects.goodwill)}%</dd>
+      </div>
+      <div>
+        <dt>{richMessage('copy.InvestmentTotals.f5d5d839bb')}</dt>
+        <dd>
+          ×
+          {decimal(
+            multiplier,
+            Number.isInteger(multiplier) ? 0 : Number.isInteger(multiplier * 10) ? 1 : 2,
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>{richMessage('copy.InvestmentTotals.2aa2ff71ea')}</dt>
+        <dd>{signed(effects.recoveryBonus)}</dd>
+      </div>
+    </>
   );
 }
 
@@ -483,6 +508,15 @@ interface CardControl {
   takeBack?: TakeBack;
   command: (value: ControlValue) => Command;
   success: (value: ControlValue, name: string) => string;
+  /** What a drafted step does and costs against the applied one, as its topic editor says. */
+  preview: (office: OfficeRead, draft: ControlValue) => StepPreview;
+}
+/** The popover's statement for a drafted step (→WEB-116); a cost only where the editor has one. */
+interface StepPreview {
+  words: ReactNode[];
+  /** Effect figures the editor lists for the step (선수단 투자). */
+  facts?: ReactNode;
+  cost?: { change: StepFigures; annualLabel: SourceMessageId };
 }
 
 /**
@@ -526,6 +560,7 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
   return [
     ...PASSIVE_POLICIES[area].map((key): CardControl => {
       const info = POLICY_INFO[key];
+      const support = key === 'support';
       return {
         id: `policy:${key}`,
         label: info.label,
@@ -536,6 +571,31 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
         takeBack: takeBackOf(w, { policy: key }),
         command: (level) => ({ type: 'club-policy', key, level: level as PolicyLevel }),
         success: () => sourceMessage('copy.InvestmentView.3d07a90bf0', { p0: info.label }),
+        preview: (office, draft) => {
+          const level = draft as PolicyLevel;
+          const change = stepCostChange(
+            office.policyCosts,
+            key,
+            policy[key],
+            level,
+            spendingRound(w),
+          );
+          return {
+            // 선수단 투자's editor lists its effects instead of the step's words.
+            words: support
+              ? []
+              : [settingSummary(info.levels.find((one) => one.level === level)!.summary)],
+            facts: support && (
+              <SupportEffects effects={policyEffects({ ...policy, [key]: level })} />
+            ),
+            cost: change && {
+              change,
+              annualLabel: support
+                ? 'copy.InvestmentTotals.d9eefc91be'
+                : 'copy.InvestmentView.0cdfeb52d0',
+            },
+          };
+        },
       };
     }),
     ...AREA_DIRECTIONS[area].map((key): CardControl => ({
@@ -548,6 +608,11 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
       takeBack: takeBackOf(w, { direction: key }),
       command: (choice) => ({ type: 'club-direction', key, choice: String(choice) }),
       success: changed(DIRECTION_INFO[key].label),
+      preview: (_, choice) => ({
+        words: [
+          settingSummary(directionChoices(key).find((option) => option.id === choice)!.summary),
+        ],
+      }),
     })),
     ...(area === 'stadium'
       ? [
@@ -567,6 +632,15 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
               price: Number(price),
             }),
             success: changed(ticketLabel),
+            // The step's summary alone: the gate forecast stays on the topic page.
+            preview: (office: OfficeRead, price: ControlValue) => ({
+              words: [
+                price === TOP_TICKET
+                  ? topTicketSummary(office.ticketGates[String(price)]!)
+                  : (TICKET_LEVELS.find((option) => option.price === price)?.summary ??
+                    sourceMessage('copy.ClubSettingControl.6c7b2b20c8')),
+              ],
+            }),
           } satisfies CardControl,
         ]
       : []),
@@ -578,6 +652,12 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
       value: w.build?.[slot] ?? 'standard',
       command: (choice) => ({ type: 'club-build', slot, choice: String(choice) }),
       success: changed(BUILD_SLOT_INFO[slot].label),
+      preview: (_, choice) => ({
+        words: [
+          effectsSummary(buildChoices(slot).find((option) => option.value === choice)!.effects),
+          ...(slot === 'market' ? [salePreview(String(choice))] : []),
+        ],
+      }),
     })),
     ...AREA_DELEGATIONS[area].map((key): CardControl => {
       const delegated = isDelegated(w, key);
@@ -610,19 +690,50 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
                 request: requestLabel(key, level as SpendRequest),
               })
             : decisionGuideTitle(key, level as SpendRequest),
+        // The editor's words: the delegated person's answer to the request, or the saved guide.
+        preview: (office, level) => {
+          const plan = delegated
+            ? office.delegation[key].previews[(level as SpendRequest) - 1]
+            : undefined;
+          return {
+            words: [plan ? responseLine(plan) : decisionGuide(key, level as SpendRequest)],
+          };
+        },
       };
     }),
   ];
+}
+
+/** Every control row of the board's cards as it reads applied, in the board's order. */
+export function boardRows(w: World): BoardRow[] {
+  return strategyGroups(w)
+    .flatMap(({ id }) => (id === 'owner' ? [] : cardControls(w, id)))
+    .map(({ id, label, value, options }) => ({
+      id,
+      label,
+      value,
+      name: options.find((option) => option.value === value)?.name ?? '',
+    }));
 }
 
 /**
  * A control's row on its topic card: its step (or its choice) reads at a glance, and pressing it
  * opens only its slider or choices in a popover beside the card (→ ControlEditor).
  */
-function CardControlRow({ client, control }: { client: GameClient; control: CardControl }) {
+function CardControlRow({
+  client,
+  control,
+  w,
+  office,
+}: {
+  client: GameClient;
+  control: CardControl;
+  w: World;
+  office: OfficeRead | undefined;
+}) {
   useTextLocale();
   const [open, setOpen] = useState(false);
-  const [align, setAlign] = useState<'start' | 'end'>('start');
+  const [place, setPlace] = useState<PopoverPlace>();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -645,6 +756,23 @@ function CardControlRow({ client, control }: { client: GameClient; control: Card
       document.removeEventListener('keydown', escape);
     };
   }, [open]);
+  // Measured on the board before the popover paints, and again when the board's width changes.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const board = root.current?.closest('[data-testid="strategy-board"]');
+    if (!root.current || !board) return;
+    const measure = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setPlace(
+        popoverPlace(root.current!.getBoundingClientRect(), board.getBoundingClientRect(), rem),
+      );
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(board);
+    return () => observer.disconnect();
+  }, [open]);
   const index = Math.max(
     0,
     control.options.findIndex((option) => option.value === control.value),
@@ -657,11 +785,7 @@ function CardControlRow({ client, control }: { client: GameClient; control: Card
         className={s.requestButton}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        onClick={(event) => {
-          const rect = event.currentTarget.getBoundingClientRect();
-          setAlign(rect.left + rect.width / 2 > window.innerWidth / 2 ? 'end' : 'start');
-          setOpen(!open);
-        }}
+        onClick={() => setOpen(!open)}
       >
         <span className={s.requestName}>{localizeValue(control.label)}</span>
         {control.delegated !== undefined ? (
@@ -688,11 +812,18 @@ function CardControlRow({ client, control }: { client: GameClient; control: Card
         <div
           id={id}
           className={s.requestPopover}
-          data-align={align}
           role="group"
           aria-label={localizeValue(control.label)}
+          style={
+            place &&
+            ({
+              '--popover-left': `${place.left}px`,
+              '--popover-width': `${place.width}px`,
+              '--popover-arrow': `${place.arrow}px`,
+            } as CSSProperties)
+          }
         >
-          <ControlEditor client={client} control={control} />
+          <ControlEditor client={client} control={control} w={w} office={office} />
         </div>
       )}
     </div>
@@ -700,42 +831,217 @@ function CardControlRow({ client, control }: { client: GameClient; control: Card
 }
 
 /**
+ * One edit: the steps sent from one settle until the last queued one settles, each command's
+ * board before and after the world it published. It belongs to its world and to this popover's
+ * `epoch`; once either ends, nothing more is sent for it and it states nothing.
+ */
+interface SendChain {
+  epoch: number;
+  world: string;
+  steps: BoardStep[];
+  applied: boolean;
+}
+
+/**
  * The popover's one control. A step is sent as soon as a drag or key settles on it, a choice as
  * soon as it is pressed; a change made while one is still being sent follows it. A delegated
  * control's change first takes its work back, after a warning the owner can turn off. The
  * control's full page stays behind the card's details.
+ *
+ * Under the control it states what the drafted step does and costs against the applied one, and
+ * once a change applies, the old and new value with every other board row it moved (→WEB-116).
+ * That result lasts until another step is drafted or the popover closes. Closing the popover,
+ * leaving the board, another world or the clock starting ends the edit: a command already sent
+ * settles, but nothing queued or waiting behind it is sent and no result is stated.
  */
-function ControlEditor({ client, control }: { client: GameClient; control: CardControl }) {
+function ControlEditor({
+  client,
+  control,
+  w,
+  office,
+}: {
+  client: GameClient;
+  control: CardControl;
+  w: World;
+  office: OfficeRead | undefined;
+}) {
   useTextLocale();
   const [draft, setDraft] = useState(control.value);
-  useEffect(() => setDraft(control.value), [control.value]);
+  /** The step the owner drafted himself and has not seen applied yet. */
+  const drafted = useRef<{ value: ControlValue; revision: number } | undefined>(undefined);
+  const revision = useRef(0);
+  // The applied value replaces the draft unless the owner holds a newer one of his own.
+  useEffect(() => {
+    if (drafted.current !== undefined) return;
+    setDraft(control.value);
+  }, [control.value]);
   const [asking, setAsking] = useState<{ value: ControlValue; takeBack: TakeBack }>();
+  const [result, setResult] = useState<BoardChange>();
   const action = useClubSettingAction(client);
+  const running = useStoppedRead('running');
   const latest = useRef(control);
   latest.current = control;
+  const world = useRef(w);
+  world.current = w;
+  const shown = useRef(draft);
+  shown.current = draft;
   const sending = useRef(false);
-  const queued = useRef<ControlValue | undefined>(undefined);
-  const send = async (value: ControlValue) => {
-    if (sending.current) {
-      queued.current = value;
+  const queued = useRef<{ value: ControlValue; revision: number } | undefined>(undefined);
+  const chain = useRef<SendChain | undefined>(undefined);
+  const epoch = useRef(0);
+  const box = useRef<HTMLDivElement>(null);
+  const initialPath = useRef(location.pathname);
+  const onBoard = () => {
+    if (location.pathname !== initialPath.current) return false;
+    const params = new URLSearchParams(location.search);
+    return (
+      !params.has('area') &&
+      params.get('strategy') !== 'effects' &&
+      (!params.has('view') || params.get('view') === 'investment')
+    );
+  };
+  const dragging = useRef(false);
+  /** Ends the edit under way: what it queued is dropped and its sends issue nothing more. */
+  const end = () => {
+    epoch.current += 1;
+    chain.current = undefined;
+    queued.current = undefined;
+  };
+  // The popover closing or the board leaving ends the edit.
+  useEffect(() => {
+    const invalidate = () => {
+      if (!onBoard()) end();
+    };
+    const unsubscribe = subscribeAddress(invalidate);
+    return () => {
+      unsubscribe();
+      end();
+    };
+  }, []);
+  // So do another world and the clock starting; the result belongs to the world it read.
+  useEffect(() => {
+    end();
+    setResult(undefined);
+  }, [w.id, running]);
+  useEffect(() => {
+    drafted.current = undefined;
+    setAsking(undefined);
+    setDraft(latest.current.value);
+  }, [w.id]);
+  const live = (mine: SendChain) =>
+    onBoard() &&
+    chain.current === mine &&
+    mine.epoch === epoch.current &&
+    (client.state?.view?.world.id ?? mine.world) === mine.world;
+  const begin = () => {
+    chain.current ??= { epoch: epoch.current, world: world.current.id, steps: [], applied: false };
+    return chain.current;
+  };
+  /**
+   * Sends one command of the edit and records the board before the world it acted on (the last
+   * one published before its reply) and after the world its reply published.
+   */
+  const issue = async (mine: SendChain, command: Command, success: string) => {
+    const seen: World[] = [];
+    const now = gameStore.getState().view?.world;
+    if (now) seen.push(now);
+    const unsubscribe = gameStore.subscribe((state) => {
+      const next = state.view?.world;
+      if (next && next !== seen.at(-1)) seen.push(next);
+    });
+    let applied = false;
+    try {
+      applied = await action.apply(command, success, { quiet: true });
+    } finally {
+      unsubscribe();
+    }
+    const [before, after] = seen.slice(-2);
+    if (applied && before && after && before.id === mine.world && after.id === mine.world)
+      mine.steps.push({ before: boardRows(before), after: boardRows(after) });
+    return applied;
+  };
+  /** Once the edit's last step settles: what its commands moved, unless a newer draft is held. */
+  const finish = () => {
+    const done = chain.current;
+    chain.current = undefined;
+    if (!done || done.epoch !== epoch.current || !done.applied || !done.steps.length) return;
+    const span = editSpan(done.steps, latest.current.id);
+    if (drafted.current !== undefined) return;
+    setResult(boardChange(span.before, span.after, latest.current.id));
+  };
+  const send = async (
+    value: ControlValue,
+    inputRevision = drafted.current?.revision ?? revision.current,
+  ): Promise<void> => {
+    if (!onBoard()) {
+      end();
       return;
     }
-    if (value === latest.current.value) return;
+    if (sending.current) {
+      begin();
+      queued.current = { value, revision: inputRevision };
+      return;
+    }
+    if (value === latest.current.value) {
+      if (drafted.current?.revision === inputRevision) drafted.current = undefined;
+      return finish();
+    }
+    const mine = begin();
     sending.current = true;
     const name = control.options.find((option) => option.value === value)?.name ?? '';
+    let applied = false;
     try {
-      await action.apply(control.command(value), control.success(value, name), { quiet: true });
+      applied = await issue(mine, control.command(value), control.success(value, name));
     } finally {
       sending.current = false;
     }
+    if (!live(mine)) {
+      // This edit ended while its command was out: it sends nothing more. A step drafted and
+      // settled since belongs to the edit that replaced it.
+      if (chain.current === mine) chain.current = undefined;
+      const next = queued.current;
+      if (next !== undefined && chain.current && chain.current.epoch === epoch.current) {
+        queued.current = undefined;
+        return send(next.value, next.revision);
+      }
+      return;
+    }
+    if (applied) {
+      mine.applied = true;
+      if (drafted.current?.revision === inputRevision) {
+        drafted.current = undefined;
+        setDraft(value);
+      }
+    }
     const next = queued.current;
     queued.current = undefined;
-    if (next !== undefined) void send(next);
+    if (drafted.current && !validOption(drafted.current.value)) {
+      drafted.current = undefined;
+      const appliedTicket = gameStore.getState().view?.world.ticket;
+      if (appliedTicket !== undefined) setDraft(appliedTicket);
+    }
+    if (next !== undefined && validOption(next.value)) return send(next.value, next.revision);
+    finish();
+  };
+  const validOption = (value: ControlValue) => {
+    if (latest.current.id !== 'ticket')
+      return latest.current.options.some((option) => option.value === value);
+    const current = gameStore.getState().view?.world.ticket;
+    return value === current || TICKET_LEVELS.some((option) => option.price === value);
   };
   const takeBack = async (value: ControlValue, release: TakeBack) => {
-    if (release.command && (await action.apply(release.command, '', { quiet: true })))
-      await send(value);
-    else setDraft(latest.current.value);
+    const inputRevision = drafted.current?.revision ?? revision.current;
+    const mine = begin();
+    const released = !!release.command && (await issue(mine, release.command, ''));
+    // Closed, left or overtaken while the work was being taken back: the change is not sent.
+    if (!live(mine)) {
+      if (chain.current === mine) chain.current = undefined;
+      return;
+    }
+    if (released) return send(value, inputRevision);
+    finish();
+    drafted.current = undefined;
+    setDraft(latest.current.value);
   };
   const change = (value: ControlValue) => {
     const release = latest.current.takeBack;
@@ -746,14 +1052,55 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
     setAsking({ value, takeBack: release });
   };
   const cancel = () => {
+    drafted.current = undefined;
     setAsking(undefined);
     setDraft(latest.current.value);
   };
+  /** A newly drafted step replaces the last result; pressing the step already drafted keeps it. */
+  const draftStep = (value: ControlValue) => {
+    if (value === shown.current) return;
+    drafted.current = { value, revision: ++revision.current };
+    setDraft(value);
+    setResult(undefined);
+  };
+  const activeDraft = control.options.some((option) => option.value === draft)
+    ? draft
+    : control.value;
+  useEffect(() => {
+    if (activeDraft === draft) return;
+    drafted.current = undefined;
+    if (queued.current && !validOption(queued.current.value)) queued.current = undefined;
+    setDraft(activeDraft);
+  }, [activeDraft, draft]);
+  const stating = activeDraft !== control.value;
+  // The statements grow the popover: keep it in view, but never move the page under a drag.
+  useEffect(() => {
+    const reveal = () =>
+      box.current?.closest(`.${s.requestPopover}`)?.scrollIntoView?.({ block: 'nearest' });
+    const release = () => {
+      if (!dragging.current) return;
+      dragging.current = false;
+      reveal();
+    };
+    if (!dragging.current) reveal();
+    document.addEventListener('pointerup', release);
+    document.addEventListener('pointercancel', release);
+    return () => {
+      document.removeEventListener('pointerup', release);
+      document.removeEventListener('pointercancel', release);
+    };
+  }, [stating, result, action.error]);
   // Its own send keeps the control live; only another hold (the clock) disables it.
   const disabled = action.blocked && !action.busy;
   const label = control.detail ?? control.label;
   return (
-    <div className={s.requestSlider}>
+    <div
+      ref={box}
+      className={s.requestSlider}
+      onPointerDown={() => {
+        dragging.current = true;
+      }}
+    >
       <span className={s.requestSliderHead}>
         <b>{localizeValue(control.label)}</b>
         {control.detail && <small>{localizeValue(control.detail)}</small>}
@@ -762,9 +1109,9 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
         <InvestmentSlider
           label={localizeValue(label)}
           options={control.options}
-          value={draft}
+          value={activeDraft}
           disabled={disabled}
-          onChange={setDraft}
+          onChange={draftStep}
           onCommit={change}
         />
       ) : (
@@ -772,15 +1119,30 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
           <SettingRadioGroup
             label={localizeValue(label)}
             options={control.options}
-            value={draft}
+            value={activeDraft}
             disabled={disabled}
             onChange={(value) => {
-              setDraft(value);
+              draftStep(value);
               change(value);
             }}
           />
         </div>
       )}
+      {stating && (
+        // The step's figures are an office preview: dimmed and not computed while the clock runs.
+        <RunningDimmer>
+          {!running && office && (
+            <StepStatement
+              w={w}
+              label={control.label}
+              preview={control.preview(office, activeDraft)}
+            />
+          )}
+        </RunningDimmer>
+      )}
+      <div className={s.stepResult} role="status" data-testid="board-step-result">
+        {result && <StepResult change={result} />}
+      </div>
       {control.lock && (
         <p className={s.popoverLock}>
           <AuthorityChip delegated />
@@ -801,6 +1163,83 @@ function ControlEditor({ client, control }: { client: GameClient; control: CardC
         />
       )}
     </div>
+  );
+}
+
+/** A signed cost change as one sentence: more, less or none. */
+function CostChange({ w, amount }: { w: World; amount: string }) {
+  useTextLocale();
+  const value = BigInt(amount);
+  if (value === 0n) return displayMessage('office.strategy.costSame');
+  return richMessage(value > 0n ? 'office.strategy.costMore' : 'office.strategy.costLess', {
+    amount: (
+      <Money value={value > 0n ? value : -value} code={clubOf(w).country} year={w.year} plain />
+    ),
+  });
+}
+
+/** The drafted step's words, effect figures and cost change against the applied step. */
+function StepStatement({ w, label, preview }: { w: World; label: string; preview: StepPreview }) {
+  useTextLocale();
+  const { words, facts, cost } = preview;
+  return (
+    <div className={s.stepPreview} data-surface="inset" data-testid="board-step-preview">
+      {words.map((line, index) => (
+        <p key={index}>{localizeValue(line)}</p>
+      ))}
+      {facts && <dl className={s.supportFacts}>{facts}</dl>}
+      {cost && (
+        <dl
+          className={s.stepCost}
+          aria-label={displayMessage('office.strategy.stepCost', { setting: label })}
+          data-testid="board-step-cost"
+        >
+          <div>
+            <dt>{displayMessage(cost.annualLabel)}</dt>
+            <dd>
+              <CostChange w={w} amount={cost.change.annual} />
+            </dd>
+          </div>
+          {cost.change.perRound !== undefined && (
+            <div>
+              <dt>{displayMessage('copy.InvestmentView.131f0bd98f')}</dt>
+              <dd>
+                <CostChange w={w} amount={cost.change.perRound} />
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
+    </div>
+  );
+}
+
+/** What the applied change set and every other row it moved, the changed control's own result. */
+function StepResult({ change }: { change: BoardChange }) {
+  useTextLocale();
+  const { control, moved } = change;
+  return (
+    <>
+      <p>
+        <b>{displayMessage('office.strategy.applied', { from: control.from, to: control.to })}</b>
+      </p>
+      {moved.length > 0 && (
+        <>
+          <p className={s.movedTitle}>{displayMessage('office.strategy.moved')}</p>
+          <ul>
+            {moved.map((row) => (
+              <li key={row.id} data-moved={row.id}>
+                {displayMessage('office.strategy.movedRow', {
+                  setting: row.label,
+                  from: row.from,
+                  to: row.to,
+                })}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </>
   );
 }
 
@@ -1081,7 +1520,13 @@ export function StrategyBoard({ w, client }: { w: World; client: GameClient }) {
                 </button>
               </h3>
               {controls.map((item) => (
-                <CardControlRow key={item.id} client={client} control={item} />
+                <CardControlRow
+                  key={item.id}
+                  client={client}
+                  control={item}
+                  w={w}
+                  office={office}
+                />
               ))}
               {facility && <FacilityCardValue w={w} part={facility} />}
               {owner && (

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-14T17:52:19.750Z",
-  "sourceCommit": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+  "snapshotAt": "2026-12-14T17:57:43.195Z",
+  "sourceCommit": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
   "group": {
     "id": "wd14",
     "branch": "gusta-session-self-improve-wd14-18b1e7c2",
@@ -60,20 +60,14 @@
   },
   "summary": {
     "total": 5,
-    "completed": 2,
-    "remaining": 3,
+    "completed": 3,
+    "remaining": 2,
     "running": 0,
     "review": 0,
-    "blocked": 1,
+    "blocked": 0,
     "unassigned": 2
   },
   "tasks": [
-    {
-      "id": "T1184",
-      "title": "Show a board step's cost before it applies and what moved after",
-      "dep": [],
-      "status": "blocked"
-    },
     {
       "id": "T1185",
       "title": "Name the who-decides modal 위임 설정 at every entry",
@@ -444,13 +438,14 @@
         "w-board",
         "8190f56f-4177-4a28-b3b1-e0b9cc758c75/worker-1"
       ],
-      "status": "blocked",
-      "reason": "adapter exited 1: codex 실행 실패 (interrupted)",
+      "status": "integrated",
+      "reason": null,
       "createdAt": "2026-12-14T15:17:17.138Z",
       "startCommit": "191213f281380dcf3fd692b6ab64b37a9e81ac28",
-      "submittedBase": "cb1d73fe1f58539a7fb938473ede708a7d377686",
-      "submissionId": "0de8e7d5-cd55-4e34-a219-8310adea8152",
-      "submittedAt": "2026-12-14T16:00:34.396Z",
+      "verifiedCommit": "3e69ee97ba2d3df805f3100610cae04eca394366",
+      "submittedBase": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
+      "submissionId": "8ad8585b-2f4d-4577-947a-8cc0f357d699",
+      "submittedAt": "2026-12-14T17:56:37.238Z",
       "risk": null,
       "dispatch": {
         "id": "970e2b0f-faee-46c9-947f-ed61c451d66e",
@@ -464,6 +459,19 @@
         "finishedAt": "2026-12-14T17:51:54.028Z",
         "error": "adapter exited 1: codex 실행 실패 (interrupted)",
         "summary": null
+      },
+      "review": {
+        "id": "9a8bb0f1-57dc-4597-b8cb-ab5dd79c04fc",
+        "owner": "codex-board-review",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Reviewed T1184 at 3e69ee97b against WEB-116, WEB-119, WEB-36, WEB-97 and ARCH-32. The active address invalidates queued edits before deferred unmount, send revisions preserve a newer held draft, vanished custom ticket choices reconcile against the published preset, refusal growth retriggers reveal while preserving drag behavior, and the shared display formatter covers the reported Arabic policy summary without altering saved prose. Targeted regressions cover the five prior findings, and the submitted task evidence records 268 affected tests plus typecheck, lint, format and all 12 language packs. The 360×740 journey remains assigned to Chromium CI.",
+        "findings": [],
+        "commit": "3e69ee97ba2d3df805f3100610cae04eca394366",
+        "baseCommit": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
+        "submissionId": "8ad8585b-2f4d-4577-947a-8cc0f357d699",
+        "createdAt": "2026-12-14T17:56:41.453Z",
+        "finishedAt": "2026-12-14T17:57:24.600Z"
       },
       "reviewHistory": [
         {
@@ -567,13 +575,13 @@
       "steps": [
         {
           "taskId": "T1184",
-          "commit": "2a2c0f3aebea05e7c05588eb813966988d4bdb7f",
-          "at": "2026-12-14T16:00:34.370Z",
+          "commit": "3e69ee97ba2d3df805f3100610cae04eca394366",
+          "at": "2026-12-14T17:56:37.146Z",
           "verification": [
             {
               "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
-              "startedAt": "2026-12-14T15:59:08.551Z",
-              "finishedAt": "2026-12-14T16:00:34.164Z"
+              "startedAt": "2026-12-14T17:54:57.354Z",
+              "finishedAt": "2026-12-14T17:56:36.592Z"
             }
           ]
         }
@@ -581,8 +589,8 @@
       "verification": [
         {
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
-          "startedAt": "2026-12-14T15:59:08.551Z",
-          "finishedAt": "2026-12-14T16:00:34.164Z"
+          "startedAt": "2026-12-14T17:54:57.354Z",
+          "finishedAt": "2026-12-14T17:56:36.592Z"
         }
       ]
     }
@@ -3755,6 +3763,132 @@
           "autopilot": true,
           "decisionWaitMs": 900000
         }
+      }
+    },
+    {
+      "sequence": 1979,
+      "at": "2026-12-14T17:52:38.296Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 1980,
+      "at": "2026-12-14T17:54:57.039Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 1981,
+      "at": "2026-12-14T17:56:37.238Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
+        "submissionId": "8ad8585b-2f4d-4577-947a-8cc0f357d699",
+        "submittedAt": "2026-12-14T17:56:37.238Z",
+        "steps": [
+          {
+            "taskId": "T1184",
+            "commit": "3e69ee97ba2d3df805f3100610cae04eca394366",
+            "at": "2026-12-14T17:56:37.146Z",
+            "verification": [
+              {
+                "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+                "startedAt": "2026-12-14T17:54:57.354Z",
+                "finishedAt": "2026-12-14T17:56:36.592Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T17:54:57.354Z",
+            "finishedAt": "2026-12-14T17:56:36.592Z"
+          }
+        ],
+        "verifiedCommit": "3e69ee97ba2d3df805f3100610cae04eca394366"
+      }
+    },
+    {
+      "sequence": 1982,
+      "at": "2026-12-14T17:56:41.453Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "9a8bb0f1-57dc-4597-b8cb-ab5dd79c04fc",
+          "owner": "codex-board-review",
+          "status": "reviewing",
+          "commit": "3e69ee97ba2d3df805f3100610cae04eca394366",
+          "baseCommit": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
+          "submissionId": "8ad8585b-2f4d-4577-947a-8cc0f357d699",
+          "createdAt": "2026-12-14T17:56:41.453Z"
+        }
+      }
+    },
+    {
+      "sequence": 1983,
+      "at": "2026-12-14T17:57:24.601Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "9a8bb0f1-57dc-4597-b8cb-ab5dd79c04fc",
+          "owner": "codex-board-review",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Reviewed T1184 at 3e69ee97b against WEB-116, WEB-119, WEB-36, WEB-97 and ARCH-32. The active address invalidates queued edits before deferred unmount, send revisions preserve a newer held draft, vanished custom ticket choices reconcile against the published preset, refusal growth retriggers reveal while preserving drag behavior, and the shared display formatter covers the reported Arabic policy summary without altering saved prose. Targeted regressions cover the five prior findings, and the submitted task evidence records 268 affected tests plus typecheck, lint, format and all 12 language packs. The 360×740 journey remains assigned to Chromium CI.",
+          "findings": [],
+          "commit": "3e69ee97ba2d3df805f3100610cae04eca394366",
+          "baseCommit": "8ae3cb14a6ea32617c3995cee812d36686e4aab8",
+          "submissionId": "8ad8585b-2f4d-4577-947a-8cc0f357d699",
+          "createdAt": "2026-12-14T17:56:41.453Z",
+          "finishedAt": "2026-12-14T17:57:24.600Z"
+        }
+      }
+    },
+    {
+      "sequence": 1984,
+      "at": "2026-12-14T17:57:34.647Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "f1c7e391-d839-4871-bc2c-6b9285b78f9c",
+      "taskId": "T1184",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
       }
     }
   ]
