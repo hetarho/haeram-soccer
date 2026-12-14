@@ -1,7 +1,7 @@
 .hub {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'agenda' 'header' 'fixture' 'state' 'areas';
+  grid-template-areas: 'agenda' 'event' 'header' 'fixture' 'state' 'areas';
   align-content: start;
   gap: 16px;
   width: 100%;
@@ -57,52 +57,92 @@
 
 /*
  * Home's first line (→WEB-11): a bold lead, the matter in a sentence and its one action. A quiet
- * rule marks it, not a card; the warning colour marks overdue approvals as the 결재함 does.
+ * rule marks it, not a card; the warning colour marks overdue approvals as the 결재함 does. It
+ * keeps one block size per viewport range whatever it states or offers: its sentence is clamped,
+ * never wrapped onto more lines, so nothing below it moves when its content changes.
  */
 .agenda {
   grid-area: agenda;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'lead text actions';
   align-items: center;
-  gap: 8px 12px;
+  column-gap: 12px;
+  block-size: 56px;
   min-width: 0;
-  padding: 2px 0 2px 12px;
+  overflow: hidden;
+  padding-inline-start: 12px;
   border-inline-start: 3px solid var(--accent);
 }
 .agenda[data-tone='warn'] {
   border-inline-start-color: var(--danger);
 }
-.agendaText {
-  flex: 1 1 18rem;
-  min-width: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--text);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
 .agendaLead {
+  grid-area: lead;
+  min-width: 0;
+  overflow: hidden;
   font-family: var(--display);
+  font-size: 14px;
   font-weight: 800;
   color: var(--accent-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .agenda[data-tone='warn'] .agendaLead {
   color: var(--danger);
 }
+.agendaText {
+  grid-area: text;
+  min-width: 0;
+  block-size: 32px;
+  margin: 0;
+  overflow: hidden;
+  padding-block: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .agendaNote {
   color: var(--text-muted);
 }
+/* The opponent's name is its club link (→WEB-58), sized as NEXT MATCH's. */
+.agendaText .agendaClub {
+  max-width: none;
+  vertical-align: middle;
+}
 .agendaActions {
+  grid-area: actions;
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  margin-inline-start: auto;
 }
 .hub .agendaActions > button {
+  block-size: 44px;
   min-height: 44px;
-  max-inline-size: 100%;
-  white-space: normal;
+  white-space: nowrap;
+}
+/* An observation's inline card sits under the line; with none, its slot takes no space. */
+.agendaEvent {
+  grid-area: event;
+  min-width: 0;
+}
+.agendaEvent:empty {
+  display: none;
+}
+.hub:has(> .agendaEvent:empty) {
+  grid-template-areas: 'agenda' 'header' 'fixture' 'state' 'areas';
+}
+/* One height per viewport whatever the line states or offers: long text is clipped, never
+   wrapped, so NEXT MATCH below it never moves. */
+@media (max-width: 760px) {
+  .agenda {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px 32px;
+    grid-template-areas: 'lead actions' 'text text';
+    row-gap: 4px;
+    block-size: 80px;
+  }
 }
 
 .areas {

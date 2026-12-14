@@ -6537,7 +6537,7 @@
     "home.strategy.delegatedTo": "Didelegasikan ke {post}",
     "home.fixture.currentTactic": "Taktik saat ini: {formation} · {tactic}",
     "home.agenda.label": "Agenda pemilik klub",
-    "home.agenda.overdue": "Persetujuan ini sudah lewat tenggat. Moral skuad turun {morale} setiap kali satu pekan selesai.",
+    "home.agenda.overdue": "{count} lewat tenggat · suasana −{morale} tiap ronde",
     "home.agenda.waiting.lead": "{count} menunggu persetujuan",
     "home.agenda.waiting": "Tenggat terdekat: {deadline}",
     "home.agenda.matchEve": "Laporan laga besok melawan {opponent} sudah masuk.",

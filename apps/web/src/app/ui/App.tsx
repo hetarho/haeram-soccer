@@ -1114,7 +1114,14 @@ export function App() {
         <div ref={scroller} className={s.scroller} data-testid="view-scroller">
           {localizeValue(
             client && controller && playing && !careerOver(w) && page !== 'match' && (
-              <EventCenter client={client} controller={controller} compact={page !== 'dashboard'} />
+              // Home places an observation's inline card under its first line itself (→WEB-11);
+              // the shell keeps only the dialogs and the pill there.
+              <EventCenter
+                client={client}
+                controller={controller}
+                compact={page !== 'dashboard'}
+                part={page === 'dashboard' ? 'dialogs' : undefined}
+              />
             ),
           )}
           {localizeValue(

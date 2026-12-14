@@ -6540,7 +6540,7 @@
     "home.strategy.delegatedTo": "Delegated to {post}",
     "home.fixture.currentTactic": "Current tactics: {formation} · {tactic}",
     "home.agenda.label": "Owner's agenda",
-    "home.agenda.overdue": "These approvals are past their deadline. Squad morale drops by {morale} after every round.",
+    "home.agenda.overdue": "{count} past the approval deadline · mood −{morale} each round",
     "home.agenda.waiting.lead": "{count} awaiting approval",
     "home.agenda.waiting": "Most urgent deadline: {deadline}",
     "home.agenda.matchEve": "The report on tomorrow's match against {opponent} is in.",

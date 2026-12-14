@@ -41,6 +41,7 @@ import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { ownerAgenda } from '../lib/ownerAgenda';
 import { currentCupBriefings } from '../../../shared/routing/competitionNavigation';
 import { ClubLink } from '../../../entities/club';
+import { EventCenter } from '../../../widgets/event-center';
 import { StrategyPanel } from '../../../features/match-prep';
 import { Dialog } from '../../../shared/ui/Dialog';
 import s from './ClubHub.module.css';
@@ -392,14 +393,14 @@ export function OwnerLine({
   const observing = !!useUnfinishedPlayback();
   if (careerEnded(shown)) return null;
   const agenda = ownerAgenda(shown, { stopped: !running, observing });
-  const opponent = (id?: string) => {
-    const club = id ? shown.clubs.find((c) => c.id === id) : undefined;
-    return club && <bdi>{club.name}</bdi>;
-  };
+  // A club named on the line opens its team sheet as anywhere (→WEB-58); it is not the action.
+  const opponent = (id?: string) =>
+    id && <ClubLink w={shown} id={id} crest={16} large className={s.agendaClub} />;
   const inbox = (
     <button
       type="button"
       data-ui="primary"
+      data-agenda-action
       aria-haspopup="dialog"
       onClick={(event) => {
         event.currentTarget.focus();
@@ -413,7 +414,11 @@ export function OwnerLine({
     agenda.kind === 'overdue'
       ? {
           lead: richMessage('copy.ApprovalButtons.12b1f0f7b7', { p0: number(agenda.count) }),
-          statement: richMessage('home.agenda.overdue', { morale: number(agenda.morale) }),
+          // The queue heading's terms: the deduction each settled round (→WEB-100, STAFF-48).
+          statement: richMessage('home.agenda.overdue', {
+            count: number(agenda.count),
+            morale: number(agenda.morale),
+          }),
           action: inbox,
         }
       : agenda.kind === 'waiting'
@@ -435,6 +440,7 @@ export function OwnerLine({
                 <button
                   type="button"
                   data-ui="primary"
+                  data-agenda-action
                   aria-haspopup="dialog"
                   onClick={() => controller.openMatchReport()}
                 >
@@ -445,7 +451,7 @@ export function OwnerLine({
           : agenda.kind === 'window'
             ? {
                 lead: richMessage('home.agenda.window.lead'),
-                // Answered on its own event card, so the line carries no action.
+                // Answered on its own event card, right under the line.
                 statement: richMessage('home.agenda.window', { window: agenda.title }),
                 action: undefined,
               }
@@ -460,6 +466,7 @@ export function OwnerLine({
                 note: agenda.automatic && richMessage('delegation.automatic.manualOnly'),
                 action: undefined,
               };
+  // One structure for every case and control set, so the line keeps its declared height (→WEB-11).
   return (
     <section
       className={s.agenda}
@@ -468,31 +475,25 @@ export function OwnerLine({
       data-tone={agenda.kind === 'overdue' ? 'warn' : undefined}
       aria-label={displayMessage('home.agenda.label')}
     >
+      <b className={s.agendaLead}>{view.lead}</b>
       <p className={s.agendaText}>
-        <b className={s.agendaLead}>{view.lead}</b> <span>{view.statement}</span>
-        {'note' in view && view.note && (
-          <>
-            {' '}
-            <span className={s.agendaNote}>{view.note}</span>
-          </>
-        )}
+        <span>{view.statement}</span>{' '}
+        <span className={s.agendaNote}>{'note' in view && view.note}</span>
       </p>
-      {(view.action || (onGuide && !debut)) && (
-        <div className={s.agendaActions}>
-          {view.action}
-          {onGuide && !debut && (
-            <button
-              type="button"
-              data-ui="secondary"
-              data-agenda-guide
-              aria-haspopup="dialog"
-              onClick={onGuide}
-            >
-              {richMessage('shell.guide')}
-            </button>
-          )}
-        </div>
-      )}
+      <div className={s.agendaActions}>
+        {view.action}
+        {onGuide && !debut && (
+          <button
+            type="button"
+            data-ui="secondary"
+            data-agenda-guide
+            aria-haspopup="dialog"
+            onClick={onGuide}
+          >
+            {richMessage('shell.guide')}
+          </button>
+        )}
+      </div>
     </section>
   );
 }
@@ -505,8 +506,9 @@ export function ClubHub({
 }: {
   w: World;
   client: GameClient;
-  /** The clock the line reads and reopens a report through; a story without one has no line. */
-  controller?: ProgressionController;
+  /** The clock the line reads and reopens a report through. */
+  controller: ProgressionController;
+  /** Opens the same guide as the menu (→WEB-16). */
   onGuide?: () => void;
 }) {
   useTextLocale();
@@ -527,7 +529,13 @@ export function ClubHub({
       data-home-active={!away}
       aria-label={displayMessage('copy.ClubHub.463aec347d')}
     >
-      {controller && <OwnerLine w={w} controller={controller} onGuide={onGuide} />}
+      <OwnerLine w={w} controller={controller} onGuide={onGuide} />
+      {/* An observation's inline card and its action follow the line (→WEB-11/42). */}
+      <div className={s.agendaEvent}>
+        {localizeValue(
+          !away && <EventCenter client={client} controller={controller} part="card" />,
+        )}
+      </div>
       <SeasonCard w={w} active={!away} />
       <NextMatchCard w={w} onPrepare={() => setPreparing(true)} />
       <OfficeEntrance w={w} />

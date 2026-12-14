@@ -7170,8 +7170,7 @@ export const sourceMessages = {
   'home.strategy.delegatedTo': '{post} 위임',
   'home.fixture.currentTactic': '현재 전술 {formation} · {tactic}',
   'home.agenda.label': '구단주 현안',
-  'home.agenda.overdue':
-    '기한을 넘긴 결재예요. 라운드가 끝날 때마다 선수단 분위기가 {morale} 떨어져요.',
+  'home.agenda.overdue': '기한을 넘긴 결재 {count}건 · 라운드마다 분위기 −{morale}',
   'home.agenda.waiting.lead': '결재 대기 {count}건',
   'home.agenda.waiting': '가장 급한 결재의 기한: {deadline}',
   'home.agenda.matchEve': '내일 {opponent}전 보고가 올라왔어요.',

@@ -80,12 +80,17 @@ for (const viewport of [
     const ownerLine = hub.getByRole('region', { name: '구단주 현안', exact: true });
     await expect(ownerLine).toContainText('결재·보고 없음');
     await expect(ownerLine).toContainText('자동 모드에서는 모든 업무를 위임해요.');
+    // The line is the hub's first child; an observation's card slot, empty here, may follow it.
     expect(
       await hub.evaluate((element) => [
         element.firstElementChild?.getAttribute('data-home-part'),
-        element.firstElementChild?.nextElementSibling?.getAttribute('data-home-part'),
+        ...[...element.children]
+          .map((child) => child.getAttribute('data-home-part'))
+          .filter(Boolean)
+          .slice(1, 2),
       ]),
     ).toEqual(['agenda', 'season-card']);
+    await expect(hub.getByTestId('event-group')).toHaveCount(0);
     const lineBox = (await ownerLine.boundingBox())!;
     expect(lineBox.x + lineBox.width).toBeLessThanOrEqual(viewport.width);
     expect(lineBox.y + lineBox.height).toBeLessThanOrEqual(progressBox.y);

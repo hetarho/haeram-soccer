@@ -6543,7 +6543,7 @@
     "home.strategy.delegatedTo": "Délégué à {post}",
     "home.fixture.currentTactic": "Tactique actuelle : {formation} · {tactic}",
     "home.agenda.label": "Ordre du jour du propriétaire",
-    "home.agenda.overdue": "Ces validations ont dépassé leur délai. Le moral de l'effectif baisse de {morale} après chaque journée.",
+    "home.agenda.overdue": "{count} hors délai · ambiance −{morale} par journée",
     "home.agenda.waiting.lead": "{count} en attente de validation",
     "home.agenda.waiting": "Échéance la plus proche : {deadline}",
     "home.agenda.matchEve": "Le rapport du match de demain contre {opponent} est arrivé.",

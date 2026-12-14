@@ -216,10 +216,16 @@ export const EventCenter = memo(function EventCenter({
   client,
   controller,
   compact = false,
+  part,
 }: {
   client: GameClient;
   controller: ProgressionController;
   compact?: boolean;
+  /**
+   * Home splits the center (→WEB-11): the shell keeps its dialogs and pill (`dialogs`) and the
+   * hub places the inline card under its first line (`card`). Each part keeps its own state.
+   */
+  part?: 'dialogs' | 'card';
 }) {
   useTextLocale();
   const w = useGameState((state) => state.view?.world);
@@ -262,6 +268,7 @@ export const EventCenter = memo(function EventCenter({
   }, [reportOn, key]);
   if (!w || page === 'business' || running || (!events.length && !resumeOpen)) return null;
   const inDialog = compact || eve || resumeOpen;
+  if ((part === 'card' && inDialog) || (part === 'dialogs' && !inDialog)) return null;
   const label = resumeOpen
     ? sourceMessage('copy.EventCenter.a2816ca124')
     : eve

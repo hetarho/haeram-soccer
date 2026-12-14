@@ -6540,7 +6540,7 @@
     "home.strategy.delegatedTo": "Devredilen: {post}",
     "home.fixture.currentTactic": "Mevcut taktik: {formation} · {tactic}",
     "home.agenda.label": "Kulüp sahibinin gündemi",
-    "home.agenda.overdue": "Bu onayların süresi geçti. Her haftanın ardından takım morali {morale} düşüyor.",
+    "home.agenda.overdue": "Süresi geçen {count} onay · her turda ortam −{morale}",
     "home.agenda.waiting.lead": "{count} onay bekliyor",
     "home.agenda.waiting": "En yakın son tarih: {deadline}",
     "home.agenda.matchEve": "Yarınki {opponent} maçının raporu geldi.",

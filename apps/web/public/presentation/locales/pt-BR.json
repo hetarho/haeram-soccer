@@ -6543,7 +6543,7 @@
     "home.strategy.delegatedTo": "Delegado a {post}",
     "home.fixture.currentTactic": "Tática atual: {formation} · {tactic}",
     "home.agenda.label": "Pauta do dono",
-    "home.agenda.overdue": "Essas aprovações passaram do prazo. O moral do elenco cai {morale} a cada rodada.",
+    "home.agenda.overdue": "{count} fora do prazo · clima −{morale} por rodada",
     "home.agenda.waiting.lead": "{count} aguardando aprovação",
     "home.agenda.waiting": "Prazo mais urgente: {deadline}",
     "home.agenda.matchEve": "Chegou o relatório do jogo de amanhã contra {opponent}.",

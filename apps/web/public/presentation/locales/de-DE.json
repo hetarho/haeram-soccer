@@ -6540,7 +6540,7 @@
     "home.strategy.delegatedTo": "Delegiert an {post}",
     "home.fixture.currentTactic": "Aktuelle Taktik: {formation} · {tactic}",
     "home.agenda.label": "Agenda des Eigentümers",
-    "home.agenda.overdue": "Diese Freigaben sind überfällig. Die Moral der Mannschaft sinkt nach jedem Spieltag um {morale}.",
+    "home.agenda.overdue": "{count} über der Frist · Stimmung −{morale} pro Runde",
     "home.agenda.waiting.lead": "{count} warten auf Freigabe",
     "home.agenda.waiting": "Nächste Frist: {deadline}",
     "home.agenda.matchEve": "Der Bericht zum morgigen Spiel gegen {opponent} liegt vor.",

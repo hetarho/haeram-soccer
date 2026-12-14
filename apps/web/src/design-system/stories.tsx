@@ -1211,7 +1211,7 @@ export default function StoryRenderer({
         );
         break;
       case 'home':
-        content = <ClubHub w={w} client={client} />;
+        content = <ClubHub w={w} client={client} controller={controller} />;
         break;
       case 'home-cards':
         content = (

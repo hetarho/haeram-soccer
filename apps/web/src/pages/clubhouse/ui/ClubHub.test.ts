@@ -36,6 +36,7 @@ import { setTextLocale } from '../../../presentation/text';
 import { clubSituation, type SituationFact } from '../../../entities/player';
 import { openApprovalInbox, openCupSeason } from '../../../shared/routing/state';
 import { ownLeagueProgress } from '../../../entities/league';
+import { EventCenter } from '../../../widgets/event-center';
 
 vi.mock('../../../shared/routing/state', async (original) => ({
   ...(await original<typeof import('../../../shared/routing/state')>()),
@@ -382,7 +383,9 @@ describe('home office entrance (→WEB-11/72)', () => {
 
 /** A clock the line reads: stopped unless `running`; its report request is recorded. */
 function clock(running = false) {
-  const store = createStore<ProgressionState>(() => ({ running }) as ProgressionState);
+  const store = createStore<ProgressionState>(
+    () => ({ running, eventRequest: 0 }) as ProgressionState,
+  );
   return { store, openMatchReport: vi.fn() } as unknown as ProgressionController & {
     openMatchReport: ReturnType<typeof vi.fn>;
   };
@@ -497,6 +500,8 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     show(w);
     return buttons(captureRender(() => OwnerLine({ w, controller })));
   };
+  const isAction = (button: ReactElement) =>
+    (button.props as Record<string, unknown>)['data-agenda-action'] !== undefined;
   const press = (button: ReactElement<{ onClick: (event: unknown) => void }>) =>
     button.props.onClick({ currentTarget: { focus: vi.fn() } });
   const window = (w: World) => {
@@ -544,7 +549,9 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).toContain('data-agenda="overdue"');
     expect(markup).toContain('data-tone="warn"');
     expect(markup).toContain('지연 2');
-    expect(markup).toContain('라운드가 끝날 때마다 선수단 분위기가 4 떨어져요.');
+    // The queue heading's own terms: what each round costs, never a promised net fall.
+    expect(markup).toContain('기한을 넘긴 결재 2건 · 라운드마다 분위기 −4');
+    expect(markup).not.toContain('떨어져요');
     const [inbox, ...more] = actions(w);
     expect(more).toHaveLength(0);
     press(inbox);
@@ -568,17 +575,17 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     const markup = line(w, automatic);
     expect(markup).toContain('data-agenda="match-eve"');
     expect(markup).toContain('경기 전날 보고');
-    expect(markup).toContain(
-      '내일 <bdi>A Very Long Opponent Athletic Club</bdi>전 보고가 올라왔어요.',
+    expect(markup).toMatch(
+      /내일 <button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button>전 보고가 올라왔어요\./,
     );
-    const [report, ...more] = actions(w, automatic);
+    const [report, ...more] = actions(w, automatic).filter(isAction);
     expect(more).toHaveLength(0);
     press(report);
     expect(automatic.openMatchReport).toHaveBeenCalledOnce();
     // Manual mode reopens the report through 다음 이벤트, so the line states it without an action.
     const manual = line(at('manual', 6));
     expect(manual).toContain('data-agenda="match-eve"');
-    expect(manual).not.toContain('<button');
+    expect(manual).not.toContain('data-agenda-action');
   });
 
   it('states a window-opening report without an action: its own card answers it', () => {
@@ -588,14 +595,80 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).not.toContain('<button');
   });
 
+  it('keeps the line first on a window-opening stop, its card once after it and before the season card', () => {
+    const w = window(at('automatic'));
+    show(w);
+    const controller = clock();
+    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client, controller }));
+    expect(markup).toMatch(
+      /^<section[^>]*data-testid="club-hub"[^>]*><section[^>]*data-home-part="agenda"/,
+    );
+    const agenda = markup.indexOf('data-home-part="agenda"'),
+      card = markup.indexOf('data-testid="event-group"'),
+      season = markup.indexOf('data-home-part="season-card"');
+    expect(agenda).toBeLessThan(card);
+    expect(card).toBeLessThan(season);
+    expect(markup.match(/data-testid="event-group"/g)).toHaveLength(1);
+    // The shell's part on home brings no second card above the page; it keeps only dialogs.
+    const shell = renderToStaticMarkup(
+      createElement(EventCenter, { client, controller, part: 'dialogs' }),
+    );
+    expect(shell).toBe('');
+    // No stop, no card: the slot stays empty.
+    const calm = at('automatic');
+    show(calm);
+    const quiet = renderToStaticMarkup(createElement(ClubHub, { w: calm, client, controller }));
+    expect(quiet).not.toContain('event-group');
+  });
+
+  it('names a club as the usual club link, a 44px headline target counted apart from the action (→WEB-58)', () => {
+    const w = at('automatic', 6);
+    const markup = line(w);
+    expect(markup).toContain('aria-label="A Very Long Opponent Athletic Club 팀 정보"');
+    const links = markup.match(/<button data-ui="link"[^>]*>/g) ?? [];
+    expect(links).toHaveLength(1);
+    expect(links[0]).toMatch(/class="[^"]*_large_/);
+    expect(links[0]).not.toContain('data-agenda-action');
+    expect(markup.match(/data-agenda-action/g)).toHaveLength(1);
+    expect(actions(w).filter(isAction)).toHaveLength(1);
+  });
+
+  it('keeps one structure and set of classes whatever the line states or offers', () => {
+    const shape = (markup: string) =>
+      [...markup.matchAll(/class="([^"]*_agenda[A-Za-z]*_[^"]*)"/g)].map((m) => m[1]);
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 1, morale: 2 });
+    const overdue = shape(line(at('manual', 6)));
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 0, morale: 0 });
+    const waiting = shape(line(at('manual', 6)));
+    vi.mocked(approvalRequests).mockReturnValue([]);
+    const cases = [
+      overdue,
+      waiting,
+      shape(line(at('automatic', 6))),
+      shape(line(at('manual', 6))),
+      shape(line(window(at('automatic')))),
+      shape(line(at('automatic'))),
+      shape(line(at('manual'))),
+    ];
+    const parts = cases[0].filter((name) => !/ClubLink|link/i.test(name));
+    for (const part of ['agenda', 'agendaLead', 'agendaText', 'agendaNote', 'agendaActions'])
+      expect(
+        parts.some((name) => name.includes(`_${part}_`)),
+        part,
+      ).toBe(true);
+    for (const shown of cases)
+      expect(shown.filter((name) => !/ClubLink|link/i.test(name))).toEqual(parts);
+  });
+
   it('says nothing waits with the next fixture, adding the staff-decide statement in automatic only', () => {
     const automatic = line(at('automatic'));
     expect(automatic).toContain('결재·보고 없음');
-    expect(automatic).toContain(
-      '다음 경기는 1950년 8월 8일 <bdi>A Very Long Opponent Athletic Club</bdi>전이에요.',
+    expect(automatic).toMatch(
+      /다음 경기는 1950년 8월 8일 <button[^>]*data-ui="link"[^>]*>.*A Very Long Opponent Athletic Club.*<\/button>전이에요\./,
     );
     expect(automatic).toContain('자동 모드에서는 모든 업무를 위임해요.');
-    expect(automatic).not.toContain('<button');
+    expect(automatic).not.toContain('data-agenda-action');
     const manual = line(at('manual'));
     expect(manual).toContain('결재·보고 없음');
     expect(manual).not.toContain('자동 모드에서는');
@@ -613,7 +686,9 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).toContain('data-agenda="clear"');
     for (const banned of ['D-', '관전', '이어보기', 'data-pixel-icon', '다음 이벤트'])
       expect(markup, banned).not.toContain(banned);
-    expect(markup).not.toContain('<button');
+    // The only control is the opponent's club link (→WEB-58), not an action.
+    expect(markup.match(/<button/g)).toHaveLength(1);
+    expect(markup).not.toContain('data-agenda-action');
   });
 
   it('still reads while the clock runs: 결재함 stays enabled and no report is stated yet', () => {

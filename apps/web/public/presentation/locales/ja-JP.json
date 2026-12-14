@@ -6537,7 +6537,7 @@
     "home.strategy.delegatedTo": "{post}に委任",
     "home.fixture.currentTactic": "現在の戦術：{formation}・{tactic}",
     "home.agenda.label": "オーナーの案件",
-    "home.agenda.overdue": "期限を過ぎた決裁です。節が終わるたびにチームの雰囲気が{morale}下がります。",
+    "home.agenda.overdue": "期限切れの決裁 {count}件 · ラウンドごとに雰囲気 −{morale}",
     "home.agenda.waiting.lead": "決裁待ち{count}件",
     "home.agenda.waiting": "最も近い決裁期限：{deadline}",
     "home.agenda.matchEve": "明日の{opponent}戦の報告が届きました。",

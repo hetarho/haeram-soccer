@@ -6540,7 +6540,7 @@
     "home.strategy.delegatedTo": "Gedelegeerd aan {post}",
     "home.fixture.currentTactic": "Huidige tactiek: {formation} · {tactic}",
     "home.agenda.label": "Agenda van de eigenaar",
-    "home.agenda.overdue": "Deze goedkeuringen zijn over hun termijn. Het moreel van de selectie daalt na elke speelronde met {morale}.",
+    "home.agenda.overdue": "{count} over de termijn · sfeer −{morale} per ronde",
     "home.agenda.waiting.lead": "{count} wachten op goedkeuring",
     "home.agenda.waiting": "Eerstvolgende termijn: {deadline}",
     "home.agenda.matchEve": "Het rapport over de wedstrijd van morgen tegen {opponent} is binnen.",

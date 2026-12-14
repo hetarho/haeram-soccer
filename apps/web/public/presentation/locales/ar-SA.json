@@ -6552,7 +6552,7 @@
     "home.strategy.delegatedTo": "مفوَّض إلى {post}",
     "home.fixture.currentTactic": "التكتيك الحالي: {formation} · {tactic}",
     "home.agenda.label": "جدول أعمال المالك",
-    "home.agenda.overdue": "تجاوزت هذه الموافقات مهلتها. تنخفض معنويات الفريق بمقدار {morale} بعد كل جولة.",
+    "home.agenda.overdue": "{count} تجاوزت المهلة · الأجواء −{morale} في كل جولة",
     "home.agenda.waiting.lead": "{count} بانتظار الموافقة",
     "home.agenda.waiting": "أقرب مهلة: {deadline}",
     "home.agenda.matchEve": "وصل تقرير مباراة الغد أمام {opponent}.",
