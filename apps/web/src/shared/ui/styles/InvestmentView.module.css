@@ -715,6 +715,7 @@
   z-index: 20;
   inline-size: var(--popover-width, min(20rem, calc(100cqi - 16px)));
   box-sizing: border-box;
+  scroll-margin-block: 8px;
   padding: 12px 16px 4px;
   border: 1px solid var(--popover-edge);
   border-radius: 14px;

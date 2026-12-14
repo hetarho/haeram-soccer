@@ -78,7 +78,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1188 | Fit the strategy popover after its opening animation | WEB ARCH | T1184 | todo |
+| T1188 | Fit the strategy popover after its opening animation | WEB ARCH | T1184 | doing@261214.wd14 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

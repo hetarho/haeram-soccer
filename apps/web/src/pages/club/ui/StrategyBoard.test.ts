@@ -444,6 +444,28 @@ describe('a board change states what it moved (→WEB-116)', () => {
     expect(reveal).toHaveBeenCalled();
   });
 
+  it('fits the opening popover after its animation and waits for an active drag to release', async () => {
+    vi.stubGlobal('ResizeObserver', undefined);
+    const game = await board(direct('board-animation-reveal'));
+    const popover = await open(game.container, 'policy:globalScouting');
+    const reveal = vi.fn();
+    popover.scrollIntoView = reveal;
+    const slider = popover.querySelector('input')!;
+    const animationEnd = () => new Event('animationend', { bubbles: true });
+
+    await act(async () => slider.dispatchEvent(animationEnd()));
+    expect(reveal).not.toHaveBeenCalled();
+    await act(async () => popover.dispatchEvent(animationEnd()));
+    expect(reveal).toHaveBeenCalledWith({ block: 'nearest' });
+    reveal.mockClear();
+
+    await act(async () => slider.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })));
+    await act(async () => popover.dispatchEvent(animationEnd()));
+    expect(reveal).not.toHaveBeenCalled();
+    await act(async () => document.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })));
+    expect(reveal).toHaveBeenCalledTimes(1);
+  });
+
   it('states one result from the first step to the last when steps queue behind a send', async () => {
     const w = direct('board-step-queue');
     const game = await board(w);

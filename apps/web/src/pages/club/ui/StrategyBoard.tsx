@@ -1073,19 +1073,30 @@ function ControlEditor({
     setDraft(activeDraft);
   }, [activeDraft, draft]);
   const stating = activeDraft !== control.value;
-  // The statements grow the popover: keep it in view, but never move the page under a drag.
+  // The opening transform can hide part of the final box from the first scroll calculation.
   useEffect(() => {
-    const reveal = () =>
-      box.current?.closest(`.${s.requestPopover}`)?.scrollIntoView?.({ block: 'nearest' });
+    const popover = box.current?.closest<HTMLElement>(`.${s.requestPopover}`);
+    if (!popover) return;
+    const reveal = () => {
+      if (!dragging.current) popover.scrollIntoView?.({ block: 'nearest' });
+    };
+    const animationEnd = (event: AnimationEvent) => {
+      if (event.target === popover) reveal();
+    };
     const release = () => {
       if (!dragging.current) return;
       dragging.current = false;
       reveal();
     };
-    if (!dragging.current) reveal();
+    reveal();
+    const resize = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(reveal);
+    resize?.observe(popover);
+    popover.addEventListener('animationend', animationEnd);
     document.addEventListener('pointerup', release);
     document.addEventListener('pointercancel', release);
     return () => {
+      resize?.disconnect();
+      popover.removeEventListener('animationend', animationEnd);
       document.removeEventListener('pointerup', release);
       document.removeEventListener('pointercancel', release);
     };
