@@ -140,7 +140,9 @@ test('a board popover states the drafted step’s cost, then what the change mov
   // A delegated request: its 단장 re-plans the rows he sets, and the popover names them.
   const request = board.locator('[data-card-control="request:recruitment"]');
   await request.getByRole('button').first().click();
-  await request.getByRole('group').getByRole('slider').fill('3');
+  // The seeded cautious director acts one level below the request. Level five moves recruitment
+  // from its initial level three to level four and applies his preferred support direction.
+  await request.getByRole('group').getByRole('slider').fill('4');
   const moved = request.getByTestId('board-step-result');
   await expect(moved).toContainText('함께 바뀐 설정');
   await expect(moved.locator('li')).toHaveText([/^영입 기조 · /, /^단장·감독 지원 · /]);
