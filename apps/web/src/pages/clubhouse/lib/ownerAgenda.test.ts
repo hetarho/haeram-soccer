@@ -56,7 +56,8 @@ describe('ownerAgenda (→WEB-11)', () => {
 
   it('then waiting approvals, with their count and the nearest 결재 기한 as the queue reads it', () => {
     const w = withWindowReport(withApprovals(world('manual', 6), [1, 4, 2]));
-    expect(ownerAgenda(w)).toEqual({ kind: 'waiting', count: 3, deadline: 'D-3' });
+    // The days themselves: the line writes them D-n in the reader's digits.
+    expect(ownerAgenda(w)).toEqual({ kind: 'waiting', count: 3, left: 3 });
   });
 
   it('then a match-eve report in either mode, before a window that opened the same day', () => {

@@ -6541,6 +6541,7 @@
     "home.agenda.overdue": "{count} lewat tenggat · suasana −{morale} tiap ronde",
     "home.agenda.waiting.lead": "{count} menunggu persetujuan",
     "home.agenda.waiting": "Tenggat terdekat: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Laga besok: {opponent}",
     "home.agenda.openReport": "Buka laporan",
     "home.agenda.guide": "Panduan",

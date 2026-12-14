@@ -193,12 +193,19 @@ export function stoppingEvents(w: World) {
 export function approvalRequests(w: World) {
   return pendingDecisions(w);
 }
-/** A waiting approval against its 결재 기한 (→STAFF-48): D-n within it, 지연 n일 once past it. */
+/**
+ * A waiting approval against its 결재 기한 (→STAFF-48): D-n within it, 지연 n일 once past it. `left`
+ * is n itself, for a reader that formats the days in its own digits.
+ */
 export function approvalStanding(w: World, id: string) {
   const left = approvalDeadline(w, id);
   return left > 0
-    ? { overdue: false, label: `D-${left}` }
-    : { overdue: true, label: sourceMessage('copy.progression.f2ff49929c', { p0: 1 - left }) };
+    ? { overdue: false, left, label: `D-${left}` }
+    : {
+        overdue: true,
+        left,
+        label: sourceMessage('copy.progression.f2ff49929c', { p0: 1 - left }),
+      };
 }
 /** The standing of the request in `items` nearest its 결재 기한, as the queue reads it (→WEB-100). */
 export function nearestStanding(w: World, items: readonly { id: string }[] = approvalRequests(w)) {

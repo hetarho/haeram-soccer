@@ -6541,6 +6541,7 @@
     "home.agenda.overdue": "期限切れの決裁 {count}件 · ラウンドごとに雰囲気 −{morale}",
     "home.agenda.waiting.lead": "決裁待ち{count}件",
     "home.agenda.waiting": "最も近い決裁期限：{deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "明日は{opponent}戦です。",
     "home.agenda.openReport": "報告を開く",
     "home.agenda.guide": "ガイド",

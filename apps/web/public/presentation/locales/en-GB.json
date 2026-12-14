@@ -6544,6 +6544,7 @@
     "home.agenda.overdue": "{count} past the approval deadline · mood −{morale} each round",
     "home.agenda.waiting.lead": "{count} awaiting approval",
     "home.agenda.waiting": "Most urgent deadline: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Tomorrow's match: {opponent}",
     "home.agenda.openReport": "Open report",
     "home.agenda.guide": "Guide",

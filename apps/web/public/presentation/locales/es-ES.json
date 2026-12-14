@@ -6547,6 +6547,7 @@
     "home.agenda.overdue": "{count} fuera de plazo · ambiente −{morale} por jornada",
     "home.agenda.waiting.lead": "{count} pendientes de aprobación",
     "home.agenda.waiting": "Plazo más urgente: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Partido de mañana: {opponent}",
     "home.agenda.openReport": "Abrir informe",
     "home.agenda.guide": "Guía",

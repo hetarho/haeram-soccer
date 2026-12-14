@@ -7174,6 +7174,7 @@ export const sourceMessages = {
   'home.agenda.overdue': '기한을 넘긴 결재 {count}건 · 라운드마다 분위기 −{morale}',
   'home.agenda.waiting.lead': '결재 대기 {count}건',
   'home.agenda.waiting': '가장 급한 결재의 기한: {deadline}',
+  'home.agenda.waiting.deadline': 'D-{days}',
   'home.agenda.matchEve': '내일 {opponent}전이에요.',
   'home.agenda.openReport': '보고 열기',
   'home.agenda.guide': '가이드',

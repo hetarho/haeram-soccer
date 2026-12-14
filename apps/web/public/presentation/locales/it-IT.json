@@ -6547,6 +6547,7 @@
     "home.agenda.overdue": "{count} oltre la scadenza · atmosfera −{morale} a ogni turno",
     "home.agenda.waiting.lead": "{count} in attesa di approvazione",
     "home.agenda.waiting": "Scadenza più vicina: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Partita di domani: {opponent}",
     "home.agenda.openReport": "Apri rapporto",
     "home.agenda.guide": "Guida",

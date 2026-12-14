@@ -15,7 +15,8 @@ import {
  */
 export type OwnerAgenda =
   | { kind: 'overdue'; count: number; morale: number }
-  | { kind: 'waiting'; count: number; deadline: string }
+  /** `left`: whole days to the nearest 결재 기한, which the queue writes D-n. */
+  | { kind: 'waiting'; count: number; left: number }
   | { kind: 'match-eve'; fixture: Fixture; opponent: string; automatic: boolean }
   | { kind: 'window'; title: string }
   | { kind: 'clear'; fixture?: Fixture; opponent?: string; automatic: boolean };
@@ -41,7 +42,7 @@ export function ownerAgenda(w: World, clock: AgendaClock = { stopped: true }): O
   const { overdue, morale } = overdueSummary(w, requests);
   if (overdue > 0) return { kind: 'overdue', count: overdue, morale };
   const nearest = nearestStanding(w, requests);
-  if (nearest) return { kind: 'waiting', count: requests.length, deadline: nearest.label };
+  if (nearest) return { kind: 'waiting', count: requests.length, left: nearest.left };
   const automatic = settingsOf(w).mode === 'automatic';
   if (clock.stopped) {
     const eve = clock.observing ? undefined : pendingMatchReport(w);

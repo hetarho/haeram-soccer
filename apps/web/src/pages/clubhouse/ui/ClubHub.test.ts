@@ -28,6 +28,8 @@ import {
 import type { GameClient } from '../../../runtime/client';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import english from '../../../../public/presentation/locales/en-GB.json';
+import arabic from '../../../../public/presentation/locales/ar-SA.json';
+import { setLocaleFormatters } from '../../../presentation/format';
 import localeRegistry from '../../../../public/presentation/locales/index.json';
 import type { LocalePack } from '../../../presentation/contracts';
 import { createLoadedLocale } from '../../../presentation/locale';
@@ -567,6 +569,20 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).toMatch(
       /<span class="_agendaProse_[^"]*">가장 급한 결재의 기한: <\/span><bdi>D-2<\/bdi>/,
     );
+    // The queue's D-n notation with the days in the reader's own digits.
+    const loaded = createLoadedLocale(
+      validateRegistry(localeRegistry, 'locale'),
+      arabic as LocalePack,
+      korean as LocalePack,
+    );
+    setTextLocale(loaded);
+    setLocaleFormatters(loaded.formatters);
+    try {
+      expect(line(w)).toContain('<bdi>D-٢</bdi>');
+    } finally {
+      setTextLocale();
+      setLocaleFormatters();
+    }
     expect(markup.match(/<button/g)).toHaveLength(1);
     expect(markup).toMatch(
       /<button[^>]*><span class="_agendaLabel_[^"]*">결재함<\/span><\/button>/,
@@ -813,11 +829,8 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     // Once the first match is played the offer is gone; the menu keeps the guide.
     for (const w of [at('automatic'), at('manual', 6)])
       expect(offered(w, true)).not.toContain('클럽 키우기 가이드');
-    // A first match played behind the open guide keeps its launcher until the guide closes, so
-    // the guide's focus returns to the line, not the document.
-    expect(
-      offered(at('automatic'), true, true).match(/<button[^>]*data-agenda-guide/g),
-    ).toHaveLength(1);
+    // The guide opened from the menu after the first match brings no offer back to the line.
+    expect(offered(at('automatic'), true, true)).not.toContain('data-agenda-guide');
     expect(onGuide).toHaveBeenCalledOnce();
   });
 });

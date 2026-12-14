@@ -6544,6 +6544,7 @@
     "home.agenda.overdue": "{count} über der Frist · Stimmung −{morale} pro Runde",
     "home.agenda.waiting.lead": "{count} warten auf Freigabe",
     "home.agenda.waiting": "Nächste Frist: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Morgiges Spiel: {opponent}",
     "home.agenda.openReport": "Bericht öffnen",
     "home.agenda.guide": "Leitfaden",

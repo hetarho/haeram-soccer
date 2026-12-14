@@ -6556,6 +6556,7 @@
     "home.agenda.overdue": "{count} تجاوزت المهلة · الأجواء −{morale} في كل جولة",
     "home.agenda.waiting.lead": "{count} بانتظار الموافقة",
     "home.agenda.waiting": "أقرب مهلة: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "مباراة الغد: {opponent}",
     "home.agenda.openReport": "فتح التقرير",
     "home.agenda.guide": "دليل",

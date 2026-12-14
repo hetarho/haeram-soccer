@@ -1,13 +1,41 @@
+import { fileURLToPath } from 'node:url';
 import { STAGING_TIMEOUT_MS, watchNext } from './watch';
 import { expect, test, type Locator } from '@playwright/test';
 import { expectHomeBounds, settle, viewGeometry } from './layout';
 import { careerWorld } from '../../packages/engine/src/career.testkit';
+import { currentDay } from '../../packages/engine/src/calendar';
+import { advanceDays } from '../../packages/engine/src/season';
+import { transferWindowDays } from '../../packages/engine/src/transfer-window';
+import { cachedWorld } from '../fixtures/cached-world';
 import { activePlayers } from '../../packages/engine/src/world';
 import { importResponsibilityCareer } from './responsibility-fixtures';
 import { chooseOption } from './select';
 import { openClubOverview } from './office';
-import { clubhouseTab } from './competition-navigation';
+import { clubhouseTab, primaryEntry } from './competition-navigation';
 import { startCareer } from './start';
+
+/** An automatic career four days before the winter window opens, lived unobserved in Node. */
+function winterEveCareer() {
+  const world = cachedWorld(
+    'e2e-home-window-reveal',
+    () => {
+      const w = careerWorld({ country: 'ENG', seed: 'home-window-reveal' });
+      advanceDays(w, transferWindowDays(w.year).winterOpen - 4 - currentDay(w), undefined, false);
+      return w;
+    },
+    {
+      dependencies: [
+        fileURLToPath(new URL('../../packages/engine/src/career.testkit.ts', import.meta.url)),
+        fileURLToPath(new URL('../fixtures/worlds.ts', import.meta.url)),
+      ],
+      input: { recipe: 1 },
+    },
+  );
+  // Only the window opening stops the clock, so the stop is the one this journey waits for.
+  world.settings!.mode = 'automatic';
+  world.settings!.observations = { matchEve: false, windowOpen: true };
+  return world;
+}
 
 async function expectTouchSize(target: Locator) {
   // Firefox's protocol subtracts rounded quad coordinates: a 44px target at a fractional y
@@ -171,3 +199,44 @@ for (const viewport of [
     await expect(page.getByTestId('game-round')).toHaveText('1');
   });
 }
+
+test('a window stop reached away from home shows its card in the restored home scroll', async ({
+  page,
+}) => {
+  // Home scrolls in the shell's view scroller from the desktop layout up (→WEB-10).
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await importResponsibilityCareer(page, winterEveCareer());
+  const hub = page.getByTestId('club-hub');
+  const scroller = page.getByTestId('view-scroller');
+  await settle(page);
+  // Home read down to its investment cards, so its remembered scroll is not the top.
+  const scrolled = await scroller.evaluate((element) => {
+    element.scrollTo({ top: element.scrollHeight });
+    return element.scrollTop;
+  });
+  expect(scrolled).toBeGreaterThan(0);
+  await expect(hub.getByTestId('event-group')).toHaveCount(0);
+  // One day a second: the window opens about four seconds after the start, well after leaving.
+  await page.getByRole('button', { name: '자동 진행 시작', exact: true }).click();
+  await primaryEntry(page, 'table').click();
+  await expect(page).toHaveURL((url) => url.pathname === '/season');
+  // The stop lands away from home: the shell offers it as its pill there.
+  await expect(page.getByTestId('event-pill')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('button', { name: '자동 진행 시작', exact: true })).toBeVisible();
+  await clubhouseTab(page).click();
+  const card = hub.getByTestId('event-group');
+  await expect(card).toBeVisible();
+  await expect(page.getByTestId('event-pill')).toHaveCount(0);
+  // Home restores its scroll for half a second after it shows; the card is brought into view
+  // only after that, so it ends inside the scrollport rather than above the restored position.
+  await settle(page);
+  await page.waitForTimeout(700);
+  await settle(page);
+  await expect
+    .poll(async () => {
+      const view = (await scroller.boundingBox())!;
+      const box = (await card.boundingBox())!;
+      return box.y >= view.y - 1 && box.y < view.y + view.height;
+    })
+    .toBe(true);
+});

@@ -1,78 +1,64 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { APPROVAL_INBOX_OPENER, openApprovalInbox } from '../../../shared/routing/state';
+import { APPROVAL_INBOX_OPENER } from '../../../shared/routing/state';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
 import { useEventDialog } from '../../../widgets/event-center';
 
-/** The transport's 결재함 button: the queue's launcher that stays on every page. */
-const transportInbox = () =>
-  document.querySelector<HTMLButtonElement>('button[data-testid="approval-inbox"]');
-/** The transport's play/pause button: the clock the report's 끝까지 진행 started. */
-const transportClock = () => {
-  const found = [
-    ...document.querySelectorAll<HTMLButtonElement>(
-      '[data-ui="season-transport"] [role="group"] button[data-ui="icon"]',
-    ),
-  ];
-  return found.find((button) => button.getClientRects().length) ?? found[0];
+/** The dialogs home's line opens: 결재함, the match-eve report and the guide. */
+export type LineDialog = 'inbox' | 'report' | 'guide';
+
+/**
+ * A control inside the season transport, the bottom control area every page keeps. Only there:
+ * the owner office's toolbar renders its own 결재함 earlier in the document.
+ */
+const inTransport = (selector: string) =>
+  document.querySelector('[data-ui="season-transport"]')?.querySelector<HTMLElement>(selector);
+/** The control that takes focus when the line's launcher left while its dialog was open. */
+const FALLBACK: Record<LineDialog, () => HTMLElement | null | undefined> = {
+  // The queue's launcher that stays.
+  inbox: () => inTransport('button[data-testid="approval-inbox"]'),
+  // The report's 끝까지 진행 started the clock: its play/pause button.
+  report: () => inTransport('[role="group"] button[data-ui="icon"]'),
+  // The HUD menu, which keeps the guide after the line's offer ends at the first match.
+  guide: () => document.querySelector<HTMLElement>('button[data-hud-menu]'),
 };
 
 /**
- * Remembers which of the line's buttons opened a dialog. The line's button can go while that
- * dialog is open — resolving the last request or starting the clock from the report turns the line
- * to another matter — and a disconnected launcher takes no focus back. Once the dialog's whole
- * workflow has closed (`open` false again) and focus fell to the document, it goes to the
- * transport's `fallback` control that stays on every page instead.
+ * The line's one launcher registry. Each of its buttons opens its dialog through `launch`, which
+ * remembers that button; the dialog itself returns focus to it as for any launcher. The button can
+ * go while its dialog is open — resolving the last request, starting the clock from the report or
+ * the first match played behind the guide turns the line to another matter — and a disconnected
+ * launcher takes no focus back. So once that dialog has actually opened and then closed, and focus
+ * fell to the document, focus goes to its persistent `FALLBACK` instead.
  */
-function useLauncherReturn(open: boolean, fallback: () => HTMLElement | null | undefined) {
-  const launched = useRef<HTMLElement | null>(null);
+export function useLineLaunchers(guideOpen: boolean) {
+  const inbox = useTaskMemory((memory) => !!memory.values[APPROVAL_INBOX_OPENER]);
+  const report = useEventDialog((state) => !!state.opened);
+  const launched = useRef<{ dialog: LineDialog; button: HTMLElement; opened: boolean }>(undefined);
+  const dialog = launched.current?.dialog;
+  const open = dialog === 'inbox' ? inbox : dialog === 'report' ? report : guideOpen;
   useEffect(() => {
-    if (open || !launched.current) return;
-    const button = launched.current;
-    launched.current = null;
-    if (button.isConnected) return;
+    const entry = launched.current;
+    if (!entry) return;
+    // Recorded only once the dialog is up: a request that opened nothing is not a closing.
+    if (open) {
+      entry.opened = true;
+      return;
+    }
+    if (!entry.opened) return;
+    launched.current = undefined;
+    if (entry.button.isConnected) return;
     // After the dialog's own return (one frame), only a focus left on the document moves.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         const active = document.activeElement;
         if (active && active !== document.body) return;
-        fallback()?.focus({ preventScroll: true });
+        FALLBACK[entry.dialog]()?.focus({ preventScroll: true });
       });
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, fallback]);
-  return launched;
-}
-
-/**
- * Opens 결재함 from home's line through the queue's own launcher record (`openApprovalInbox`), so
- * the queue returns focus to that button as it does for every launcher; when the button left
- * while the queue was open, the transport's 결재함 takes the focus.
- */
-export function useInboxLauncher() {
-  const open = useTaskMemory((memory) => !!memory.values[APPROVAL_INBOX_OPENER]);
-  const launched = useLauncherReturn(open, transportInbox);
-  return useCallback(
-    (button: HTMLButtonElement) => {
-      launched.current = button;
-      openApprovalInbox(button);
-    },
-    [launched],
-  );
-}
-
-/**
- * Records the line's 보고 열기 as the report's launcher (`open` asks the clock for it). The
- * report's own dialog returns focus to it; when 끝까지 진행 started the clock, the line has
- * moved on and the transport's play/pause button takes the focus.
- */
-export function useReportLauncher(open: () => void) {
-  const opened = useEventDialog((state) => !!state.opened);
-  const launched = useLauncherReturn(opened, transportClock);
-  return useCallback(
-    (button: HTMLButtonElement) => {
-      launched.current = button;
-      open();
-    },
-    [launched, open],
-  );
+  }, [open, dialog]);
+  return useCallback((dialog: LineDialog, button: HTMLElement, opens: () => void) => {
+    launched.current = { dialog, button, opened: false };
+    opens();
+  }, []);
 }

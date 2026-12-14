@@ -6544,6 +6544,7 @@
     "home.agenda.overdue": "{count} over de termijn · sfeer −{morale} per ronde",
     "home.agenda.waiting.lead": "{count} wachten op goedkeuring",
     "home.agenda.waiting": "Eerstvolgende termijn: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Wedstrijd van morgen: {opponent}",
     "home.agenda.openReport": "Rapport openen",
     "home.agenda.guide": "Gids",

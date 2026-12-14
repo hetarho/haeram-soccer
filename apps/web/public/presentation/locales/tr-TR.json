@@ -6544,6 +6544,7 @@
     "home.agenda.overdue": "Süresi geçen {count} onay · her turda ortam −{morale}",
     "home.agenda.waiting.lead": "{count} onay bekliyor",
     "home.agenda.waiting": "En yakın son tarih: {deadline}",
+    "home.agenda.waiting.deadline": "D-{days}",
     "home.agenda.matchEve": "Yarınki maç: {opponent}",
     "home.agenda.openReport": "Raporu aç",
     "home.agenda.guide": "Rehber",

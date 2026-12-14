@@ -1,37 +1,49 @@
 // @vitest-environment happy-dom
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, expect, it } from 'vitest';
-import { APPROVAL_INBOX_OPEN, APPROVAL_INBOX_OPENER } from '../../../shared/routing/state';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import {
+  APPROVAL_INBOX_OPEN,
+  APPROVAL_INBOX_OPENER,
+  openApprovalInbox,
+} from '../../../shared/routing/state';
 import { useTaskMemory } from '../../../shared/routing/taskMemory';
 import { useEventDialog } from '../../../widgets/event-center';
-import { useInboxLauncher, useReportLauncher } from './lineLaunchers';
+import { useLineLaunchers, type LineDialog } from './lineLaunchers';
 
-let root: Root, container: HTMLDivElement, transport: HTMLButtonElement, clock: HTMLElement;
-/** Home's line: its 결재함 button shows while a request waits. */
-function Line({ waiting }: { waiting: boolean }) {
-  const launch = useInboxLauncher();
-  return waiting
+let root: Root, container: HTMLDivElement, chrome: HTMLDivElement;
+/** Home's line with one launcher of `shows`, or none once the line turned to another matter. */
+function Line({ shows, guideOpen = false }: { shows?: LineDialog; guideOpen?: boolean }) {
+  const launch = useLineLaunchers(guideOpen);
+  const opens: Record<LineDialog, (button: HTMLButtonElement) => () => void> = {
+    inbox: (button) => () => openApprovalInbox(button),
+    // The report opens as the shell's dialog part does on the clock's request.
+    report: () => () => useEventDialog.getState().setOpened('eve'),
+    guide: () => onGuide,
+  };
+  return shows
     ? createElement('button', {
-        'data-line-inbox': '',
-        onClick: (event: { currentTarget: HTMLButtonElement }) => launch(event.currentTarget),
+        'data-line': shows,
+        onClick: (event: { currentTarget: HTMLButtonElement }) =>
+          launch(shows, event.currentTarget, opens[shows](event.currentTarget)),
       })
     : null;
 }
-/** The line's 보고 열기 on the match eve; the report opens as the shell's dialog part does. */
-function Eve({ eve }: { eve: boolean }) {
-  const launch = useReportLauncher(() => useEventDialog.getState().setOpened('eve'));
-  return eve
-    ? createElement('button', {
-        'data-line-report': '',
-        onClick: (event: { currentTarget: HTMLButtonElement }) => launch(event.currentTarget),
-      })
-    : null;
-}
-const frames = () => act(async () => new Promise((done) => setTimeout(done, 50)));
-/** The queue closes as Rich's dialog does: its launcher record cleared, its focus dropped. */
-const closeQueue = async () => {
-  await act(async () =>
+const onGuide = vi.fn();
+const render = (props: Parameters<typeof Line>[0]) =>
+  act(async () => root.render(createElement(Line, props)));
+const press = async (dialog: LineDialog) => {
+  const button = container.querySelector<HTMLButtonElement>(`[data-line="${dialog}"]`)!;
+  await act(async () => button.click());
+  return button;
+};
+/** The dialog's own return found no launcher: focus is left on the document. */
+const dropFocus = async () => {
+  (document.activeElement as HTMLElement | null)?.blur();
+  await act(async () => new Promise((done) => setTimeout(done, 50)));
+};
+const closeQueue = () =>
+  act(async () =>
     useTaskMemory.setState((memory) => ({
       values: {
         ...memory.values,
@@ -40,60 +52,83 @@ const closeQueue = async () => {
       },
     })),
   );
-  (document.activeElement as HTMLElement | null)?.blur();
-  await frames();
-};
+const control = (selector: string) => chrome.querySelector<HTMLElement>(selector)!;
+
 beforeEach(() => {
   useTaskMemory.setState({ values: {} });
-  transport = document.createElement('button');
-  transport.dataset.testid = 'approval-inbox';
-  clock = document.createElement('section');
-  clock.dataset.ui = 'season-transport';
-  clock.innerHTML = '<div role="group"><button data-ui="icon"></button></div>';
+  // The shell around home: the HUD menu, the office toolbar's 결재함 earlier in the document and
+  // the season transport with its own 결재함 and play/pause.
+  chrome = document.createElement('div');
+  chrome.innerHTML = `
+    <header><button data-ui="icon" data-hud-menu>menu</button></header>
+    <div data-office-toolbar><button data-testid="approval-inbox">office</button></div>
+    <section data-ui="season-transport">
+      <button data-testid="approval-inbox">transport</button>
+      <div role="group"><button data-ui="icon">play</button></div>
+    </section>`;
   container = document.createElement('div');
-  document.body.append(transport, clock, container);
+  document.body.append(chrome, container);
   root = createRoot(container);
 });
 afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
-  transport.remove();
-  clock.remove();
+  chrome.remove();
   useTaskMemory.setState({ values: {} });
   useEventDialog.setState({ opened: undefined });
+  onGuide.mockClear();
 });
 
-it('returns focus to the transport 결재함 when the line’s launcher left while the queue was open (→WEB-11)', async () => {
-  await act(async () => root.render(createElement(Line, { waiting: true })));
-  const button = container.querySelector<HTMLButtonElement>('[data-line-inbox]')!;
-  await act(async () => button.click());
+it('returns focus to the transport 결재함, never the office toolbar’s, when the line’s launcher left', async () => {
+  await render({ shows: 'inbox' });
+  const button = await press('inbox');
   // The queue records the line's button as its launcher, as for any launcher.
   const opener = useTaskMemory.getState().values[APPROVAL_INBOX_OPENER] as WeakRef<HTMLElement>;
   expect(opener.deref()).toBe(button);
   // The last request is resolved: the line turns to nothing-waits and its button goes.
-  await act(async () => root.render(createElement(Line, { waiting: false })));
-  expect(button.isConnected).toBe(false);
+  await render({});
   await closeQueue();
-  expect(document.activeElement).toBe(transport);
+  await dropFocus();
+  expect(document.activeElement).toBe(
+    control('[data-ui="season-transport"] [data-testid="approval-inbox"]'),
+  );
 });
 
 it('leaves focus to the queue’s own return while the line’s launcher is still there', async () => {
-  await act(async () => root.render(createElement(Line, { waiting: true })));
-  const button = container.querySelector<HTMLButtonElement>('[data-line-inbox]')!;
-  await act(async () => button.click());
+  await render({ shows: 'inbox' });
+  await press('inbox');
   await closeQueue();
-  expect(document.activeElement).not.toBe(transport);
+  await dropFocus();
+  expect(document.activeElement).toBe(document.body);
 });
 
 it('returns focus to the transport clock when the report’s 끝까지 진행 moved the line on', async () => {
-  await act(async () => root.render(createElement(Eve, { eve: true })));
-  const button = container.querySelector<HTMLButtonElement>('[data-line-report]')!;
-  await act(async () => button.click());
+  await render({ shows: 'report' });
+  await press('report');
   expect(useEventDialog.getState().opened).toBe('eve');
-  // The clock starts from inside the report: the line leaves the eve and the report closes.
-  await act(async () => root.render(createElement(Eve, { eve: false })));
+  await render({});
   await act(async () => useEventDialog.getState().setOpened(undefined));
-  (document.activeElement as HTMLElement | null)?.blur();
-  await frames();
-  expect(document.activeElement).toBe(clock.querySelector('button'));
+  await dropFocus();
+  expect(document.activeElement).toBe(control('[role="group"] button'));
+});
+
+it('returns focus to the HUD menu when the first match played behind the guide ended its offer', async () => {
+  await render({ shows: 'guide' });
+  await press('guide');
+  expect(onGuide).toHaveBeenCalledOnce();
+  await render({ shows: 'guide', guideOpen: true });
+  // Debut lands while the guide is open; closing it removes the offer in the same render.
+  await render({ guideOpen: true });
+  await render({ guideOpen: false });
+  await dropFocus();
+  expect(document.activeElement).toBe(control('[data-hud-menu]'));
+});
+
+it('takes no closing for a request that opened nothing', async () => {
+  await render({ shows: 'guide' });
+  await press('guide');
+  // The host never opened the guide: the line moves on with nothing having closed.
+  await render({});
+  await dropFocus();
+  expect(document.activeElement).toBe(document.body);
 });

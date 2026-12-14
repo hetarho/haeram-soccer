@@ -34,7 +34,12 @@ import { competitionLabel, number } from '../../../presentation/format';
 import { clubSituation } from '../../../entities/player';
 import type { GameClient } from '../../../runtime/client';
 import { useGameState } from '../../../runtime/store';
-import { openCupSeason, openPrimary, useNavigation } from '../../../shared/routing/state';
+import {
+  openApprovalInbox,
+  openCupSeason,
+  openPrimary,
+  useNavigation,
+} from '../../../shared/routing/state';
 import {
   approvalRequests,
   overdueSummary,
@@ -43,7 +48,7 @@ import {
 } from '../../../runtime/progression';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { ownerAgenda } from '../lib/ownerAgenda';
-import { useInboxLauncher, useReportLauncher } from '../lib/lineLaunchers';
+import { useLineLaunchers } from '../lib/lineLaunchers';
 import { currentCupBriefings } from '../../../shared/routing/competitionNavigation';
 import { ClubLink } from '../../../entities/club';
 import { EventCenter } from '../../../widgets/event-center';
@@ -423,10 +428,7 @@ export function OwnerLine({
   controller: ProgressionController;
   /** Opens the first-session guide the menu opens; offered until the first match (→WEB-16). */
   onGuide?: () => void;
-  /**
-   * The guide is open: a first match played behind it keeps the button that opened it until it
-   * closes, so its focus returns to the line rather than the document.
-   */
+  /** The guide is open, however it was opened: the line's launchers read when it closes. */
   guideOpen?: boolean;
   /** The hub brings the line into view when a stop's card first appears under it. */
   lineRef?: Ref<HTMLElement>;
@@ -439,9 +441,7 @@ export function OwnerLine({
   const stopping = useGameState((state) => !!state.clockRunning);
   const running = useProgression(controller, (state) => state.running) || stopping;
   const observing = !!useUnfinishedPlayback();
-  const launchInbox = useInboxLauncher();
-  const openReport = useCallback(() => controller.openMatchReport(), [controller]);
-  const launchReport = useReportLauncher(openReport);
+  const launch = useLineLaunchers(guideOpen);
   if (careerEnded(shown)) return null;
   const agenda = ownerAgenda(shown, { stopped: !running, observing });
   // A club named on the line opens its team sheet as anywhere (→WEB-58); it is not the action.
@@ -454,8 +454,9 @@ export function OwnerLine({
       data-agenda-action
       aria-haspopup="dialog"
       onClick={(event) => {
-        event.currentTarget.focus();
-        launchInbox(event.currentTarget);
+        const button = event.currentTarget;
+        button.focus();
+        launch('inbox', button, () => openApprovalInbox(button));
       }}
     >
       <span className={s.agendaLabel}>{richMessage('copy.ApprovalButtons.216a759610')}</span>
@@ -475,8 +476,13 @@ export function OwnerLine({
       : agenda.kind === 'waiting'
         ? {
             lead: richMessage('home.agenda.waiting.lead', { count: number(agenda.count) }),
+            // The queue's D-n notation, its days in the reader's digits.
             statement: richMessage('home.agenda.waiting', {
-              deadline: <bdi>{agenda.deadline}</bdi>,
+              deadline: (
+                <bdi>
+                  {displayMessage('home.agenda.waiting.deadline', { days: number(agenda.left) })}
+                </bdi>
+              ),
             }),
             action: inbox,
           }
@@ -495,7 +501,7 @@ export function OwnerLine({
                   aria-haspopup="dialog"
                   onClick={(event) => {
                     event.currentTarget.focus();
-                    launchReport(event.currentTarget);
+                    launch('report', event.currentTarget, () => controller.openMatchReport());
                   }}
                 >
                   <span className={s.agendaLabel}>{richMessage('home.agenda.openReport')}</span>
@@ -541,14 +547,17 @@ export function OwnerLine({
         <p className={s.agendaNote}>{'note' in view && view.note}</p>
         <div className={s.agendaActions}>
           {view.action}
-          {onGuide && (!debut || guideOpen) && (
+          {onGuide && !debut && (
             <button
               type="button"
               data-ui="secondary"
               data-agenda-guide
               aria-haspopup="dialog"
               aria-label={displayMessage('shell.guide')}
-              onClick={onGuide}
+              onClick={(event) => {
+                event.currentTarget.focus();
+                launch('guide', event.currentTarget, onGuide);
+              }}
             >
               <span className={s.agendaLabel}>{richMessage('home.agenda.guide')}</span>
             </button>
@@ -573,7 +582,7 @@ export function ClubHub({
   controller: ProgressionController;
   /** Opens the same guide as the menu (→WEB-16). */
   onGuide?: () => void;
-  /** The guide is open (its line button stays until it closes). */
+  /** The guide is open: the line returns its focus when the offer left meanwhile. */
   guideOpen?: boolean;
   /**
    * Whether home is on screen with its scroll restored: the shell keeps it mounted behind other
