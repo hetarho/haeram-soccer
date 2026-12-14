@@ -4425,12 +4425,14 @@
       "host": "ihaelam-ui-MacBookPro",
       "device": "ihaelam-ui-MacBookPro",
       "branch": "gusta-session-self-improve-wd14-18b1e7c2",
-      "head": "cb1d73fe1f58539a7fb938473ede708a7d377686",
+      "head": "eb8a3565340bfcfcd91b34023e323e3e161b68f0",
       "land": "main",
       "status": "working",
-      "at": "2026-12-14T17:44:36.763Z",
+      "at": "2026-12-14T18:16:33.619Z",
       "agentChecks": [],
-      "verificationCommands": []
+      "verificationCommands": [
+        "pnpm run verify:batch"
+      ]
     }
   },
   "gate": null,
