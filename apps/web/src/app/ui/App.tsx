@@ -341,11 +341,17 @@ const ConnectedDashboard = memo(function ConnectedDashboard({
   client,
   controller,
   onGuide,
+  guideOpen,
+  shown,
 }: {
   client: GameClient;
   controller: ProgressionController;
   /** Opens the same guide as the menu (→WEB-16). */
   onGuide: () => void;
+  /** The guide is open: the line keeps the button that opened it. */
+  guideOpen: boolean;
+  /** Home is on screen and its scroll restored. */
+  shown: boolean;
 }) {
   useTextLocale();
   const state = useContentState();
@@ -359,7 +365,14 @@ const ConnectedDashboard = memo(function ConnectedDashboard({
         </div>
       }
     >
-      <ClubHub w={w} client={client} controller={controller} onGuide={onGuide} />
+      <ClubHub
+        w={w}
+        client={client}
+        controller={controller}
+        onGuide={onGuide}
+        guideOpen={guideOpen}
+        shown={shown}
+      />
     </Suspense>
   );
 });
@@ -965,6 +978,7 @@ export function App() {
   }, []);
   // The document never scrolls; each view scrolls inside the content region below the HUD.
   const scroller = useRef<HTMLDivElement>(null);
+  const [restoring, setRestoring] = useState(false);
   // Screens slide in from the side of the tab that was chosen, so navigation reads spatially.
   const previousPage = useRef(page);
   useEffect(() => {
@@ -999,7 +1013,12 @@ export function App() {
     const resize = new ResizeObserver(() => root.scrollTo({ top: desired }));
     const body = root.firstElementChild;
     if (desired && body) resize.observe(body);
-    const timer = window.setTimeout(() => resize.disconnect(), 500);
+    // Until the restoring window closes, nothing else may scroll the view (home's reveal waits).
+    setRestoring(!!desired);
+    const timer = window.setTimeout(() => {
+      resize.disconnect();
+      setRestoring(false);
+    }, 500);
     return () => {
       resize.disconnect();
       window.clearTimeout(timer);
@@ -1198,6 +1217,8 @@ export function App() {
                             client={client}
                             controller={controller}
                             onGuide={openGuide}
+                            guideOpen={guideOpen}
+                            shown={contentPage === 'dashboard' && !changingView && !restoring}
                           />
                         </div>
                       ),

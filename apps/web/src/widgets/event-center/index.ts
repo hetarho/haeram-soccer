@@ -6,3 +6,4 @@ export {
   EventCenter,
 } from './ui/EventCenter';
 export { MatchReportCard } from './ui/MatchReportCard';
+export { useEventDialog } from './model/dialog';

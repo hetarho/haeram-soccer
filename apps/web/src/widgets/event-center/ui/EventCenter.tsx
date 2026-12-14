@@ -229,7 +229,11 @@ export const EventCenter = memo(function EventCenter({
    * state: only the shell's part opens or closes it, and the card reads it.
    */
   part?: 'dialogs' | 'card';
-  /** The card part calls it once when a stop's inline card first appears (→WEB-11/42). */
+  /**
+   * The card part calls it once for each stop's inline card, the first time it is passed while
+   * that card is shown. A host still hidden or restoring its scroll passes none, so nothing is
+   * recorded until it can actually bring the card into view (→WEB-11/42).
+   */
   onShown?: () => void;
 }) {
   useTextLocale();
@@ -291,7 +295,7 @@ export const EventCenter = memo(function EventCenter({
       ? `${key}:${events.map((item) => item.id).join(',')}`
       : undefined;
   useEffect(() => {
-    if (revealOnce(inlineCard)) onShown?.();
+    if (onShown && revealOnce(inlineCard)) onShown();
   }, [inlineCard, onShown]);
   if (!w || !shown) return null;
   if ((part === 'card' && inDialog) || (part === 'dialogs' && !inDialog)) return null;

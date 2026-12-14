@@ -123,7 +123,7 @@ it('gives the hub its one inline card back when the shell’s resume dialog is d
   expect(container.querySelectorAll('[data-testid="event-group"]')).toHaveLength(1);
 });
 
-it('asks home once to bring a stop’s new inline card into view, not on rerenders, remounts or scrolling (→WEB-11/42)', async () => {
+it('asks home once, when it is visible, to bring a stop’s new inline card into view, not on rerenders, remounts or scrolling (→WEB-11/42)', async () => {
   watch.resume = undefined;
   const store = createStore<ProgressionState>(
     () => ({ running: false, eventRequest: 0 }) as ProgressionState,
@@ -131,9 +131,21 @@ it('asks home once to bring a stop’s new inline card into view, not on rerende
   const controller = { store } as unknown as ProgressionController;
   const client = {} as GameClient;
   const onShown = vi.fn();
-  const card = () => createElement(EventCenter, { client, controller, part: 'card', onShown });
-  await act(async () => root.render(card()));
+  const card = (shown = true) =>
+    createElement(EventCenter, {
+      client,
+      controller,
+      part: 'card',
+      onShown: shown ? onShown : undefined,
+    });
+  // Home mounted behind another page, or still restoring its scroll: the card is there but
+  // nothing is brought into view and nothing is recorded as done.
+  await act(async () => root.render(card(false)));
   expect(container.querySelectorAll('[data-testid="event-group"]')).toHaveLength(1);
+  expect(onShown).not.toHaveBeenCalled();
+  expect(useEventDialog.getState().revealed).toBeUndefined();
+  // Home becomes visible and restored: the card is brought into view once.
+  await act(async () => root.render(card()));
   expect(onShown).toHaveBeenCalledOnce();
   // The same card again: a rerender, the owner scrolling, a remount on returning home.
   await act(async () => root.render(card()));

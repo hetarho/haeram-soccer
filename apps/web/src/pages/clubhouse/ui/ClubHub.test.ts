@@ -599,6 +599,25 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     expect(markup).not.toContain('<button');
   });
 
+  it('lets the card ask for a reveal only while home is shown and restored (→WEB-11/42)', () => {
+    const w = window(at('automatic'));
+    show(w);
+    const card = (shown: boolean) => {
+      const found: ReactElement<{ onShown?: () => void }>[] = [];
+      const walk = (node: unknown) => {
+        if (Array.isArray(node)) return node.forEach(walk);
+        if (!isValidElement(node)) return;
+        if (node.type === EventCenter) found.push(node as never);
+        walk((node.props as { children?: unknown }).children);
+      };
+      walk(captureRender(() => ClubHub({ w, client, controller: clock(), shown })));
+      expect(found).toHaveLength(1);
+      return found[0].props;
+    };
+    expect(card(false).onShown).toBeUndefined();
+    expect(card(true).onShown).toBeTypeOf('function');
+  });
+
   it('keeps the line first on a window-opening stop, its card once after it and before the season card', () => {
     const w = window(at('automatic'));
     show(w);
@@ -754,7 +773,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
 
   it('offers the menu’s guide beside the matter until the first match, never opening it itself (→WEB-16)', () => {
     const onGuide = vi.fn();
-    const offered = (w: World, debut: boolean) => {
+    const offered = (w: World, debut: boolean, guideOpen = false) => {
       gameStore.setState({
         view: {
           world: w,
@@ -762,7 +781,7 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
         } as unknown as View,
       });
       return renderToStaticMarkup(
-        createElement(ClubHub, { w, client, controller: clock(), onGuide }),
+        createElement(ClubHub, { w, client, controller: clock(), onGuide, guideOpen }),
       );
     };
     vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
@@ -794,6 +813,11 @@ describe("home's first line: what waits for the owner (→WEB-11)", () => {
     // Once the first match is played the offer is gone; the menu keeps the guide.
     for (const w of [at('automatic'), at('manual', 6)])
       expect(offered(w, true)).not.toContain('클럽 키우기 가이드');
+    // A first match played behind the open guide keeps its launcher until the guide closes, so
+    // the guide's focus returns to the line, not the document.
+    expect(
+      offered(at('automatic'), true, true).match(/<button[^>]*data-agenda-guide/g),
+    ).toHaveLength(1);
     expect(onGuide).toHaveBeenCalledOnce();
   });
 });

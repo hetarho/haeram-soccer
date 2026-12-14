@@ -34,12 +34,7 @@ import { competitionLabel, number } from '../../../presentation/format';
 import { clubSituation } from '../../../entities/player';
 import type { GameClient } from '../../../runtime/client';
 import { useGameState } from '../../../runtime/store';
-import {
-  openApprovalInbox,
-  openCupSeason,
-  openPrimary,
-  useNavigation,
-} from '../../../shared/routing/state';
+import { openCupSeason, openPrimary, useNavigation } from '../../../shared/routing/state';
 import {
   approvalRequests,
   overdueSummary,
@@ -48,6 +43,7 @@ import {
 } from '../../../runtime/progression';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { ownerAgenda } from '../lib/ownerAgenda';
+import { useInboxLauncher, useReportLauncher } from '../lib/lineLaunchers';
 import { currentCupBriefings } from '../../../shared/routing/competitionNavigation';
 import { ClubLink } from '../../../entities/club';
 import { EventCenter } from '../../../widgets/event-center';
@@ -420,12 +416,18 @@ export function OwnerLine({
   w,
   controller,
   onGuide,
+  guideOpen = false,
   lineRef,
 }: {
   w: World;
   controller: ProgressionController;
   /** Opens the first-session guide the menu opens; offered until the first match (→WEB-16). */
   onGuide?: () => void;
+  /**
+   * The guide is open: a first match played behind it keeps the button that opened it until it
+   * closes, so its focus returns to the line rather than the document.
+   */
+  guideOpen?: boolean;
   /** The hub brings the line into view when a stop's card first appears under it. */
   lineRef?: Ref<HTMLElement>;
 }) {
@@ -437,6 +439,9 @@ export function OwnerLine({
   const stopping = useGameState((state) => !!state.clockRunning);
   const running = useProgression(controller, (state) => state.running) || stopping;
   const observing = !!useUnfinishedPlayback();
+  const launchInbox = useInboxLauncher();
+  const openReport = useCallback(() => controller.openMatchReport(), [controller]);
+  const launchReport = useReportLauncher(openReport);
   if (careerEnded(shown)) return null;
   const agenda = ownerAgenda(shown, { stopped: !running, observing });
   // A club named on the line opens its team sheet as anywhere (→WEB-58); it is not the action.
@@ -450,7 +455,7 @@ export function OwnerLine({
       aria-haspopup="dialog"
       onClick={(event) => {
         event.currentTarget.focus();
-        openApprovalInbox(event.currentTarget);
+        launchInbox(event.currentTarget);
       }}
     >
       <span className={s.agendaLabel}>{richMessage('copy.ApprovalButtons.216a759610')}</span>
@@ -488,7 +493,10 @@ export function OwnerLine({
                   data-ui="primary"
                   data-agenda-action
                   aria-haspopup="dialog"
-                  onClick={() => controller.openMatchReport()}
+                  onClick={(event) => {
+                    event.currentTarget.focus();
+                    launchReport(event.currentTarget);
+                  }}
                 >
                   <span className={s.agendaLabel}>{richMessage('home.agenda.openReport')}</span>
                 </button>
@@ -533,7 +541,7 @@ export function OwnerLine({
         <p className={s.agendaNote}>{'note' in view && view.note}</p>
         <div className={s.agendaActions}>
           {view.action}
-          {onGuide && !debut && (
+          {onGuide && (!debut || guideOpen) && (
             <button
               type="button"
               data-ui="secondary"
@@ -556,6 +564,8 @@ export function ClubHub({
   client,
   controller,
   onGuide,
+  guideOpen,
+  shown = true,
 }: {
   w: World;
   client: GameClient;
@@ -563,6 +573,13 @@ export function ClubHub({
   controller: ProgressionController;
   /** Opens the same guide as the menu (→WEB-16). */
   onGuide?: () => void;
+  /** The guide is open (its line button stays until it closes). */
+  guideOpen?: boolean;
+  /**
+   * Whether home is on screen with its scroll restored: the shell keeps it mounted behind other
+   * pages and restores its scroll after showing it, so a reveal waits for this.
+   */
+  shown?: boolean;
 }) {
   useTextLocale();
   // Home stays mounted while hidden: only leaving it matters, not moves between other pages.
@@ -586,12 +603,23 @@ export function ClubHub({
       data-home-active={!away}
       aria-label={displayMessage('copy.ClubHub.463aec347d')}
     >
-      <OwnerLine w={w} controller={controller} onGuide={onGuide} lineRef={line} />
+      <OwnerLine
+        w={w}
+        controller={controller}
+        onGuide={onGuide}
+        guideOpen={guideOpen}
+        lineRef={line}
+      />
       {/* An observation's inline card and its action follow the line (→WEB-11/42). */}
       <div className={s.agendaEvent}>
         {localizeValue(
           !away && (
-            <EventCenter client={client} controller={controller} part="card" onShown={reveal} />
+            <EventCenter
+              client={client}
+              controller={controller}
+              part="card"
+              onShown={shown ? reveal : undefined}
+            />
           ),
         )}
       </div>
