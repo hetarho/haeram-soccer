@@ -1449,11 +1449,14 @@ export default function StoryRenderer({
             {localizeValue(
               open && (
                 <PlayGuide
+                  controller={controller}
                   onNews={() => useNewsSheet.getState().show('notifications')}
                   onClose={() => setOpen(false)}
                 />
               ),
             )}
+            {/* The preview's own 알림·뉴스 host, so the guide's step opens it here. */}
+            <CommunicationsCenter client={client} />
           </>
         );
         break;

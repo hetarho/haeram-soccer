@@ -4,6 +4,7 @@ import { useLocale } from '../../../presentation/react';
 import type { ReactNode } from 'react';
 import { settingsOf } from '../../../../../../packages/engine/src/responsibilities';
 import { useGameState } from '../../../runtime/store';
+import { useProgression, type ProgressionController } from '../../../runtime/progression';
 import {
   openOwnerOffice,
   openPrimary,
@@ -17,17 +18,23 @@ import s from './PlayGuide.module.css';
 /**
  * 클럽 키우기 가이드 (→WEB-16): the owner's loop in five steps, each with one action that closes the
  * guide and opens the surface it names. No action sends a game command or moves the calendar; a
- * step marks completion only from its actual milestone, read live from the shown view.
+ * step marks completion only from its actual milestone, read live from the shown view. While a
+ * match is being watched the guide only reads: leaving the match would end the watch and resume
+ * the clock it stopped (→WEB-16/18), so every action waits until the watch ends.
  */
 export function PlayGuide({
+  controller,
   onNews,
   onClose,
 }: {
+  /** The clock whose live watch holds the actions. */
+  controller: ProgressionController;
   /** Opens 알림·뉴스 as the host's own menu does. */
   onNews: () => void;
   onClose: () => void;
 }) {
   useTextLocale();
+  const watching = useProgression(controller, (state) => state.watching);
   const { t } = useLocale();
   const automatic = useGameState(
     (state) => !state.view || settingsOf(state.view.world).mode === 'automatic',
@@ -110,7 +117,9 @@ export function PlayGuide({
                 type="button"
                 data-ui="secondary"
                 className={s.go}
+                disabled={watching}
                 onClick={() => {
+                  if (controller.store.getState().watching) return;
                   onClose();
                   step.open();
                 }}

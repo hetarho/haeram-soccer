@@ -5,8 +5,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import type { ClubGoal } from '../../../../../../packages/engine/src/goals';
 import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
+import type { GameClient } from '../../../runtime/client';
+import { ProgressionController } from '../../../runtime/progression';
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
+import { useNavigation } from '../../../shared/routing/state';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import { PlayGuide } from './PlayGuide';
 
@@ -33,22 +36,37 @@ const publish = (milestones: ClubGoal[]) =>
       milestones: { goals: milestones },
     } as unknown as View,
   });
-let root: Root, container: HTMLDivElement;
+/** A client that records what the guide might send; it holds no game. */
+const fakeClient = () =>
+  ({
+    command: vi.fn(async () => undefined),
+    cancel: vi.fn(),
+    saveSoon: vi.fn(),
+    reveal: vi.fn(() => 0),
+    refreshStoppedReads: vi.fn(async () => {}),
+    setClockRunning: vi.fn(),
+    setWatching: vi.fn(),
+  }) as unknown as GameClient & Record<'command' | 'setWatching', ReturnType<typeof vi.fn>>;
+let root: Root, container: HTMLDivElement, controller: ProgressionController;
+let client: ReturnType<typeof fakeClient>;
 beforeEach(() => {
   gameStore.setState(initialClientState, true);
   publish(goals(false, false));
   container = document.createElement('div');
   document.body.append(container);
   root = createRoot(container);
+  client = fakeClient();
+  controller = new ProgressionController(client);
 });
 afterEach(async () => {
   await act(async () => root.unmount());
+  controller.dispose();
   container.remove();
   gameStore.setState(initialClientState, true);
 });
 
 it('marks a milestone that lands while the guide is open, in the same instance (→WEB-16)', async () => {
-  const props = { onNews: vi.fn(), onClose: vi.fn() };
+  const props = { controller, onNews: vi.fn(), onClose: vi.fn() };
   await act(async () => root.render(createElement(PlayGuide, props)));
   const marked = () =>
     [...container.querySelectorAll('li')].map((step) => step.textContent!.includes('완료 ✓'));
@@ -61,4 +79,31 @@ it('marks a milestone that lands while the guide is open, in the same instance (
   // The same open guide, its props untouched: nothing remounted it.
   expect(container.querySelector('ol')).toBe(list);
   expect(props.onClose).not.toHaveBeenCalled();
+});
+
+it('only reads while a match is watched: no action moves the route, ends the watch or resumes play (→WEB-16/18)', async () => {
+  // The owner watches from the match-eve report: the match page is shown and the clock is held.
+  await act(async () => useNavigation.getState().setPage('match'));
+  await act(async () => controller.setWatching(true));
+  const address = location.pathname + location.search;
+  const props = { controller, onNews: vi.fn(), onClose: vi.fn() };
+  await act(async () => root.render(createElement(PlayGuide, props)));
+  const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('li button')];
+  expect(buttons()).toHaveLength(5);
+  expect(buttons().every((button) => button.disabled)).toBe(true);
+  for (const button of buttons()) await act(async () => button.click());
+  expect(useNavigation.getState().page).toBe('match');
+  expect(location.pathname + location.search).toBe(address);
+  expect(controller.store.getState()).toMatchObject({ watching: true, running: false });
+  expect(client.command).not.toHaveBeenCalled();
+  expect(client.setWatching).not.toHaveBeenCalledWith(false);
+  expect(props.onNews).not.toHaveBeenCalled();
+  expect(props.onClose).not.toHaveBeenCalled();
+  // The watch ends: the same open guide's actions work again.
+  await act(async () => controller.setWatching(false));
+  expect(buttons().some((button) => button.disabled)).toBe(false);
+  await act(async () => buttons()[2].click());
+  expect(props.onClose).toHaveBeenCalledOnce();
+  expect(useNavigation.getState().page).toBe('dashboard');
+  expect(client.command).not.toHaveBeenCalled();
 });

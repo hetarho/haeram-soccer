@@ -1,11 +1,13 @@
 import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createStore } from 'zustand/vanilla';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import type { ClubGoal } from '../../../../../../packages/engine/src/goals';
 import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
 import type { ClientState } from '../../../runtime/client';
 import type { View } from '../../../runtime/protocol';
+import type { ProgressionController, ProgressionState } from '../../../runtime/progression';
 import { gameStore, initialClientState } from '../../../runtime/store';
 import { captureRender } from '../../../shared/lib/render.testkit';
 import {
@@ -69,11 +71,15 @@ function career(mode: 'automatic' | 'manual', goals = fresh) {
   );
 }
 const onNews = vi.fn();
+/** A clock with no match being watched; the lock itself is driven in PlayGuide.live.test.ts. */
+const controller = {
+  store: createStore<ProgressionState>(() => ({ watching: false }) as ProgressionState),
+} as unknown as ProgressionController;
 /** Renders the guide over the shown view with `goals` as its milestones. */
 const render = (goals = fresh, onClose = vi.fn()) => {
   const view = gameStore.getState().view!;
   gameStore.setState({ view: { ...view, milestones: { goals } } as View });
-  return renderToStaticMarkup(createElement(PlayGuide, { onNews, onClose }));
+  return renderToStaticMarkup(createElement(PlayGuide, { controller, onNews, onClose }));
 };
 const steps = (markup: string) =>
   [...markup.matchAll(/<li data-guide-step="\d">(.*?)<\/li>/g)].map(([, step]) => step);
@@ -86,7 +92,7 @@ const actions = (onClose: () => void) => {
     if (node.type === 'button' && props['data-ui'] === 'secondary') found.push(node as never);
     walk(props.children);
   };
-  walk(captureRender(() => PlayGuide({ onNews, onClose })));
+  walk(captureRender(() => PlayGuide({ controller, onNews, onClose })));
   return found;
 };
 

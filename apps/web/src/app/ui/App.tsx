@@ -1309,9 +1309,10 @@ export function App() {
         ),
       )}
       {localizeValue(
-        guideOpen && w && (
+        guideOpen && w && controller && (
           <Suspense fallback={null}>
             <PlayGuide
+              controller={controller}
               onNews={() => showNews('notifications')}
               onClose={() => setGuideOpen(false)}
             />
