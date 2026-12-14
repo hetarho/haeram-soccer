@@ -142,6 +142,8 @@ for (const [width, height] of [
     );
     await settle(page);
     // Play/pause, the pace dropdown, the mode change button, its text and the card never move.
+    // Home's first line names the next fixture (→WEB-11), so a new opponent may rewrap it once
+    // the match day is shown: the card is held still from the season card's top, below the line.
     const pinned = [
       '[data-progress-mode]',
       '[data-testid="progression-mode"]',
@@ -154,7 +156,12 @@ for (const [width, height] of [
         (selectors) =>
           selectors.map((selector) => {
             const r = document.querySelector(selector)!.getBoundingClientRect();
-            return [r.x, r.y, r.width, r.height].map(Math.round);
+            const top =
+              selector === '[data-home-part="fixture"]'
+                ? document.querySelector('[data-home-part="season-card"]')!.getBoundingClientRect()
+                    .top
+                : 0;
+            return [r.x, r.y - top, r.width, r.height].map(Math.round);
           }),
         pinned,
       );
@@ -171,7 +178,12 @@ for (const [width, height] of [
           date: document.querySelector('[data-testid="game-date"]')?.textContent,
           boxes: selectors.map((selector) => {
             const r = document.querySelector(selector)!.getBoundingClientRect();
-            return [r.x, r.y, r.width, r.height].map(Math.round);
+            const top =
+              selector === '[data-home-part="fixture"]'
+                ? document.querySelector('[data-home-part="season-card"]')!.getBoundingClientRect()
+                    .top
+                : 0;
+            return [r.x, r.y - top, r.width, r.height].map(Math.round);
           }),
           transport: document.querySelector('[data-ui="season-transport"]')!.getBoundingClientRect()
             .height,

@@ -1,18 +1,27 @@
 import { captureRender } from '../../../shared/lib/render.testkit';
-import { createElement } from 'react';
+import { createElement, isValidElement, type ReactElement } from 'react';
+import { createStore } from 'zustand/vanilla';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import type { ClientState } from '../../../runtime/client';
 import type { View } from '../../../runtime/protocol';
 import { gameStore, initialClientState } from '../../../runtime/store';
-import { approvalRequests, overdueSummary } from '../../../runtime/progression';
+import {
+  approvalRequests,
+  overdueSummary,
+  type ProgressionController,
+  type ProgressionState,
+} from '../../../runtime/progression';
+import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
+import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import {
   ClubHub,
   ClubSituation,
   NextMatchCard,
   OfficeEntrance,
   OfficeTeam,
+  OwnerLine,
   SeasonCard,
   CupBriefing,
 } from './ClubHub';
@@ -25,12 +34,13 @@ import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
 import { clubSituation, type SituationFact } from '../../../entities/player';
-import { openCupSeason } from '../../../shared/routing/state';
+import { openApprovalInbox, openCupSeason } from '../../../shared/routing/state';
 import { ownLeagueProgress } from '../../../entities/league';
 
 vi.mock('../../../shared/routing/state', async (original) => ({
   ...(await original<typeof import('../../../shared/routing/state')>()),
   openCupSeason: vi.fn(),
+  openApprovalInbox: vi.fn(),
 }));
 
 vi.mock('../../../presentation/react', async (importOriginal) => ({
@@ -54,6 +64,11 @@ vi.mock('../../../entities/player/lib/teamState', async (importOriginal) => ({
 // The artwork adapter resolves theme resources; these units only place its reserved slot.
 vi.mock('../../../entities/office/ui/FacilityArt', () => ({
   FacilityArt: ({ kind }: { kind: string }) => createElement('span', { 'data-facility-art': kind }),
+}));
+// Match presentation is its own store; the line only asks whether an observation is unfinished.
+vi.mock('../../../runtime/matchView', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../runtime/matchView')>()),
+  useUnfinishedPlayback: vi.fn(() => undefined),
 }));
 // The approval read model is the queue's own; the entrance only states its counts.
 vi.mock('../../../runtime/progression', async (importOriginal) => ({
@@ -365,6 +380,14 @@ describe('home office entrance (→WEB-11/72)', () => {
   });
 });
 
+/** A clock the line reads: stopped unless `running`; its report request is recorded. */
+function clock(running = false) {
+  const store = createStore<ProgressionState>(() => ({ running }) as ProgressionState);
+  return { store, openMatchReport: vi.fn() } as unknown as ProgressionController & {
+    openMatchReport: ReturnType<typeof vi.fn>;
+  };
+}
+
 describe('the home briefing and the office team content (→WEB-11/39)', () => {
   const client = {} as GameClient;
   const facts: SituationFact[] = [
@@ -377,10 +400,13 @@ describe('the home briefing and the office team content (→WEB-11/39)', () => {
     gameStore.setState({ clockRunning: true });
     const w = world();
     w.tables = {} as World['tables'];
-    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client }));
-    const season = markup.indexOf('data-home-part="season-card"'),
+    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() }));
+    const line = markup.indexOf('data-home-part="agenda"'),
+      season = markup.indexOf('data-home-part="season-card"'),
       fixture = markup.indexOf('data-home-part="fixture"'),
       office = markup.indexOf('data-home-part="office"');
+    expect(line).toBeGreaterThan(-1);
+    expect(line).toBeLessThan(season);
     expect(season).toBeGreaterThan(-1);
     expect(season).toBeLessThan(fixture);
     expect(fixture).toBeLessThan(office);
@@ -442,5 +468,176 @@ describe('current competition briefing markup', () => {
     expect(markup).toContain('대진 정보 없음');
     expect(markup.match(/data-ui="card"/g)).toHaveLength(2);
     expect(markup.match(/미참가/g)).toHaveLength(1);
+  });
+});
+
+describe("home's first line: what waits for the owner (→WEB-11)", () => {
+  const client = {} as GameClient;
+  /** Our minimal world in `mode`; day 6 is the eve of its day-7 fixture. */
+  const at = (mode: 'automatic' | 'manual', day = 3) => {
+    const w = world();
+    w.settings = { ...defaultSettings(), mode };
+    w.calendar = { day } as World['calendar'];
+    w.tables = {} as World['tables'];
+    return w;
+  };
+  /** The line reads the shown world, as the controls do. */
+  const show = (w: World) => gameStore.setState({ view: { world: w } as View });
+  const line = (w: World, controller = clock()) => {
+    show(w);
+    return renderToStaticMarkup(createElement(OwnerLine, { w, controller }));
+  };
+  const buttons = (node: unknown): ReactElement<{ onClick: (event: unknown) => void }>[] => {
+    if (Array.isArray(node)) return node.flatMap(buttons);
+    if (!isValidElement(node)) return [];
+    const children = buttons((node.props as { children?: unknown }).children);
+    return node.type === 'button' ? [node as never, ...children] : children;
+  };
+  const actions = (w: World, controller = clock()) => {
+    show(w);
+    return buttons(captureRender(() => OwnerLine({ w, controller })));
+  };
+  const press = (button: ReactElement<{ onClick: (event: unknown) => void }>) =>
+    button.props.onClick({ currentTarget: { focus: vi.fn() } });
+  const window = (w: World) => {
+    w.settings!.observations.windowOpen = true;
+    w.inbox = [
+      {
+        id: 'window',
+        kind: 'window-open',
+        year: w.year,
+        day: 3,
+        title: '여름 이적시장 개장',
+        detail: '',
+        attention: true,
+      },
+    ] as World['inbox'];
+    return w;
+  };
+  beforeEach(() => {
+    vi.mocked(approvalRequests).mockReturnValue([]);
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 0, morale: 0 });
+    vi.mocked(openApprovalInbox).mockClear();
+  });
+  afterEach(() => vi.mocked(useUnfinishedPlayback).mockReturnValue(undefined));
+
+  it('is the first block of home, above the season card', () => {
+    const w = at('automatic');
+    show(w);
+    const markup = renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() }));
+    expect(markup).toMatch(
+      /^<section[^>]*data-testid="club-hub"[^>]*><section[^>]*data-home-part="agenda"/,
+    );
+    expect(markup.indexOf('data-home-part="agenda"')).toBeLessThan(
+      markup.indexOf('data-home-part="season-card"'),
+    );
+    expect(markup).toContain('aria-label="구단주 현안"');
+  });
+
+  it('opens 결재함 for overdue approvals, stating their count and the morale they cost', () => {
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }, { id: 'b' }] as ReturnType<
+      typeof approvalRequests
+    >);
+    vi.mocked(overdueSummary).mockReturnValue({ overdue: 2, morale: 4 });
+    const w = at('manual', 6);
+    const markup = line(w);
+    expect(markup).toContain('data-agenda="overdue"');
+    expect(markup).toContain('data-tone="warn"');
+    expect(markup).toContain('지연 2');
+    expect(markup).toContain('라운드가 끝날 때마다 선수단 분위기가 4 떨어져요.');
+    const [inbox, ...more] = actions(w);
+    expect(more).toHaveLength(0);
+    press(inbox);
+    expect(openApprovalInbox).toHaveBeenCalledOnce();
+  });
+
+  it('opens 결재함 for waiting approvals, stating their count and the nearest 결재 기한', () => {
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }, { id: 'b' }, { id: 'c' }] as never);
+    const w = at('manual', 6);
+    w.approvalWaits = { a: 1, b: 5, c: 2 };
+    const markup = line(w);
+    expect(markup).toContain('결재 대기 3건');
+    expect(markup).toContain('가장 급한 결재의 기한: <bdi>D-2</bdi>');
+    expect(markup.match(/<button/g)).toHaveLength(1);
+    expect(markup).toMatch(/<button[^>]*>결재함<\/button>/);
+  });
+
+  it('opens a match-eve report in automatic mode only, through the clock and with no command', () => {
+    const automatic = clock();
+    const w = at('automatic', 6);
+    const markup = line(w, automatic);
+    expect(markup).toContain('data-agenda="match-eve"');
+    expect(markup).toContain('경기 전날 보고');
+    expect(markup).toContain(
+      '내일 <bdi>A Very Long Opponent Athletic Club</bdi>전 보고가 올라왔어요.',
+    );
+    const [report, ...more] = actions(w, automatic);
+    expect(more).toHaveLength(0);
+    press(report);
+    expect(automatic.openMatchReport).toHaveBeenCalledOnce();
+    // Manual mode reopens the report through 다음 이벤트, so the line states it without an action.
+    const manual = line(at('manual', 6));
+    expect(manual).toContain('data-agenda="match-eve"');
+    expect(manual).not.toContain('<button');
+  });
+
+  it('states a window-opening report without an action: its own card answers it', () => {
+    const markup = line(window(at('automatic')));
+    expect(markup).toContain('data-agenda="window"');
+    expect(markup).toContain('여름 이적시장 개장 보고가 올라왔어요.');
+    expect(markup).not.toContain('<button');
+  });
+
+  it('says nothing waits with the next fixture, adding the staff-decide statement in automatic only', () => {
+    const automatic = line(at('automatic'));
+    expect(automatic).toContain('결재·보고 없음');
+    expect(automatic).toContain(
+      '다음 경기는 1950년 8월 8일 <bdi>A Very Long Opponent Athletic Club</bdi>전이에요.',
+    );
+    expect(automatic).toContain('자동 모드에서는 모든 업무를 위임해요.');
+    expect(automatic).not.toContain('<button');
+    const manual = line(at('manual'));
+    expect(manual).toContain('결재·보고 없음');
+    expect(manual).not.toContain('자동 모드에서는');
+    const empty = at('manual');
+    empty.fixtures = [];
+    expect(line(empty)).toContain('다음 경기 일정은 아직 없어요.');
+  });
+
+  it('shows no countdown, play control or offer to resume an unfinished observation', () => {
+    const w = at('automatic', 6);
+    vi.mocked(useUnfinishedPlayback).mockReturnValue({
+      record: { id: 'live' },
+    } as ReturnType<typeof useUnfinishedPlayback>);
+    const markup = line(w);
+    expect(markup).toContain('data-agenda="clear"');
+    for (const banned of ['D-', '관전', '이어보기', 'data-pixel-icon', '다음 이벤트'])
+      expect(markup, banned).not.toContain(banned);
+    expect(markup).not.toContain('<button');
+  });
+
+  it('still reads while the clock runs: 결재함 stays enabled and no report is stated yet', () => {
+    const eve = at('automatic', 6);
+    gameStore.setState({ clockRunning: false });
+    expect(line(eve)).toContain('data-agenda="match-eve"');
+    expect(line(eve, clock(true))).toContain('data-agenda="clear"');
+    // A stop still showing its computed days has not landed on the eve yet (→WEB-97).
+    gameStore.setState({ clockRunning: true });
+    expect(line(eve)).toContain('data-agenda="clear"');
+    vi.mocked(approvalRequests).mockReturnValue([{ id: 'a' }] as never);
+    const waiting = line(at('manual', 6), clock(true));
+    expect(waiting).toContain('data-agenda="waiting"');
+    expect(waiting).toMatch(/<button[^>]*>결재함<\/button>/);
+    expect(waiting).not.toContain('disabled');
+  });
+
+  it('is gone once the career has ended, where the game-over page stands instead', () => {
+    const w = at('automatic');
+    w.ended = 'owner';
+    expect(line(w)).toBe('');
+    show(w);
+    expect(
+      renderToStaticMarkup(createElement(ClubHub, { w, client, controller: clock() })),
+    ).not.toContain('data-home-part="agenda"');
   });
 });

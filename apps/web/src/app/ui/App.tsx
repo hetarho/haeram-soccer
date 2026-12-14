@@ -337,7 +337,13 @@ const ConnectedStart = memo(function ConnectedStart({
     />
   );
 });
-const ConnectedDashboard = memo(function ConnectedDashboard({ client }: { client: GameClient }) {
+const ConnectedDashboard = memo(function ConnectedDashboard({
+  client,
+  controller,
+}: {
+  client: GameClient;
+  controller: ProgressionController;
+}) {
   useTextLocale();
   const state = useContentState();
   const w = state.view!.world;
@@ -350,7 +356,7 @@ const ConnectedDashboard = memo(function ConnectedDashboard({ client }: { client
         </div>
       }
     >
-      <ClubHub w={w} client={client} />
+      <ClubHub w={w} client={client} controller={controller} />
     </Suspense>
   );
 });
@@ -1176,7 +1182,7 @@ export function App() {
                           hidden={contentPage !== 'dashboard'}
                           inert={changingView}
                         >
-                          <ConnectedDashboard client={client} />
+                          <ConnectedDashboard client={client} controller={controller} />
                         </div>
                       ),
                     )}

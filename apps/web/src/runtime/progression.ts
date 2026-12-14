@@ -200,6 +200,15 @@ export function approvalStanding(w: World, id: string) {
     ? { overdue: false, label: `D-${left}` }
     : { overdue: true, label: sourceMessage('copy.progression.f2ff49929c', { p0: 1 - left }) };
 }
+/** The standing of the request in `items` nearest its 결재 기한, as the queue reads it (→WEB-100). */
+export function nearestStanding(w: World, items: readonly { id: string }[] = approvalRequests(w)) {
+  const nearest = items.reduce<{ id: string } | undefined>(
+    (best, item) =>
+      !best || approvalDeadline(w, item.id) < approvalDeadline(w, best.id) ? item : best,
+    undefined,
+  );
+  return nearest && approvalStanding(w, nearest.id);
+}
 /** How many of `items` are past their 결재 기한, and the squad morale they cost a settled round. */
 export function overdueSummary(w: World, items: readonly { id: string }[] = approvalRequests(w)) {
   const overdue = items.filter((item) => isOverdue(w, item.id)).length;
@@ -632,6 +641,17 @@ export class ProgressionController {
     } finally {
       this.inFlight = false;
     }
+  }
+  /**
+   * Home's line opens the match-eve report the stopped automatic clock is waiting on (→WEB-11):
+   * the event center turns the request into the open report. It sends no command; manual mode
+   * reopens the report through 다음 이벤트 instead (→WEB-83).
+   */
+  openMatchReport() {
+    const w = gameStore.getSnapshot().view?.world;
+    if (this.mode !== 'automatic' || this.store.getState().running || !w || !pendingMatchReport(w))
+      return;
+    this.store.setState((progress) => ({ eventRequest: progress.eventRequest + 1 }));
   }
   /**
    * The owner sat down in the office: a running automatic clock stops as the owner's own stop,

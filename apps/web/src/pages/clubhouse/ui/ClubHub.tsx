@@ -1,7 +1,8 @@
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useEffect, useId, useState } from 'react';
-import type { World } from '../../../../../../packages/contracts/src/types';
+import type { Fixture, World } from '../../../../../../packages/contracts/src/types';
+import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 import {
   fixtureDate,
   fixtureDay,
@@ -24,8 +25,20 @@ import { competitionLabel, number } from '../../../presentation/format';
 import { clubSituation } from '../../../entities/player';
 import type { GameClient } from '../../../runtime/client';
 import { useGameState } from '../../../runtime/store';
-import { openCupSeason, openPrimary, useNavigation } from '../../../shared/routing/state';
-import { approvalRequests, overdueSummary } from '../../../runtime/progression';
+import {
+  openApprovalInbox,
+  openCupSeason,
+  openPrimary,
+  useNavigation,
+} from '../../../shared/routing/state';
+import {
+  approvalRequests,
+  overdueSummary,
+  useProgression,
+  type ProgressionController,
+} from '../../../runtime/progression';
+import { useUnfinishedPlayback } from '../../../runtime/matchView';
+import { ownerAgenda } from '../lib/ownerAgenda';
 import { currentCupBriefings } from '../../../shared/routing/competitionNavigation';
 import { ClubLink } from '../../../entities/club';
 import { StrategyPanel } from '../../../features/match-prep';
@@ -38,6 +51,14 @@ import { Card } from '../../../shared/ui/Card';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { HomeAwayBadge } from '../../../shared/ui/HomeAwayBadge';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
+
+/** A fixture's scheduled date in the display locale, as NEXT MATCH reads it. */
+function fixtureDateText(locale: ReturnType<typeof useTextLocale>, w: World, fixture: Fixture) {
+  return (
+    locale?.formatters.gameDate(seasonDayUtc(fixture.year, fixtureDay(fixture))) ??
+    fixtureDate(w, fixture)
+  );
+}
 
 export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => void }) {
   const locale = useTextLocale();
@@ -72,10 +93,7 @@ export function NextMatchCard({ w, onPrepare }: { w: World; onPrepare: () => voi
             </h3>
             {next && (
               <p className={s.fixtureFacts}>
-                <span>
-                  {locale?.formatters.gameDate(seasonDayUtc(next.year, fixtureDay(next))) ??
-                    fixtureDate(w, next)}
-                </span>
+                <span>{fixtureDateText(locale, w, next)}</span>
                 {formation && (
                   <span>
                     {richMessage('home.fixture.currentTactic', {
@@ -349,7 +367,119 @@ export function OfficeTeam({ w }: { w: World }) {
   );
 }
 
-export function ClubHub({ w, client }: { w: World; client: GameClient }) {
+/**
+ * Home's first block (→WEB-11): one line stating the single most urgent owner matter from the
+ * shown day's facts, with at most one action. It reads while the clock runs, as the controls'
+ * 결재함 does, and states a report only once the clock has stopped on its day (→WEB-97).
+ */
+export function OwnerLine({ w, controller }: { w: World; controller: ProgressionController }) {
+  const locale = useTextLocale();
+  const shown = useGameState((state) => state.view?.world) ?? w;
+  const stopping = useGameState((state) => !!state.clockRunning);
+  const running = useProgression(controller, (state) => state.running) || stopping;
+  const observing = !!useUnfinishedPlayback();
+  if (careerEnded(shown)) return null;
+  const agenda = ownerAgenda(shown, { stopped: !running, observing });
+  const opponent = (id?: string) => {
+    const club = id ? shown.clubs.find((c) => c.id === id) : undefined;
+    return club && <bdi>{club.name}</bdi>;
+  };
+  const inbox = (
+    <button
+      type="button"
+      data-ui="primary"
+      aria-haspopup="dialog"
+      onClick={(event) => {
+        event.currentTarget.focus();
+        openApprovalInbox(event.currentTarget);
+      }}
+    >
+      {richMessage('copy.ApprovalButtons.216a759610')}
+    </button>
+  );
+  const view =
+    agenda.kind === 'overdue'
+      ? {
+          lead: richMessage('copy.ApprovalButtons.12b1f0f7b7', { p0: number(agenda.count) }),
+          statement: richMessage('home.agenda.overdue', { morale: number(agenda.morale) }),
+          action: inbox,
+        }
+      : agenda.kind === 'waiting'
+        ? {
+            lead: richMessage('home.agenda.waiting.lead', { count: number(agenda.count) }),
+            statement: richMessage('home.agenda.waiting', {
+              deadline: <bdi>{agenda.deadline}</bdi>,
+            }),
+            action: inbox,
+          }
+        : agenda.kind === 'match-eve'
+          ? {
+              lead: richMessage('copy.OwnerOfficeView.281583de02'),
+              statement: richMessage('home.agenda.matchEve', {
+                opponent: opponent(agenda.opponent),
+              }),
+              // Manual mode reopens the report through 다음 이벤트 (→WEB-83).
+              action: agenda.automatic && (
+                <button
+                  type="button"
+                  data-ui="primary"
+                  aria-haspopup="dialog"
+                  onClick={() => controller.openMatchReport()}
+                >
+                  {richMessage('home.agenda.openReport')}
+                </button>
+              ),
+            }
+          : agenda.kind === 'window'
+            ? {
+                lead: richMessage('home.agenda.window.lead'),
+                // Answered on its own event card, so the line carries no action.
+                statement: richMessage('home.agenda.window', { window: agenda.title }),
+                action: undefined,
+              }
+            : {
+                lead: richMessage('home.agenda.clear.lead'),
+                statement: agenda.fixture
+                  ? richMessage('home.agenda.clear', {
+                      date: fixtureDateText(locale, shown, agenda.fixture),
+                      opponent: opponent(agenda.opponent),
+                    })
+                  : richMessage('home.agenda.clear.noFixture'),
+                note: agenda.automatic && richMessage('delegation.automatic.manualOnly'),
+                action: undefined,
+              };
+  return (
+    <section
+      className={s.agenda}
+      data-home-part="agenda"
+      data-agenda={agenda.kind}
+      data-tone={agenda.kind === 'overdue' ? 'warn' : undefined}
+      aria-label={displayMessage('home.agenda.label')}
+    >
+      <p className={s.agendaText}>
+        <b className={s.agendaLead}>{view.lead}</b> <span>{view.statement}</span>
+        {'note' in view && view.note && (
+          <>
+            {' '}
+            <span className={s.agendaNote}>{view.note}</span>
+          </>
+        )}
+      </p>
+      {view.action && <div className={s.agendaActions}>{view.action}</div>}
+    </section>
+  );
+}
+
+export function ClubHub({
+  w,
+  client,
+  controller,
+}: {
+  w: World;
+  client: GameClient;
+  /** The clock the line reads and reopens a report through; a story without one has no line. */
+  controller?: ProgressionController;
+}) {
   useTextLocale();
   // Home stays mounted while hidden: only leaving it matters, not moves between other pages.
   const away = useNavigation((state) => state.page !== 'dashboard');
@@ -368,6 +498,7 @@ export function ClubHub({ w, client }: { w: World; client: GameClient }) {
       data-home-active={!away}
       aria-label={displayMessage('copy.ClubHub.463aec347d')}
     >
+      {controller && <OwnerLine w={w} controller={controller} />}
       <SeasonCard w={w} active={!away} />
       <NextMatchCard w={w} onPrepare={() => setPreparing(true)} />
       <OfficeEntrance w={w} />

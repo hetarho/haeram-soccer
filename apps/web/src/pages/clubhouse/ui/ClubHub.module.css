@@ -1,7 +1,7 @@
 .hub {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'header' 'fixture' 'state' 'areas';
+  grid-template-areas: 'agenda' 'header' 'fixture' 'state' 'areas';
   align-content: start;
   gap: 16px;
   width: 100%;
@@ -53,6 +53,56 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--display);
+}
+
+/*
+ * Home's first line (→WEB-11): a bold lead, the matter in a sentence and its one action. A quiet
+ * rule marks it, not a card; the warning colour marks overdue approvals as the 결재함 does.
+ */
+.agenda {
+  grid-area: agenda;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 2px 0 2px 12px;
+  border-inline-start: 3px solid var(--accent);
+}
+.agenda[data-tone='warn'] {
+  border-inline-start-color: var(--danger);
+}
+.agendaText {
+  flex: 1 1 18rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.agendaLead {
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--accent-text);
+}
+.agenda[data-tone='warn'] .agendaLead {
+  color: var(--danger);
+}
+.agendaNote {
+  color: var(--text-muted);
+}
+.agendaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+.hub .agendaActions > button {
+  min-height: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
 }
 
 .areas {

@@ -7166,6 +7166,18 @@ export const sourceMessages = {
   'office.area.factor': '{effect} · {source}',
   'home.strategy.delegatedTo': '{post} 위임',
   'home.fixture.currentTactic': '현재 전술 {formation} · {tactic}',
+  'home.agenda.label': '구단주 현안',
+  'home.agenda.overdue':
+    '기한을 넘긴 결재예요. 라운드가 끝날 때마다 선수단 분위기가 {morale} 떨어져요.',
+  'home.agenda.waiting.lead': '결재 대기 {count}건',
+  'home.agenda.waiting': '가장 급한 결재의 기한: {deadline}',
+  'home.agenda.matchEve': '내일 {opponent}전 보고가 올라왔어요.',
+  'home.agenda.openReport': '보고 열기',
+  'home.agenda.window.lead': '새 보고',
+  'home.agenda.window': '{window} 보고가 올라왔어요.',
+  'home.agenda.clear.lead': '결재·보고 없음',
+  'home.agenda.clear': '다음 경기는 {date} {opponent}전이에요.',
+  'home.agenda.clear.noFixture': '다음 경기 일정은 아직 없어요.',
   'home.areas.label': '구단 운영 분야',
   'copy.free_agents.b9563581fa': '{p0} 자유계약 입단',
   'copy.free_agents.66f9dc1d1c':
