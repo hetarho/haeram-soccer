@@ -6537,6 +6537,7 @@
     "office.strategy.applied": "Toegepast · {from} → {to}",
     "office.strategy.moved": "Ook gewijzigd",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "Naar het kantoor van de eigenaar, instellingen {group}",
     "office.strategy.debutInfluence": "Debuutmoment op het strategiebord",
     "office.strategy.feeInfluence": "De scoutingmethode en het verkoopbeleid op het strategiebord werken door. Het wervingsbeleid zelf geeft geen toeslag of korting op de transfersom.",

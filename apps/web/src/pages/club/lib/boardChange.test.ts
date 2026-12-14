@@ -3,7 +3,7 @@ import { careerWorld } from '../../../../../../packages/engine/src/career.testki
 import { operate } from '../../../../../../packages/engine/src/index';
 import { isDelegated, settingsOf } from '../../../../../../packages/engine/src/responsibilities';
 import { boardRows } from '../ui/StrategyBoard';
-import { boardChange, type BoardRow } from './boardChange';
+import { boardChange, editSpan, type BoardRow } from './boardChange';
 
 const rows = (values: Record<string, number>): BoardRow[] =>
   Object.entries(values).map(([id, value]) => ({ id, label: id, value, name: `step ${value}` }));
@@ -25,6 +25,19 @@ describe('what a change on the strategy board moved (→WEB-116)', () => {
     const change = boardChange(rows({ a: 1, b: 2, c: 3 }), rows({ a: 1, b: 3, c: 4 }), 'a');
     expect(change?.control).toEqual({ id: 'a', label: 'a', from: 'step 1', to: 'step 1' });
     expect(change?.moved.map(({ id }) => id)).toEqual(['b', 'c']);
+  });
+
+  it('spans an edit of several commands, leaving out a publication between them', () => {
+    // Command 1 moves a and b; another publication moves c; command 2 moves a on and b back.
+    const steps = [
+      { before: rows({ a: 1, b: 1, c: 1 }), after: rows({ a: 2, b: 2, c: 1 }) },
+      { before: rows({ a: 2, b: 2, c: 5 }), after: rows({ a: 3, b: 1, c: 5 }) },
+    ];
+    const span = editSpan(steps, 'a');
+    expect(boardChange(span.before, span.after, 'a')).toEqual({
+      control: { id: 'a', label: 'a', from: 'step 1', to: 'step 3' },
+      moved: [],
+    });
   });
 
   it("names an owner-held dial's change alone on a real board", () => {

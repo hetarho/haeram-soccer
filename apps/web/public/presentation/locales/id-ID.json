@@ -6534,6 +6534,7 @@
     "office.strategy.applied": "Diterapkan · {from} → {to}",
     "office.strategy.moved": "Ikut berubah",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "Ke kantor pemilik, pengaturan {group}",
     "office.strategy.debutInfluence": "Waktu debut di papan strategi",
     "office.strategy.feeInfluence": "Cara pemanduan bakat dan kebijakan penjualan di papan strategi berpengaruh. Kebijakan perekrutan sendiri tidak menaikkan atau menurunkan biaya transfer.",

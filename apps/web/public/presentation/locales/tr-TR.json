@@ -6537,6 +6537,7 @@
     "office.strategy.applied": "Uygulandı · {from} → {to}",
     "office.strategy.moved": "Birlikte değişenler",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "Kulüp sahibi ofisine, {group} ayarları",
     "office.strategy.debutInfluence": "Strateji panosundaki çıkış zamanı",
     "office.strategy.feeInfluence": "Strateji panosundaki scouting yöntemi ve satış politikası bonservis bedelini etkiler. Alım politikası tek başına bedeli artırmaz veya düşürmez.",

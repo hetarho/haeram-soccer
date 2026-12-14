@@ -6540,6 +6540,7 @@
     "office.strategy.applied": "Appliqué · {from} → {to}",
     "office.strategy.moved": "A aussi changé",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "Au bureau du propriétaire, réglages {group}",
     "office.strategy.debutInfluence": "Moment des débuts dans le tableau stratégique",
     "office.strategy.feeInfluence": "Le mode de recrutement et la politique de vente du tableau stratégique jouent sur le montant. La politique de recrutement elle-même ne majore ni ne réduit l'indemnité de transfert.",

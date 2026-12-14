@@ -125,14 +125,15 @@ test('a board popover states the drafted step’s cost, then what the change mov
   await expect(cost).toContainText('이 항목 연간 투자');
   await expect(cost).toContainText('다음 라운드 지출');
   await expect(cost).toContainText('증가');
-  await expect(popover.getByTestId('board-step-preview')).toBeInViewport();
+  // The whole popover, not just part of it, lies inside the 360x740 view.
+  await expect(popover).toBeInViewport({ ratio: 1 });
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
   await slider.dispatchEvent('change');
   const result = popover.getByTestId('board-step-result');
   await expect(result).toContainText(/^적용됨 · .+ → .+$/);
   await expect(result.locator('li')).toHaveCount(0);
   await expect(popover.getByTestId('board-step-preview')).toHaveCount(0);
-  await expect(result).toBeInViewport();
+  await expect(popover).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Escape');
   await expect(popover).toHaveCount(0);
 
@@ -143,6 +144,6 @@ test('a board popover states the drafted step’s cost, then what the change mov
   const moved = request.getByTestId('board-step-result');
   await expect(moved).toContainText('함께 바뀐 설정');
   await expect(moved.locator('li')).toHaveText([/^영입 기조 · /, /^단장·감독 지원 · /]);
-  await expect(moved).toBeInViewport();
+  await expect(request.getByRole('group')).toBeInViewport({ ratio: 1 });
   expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
 });

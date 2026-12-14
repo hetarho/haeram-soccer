@@ -6540,6 +6540,7 @@
     "office.strategy.applied": "Applicato · {from} → {to}",
     "office.strategy.moved": "Cambiato anche",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "All'ufficio del proprietario, impostazioni {group}",
     "office.strategy.debutInfluence": "Momento del debutto nel pannello strategico",
     "office.strategy.feeInfluence": "Agiscono lo stile di scouting e la politica di vendita del pannello strategico sul costo del trasferimento. La politica di reclutamento in sé non aggiunge maggiorazioni né sconti.",

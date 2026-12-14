@@ -48,3 +48,33 @@ export function boardChange(
     moved: moves.filter((move) => move.id !== control),
   };
 }
+
+/** One command of an edit: the board before the world it acted on and after the world it published. */
+export interface BoardStep {
+  before: readonly BoardRow[];
+  after: readonly BoardRow[];
+}
+
+/**
+ * The rows an edit of several commands moved, as one before and after for `boardChange`: each row
+ * as it read before the first command that moved it and after the last. A publication between the
+ * commands is no command of the edit, so what it moved alone is left out.
+ */
+export function editSpan(steps: readonly BoardStep[], control: string) {
+  const first = new Map<string, BoardRow>();
+  const last = new Map<string, BoardRow>();
+  for (const { before, after } of steps) {
+    const previous = new Map(before.map((row) => [row.id, row]));
+    for (const row of after) {
+      const old = previous.get(row.id);
+      if (!old || (old.value === row.value && row.id !== control)) continue;
+      if (!first.has(row.id)) first.set(row.id, old);
+      last.set(row.id, row);
+    }
+  }
+  const ids = (steps.at(-1)?.after ?? []).map(({ id }) => id).filter((id) => last.has(id));
+  return {
+    before: ids.map((id) => first.get(id)!),
+    after: ids.map((id) => last.get(id)!),
+  };
+}

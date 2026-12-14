@@ -6537,6 +6537,7 @@
     "office.strategy.applied": "Applied · {from} → {to}",
     "office.strategy.moved": "Also changed",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "To the owner's office, {group} settings",
     "office.strategy.debutInfluence": "Debut timing on the strategy board",
     "office.strategy.feeInfluence": "The scouting and sales cards on the strategy board influence the fee. The recruitment policy itself adds no surcharge or discount.",

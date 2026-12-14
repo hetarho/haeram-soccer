@@ -1,4 +1,13 @@
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import {
   message as sourceMessage,
   type SourceMessageId,
@@ -69,6 +78,7 @@ import { richMessage } from '../../../presentation/LocalizedMessage';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import type { GameClient } from '../../../runtime/client';
 import type { OfficeRead } from '../../../runtime/officeRead';
+import { gameStore } from '../../../runtime/store';
 import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
 import { useStoppedRead } from '../../../shared/lib/useStoppedRead';
 import { rowInForce } from '../../../shared/routing/areas';
@@ -81,7 +91,14 @@ import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { Money } from '../../../shared/ui/Money';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 import s from '../../../shared/ui/styles/InvestmentView.module.css';
-import { boardChange, type BoardChange, type BoardRow } from '../lib/boardChange';
+import {
+  boardChange,
+  editSpan,
+  type BoardChange,
+  type BoardRow,
+  type BoardStep,
+} from '../lib/boardChange';
+import { popoverPlace, type PopoverPlace } from '../lib/popoverPlace';
 import { spendingRound, stepCostChange, stepFigures, type StepFigures } from '../lib/stepCost';
 import { AREA_FACILITY, FacilityCardValue, FacilityUpgrade } from './FacilityWork';
 import { OfficeEffects } from './OfficeEffects';
@@ -711,7 +728,7 @@ function CardControlRow({
 }) {
   useTextLocale();
   const [open, setOpen] = useState(false);
-  const [align, setAlign] = useState<'start' | 'end'>('start');
+  const [place, setPlace] = useState<PopoverPlace>();
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -734,6 +751,23 @@ function CardControlRow({
       document.removeEventListener('keydown', escape);
     };
   }, [open]);
+  // Measured on the board before the popover paints, and again when the board's width changes.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const board = root.current?.closest('[data-testid="strategy-board"]');
+    if (!root.current || !board) return;
+    const measure = () => {
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      setPlace(
+        popoverPlace(root.current!.getBoundingClientRect(), board.getBoundingClientRect(), rem),
+      );
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(board);
+    return () => observer.disconnect();
+  }, [open]);
   const index = Math.max(
     0,
     control.options.findIndex((option) => option.value === control.value),
@@ -746,18 +780,7 @@ function CardControlRow({
         className={s.requestButton}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        onClick={(event) => {
-          // The popover opens toward the board's wider side, measured on the board itself.
-          const rect = event.currentTarget.getBoundingClientRect();
-          const area = event.currentTarget
-            .closest('[data-testid="strategy-board"]')
-            ?.getBoundingClientRect();
-          const middle = area ? area.left + area.width / 2 : window.innerWidth / 2;
-          const right = rect.left + rect.width / 2 > middle;
-          const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
-          setAlign(right !== rtl ? 'end' : 'start');
-          setOpen(!open);
-        }}
+        onClick={() => setOpen(!open)}
       >
         <span className={s.requestName}>{localizeValue(control.label)}</span>
         {control.delegated !== undefined ? (
@@ -784,9 +807,16 @@ function CardControlRow({
         <div
           id={id}
           className={s.requestPopover}
-          data-align={align}
           role="group"
           aria-label={localizeValue(control.label)}
+          style={
+            place &&
+            ({
+              '--popover-left': `${place.left}px`,
+              '--popover-width': `${place.width}px`,
+              '--popover-arrow': `${place.arrow}px`,
+            } as CSSProperties)
+          }
         >
           <ControlEditor client={client} control={control} w={w} office={office} />
         </div>
@@ -795,10 +825,15 @@ function CardControlRow({
   );
 }
 
-/** The steps sent from one settle until the last queued one settles, and the board before them. */
+/**
+ * One edit: the steps sent from one settle until the last queued one settles, each command's
+ * board before and after the world it published. It belongs to its world and to this popover's
+ * `epoch`; once either ends, nothing more is sent for it and it states nothing.
+ */
 interface SendChain {
+  epoch: number;
   world: string;
-  before: BoardRow[];
+  steps: BoardStep[];
   applied: boolean;
 }
 
@@ -810,8 +845,9 @@ interface SendChain {
  *
  * Under the control it states what the drafted step does and costs against the applied one, and
  * once a change applies, the old and new value with every other board row it moved (→WEB-116).
- * That result lasts until another step is drafted or the popover closes; a world change or the
- * clock starting ends it and any send still waiting.
+ * That result lasts until another step is drafted or the popover closes. Closing the popover,
+ * leaving the board, another world or the clock starting ends the edit: a command already sent
+ * settles, but nothing queued or waiting behind it is sent and no result is stated.
  */
 function ControlEditor({
   client,
@@ -826,7 +862,14 @@ function ControlEditor({
 }) {
   useTextLocale();
   const [draft, setDraft] = useState(control.value);
-  useEffect(() => setDraft(control.value), [control.value]);
+  /** The step the owner drafted himself and has not seen applied yet. */
+  const drafted = useRef<ControlValue | undefined>(undefined);
+  // The applied value replaces the draft unless the owner holds a newer one of his own.
+  useEffect(() => {
+    if (drafted.current !== undefined && drafted.current !== control.value) return;
+    drafted.current = undefined;
+    setDraft(control.value);
+  }, [control.value]);
   const [asking, setAsking] = useState<{ value: ControlValue; takeBack: TakeBack }>();
   const [result, setResult] = useState<BoardChange>();
   const action = useClubSettingAction(client);
@@ -835,17 +878,25 @@ function ControlEditor({
   latest.current = control;
   const world = useRef(w);
   world.current = w;
-  /** The step the owner last drafted himself; the world's own updates of the draft don't count. */
-  const drafted = useRef<ControlValue | undefined>(undefined);
+  const shown = useRef(draft);
+  shown.current = draft;
   const sending = useRef(false);
   const queued = useRef<ControlValue | undefined>(undefined);
   const chain = useRef<SendChain | undefined>(undefined);
+  const epoch = useRef(0);
   const box = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
-  // What this popover waits for belongs to its world and a stopped clock: either ending drops it.
-  useEffect(() => {
+  /** Ends the edit under way: what it queued is dropped and its sends issue nothing more. */
+  const end = () => {
+    epoch.current += 1;
     chain.current = undefined;
     queued.current = undefined;
+  };
+  // The popover closing or the board leaving ends the edit.
+  useEffect(() => end, []);
+  // So do another world and the clock starting; the result belongs to the world it read.
+  useEffect(() => {
+    end();
     setResult(undefined);
   }, [w.id, running]);
   useEffect(() => {
@@ -853,27 +904,50 @@ function ControlEditor({
     setAsking(undefined);
     setDraft(latest.current.value);
   }, [w.id]);
+  const live = (mine: SendChain) =>
+    chain.current === mine &&
+    mine.epoch === epoch.current &&
+    (client.state?.view?.world.id ?? mine.world) === mine.world;
   const begin = () => {
-    chain.current ??= {
-      world: world.current.id,
-      before: boardRows(world.current),
-      applied: false,
-    };
+    chain.current ??= { epoch: epoch.current, world: world.current.id, steps: [], applied: false };
     return chain.current;
   };
-  /** Once the last step settles: the board after the world it published, against before. */
+  /**
+   * Sends one command of the edit and records the board before the world it acted on (the last
+   * one published before its reply) and after the world its reply published.
+   */
+  const issue = async (mine: SendChain, command: Command, success: string) => {
+    const seen: World[] = [];
+    const now = gameStore.getState().view?.world;
+    if (now) seen.push(now);
+    const unsubscribe = gameStore.subscribe((state) => {
+      const next = state.view?.world;
+      if (next && next !== seen.at(-1)) seen.push(next);
+    });
+    let applied = false;
+    try {
+      applied = await action.apply(command, success, { quiet: true });
+    } finally {
+      unsubscribe();
+    }
+    const [before, after] = seen.slice(-2);
+    if (applied && before && after && before.id === mine.world && after.id === mine.world)
+      mine.steps.push({ before: boardRows(before), after: boardRows(after) });
+    return applied;
+  };
+  /** Once the edit's last step settles: what its commands moved, unless a newer draft is held. */
   const finish = () => {
     const done = chain.current;
     chain.current = undefined;
-    const after = client.state?.view?.world;
-    if (!done?.applied || !after || after.id !== done.world) return;
-    const rows = boardRows(after);
-    const now = rows.find((row) => row.id === latest.current.id)?.value;
-    // A step drafted meanwhile and not yet sent replaces the result.
+    if (drafted.current === latest.current.value) drafted.current = undefined;
+    if (!done || done.epoch !== epoch.current || !done.applied || !done.steps.length) return;
+    const span = editSpan(done.steps, latest.current.id);
+    const now = done.steps.at(-1)!.after.find((row) => row.id === latest.current.id)?.value;
     if (drafted.current !== undefined && drafted.current !== now) return;
-    setResult(boardChange(done.before, rows, latest.current.id));
+    drafted.current = undefined;
+    setResult(boardChange(span.before, span.after, latest.current.id));
   };
-  const send = async (value: ControlValue) => {
+  const send = async (value: ControlValue): Promise<void> => {
     if (sending.current) {
       begin();
       queued.current = value;
@@ -885,26 +959,39 @@ function ControlEditor({
     const name = control.options.find((option) => option.value === value)?.name ?? '';
     let applied = false;
     try {
-      applied = await action.apply(control.command(value), control.success(value, name), {
-        quiet: true,
-      });
+      applied = await issue(mine, control.command(value), control.success(value, name));
     } finally {
       sending.current = false;
     }
-    if (applied && chain.current === mine) mine.applied = true;
+    if (!live(mine)) {
+      // This edit ended while its command was out: it sends nothing more. A step drafted and
+      // settled since belongs to the edit that replaced it.
+      if (chain.current === mine) chain.current = undefined;
+      const next = queued.current;
+      if (next !== undefined && chain.current && chain.current.epoch === epoch.current) {
+        queued.current = undefined;
+        return send(next);
+      }
+      return;
+    }
+    if (applied) mine.applied = true;
     const next = queued.current;
     queued.current = undefined;
-    if (next !== undefined) void send(next);
-    else finish();
+    if (next !== undefined) return send(next);
+    finish();
   };
   const takeBack = async (value: ControlValue, release: TakeBack) => {
-    begin();
-    if (release.command && (await action.apply(release.command, '', { quiet: true })))
-      await send(value);
-    else {
-      finish();
-      setDraft(latest.current.value);
+    const mine = begin();
+    const released = !!release.command && (await issue(mine, release.command, ''));
+    // Closed, left or overtaken while the work was being taken back: the change is not sent.
+    if (!live(mine)) {
+      if (chain.current === mine) chain.current = undefined;
+      return;
     }
+    if (released) return send(value);
+    finish();
+    drafted.current = undefined;
+    setDraft(latest.current.value);
   };
   const change = (value: ControlValue) => {
     const release = latest.current.takeBack;
@@ -919,9 +1006,10 @@ function ControlEditor({
     setAsking(undefined);
     setDraft(latest.current.value);
   };
-  /** A drafted step replaces the last result. */
+  /** A newly drafted step replaces the last result; pressing the step already drafted keeps it. */
   const draftStep = (value: ControlValue) => {
     drafted.current = value;
+    if (value === shown.current) return;
     setDraft(value);
     setResult(undefined);
   };
@@ -1069,11 +1157,9 @@ function StepResult({ change }: { change: BoardChange }) {
   const { control, moved } = change;
   return (
     <>
-      {control.from !== control.to && (
-        <p>
-          <b>{displayMessage('office.strategy.applied', { from: control.from, to: control.to })}</b>
-        </p>
-      )}
+      <p>
+        <b>{displayMessage('office.strategy.applied', { from: control.from, to: control.to })}</b>
+      </p>
       {moved.length > 0 && (
         <>
           <p className={s.movedTitle}>{displayMessage('office.strategy.moved')}</p>

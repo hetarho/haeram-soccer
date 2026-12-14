@@ -6549,6 +6549,7 @@
     "office.strategy.applied": "تم التطبيق · {from} ← {to}",
     "office.strategy.moved": "تغيّر أيضًا",
     "office.strategy.movedRow": "{setting} · {from} ← {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "إلى مكتب المالك، إعدادات {group}",
     "office.strategy.debutInfluence": "موعد الظهور الأول في لوحة الاستراتيجية",
     "office.strategy.feeInfluence": "يؤثر أسلوب الاستكشاف وسياسة البيع في لوحة الاستراتيجية على رسوم الانتقال. أما سياسة التعاقد نفسها فلا تزيد الرسوم ولا تخفضها.",

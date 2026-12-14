@@ -7165,6 +7165,7 @@ export const sourceMessages = {
   'office.strategy.applied': '적용됨 · {from} → {to}',
   'office.strategy.moved': '함께 바뀐 설정',
   'office.strategy.movedRow': '{setting} · {from} → {to}',
+  'office.strategy.effectValue': '{effect} {value}',
   'office.link.group': '구단주 사무실로, {group} 설정',
   'office.strategy.debutInfluence': '전략판의 데뷔 시점',
   'office.strategy.feeInfluence':

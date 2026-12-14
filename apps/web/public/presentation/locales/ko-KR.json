@@ -6534,6 +6534,7 @@
     "office.strategy.applied": "적용됨 · {from} → {to}",
     "office.strategy.moved": "함께 바뀐 설정",
     "office.strategy.movedRow": "{setting} · {from} → {to}",
+    "office.strategy.effectValue": "{effect} {value}",
     "office.link.group": "구단주 사무실로, {group} 설정",
     "office.strategy.debutInfluence": "전략판의 데뷔 시점",
     "office.strategy.feeInfluence": "전략판의 스카우팅 방식과 매각 기조가 작용합니다. 영입 기조 자체는 이적료를 할증하거나 할인하지 않습니다.",
