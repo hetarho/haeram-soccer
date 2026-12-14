@@ -94,7 +94,7 @@
 | pg01-match | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-01T02:35:41.053Z | [history](work/pg01-match.json) |
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 | tk12 | 2 | 22 | 22 | 0 | 0 | 0 | 0 | 2026-12-12T12:09:04.777Z | [history](work/tk12.json) |
-| wd14 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-14T18:16:09.282Z | [history](work/wd14.json) |
+| wd14 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-14T18:16:37.999Z | [history](work/wd14.json) |
 
 ## next
 - wd14 (261215): T1182–T1186 are integrated and archived. Findings F6–F12 in review/owner-next-action-261214 wait for the owner. See [report](reports/261215-wd14.md).

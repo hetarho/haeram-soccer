@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-14T18:16:09.282Z",
-  "sourceCommit": "df92f6ad8fbb70a745256bb4d295bf561bc952cb",
+  "snapshotAt": "2026-12-14T18:16:37.999Z",
+  "sourceCommit": "eb8a3565340bfcfcd91b34023e323e3e161b68f0",
   "group": {
     "id": "wd14",
     "branch": "gusta-session-self-improve-wd14-18b1e7c2",
@@ -11,6 +11,25 @@
       "workers": 3,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "eb8a3565340bfcfcd91b34023e323e3e161b68f0",
+      "at": "2026-12-14T18:16:35.388Z",
+      "verified": false,
+      "owner": {
+        "tag": "wd14",
+        "branch": "gusta-session-self-improve-wd14-18b1e7c2"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -4477,6 +4496,35 @@
         "status": "integrated",
         "integratedCommit": "df92f6ad8fbb70a745256bb4d295bf561bc952cb",
         "integratedAt": "2026-12-14T18:15:55.544Z"
+      }
+    },
+    {
+      "sequence": 2003,
+      "at": "2026-12-14T18:16:35.417Z",
+      "type": "group",
+      "group": "wd14",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "eb8a3565340bfcfcd91b34023e323e3e161b68f0",
+          "at": "2026-12-14T18:16:35.388Z",
+          "verified": false,
+          "owner": {
+            "tag": "wd14",
+            "branch": "gusta-session-self-improve-wd14-18b1e7c2"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
