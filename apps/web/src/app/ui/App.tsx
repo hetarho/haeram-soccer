@@ -46,6 +46,7 @@ import { ClubCrest } from '../../entities/club';
 import { GameOver } from '../../pages/game-over';
 import { ProgressControls } from '../../widgets/progress-controls';
 import { guideNavigation } from '../../widgets/play-guide/logic';
+import { useLineLaunchers } from '../../pages/clubhouse/logic';
 import { LiveSeason } from '../../pages/journal';
 // The clubhouse loads when a game is ready, outside the start/slot entry.
 const ClubHub = lazy(() =>
@@ -802,6 +803,12 @@ export function App() {
   const openMenu = useCallback(() => setMoreOpen(true), []);
   // The menu and home's first line open the one guide; nothing opens it by itself (→WEB-16).
   const openGuide = useCallback(() => setGuideOpen(true), []);
+  // The menu's row goes with the menu before the guide closes: the HUD menu takes its focus back.
+  const launchGuide = useLineLaunchers(guideOpen);
+  const openMenuGuide = useCallback(() => {
+    const row = document.activeElement;
+    launchGuide('guide', row instanceof HTMLElement ? row : document.body, openGuide);
+  }, [launchGuide, openGuide]);
   useEffect(() => {
     try {
       if (!isSecureContext || !crypto.subtle || !crypto.randomUUID)
@@ -1310,7 +1317,7 @@ export function App() {
           <AppMenu
             onClose={() => setMoreOpen(false)}
             onNews={() => showNews('notifications')}
-            onGuide={openGuide}
+            onGuide={openMenuGuide}
             onGlossary={showGlossary}
             controller={playing ? controller : undefined}
             saveTools={

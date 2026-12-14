@@ -109,11 +109,13 @@ import { GameIndexStore } from '../adapters/games';
 import { memoryStorage } from './session';
 import { Dialog } from '../shared/ui/Dialog';
 import { FeedbackOverlay } from '../app/ui/FeedbackOverlay';
-import { CommunicationsCenter } from '../widgets/event-center';
+import { CommunicationsCenter, EventCenter } from '../widgets/event-center';
 import { OwnerOffice } from '../app/office/OwnerOfficeView';
 import { GlossaryHost } from '../app/ui/Glossary';
 import { useGlossary } from '../shared/ui/metricGlossary';
-import { PlayGuide, type GuideDestinations } from '../widgets/play-guide';
+import { guideNavigation, PlayGuide } from '../widgets/play-guide';
+import { ApprovalInboxHost, OfficeOverviewHost } from '../app/office/OfficeOverviewHost';
+import { activateTaskWorld, useNavigation } from '../shared/routing/state';
 import { ownLeagueIds } from '../entities/league';
 import { useTheme } from '../presentation/react';
 import app from '../shared/ui/styles/App.module.css';
@@ -1118,6 +1120,59 @@ function Alerts({ runtime }: { runtime: Runtime }) {
   );
 }
 
+/**
+ * What the game's own navigation opens from a preview, hosted inside it: the office overlay, the
+ * 결재함 queue over the sample's requests, and the page an action navigated to (`home` for home).
+ */
+function PreviewHosts({ runtime, home }: { runtime: Runtime; home?: ReactNode }) {
+  const { state, client, controller } = runtime;
+  const page = useNavigation((navigation) => navigation.page);
+  const [navigated, setNavigated] = useState(false);
+  // The queue and the office keep their open state in the sample career's task memory, as the
+  // shell's does for the career it shows.
+  const world = runtime.view.world.id;
+  useEffect(() => activateTaskWorld(world), [world]);
+  useEffect(() => useNavigation.subscribe(() => setNavigated(true)), []);
+  return (
+    <>
+      {localizeValue(
+        navigated &&
+          (page === 'dashboard' ? (
+            home
+          ) : (
+            <Rich page={page} state={state} client={client} controller={controller} />
+          )),
+      )}
+      <OfficeOverviewHost client={client} controller={controller} />
+      <ApprovalInboxHost client={client} controller={controller} />
+    </>
+  );
+}
+
+/**
+ * Home as the shell hosts it (→WEB-11): the hub, the shell's part of the event center that opens the
+ * match-eve report, and every surface its line and cards open. `nested` when another preview
+ * already hosts those surfaces.
+ */
+function HomePreview({
+  runtime,
+  onGuide,
+  nested = false,
+}: {
+  runtime: Runtime;
+  onGuide?: () => void;
+  nested?: boolean;
+}) {
+  const { client, controller } = runtime;
+  return (
+    <>
+      <ClubHub w={runtime.view.world} client={client} controller={controller} onGuide={onGuide} />
+      <EventCenter client={client} controller={controller} part="dialogs" />
+      {localizeValue(!nested && <PreviewHosts runtime={runtime} />)}
+    </>
+  );
+}
+
 export default function StoryRenderer({
   story,
   runtime,
@@ -1132,8 +1187,6 @@ export default function StoryRenderer({
   const w = runtime.view.world;
   const player = w.players[0];
   const [open, setOpen] = useState(true);
-  // The guide preview's own sample of the surface a step leads to (알림·뉴스 has its own host).
-  const [guideSurface, setGuideSurface] = useState<Exclude<keyof GuideDestinations, 'news'>>();
   const [menu, setMenu] = useState(false);
   const [preparing, setPreparing] = useState(false);
   let content: ReactNode;
@@ -1213,7 +1266,7 @@ export default function StoryRenderer({
         );
         break;
       case 'home':
-        content = <ClubHub w={w} client={client} controller={controller} />;
+        content = <HomePreview runtime={runtime} />;
         break;
       case 'home-cards':
         content = (
@@ -1444,14 +1497,7 @@ export default function StoryRenderer({
       case 'glossary':
         content = (
           <>
-            <button
-              onClick={() => {
-                setGuideSurface(undefined);
-                setOpen(true);
-              }}
-            >
-              {richMessage('copy.stories.16453c4409')}
-            </button>
+            <button onClick={() => setOpen(true)}>{richMessage('copy.stories.16453c4409')}</button>
             <button onClick={() => useGlossary.getState().show('xg')}>
               {richMessage('copy.stories.46370bec2e')}
             </button>
@@ -1459,44 +1505,20 @@ export default function StoryRenderer({
               open && (
                 <PlayGuide
                   controller={controller}
-                  destinations={{
-                    delegation: () => setGuideSurface('delegation'),
-                    strategy: () => setGuideSurface('strategy'),
-                    home: () => setGuideSurface('home'),
-                    news: () => useNewsSheet.getState().show('notifications'),
-                    academy: () => setGuideSurface('academy'),
-                  }}
+                  // The game's own routes: the preview hosts each surface they open, below.
+                  destinations={guideNavigation(() =>
+                    useNewsSheet.getState().show('notifications'),
+                  )}
                   onClose={() => setOpen(false)}
                 />
               ),
             )}
-            {/* Each step's action shows its surface's sample here, as the matching story does. */}
-            {localizeValue(
-              guideSurface === 'delegation' && (
-                <OwnerOffice client={client} controller={controller} />
-              ),
-            )}
-            {localizeValue(
-              guideSurface === 'strategy' && (
-                <OwnerStrategyBody
-                  w={w}
-                  sending={false}
-                  message=""
-                  onCommand={async (command) => {
-                    notify(sourceMessage('copy.stories.bf910f8b7b', { p0: command.type }));
-                    return true;
-                  }}
-                />
-              ),
-            )}
-            {localizeValue(
-              guideSurface === 'home' && <ClubHub w={w} client={client} controller={controller} />,
-            )}
-            {localizeValue(
-              guideSurface === 'academy' && (
-                <Rich page="academy" state={state} client={client} controller={controller} />
-              ),
-            )}
+            {/* 위임 설정 opens the office overlay, 클럽하우스 home with its line (its 가이드 reopens
+                this guide), 구단 전략판 and 팀 › 유소년 their pages: each hosted here. */}
+            <PreviewHosts
+              runtime={runtime}
+              home={<HomePreview runtime={runtime} onGuide={() => setOpen(true)} nested />}
+            />
             {/* The preview's own 알림·뉴스 host, so the guide's step opens it here. */}
             <CommunicationsCenter client={client} />
           </>
