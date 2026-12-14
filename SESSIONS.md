@@ -353,8 +353,11 @@
 | T1182 | work | gusta-session-self-improve-wd14-18b1e7c2 | 191213f28138 | 2026-12-14T15:17Z |
 | T1183 | work | gusta-session-self-improve-wd14-18b1e7c2 | 191213f28138 | 2026-12-14T15:17Z |
 | T1184 | work | gusta-session-self-improve-wd14-18b1e7c2 | 71d335dccf58 | 2026-12-14T18:00Z |
+| T1185 | work | gusta-session-self-improve-wd14-18b1e7c2 | df92f6ad8fbb | 2026-12-14T18:15Z |
+| T1186 | work | gusta-session-self-improve-wd14-18b1e7c2 | df92f6ad8fbb | 2026-12-14T18:15Z |
 
 ## log
+- 261214 T1185 T1186 integrated
 - 261214 T1184 integrated
 - 261214 T1182 T1183 integrated
 - 261214 gusta-update-ssot WEB done (r245: WEB-16 guide reads only while a match is watched; T1183 +1 acceptance, T1182–T1186 base WEB@245)
@@ -374,4 +377,3 @@
 - 261212 Assigned /root/activation_probe sole scratch .tmp/tk12/evidence/activation for final compatible persistence evidence, T1179 supplemental only. No repository edits. Fixed e2db04358 acf048846 7eea1a7de.
 - 261212 Final validation. /root/scout_durability read-only on 7eea1a7de with a six minute cap to identify a missing longitudinal or cross-version check. Use only synthetic throwaway data, no edits or experiments before proposal.
 - 261212 Landed, verified and pushed 7eea1a7de. GitHub CI 48975134193 success, Chromium 5/5. Remaining validation on this fixed commit only. Extract listed runtime files of T1174 and verify example isolation from the full game and alternate Node runtimes. Local reproducibility artifacts only. No runtime changes, package, API, further code push or deployment.
-- 261212 T1179 by version_worker integrated 017c8fd9d after approval by claude-qr22. Candidate 0.8.43 includes prior 0.8.42. 22 approved units complete.
