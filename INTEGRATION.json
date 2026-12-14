@@ -4468,7 +4468,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 92874
     },
-    "phase": "preparing",
+    "phase": "checking",
     "land": "main",
     "base": "cf3a103426c599fee62b7ef7be5bd3c72aef7958",
     "cohort": [
@@ -4587,10 +4587,17 @@
     ],
     "at": "2026-12-14T22:08:59.773Z",
     "deadline": "2026-12-14T23:08:48.831Z",
-    "candidate": null,
+    "candidate": "d0e476499389715e019a0009907b6821ffd9d302",
     "checks": [],
     "agentChecks": [],
-    "rounds": []
+    "rounds": [],
+    "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-3c49b425-d397-407b-8648-6d2e94cc2700",
+    "branch": "integration/3c49b425-d397-407b-8648-6d2e94cc2700",
+    "version": {
+      "skipped": "manual",
+      "from": "0.8.45",
+      "to": "0.8.46"
+    }
   },
   "history": [
     {
