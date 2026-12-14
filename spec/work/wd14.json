@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-14T18:13:45.787Z",
-  "sourceCommit": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
+  "snapshotAt": "2026-12-14T18:16:09.282Z",
+  "sourceCommit": "df92f6ad8fbb70a745256bb4d295bf561bc952cb",
   "group": {
     "id": "wd14",
     "branch": "gusta-session-self-improve-wd14-18b1e7c2",
@@ -607,6 +607,8 @@
       "submittedBase": "71d335dccf582bf9b7da3f713ccba09ab769bce3",
       "submissionId": "08e9c01b-8d28-4d96-9a3b-f777f5e3e44c",
       "submittedAt": "2026-12-14T18:13:22.355Z",
+      "integratedCommit": "df92f6ad8fbb70a745256bb4d295bf561bc952cb",
+      "integratedAt": "2026-12-14T18:15:55.544Z",
       "risk": null,
       "review": {
         "id": "f66014b5-193d-4936-8eb5-9c09d6a5bb3c",
@@ -675,6 +677,13 @@
           "command": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
           "startedAt": "2026-12-14T18:12:37.737Z",
           "finishedAt": "2026-12-14T18:13:22.026Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+          "startedAt": "2026-12-14T18:13:48.823Z",
+          "finishedAt": "2026-12-14T18:15:54.543Z"
         }
       ]
     }
@@ -4426,6 +4435,48 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2001,
+      "at": "2026-12-14T18:15:54.902Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck && pnpm run validate:i18n && pnpm exec vitest run --project unit --changed \"$GUSTA_DIFF_BASE\" --passWithNoTests",
+            "startedAt": "2026-12-14T18:13:48.823Z",
+            "finishedAt": "2026-12-14T18:15:54.543Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2002,
+      "at": "2026-12-14T18:15:55.544Z",
+      "type": "attempt",
+      "group": "wd14",
+      "attemptId": "388aff8e-7dc6-4010-ae7c-419b89de252a",
+      "taskId": "T1186",
+      "tasks": [
+        "T1185",
+        "T1186"
+      ],
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "df92f6ad8fbb70a745256bb4d295bf561bc952cb",
+        "integratedAt": "2026-12-14T18:15:55.544Z"
       }
     }
   ]
