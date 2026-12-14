@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| wd14 | ihaelam-ui-MacBookPro | autopilot | 2026-12-14T17:44Z | 2026-12-14T19:05Z | T1188 | gusta-session-self-improve-wd14-18b1e7c2 | 160a17e49723 | c609c58e7efcc1156de6245e |
+| wd14 | ihaelam-ui-MacBookPro | autopilot | 2026-12-14T17:44Z | 2026-12-14T19:08Z | - | gusta-session-self-improve-wd14-18b1e7c2 | 045db21ae697 | c609c58e7efcc1156de6245e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -347,7 +347,13 @@
 - 261214 decided T1182 T1183 WEB-11: Review of the home lane asked how the line fits standing rules → a club name on the line opens its team sheet and is not its one action; the line keeps one height so NEXT MATCH never moves at x10; the line stays first when a window-opening card shows; the overdue case states the per-round deduction as the queue does (alt: plain-text opponent | let the line rewrap and relax the x10 journey | leave the card above the line) — keeps WEB-58 and the existing journey assertion intact; written as WEB r244
 - 261214 decided T1183 WEB-16: A guide step action pressed while a match is watched ends the watch and resumes automatic play → while a match is being watched the guide only reads and its step actions are unavailable, returning when the watch ends (alt: let the action leave the theatre as any navigation does | hide the guide entry during a watch) — the guide must never advance the calendar, and reading it mid-match stays possible; written as WEB r245
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1188 | wd14 | gusta-session-self-improve-wd14-18b1e7c2 | 045db21ae697 | 2026-12-14T19:08Z |
+
 ## log
+- 261214 T1188 done
 - 261214 T1187 done
 - 261214 T1185 T1186 integrated
 - 261214 T1184 integrated
@@ -367,4 +373,3 @@
 - 261212 At 22:37 final diagnostics only. Supplemental 0.8.43 reference CPU profile on current shipped runtime for aggregate, own-match, staging and host view. Use existing scripts/perf/profile.mjs with fresh scratch on two predetermined seeds, no timing comparison, edits or new variant. Summarize future hypotheses only with disclosed sampling limits.
 - 261212 1930 helper cold/warm and serial control matched across 59 replies with SQLite save/reopen/export/import. Extend same-label validation to larger historic worlds, fixed 1950 with two helpers and 2000 with three, 16 steps, two serial AB/BA rounds and a no-helper control per era, perf-261027. Parity only. Separate waits.ts invocations for 15 minute command budget. No runtime edits.
 - 261212 Assigned /root/activation_probe sole scratch .tmp/tk12/evidence/activation for final compatible persistence evidence, T1179 supplemental only. No repository edits. Fixed e2db04358 acf048846 7eea1a7de.
-- 261212 Final validation. /root/scout_durability read-only on 7eea1a7de with a six minute cap to identify a missing longitudinal or cross-version check. Use only synthetic throwaway data, no edits or experiments before proposal.
