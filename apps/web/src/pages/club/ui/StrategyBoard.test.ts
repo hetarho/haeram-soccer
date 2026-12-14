@@ -15,6 +15,7 @@ import { TICKET_LEVELS } from '../../../../../../packages/engine/src/tickets';
 import { responseLine } from '../../../entities/office';
 import registryData from '../../../../public/presentation/locales/index.json';
 import french from '../../../../public/presentation/locales/fr-FR.json';
+import arabic from '../../../../public/presentation/locales/ar-SA.json';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import type { LocalePack } from '../../../presentation/contracts';
 import { compactMoney, money, setLocaleFormatters } from '../../../presentation/format';
@@ -432,6 +433,17 @@ describe('a board change states what it moved (→WEB-116)', () => {
     expect(result(popover).textContent).toBe('');
   });
 
+  it('reveals an appended error after a refusal', async () => {
+    const game = await board(direct('board-error-reveal'));
+    const popover = await open(game.container, 'policy:globalScouting');
+    const reveal = vi.fn();
+    popover.scrollIntoView = reveal;
+    game.refuseNext();
+    await settle(popover, 1);
+    expect(popover.querySelector('[role="alert"]')).not.toBeNull();
+    expect(reveal).toHaveBeenCalled();
+  });
+
   it('states one result from the first step to the last when steps queue behind a send', async () => {
     const w = direct('board-step-queue');
     const game = await board(w);
@@ -494,6 +506,48 @@ describe('a board change states what it moved (→WEB-116)', () => {
     expect(result(popover).textContent).toBe(`적용됨 · ${levels[1]!.name} → ${levels[2]!.name}`);
   });
 
+  it('keeps a newer held draft even when an earlier reply has that value', async () => {
+    const game = await board(direct('board-held-same-as-first'));
+    const popover = await open(game.container, 'policy:globalScouting');
+    const release = holding(game);
+    await settle(popover, 1);
+    await settle(popover, 2);
+    await draftStep(popover, 1);
+    await release();
+    expect(game.command).toHaveBeenCalledTimes(2);
+    expect(popover.querySelector<HTMLInputElement>('input[type="range"]')!.value).toBe('1');
+    expect(preview(popover)!.textContent).toContain(POLICY_INFO.globalScouting.levels[1]!.summary);
+    expect(result(popover).textContent).toBe('');
+  });
+
+  it('drops a legacy ticket draft when its custom option disappears', async () => {
+    const w = direct('board-custom-ticket');
+    w.ticket = 0.071;
+    const game = await board(w);
+    const popover = await open(game.container, 'ticket');
+    const release = holding(game);
+    await settle(popover, 2);
+    await draftStep(popover, 0);
+    await release();
+    const input = popover.querySelector<HTMLInputElement>('input[type="range"]')!;
+    expect(input.value).toBe('1');
+    expect(preview(popover)).toBeNull();
+    await act(async () => input.dispatchEvent(new Event('change')));
+    expect(game.command).toHaveBeenCalledTimes(1);
+  });
+
+  it('formats policy summary numbers in Arabic in the board preview', async () => {
+    const registry = validateRegistry(registryData, 'locale');
+    const locale = createLoadedLocale(registry, arabic as LocalePack, korean as LocalePack);
+    setTextLocale(locale);
+    setLocaleFormatters(locale.formatters);
+    const game = await board(direct('board-arabic-summary'));
+    const popover = await open(game.container, 'policy:globalMarketing');
+    await draftStep(popover, 1);
+    expect(preview(popover)!.textContent).toContain('٠٫٤');
+    expect(preview(popover)!.textContent).toContain('٢٠');
+  });
+
   it("states the request's values when it ends where it began but its 단장's plan stays moved", async () => {
     const w = careerWorld({ country: 'ENG', seed: 'board-change' });
     const game = await board(w);
@@ -526,6 +580,20 @@ describe('an edit ends with its popover, page, world and stopped clock (→WEB-9
     ]);
     const again = await open(game.container, 'policy:globalScouting');
     expect(result(again).textContent).toBe('');
+  });
+
+  it('drops queued steps as soon as navigation leaves the still-mounted board', async () => {
+    const game = await board(direct('board-route-leave'));
+    const popover = await open(game.container, 'policy:globalScouting');
+    const release = holding(game);
+    await settle(popover, 1);
+    await settle(popover, 2);
+    await act(async () => {
+      history.pushState(null, '', '/team');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    await release();
+    expect(game.command).toHaveBeenCalledTimes(1);
   });
 
   it('sends no queued step after the board unmounts mid-send', async () => {

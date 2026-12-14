@@ -70,6 +70,7 @@ import {
   salePreview,
   SettingRadioGroup,
   settingLock,
+  settingSummary,
   TicketSetting,
   useClubSettingAction,
 } from '../../../entities/office';
@@ -171,7 +172,7 @@ function BudgetSetting({
           ) : (
             <>
               <b>{localizeValue(option.name)}</b>
-              <p>{localizeValue(option.summary)}</p>
+              <p>{settingSummary(option.summary)}</p>
               {localizeValue(
                 figures?.perRound !== undefined && (
                   <DeskStats
@@ -581,7 +582,9 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
           );
           return {
             // 선수단 투자's editor lists its effects instead of the step's words.
-            words: support ? [] : [info.levels.find((one) => one.level === level)!.summary],
+            words: support
+              ? []
+              : [settingSummary(info.levels.find((one) => one.level === level)!.summary)],
             facts: support && (
               <SupportEffects effects={policyEffects({ ...policy, [key]: level })} />
             ),
@@ -606,7 +609,9 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
       command: (choice) => ({ type: 'club-direction', key, choice: String(choice) }),
       success: changed(DIRECTION_INFO[key].label),
       preview: (_, choice) => ({
-        words: [directionChoices(key).find((option) => option.id === choice)!.summary],
+        words: [
+          settingSummary(directionChoices(key).find((option) => option.id === choice)!.summary),
+        ],
       }),
     })),
     ...(area === 'stadium'
@@ -863,11 +868,11 @@ function ControlEditor({
   useTextLocale();
   const [draft, setDraft] = useState(control.value);
   /** The step the owner drafted himself and has not seen applied yet. */
-  const drafted = useRef<ControlValue | undefined>(undefined);
+  const drafted = useRef<{ value: ControlValue; revision: number } | undefined>(undefined);
+  const revision = useRef(0);
   // The applied value replaces the draft unless the owner holds a newer one of his own.
   useEffect(() => {
-    if (drafted.current !== undefined && drafted.current !== control.value) return;
-    drafted.current = undefined;
+    if (drafted.current !== undefined) return;
     setDraft(control.value);
   }, [control.value]);
   const [asking, setAsking] = useState<{ value: ControlValue; takeBack: TakeBack }>();
@@ -881,10 +886,20 @@ function ControlEditor({
   const shown = useRef(draft);
   shown.current = draft;
   const sending = useRef(false);
-  const queued = useRef<ControlValue | undefined>(undefined);
+  const queued = useRef<{ value: ControlValue; revision: number } | undefined>(undefined);
   const chain = useRef<SendChain | undefined>(undefined);
   const epoch = useRef(0);
   const box = useRef<HTMLDivElement>(null);
+  const initialPath = useRef(location.pathname);
+  const onBoard = () => {
+    if (location.pathname !== initialPath.current) return false;
+    const params = new URLSearchParams(location.search);
+    return (
+      !params.has('area') &&
+      params.get('strategy') !== 'effects' &&
+      (!params.has('view') || params.get('view') === 'investment')
+    );
+  };
   const dragging = useRef(false);
   /** Ends the edit under way: what it queued is dropped and its sends issue nothing more. */
   const end = () => {
@@ -893,7 +908,16 @@ function ControlEditor({
     queued.current = undefined;
   };
   // The popover closing or the board leaving ends the edit.
-  useEffect(() => end, []);
+  useEffect(() => {
+    const invalidate = () => {
+      if (!onBoard()) end();
+    };
+    const unsubscribe = subscribeAddress(invalidate);
+    return () => {
+      unsubscribe();
+      end();
+    };
+  }, []);
   // So do another world and the clock starting; the result belongs to the world it read.
   useEffect(() => {
     end();
@@ -905,6 +929,7 @@ function ControlEditor({
     setDraft(latest.current.value);
   }, [w.id]);
   const live = (mine: SendChain) =>
+    onBoard() &&
     chain.current === mine &&
     mine.epoch === epoch.current &&
     (client.state?.view?.world.id ?? mine.world) === mine.world;
@@ -939,21 +964,28 @@ function ControlEditor({
   const finish = () => {
     const done = chain.current;
     chain.current = undefined;
-    if (drafted.current === latest.current.value) drafted.current = undefined;
     if (!done || done.epoch !== epoch.current || !done.applied || !done.steps.length) return;
     const span = editSpan(done.steps, latest.current.id);
-    const now = done.steps.at(-1)!.after.find((row) => row.id === latest.current.id)?.value;
-    if (drafted.current !== undefined && drafted.current !== now) return;
-    drafted.current = undefined;
+    if (drafted.current !== undefined) return;
     setResult(boardChange(span.before, span.after, latest.current.id));
   };
-  const send = async (value: ControlValue): Promise<void> => {
-    if (sending.current) {
-      begin();
-      queued.current = value;
+  const send = async (
+    value: ControlValue,
+    inputRevision = drafted.current?.revision ?? revision.current,
+  ): Promise<void> => {
+    if (!onBoard()) {
+      end();
       return;
     }
-    if (value === latest.current.value) return finish();
+    if (sending.current) {
+      begin();
+      queued.current = { value, revision: inputRevision };
+      return;
+    }
+    if (value === latest.current.value) {
+      if (drafted.current?.revision === inputRevision) drafted.current = undefined;
+      return finish();
+    }
     const mine = begin();
     sending.current = true;
     const name = control.options.find((option) => option.value === value)?.name ?? '';
@@ -970,17 +1002,35 @@ function ControlEditor({
       const next = queued.current;
       if (next !== undefined && chain.current && chain.current.epoch === epoch.current) {
         queued.current = undefined;
-        return send(next);
+        return send(next.value, next.revision);
       }
       return;
     }
-    if (applied) mine.applied = true;
+    if (applied) {
+      mine.applied = true;
+      if (drafted.current?.revision === inputRevision) {
+        drafted.current = undefined;
+        setDraft(value);
+      }
+    }
     const next = queued.current;
     queued.current = undefined;
-    if (next !== undefined) return send(next);
+    if (drafted.current && !validOption(drafted.current.value)) {
+      drafted.current = undefined;
+      const appliedTicket = gameStore.getState().view?.world.ticket;
+      if (appliedTicket !== undefined) setDraft(appliedTicket);
+    }
+    if (next !== undefined && validOption(next.value)) return send(next.value, next.revision);
     finish();
   };
+  const validOption = (value: ControlValue) => {
+    if (latest.current.id !== 'ticket')
+      return latest.current.options.some((option) => option.value === value);
+    const current = gameStore.getState().view?.world.ticket;
+    return value === current || TICKET_LEVELS.some((option) => option.price === value);
+  };
   const takeBack = async (value: ControlValue, release: TakeBack) => {
+    const inputRevision = drafted.current?.revision ?? revision.current;
     const mine = begin();
     const released = !!release.command && (await issue(mine, release.command, ''));
     // Closed, left or overtaken while the work was being taken back: the change is not sent.
@@ -988,7 +1038,7 @@ function ControlEditor({
       if (chain.current === mine) chain.current = undefined;
       return;
     }
-    if (released) return send(value);
+    if (released) return send(value, inputRevision);
     finish();
     drafted.current = undefined;
     setDraft(latest.current.value);
@@ -1008,12 +1058,21 @@ function ControlEditor({
   };
   /** A newly drafted step replaces the last result; pressing the step already drafted keeps it. */
   const draftStep = (value: ControlValue) => {
-    drafted.current = value;
     if (value === shown.current) return;
+    drafted.current = { value, revision: ++revision.current };
     setDraft(value);
     setResult(undefined);
   };
-  const stating = draft !== control.value;
+  const activeDraft = control.options.some((option) => option.value === draft)
+    ? draft
+    : control.value;
+  useEffect(() => {
+    if (activeDraft === draft) return;
+    drafted.current = undefined;
+    if (queued.current && !validOption(queued.current.value)) queued.current = undefined;
+    setDraft(activeDraft);
+  }, [activeDraft, draft]);
+  const stating = activeDraft !== control.value;
   // The statements grow the popover: keep it in view, but never move the page under a drag.
   useEffect(() => {
     const reveal = () =>
@@ -1030,7 +1089,7 @@ function ControlEditor({
       document.removeEventListener('pointerup', release);
       document.removeEventListener('pointercancel', release);
     };
-  }, [stating, result]);
+  }, [stating, result, action.error]);
   // Its own send keeps the control live; only another hold (the clock) disables it.
   const disabled = action.blocked && !action.busy;
   const label = control.detail ?? control.label;
@@ -1050,7 +1109,7 @@ function ControlEditor({
         <InvestmentSlider
           label={localizeValue(label)}
           options={control.options}
-          value={draft}
+          value={activeDraft}
           disabled={disabled}
           onChange={draftStep}
           onCommit={change}
@@ -1060,7 +1119,7 @@ function ControlEditor({
           <SettingRadioGroup
             label={localizeValue(label)}
             options={control.options}
-            value={draft}
+            value={activeDraft}
             disabled={disabled}
             onChange={(value) => {
               draftStep(value);
@@ -1073,7 +1132,11 @@ function ControlEditor({
         // The step's figures are an office preview: dimmed and not computed while the clock runs.
         <RunningDimmer>
           {!running && office && (
-            <StepStatement w={w} label={control.label} preview={control.preview(office, draft)} />
+            <StepStatement
+              w={w}
+              label={control.label}
+              preview={control.preview(office, activeDraft)}
+            />
           )}
         </RunningDimmer>
       )}

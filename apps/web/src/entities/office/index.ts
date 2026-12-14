@@ -60,6 +60,7 @@ export {
   SettingRadioGroup,
   salePreview,
   settingLock,
+  settingSummary,
   TicketSetting,
   useClubSettingAction,
 } from './ui/ClubSettingControl';

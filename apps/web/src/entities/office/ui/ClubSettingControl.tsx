@@ -34,6 +34,14 @@ import { decimal, number, signed } from '../../../presentation/format';
 import { useOfficeRead } from '../../../shared/lib/useOfficeRead';
 import s from './ClubSettingControl.module.css';
 
+/** Translate editor prose first, then format its numeric facts for the selected locale. */
+export function settingSummary(source: string) {
+  return localizeValue(source).replace(/\d+(?:\.\d+)?/g, (value) => {
+    const places = value.split('.')[1]?.length ?? 0;
+    return decimal(Number(value), places);
+  });
+}
+
 export function useClubSettingAction(client: GameClient) {
   const blocked = useGameState(gameActionsBlocked);
   const pending = useRef(false);
@@ -274,7 +282,7 @@ function ChoiceSetting<T extends string | number>({
           />
         ),
       )}
-      <p className={s.summary}>{localizeValue(option.summary)}</p>
+      <p className={s.summary}>{settingSummary(option.summary)}</p>
       {localizeValue(preview?.(selected))}
       {localizeValue(
         lock ? (
