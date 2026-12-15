@@ -4,18 +4,12 @@ import {
   attachRecordStore,
   type RecordStore,
 } from '../../../../packages/contracts/src/record-store';
-import {
-  advanceDays,
-  completeRound,
-  prepareRound,
-  simulateSeason,
-} from '../../../../packages/engine/src/index';
+import { advanceDays, completeRound, prepareRound } from '../../../../packages/engine/src/index';
 import { currentDay, seasonLength } from '../../../../packages/engine/src/calendar';
-import { manualSettings } from '../../../../packages/engine/src/testing';
-import { cachedWorld } from '../../../../tests/fixtures/cached-world';
+import { ownerSeasons8 } from '../../../../tests/fixtures/owner-seasons';
 import { memoryRecordStore } from '../../../../tests/fixtures/node-sqlite';
 import { simulatedWorld } from '../../../../tests/fixtures/worlds';
-import { CAREER, world } from '../../../../packages/engine/src/finance.testkit';
+import { CAREER } from '../../../../packages/engine/src/finance.testkit';
 import { saveMovingCold } from '../adapters/coldMovers';
 import { RowSaver } from '../adapters/rowSaver';
 import { worldFacts } from '../adapters/worldRows';
@@ -95,12 +89,7 @@ describe('people, player records and own matches leaving memory at every save (�
     // oldest archives leave memory (T1018); retired people its records link are kept (→HIST-23).
     // The owner holds his manual work (→WEB-120): with everything delegated this career ends at
     // the fans' verdict after six seasons, short of the archives the cold move is read on.
-    const start = cachedWorld('owner-seasons-8', () => {
-      const w = world();
-      w.settings = manualSettings();
-      for (let season = 0; season < 8; season++) simulateSeason(w);
-      return w;
-    });
+    const start = ownerSeasons8();
     // Synthetic funding avoids bankruptcy while every club, fixture and business day is simulated.
     start.cash = '99999999999';
     const referenceStore = memoryRecordStore();

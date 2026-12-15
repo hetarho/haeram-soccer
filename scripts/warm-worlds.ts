@@ -10,6 +10,7 @@ import { closedProgressionSeason } from '../packages/engine/src/calendar.testkit
 import { localLast } from '../packages/engine/src/sponsors.testkit';
 import { operatingLossWorld } from '../tests/fixtures/business';
 import { retainedReplaySeed } from '../tests/fixtures/replay-seed';
+import { ownerSeasons8 } from '../tests/fixtures/owner-seasons';
 
 retainedReplaySeed();
 closedProgressionSeason();
@@ -17,3 +18,4 @@ beforeDelegatedThirdClose();
 localLast();
 tenRichSeasons();
 operatingLossWorld();
+ownerSeasons8();

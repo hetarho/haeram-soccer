@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { BaseSequencer, type TestSpecification, type Vitest } from 'vitest/node';
-import { WARMED } from './cold-costs';
+import { LAST, WARMED } from './cold-costs';
 import { LongestFirstSequencer } from './sequencer';
 
 const ROOT = '/repo';
@@ -116,6 +116,39 @@ describe('longest-first sequencer', () => {
     const root = fileURLToPath(new URL('../../', import.meta.url));
     expect(WARMED).toContain('apps/web/src/adapters/persistence.long-career.test.ts');
     expect(WARMED.filter((file) => !existsSync(root + file))).toEqual([]);
+    expect(LAST.filter((file) => !existsSync(root + file))).toEqual([]);
+  });
+
+  it('places coldPeople with warmed files and the lived world last, with or without history', async () => {
+    const cold = 'apps/web/src/runtime/coldPeople.integration.test.ts';
+    const lived = 'packages/engine/src/persisted-world.integration.test.ts';
+    const keys = [
+      `integration:${lived}`,
+      `integration:${cold}`,
+      'unit:ordinary.test.ts',
+      'integration:warmed.test.ts',
+      'unit:costly.test.ts',
+    ];
+    const expected = [
+      'unit:costly.test.ts',
+      'unit:ordinary.test.ts',
+      `integration:${cold}`,
+      'integration:warmed.test.ts',
+      `integration:${lived}`,
+    ];
+    const histories: Record<string, number>[] = [
+      {},
+      { [`integration:${cold}`]: 950000, [`integration:${lived}`]: 990000 },
+    ];
+    for (const durations of histories) {
+      const sorted = await order(keys, durations, { 'costly.test.ts': 30 }, {}, [
+        cold,
+        'warmed.test.ts',
+      ]);
+      expect(sorted).toEqual(expected);
+      expect(new Set(sorted)).toEqual(new Set(keys));
+      expect(sorted).toHaveLength(keys.length);
+    }
   });
 
   it("shards with vitest's own split, so every shard keeps its files", () => {

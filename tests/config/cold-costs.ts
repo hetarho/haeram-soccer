@@ -10,12 +10,16 @@ export const WARMED: readonly string[] = [
   // Files whose worlds the gate builds beside the tests (`scripts/warm-worlds.ts`): they start after
   // every costed file whatever their recorded duration, so the warm-up runs ahead of their timers.
   'apps/web/src/adapters/persistence.long-career.test.ts',
+  'apps/web/src/runtime/coldPeople.integration.test.ts',
   'packages/engine/src/business.renewal.test.ts',
   'packages/engine/src/calendar.progression-eng.test.ts',
   'packages/engine/src/feature-replay.retained-batch.test.ts',
   'packages/engine/src/feature-replay.retained.test.ts',
   'packages/engine/src/sponsors.test.ts',
 ];
+
+// The live 1930–1970 progression needs the least contention, even after warmed files.
+export const LAST: readonly string[] = ['packages/engine/src/persisted-world.integration.test.ts'];
 
 export const COLD_COSTS: Readonly<Record<string, number>> = {
   'packages/engine/src/transfers.incoming.test.ts': 599,
