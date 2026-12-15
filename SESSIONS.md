@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T02:58Z | 2026-12-15T02:58Z | T1196 | gusta-session-start-e2e15-88642791 | 0f672d04e7b8 | 6fb0f463bc12bc24ded00d9e |
+| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T02:58Z | 2026-12-15T03:00Z | - | gusta-session-start-e2e15-88642791 | 0f672d04e7b8 | 6fb0f463bc12bc24ded00d9e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -365,8 +365,10 @@
 | T1191 | e2e15 | gusta-session-start-e2e15-88642791 | 458762a145e8 | 2026-12-15T00:43Z |
 | T1194 | e2e15 | gusta-session-start-e2e15-88642791 | d80d1c135263 | 2026-12-15T00:57Z |
 | T1195 | e2e15 | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 2026-12-15T01:49Z |
+| T1196 | e2e15 | gusta-session-start-e2e15-88642791 | 0f672d04e7b8 | 2026-12-15T03:00Z |
 
 ## log
+- 261215 T1196 done
 - 261215 e2e15: failed gate 82dd57f1 abandoned by the owner session, T1196 plan published as 30572b038
 - 261215 gusta-create-task ARCH-21 T1196 planned under r57. Warm owner-seasons-8 and queue the live 1930–1970 file last, preserving both 900 s cases.
 - 261215 gusta-create-task ARCH-21 start
@@ -386,4 +388,3 @@
 - 261214 T1185 T1186 integrated
 - 261214 T1184 integrated
 - 261214 T1182 T1183 integrated
-- 261214 gusta-update-ssot WEB done (r245: WEB-16 guide reads only while a match is watched; T1183 +1 acceptance, T1182–T1186 base WEB@245)
