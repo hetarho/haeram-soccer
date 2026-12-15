@@ -349,7 +349,6 @@
 - 261215 decided T1196 ARCH-21: 8시즌 준비 시간을 어떻게 줄일까? 수동 설정의 owner-seasons-8 빌더를 공유해 기존 준비 목록 끝에서 미리 만들고 coldPeople은 WARMED로 늦춘다. 순서만 늦추면 첫 실행 때 여전히 8시즌이 측정에 들어간다. 첫 실행은 900.934초에 실패했고 캐시 재사용 때는 326.544초였다.
 - 261215 decided T1196 ARCH-21: 1930–1970 검사의 경합을 어떻게 줄일까? persisted-world 파일만 기존 준비 대상들 뒤에 배정한다. 재시도에서 932.785초 중 약 921초 동안 다른 파일 배정이 이어졌다. 전체 워커 수를 줄이거나 매일의 선수단 비교를 고치는 방법보다 영향이 좁고 모든 날짜와 검증을 그대로 유지한다. 전체 종료는 늦어질 수 있다.
 - 261215 decided T1196 ARCH-21: ARCH에 실행 순서를 명시할까? ARCH r57을 유지한다. 별도 주석을 추가할 수도 있지만 ARCH-21과 ARCH-30이 이미 준비 데이터와 실시간 검증 범위를 정하고 있어 이번 호스트의 실행 순서와 측정값은 태스크에 기록한다.
-- 261215 parked T1196: e2e15 기획 커밋 38797124f5147ed0c328b2a3f5122fa10c578178 발행 보류. 실패한 공동 관문 82dd57f1-f805-4d34-b78e-5d46a3055bdc이 main을 고정해 vibe plan-push가 integration-frozen을 반환했다. 호스트가 관문 처리를 마쳐 고정이 풀리면 이 작업 공간에서 vibe plan-push --commit 38797124f5147ed0c328b2a3f5122fa10c578178로 재개한다. 재채번이나 구현은 하지 않았다.
 
 ## unlanded
 | id | tag | branch | commit | at |
@@ -363,6 +362,7 @@
 | T1195 | e2e15 | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 2026-12-15T01:49Z |
 
 ## log
+- 261215 e2e15: failed gate 82dd57f1 abandoned by the owner session, T1196 plan published as 30572b038
 - 261215 gusta-create-task ARCH-21 T1196 planned under r57. Warm owner-seasons-8 and queue the live 1930–1970 file last, preserving both 900 s cases.
 - 261215 gusta-create-task ARCH-21 start
 - 261215 gusta-update-ssot ARCH-21 complete, ARCH@57 unchanged. Existing fixture and tier rules cover the e2e15 gate repair. ARCH-3 and ARCH-35 remain unchanged.
@@ -382,4 +382,3 @@
 - 261214 T1184 integrated
 - 261214 T1182 T1183 integrated
 - 261214 gusta-update-ssot WEB done (r245: WEB-16 guide reads only while a match is watched; T1183 +1 acceptance, T1182–T1186 base WEB@245)
-- 261214 gusta-update-ssot WEB start (r245: the guide during a watched match, second review of T1183)
