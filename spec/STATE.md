@@ -78,7 +78,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1190 | Stop the browser-journey CI and drop its plan checks | ARCH | T1189 | todo |
+| T1190 | Stop the browser-journey CI and drop its plan checks | ARCH | T1189 | doing@261215.e2e15 |
 | T1191 | Remove the automated browser journeys and their runner | ARCH | T1190 | todo |
 | T1192 | Prune journey-only fixtures and align the guides | ARCH | T1191 | todo |
 
