@@ -350,6 +350,7 @@
 - 261215 suggest T1191: T1191 삭제 후 tests/fixtures/browser-career.ts의 미사용 journey 전용 함수가 삭제된 두 모듈을 import해 typecheck와 architecture unit이 실패한다. T1192의 fixture 정리를 먼저 반영해야 한다. scripts/find-goal-seeds.ts의 --check도 삭제된 세 spec을 읽고 scripts/first-play.mjs 주석이 이전 경로를 명명한다. 두 스크립트는 T1191/T1192 touches 밖이므로 별도 범위 조정이 필요하다.
 - 261215 decided T1191: T1192의 미사용 fixture 정리가 T1191의 타입 및 아키텍처 검사를 막으므로, 이미 삭제된 여정을 부분 커밋한 뒤 T1192를 먼저 실행하고 T1191을 이어서 검증한다 (대안: 삭제된 helper를 임시로 복원하여 불필요한 브라우저 전용 코드를 유지). 범위 밖 스크립트 잔여 참조는 별도 태스크 범위 조정이 필요하다.
 - 261215 decided T1194: T1086 OPFS 측정 잠금을 유지할까 → 삭제된 도우미를 측정 도구 옆으로 옮기고 기존 Git 공용 디렉터리의 잠금 경로를 유지한다. 잠금을 없애면 여러 worktree에서 동시에 측정해 결과에 영향을 줄 수 있다.
+- 261215 decided T1195: 콜드 캐시에서 시즌 준비가 300초·480초 타이머에 겹친 여섯 사례는 기존 워밍업과 실행 순서를 맞추고 헬퍼 메시지 기록을 필요한 수치로 줄인다. 제한 시간 연장 대신 시드·계약·경기·재로딩 비교와 기존 제한 시간을 유지한다. 최종 통합 검증은 호스트가 수행한다.
 
 ## unlanded
 | id | tag | branch | commit | at |
