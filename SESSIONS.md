@@ -351,6 +351,7 @@
 - 261215 decided T1196 ARCH-21: ARCH에 실행 순서를 명시할까? ARCH r57을 유지한다. 별도 주석을 추가할 수도 있지만 ARCH-21과 ARCH-30이 이미 준비 데이터와 실시간 검증 범위를 정하고 있어 이번 호스트의 실행 순서와 측정값은 태스크에 기록한다.
 
 ## log
+- 261215 gusta-update 0.21.0 → 0.22.2 landed on main af5a6ec7d as 0.8.49 (install with gusta-yammy, FORMAT migration, release:prepare, verify:batch passed; agent block auto-call on: owner approved the default; no project rule conflict)
 - 261215 T1196 done
 - 261215 e2e15: failed gate 82dd57f1 abandoned by the owner session, T1196 plan published as 30572b038
 - 261215 gusta-create-task ARCH-21 T1196 planned under r57. Warm owner-seasons-8 and queue the live 1930–1970 file last, preserving both 900 s cases.
@@ -370,4 +371,3 @@
 - 261214 T1187 done
 - 261214 T1185 T1186 integrated
 - 261214 T1184 integrated
-- 261214 T1182 T1183 integrated
