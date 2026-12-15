@@ -1,25 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { staffAuthority } from './testing';
-import { advanceDays, advanceRound, simulateSeason } from './index';
-import { cachedWorld } from '../../../tests/fixtures/cached-world';
-import { world } from './business.testkit';
+import { simulateSeason } from './index';
+import { beforeDelegatedThirdClose, delegatedFirstDay } from './business.testkit';
 
 describe('business delegation and cash warnings', () => {
   it('signs again once a contract has run its term, valued anew', () => {
-    const start = () => {
-      const w = world();
-      w.settings = staffAuthority(4);
-      advanceDays(w, 1);
-      return w;
-    };
-    const first = start().sponsors![0];
+    const first = delegatedFirstDay().sponsors![0];
     // The same club two seasons and a third's league rounds on; the third close runs here.
-    const w = cachedWorld('delegated-third-close', () => {
-      const w = start();
-      for (let season = 0; season < 2; season++) simulateSeason(w);
-      while (w.round < 46 && !w.bankrupt) advanceRound(w, undefined, false);
-      return w;
-    });
+    const w = beforeDelegatedThirdClose();
     simulateSeason(w);
     expect(w.events.filter((e) => e.kind === 'sponsor-end')).toHaveLength(1);
     expect(w.sponsors).toEqual([

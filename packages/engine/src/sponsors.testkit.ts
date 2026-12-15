@@ -1,8 +1,8 @@
 import { ATTRIBUTES } from '../../contracts/src/player';
 import type { World } from '../../contracts/src/types';
-import { activePlayers, advanceRound } from './index';
+import { activePlayers, advanceRound, clubOf, operate, simulateSeason } from './index';
 import { staffAuthority } from './testing';
-import { simulatedWorld } from '../../../tests/fixtures/worlds';
+import { cachedWorld, simulatedWorld } from '../../../tests/fixtures/worlds';
 
 /**
  * A club of the lowest professional division (or the `club` named) taken over in `year` (1950 by
@@ -36,3 +36,28 @@ export function toFinalRound(w: World) {
   while (w.round < 45) advanceRound(w, undefined, false);
   return w;
 }
+
+/** A local contract signed at the takeover, the club then made far bigger than it signed as. */
+export function localGrown() {
+  const w = club();
+  operate(w, { type: 'sign-sponsor', slot: 'local', offer: 0 });
+  const signed = structuredClone(w.sponsors![0]);
+  clubOf(w).fans *= 20;
+  clubOf(w).reputation += 30;
+  return { w, signed };
+}
+
+function buildLocalFirst() {
+  return simulateSeason(localGrown().w);
+}
+function buildLocalSecond() {
+  return simulateSeason(localFirst());
+}
+function buildLocalLast() {
+  return toFinalRound(localSecond());
+}
+
+/** The two closed seasons and the third season's final round, shared with the gate warm-up. */
+export const localFirst = () => cachedWorld('local-first', buildLocalFirst.bind(undefined));
+export const localSecond = () => cachedWorld('local-second', buildLocalSecond.bind(undefined));
+export const localLast = () => cachedWorld('local-last', buildLocalLast.bind(undefined));

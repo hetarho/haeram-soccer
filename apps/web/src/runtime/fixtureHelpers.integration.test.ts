@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { describe, expect, it } from 'vitest';
 import { canonical } from '../../../../packages/contracts/src/index';
 import type { World } from '../../../../packages/contracts/src/types';
@@ -19,22 +20,32 @@ import {
 import { movePerson } from '../../../../packages/engine/src/npc-continuity';
 import { persistedFixturePlayer } from '../../../../packages/engine/src/player-fixtures.testkit';
 import { createFixtureHelper } from './fixtureHelper';
-import { HelperPool, playDay, type HelperJob, type HelperPort } from './helperPool';
+import { HelperPool, playDay, type HelperPort } from './helperPool';
 
 /** Real helper code across cloned messages; only thread scheduling is replaced by a microtask. */
 function channel() {
-  const answer = createFixtureHelper(),
-    sent: HelperJob[] = [];
+  const answer = createFixtureHelper();
+  const traffic = { copies: 0, patches: 0, sessions: new Set<string>() };
   const port: HelperPort = {
     onmessage: null,
     postMessage(job) {
       const received = structuredClone(job);
-      sent.push(received);
+      if (received.copy !== undefined) traffic.copies++;
+      if (received.patch !== undefined) traffic.patches++;
+      traffic.sessions.add(received.session);
       queueMicrotask(() => port.onmessage?.({ data: structuredClone(answer(received)) }));
     },
   };
-  return { port, sent };
+  return { port, traffic };
 }
+
+function expectSameWorld(helped: World, reference: World) {
+  const expected = canonical(reference);
+  // Structurally identical worlds share this encoding. Optional fields absent on one side
+  // can still be canonically equal, so compare both encodings when the structures differ.
+  if (!isDeepStrictEqual(helped, reference)) expect(canonical(helped)).toBe(expected);
+}
+
 function transfer(w: World) {
   const held = persistedFixturePlayer(w);
   expect(held).toBeDefined();
@@ -101,12 +112,11 @@ async function playSeasonAgainstReference(pool: HelperPool) {
         { amount: successor.cost },
       ]);
     }
-    if (days % 7 === 0 || reference.year !== year)
-      expect(canonical(helped)).toBe(canonical(reference));
+    if (days % 7 === 0 || reference.year !== year) expectSameWorld(helped, reference);
   }
   expect(helped.year).toBe(year + 1);
   expect(helped.round).toBeGreaterThan(0);
-  expect(canonical(helped)).toBe(canonical(reference));
+  expectSameWorld(helped, reference);
   expect(pool.active).toBe(true);
 }
 
@@ -122,10 +132,10 @@ describe('incremental fixture helpers through campaign transitions', () => {
         false,
       ),
     );
-    for (const p of ports) {
-      expect(p.sent.filter((j) => j.copy !== undefined).length).toBeGreaterThanOrEqual(3);
-      expect(p.sent.some((j) => j.patch !== undefined)).toBe(true);
-      expect(new Set(p.sent.map((j) => j.session)).size).toBe(2);
+    for (const { traffic } of ports) {
+      expect(traffic.copies).toBeGreaterThanOrEqual(3);
+      expect(traffic.patches).toBeGreaterThan(0);
+      expect(traffic.sessions.size).toBe(2);
     }
   });
 

@@ -12,33 +12,18 @@ import {
   sponsorSlots,
 } from './index';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
-import { club, paidIn, squadOf, toFinalRound } from './sponsors.testkit';
+import {
+  club,
+  localFirst,
+  localGrown,
+  localLast,
+  localSecond,
+  paidIn,
+  squadOf,
+  toFinalRound,
+} from './sponsors.testkit';
 
 const slot = (w: World, id: string) => sponsorSlots(w).find((view) => view.slot === id)!;
-
-/** A local contract signed at the takeover, the club then made far bigger than it signed as. */
-function localGrown() {
-  const w = club();
-  operate(w, { type: 'sign-sponsor', slot: 'local', offer: 0 });
-  const signed = structuredClone(w.sponsors![0]);
-  clubOf(w).fans *= 20;
-  clubOf(w).reputation += 30;
-  return { w, signed };
-}
-/** That club after its first and second closes, and at the third season's final round. */
-const localFirst = () =>
-  cachedWorld('local-first', () => {
-    const { w } = localGrown();
-    simulateSeason(w);
-    return w;
-  });
-const localSecond = () =>
-  cachedWorld('local-second', () => {
-    const w = localFirst();
-    simulateSeason(w);
-    return w;
-  });
-const localLast = () => cachedWorld('local-last', () => toFinalRound(localSecond()));
 
 /** A club taken over in 1979 whose delegated staff have lived its first day. */
 function delegatedSponsors() {
