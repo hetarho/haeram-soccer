@@ -216,7 +216,7 @@ class ChannelPort {
   constructor() {
     ChannelPort.instances.push(this);
   }
-  onmessage?: (event: MessageEvent<{ generation: number }>) => void;
+  onmessage?: (event: MessageEvent<unknown>) => void;
   postMessage() {}
   close() {}
 }
@@ -251,6 +251,20 @@ async function start(notify: (state: ClientState) => void = () => {}) {
   listGame(client);
   await client.whenSaved();
   return client;
+}
+
+async function playUnsavedDay(client: GameClient) {
+  const gameId = client.gameId!;
+  const savedRevision = committed(gameId);
+  const day = client.state.view!.world.calendar!.day;
+  await client.command({ type: 'advance-days', days: 1 }, { automatic: true, background: true });
+  client.reveal();
+  await client.whenSaved();
+  const world = client.state.view!.world;
+  expect(world.calendar?.day).toBe(day + 1);
+  expect(world.revision).toBeGreaterThan(savedRevision);
+  expect(committed(gameId)).toBe(savedRevision);
+  return world;
 }
 
 /** Quiet transport/save fixtures still use the real settings command and its save boundary. */
@@ -642,6 +656,38 @@ describe('background worker publication', () => {
     ).toBe(false);
   });
 
+  it('keeps the game on a failed handover and saves the pending day before giving it up on retry', async () => {
+    const client = await start();
+    const gameId = client.gameId!;
+    const savedRevision = committed(gameId);
+    const world = await playUnsavedDay(client);
+    const worker = WorkerPort.instances[0];
+    const before = worker.requests.length;
+    const requestTakeover = () =>
+      ChannelPort.instances[0].onmessage!(
+        new MessageEvent('message', { data: { type: 'takeover', from: 'other' } }),
+      );
+
+    failWrites = true;
+    requestTakeover();
+    await vi.waitFor(() => expect(client.state.saveFailed).toBe(true));
+    expect(worker.requests.slice(before).map(({ body }) => body)).toEqual([{ type: 'save' }]);
+    expect(committed(gameId)).toBe(savedRevision);
+    expect(client.state.view?.world).toBe(world);
+    expect(client.state.elsewhere).toBeUndefined();
+
+    failWrites = false;
+    requestTakeover();
+    await client.whenIdle();
+    await vi.waitFor(() => expect(client.state.elsewhere?.moved).toBe(true));
+    expect(worker.requests.slice(before + 1).map(({ body }) => body)).toEqual([
+      { type: 'save' },
+      { type: 'close-game', pause: true },
+    ]);
+    expect(committed(gameId)).toBe(world.revision);
+    expect(client.state.view).toBeUndefined();
+  });
+
   it('a takeover by a tab on the slot screen lists the files and opens no game (→WEB-62)', async () => {
     await start();
     let release: (lock: object) => void = () => {};
@@ -729,13 +775,17 @@ describe('background worker publication', () => {
     const gameId = client.gameId!;
     const savedRevision = committed(gameId);
     const savedDay = client.state.view!.world.calendar!.day;
-    await client.command({ type: 'advance-days', days: 1 }, { background: true });
-    expect(client.state.view!.world.calendar!.day).toBe(savedDay + 1);
-    expect(committed(gameId)).toBe(savedRevision);
+    await playUnsavedDay(client);
 
-    WorkerPort.instances[0]!.onerror?.();
+    const worker = WorkerPort.instances[0];
+    const requests = worker.requests.length;
+    worker.onerror!();
     expect(client.state.error).toContain(sourceMessage('copy.client.0747dd4e85'));
-    expect(client.state.processing).toBe(false);
+    await expect(client.save()).rejects.toThrow();
+    expect(await client.command({ type: 'advance-days', days: 1 })).toBeUndefined();
+    await client.whenSaved();
+    expect(worker.requests).toHaveLength(requests);
+    expect(committed(gameId)).toBe(savedRevision);
     client.dispose();
 
     const reopened = new GameClient(() => {});
@@ -1119,6 +1169,13 @@ describe('a new game by takeover (→WEB-2, WORLD-13, ECON-38, SAVE-27)', () => 
     seed: 'client-takeover',
   };
   it('generates the world, reads a club sheet, takes the club over and saves the career whole', async () => {
+    const retiredKeys = [
+      'haeram-soccor:slot:a',
+      'haeram-soccor:slot:b',
+      'haeram-soccor:strategies',
+    ];
+    for (const key of retiredKeys) storage.setItem(key, `retired bytes for ${key}`);
+    const reads = vi.spyOn(storage, 'getItem');
     const client = new GameClient(() => {});
     clients.push(client);
     await client.start();
@@ -1175,6 +1232,10 @@ describe('a new game by takeover (→WEB-2, WORLD-13, ECON-38, SAVE-27)', () => 
     expect(loaded.loan).toEqual(w.loan);
     expect(loaded.clubs.map((c) => c.books)).toEqual(w.clubs.map((c) => c.books));
     expect(loaded.matchModel?.coverage).toBe('founding');
+    for (const key of retiredKeys) {
+      expect(reads).not.toHaveBeenCalledWith(key);
+      expect(storage.data.get(key)).toBe(`retired bytes for ${key}`);
+    }
   });
 
   it('keeps a failed generation with the start and refuses a takeover before one', async () => {
@@ -1615,9 +1676,9 @@ it('opens no game in a tab behind the playing tab, however many commits it hears
   await reader.start();
   await writer.command({ type: 'advance-days', days: 1 }, { background: true });
   await writer.whenSaved();
-  ChannelPort.instances[1].onmessage?.({
-    data: { revision: writer.state.savedRevision },
-  } as unknown as MessageEvent<{ generation: number }>);
+  ChannelPort.instances[1].onmessage?.(
+    new MessageEvent('message', { data: { revision: writer.state.savedRevision } }),
+  );
   await reader.whenIdle();
   expect(reader.state.view).toBeUndefined();
   expect(WorkerPort.instances[1].requests).toHaveLength(0);
