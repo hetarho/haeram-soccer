@@ -25,9 +25,7 @@ export function decodePreparedWorld(fixture: PreparedWorld): World {
   return validateWorld(JSON.parse(json));
 }
 
-export function preparedWorld(
-  name: 'manager-journey' | 'manager-activation' | 'scripted-journey',
-): World {
+export function preparedWorld(name: 'manager-journey' | 'manager-activation'): World {
   let json = loaded.get(name);
   if (json === undefined) {
     const fixture = JSON.parse(

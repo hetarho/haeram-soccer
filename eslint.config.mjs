@@ -3,7 +3,7 @@ import i18n from './scripts/lib/i18n-rules.mjs';
 import layers from './scripts/lib/layer-rules.mjs';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', 'playwright-report/**', 'test-results/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', 'test-results/**'] },
   ...tseslint.configs.recommended,
   { rules: { '@typescript-eslint/no-explicit-any': 'error' } },
   {

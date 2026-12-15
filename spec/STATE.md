@@ -79,7 +79,7 @@
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
 | T1191 | Remove the automated browser journeys and their runner | ARCH | T1190 T1192 | doing@261215.e2e15 |
-| T1192 | Prune journey-only fixtures and align the guides | ARCH | T1190 | todo |
+| T1192 | Prune journey-only fixtures and align the guides | ARCH | T1190 | doing@261215.e2e15 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

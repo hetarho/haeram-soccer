@@ -215,7 +215,7 @@ try {
     return { context, page, resources };
   }
   /**
-   * A career's start as the player takes it (→WEB-2/15, tests/e2e/start.ts): the 석유 재벌 tier, no
+   * A career's start as the player takes it (→WEB-2/15): the 석유 재벌 tier, no
    * trait, the 1930s takeover on the reference seed, then the first club the list opens on that
    * the fortune pays for, taken over with the standard defaults. `worldGenerationMs` is ARCH-28's
    * world generation after a valid start (세계 생성 → to the club list); `takeoverCommandMs` is
@@ -309,7 +309,7 @@ try {
   }
   /**
    * Watches the next match the way the owner reaches it on the streamlined home (b4d1c7f0 removed
-   * the menu's direct watch; tests/e2e/watch.ts's openWatchAction is the journeys' form): the
+   * the menu's direct watch): the
    * calendar runs to the match-eve observation, earlier cards are read (확인) or declined (거절),
    * and the eve card's 관전하기 starts the live match.
    */

@@ -9,12 +9,12 @@
  * (a clip never starts at a period's kick-off or the goal before it), and its goals fall in both
  * halves:
  *
- * - `opening`: `goalWorld` in tests/e2e/goal-replay.spec.ts and tests/e2e/mobile-match-presentation.spec.ts.
+ * - `opening`: `goalWorld` in the opening goal scene.
  *   The taken-over club's next match opens with a home goal at 5′ or earlier (1 : 0), its cue no
  *   sooner than one clock minute after kick-off, and holds at least three goals, all of them
  *   highlights with their footage retained; the paused seek between the first two goals lands on a
  *   sample before the second, and the second leaves the clip room to return first.
- * - `archived`: tests/e2e/match-core.spec.ts's record-only archivePlayback of a settled own match.
+ * - `archived`: the archived scene’s record-only archivePlayback of a settled own match.
  *   At least four distinct goal minutes, the first crossed within the replay's first two clock minutes
  *   at the speed it opens at, the second within one clock minute of the seek sample just before it;
  *   the spec reads the running scores from the reference and seeks past the rest to the end.
@@ -22,10 +22,8 @@
  * - `brace`: two goals within one minute, both with their footage, for a journey on separate goals
  *   of one minute (→WEB-94/105); reported when the scan finds one, never a failure when it does not.
  *
- * The scan prints, per scene, the first seed meeting its criteria with its goals (and, for
- * `archived`, the seek sample the spec fills). `--check` reads the seed each spec names (its one
- * `goal-feedback-N`), and for match-core its asserted minutes and seek sample, and exits 1 when a
- * named seed no longer meets them.
+ * The scan prints the first seed meeting each scene's criteria. `--check` evaluates
+ * the retained opening and archived reference seeds against those criteria.
  *
  * A seed's match is settled and its record read first (about 3 s a seed, measured 261112 on the
  * scripted model); only a record that can hold a scene is staged (about 15 s). A scan stops once
@@ -283,11 +281,10 @@ type Scene = keyof typeof SCENES;
 /** Scenes reported when found, never a failed scan when not. */
 const OPTIONAL: readonly Scene[] = ['brace'];
 
-/** The specs naming each scene's seed, read by `--check`. */
-const SPECS: { file: string; scene: Scene }[] = [
-  { file: 'tests/e2e/goal-replay.spec.ts', scene: 'opening' },
-  { file: 'tests/e2e/mobile-match-presentation.spec.ts', scene: 'opening' },
-  { file: 'tests/e2e/match-core.spec.ts', scene: 'archived' },
+/** Reference scenes retained from the removed journeys. */
+const REFERENCES: { seed: string; scene: Scene }[] = [
+  { seed: 'goal-feedback-8', scene: 'opening' },
+  { seed: 'goal-feedback-105', scene: 'archived' },
 ];
 
 const describe = (verdict: Verdict) =>
@@ -304,50 +301,16 @@ const describe = (verdict: Verdict) =>
     .filter(Boolean)
     .join(' · ');
 
-/** The one seed a spec names, and for match-core the minutes and seek sample it asserts. */
-function named(file: string) {
-  const text = readFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), 'utf8');
-  // Comments name earlier seeds too; the code names one in a `seed:` property.
-  const code = [...text.matchAll(new RegExp(`seed: '(${SEED_PREFIX}\\d+)'`, 'g'))].map(
-    (m) => m[1]!,
-  );
-  const distinct = [...new Set(code)];
-  const minutes = text.match(/goal\.minute\)\)\.toEqual\(\[([\d,\s]+)\]\)/)?.[1];
-  const seek = text.match(/Going back before[\s\S]*?scrubber\.fill\('(\d+)'\)/)?.[1];
-  return {
-    seed: distinct.length === 1 ? distinct[0] : undefined,
-    minutes: minutes?.split(',').map((m) => Number(m.trim())),
-    seek: /scrubber\.fill\(String\(scoredAt\(second!\) - 1\)\)/.test(text)
-      ? ('scoredAt(second)-1' as const)
-      : seek === undefined
-        ? undefined
-        : Number(seek),
-  };
-}
-
 function check() {
   let failed = false;
-  for (const { file, scene } of SPECS) {
-    const spec = named(file);
-    if (!spec.seed) {
-      console.log(`✗ ${file}: no single \`seed: '${SEED_PREFIX}N'\` found`);
-      failed = true;
-      continue;
-    }
-    const playback = settled(spec.seed);
-    const verdict = SCENES[scene](spec.seed, playback);
-    evidence({ event: 'scene-check', file, scene, record: playback?.record, verdict });
-    const misses = [...verdict.misses];
-    if (scene === 'archived') {
-      if (JSON.stringify(spec.minutes) !== JSON.stringify(verdict.minutes))
-        misses.push(`spec asserts minutes [${spec.minutes?.join(', ')}]`);
-      if (spec.seek !== 'scoredAt(second)-1' && spec.seek !== verdict.seek)
-        misses.push(`spec seeks to sample ${spec.seek}`);
-    }
-    failed ||= misses.length > 0;
+  for (const { seed, scene } of REFERENCES) {
+    const playback = settled(seed);
+    const verdict = SCENES[scene](seed, playback);
+    evidence({ event: 'scene-check', seed, scene, record: playback?.record, verdict });
+    failed ||= verdict.misses.length > 0;
     console.log(
-      `${misses.length ? '✗' : '✓'} ${file} (${scene}): ${describe(verdict)}` +
-        (misses.length ? `\n    ${misses.join('\n    ')}` : ''),
+      `${verdict.misses.length ? '✗' : '✓'} ${seed} (${scene}): ${describe(verdict)}` +
+        (verdict.misses.length ? `\n    ${verdict.misses.join('\n    ')}` : ''),
     );
   }
   if (failed) {
@@ -484,8 +447,7 @@ function selfTest() {
     }).misses.length,
     0,
   );
-  assert.equal(named('tests/e2e/match-core.spec.ts').seek, 'scoredAt(second)-1');
-  console.log(JSON.stringify({ event: 'scene-self-test', passed: true, cases: 9 }));
+  console.log(JSON.stringify({ event: 'scene-self-test', passed: true, cases: 8 }));
 }
 
 const args = process.argv.slice(2);
