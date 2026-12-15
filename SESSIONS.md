@@ -364,6 +364,7 @@
 | T1195 | e2e15 | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 2026-12-15T01:49Z |
 
 ## log
+- 261215 gusta-update-ssot ARCH-21 start
 - 261215 T1195 done
 - 261215 T1194 done
 - 261215 T1191 done
@@ -383,4 +384,3 @@
 - 261214 gusta-update-ssot WEB r244: WEB-11✎ home line club names, one height, order with the inline event card, overdue cost as the queue states it; T1182/T1183 acceptance and touches extended, T1182–T1186 at base WEB@244 (T1182/T1183 in flight: worker merges)
 - 261214 gusta-update-ssot WEB start (r244: review of T1182/T1183 — home line names, height, order with event cards, overdue wording)
 - 261214 gusta-create-task WEB r243 → T1182–T1186 (lane home-next-action T1182→T1183, T1184, lane names-and-cash T1185→T1186); review owner-next-action-261214 converted
-- 261214 gusta-update-ssot WEB r243: WEB-11/16/56/79/116✎ and the 위임 설정 name in WEB-10/18/39/71/72 (review/owner-next-action-261214 F1–F5)
