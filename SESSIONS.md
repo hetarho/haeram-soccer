@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T00:08Z | 2026-12-15T00:08Z | T1189 | gusta-session-start-e2e15-88642791 | a32104328ff7 | 6fb0f463bc12bc24ded00d9e |
+| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T00:08Z | 2026-12-15T00:12Z | - | gusta-session-start-e2e15-88642791 | a32104328ff7 | 6fb0f463bc12bc24ded00d9e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -348,7 +348,13 @@
 - 261214 decided T1183 WEB-16: A guide step action pressed while a match is watched ends the watch and resumes automatic play → while a match is being watched the guide only reads and its step actions are unavailable, returning when the watch ends (alt: let the action leave the theatre as any navigation does | hide the guide entry during a watch) — the guide must never advance the calendar, and reading it mid-match stays possible; written as WEB r245
 - 261215 suggest T1189: Browser-only handoff: recovery.spec.ts observe real worker termination and reload of the last committed game; recovery.spec.ts observe real Web Locks and BroadcastChannel takeover and take-back across two tabs; sqlite-store.spec.ts observe actual OPFS create, write, reopen and delete. Real OPFS quota exhaustion and failed-write durability require a supported Chrome observation; injected quota errors do not establish browser storage behavior.
 
+## unlanded
+| id | tag | branch | commit | at |
+|---|---|---|---|---|
+| T1189 | e2e15 | gusta-session-start-e2e15-88642791 | a32104328ff7 | 2026-12-15T00:12Z |
+
 ## log
+- 261215 T1189 done
 - 261214 gusta-update 0.20.0 → 0.21.0: ARCH r57 (ARCH-3✎ ARCH-4✎ ARCH-18✎ ARCH-21✎ ARCH-22✎ ARCH-23✎ ARCH-30✎ ARCH-35✎) no automated E2E before production; T1189–T1192 created
 - 261214 wd14 0.8.45 cf3a10342 landed on main. Batch passed 4872 tests. Chromium run 49372288124 passed all five jobs.
 - 261214 T1188 done
@@ -368,4 +374,3 @@
 - 261212 Final factual audit of the report and receipts assigned to a separate read-only Claude session before publication of the report.
 - 261212 800 daily responses and 2 initial views matched by waits format and semantic equality. V8 binary differences observed and identified as noncanonical. 1930/1950/2000 helper and serial parity, real synthetic .41 and .42 activation, isolated example validated. No new production changes.
 - 261212 Assigned /root/reply_probe bounded 400-day posted-reply validation in untracked .tmp/tk12/evidence/replies only. QA profiled via /root/profile_reader.
-- 261212 At 22:37 final diagnostics only. Supplemental 0.8.43 reference CPU profile on current shipped runtime for aggregate, own-match, staging and host view. Use existing scripts/perf/profile.mjs with fresh scratch on two predetermined seeds, no timing comparison, edits or new variant. Summarize future hypotheses only with disclosed sampling limits.
