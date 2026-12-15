@@ -349,6 +349,7 @@
 - 261215 suggest T1189: Browser-only handoff: recovery.spec.ts observe real worker termination and reload of the last committed game; recovery.spec.ts observe real Web Locks and BroadcastChannel takeover and take-back across two tabs; sqlite-store.spec.ts observe actual OPFS create, write, reopen and delete. Real OPFS quota exhaustion and failed-write durability require a supported Chrome observation; injected quota errors do not establish browser storage behavior.
 - 261215 suggest T1191: T1191 삭제 후 tests/fixtures/browser-career.ts의 미사용 journey 전용 함수가 삭제된 두 모듈을 import해 typecheck와 architecture unit이 실패한다. T1192의 fixture 정리를 먼저 반영해야 한다. scripts/find-goal-seeds.ts의 --check도 삭제된 세 spec을 읽고 scripts/first-play.mjs 주석이 이전 경로를 명명한다. 두 스크립트는 T1191/T1192 touches 밖이므로 별도 범위 조정이 필요하다.
 - 261215 decided T1191: T1192의 미사용 fixture 정리가 T1191의 타입 및 아키텍처 검사를 막으므로, 이미 삭제된 여정을 부분 커밋한 뒤 T1192를 먼저 실행하고 T1191을 이어서 검증한다 (대안: 삭제된 helper를 임시로 복원하여 불필요한 브라우저 전용 코드를 유지). 범위 밖 스크립트 잔여 참조는 별도 태스크 범위 조정이 필요하다.
+- 261215 decided T1194: T1086 OPFS 측정 잠금을 유지할까 → 삭제된 도우미를 측정 도구 옆으로 옮기고 기존 Git 공용 디렉터리의 잠금 경로를 유지한다. 잠금을 없애면 여러 worktree에서 동시에 측정해 결과에 영향을 줄 수 있다.
 
 ## unlanded
 | id | tag | branch | commit | at |
