@@ -357,8 +357,10 @@
 | T1193 | e2e15 | gusta-session-start-e2e15-88642791 | a2f2d7a9c69c | 2026-12-15T00:20Z |
 | T1190 | e2e15 | gusta-session-start-e2e15-88642791 | 355e8ad5c4c0 | 2026-12-15T00:28Z |
 | T1192 | e2e15 | gusta-session-start-e2e15-88642791 | 05ebde242a0c | 2026-12-15T00:40Z |
+| T1191 | e2e15 | gusta-session-start-e2e15-88642791 | 458762a145e8 | 2026-12-15T00:43Z |
 
 ## log
+- 261215 T1191 done
 - 261215 T1192 done
 - 261215 T1190 done
 - 261215 T1193 done
@@ -378,4 +380,3 @@
 - 261214 gusta-update-ssot WEB r243: WEB-11/16/56/79/116✎ and the 위임 설정 name in WEB-10/18/39/71/72 (review/owner-next-action-261214 F1–F5)
 - 261214 gusta-update-ssot WEB start (review/owner-next-action-261214 F1-F5, r243)
 - 261212 tk12 complete. 22/22 approved and integrated. 7eea1a7de published and CI success. 086dd6ee6 spec-only report, actions-not-run due to path filter, local archive README carries CI receipt and next. Archive stored under common Git runtime gusta/tk12-evidence. No PR or service deployment.
-- 261212 Separate final report fact audit 90d2b196-... confirmed receipt IDs and ratios. Clarified 5ms filter, version origins and Node-only constraints. Final example archive has 22 sources, 16 type-only contracts, no manifest, standalone commands and 17,190-byte Node example. Extracted and verified in a folder without a package manifest.
