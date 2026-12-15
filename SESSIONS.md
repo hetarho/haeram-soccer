@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T01:36Z | 2026-12-15T01:36Z | T1195 | gusta-session-start-e2e15-88642791 | 4341ec686670 | 6fb0f463bc12bc24ded00d9e |
+| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T01:36Z | 2026-12-15T01:49Z | - | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 6fb0f463bc12bc24ded00d9e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -361,8 +361,10 @@
 | T1192 | e2e15 | gusta-session-start-e2e15-88642791 | 05ebde242a0c | 2026-12-15T00:40Z |
 | T1191 | e2e15 | gusta-session-start-e2e15-88642791 | 458762a145e8 | 2026-12-15T00:43Z |
 | T1194 | e2e15 | gusta-session-start-e2e15-88642791 | d80d1c135263 | 2026-12-15T00:57Z |
+| T1195 | e2e15 | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 2026-12-15T01:49Z |
 
 ## log
+- 261215 T1195 done
 - 261215 T1194 done
 - 261215 T1191 done
 - 261215 T1192 done
@@ -382,4 +384,3 @@
 - 261214 gusta-update-ssot WEB start (r244: review of T1182/T1183 — home line names, height, order with event cards, overdue wording)
 - 261214 gusta-create-task WEB r243 → T1182–T1186 (lane home-next-action T1182→T1183, T1184, lane names-and-cash T1185→T1186); review owner-next-action-261214 converted
 - 261214 gusta-update-ssot WEB r243: WEB-11/16/56/79/116✎ and the 위임 설정 name in WEB-10/18/39/71/72 (review/owner-next-action-261214 F1–F5)
-- 261214 gusta-update-ssot WEB start (review/owner-next-action-261214 F1-F5, r243)
