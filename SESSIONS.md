@@ -367,6 +367,7 @@
 | T1195 | e2e15 | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 2026-12-15T01:49Z |
 
 ## log
+- 261215 gusta-create-task ARCH-21 T1196 planned under r57. Warm owner-seasons-8 and queue the live 1930–1970 file last, preserving both 900 s cases.
 - 261215 gusta-create-task ARCH-21 start
 - 261215 gusta-update-ssot ARCH-21 complete, ARCH@57 unchanged. Existing fixture and tier rules cover the e2e15 gate repair. ARCH-3 and ARCH-35 remain unchanged.
 - 261215 gusta-update-ssot ARCH-21 start
@@ -386,4 +387,3 @@
 - 261214 T1182 T1183 integrated
 - 261214 gusta-update-ssot WEB done (r245: WEB-16 guide reads only while a match is watched; T1183 +1 acceptance, T1182–T1186 base WEB@245)
 - 261214 gusta-update-ssot WEB start (r245: the guide during a watched match, second review of T1183)
-- 261214 gusta-update-ssot WEB r244: WEB-11✎ home line club names, one height, order with the inline event card, overdue cost as the queue states it; T1182/T1183 acceptance and touches extended, T1182–T1186 at base WEB@244 (T1182/T1183 in flight: worker merges)
