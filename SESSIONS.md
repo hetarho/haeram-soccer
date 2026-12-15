@@ -355,18 +355,6 @@
 - 261215 decided T1196 ARCH-21: 1930–1970 검사의 경합을 어떻게 줄일까? persisted-world 파일만 기존 준비 대상들 뒤에 배정한다. 재시도에서 932.785초 중 약 921초 동안 다른 파일 배정이 이어졌다. 전체 워커 수를 줄이거나 매일의 선수단 비교를 고치는 방법보다 영향이 좁고 모든 날짜와 검증을 그대로 유지한다. 전체 종료는 늦어질 수 있다.
 - 261215 decided T1196 ARCH-21: ARCH에 실행 순서를 명시할까? ARCH r57을 유지한다. 별도 주석을 추가할 수도 있지만 ARCH-21과 ARCH-30이 이미 준비 데이터와 실시간 검증 범위를 정하고 있어 이번 호스트의 실행 순서와 측정값은 태스크에 기록한다.
 
-## unlanded
-| id | tag | branch | commit | at |
-|---|---|---|---|---|
-| T1189 | e2e15 | gusta-session-start-e2e15-88642791 | a32104328ff7 | 2026-12-15T00:12Z |
-| T1193 | e2e15 | gusta-session-start-e2e15-88642791 | a2f2d7a9c69c | 2026-12-15T00:20Z |
-| T1190 | e2e15 | gusta-session-start-e2e15-88642791 | 355e8ad5c4c0 | 2026-12-15T00:28Z |
-| T1192 | e2e15 | gusta-session-start-e2e15-88642791 | 05ebde242a0c | 2026-12-15T00:40Z |
-| T1191 | e2e15 | gusta-session-start-e2e15-88642791 | 458762a145e8 | 2026-12-15T00:43Z |
-| T1194 | e2e15 | gusta-session-start-e2e15-88642791 | d80d1c135263 | 2026-12-15T00:57Z |
-| T1195 | e2e15 | gusta-session-start-e2e15-88642791 | 431abff59bb6 | 2026-12-15T01:49Z |
-| T1196 | e2e15 | gusta-session-start-e2e15-88642791 | 0f672d04e7b8 | 2026-12-15T03:00Z |
-
 ## log
 - 261215 T1196 done
 - 261215 e2e15: failed gate 82dd57f1 abandoned by the owner session, T1196 plan published as 30572b038
