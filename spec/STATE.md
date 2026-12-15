@@ -78,7 +78,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1191 | Remove the automated browser journeys and their runner | ARCH | T1190 | todo |
+| T1191 | Remove the automated browser journeys and their runner | ARCH | T1190 | doing@261215.e2e15 |
 | T1192 | Prune journey-only fixtures and align the guides | ARCH | T1191 | todo |
 
 ## work

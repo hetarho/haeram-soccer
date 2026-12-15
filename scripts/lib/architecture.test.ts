@@ -145,7 +145,7 @@ describe('runtime architecture boundaries', () => {
 const SLICED_LAYERS = ['pages', 'widgets', 'features', 'entities'];
 const SLICE_INDEX =
   /^apps\/web\/src\/(pages|widgets|features|entities)\/[^/]+\/index\.[cm]?[jt]sx?$/;
-/** Every `*.ts` file under a test folder, which Playwright and Vitest load under Node. */
+/** Every `*.ts` fixture loaded under Node. */
 const nodeLoaded = (dir: string) =>
   readdirSync(dir, { recursive: true, encoding: 'utf8' })
     .filter((name) => name.endsWith('.ts'))
@@ -161,11 +161,7 @@ const logicEntries = () =>
 describe('outside the Vite build', () => {
   it('code run outside the Vite build loads only script and JSON modules and no slice index', () => {
     const graph = sourceGraph(process.cwd());
-    const entries = [
-      ...nodeLoaded('tests/e2e'),
-      ...nodeLoaded('tests/fixtures'),
-      ...logicEntries(),
-    ];
+    const entries = [...nodeLoaded('tests/fixtures'), ...logicEntries()];
     expect(entries).toContain('apps/web/src/entities/match/logic.ts');
     const loaded = entries.flatMap((entry) =>
       dependencies(graph, [entry])

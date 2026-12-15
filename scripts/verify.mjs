@@ -1,7 +1,7 @@
 /**
  * Ordinary verification, with retained stage durations; no benchmark workload. The static stages
  * run side by side, then unit, integration and contract as one vitest run (its report split back
- * per tier by `testTier`) beside the world warm-up, then the browser specs; each phase starts only
+ * per tier by `testTier`) beside the world warm-up; each phase starts only
  * after every stage of the last one passed.
  */
 import { execFileSync } from 'node:child_process';
@@ -19,7 +19,6 @@ import { relative, resolve } from 'node:path';
 import { testTier } from '../tests/config/test-tiers.ts';
 import { runVerificationStage } from './lib/verification-runner.ts';
 
-const batch = process.argv.includes('--batch');
 const directory = '.tmp/verification';
 mkdirSync(directory, { recursive: true });
 const runDirectory = resolve(
@@ -30,7 +29,7 @@ mkdirSync(runDirectory, { recursive: true });
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const report = {
   started: new Date().toISOString(),
-  scope: batch ? 'batch: nonbrowser' : 'full: Chromium browser journeys',
+  scope: 'batch: nonbrowser',
   source: {
     commit: git('rev-parse', 'HEAD'),
     tree: git('write-tree'),
@@ -92,8 +91,13 @@ const tests = [
         },
       ]),
 ];
-const browsers = batch ? [] : [{ stage: 'test:e2e', args: ['run', 'test:e2e'], inherit: true }];
-const plan = [...checks, ...tests, ...browsers];
+const plan = [...checks, ...tests];
+if (process.argv.includes('--plan')) {
+  console.log(
+    JSON.stringify(plan.map(({ stage, command = 'pnpm', args }) => ({ stage, command, args }))),
+  );
+  process.exit(0);
+}
 report.stages = plan.map(({ stage, command = 'pnpm', args }) => ({
   stage,
   command: [command, ...args].join(' '),
@@ -198,7 +202,7 @@ function splitTiers(entry) {
 // When a phase's other stages have ended and one failed, its background stages are ended too.
 for (const report of [combined, ...TIERS.map(tierReport)]) rmSync(report, { force: true });
 try {
-  for (const stages of [checks, tests, browsers]) {
+  for (const stages of [checks, tests]) {
     if (interrupted) break;
     const running = stages.map((stage) => {
       const run = runVerificationStage(stage, { directory: runDirectory, onUpdate: record });

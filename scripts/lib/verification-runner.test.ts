@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
+import { execFileSync } from 'node:child_process';
 import {
   runVerificationStage,
   type VerificationStage,
@@ -177,5 +178,22 @@ describe('verification stage receipts and raw logs', () => {
     expect(terminal.status).toBe('failed');
     expect(terminal.failure?.kind).toBe('spawn');
     expect(updates.map((e) => e.status)).toEqual(['running', 'failed']);
+  });
+});
+
+describe('verification command plans', () => {
+  it('uses the same browser-free stages for verify and verify:batch', () => {
+    const manifest = JSON.parse(readFileSync('package.json', 'utf8')) as {
+      scripts: Record<string, string>;
+    };
+    const plan = (script: string) =>
+      JSON.parse(
+        execFileSync('pnpm', ['run', '--silent', script, '--plan'], { encoding: 'utf8' }),
+      ) as { stage: string; command: string; args: string[] }[];
+    expect(manifest.scripts.verify).toBeTruthy();
+    const ordinary = plan('verify');
+    expect(ordinary).toEqual(plan('verify:batch'));
+    expect(ordinary.length).toBeGreaterThan(0);
+    expect(JSON.stringify(ordinary)).not.toMatch(/playwright|chromium|test:e2e/i);
   });
 });
