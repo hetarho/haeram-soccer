@@ -4,7 +4,7 @@
 ## active
 | tag | host | mode | since | at | doing | branch | commit | session |
 |---|---|---|---|---|---|---|---|---|
-| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T00:08Z | 2026-12-15T00:52Z | T1194 | gusta-session-start-e2e15-88642791 | 81eec7d001f9 | 6fb0f463bc12bc24ded00d9e |
+| e2e15 | hq-dev1-pve2-vm2 | autopilot | 2026-12-15T00:08Z | 2026-12-15T00:57Z | - | gusta-session-start-e2e15-88642791 | d80d1c135263 | 6fb0f463bc12bc24ded00d9e |
 
 ## inbox
 - 261113 decided T863: Deferred viability read and initial level coefficients: use investment 0.5 level per season of income spent and decay 0.05 per season without spending, carrying fractional progress and keeping existing NPC_YOUTH values; alternatives were immediate whole-level steps or speculative youth retuning. These are uncalibrated starting coefficients for the approved T863 configs; T866 and the final integrated viability read retain all division, books and champions targets.
@@ -359,8 +359,10 @@
 | T1190 | e2e15 | gusta-session-start-e2e15-88642791 | 355e8ad5c4c0 | 2026-12-15T00:28Z |
 | T1192 | e2e15 | gusta-session-start-e2e15-88642791 | 05ebde242a0c | 2026-12-15T00:40Z |
 | T1191 | e2e15 | gusta-session-start-e2e15-88642791 | 458762a145e8 | 2026-12-15T00:43Z |
+| T1194 | e2e15 | gusta-session-start-e2e15-88642791 | d80d1c135263 | 2026-12-15T00:57Z |
 
 ## log
+- 261215 T1194 done
 - 261215 T1191 done
 - 261215 T1192 done
 - 261215 T1190 done
@@ -380,4 +382,3 @@
 - 261214 gusta-create-task WEB r243 → T1182–T1186 (lane home-next-action T1182→T1183, T1184, lane names-and-cash T1185→T1186); review owner-next-action-261214 converted
 - 261214 gusta-update-ssot WEB r243: WEB-11/16/56/79/116✎ and the 위임 설정 name in WEB-10/18/39/71/72 (review/owner-next-action-261214 F1–F5)
 - 261214 gusta-update-ssot WEB start (review/owner-next-action-261214 F1-F5, r243)
-- 261212 tk12 complete. 22/22 approved and integrated. 7eea1a7de published and CI success. 086dd6ee6 spec-only report, actions-not-run due to path filter, local archive README carries CI receipt and next. Archive stored under common Git runtime gusta/tk12-evidence. No PR or service deployment.
