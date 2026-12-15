@@ -55,7 +55,7 @@ and 0.14 ms, 6 rows each. `scripts/save-db-bench.ts measure takeover-1980` (`sav
 
 `split.ts --capture` recorded every write the host's saver made (create-game, stop saves, decision
 saves) as JSON lines (1930 sha256 `bdc607ffc8751a6d`, 45.7 MB; 1980 `4dd678238cc4cfee`, 103.5 MB;
-outside Git). `opfs.ts` serves `opfs/` with Vite, takes the clone's e2e lock and replays the writes
+outside Git). `opfs.ts` takes the clone-wide browser lock, serves `opfs/` with Vite and replays the writes
 in the pinned Chromium through the game's own `openGamePool` → `gameDriver` → `sqlRecordStore` on
 the OPFS SyncAccessHandle pool, three times on a fresh file. Two invocations (one per capture).
 
@@ -136,7 +136,8 @@ table and the same across processes.
 ## Files
 
 - `split.ts` — the Node split and the write capture (`--capture`).
-- `opfs.ts`, `opfs/` — the Chromium OPFS replay.
+- `opfs.ts`, `opfs/` — the Chromium OPFS replay. Its local helper `browser-lock.ts` uses
+  `<git-common-dir>/haeram/e2e-lock` across worktrees. CI and `E2E_LOCK=off` skip the lock.
 - `pair.ts`, `summary.ts` — the paired saver A/B and its call.
 - `split-*.json`, `opfs-*.json`, `pair-*/run-*.json`, `pair-*/summary.json`, `waits-1930.json`,
   `save-db-1980.json` — the runs.

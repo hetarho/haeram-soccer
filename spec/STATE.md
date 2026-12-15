@@ -78,7 +78,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1194 | Fix review findings of T1191 | ARCH | - | todo |
+| T1194 | Fix review findings of T1191 | ARCH | - | doing@261215.e2e15 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |

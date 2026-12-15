@@ -159,6 +159,10 @@ const logicEntries = () =>
   );
 
 describe('outside the Vite build', () => {
+  it('resolves the OPFS replay and its benchmark-local browser lock', () => {
+    const replay = 'artifacts/benchmarks/T1086/opfs.ts';
+    expect(closure(replay)).toContain(join(dirname(replay), 'browser-lock.ts'));
+  });
   it('code run outside the Vite build loads only script and JSON modules and no slice index', () => {
     const graph = sourceGraph(process.cwd());
     const entries = [...nodeLoaded('tests/fixtures'), ...logicEntries()];

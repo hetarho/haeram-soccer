@@ -1,6 +1,6 @@
 /**
  * T1086: one locked Chromium read of the SQLite/OPFS part of a save (→SAVE-3, →ARCH-11). Serves
- * `opfs/` with Vite, opens it in the pinned Chromium under the clone's e2e lock and replays the
+ * `opfs/` with Vite, opens it in the pinned Chromium under the clone's browser lock and replays the
  * writes `split.ts --capture` recorded through the game's own OPFS driver and record store.
  *
  *   tsx artifacts/benchmarks/T1086/opfs.ts <capture.jsonl> [--runs 3] [--out <result.json>]
@@ -10,7 +10,7 @@ import { cpus, loadavg } from 'node:os';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
 import { createServer } from 'vite';
-import globalSetup from '../../../tests/e2e/global-lock';
+import { acquireBrowserLock } from './browser-lock';
 
 const args = process.argv.slice(2);
 const flag = (name: string, fallback?: string) => {
@@ -21,7 +21,7 @@ const capture = resolve(args[0]!);
 const runs = Number(flag('--runs', '3'));
 const root = resolve(import.meta.dirname, '../../..');
 
-const release = await globalSetup();
+const release = await acquireBrowserLock();
 try {
   const server = await createServer({
     configFile: false,
