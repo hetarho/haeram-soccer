@@ -724,6 +724,27 @@ describe('background worker publication', () => {
     expect(client.state.savedRevision).toBe(1);
     expect(committed(client.gameId!)).toBe(1);
   });
+  it('reports an engine worker failure and reopens only the last committed progress', async () => {
+    const client = await start();
+    const gameId = client.gameId!;
+    const savedRevision = committed(gameId);
+    const savedDay = client.state.view!.world.calendar!.day;
+    await client.command({ type: 'advance-days', days: 1 }, { background: true });
+    expect(client.state.view!.world.calendar!.day).toBe(savedDay + 1);
+    expect(committed(gameId)).toBe(savedRevision);
+
+    WorkerPort.instances[0]!.onerror?.();
+    expect(client.state.error).toContain(sourceMessage('copy.client.0747dd4e85'));
+    expect(client.state.processing).toBe(false);
+    client.dispose();
+
+    const reopened = new GameClient(() => {});
+    clients.push(reopened);
+    await reopened.start();
+    expect(reopened.state.view?.world.calendar?.day).toBe(savedDay);
+    expect(reopened.state.view?.world.revision).toBe(savedRevision);
+    expect(committed(gameId)).toBe(savedRevision);
+  });
   it('commits the save in the engine worker, without an inspect or export round trip', async () => {
     const client = await start();
     await client.command({ type: 'advance-days', days: 1 });
