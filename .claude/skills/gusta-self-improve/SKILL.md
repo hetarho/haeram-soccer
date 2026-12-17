@@ -17,8 +17,8 @@ user-invocable: false
 5. `vibe brief <ID> --summary`로 범위를 잡고 complete·`next`로 누락을 확인해 필요한 블록만 원문째 읽는다. STATE·FORMAT·ARCH·큰 코드·tasks/done/을 통째로 읽지 않는다. 긴 출력은 파일에 남기고 요약·tail만 본다.
 
 ## 1. 요청과 예산
-- CLI는 `npx @haeram/gusta` 뒤에 붙인다. `vibe yammy`는 원래 checkout에서, 후보별 작업은 반환된 targetRoot에서만 한다. [실행과 선택](references/workflow.md)을 따른다.
-- 조회·이어지는 선택·배포 요청은 4절로 간다. 새 실행은 `vibe yammy open --tag <tag> --json`. 사용자가 시간을 주면 이번에만 `--hours <시간>`을 붙인다. 새 tag는 영숫자 8자, 재개는 같은 tag다.
+- CLI는 `npx @haeram/gusta` 뒤에 붙인다. 후보별 작업은 반환된 targetRoot에서만 한다. [실행과 선택](references/workflow.md)을 따른다.
+- 조회·이어지는 선택·배포 요청은 4절로 간다. 새 실행은 `vibe yammy open --tag <tag> --json`. 사용자가 시간을 주면 이번에만 `--hours <시간>`을 붙인다. 새 tag는 영숫자 8자, 재개는 같은 tag다. 다른 기기의 tag는 `vibe yammy list`의 `runs`에 있다.
 - SETTINGS `usage-measurement`가 true인 시작 대화는 [사용량 절차](../gusta-start/references/usage.md)로 작업 전에 기준선을 시작한다. 마감(할 일 없음·실패·주차 포함)에 Markdown을 저장하고 최종 채팅에 summary와 reportFile 링크를 보낸다(JSON artifact만으로 끝내지 않는다).
 - 첫 줄에 deadline·범위·관심 영역·후보 저장 위치를 알리고 기다리지 않는다. 새 후보를 시작하기 전, 오래 걸리는 배정 전에 `vibe yammy status --tag <tag>`로 남은 시간을 확인한다.
 
@@ -35,5 +35,6 @@ user-invocable: false
 - `vibe yammy close --tag <tag>` 후 결과를 제시한다. 보류·미검증·원격 실패·남은 시간과 조기 종료 이유를 밝힌다. 선택을 기다리며 실행을 붙들지 않는다.
 
 ## 4. 사용자 선택
+- 마감한 실행의 `gallery.url`은 사용자에게만 안내한다. 다른 기기에서는 같은 프로젝트의 GUSTA → Choices에서 고른다. 이어갈 때 `choices list --json`으로 해당 `yammy:<tag>`의 저장된 선택을 먼저 확인한다. 저장만으로 반영 권한을 얻지 않는다.
 - `vibe yammy list` 결과를 번호·추천과 이유·사용자에게 달라지는 점·근거·검사·위험·브랜치와 SHA로 요약한다. 디자인·UX 후보는 비교할 화면과 확인 방법도 제안한다.
 - 조회는 여기서 끝낸다. **사용자가 고른 후보만** [선택 반영](references/workflow.md)대로 검수한다. 선택이 모호하거나 SHA가 바뀌면 다시 고르게 한다. 새 개선 탐색이나 전체 브랜치 병합은 하지 않는다.
