@@ -4554,7 +4554,7 @@
       "host": "ihaelam-ui-MacBookPro.local",
       "pid": 84161
     },
-    "phase": "checking",
+    "phase": "verified",
     "land": "main",
     "base": "1999c32a0524e3835930be5ed4d34250beb22f74",
     "cohort": [
@@ -4683,16 +4683,213 @@
     "at": "2026-12-18T12:39:31.679Z",
     "deadline": "2026-12-18T13:39:19.627Z",
     "candidate": "526b430dabc2b838e732b135044b0c60c509c612",
-    "checks": [],
+    "checks": [
+      {
+        "command": "verification-plan:scripts/verification-plan.json",
+        "schemaVersion": 1,
+        "ok": true,
+        "exitCode": 0,
+        "cached": false,
+        "timedOut": false,
+        "cancelled": false,
+        "stale": false,
+        "ms": 1318788,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "1999c32a0524e3835930be5ed4d34250beb22f74",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "alpha",
+        "commit": "526b430dabc2b838e732b135044b0c60c509c612",
+        "tree": "58b38f1dbab77204d5d2c92939cf123fa81f0298",
+        "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-4483c339-bef2-46c1-a6b7-cdf23ade2d3e.log",
+        "tail": [
+          " Test Files  586 passed (586)",
+          "      Tests  4860 passed | 3 skipped (4863)",
+          "   Start at  21:40:31",
+          "   Duration  1273.54s (tests 94%, import 5%, transform 1%)",
+          "",
+          "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/vitest-results.json",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":3152,\"started\":\"2026-12-18T12:40:30.950Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-18T13:01:45.569Z\",\"elapsedMs\":1274620,\"commandExitCode\":0,\"afterExitCode\":0}",
+          "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/report.json\"}"
+        ],
+        "failedTests": [],
+        "plan": {
+          "source": "scripts/verification-plan.json",
+          "checks": [
+            "verify-batch"
+          ]
+        },
+        "checks": [
+          {
+            "id": "verify-batch",
+            "command": "pnpm run verify:batch",
+            "inputs": [
+              "*.json",
+              "*.mjs",
+              "*.toml",
+              "*.ts",
+              "*.yaml",
+              ".github",
+              ".gitignore",
+              ".node-version",
+              ".prettierignore",
+              "apps",
+              "artifacts",
+              "packages",
+              "patches",
+              "scripts",
+              "tests"
+            ],
+            "inputFingerprint": "16091072cec960bfcf83e995b36bfe75f05b8624fe4624402b50ca35124b22d2",
+            "executionFingerprint": "5b12c49bb88af7f135af84b99ae3cfc60395ce2809fafe69dfac890e82f070a4",
+            "ok": true,
+            "status": "passed",
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1318141,
+            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-4483c339-bef2-46c1-a6b7-cdf23ade2d3e.log",
+            "failedTests": [],
+            "tail": [
+              " Test Files  586 passed (586)",
+              "      Tests  4860 passed | 3 skipped (4863)",
+              "   Start at  21:40:31",
+              "   Duration  1273.54s (tests 94%, import 5%, transform 1%)",
+              "",
+              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":3152,\"started\":\"2026-12-18T12:40:30.950Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-18T13:01:45.569Z\",\"elapsedMs\":1274620,\"commandExitCode\":0,\"afterExitCode\":0}",
+              "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/report.json\"}"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "failedCheckIds": [],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": false,
+          "escalated": false
+        }
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "526b430dabc2b838e732b135044b0c60c509c612",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": true,
+            "exitCode": 0,
+            "cached": false,
+            "timedOut": false,
+            "cancelled": false,
+            "stale": false,
+            "ms": 1318788,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "1999c32a0524e3835930be5ed4d34250beb22f74",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "alpha",
+            "commit": "526b430dabc2b838e732b135044b0c60c509c612",
+            "tree": "58b38f1dbab77204d5d2c92939cf123fa81f0298",
+            "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-4483c339-bef2-46c1-a6b7-cdf23ade2d3e.log",
+            "tail": [
+              " Test Files  586 passed (586)",
+              "      Tests  4860 passed | 3 skipped (4863)",
+              "   Start at  21:40:31",
+              "   Duration  1273.54s (tests 94%, import 5%, transform 1%)",
+              "",
+              "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/vitest-results.json",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":3152,\"started\":\"2026-12-18T12:40:30.950Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-18T13:01:45.569Z\",\"elapsedMs\":1274620,\"commandExitCode\":0,\"afterExitCode\":0}",
+              "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/report.json\"}"
+            ],
+            "failedTests": [],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "16091072cec960bfcf83e995b36bfe75f05b8624fe4624402b50ca35124b22d2",
+                "executionFingerprint": "5b12c49bb88af7f135af84b99ae3cfc60395ce2809fafe69dfac890e82f070a4",
+                "ok": true,
+                "status": "passed",
+                "exitCode": 0,
+                "cached": false,
+                "timedOut": false,
+                "cancelled": false,
+                "stale": false,
+                "ms": 1318141,
+                "log": "/Users/ihaelam/project/haeram-soccer/.git/gusta/v1/logs/check-4483c339-bef2-46c1-a6b7-cdf23ade2d3e.log",
+                "failedTests": [],
+                "tail": [
+                  " Test Files  586 passed (586)",
+                  "      Tests  4860 passed | 3 skipped (4863)",
+                  "   Start at  21:40:31",
+                  "   Duration  1273.54s (tests 94%, import 5%, transform 1%)",
+                  "",
+                  "JSON report written to /Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/vitest-results.json",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"passed\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":3152,\"started\":\"2026-12-18T12:40:30.950Z\",\"exitCode\":0,\"stdoutPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/test_unit_integration_contract.stderr.log\",\"finished\":\"2026-12-18T13:01:45.569Z\",\"elapsedMs\":1274620,\"commandExitCode\":0,\"afterExitCode\":0}",
+                  "{\"event\":\"verification-finished\",\"status\":\"passed\",\"passed\":true,\"exitCode\":0,\"report\":\"/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c/.tmp/verification/2026-12-18T12-39-47-912Z-87126/report.json\"}"
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": false,
+                  "escalated": false
+                }
+              }
+            ],
+            "failedCheckIds": [],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": false,
+              "escalated": false
+            }
+          }
+        ],
+        "at": "2026-12-18T13:01:47.374Z"
+      }
+    ],
     "path": "/Users/ihaelam/project/.gusta-worktrees/haeram-soccer-7b6c81df/integration-70bcc786-dc47-4c06-87ba-e2c906a46f8c",
     "branch": "integration/70bcc786-dc47-4c06-87ba-e2c906a46f8c",
     "version": {
       "skipped": "manual",
       "from": "0.8.51",
       "to": "0.8.52"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
