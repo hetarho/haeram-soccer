@@ -351,6 +351,7 @@
 - 261215 decided T1196 ARCH-21: ARCH에 실행 순서를 명시할까? ARCH r57을 유지한다. 별도 주석을 추가할 수도 있지만 ARCH-21과 ARCH-30이 이미 준비 데이터와 실시간 검증 범위를 정하고 있어 이번 호스트의 실행 순서와 측정값은 태스크에 기록한다.
 
 ## log
+- 261218 261218 gusta-update 0.23.11 → 0.23.17 landed on main 526b430da as 0.8.52 (install: 14 skill files, ab-mode docs; FORMAT migration format-template; release:prepare; verify:batch passed 586 files / 4860 tests; CI none on push per ARCH-23; no project rule conflict; test audit keeps all checks)
 - 261217 261217 gusta-update 0.22.3 → 0.23.11 landed on main 1999c32a0 as 0.8.51 (install: Codex internal skills to .codex/gusta, gusta-preference → gusta-config; FORMAT migration; SETTINGS preamble names /gusta config; release:prepare; verify:batch passed 4860 tests; no project rule conflict; test audit keeps all checks)
 - 261215 gusta-update 0.21.0 → 0.22.2 landed on main af5a6ec7d as 0.8.49 (install with gusta-yammy, FORMAT migration, release:prepare, verify:batch passed; agent block auto-call on: owner approved the default; no project rule conflict)
 - 261215 T1196 done
@@ -370,4 +371,3 @@
 - 261214 wd14 0.8.45 cf3a10342 landed on main. Batch passed 4872 tests. Chromium run 49372288124 passed all five jobs.
 - 261214 T1188 done
 - 261214 T1187 done
-- 261214 T1185 T1186 integrated
