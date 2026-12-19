@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T09:56:05.985Z",
+  "sourceCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+  "group": {
+    "id": "yd19p5ks-1",
+    "branch": "yammy/yd19p5ks/1",
+    "status": "active",
+    "createdAt": "2026-12-19T09:48:13.138Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1197"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "group": "yd19p5ks-1",
+      "taskId": "T1197",
+      "tasks": [
+        "T1197"
+      ],
+      "lane": null,
+      "owner": "codex-yw01",
+      "contributors": [
+        "codex-yw01"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T09:48:15.468Z",
+      "startCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+      "verifiedCommit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+      "submittedBase": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+      "submissionId": "39b4ee32-4819-4391-8e42-3259dcd95603",
+      "submittedAt": "2026-12-19T09:55:04.854Z",
+      "risk": null,
+      "review": {
+        "id": "6e92c5ac-fc50-48ec-acd3-37e7f111b208",
+        "owner": "codex-yr01",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1197 검토 완료. TeamPane이 넘기는 감점 정보를 leaguePoints로 한 번 적용하고 같은 행으로 정렬·표시합니다. 지난 시즌에는 이미 정산한 승점만 전달됩니다. 회귀 사례는 7, 2, 2, -7 순서, 동점, 득실, 누락 구단, 링크, 원본 보존과 지난 시즌 2점 유지를 확인합니다. 기존 지표 정렬식과 조회 범위가 유지되며 제출 SHA의 ARCH-30 태스크 검사 5개가 모두 통과했습니다.",
+        "findings": [],
+        "commit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+        "baseCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+        "submissionId": "39b4ee32-4819-4391-8e42-3259dcd95603",
+        "createdAt": "2026-12-19T09:55:09.976Z",
+        "finishedAt": "2026-12-19T09:55:51.642Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1197",
+          "commit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+          "at": "2026-12-19T09:55:04.794Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1197 --timeout-ms 900000",
+              "startedAt": "2026-12-19T09:53:58.436Z",
+              "finishedAt": "2026-12-19T09:55:04.434Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1197 --timeout-ms 900000",
+          "startedAt": "2026-12-19T09:53:58.436Z",
+          "finishedAt": "2026-12-19T09:55:04.434Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2015,
+      "at": "2026-12-19T09:48:13.249Z",
+      "type": "group",
+      "group": "yd19p5ks-1",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-1",
+        "branch": "yammy/yd19p5ks/1",
+        "status": "preparing",
+        "createdAt": "2026-12-19T09:48:13.138Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1197"
+        ]
+      }
+    },
+    {
+      "sequence": 2016,
+      "at": "2026-12-19T09:48:13.569Z",
+      "type": "group",
+      "group": "yd19p5ks-1",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2017,
+      "at": "2026-12-19T09:48:15.468Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "f3f61182-b243-40f0-a055-3524adcc38ed",
+        "group": "yd19p5ks-1",
+        "taskId": "T1197",
+        "tasks": [
+          "T1197"
+        ],
+        "lane": null,
+        "owner": "codex-yw01",
+        "contributors": [
+          "codex-yw01"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T09:48:15.468Z",
+        "startCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380"
+      }
+    },
+    {
+      "sequence": 2018,
+      "at": "2026-12-19T09:48:26.008Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2019,
+      "at": "2026-12-19T09:51:03.293Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2020,
+      "at": "2026-12-19T09:53:58.077Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2021,
+      "at": "2026-12-19T09:55:04.854Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+        "submittedBase": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+        "submissionId": "39b4ee32-4819-4391-8e42-3259dcd95603",
+        "submittedAt": "2026-12-19T09:55:04.854Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1197",
+            "commit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+            "at": "2026-12-19T09:55:04.794Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1197 --timeout-ms 900000",
+                "startedAt": "2026-12-19T09:53:58.436Z",
+                "finishedAt": "2026-12-19T09:55:04.434Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1197 --timeout-ms 900000",
+            "startedAt": "2026-12-19T09:53:58.436Z",
+            "finishedAt": "2026-12-19T09:55:04.434Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2022,
+      "at": "2026-12-19T09:55:09.976Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "6e92c5ac-fc50-48ec-acd3-37e7f111b208",
+          "owner": "codex-yr01",
+          "status": "reviewing",
+          "commit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+          "baseCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+          "submissionId": "39b4ee32-4819-4391-8e42-3259dcd95603",
+          "createdAt": "2026-12-19T09:55:09.976Z"
+        }
+      }
+    },
+    {
+      "sequence": 2023,
+      "at": "2026-12-19T09:55:51.642Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "6e92c5ac-fc50-48ec-acd3-37e7f111b208",
+          "owner": "codex-yr01",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1197 검토 완료. TeamPane이 넘기는 감점 정보를 leaguePoints로 한 번 적용하고 같은 행으로 정렬·표시합니다. 지난 시즌에는 이미 정산한 승점만 전달됩니다. 회귀 사례는 7, 2, 2, -7 순서, 동점, 득실, 누락 구단, 링크, 원본 보존과 지난 시즌 2점 유지를 확인합니다. 기존 지표 정렬식과 조회 범위가 유지되며 제출 SHA의 ARCH-30 태스크 검사 5개가 모두 통과했습니다.",
+          "findings": [],
+          "commit": "756de788eeaf4c315def584b0b8c7560414a15ab",
+          "baseCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+          "submissionId": "39b4ee32-4819-4391-8e42-3259dcd95603",
+          "createdAt": "2026-12-19T09:55:09.976Z",
+          "finishedAt": "2026-12-19T09:55:51.642Z"
+        }
+      }
+    },
+    {
+      "sequence": 2024,
+      "at": "2026-12-19T09:56:00.745Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
