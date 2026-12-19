@@ -943,8 +943,8 @@ export function RecruitmentDesk({
         setComparing(false);
         setViewing(undefined);
         setMessage(undefined);
+        // Start at the asking fee and keep the wage chosen in this player's report (→CLUB-53).
         setStep(1);
-        setWageStep(0);
         setBidding({ target: candidate.offer.target, asking: candidate.offer.fee });
       }}
       pending={pendingFor(candidate.offer.player.id)}
