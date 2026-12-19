@@ -8,6 +8,7 @@ import {
   py,
   reportView,
   shotDots,
+  shotTotals,
   sideReport,
 } from './materialView';
 
@@ -69,6 +70,22 @@ describe('post-match material views', () => {
     expect(goal.label).toContain('헤더');
     expect(miss).toMatchObject({ own: false, header: false });
     expect(miss.label).toContain('상대 선수');
+  });
+
+  it('keeps the recorded positions, outcomes, xG and identities in the source captions', () => {
+    const record = savedRecord();
+    const before = structuredClone(record);
+    const [miss, goal] = shotDots(record, w);
+    expect(miss).toMatchObject({
+      label: '상대 선수 · 왼쪽 하프스페이스 박스 앞 · xG 0.05 · 빗나감',
+      cx: px(80),
+      cy: py(20),
+      r: dotRadius(0.05),
+    });
+    expect(goal.label).toBe('Jack Smith · 페널티 스폿 부근 · xG 0.45 · 골 · 헤더');
+    expect(shotTotals(record, 0)).toEqual({ shots: 1, goals: 0, xg: 0.05 });
+    expect(shotTotals(record, 1)).toEqual({ shots: 1, goals: 1, xg: 0.45 });
+    expect(record).toEqual(before);
   });
 
   it('builds report sentences with lane names', () => {

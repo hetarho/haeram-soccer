@@ -4378,6 +4378,8 @@
     "copy.materialView.f3db88d1c1": "untuk",
     "copy.materialView.56afb7f831": "Pemain lawan",
     "copy.materialView.96252d8ea3": " · Sundulan",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} masuk {p1} kali",
     "copy.materialView.e67b3e201d": "Total masuk sepertiga akhir {p0} kali",
     "copy.materialView.606b44fd42": "Tidak ada momen masuk sepertiga akhir",

@@ -4920,6 +4920,8 @@
     "copy.materialView.f3db88d1c1": "で",
     "copy.materialView.56afb7f831": "相手選手",
     "copy.materialView.96252d8ea3": " ・ヘディング",
+    "shotMap.caption": "{player}・{zone}・xG {xg}・{outcome}{header}",
+    "shotMap.captionByLane": "{player}・{lane}・{band}・xG {xg}・{outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} {p1}回進入しました",
     "copy.materialView.e67b3e201d": "ファイナルサードへの進入は計{p0}回です",
     "copy.materialView.606b44fd42": "ファイナルサードに入った場面はありませんでした",

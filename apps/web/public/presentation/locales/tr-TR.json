@@ -4511,6 +4511,8 @@
     "copy.materialView.f3db88d1c1": "için",
     "copy.materialView.56afb7f831": "Rakip oyuncu",
     "copy.materialView.96252d8ea3": " · Kafa",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} {p1} kez girdi",
     "copy.materialView.e67b3e201d": "Son üçte bire toplam {p0} giriş oldu",
     "copy.materialView.606b44fd42": "Son üçte bire giriş olmadı.",

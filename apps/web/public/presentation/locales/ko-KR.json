@@ -4596,6 +4596,8 @@
     "copy.materialView.f3db88d1c1": "으로",
     "copy.materialView.56afb7f831": "상대 선수",
     "copy.materialView.96252d8ea3": " · 헤더",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} {p1}번 진입했어요",
     "copy.materialView.e67b3e201d": "파이널 서드 진입은 모두 {p0}번이에요",
     "copy.materialView.606b44fd42": "파이널 서드에 들어간 장면이 없었어요",
