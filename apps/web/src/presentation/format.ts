@@ -1,6 +1,8 @@
 import { message as sourceMessage } from '../../../../packages/contracts/src/messages';
 import { currency } from '../../../../packages/catalogs/src/index';
+import { competitionFormatter } from './competitionLabels';
 import type { LocaleFormatters } from './locale';
+import { displayMessage, localizeValue } from './text';
 
 let localeFormatters: LocaleFormatters | undefined;
 /** Initialized before App mounts; pure helpers remain usable in isolated non-React callers. */
@@ -86,4 +88,7 @@ export const percent = (a: number, b: number) => {
   const rounded = Math.round((a / b) * 100);
   return `${localeFormatters?.decimal(rounded, { useGrouping: false, maximumFractionDigits: 0 }) ?? rounded}%`;
 };
-export { competitionLabel, kindLabel } from './competitionLabels';
+
+/** Translate the individual facts before their combined label can match unrelated source prose. */
+export const competitionLabel = competitionFormatter(displayMessage, localizeValue);
+export { kindLabel } from './competitionLabels';

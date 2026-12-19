@@ -1,5 +1,10 @@
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
-import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
+import {
+  currentTextLocale,
+  displayMessage,
+  localizeValue,
+  useTextLocale,
+} from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useEffect, useState } from 'react';
 import {
@@ -57,13 +62,28 @@ export function fixtureKitAppearance(
 const nameOf = (w: World, id: string) => w.clubs.find((club) => club.id === id)?.name ?? id;
 /** The fixture as preparation names it: date, competition, both clubs and our venue. */
 export function fixtureKitContext(w: World, fixture: Fixture) {
-  return sourceMessage('copy.FixtureKitSelector.ec1c277444', {
-    p0: fixtureDate(w, fixture),
+  // Interpolate once. Club names are verbatim, even when they match a source label.
+  const t = currentTextLocale()?.t ?? sourceMessage;
+  return t('copy.FixtureKitSelector.ec1c277444', {
+    p0: localizeValue(fixtureDate(w, fixture)),
     p1: competitionLabel(w, fixture),
     p2: nameOf(w, fixture.home),
     p3: nameOf(w, fixture.away),
-    p4: ownSideOf(w, fixture) === 0 ? sourceMessage('fixture.home') : sourceMessage('fixture.away'),
+    p4: displayMessage(ownSideOf(w, fixture) === 0 ? 'fixture.home' : 'fixture.away'),
   });
+}
+
+function fixtureChangeNotice(w: World, fixture: Fixture | undefined, unapplied: KitRole | null) {
+  const t = currentTextLocale()?.t ?? sourceMessage;
+  const change = fixture
+    ? t('copy.FixtureKitSelector.c3a5e60588', { p0: fixtureKitContext(w, fixture) })
+    : displayMessage('copy.FixtureKitSelector.089d177dda');
+  if (!unapplied) return change;
+  const pending = displayMessage('copy.FixtureKitSelector.ae5e2a996c', {
+    p0: KIT_ROLE_LABELS[unapplied],
+    p1: fixture ? displayMessage('copy.FixtureKitSelector.87e23ff683') : '',
+  });
+  return `${change} ${pending}`;
 }
 
 export interface FixtureKitViewProps {
@@ -97,7 +117,7 @@ export function FixtureKitView({
   onConfirm,
   onAutomatic,
 }: FixtureKitViewProps) {
-  useTextLocale();
+  const t = useTextLocale()?.t ?? sourceMessage;
   // A settled or historical match is never offered: only the calendar's next own fixture is.
   if (!fixture)
     return (
@@ -139,14 +159,12 @@ export function FixtureKitView({
         aria-label={displayMessage('copy.FixtureKitSelector.4b34e2bbc1')}
       >
         <p className={s.context} data-testid="fixture-kit-context">
-          {localizeValue(fixtureKitContext(w, fixture))}
+          {fixtureKitContext(w, fixture)}
         </p>
-        {localizeValue(
-          notice && (
-            <p data-surface="inset" className={s.notice}>
-              {localizeValue(notice)}
-            </p>
-          ),
+        {notice && (
+          <p data-surface="inset" className={s.notice}>
+            {notice}
+          </p>
         )}
         <div
           className={s.pair}
@@ -169,7 +187,7 @@ export function FixtureKitView({
                 <KitSwatch
                   shirt={look.sides[i].keeper}
                   kit={look.sides[i].keeperKit}
-                  label={displayMessage('copy.FixtureKitSelector.0a5ed6b368', {
+                  label={t('copy.FixtureKitSelector.0a5ed6b368', {
                     p0: names[i],
                     p1: side.goalkeeper,
                   })}
@@ -177,7 +195,7 @@ export function FixtureKitView({
                   number={1}
                 />
                 <span>
-                  <b>{localizeValue(names[i])}</b>
+                  <b>{names[i]}</b>
                   <small>
                     {richMessage('copy.FixtureKitSelector.a6daecdefa', {
                       p0: i === 0 ? sourceMessage('fixture.home') : sourceMessage('fixture.away'),
@@ -286,15 +304,13 @@ export function FixtureKitView({
           ),
         )}
         <KitPitchPreview appearance={preview} labels={names} />
-        {localizeValue(
-          elsewhere && (
-            <p className={s.note}>
-              {richMessage('copy.FixtureKitSelector.69cf3056fc', {
-                p0: fixtureKitContext(w, elsewhere),
-                p1: KIT_ROLE_LABELS[w.kitChoice!.role],
-              })}
-            </p>
-          ),
+        {elsewhere && (
+          <p className={s.note}>
+            {richMessage('copy.FixtureKitSelector.69cf3056fc', {
+              p0: <>{fixtureKitContext(w, elsewhere)}</>,
+              p1: KIT_ROLE_LABELS[w.kitChoice!.role],
+            })}
+          </p>
         )}
         <div className={s.actions}>
           <button
@@ -346,7 +362,8 @@ export function FixtureKitSelector({ client, blocked }: { client: GameClient; bl
     role: w ? storedKitRole(w, fixture) : null,
     pending: false,
   }));
-  const [notice, setNotice] = useState('');
+  // Retain the draft fact so the notice follows locale changes while it is visible.
+  const [change, setChange] = useState<{ unapplied: KitRole | null }>();
   const [message, setMessage] = useState('');
   const [sending, setSending] = useState(false);
   const stale = draft.fixtureId !== fixture?.id;
@@ -354,22 +371,7 @@ export function FixtureKitSelector({ client, blocked }: { client: GameClient; bl
   useEffect(() => {
     if (!stale || !w) return;
     setDraft({ fixtureId: fixture?.id, role: storedKitRole(w, fixture), pending: false });
-    setNotice(
-      [
-        fixture
-          ? sourceMessage('copy.FixtureKitSelector.c3a5e60588', {
-              p0: fixtureKitContext(w, fixture),
-            })
-          : sourceMessage('copy.FixtureKitSelector.089d177dda'),
-        unapplied &&
-          sourceMessage('copy.FixtureKitSelector.ae5e2a996c', {
-            p0: KIT_ROLE_LABELS[unapplied],
-            p1: fixture ? sourceMessage('copy.FixtureKitSelector.87e23ff683') : '',
-          }),
-      ]
-        .filter(Boolean)
-        .join(' '),
-    );
+    setChange({ unapplied });
   }, [stale, w, fixture, unapplied]);
   if (!w) return null;
 
@@ -392,7 +394,7 @@ export function FixtureKitSelector({ client, blocked }: { client: GameClient; bl
       );
       if (reply?.ok) {
         setDraft({ fixtureId, role, pending: false });
-        setNotice('');
+        setChange(undefined);
         setMessage(
           role
             ? sourceMessage('copy.FixtureKitSelector.6635554a00', { p0: KIT_ROLE_LABELS[role] })
@@ -417,10 +419,10 @@ export function FixtureKitSelector({ client, blocked }: { client: GameClient; bl
       role={role}
       disabled={blocked || actionBlocked || sending || stale}
       previewDisabled={previewBlocked || sending || stale || !!w.critical}
-      notice={notice}
+      notice={change ? fixtureChangeNotice(w, fixture, change.unapplied) : ''}
       message={message}
       onSelect={(kit) => {
-        setNotice('');
+        setChange(undefined);
         setMessage('');
         setDraft({ fixtureId: fixture?.id, role: kit, pending: kit !== storedKitRole(w, fixture) });
       }}
