@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T13:49:15.725Z",
+  "sourceCommit": "84c249cdac8d742fc89607d219b95d463961c13c",
+  "group": {
+    "id": "yd19p5ks-10",
+    "branch": "yammy/yd19p5ks/10",
+    "status": "active",
+    "createdAt": "2026-12-19T13:42:23.263Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1206"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "group": "yd19p5ks-10",
+      "taskId": "T1206",
+      "tasks": [
+        "T1206"
+      ],
+      "lane": null,
+      "owner": "codex-yw10",
+      "contributors": [
+        "codex-yw10"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T13:42:24.051Z",
+      "startCommit": "84c249cdac8d742fc89607d219b95d463961c13c",
+      "verifiedCommit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+      "submittedBase": "84c249cdac8d742fc89607d219b95d463961c13c",
+      "submissionId": "603e92bb-1314-47d2-801a-b9936b53c544",
+      "submittedAt": "2026-12-19T13:47:44.546Z",
+      "risk": null,
+      "review": {
+        "id": "25827a68-427c-4198-a0ea-0aa79d61d442",
+        "owner": "codex-yr10",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1206 84c249cdac8d742fc89607d219b95d463961c13c → e66ee066cae8c1beb8e67c9c2aad997a10050180 코드 검토 승인. 양쪽 중괄호가 모두 없는 문자열만 즉시 빈 배열을 반환한다. 고정한 측정 스크립트와 63be07a114461dcfb4232e0b2ec308e08b6ffe02의 트리, 원시 기록, 번들 차이, 실행 순서를 확인했다. 기본 팩과 12개 등록 팩의 검증 결과 및 경계 사례의 오류 유형과 문구가 모두 일치했다. 예열을 제외한 8개 프로세스의 40쌍을 재계산한 결과 CPU 비율 0.8663(95% 구간 0.8604–0.8701), 경과 시간 비율 0.8665(0.8607–0.8710)였다. 측정 범위는 미리 읽은 팩의 검증이다. 태스크 검사 5개와 영향받는 단위 테스트 425개 통과 기록을 확인했다. Coordinator-owned batch and final SHA confirmation remain outstanding, final verification pending.",
+        "findings": [],
+        "commit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+        "baseCommit": "84c249cdac8d742fc89607d219b95d463961c13c",
+        "submissionId": "603e92bb-1314-47d2-801a-b9936b53c544",
+        "createdAt": "2026-12-19T13:47:47.229Z",
+        "finishedAt": "2026-12-19T13:48:58.213Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1206",
+          "commit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+          "at": "2026-12-19T13:47:44.518Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1206 --timeout-ms 900000",
+              "startedAt": "2026-12-19T13:47:00.583Z",
+              "finishedAt": "2026-12-19T13:47:44.296Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1206 --timeout-ms 900000",
+          "startedAt": "2026-12-19T13:47:00.583Z",
+          "finishedAt": "2026-12-19T13:47:44.296Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2132,
+      "at": "2026-12-19T13:42:23.323Z",
+      "type": "group",
+      "group": "yd19p5ks-10",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-10",
+        "branch": "yammy/yd19p5ks/10",
+        "status": "preparing",
+        "createdAt": "2026-12-19T13:42:23.263Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1206"
+        ]
+      }
+    },
+    {
+      "sequence": 2133,
+      "at": "2026-12-19T13:42:23.407Z",
+      "type": "group",
+      "group": "yd19p5ks-10",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2134,
+      "at": "2026-12-19T13:42:24.051Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+        "group": "yd19p5ks-10",
+        "taskId": "T1206",
+        "tasks": [
+          "T1206"
+        ],
+        "lane": null,
+        "owner": "codex-yw10",
+        "contributors": [
+          "codex-yw10"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T13:42:24.051Z",
+        "startCommit": "84c249cdac8d742fc89607d219b95d463961c13c"
+      }
+    },
+    {
+      "sequence": 2135,
+      "at": "2026-12-19T13:42:29.128Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2136,
+      "at": "2026-12-19T13:44:48.260Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2137,
+      "at": "2026-12-19T13:47:00.382Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2138,
+      "at": "2026-12-19T13:47:44.546Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+        "submittedBase": "84c249cdac8d742fc89607d219b95d463961c13c",
+        "submissionId": "603e92bb-1314-47d2-801a-b9936b53c544",
+        "submittedAt": "2026-12-19T13:47:44.546Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1206",
+            "commit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+            "at": "2026-12-19T13:47:44.518Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1206 --timeout-ms 900000",
+                "startedAt": "2026-12-19T13:47:00.583Z",
+                "finishedAt": "2026-12-19T13:47:44.296Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1206 --timeout-ms 900000",
+            "startedAt": "2026-12-19T13:47:00.583Z",
+            "finishedAt": "2026-12-19T13:47:44.296Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2139,
+      "at": "2026-12-19T13:47:47.229Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "25827a68-427c-4198-a0ea-0aa79d61d442",
+          "owner": "codex-yr10",
+          "status": "reviewing",
+          "commit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+          "baseCommit": "84c249cdac8d742fc89607d219b95d463961c13c",
+          "submissionId": "603e92bb-1314-47d2-801a-b9936b53c544",
+          "createdAt": "2026-12-19T13:47:47.229Z"
+        }
+      }
+    },
+    {
+      "sequence": 2140,
+      "at": "2026-12-19T13:48:58.213Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "25827a68-427c-4198-a0ea-0aa79d61d442",
+          "owner": "codex-yr10",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1206 84c249cdac8d742fc89607d219b95d463961c13c → e66ee066cae8c1beb8e67c9c2aad997a10050180 코드 검토 승인. 양쪽 중괄호가 모두 없는 문자열만 즉시 빈 배열을 반환한다. 고정한 측정 스크립트와 63be07a114461dcfb4232e0b2ec308e08b6ffe02의 트리, 원시 기록, 번들 차이, 실행 순서를 확인했다. 기본 팩과 12개 등록 팩의 검증 결과 및 경계 사례의 오류 유형과 문구가 모두 일치했다. 예열을 제외한 8개 프로세스의 40쌍을 재계산한 결과 CPU 비율 0.8663(95% 구간 0.8604–0.8701), 경과 시간 비율 0.8665(0.8607–0.8710)였다. 측정 범위는 미리 읽은 팩의 검증이다. 태스크 검사 5개와 영향받는 단위 테스트 425개 통과 기록을 확인했다. Coordinator-owned batch and final SHA confirmation remain outstanding, final verification pending.",
+          "findings": [],
+          "commit": "e66ee066cae8c1beb8e67c9c2aad997a10050180",
+          "baseCommit": "84c249cdac8d742fc89607d219b95d463961c13c",
+          "submissionId": "603e92bb-1314-47d2-801a-b9936b53c544",
+          "createdAt": "2026-12-19T13:47:47.229Z",
+          "finishedAt": "2026-12-19T13:48:58.213Z"
+        }
+      }
+    },
+    {
+      "sequence": 2141,
+      "at": "2026-12-19T13:49:11.875Z",
+      "type": "attempt",
+      "group": "yd19p5ks-10",
+      "attemptId": "bdde5b53-9502-4c54-a372-d08d6f41169f",
+      "taskId": "T1206",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
