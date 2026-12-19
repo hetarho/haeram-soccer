@@ -99,7 +99,6 @@
 | yd19p5ks-5 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-19T11:53:51.166Z | [history](work/yd19p5ks-5.json) |
 
 ## next
-- gusta-implement-task T1201 (Yammy yd19p5ks candidate 5).
 - gu15 (261215, gusta 0.21.0): ARCH r57 excludes automated E2E before production. T1189–T1192 keep the save and recovery protections deterministic, then remove the Chromium CI, `tests/e2e` and their wiring. Until T1190 lands, a code push still starts the five Chromium jobs.
 - wd14 (261215): T1182–T1188 are complete and archived. Findings F6–F12 in review/owner-next-action-261214 wait for the owner. See [report](reports/261215-wd14.md).
 - inspect work board for remaining tasks
