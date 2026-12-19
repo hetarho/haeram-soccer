@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T10:18:32.520Z",
+  "sourceCommit": "e6f09973d0afee1ad765abaadd476f676c377d56",
+  "group": {
+    "id": "yd19p5ks-2",
+    "branch": "yammy/yd19p5ks/2",
+    "status": "active",
+    "createdAt": "2026-12-19T10:08:27.318Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1198"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "group": "yd19p5ks-2",
+      "taskId": "T1198",
+      "tasks": [
+        "T1198"
+      ],
+      "lane": null,
+      "owner": "codex-yw02",
+      "contributors": [
+        "codex-yw02"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T10:08:28.144Z",
+      "startCommit": "e6f09973d0afee1ad765abaadd476f676c377d56",
+      "verifiedCommit": "bee22ef9308f98f467c715c796280592d1fd667f",
+      "submittedBase": "e6f09973d0afee1ad765abaadd476f676c377d56",
+      "submissionId": "d4998c16-8c56-47d7-bdf7-4abc61e54505",
+      "submittedAt": "2026-12-19T10:17:47.091Z",
+      "risk": null,
+      "review": {
+        "id": "284f3913-4e51-450f-9c85-91f50e60c99e",
+        "owner": "codex-yr02",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1198에서 구단이 제안한 연봉은 고정된 선수의 요구액에만 배율을 적용합니다. 이적과 임대의 네 단계 및 큰 정수 사례가 계약 계산과 일치하며, 임대 종료일은 노출하지 않습니다. 받은 제안과 과거 기록의 처리, 원본 선수 정보, 수수료, 계약 체결과 난수 호출은 유지됩니다. 독립 모듈이 기존 정수 계산을 그대로 공유합니다. 제출 커밋의 ARCH-30 검사 5개와 영향 범위 단위 테스트 2080건 통과를 확인했습니다.",
+        "findings": [],
+        "commit": "bee22ef9308f98f467c715c796280592d1fd667f",
+        "baseCommit": "e6f09973d0afee1ad765abaadd476f676c377d56",
+        "submissionId": "d4998c16-8c56-47d7-bdf7-4abc61e54505",
+        "createdAt": "2026-12-19T10:17:50.965Z",
+        "finishedAt": "2026-12-19T10:18:19.611Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1198",
+          "commit": "bee22ef9308f98f467c715c796280592d1fd667f",
+          "at": "2026-12-19T10:17:47.065Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1198 --timeout-ms 900000",
+              "startedAt": "2026-12-19T10:16:17.602Z",
+              "finishedAt": "2026-12-19T10:17:46.862Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1198 --timeout-ms 900000",
+          "startedAt": "2026-12-19T10:16:17.602Z",
+          "finishedAt": "2026-12-19T10:17:46.862Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2028,
+      "at": "2026-12-19T10:08:27.379Z",
+      "type": "group",
+      "group": "yd19p5ks-2",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-2",
+        "branch": "yammy/yd19p5ks/2",
+        "status": "preparing",
+        "createdAt": "2026-12-19T10:08:27.318Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1198"
+        ]
+      }
+    },
+    {
+      "sequence": 2029,
+      "at": "2026-12-19T10:08:27.459Z",
+      "type": "group",
+      "group": "yd19p5ks-2",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2030,
+      "at": "2026-12-19T10:08:28.144Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "b51eda42-6413-4d12-90be-b94e9713ced5",
+        "group": "yd19p5ks-2",
+        "taskId": "T1198",
+        "tasks": [
+          "T1198"
+        ],
+        "lane": null,
+        "owner": "codex-yw02",
+        "contributors": [
+          "codex-yw02"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T10:08:28.144Z",
+        "startCommit": "e6f09973d0afee1ad765abaadd476f676c377d56"
+      }
+    },
+    {
+      "sequence": 2031,
+      "at": "2026-12-19T10:08:33.119Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2032,
+      "at": "2026-12-19T10:10:45.898Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2033,
+      "at": "2026-12-19T10:16:17.416Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2034,
+      "at": "2026-12-19T10:17:47.091Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "bee22ef9308f98f467c715c796280592d1fd667f",
+        "submittedBase": "e6f09973d0afee1ad765abaadd476f676c377d56",
+        "submissionId": "d4998c16-8c56-47d7-bdf7-4abc61e54505",
+        "submittedAt": "2026-12-19T10:17:47.091Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1198",
+            "commit": "bee22ef9308f98f467c715c796280592d1fd667f",
+            "at": "2026-12-19T10:17:47.065Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1198 --timeout-ms 900000",
+                "startedAt": "2026-12-19T10:16:17.602Z",
+                "finishedAt": "2026-12-19T10:17:46.862Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1198 --timeout-ms 900000",
+            "startedAt": "2026-12-19T10:16:17.602Z",
+            "finishedAt": "2026-12-19T10:17:46.862Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2035,
+      "at": "2026-12-19T10:17:50.965Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "284f3913-4e51-450f-9c85-91f50e60c99e",
+          "owner": "codex-yr02",
+          "status": "reviewing",
+          "commit": "bee22ef9308f98f467c715c796280592d1fd667f",
+          "baseCommit": "e6f09973d0afee1ad765abaadd476f676c377d56",
+          "submissionId": "d4998c16-8c56-47d7-bdf7-4abc61e54505",
+          "createdAt": "2026-12-19T10:17:50.965Z"
+        }
+      }
+    },
+    {
+      "sequence": 2036,
+      "at": "2026-12-19T10:18:19.611Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "284f3913-4e51-450f-9c85-91f50e60c99e",
+          "owner": "codex-yr02",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1198에서 구단이 제안한 연봉은 고정된 선수의 요구액에만 배율을 적용합니다. 이적과 임대의 네 단계 및 큰 정수 사례가 계약 계산과 일치하며, 임대 종료일은 노출하지 않습니다. 받은 제안과 과거 기록의 처리, 원본 선수 정보, 수수료, 계약 체결과 난수 호출은 유지됩니다. 독립 모듈이 기존 정수 계산을 그대로 공유합니다. 제출 커밋의 ARCH-30 검사 5개와 영향 범위 단위 테스트 2080건 통과를 확인했습니다.",
+          "findings": [],
+          "commit": "bee22ef9308f98f467c715c796280592d1fd667f",
+          "baseCommit": "e6f09973d0afee1ad765abaadd476f676c377d56",
+          "submissionId": "d4998c16-8c56-47d7-bdf7-4abc61e54505",
+          "createdAt": "2026-12-19T10:17:50.965Z",
+          "finishedAt": "2026-12-19T10:18:19.611Z"
+        }
+      }
+    },
+    {
+      "sequence": 2037,
+      "at": "2026-12-19T10:18:29.176Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

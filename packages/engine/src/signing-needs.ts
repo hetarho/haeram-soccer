@@ -9,9 +9,12 @@ import { activePlayers, lineOfPlayer } from './player-state';
 import { delegatePlan, insolvencyStop, planLabel, floorTest } from './delegation';
 import { actedLevel, delegateOf, requestOf } from './delegation-info';
 import { termsChance, termsContext, WAGE_STEPS, type TermsContext } from './personal-terms';
+import { stepWage } from './step-wage';
 import { moneyLabel } from './finance';
 import { POLICY_INFO, policyOf } from './policy';
 import { SIGNING_CONFIG, type Offer, type ShortNeed, type SigningNeed } from './signing-core';
+
+export { stepWage };
 
 /**
  * Every short role in role order: fewer than its minimum, or, with the squad under 20 and every
@@ -105,9 +108,6 @@ export function wageCeiling(w: World) {
   const level = actedLevel(requestOf(w, 'recruitment'), delegateOf(w).temperament);
   return SIGNING_CONFIG.wageCeiling[level - 1]!;
 }
-/** Our offer at a step of his demand, in whole minor units, as a bid reads it (→CLUB-53). */
-export const stepWage = (demand: string, step: number) =>
-  ((BigInt(demand) * BigInt(Math.round(step * 10000))) / 10000n).toString();
 /** The 단장's wage offer for a candidate and the player's chance at it, with its money check. */
 export interface WageOffer {
   step: (typeof WAGE_STEPS)[number];
