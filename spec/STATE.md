@@ -96,7 +96,7 @@
 | desk01-board | 3 | 8 | 4 | 4 | 4 | 0 | 0 | 2026-12-01T09:53:51.877Z | [history](work/desk01-board.json) |
 | tk12 | 2 | 22 | 22 | 0 | 0 | 0 | 0 | 2026-12-12T12:09:04.777Z | [history](work/tk12.json) |
 | wd14 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-14T18:16:37.999Z | [history](work/wd14.json) |
-| yd19p5ks-11 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-19T14:09:45.127Z | [history](work/yd19p5ks-11.json) |
+| yd19p5ks-11 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-19T14:09:54.861Z | [history](work/yd19p5ks-11.json) |
 
 ## next
 - gusta-implement-task T1207 (Yammy yd19p5ks candidate 11).
