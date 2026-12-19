@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-19T10:18:32.520Z",
-  "sourceCommit": "e6f09973d0afee1ad765abaadd476f676c377d56",
+  "snapshotAt": "2026-12-19T10:18:43.680Z",
+  "sourceCommit": "c9d54e9475e6ca2faff3b6803b9536ce59865cc9",
   "group": {
     "id": "yd19p5ks-2",
     "branch": "yammy/yd19p5ks/2",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "c9d54e9475e6ca2faff3b6803b9536ce59865cc9",
+      "at": "2026-12-19T10:18:40.938Z",
+      "verified": false,
+      "owner": {
+        "tag": "yd19p5ks",
+        "branch": "yammy/yd19p5ks/2"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -49,6 +68,8 @@
       "submittedBase": "e6f09973d0afee1ad765abaadd476f676c377d56",
       "submissionId": "d4998c16-8c56-47d7-bdf7-4abc61e54505",
       "submittedAt": "2026-12-19T10:17:47.091Z",
+      "integratedCommit": "c9d54e9475e6ca2faff3b6803b9536ce59865cc9",
+      "integratedAt": "2026-12-19T10:18:40.075Z",
       "risk": null,
       "review": {
         "id": "284f3913-4e51-450f-9c85-91f50e60c99e",
@@ -82,6 +103,13 @@
           "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1198 --timeout-ms 900000",
           "startedAt": "2026-12-19T10:16:17.602Z",
           "finishedAt": "2026-12-19T10:17:46.862Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit bidFacts.test.ts EventCenter.test.ts architecture.test.ts",
+          "startedAt": "2026-12-19T10:18:35.040Z",
+          "finishedAt": "2026-12-19T10:18:39.686Z"
         }
       ]
     }
@@ -285,6 +313,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2038,
+      "at": "2026-12-19T10:18:39.853Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit bidFacts.test.ts EventCenter.test.ts architecture.test.ts",
+            "startedAt": "2026-12-19T10:18:35.040Z",
+            "finishedAt": "2026-12-19T10:18:39.686Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2039,
+      "at": "2026-12-19T10:18:40.075Z",
+      "type": "attempt",
+      "group": "yd19p5ks-2",
+      "attemptId": "b51eda42-6413-4d12-90be-b94e9713ced5",
+      "taskId": "T1198",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "c9d54e9475e6ca2faff3b6803b9536ce59865cc9",
+        "integratedAt": "2026-12-19T10:18:40.075Z"
+      }
+    },
+    {
+      "sequence": 2040,
+      "at": "2026-12-19T10:18:40.953Z",
+      "type": "group",
+      "group": "yd19p5ks-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "c9d54e9475e6ca2faff3b6803b9536ce59865cc9",
+          "at": "2026-12-19T10:18:40.938Z",
+          "verified": false,
+          "owner": {
+            "tag": "yd19p5ks",
+            "branch": "yammy/yd19p5ks/2"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
