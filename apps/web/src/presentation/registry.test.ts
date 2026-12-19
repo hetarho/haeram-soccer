@@ -137,6 +137,14 @@ describe('presentation registries and resource contracts', () => {
     const validateMessage = (value: unknown) =>
       validateLocalePack({ schemaVersion: 1, id: 'en-GB', messages: { 'test.message': value } })
         .messages['test.message']!;
+    for (const plain of ['', 'Full time']) {
+      expect(validateMessage(plain)).toBe(plain);
+      expect(getMessageParameters(plain)).toEqual([]);
+    }
+    expect(getMessageParameters(validateMessage('{team} v {club} at {team}'))).toEqual([
+      'club',
+      'team',
+    ]);
     const message = validateMessage({
       plural: 'count',
       forms: {
@@ -151,6 +159,10 @@ describe('presentation registries and resource contracts', () => {
     expect(selectPluralTemplate(message, 'ar', 2)).toBe('{club} won {count} cups');
     expect(() => selectPluralTemplate(message, 'en', NaN)).toThrow('finite number');
     for (const invalid of [
+      '{',
+      '}',
+      '{}',
+      '{9club}',
       '{club',
       '{club.name}',
       'club}',
