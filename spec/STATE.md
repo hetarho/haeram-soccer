@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| translation-source-traversal-261219 | converted@261219 |
 | owner-next-action-261214 | converted@261214 |
 | portable-example-261212 | converted@261212 |
 | staging-geometry-261212 | converted@261212 |
@@ -78,6 +79,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1207 | Avoid unused parent links while checking translation calls | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
@@ -97,6 +99,7 @@
 | wd14 | 3 | 5 | 5 | 0 | 0 | 0 | 0 | 2026-12-14T18:16:37.999Z | [history](work/wd14.json) |
 
 ## next
+- gusta-implement-task T1207 (Yammy yd19p5ks candidate 11).
 - gu15 (261215, gusta 0.21.0): ARCH r57 excludes automated E2E before production. T1189–T1192 keep the save and recovery protections deterministic, then remove the Chromium CI, `tests/e2e` and their wiring. Until T1190 lands, a code push still starts the five Chromium jobs.
 - wd14 (261215): T1182–T1188 are complete and archived. Findings F6–F12 in review/owner-next-action-261214 wait for the owner. See [report](reports/261215-wd14.md).
 - inspect work board for remaining tasks
