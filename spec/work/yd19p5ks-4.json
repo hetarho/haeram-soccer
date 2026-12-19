@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T11:28:15.655Z",
+  "sourceCommit": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+  "group": {
+    "id": "yd19p5ks-4",
+    "branch": "yammy/yd19p5ks/4",
+    "status": "active",
+    "createdAt": "2026-12-19T11:09:27.036Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1200"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "group": "yd19p5ks-4",
+      "taskId": "T1200",
+      "tasks": [
+        "T1200"
+      ],
+      "lane": null,
+      "owner": "codex-yw04",
+      "contributors": [
+        "codex-yw04"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T11:09:27.788Z",
+      "startCommit": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+      "verifiedCommit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+      "submittedBase": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+      "submissionId": "4f85d260-11ce-40f9-9383-f4d9b84f425e",
+      "submittedAt": "2026-12-19T11:27:24.269Z",
+      "risk": null,
+      "review": {
+        "id": "330e0052-c117-409c-b151-050955e89f11",
+        "owner": "codex-yr04",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1200은 최근 30개 경기 기록을 유지하고 이번 시즌에 자료가 있는 경기 ID만 메모리에서 구합니다. 경기 노트는 목록 변경을 구독하며, 이전 형식의 화면에는 최근 경기 기록을 사용합니다. 31경기 중 첫 경기와 마지막 경기, 첫 경기만 본 경우, 시즌 전환과 변경분 적용, 선택한 경기 ID로 자료를 읽는 동작을 확인했습니다. 기록 저장과 보존, 목록 순서와 필터는 유지됩니다. 제출 커밋의 ARCH-30 검사와 영향 범위 단위 테스트 398건은 통과했습니다. host.archive 통합 검증은 후보 전체 검사에서 확인할 예정입니다.",
+        "findings": [],
+        "commit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+        "baseCommit": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+        "submissionId": "4f85d260-11ce-40f9-9383-f4d9b84f425e",
+        "createdAt": "2026-12-19T11:27:24.674Z",
+        "finishedAt": "2026-12-19T11:28:01.111Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1200",
+          "commit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+          "at": "2026-12-19T11:27:24.239Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1200 --timeout-ms 900000",
+              "startedAt": "2026-12-19T11:26:04.821Z",
+              "finishedAt": "2026-12-19T11:27:23.986Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1200 --timeout-ms 900000",
+          "startedAt": "2026-12-19T11:26:04.821Z",
+          "finishedAt": "2026-12-19T11:27:23.986Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2054,
+      "at": "2026-12-19T11:09:27.092Z",
+      "type": "group",
+      "group": "yd19p5ks-4",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-4",
+        "branch": "yammy/yd19p5ks/4",
+        "status": "preparing",
+        "createdAt": "2026-12-19T11:09:27.036Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1200"
+        ]
+      }
+    },
+    {
+      "sequence": 2055,
+      "at": "2026-12-19T11:09:27.168Z",
+      "type": "group",
+      "group": "yd19p5ks-4",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2056,
+      "at": "2026-12-19T11:09:27.788Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+        "group": "yd19p5ks-4",
+        "taskId": "T1200",
+        "tasks": [
+          "T1200"
+        ],
+        "lane": null,
+        "owner": "codex-yw04",
+        "contributors": [
+          "codex-yw04"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T11:09:27.788Z",
+        "startCommit": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a"
+      }
+    },
+    {
+      "sequence": 2057,
+      "at": "2026-12-19T11:09:32.957Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2058,
+      "at": "2026-12-19T11:13:54.896Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2059,
+      "at": "2026-12-19T11:26:04.421Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2060,
+      "at": "2026-12-19T11:27:24.270Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+        "submittedBase": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+        "submissionId": "4f85d260-11ce-40f9-9383-f4d9b84f425e",
+        "submittedAt": "2026-12-19T11:27:24.269Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1200",
+            "commit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+            "at": "2026-12-19T11:27:24.239Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1200 --timeout-ms 900000",
+                "startedAt": "2026-12-19T11:26:04.821Z",
+                "finishedAt": "2026-12-19T11:27:23.986Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1200 --timeout-ms 900000",
+            "startedAt": "2026-12-19T11:26:04.821Z",
+            "finishedAt": "2026-12-19T11:27:23.986Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2061,
+      "at": "2026-12-19T11:27:24.674Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "330e0052-c117-409c-b151-050955e89f11",
+          "owner": "codex-yr04",
+          "status": "reviewing",
+          "commit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+          "baseCommit": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+          "submissionId": "4f85d260-11ce-40f9-9383-f4d9b84f425e",
+          "createdAt": "2026-12-19T11:27:24.674Z"
+        }
+      }
+    },
+    {
+      "sequence": 2062,
+      "at": "2026-12-19T11:28:01.112Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "330e0052-c117-409c-b151-050955e89f11",
+          "owner": "codex-yr04",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1200은 최근 30개 경기 기록을 유지하고 이번 시즌에 자료가 있는 경기 ID만 메모리에서 구합니다. 경기 노트는 목록 변경을 구독하며, 이전 형식의 화면에는 최근 경기 기록을 사용합니다. 31경기 중 첫 경기와 마지막 경기, 첫 경기만 본 경우, 시즌 전환과 변경분 적용, 선택한 경기 ID로 자료를 읽는 동작을 확인했습니다. 기록 저장과 보존, 목록 순서와 필터는 유지됩니다. 제출 커밋의 ARCH-30 검사와 영향 범위 단위 테스트 398건은 통과했습니다. host.archive 통합 검증은 후보 전체 검사에서 확인할 예정입니다.",
+          "findings": [],
+          "commit": "28dd286c23e7d026d1d4bae96b183ccc81dd609f",
+          "baseCommit": "f637c8c31b6fe8ed2b332ff045a9c5c6f319be1a",
+          "submissionId": "4f85d260-11ce-40f9-9383-f4d9b84f425e",
+          "createdAt": "2026-12-19T11:27:24.674Z",
+          "finishedAt": "2026-12-19T11:28:01.111Z"
+        }
+      }
+    },
+    {
+      "sequence": 2063,
+      "at": "2026-12-19T11:28:10.961Z",
+      "type": "attempt",
+      "group": "yd19p5ks-4",
+      "attemptId": "32266edc-c4b6-43b5-9716-4ad4d92e22fb",
+      "taskId": "T1200",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}

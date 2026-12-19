@@ -136,6 +136,7 @@ import {
   ownMatchesOfSeason,
   ownMatchSummaries,
 } from '../../../../packages/engine/src/own-matches';
+import { matchesInSeason } from '../../../../packages/engine/src/season-index';
 import {
   eventCount,
   eventsOfKindPrefix,
@@ -196,6 +197,15 @@ function settledAhead(live: World | undefined, candidate: World) {
     ownMatchCount(live) > ownMatchCount(candidate) ||
     live.ownMatches.some((m) => !hasOwnMatch(candidate, m.id))
   );
+}
+/** Current-season records stay in memory. Send their map availability beyond the recent window (→WEB-84). */
+export function projectOwnMatches(w: Pick<World, 'year' | 'ownMatches' | 'ownMatchesBase'>) {
+  return {
+    ownMatches: latestOwnMatches(w, 30),
+    materialMatchIds: matchesInSeason(w, w.year)
+      .filter((match) => match.material)
+      .map((match) => match.id),
+  };
 }
 /** The own club's place in its league this season once a league match is played, else none. */
 function provisionalPlace(w: World) {
@@ -1096,7 +1106,7 @@ export class Host {
           ...(w.promises ?? []).filter((p) => p.status === 'pending'),
           ...(w.promises ?? []).filter((p) => p.status !== 'pending').slice(-20),
         ],
-        ownMatches: latestOwnMatches(w, 30),
+        ...projectOwnMatches(w),
         fixtures: w.fixtures.filter(
           (f) => f.home === w.playerClub || f.away === w.playerClub || f.groupKey === ownGroup,
         ),

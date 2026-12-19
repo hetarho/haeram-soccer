@@ -24,6 +24,7 @@ export const selectLeagueWorld = worldSelector([
   'europe',
   'cups',
   'ownMatches',
+  'materialMatchIds',
   'players',
 ]);
 export const selectScorerWorld = worldSelector(['clubs', 'scorerSeason', 'year', 'playerClub']);
