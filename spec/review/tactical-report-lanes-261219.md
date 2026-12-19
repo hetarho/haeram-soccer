@@ -12,3 +12,8 @@
 - Time budget at approval is about 102 minutes. Allow up to 50 minutes for this attempt including review and the batch gate.
 - Set the second side of the saved report fixture to 12 entries at lane 3 and 4 at lane 2, with 5 box entries at lane 3. Compare sentences and the five-lane accessible label in Korean, English and German. Reject lost counts, changed rankings or untranslated tokens.
 - Run real-pack deterministic tests, existing affected cases, ARCH-30 batch and independent review. Omit the proposal to revert.
+- T1204 result. Two regressions reproduced on base. The mixed-language entry and box lines now use the active lane names. Selected lane captions, tooltips and accessible summaries follow team and locale changes. All 8 focused and 332 affected unit tests passed.
+- Independent review by codex-yr08 of codex-yw08's submission 2f4cf9865e1299beb57f292005f5d91c4cf9c323. Approved in review 12490444-3863-4206-95d7-df97bad1f28e. 120 real-pack combinations covered both teams and all five lanes. Counts, geometry, the source API and Korean particles remain correct.
+- ARCH-30 task checks including lint and i18n passed. The integrated candidate passed spec lint, affected tests and pnpm run verify:batch with 4864 tests passed, 3 skipped in the unchanged build.tradeoffs.test.ts suite, 0 failures in 636.561 s.
+- Remaining limits. Spanish, Japanese and Indonesian keep a winner-style heading for a list of duel ratios (P3). This works independently of T1203. Check shared pitch, view, test and resource edits together if both are selected. No browser or E2E run.
+- The following verified candidate commit precedes this Markdown-only record: fbba2a0166f8bbf863bfbdebfa4904cf91cac39a. No executable input changed after verification.
