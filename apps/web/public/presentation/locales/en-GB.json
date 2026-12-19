@@ -4385,6 +4385,8 @@
     "copy.materialView.f3db88d1c1": "to",
     "copy.materialView.56afb7f831": "Opponent",
     "copy.materialView.96252d8ea3": " · Header",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} entered {p1} times",
     "copy.materialView.e67b3e201d": "There were {p0} final-third entries in all",
     "copy.materialView.606b44fd42": "There were no entries into the final third",

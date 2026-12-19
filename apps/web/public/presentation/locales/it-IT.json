@@ -4515,6 +4515,8 @@
     "copy.materialView.f3db88d1c1": "a",
     "copy.materialView.56afb7f831": "Avversario",
     "copy.materialView.96252d8ea3": " · Colpo di testa",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0}: {p1} ingressi",
     "copy.materialView.e67b3e201d": "Gli ingressi nell'ultimo terzo sono stati {p0} in tutto",
     "copy.materialView.606b44fd42": "Non ci sono state azioni nell'ultimo terzo",

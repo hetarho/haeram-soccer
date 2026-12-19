@@ -1,6 +1,7 @@
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
+import { decimal, number } from '../../../presentation/format';
 import { useId, useMemo, useState } from 'react';
 import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
 import { BAND_EDGES, LANE_EDGES, PITCH } from '../../../../../../packages/engine/src/match/pitch';
@@ -61,19 +62,21 @@ export function MatchMaterial({ record, w }: { record: MatchRecord; w: World }) 
 }
 
 function ShotMap({ record, w }: { record: MatchRecord; w: World }) {
-  useTextLocale();
-  const dots = useMemo(() => shotDots(record, w), [record, w]);
+  const locale = useTextLocale();
+  const dots = useMemo(() => shotDots(record, w, locale?.t, localizeValue), [record, w, locale]);
   const own = ownSide(record, w);
   const mine = shotTotals(record, own),
     theirs = shotTotals(record, own === 0 ? 1 : 0);
   const totals = (t: typeof mine) =>
-    sourceMessage('copy.MatchMaterial.6b3044f0d7', {
-      p0: t.shots,
-      p1: t.goals,
-      p2: t.xg.toFixed(2),
+    displayMessage('copy.MatchMaterial.6b3044f0d7', {
+      p0: number(t.shots),
+      p1: number(t.goals),
+      p2: decimal(t.xg, 2),
     });
   return (
     <MaterialPitch
+      key={record.id}
+      marks={dots}
       label={displayMessage('copy.MatchMaterial.7dec06e088', {
         p0: totals(mine),
         p1: totals(theirs),
@@ -104,24 +107,26 @@ function ShotMap({ record, w }: { record: MatchRecord; w: World }) {
               key={i}
               className={className}
               data-testid="shot-dot"
+              data-mark={i}
               data-label={dot.label}
               d={`M ${dot.cx} ${dot.cy - dot.r * 1.2} L ${dot.cx + dot.r * 1.2} ${dot.cy} L ${dot.cx} ${
                 dot.cy + dot.r * 1.2
               } L ${dot.cx - dot.r * 1.2} ${dot.cy} Z`}
             >
-              <title>{localizeValue(dot.label)}</title>
+              <title>{dot.label}</title>
             </path>
           ) : (
             <circle
               key={i}
               className={className}
               data-testid="shot-dot"
+              data-mark={i}
               data-label={dot.label}
               cx={dot.cx}
               cy={dot.cy}
               r={dot.r}
             >
-              <title>{localizeValue(dot.label)}</title>
+              <title>{dot.label}</title>
             </circle>
           );
         }),

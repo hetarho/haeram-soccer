@@ -62,22 +62,30 @@ export function MaterialPitch({
   label,
   children,
   describe,
+  marks,
   legend,
 }: {
   label: string;
   children?: ReactNode;
   /** What a tap on a cell says beyond its name. */
   describe?: (cell: number) => string;
+  /** Already-formatted labels in draw order. A selected marker follows a locale change. */
+  marks?: readonly { label: string }[];
   legend?: ReactNode;
 }) {
   useTextLocale();
-  const [note, setNote] = useState<{ cell?: number; text: string }>();
+  const [note, setNote] = useState<{ cell?: number; text?: string; mark?: number }>();
   const groundId = useId();
   const pitch = useRef<SVGSVGElement>(null);
   const skin = usePitchSkin(pitch);
   const tap = (event: MouseEvent<SVGSVGElement>) => {
     const marked = (event.target as Element).closest('[data-label]');
-    if (marked) return setNote({ text: marked.getAttribute('data-label')! });
+    if (marked) {
+      const index = marked.getAttribute('data-mark');
+      return setNote(
+        index === null ? { text: marked.getAttribute('data-label')! } : { mark: Number(index) },
+      );
+    }
     const box = event.currentTarget.getBoundingClientRect();
     if (!box.width || !box.height) return;
     const cell = cellAt(
@@ -153,7 +161,7 @@ export function MaterialPitch({
         )}
       </svg>
       <figcaption className={s.caption} aria-live="polite">
-        {localizeValue(note?.text ?? '')}
+        {note?.mark === undefined ? localizeValue(note?.text ?? '') : marks?.[note.mark]?.label}
       </figcaption>
       {localizeValue(legend)}
     </figure>
