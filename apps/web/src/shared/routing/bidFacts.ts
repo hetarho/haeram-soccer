@@ -1,4 +1,5 @@
 import type { Player, TransferBid, World } from '../../../../../packages/contracts/src/types';
+import { stepWage } from '../../../../../packages/engine/src/step-wage';
 
 /** Where a bid's player was found: the offer it pinned, our squad's rows or the market list. */
 export type BidSource = 'offer' | 'squad' | 'market';
@@ -38,11 +39,9 @@ export function bidPlayer(
 }
 
 /**
- * The contract a bid can truthfully show (→CLUB-14): the annual wage and contract end of the offer
- * an outgoing bid pinned, which a completed signing keeps, or our player's current contract for
- * an incoming bid. A loan keeps his own club's contract and sets its own end on completion, so it
- * shows the wage alone, never that contract's end as the loan's. Terms read from the market list
- * or an older row of ours are not the bid's, so they are left out.
+ * An outgoing bid offers its chosen share of the pinned wage demand (→CLUB-14/53). An incoming
+ * bid shows our player's current contract. A loan sets its own end on completion, so it shows
+ * only the wage. The market list and older squad rows cannot establish the bid's terms.
  */
 export function bidTerms(
   bid: TransferBid,
@@ -52,5 +51,7 @@ export function bidTerms(
   const { player, source } = found;
   const own = source === 'squad' && player.status === 'active';
   if (bid.direction === 'out' ? source !== 'offer' : !own) return;
-  return bid.loan ? { wage: player.wage } : { wage: player.wage, until: player.until };
+  const step = bid.direction === 'out' ? (bid.wage ?? 1) : 1;
+  const wage = step === 1 ? player.wage : stepWage(player.wage, step);
+  return bid.loan ? { wage } : { wage, until: player.until };
 }

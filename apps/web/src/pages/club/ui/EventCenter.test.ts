@@ -10,6 +10,7 @@ import type {
 import { overall } from '../../../../../../packages/engine/src/player-state';
 import { defaultSettings } from '../../../../../../packages/engine/src/responsibilities';
 import { makePlayer } from '../../../../../../packages/engine/src/world';
+import { compactMoney, money } from '../../../presentation/format';
 import type { ClientState } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
 import type { GameClient } from '../../../runtime/client';
@@ -287,6 +288,24 @@ describe('a bid request’s review (→WEB-39/100)', () => {
     expect(shown['역제안 이적료']).toBeTruthy();
     expect(shown['우리 제안 이적료']).not.toBe(shown['역제안 이적료']);
     expect(JSON.stringify(shown)).not.toContain('Stale Row');
+  });
+  it.each([false, true])('shows the retained 200% wage on a counter (loan=%s)', (loan) => {
+    reports.approvals = [outItem];
+    const offer = { ...countered.offer!, player: { ...target, wage: '1801' } };
+    gameStore.getState().view!.world.bids = [{ ...countered, loan, offer, wage: 2 }];
+    const html = review(outItem);
+    const shown = facts(html);
+    const wage = compactMoney('3602', 'ENG', 1950);
+    expect(shown[loan ? '임대 중 연봉' : '영입 후 연봉·계약']).toBe(
+      loan ? wage : `${wage} · 계약 1952/53 시즌 끝까지`,
+    );
+    expect(html).toContain(`title="${money('3602', 'ENG', 1950)}"`);
+    expect(shown[loan ? '우리 제안 임대료' : '우리 제안 이적료']).toBe(
+      compactMoney(countered.fee, 'ENG', 1950),
+    );
+    expect(shown[loan ? '역제안 임대료' : '역제안 이적료']).toBe(
+      compactMoney(countered.counterFee!, 'ENG', 1950),
+    );
   });
   it('labels a loan as a loan and never shows his club contract as its end', () => {
     countered.loan = true;

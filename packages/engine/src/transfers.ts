@@ -42,6 +42,7 @@ import {
   type SaleContext,
 } from './sale-answer';
 import { termsAnswer, termsChance, termsContext, WAGE_STEPS } from './personal-terms';
+import { stepWage } from './step-wage';
 import { currency } from '../../catalogs/src/index';
 import { currentDay, dayCountedFrom, seasonDayLabel } from './calendar';
 import {
@@ -163,10 +164,6 @@ function clubAnswer(w: World, bid: TransferBid, offer: MarketOffer, asking: stri
     seller && saleContext(w, { playerId: bid.playerId, sellerId: seller, fee: bid.fee, asking });
   if (!context) return undefined;
   return saleAnswer(context, random(`${w.seed}:sale:${bid.id}`)(), bidFactors(w));
-}
-/** Our offer at a wage step of his demand, in whole minor units, as `termsContext` reads it. */
-function stepWage(demand: string, step: number) {
-  return ((BigInt(demand) * BigInt(Math.round(step * 10000))) / 10000n).toString();
 }
 /**
  * The player as the 단장's money checks must read him: on the wage the bid offers, the one he signs
