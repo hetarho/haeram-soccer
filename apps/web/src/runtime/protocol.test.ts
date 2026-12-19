@@ -1,8 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BUILD_PRESETS } from '../../../../packages/engine/src/build';
 import { KIT_ROLES } from '../../../../packages/contracts/src/identity';
 import { identityOf } from '../../../../packages/engine/src/club-identity';
 import type { Club } from '../../../../packages/contracts/src/types';
+import {
+  attachRecordStore,
+  type RecordStore,
+} from '../../../../packages/contracts/src/record-store';
+import { facts, result } from '../../../../tests/fixtures/read-facts';
+import { projectOwnMatches } from './host';
 import {
   applyViewDelta,
   applyViewPatch,
@@ -178,6 +184,39 @@ it('answers a staff playing-coach proposal and refuses owner encouragement or pr
       command.type,
     ).toBe(false);
 });
+
+it.each([true, false])(
+  'projects season map IDs beyond 30 records with a recent map=%s',
+  (recent) => {
+    const w = facts();
+    w.ownMatches = Array.from({ length: 31 }, (_, i) => result(w, i + 1));
+    const first = w.ownMatches[0]!,
+      last = w.ownMatches[30]!;
+    first.material = { shots: [], report: Array<number>(60).fill(0) };
+    if (recent) last.material = first.material;
+    const before = structuredClone(w);
+    // Older seasons are in the store. Neither the latest 30 nor the map IDs need those rows.
+    const rows = vi.fn(() => []);
+    const view = (year: number) => {
+      const source = attachRecordStore({ ...w, year, ownMatchesBase: 1 }, {
+        rows,
+      } as unknown as RecordStore);
+      return { world: { id: 'maps', year, ...projectOwnMatches(source) } } as unknown as View;
+    };
+    const live = view(w.year);
+    expect(live.world.ownMatches).toEqual(w.ownMatches.slice(1));
+    expect(live.world.materialMatchIds).toEqual(recent ? [first.id, last.id] : [first.id]);
+
+    // A year change must clear availability even if the recent window itself did not change.
+    const publisher = new ViewPublisher();
+    const base = publisher.publish(live);
+    const delta = forPosting(publisher.publish(view(w.year + 1), base.viewSeq)).viewDelta!;
+    expect(delta.world).not.toHaveProperty('ownMatches');
+    expect(applyViewDelta(live, delta).world.materialMatchIds).toEqual([]);
+    expect(rows).not.toHaveBeenCalled();
+    expect(w).toEqual(before);
+  },
+);
 
 describe('view patches (→ARCH-6)', () => {
   it('a patch of an id-keyed array changes only the changed fields', () => {

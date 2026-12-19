@@ -398,6 +398,8 @@ export type ProjectedWorld = Omit<
   squads?: never;
   /** Always supplied by the worker; optional for earlier prepared views. */
   clubs: (Club & { rating?: number })[];
+  /** Own matches with material this season, including those outside the recent records window. */
+  materialMatchIds?: string[];
   disciplineNames?: Record<string, { name: string; club: string }>;
   /** Bounded own-talk facts computed with the worker's retained bid/stint history. */
   renewalChances?: ReturnType<typeof contractRenewalReads>;

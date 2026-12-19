@@ -3,8 +3,9 @@ import { displayMessage, localizeValue, useTextLocale } from '../../../presentat
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { Select } from '../../../shared/ui/Select';
 import { Suspense, useEffect, useState } from 'react';
-import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
+import type { MatchRecord } from '../../../../../../packages/contracts/src/types';
 import type { GameClient } from '../../../runtime/client';
+import type { ProjectedWorld } from '../../../runtime/protocol';
 import { fixtureDate, nextOwnFixture } from '../../../../../../packages/engine/src/calendar';
 import { ownSeasonFixtures } from '../../../entities/league';
 import { missingMaterialMessageId } from '../../../entities/match';
@@ -15,7 +16,7 @@ import { FixtureResultRow } from '../../../widgets/league-insights';
 import l from '../../../shared/ui/styles/LeagueInsights.module.css';
 import s from '../../../shared/ui/styles/Analysis.module.css';
 
-export function FixtureNotebook({ w, client }: { w: World; client: GameClient }) {
+export function FixtureNotebook({ w, client }: { w: ProjectedWorld; client: GameClient }) {
   useTextLocale();
   const [scope, setScope] = useState('all'),
     [kind, setKind] = useState('all'),
@@ -49,7 +50,10 @@ export function FixtureNotebook({ w, client }: { w: World; client: GameClient })
     };
   }, [client, selected]);
   const materialMatches = new Set(
-    w.ownMatches.filter((match) => match.material).map((match) => match.id),
+    w.materialMatchIds ??
+      w.ownMatches
+        .filter((match) => match.year === w.year && match.material)
+        .map((match) => match.id),
   );
   const fixtures = ownSeasonFixtures(w).filter(
     (f) =>
