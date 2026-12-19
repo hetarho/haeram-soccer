@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T14:09:45.127Z",
+  "sourceCommit": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+  "group": {
+    "id": "yd19p5ks-11",
+    "branch": "yammy/yd19p5ks/11",
+    "status": "active",
+    "createdAt": "2026-12-19T14:02:07.663Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1207"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "group": "yd19p5ks-11",
+      "taskId": "T1207",
+      "tasks": [
+        "T1207"
+      ],
+      "lane": null,
+      "owner": "codex-yw11",
+      "contributors": [
+        "codex-yw11"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T14:02:08.413Z",
+      "startCommit": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+      "verifiedCommit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+      "submittedBase": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+      "submissionId": "4820ce47-177a-4331-badd-c80cb431e206",
+      "submittedAt": "2026-12-19T14:08:07.717Z",
+      "risk": null,
+      "review": {
+        "id": "3bbab516-75b7-440b-91c4-c9a0cc3b22b2",
+        "owner": "codex-yr11",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1207 e5d84f299ea84844cdc48110d78cd93cc265d628 → f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3 코드 검토 승인. TypeScript 구문 트리의 부모 연결만 생략하며 모든 위치 및 원문 조회에 소스 파일을 직접 전달한다. e3a964730458208c28ab390a9babe1bab3761786의 측정 트리, 번들, 파일 787개의 해시와 읽기 순서 788건이 일치했다. 96회 모두 언어 12개, 메시지 7,101개, 참조 8,219개를 확인했다. 두 번들에서 오류 13개의 유형, 순서, 위치와 문구를 독립 재현했다. 8개 프로세스에서 예열을 제외한 40쌍을 재계산해 검증 함수 CPU 비율 0.8856(95% 구간 0.8641–0.8956), 경과 시간 비율 0.8922(0.8657–0.9010)를 확인했다. 기존 i18n 규칙 7건과 새 단위 테스트, 태스크 검사 5개가 통과했다. Coordinator-owned batch and final SHA confirmation remain outstanding, final verification pending.",
+        "findings": [],
+        "commit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+        "baseCommit": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+        "submissionId": "4820ce47-177a-4331-badd-c80cb431e206",
+        "createdAt": "2026-12-19T14:08:10.296Z",
+        "finishedAt": "2026-12-19T14:09:31.468Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1207",
+          "commit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+          "at": "2026-12-19T14:08:07.686Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1207 --timeout-ms 900000",
+              "startedAt": "2026-12-19T14:07:38.679Z",
+              "finishedAt": "2026-12-19T14:08:07.475Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1207 --timeout-ms 900000",
+          "startedAt": "2026-12-19T14:07:38.679Z",
+          "finishedAt": "2026-12-19T14:08:07.475Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2145,
+      "at": "2026-12-19T14:02:07.722Z",
+      "type": "group",
+      "group": "yd19p5ks-11",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-11",
+        "branch": "yammy/yd19p5ks/11",
+        "status": "preparing",
+        "createdAt": "2026-12-19T14:02:07.663Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1207"
+        ]
+      }
+    },
+    {
+      "sequence": 2146,
+      "at": "2026-12-19T14:02:07.808Z",
+      "type": "group",
+      "group": "yd19p5ks-11",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2147,
+      "at": "2026-12-19T14:02:08.413Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e6feed46-46d7-410b-b527-e501a224fbb6",
+        "group": "yd19p5ks-11",
+        "taskId": "T1207",
+        "tasks": [
+          "T1207"
+        ],
+        "lane": null,
+        "owner": "codex-yw11",
+        "contributors": [
+          "codex-yw11"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T14:02:08.413Z",
+        "startCommit": "e5d84f299ea84844cdc48110d78cd93cc265d628"
+      }
+    },
+    {
+      "sequence": 2148,
+      "at": "2026-12-19T14:02:13.444Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2149,
+      "at": "2026-12-19T14:05:51.755Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2150,
+      "at": "2026-12-19T14:07:38.476Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2151,
+      "at": "2026-12-19T14:08:07.717Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+        "submittedBase": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+        "submissionId": "4820ce47-177a-4331-badd-c80cb431e206",
+        "submittedAt": "2026-12-19T14:08:07.717Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1207",
+            "commit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+            "at": "2026-12-19T14:08:07.686Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1207 --timeout-ms 900000",
+                "startedAt": "2026-12-19T14:07:38.679Z",
+                "finishedAt": "2026-12-19T14:08:07.475Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1207 --timeout-ms 900000",
+            "startedAt": "2026-12-19T14:07:38.679Z",
+            "finishedAt": "2026-12-19T14:08:07.475Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2152,
+      "at": "2026-12-19T14:08:10.296Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "3bbab516-75b7-440b-91c4-c9a0cc3b22b2",
+          "owner": "codex-yr11",
+          "status": "reviewing",
+          "commit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+          "baseCommit": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+          "submissionId": "4820ce47-177a-4331-badd-c80cb431e206",
+          "createdAt": "2026-12-19T14:08:10.296Z"
+        }
+      }
+    },
+    {
+      "sequence": 2153,
+      "at": "2026-12-19T14:09:31.468Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "3bbab516-75b7-440b-91c4-c9a0cc3b22b2",
+          "owner": "codex-yr11",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1207 e5d84f299ea84844cdc48110d78cd93cc265d628 → f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3 코드 검토 승인. TypeScript 구문 트리의 부모 연결만 생략하며 모든 위치 및 원문 조회에 소스 파일을 직접 전달한다. e3a964730458208c28ab390a9babe1bab3761786의 측정 트리, 번들, 파일 787개의 해시와 읽기 순서 788건이 일치했다. 96회 모두 언어 12개, 메시지 7,101개, 참조 8,219개를 확인했다. 두 번들에서 오류 13개의 유형, 순서, 위치와 문구를 독립 재현했다. 8개 프로세스에서 예열을 제외한 40쌍을 재계산해 검증 함수 CPU 비율 0.8856(95% 구간 0.8641–0.8956), 경과 시간 비율 0.8922(0.8657–0.9010)를 확인했다. 기존 i18n 규칙 7건과 새 단위 테스트, 태스크 검사 5개가 통과했다. Coordinator-owned batch and final SHA confirmation remain outstanding, final verification pending.",
+          "findings": [],
+          "commit": "f5f9abd2e36d47b2aa86980c4b6bec2ab6a50fd3",
+          "baseCommit": "e5d84f299ea84844cdc48110d78cd93cc265d628",
+          "submissionId": "4820ce47-177a-4331-badd-c80cb431e206",
+          "createdAt": "2026-12-19T14:08:10.296Z",
+          "finishedAt": "2026-12-19T14:09:31.468Z"
+        }
+      }
+    },
+    {
+      "sequence": 2154,
+      "at": "2026-12-19T14:09:41.629Z",
+      "type": "attempt",
+      "group": "yd19p5ks-11",
+      "attemptId": "e6feed46-46d7-410b-b527-e501a224fbb6",
+      "taskId": "T1207",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    }
+  ]
+}
