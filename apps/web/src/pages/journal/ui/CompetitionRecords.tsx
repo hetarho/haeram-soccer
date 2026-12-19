@@ -2,24 +2,28 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useId, useState } from 'react';
-import type { World } from '../../../../../../packages/contracts/src/types';
+import type { TableRow, World } from '../../../../../../packages/contracts/src/types';
+import { leaguePoints } from '../../../../../../packages/engine/src/league-fixtures';
 import { ClubLink } from '../../../entities/club';
 import { TabList, TabPanel } from '../../../shared/ui/PageTabs';
 import type { LeagueChoice } from '../../../entities/league';
 import { leagueName } from '../../../entities/league';
 import s from '../../../shared/ui/styles/App.module.css';
 
-export type CompetitionRow = { id: string; points: number; gf: number; ga: number };
+export type CompetitionRow = { id: string } & Pick<TableRow, 'points' | 'deducted' | 'gf' | 'ga'>;
 /** Only table facts retained for the selected competition; no invented historical W-D-L. */
 export function CompetitionRecords({ w, rows }: { w: World; rows: CompetitionRow[] }) {
   useTextLocale();
   const [metric, setMetric] = useState<'points' | 'gf' | 'ga' | 'gd'>('points');
   const idPrefix = useId();
   const value = (row: CompetitionRow) => (metric === 'gd' ? row.gf - row.ga : row[metric]);
-  const sorted = [...rows].sort(
-    (a, b) =>
-      (metric === 'ga' ? value(a) - value(b) : value(b) - value(a)) || a.id.localeCompare(b.id),
-  );
+  // Live rows carry the deduction separately. Archived rows already contain net points.
+  const sorted = rows
+    .map((row) => ({ id: row.id, points: leaguePoints(row), gf: row.gf, ga: row.ga }))
+    .sort(
+      (a, b) =>
+        (metric === 'ga' ? value(a) - value(b) : value(b) - value(a)) || a.id.localeCompare(b.id),
+    );
   return (
     <section
       data-surface="panel"
