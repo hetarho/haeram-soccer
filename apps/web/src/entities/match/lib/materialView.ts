@@ -1,4 +1,7 @@
-import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
+import {
+  message as sourceMessage,
+  type SourceMessageId,
+} from '../../../../../../packages/contracts/src/messages';
 /**
  * View models of an own match's post-match material (→WEB-84, MATCH-25): the read helpers of
  * `material.ts` turned into shapes on the 1.9:1 pitch and sentences of the tactical report. Every
@@ -145,29 +148,39 @@ export interface ReportView {
 const most = (values: readonly number[]) =>
   values.reduce((best, v, i) => (v > values[best]! ? i : best), 0);
 
+/** For translated reports, the display service resolves source labels in message parameters. */
+interface ReportDisplay {
+  message: (id: SourceMessageId, values?: Record<string, string>) => string;
+  count: (n: number) => string;
+}
+
 /** The tactical report of one side as sentences and the counts drawn beside them. */
-export function reportView(report: TacticalReport): ReportView {
+export function reportView(report: TacticalReport, display?: ReportDisplay): ReportView {
+  const message = display?.message ?? sourceMessage;
+  const count = display?.count ?? String;
+  // Only source sentences take Korean particles. Display messages resolve the bare lane label.
+  const route = (lane: number) => (display ? laneLabel(lane) : towards(laneLabel(lane)));
   const sentences: string[] = [];
   const entries = report.finalThirdEntries;
   const totalEntries = entries.reduce((a, b) => a + b, 0);
   if (totalEntries) {
     const lane = most(entries);
     sentences.push(
-      sourceMessage('copy.materialView.f4f68247d7', {
-        p0: towards(laneLabel(lane)),
-        p1: entries[lane],
+      message('copy.materialView.f4f68247d7', {
+        p0: route(lane),
+        p1: count(entries[lane]),
       }),
     );
-    sentences.push(sourceMessage('copy.materialView.e67b3e201d', { p0: totalEntries }));
-  } else sentences.push(sourceMessage('copy.materialView.606b44fd42'));
+    sentences.push(message('copy.materialView.e67b3e201d', { p0: count(totalEntries) }));
+  } else sentences.push(message('copy.materialView.606b44fd42'));
   const box = report.boxEntries.reduce((a, b) => a + b, 0);
   if (box) {
     const lane = most(report.boxEntries);
     sentences.push(
-      sourceMessage('copy.materialView.5610a5272e', {
-        p0: box,
-        p1: towards(laneLabel(lane)),
-        p2: report.boxEntries[lane],
+      message('copy.materialView.5610a5272e', {
+        p0: count(box),
+        p1: route(lane),
+        p2: count(report.boxEntries[lane]),
       }),
     );
   }
@@ -175,9 +188,9 @@ export function reportView(report: TacticalReport): ReportView {
   if (regains) {
     const third = most(report.regains);
     sentences.push(
-      sourceMessage('copy.materialView.ec305617d2', {
+      message('copy.materialView.ec305617d2', {
         p0: THIRDS[third],
-        p1: report.regains[third],
+        p1: count(report.regains[third]),
       }),
     );
   }
@@ -185,36 +198,36 @@ export function reportView(report: TacticalReport): ReportView {
   if (losses) {
     const third = most(report.losses);
     sentences.push(
-      sourceMessage('copy.materialView.6b91fed884', {
+      message('copy.materialView.6b91fed884', {
         p0: THIRDS[third],
-        p1: report.losses[third],
+        p1: count(report.losses[third]),
       }),
     );
   }
   sentences.push(
     report.setPieceShots
-      ? sourceMessage('copy.materialView.497c3fb511', {
-          p0: report.setPieceShots,
-          p1: report.setPieceGoals,
+      ? message('copy.materialView.497c3fb511', {
+          p0: count(report.setPieceShots),
+          p1: count(report.setPieceGoals),
         })
-      : sourceMessage('copy.materialView.0d3f6cf08f'),
+      : message('copy.materialView.0d3f6cf08f'),
   );
   if (report.counterAttacks)
     sentences.push(
-      sourceMessage('copy.materialView.74ceb5bce1', {
-        p0: report.counterAttacks,
-        p1: report.counterShots,
+      message('copy.materialView.74ceb5bce1', {
+        p0: count(report.counterAttacks),
+        p1: count(report.counterShots),
       }),
     );
   const duel = (label: string, x: { won: number; total: number }) =>
-    x.total ? `${label} ${x.won}/${x.total}` : undefined;
+    x.total ? `${label} ${count(x.won)}/${count(x.total)}` : undefined;
   const duels = [
-    duel(sourceMessage('copy.materialView.fbdef67817'), report.aerials),
-    duel(sourceMessage('copy.materialView.1658226456'), report.takeOns),
-    duel(sourceMessage('copy.Pitch.3f6ba38a9e'), report.tackles),
+    duel(message('copy.materialView.fbdef67817'), report.aerials),
+    duel(message('copy.materialView.1658226456'), report.takeOns),
+    duel(message('copy.Pitch.3f6ba38a9e'), report.tackles),
   ].filter(Boolean);
   if (duels.length)
-    sentences.push(sourceMessage('copy.materialView.1dbabaa79a', { p0: duels.join(' · ') }));
+    sentences.push(message('copy.materialView.1dbabaa79a', { p0: duels.join(' · ') }));
   return {
     sentences,
     lanes: entries.map((n, lane) => ({
@@ -227,9 +240,9 @@ export function reportView(report: TacticalReport): ReportView {
   };
 }
 
-export function sideReport(record: MatchRecord, side: 0 | 1) {
+export function sideReport(record: MatchRecord, side: 0 | 1, display?: ReportDisplay) {
   const report = tacticalReport(record, side);
-  return report && reportView(report);
+  return report && reportView(report, display);
 }
 
 /** Existing copy for a match whose post-match maps are not retained. */
