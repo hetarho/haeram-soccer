@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-19T09:56:05.985Z",
-  "sourceCommit": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
+  "snapshotAt": "2026-12-19T09:56:28.262Z",
+  "sourceCommit": "07ec285def921317f077f41960aeda9dbec39a26",
   "group": {
     "id": "yd19p5ks-1",
     "branch": "yammy/yd19p5ks/1",
@@ -11,6 +11,25 @@
       "workers": 2,
       "reviewers": 1,
       "maxPending": 8
+    },
+    "ready": {
+      "commit": "07ec285def921317f077f41960aeda9dbec39a26",
+      "at": "2026-12-19T09:56:23.588Z",
+      "verified": false,
+      "owner": {
+        "tag": "yd19p5ks",
+        "branch": "yammy/yd19p5ks/1"
+      },
+      "checks": [
+        "npx @haeram/gusta vibe check --tier batch --timeout-ms 3000000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
     },
     "push": null,
     "review": "all",
@@ -49,6 +68,8 @@
       "submittedBase": "fbf1eca634f95e1036cb52e8d5ea39de2da0c380",
       "submissionId": "39b4ee32-4819-4391-8e42-3259dcd95603",
       "submittedAt": "2026-12-19T09:55:04.854Z",
+      "integratedCommit": "07ec285def921317f077f41960aeda9dbec39a26",
+      "integratedAt": "2026-12-19T09:56:19.801Z",
       "risk": null,
       "review": {
         "id": "6e92c5ac-fc50-48ec-acd3-37e7f111b208",
@@ -82,6 +103,13 @@
           "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1197 --timeout-ms 900000",
           "startedAt": "2026-12-19T09:53:58.436Z",
           "finishedAt": "2026-12-19T09:55:04.434Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit CompetitionRecords.test.ts PastSeason.test.ts deductions.test.ts",
+          "startedAt": "2026-12-19T09:56:10.360Z",
+          "finishedAt": "2026-12-19T09:56:19.102Z"
         }
       ]
     }
@@ -285,6 +313,69 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2025,
+      "at": "2026-12-19T09:56:19.396Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit CompetitionRecords.test.ts PastSeason.test.ts deductions.test.ts",
+            "startedAt": "2026-12-19T09:56:10.360Z",
+            "finishedAt": "2026-12-19T09:56:19.102Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2026,
+      "at": "2026-12-19T09:56:19.801Z",
+      "type": "attempt",
+      "group": "yd19p5ks-1",
+      "attemptId": "f3f61182-b243-40f0-a055-3524adcc38ed",
+      "taskId": "T1197",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "07ec285def921317f077f41960aeda9dbec39a26",
+        "integratedAt": "2026-12-19T09:56:19.801Z"
+      }
+    },
+    {
+      "sequence": 2027,
+      "at": "2026-12-19T09:56:23.612Z",
+      "type": "group",
+      "group": "yd19p5ks-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "07ec285def921317f077f41960aeda9dbec39a26",
+          "at": "2026-12-19T09:56:23.588Z",
+          "verified": false,
+          "owner": {
+            "tag": "yd19p5ks",
+            "branch": "yammy/yd19p5ks/1"
+          },
+          "checks": [
+            "npx @haeram/gusta vibe check --tier batch --timeout-ms 3000000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
       }
     }
   ]
