@@ -132,7 +132,12 @@ export function leagueParam(league?: LeagueChoice) {
 }
 export function parseLeague(value: string | null): LeagueChoice | undefined {
   const match = value && /^([A-Z]{3})\.(\d+)\.(\d+)$/.exec(value);
-  return match ? { code: match[1], tier: Number(match[2]), group: Number(match[3]) } : undefined;
+  if (!match) return undefined;
+  const code = match[1],
+    tier = Number(match[2]),
+    group = Number(match[3]);
+  const division = COUNTRIES.find((entry) => entry.code === code)?.groups[tier];
+  return division?.[group] === undefined ? undefined : { code, tier, group };
 }
 
 export function leagueFixtures(w: World, ids: string[]): Fixture[] {
