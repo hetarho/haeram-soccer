@@ -266,6 +266,7 @@ export function parsePresentation<T>(schema: z.ZodType<T>, input: unknown, label
 }
 
 function templateParameters(template: string): string[] {
+  if (!template.includes('{') && !template.includes('}')) return [];
   const names = new Set<string>();
   const rest = template.replace(/\{([^{}]*)\}/g, (_, name: string) => {
     if (!parameterName.test(name))
