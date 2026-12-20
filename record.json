@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "tag": "yh20k6q3",
+  "item": 13,
+  "hours": 6,
+  "deadline": "2026-12-20T20:02:22.853Z",
+  "level": "product",
+  "base": "f98c417714768ff27bb805257cfc73fa840b8cf8",
+  "saved": "0238cc4dd88c1b329351f1253049e6a1c636021c",
+  "deferred": [
+    {
+      "branch": "yammy/yh20k6q3/7",
+      "reason": "T1214 held: the starting-XI read needs ownStarters from an orchestration module; ARCH-4 forbids a new UI import and makes projecting it a separate measured decision for the owner."
+    }
+  ],
+  "closed": true
+}
