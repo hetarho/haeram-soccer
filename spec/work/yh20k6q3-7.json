@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T17:01:51.297Z",
+  "sourceCommit": "c911fe97dcf2f0bc2adefd662138ea58c25d1557",
+  "group": {
+    "id": "yh20k6q3-7",
+    "branch": "yammy/yh20k6q3/7",
+    "status": "active",
+    "createdAt": "2026-12-20T16:46:05.269Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1214"
+    ],
+    "lastRun": {
+      "id": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "sonnet",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T16:46:06.686Z",
+      "stoppedAt": "2026-12-20T17:01:48.474Z",
+      "dispatched": 1,
+      "outcome": "decision-wait",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000,
+      "decisionWait": {
+        "startedAt": "2026-12-20T16:46:48.639Z",
+        "deadlineAt": "2026-12-20T17:01:47.933Z",
+        "attempts": [
+          {
+            "attempt": "23a266c4-6896-491c-9371-99df2b11e7d4",
+            "taskId": "T1214",
+            "question": "ARCH-4를 유지하면서 요구된 두 판정 함수를 카드에서 재사용할 수 있도록 태스크 범위를 어떻게 조정할까요?",
+            "requestedAt": "2026-12-20T16:46:48.164Z"
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 0,
+    "remaining": 1,
+    "running": 0,
+    "review": 0,
+    "blocked": 1,
+    "unassigned": 0
+  },
+  "tasks": [
+    {
+      "id": "T1214",
+      "title": "State a sale's squad, XI and cash consequence on an incoming bid",
+      "dep": [],
+      "status": "blocked"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "group": "yh20k6q3-7",
+      "taskId": "T1214",
+      "tasks": [
+        "T1214"
+      ],
+      "lane": null,
+      "owner": "9ac40feb-b411-44d0-9371-d0dbf905cf29/worker-1",
+      "contributors": [
+        "9ac40feb-b411-44d0-9371-d0dbf905cf29/worker-1"
+      ],
+      "status": "blocked",
+      "reason": "decision: ARCH-4를 유지하면서 요구된 두 판정 함수를 카드에서 재사용할 수 있도록 태스크 범위를 어떻게 조정할까요?",
+      "createdAt": "2026-12-20T16:46:06.907Z",
+      "startCommit": "c911fe97dcf2f0bc2adefd662138ea58c25d1557",
+      "dispatch": {
+        "id": "f02b8e69-184c-4ac4-915d-5f2a443abc4b",
+        "runner": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+        "role": "worker",
+        "slot": 1,
+        "provider": "codex",
+        "model": "gpt-6.1-terra",
+        "status": "finished",
+        "startedAt": "2026-12-20T16:46:12.594Z",
+        "finishedAt": "2026-12-20T16:46:48.199Z",
+        "error": null,
+        "summary": "T1214의 결과에 차단 사유와 미실행 검사를 기록했습니다. 지정된 두 엔진 판정 함수는 ARCH-4에서 금지하는 오케스트레이션 의존성을 가지며, 이를 읽기 전용 모듈로 옮기는 데 필요한 엔진 파일은 할당된 변경 범위에 없습니다. 구현과 검증은 진행하지 않았습니다."
+      }
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2399,
+      "at": "2026-12-20T16:46:05.335Z",
+      "type": "group",
+      "group": "yh20k6q3-7",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-7",
+        "branch": "yammy/yh20k6q3/7",
+        "status": "preparing",
+        "createdAt": "2026-12-20T16:46:05.269Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1214"
+        ]
+      }
+    },
+    {
+      "sequence": 2400,
+      "at": "2026-12-20T16:46:05.431Z",
+      "type": "group",
+      "group": "yh20k6q3-7",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2401,
+      "at": "2026-12-20T16:46:06.712Z",
+      "type": "group",
+      "group": "yh20k6q3-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T16:46:06.686Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2402,
+      "at": "2026-12-20T16:46:06.907Z",
+      "type": "attempt",
+      "group": "yh20k6q3-7",
+      "attemptId": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "taskId": "T1214",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "23a266c4-6896-491c-9371-99df2b11e7d4",
+        "group": "yh20k6q3-7",
+        "taskId": "T1214",
+        "tasks": [
+          "T1214"
+        ],
+        "lane": null,
+        "owner": "9ac40feb-b411-44d0-9371-d0dbf905cf29/worker-1",
+        "contributors": [
+          "9ac40feb-b411-44d0-9371-d0dbf905cf29/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T16:46:06.907Z",
+        "startCommit": "c911fe97dcf2f0bc2adefd662138ea58c25d1557"
+      }
+    },
+    {
+      "sequence": 2403,
+      "at": "2026-12-20T16:46:11.845Z",
+      "type": "attempt",
+      "group": "yh20k6q3-7",
+      "attemptId": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "taskId": "T1214",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2404,
+      "at": "2026-12-20T16:46:12.594Z",
+      "type": "attempt",
+      "group": "yh20k6q3-7",
+      "attemptId": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "taskId": "T1214",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f02b8e69-184c-4ac4-915d-5f2a443abc4b",
+          "runner": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T16:46:12.594Z"
+        }
+      }
+    },
+    {
+      "sequence": 2405,
+      "at": "2026-12-20T16:46:12.633Z",
+      "type": "attempt",
+      "group": "yh20k6q3-7",
+      "attemptId": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "taskId": "T1214",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f02b8e69-184c-4ac4-915d-5f2a443abc4b",
+          "runner": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T16:46:12.594Z"
+        }
+      }
+    },
+    {
+      "sequence": 2406,
+      "at": "2026-12-20T16:46:48.164Z",
+      "type": "attempt",
+      "group": "yh20k6q3-7",
+      "attemptId": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "taskId": "T1214",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: ARCH-4를 유지하면서 요구된 두 판정 함수를 카드에서 재사용할 수 있도록 태스크 범위를 어떻게 조정할까요?"
+      }
+    },
+    {
+      "sequence": 2407,
+      "at": "2026-12-20T16:46:48.199Z",
+      "type": "attempt",
+      "group": "yh20k6q3-7",
+      "attemptId": "23a266c4-6896-491c-9371-99df2b11e7d4",
+      "taskId": "T1214",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "f02b8e69-184c-4ac4-915d-5f2a443abc4b",
+          "runner": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T16:46:12.594Z",
+          "finishedAt": "2026-12-20T16:46:48.199Z",
+          "error": null,
+          "summary": "T1214의 결과에 차단 사유와 미실행 검사를 기록했습니다. 지정된 두 엔진 판정 함수는 ARCH-4에서 금지하는 오케스트레이션 의존성을 가지며, 이를 읽기 전용 모듈로 옮기는 데 필요한 엔진 파일은 할당된 변경 범위에 없습니다. 구현과 검증은 진행하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2408,
+      "at": "2026-12-20T16:46:48.657Z",
+      "type": "group",
+      "group": "yh20k6q3-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T16:46:06.686Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-20T16:46:48.639Z",
+            "deadlineAt": "2026-12-20T17:01:47.933Z",
+            "attempts": [
+              {
+                "attempt": "23a266c4-6896-491c-9371-99df2b11e7d4",
+                "taskId": "T1214",
+                "question": "ARCH-4를 유지하면서 요구된 두 판정 함수를 카드에서 재사용할 수 있도록 태스크 범위를 어떻게 조정할까요?",
+                "requestedAt": "2026-12-20T16:46:48.164Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 2409,
+      "at": "2026-12-20T17:01:48.474Z",
+      "type": "group",
+      "group": "yh20k6q3-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "9ac40feb-b411-44d0-9371-d0dbf905cf29",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T16:46:06.686Z",
+          "stoppedAt": "2026-12-20T17:01:48.474Z",
+          "dispatched": 1,
+          "outcome": "decision-wait",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-20T16:46:48.639Z",
+            "deadlineAt": "2026-12-20T17:01:47.933Z",
+            "attempts": [
+              {
+                "attempt": "23a266c4-6896-491c-9371-99df2b11e7d4",
+                "taskId": "T1214",
+                "question": "ARCH-4를 유지하면서 요구된 두 판정 함수를 카드에서 재사용할 수 있도록 태스크 범위를 어떻게 조정할까요?",
+                "requestedAt": "2026-12-20T16:46:48.164Z"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
