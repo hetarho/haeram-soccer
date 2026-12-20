@@ -30,6 +30,32 @@ const bid = (extra: Partial<TransferBid>) =>
 const world = (players: Player[]) => ({ players }) as Pick<World, 'players'>;
 
 describe('the player a bid concerns (→CLUB-14/18)', () => {
+  it.each([
+    [1, '1801', '1801'],
+    [1.25, '1801', '2251'],
+    [1.5, '1801', '2701'],
+    [2, '1801', '3602'],
+    [1.25, '9007199254740995', '11258999068426243'],
+  ] as const)(
+    'offers %s times the pinned demand of %s in whole minor units',
+    (step, demand, wage) => {
+      const pinned = player('target', { wage: demand });
+      const out = bid({ wage: step, offer: { player: pinned, fee: '5500', loanFee: '900' } });
+      const before = structuredClone(out);
+      const found = bidPlayer(world([]), out);
+      expect(bidTerms(out, found)).toEqual({ wage, until: pinned.until });
+      expect(bidTerms({ ...out, loan: true }, found)).toStrictEqual({ wage });
+      expect(out).toEqual(before);
+    },
+  );
+  it('keeps the current wage on an incoming offer even if it carries a wage step', () => {
+    const ours = player('target', { wage: '1801' });
+    const incoming = bid({ direction: 'in', status: 'pending', wage: 2 });
+    expect(bidTerms(incoming, bidPlayer(world([ours]), incoming))).toEqual({
+      wage: '1801',
+      until: ours.until,
+    });
+  });
   it('reads an outgoing bid’s pinned offer, ahead of an older row of ours, off the market page', () => {
     // A former player of ours bought back: his sold row holds his old contract with us.
     const stale = player('target', { status: 'sold', wage: '300', until: 1951, name: 'Old row' });
