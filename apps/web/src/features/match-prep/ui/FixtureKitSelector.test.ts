@@ -1,6 +1,14 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import registryData from '../../../../public/presentation/locales/index.json';
+import korean from '../../../../public/presentation/locales/ko-KR.json';
+import english from '../../../../public/presentation/locales/en-GB.json';
+import german from '../../../../public/presentation/locales/de-DE.json';
+import type { LocalePack } from '../../../presentation/contracts';
+import { createLoadedLocale } from '../../../presentation/locale';
+import { validateRegistry } from '../../../presentation/registry';
+import { setTextLocale } from '../../../presentation/text';
 import { canonical } from '../../../../../../packages/contracts/src/index';
 import { KIT_ROLES, type KitRole } from '../../../../../../packages/contracts/src/identity';
 import type { Fixture, World } from '../../../../../../packages/contracts/src/types';
@@ -117,6 +125,76 @@ const render = (props: Partial<FixtureKitViewProps> & { w?: World }) =>
   );
 
 describe('fixture kit selector markup (→WEB-88)', () => {
+  afterEach(() => setTextLocale());
+
+  it('keeps the date, leg, unmodified club names and venue together when the language changes', () => {
+    const registry = validateRegistry(registryData, 'locale');
+    const fixture: Fixture = {
+      ...HOME,
+      id: '2024:ucl:k0:2:2',
+      kind: 'europe',
+      groupKey: 'ucl',
+      country: 'UEFA',
+      year: 2024,
+      round: 2,
+    };
+    const first: Fixture = {
+      ...fixture,
+      id: '2024:ucl:k0:2',
+      round: 1,
+      home: fixture.away,
+      away: fixture.home,
+    };
+    // Both synthetic club names happen to be translatable labels.
+    const w: World = {
+      ...W,
+      year: fixture.year,
+      kitChoice: { fixtureId: first.id, role: 'away' },
+      clubs: W.clubs.map((club) =>
+        club.id === fixture.home
+          ? { ...club, name: '리그' }
+          : club.id === fixture.away
+            ? { ...club, name: '결승' }
+            : club,
+      ),
+      europe: [
+        {
+          key: 'ucl',
+          name: 'Champions League',
+          format: 'league',
+          stage: '8강',
+          field: 36,
+          games: 8,
+          clubs: [],
+          standings: {},
+          fixtures: [first, fixture],
+          rounds: [{ label: '8강', round: 1, legs: 2, ties: [] }],
+        },
+      ],
+    };
+    const context = (pack: LocalePack) => {
+      setTextLocale(createLoadedLocale(registry, pack, korean as LocalePack));
+      const html = render({ w, fixture });
+      expect(html).toContain('data-fixture-id="2024:ucl:k0:2:2"');
+      expect(html).toContain('<b>리그</b>');
+      expect(html).toContain('<b>결승</b>');
+      return html;
+    };
+    const en = context(english as LocalePack);
+    expect(en).toContain(
+      '12/8/2024 · Champions League Quarter-finals · Second leg · 리그 vs 결승 · our Home match',
+    );
+    expect(en).toContain(
+      '5/8/2024 · Champions League Quarter-finals · First leg · 결승 vs 리그 · our Away match',
+    );
+    expect(context(german as LocalePack)).toContain(
+      '12.8.2024 · Champions League Viertelfinale Spiel 2 · 리그 gegen 결승 · unser Heim. Spiel',
+    );
+    expect(context(korean as LocalePack)).toContain(
+      '2024년 8월 12일 · Champions League 8강 2차전 · 리그 대 결승 · 우리 홈 경기',
+    );
+  });
+
   it('offers no kit action without a next fixture', () => {
     const html = render({ fixture: undefined });
     expect(html).toContain('data-testid="fixture-kit"');

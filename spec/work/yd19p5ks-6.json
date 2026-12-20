@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T12:20:13.986Z",
+  "sourceCommit": "88cea02640e461fa9bfe43e6a4218a29721f7a0d",
+  "group": {
+    "id": "yd19p5ks-6",
+    "branch": "yammy/yd19p5ks/6",
+    "status": "active",
+    "createdAt": "2026-12-19T12:10:23.174Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "88cea02640e461fa9bfe43e6a4218a29721f7a0d",
+      "at": "2026-12-19T12:20:11.300Z",
+      "verified": false,
+      "owner": {
+        "tag": "yd19p5ks",
+        "branch": "yammy/yd19p5ks/6"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1202"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "group": "yd19p5ks-6",
+      "taskId": "T1202",
+      "tasks": [
+        "T1202"
+      ],
+      "lane": null,
+      "owner": "codex-yw06",
+      "contributors": [
+        "codex-yw06"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T12:10:23.926Z",
+      "startCommit": "fb99528a42884329d57bcc25091dbf0c0b502440",
+      "verifiedCommit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+      "submittedBase": "fb99528a42884329d57bcc25091dbf0c0b502440",
+      "submissionId": "584af9df-e823-48f4-8d83-84abcfb6d380",
+      "submittedAt": "2026-12-19T12:18:13.561Z",
+      "integratedCommit": "88cea02640e461fa9bfe43e6a4218a29721f7a0d",
+      "integratedAt": "2026-12-19T12:20:10.392Z",
+      "risk": null,
+      "review": {
+        "id": "c606c9f2-e2c1-47d0-b9e8-752d1e3907e6",
+        "owner": "codex-yr06",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1202 제출본 a8a1930e의 다음 경기, 일정, 경기 준비 화면이 같은 대회·단계·차전 판정을 사용합니다. 12개 실제 언어 팩에서 라벨 336건과 준비 문구 24건을 별도 확인했습니다. 타이 번호 2의 1·2차전, 단판, 예선, 조별·리그 단계와 누락 시 대체 표기, 날짜·장소·구단명 보존을 코드와 테스트에서 검토했습니다. 원문과 경기 사실을 유지하며 시뮬레이션은 언어 설정을 읽지 않습니다. 검증 트리와 제출본은 결과 문서만 달랐고 ARCH-30 태스크 검사 5개와 영향 단위 테스트 682건 통과를 확인했습니다.",
+        "findings": [],
+        "commit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+        "baseCommit": "fb99528a42884329d57bcc25091dbf0c0b502440",
+        "submissionId": "584af9df-e823-48f4-8d83-84abcfb6d380",
+        "createdAt": "2026-12-19T12:18:13.666Z",
+        "finishedAt": "2026-12-19T12:19:50.130Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1202",
+          "commit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+          "at": "2026-12-19T12:18:13.533Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1202 --timeout-ms 900000",
+              "startedAt": "2026-12-19T12:17:22.955Z",
+              "finishedAt": "2026-12-19T12:18:13.297Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1202 --timeout-ms 900000",
+          "startedAt": "2026-12-19T12:17:22.955Z",
+          "finishedAt": "2026-12-19T12:18:13.297Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/presentation/format.test.ts FixtureKitSelector.test.ts",
+          "startedAt": "2026-12-19T12:20:03.982Z",
+          "finishedAt": "2026-12-19T12:20:09.977Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2080,
+      "at": "2026-12-19T12:10:23.229Z",
+      "type": "group",
+      "group": "yd19p5ks-6",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-6",
+        "branch": "yammy/yd19p5ks/6",
+        "status": "preparing",
+        "createdAt": "2026-12-19T12:10:23.174Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1202"
+        ]
+      }
+    },
+    {
+      "sequence": 2081,
+      "at": "2026-12-19T12:10:23.313Z",
+      "type": "group",
+      "group": "yd19p5ks-6",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2082,
+      "at": "2026-12-19T12:10:23.926Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fc02ed57-11f8-4522-888d-1569649615c4",
+        "group": "yd19p5ks-6",
+        "taskId": "T1202",
+        "tasks": [
+          "T1202"
+        ],
+        "lane": null,
+        "owner": "codex-yw06",
+        "contributors": [
+          "codex-yw06"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T12:10:23.926Z",
+        "startCommit": "fb99528a42884329d57bcc25091dbf0c0b502440"
+      }
+    },
+    {
+      "sequence": 2083,
+      "at": "2026-12-19T12:10:28.801Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2084,
+      "at": "2026-12-19T12:15:22.984Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2085,
+      "at": "2026-12-19T12:17:22.744Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2086,
+      "at": "2026-12-19T12:18:13.561Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+        "submittedBase": "fb99528a42884329d57bcc25091dbf0c0b502440",
+        "submissionId": "584af9df-e823-48f4-8d83-84abcfb6d380",
+        "submittedAt": "2026-12-19T12:18:13.561Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1202",
+            "commit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+            "at": "2026-12-19T12:18:13.533Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1202 --timeout-ms 900000",
+                "startedAt": "2026-12-19T12:17:22.955Z",
+                "finishedAt": "2026-12-19T12:18:13.297Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1202 --timeout-ms 900000",
+            "startedAt": "2026-12-19T12:17:22.955Z",
+            "finishedAt": "2026-12-19T12:18:13.297Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2087,
+      "at": "2026-12-19T12:18:13.667Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c606c9f2-e2c1-47d0-b9e8-752d1e3907e6",
+          "owner": "codex-yr06",
+          "status": "reviewing",
+          "commit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+          "baseCommit": "fb99528a42884329d57bcc25091dbf0c0b502440",
+          "submissionId": "584af9df-e823-48f4-8d83-84abcfb6d380",
+          "createdAt": "2026-12-19T12:18:13.666Z"
+        }
+      }
+    },
+    {
+      "sequence": 2088,
+      "at": "2026-12-19T12:19:50.130Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c606c9f2-e2c1-47d0-b9e8-752d1e3907e6",
+          "owner": "codex-yr06",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1202 제출본 a8a1930e의 다음 경기, 일정, 경기 준비 화면이 같은 대회·단계·차전 판정을 사용합니다. 12개 실제 언어 팩에서 라벨 336건과 준비 문구 24건을 별도 확인했습니다. 타이 번호 2의 1·2차전, 단판, 예선, 조별·리그 단계와 누락 시 대체 표기, 날짜·장소·구단명 보존을 코드와 테스트에서 검토했습니다. 원문과 경기 사실을 유지하며 시뮬레이션은 언어 설정을 읽지 않습니다. 검증 트리와 제출본은 결과 문서만 달랐고 ARCH-30 태스크 검사 5개와 영향 단위 테스트 682건 통과를 확인했습니다.",
+          "findings": [],
+          "commit": "a8a1930e417be21541be9097a83bc4232d0d28a8",
+          "baseCommit": "fb99528a42884329d57bcc25091dbf0c0b502440",
+          "submissionId": "584af9df-e823-48f4-8d83-84abcfb6d380",
+          "createdAt": "2026-12-19T12:18:13.666Z",
+          "finishedAt": "2026-12-19T12:19:50.130Z"
+        }
+      }
+    },
+    {
+      "sequence": 2089,
+      "at": "2026-12-19T12:19:57.964Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2090,
+      "at": "2026-12-19T12:20:10.160Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/presentation/format.test.ts FixtureKitSelector.test.ts",
+            "startedAt": "2026-12-19T12:20:03.982Z",
+            "finishedAt": "2026-12-19T12:20:09.977Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2091,
+      "at": "2026-12-19T12:20:10.392Z",
+      "type": "attempt",
+      "group": "yd19p5ks-6",
+      "attemptId": "fc02ed57-11f8-4522-888d-1569649615c4",
+      "taskId": "T1202",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "88cea02640e461fa9bfe43e6a4218a29721f7a0d",
+        "integratedAt": "2026-12-19T12:20:10.392Z"
+      }
+    },
+    {
+      "sequence": 2092,
+      "at": "2026-12-19T12:20:11.318Z",
+      "type": "group",
+      "group": "yd19p5ks-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "88cea02640e461fa9bfe43e6a4218a29721f7a0d",
+          "at": "2026-12-19T12:20:11.300Z",
+          "verified": false,
+          "owner": {
+            "tag": "yd19p5ks",
+            "branch": "yammy/yd19p5ks/6"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
