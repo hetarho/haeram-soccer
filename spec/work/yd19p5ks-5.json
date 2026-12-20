@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T11:53:51.166Z",
+  "sourceCommit": "caef618b892b3dbfbf545fe44b30d6f9aa434ba9",
+  "group": {
+    "id": "yd19p5ks-5",
+    "branch": "yammy/yd19p5ks/5",
+    "status": "active",
+    "createdAt": "2026-12-19T11:45:16.437Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "caef618b892b3dbfbf545fe44b30d6f9aa434ba9",
+      "at": "2026-12-19T11:53:46.669Z",
+      "verified": false,
+      "owner": {
+        "tag": "yd19p5ks",
+        "branch": "yammy/yd19p5ks/5"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1201"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "group": "yd19p5ks-5",
+      "taskId": "T1201",
+      "tasks": [
+        "T1201"
+      ],
+      "lane": null,
+      "owner": "codex-yw05",
+      "contributors": [
+        "codex-yw05"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T11:45:17.796Z",
+      "startCommit": "771e107ed5641f8e8d19625a20ba93437403f4f0",
+      "verifiedCommit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+      "submittedBase": "771e107ed5641f8e8d19625a20ba93437403f4f0",
+      "submissionId": "e96586f1-cd22-455e-b668-3427b68164b5",
+      "submittedAt": "2026-12-19T11:52:27.669Z",
+      "integratedCommit": "caef618b892b3dbfbf545fe44b30d6f9aa434ba9",
+      "integratedAt": "2026-12-19T11:53:44.721Z",
+      "risk": null,
+      "review": {
+        "id": "0e5c1964-4dd1-44d9-a3ea-92686c232356",
+        "owner": "codex-yr05",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1201은 테스트의 rendered에서 앱과 같은 viewShared 게시 경로를 사용합니다. 같은 ID의 복사본도 각 클라이언트의 초기 화면과 다음 화면을 그대로 사용하며, 정상 종료와 중단 시 모두 저장소 초기화 전에 화면 관찰을 해제합니다. 기존 지연, 실행 구간, 실제 클라이언트와 큐, MAX [100,75], x10 비교 및 대조군의 검증 조건이 유지됩니다. 제품 코드와 실행 설정은 바뀌지 않았습니다. 제출 커밋의 ARCH-30 검사와 영향 범위 테스트 55건이 모두 통과했습니다.",
+        "findings": [],
+        "commit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+        "baseCommit": "771e107ed5641f8e8d19625a20ba93437403f4f0",
+        "submissionId": "e96586f1-cd22-455e-b668-3427b68164b5",
+        "createdAt": "2026-12-19T11:52:30.463Z",
+        "finishedAt": "2026-12-19T11:53:01.667Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1201",
+          "commit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+          "at": "2026-12-19T11:52:27.623Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1201 --timeout-ms 900000",
+              "startedAt": "2026-12-19T11:50:45.542Z",
+              "finishedAt": "2026-12-19T11:52:27.185Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1201 --timeout-ms 900000",
+          "startedAt": "2026-12-19T11:50:45.542Z",
+          "finishedAt": "2026-12-19T11:52:27.185Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/runtime/progression.runahead.test.ts apps/web/src/runtime/store.test.ts apps/web/src/runtime/clientActions.test.ts",
+          "startedAt": "2026-12-19T11:53:20.576Z",
+          "finishedAt": "2026-12-19T11:53:44.001Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2067,
+      "at": "2026-12-19T11:45:16.536Z",
+      "type": "group",
+      "group": "yd19p5ks-5",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-5",
+        "branch": "yammy/yd19p5ks/5",
+        "status": "preparing",
+        "createdAt": "2026-12-19T11:45:16.437Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1201"
+        ]
+      }
+    },
+    {
+      "sequence": 2068,
+      "at": "2026-12-19T11:45:16.643Z",
+      "type": "group",
+      "group": "yd19p5ks-5",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2069,
+      "at": "2026-12-19T11:45:17.796Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+        "group": "yd19p5ks-5",
+        "taskId": "T1201",
+        "tasks": [
+          "T1201"
+        ],
+        "lane": null,
+        "owner": "codex-yw05",
+        "contributors": [
+          "codex-yw05"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T11:45:17.796Z",
+        "startCommit": "771e107ed5641f8e8d19625a20ba93437403f4f0"
+      }
+    },
+    {
+      "sequence": 2070,
+      "at": "2026-12-19T11:45:24.614Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2071,
+      "at": "2026-12-19T11:48:26.386Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2072,
+      "at": "2026-12-19T11:50:45.061Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2073,
+      "at": "2026-12-19T11:52:27.669Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+        "submittedBase": "771e107ed5641f8e8d19625a20ba93437403f4f0",
+        "submissionId": "e96586f1-cd22-455e-b668-3427b68164b5",
+        "submittedAt": "2026-12-19T11:52:27.669Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1201",
+            "commit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+            "at": "2026-12-19T11:52:27.623Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1201 --timeout-ms 900000",
+                "startedAt": "2026-12-19T11:50:45.542Z",
+                "finishedAt": "2026-12-19T11:52:27.185Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1201 --timeout-ms 900000",
+            "startedAt": "2026-12-19T11:50:45.542Z",
+            "finishedAt": "2026-12-19T11:52:27.185Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2074,
+      "at": "2026-12-19T11:52:30.463Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "0e5c1964-4dd1-44d9-a3ea-92686c232356",
+          "owner": "codex-yr05",
+          "status": "reviewing",
+          "commit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+          "baseCommit": "771e107ed5641f8e8d19625a20ba93437403f4f0",
+          "submissionId": "e96586f1-cd22-455e-b668-3427b68164b5",
+          "createdAt": "2026-12-19T11:52:30.463Z"
+        }
+      }
+    },
+    {
+      "sequence": 2075,
+      "at": "2026-12-19T11:53:01.667Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "0e5c1964-4dd1-44d9-a3ea-92686c232356",
+          "owner": "codex-yr05",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1201은 테스트의 rendered에서 앱과 같은 viewShared 게시 경로를 사용합니다. 같은 ID의 복사본도 각 클라이언트의 초기 화면과 다음 화면을 그대로 사용하며, 정상 종료와 중단 시 모두 저장소 초기화 전에 화면 관찰을 해제합니다. 기존 지연, 실행 구간, 실제 클라이언트와 큐, MAX [100,75], x10 비교 및 대조군의 검증 조건이 유지됩니다. 제품 코드와 실행 설정은 바뀌지 않았습니다. 제출 커밋의 ARCH-30 검사와 영향 범위 테스트 55건이 모두 통과했습니다.",
+          "findings": [],
+          "commit": "71be4115c251dde2046e93a25d3cdecbeda39c77",
+          "baseCommit": "771e107ed5641f8e8d19625a20ba93437403f4f0",
+          "submissionId": "e96586f1-cd22-455e-b668-3427b68164b5",
+          "createdAt": "2026-12-19T11:52:30.463Z",
+          "finishedAt": "2026-12-19T11:53:01.667Z"
+        }
+      }
+    },
+    {
+      "sequence": 2076,
+      "at": "2026-12-19T11:53:10.893Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2077,
+      "at": "2026-12-19T11:53:44.314Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/runtime/progression.runahead.test.ts apps/web/src/runtime/store.test.ts apps/web/src/runtime/clientActions.test.ts",
+            "startedAt": "2026-12-19T11:53:20.576Z",
+            "finishedAt": "2026-12-19T11:53:44.001Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2078,
+      "at": "2026-12-19T11:53:44.721Z",
+      "type": "attempt",
+      "group": "yd19p5ks-5",
+      "attemptId": "7fd44e27-5a5c-41f7-b4fc-c55c12195f63",
+      "taskId": "T1201",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "caef618b892b3dbfbf545fe44b30d6f9aa434ba9",
+        "integratedAt": "2026-12-19T11:53:44.721Z"
+      }
+    },
+    {
+      "sequence": 2079,
+      "at": "2026-12-19T11:53:46.691Z",
+      "type": "group",
+      "group": "yd19p5ks-5",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "caef618b892b3dbfbf545fe44b30d6f9aa434ba9",
+          "at": "2026-12-19T11:53:46.669Z",
+          "verified": false,
+          "owner": {
+            "tag": "yd19p5ks",
+            "branch": "yammy/yd19p5ks/5"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}

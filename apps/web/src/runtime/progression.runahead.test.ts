@@ -111,6 +111,7 @@ function worker(
 }
 type Fake = ReturnType<typeof worker>;
 const controllers: ProgressionController[] = [];
+const renderSubscriptions = new Set<() => void>();
 function clock(fake: Fake, depth?: Record<Pace, number>) {
   const controller = new ProgressionController(fake.client, depth);
   controllers.push(controller);
@@ -130,10 +131,16 @@ function consecutive(fake: Fake, from: number) {
 const running = (controller: ProgressionController) => controller.store.getState().running;
 const locked = () => !!gameStore.getState().clockRunning;
 
-beforeEach(() => vi.useFakeTimers());
-afterEach(() => {
+function resetRuns() {
+  // An interrupted run can miss close(). Detach its renderer before clearing the view.
+  for (const unsubscribe of renderSubscriptions) unsubscribe();
+  renderSubscriptions.clear();
   for (const controller of controllers.splice(0)) controller.dispose();
   gameStore.publish({ ...initialClientState });
+}
+beforeEach(() => vi.useFakeTimers());
+afterEach(() => {
+  resetRuns();
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -576,6 +583,8 @@ describe('the next day is requested before the shown day renders (T1120, WEB-18)
       blocked = 0,
       seq = 1;
     const first = at(head);
+    // Like App, publish the view that this GameClient has already shared.
+    const publish = (state: ClientState) => gameStore.publish(state, { viewShared: true });
     const client = Object.assign(Object.create(GameClient.prototype), {
       state: {
         ...initialClientState,
@@ -596,7 +605,7 @@ describe('the next day is requested before the shown day renders (T1120, WEB-18)
       serial: 0,
       failed: false,
       staging: { replace() {} },
-      notify: (state: ClientState) => gameStore.publish(state),
+      notify: publish,
       autosave() {},
       saveSoon: vi.fn(),
       refreshStoppedReads: vi.fn(async () => {}),
@@ -625,7 +634,7 @@ describe('the next day is requested before the shown day renders (T1120, WEB-18)
         },
       },
     });
-    gameStore.publish({ ...client.state });
+    publish({ ...client.state });
     let last = head;
     const unsubscribe = gameStore.subscribe((state) => {
       const day = currentDay(state.view!.world as World);
@@ -637,16 +646,43 @@ describe('the next day is requested before the shown day renders (T1120, WEB-18)
       if (!blocked) setTimeout(() => (blocked = 0), 0);
       blocked += blockMs;
     });
+    renderSubscriptions.add(unsubscribe);
     const controller = new ProgressionController(client, RUN_AHEAD_DAYS, requestFirst);
     controllers.push(controller);
     /** Stops the clock and lets the step still in flight land before the next run starts. */
     const close = async () => {
       controller.dispose();
       unsubscribe();
+      renderSubscriptions.delete(unsubscribe);
       await vi.advanceTimersByTimeAsync(1000);
     };
-    return { log, shown, controller, close, head: () => head };
+    return { client, log, shown, controller, close, head: () => head };
   }
+  it('keeps each client’s own view across runs with the same world ID', async () => {
+    const previous = rendered(30);
+    await previous.close();
+    const next = rendered(30);
+    expect(next.client.state.view!.world.id).toBe(previous.client.state.view!.world.id);
+    expect(next.client.state.view === previous.client.state.view).toBe(false);
+    expect(gameStore.getSnapshot().view === next.client.state.view).toBe(true);
+    next.controller.setPace('max');
+    next.controller.start();
+    await vi.advanceTimersByTimeAsync(30);
+    expect(next.shown).toHaveLength(1);
+    expect(gameStore.getSnapshot().view === next.client.state.view).toBe(true);
+    await next.close();
+  });
+  it('detaches the renderer before store reset when a run skips close', async () => {
+    const run = rendered(30);
+    const first = run.client.state.view;
+    run.controller.setPace('max');
+    run.controller.start();
+    await vi.advanceTimersByTimeAsync(30);
+    expect(run.shown).toHaveLength(1);
+    resetRuns();
+    gameStore.publish({ ...initialClientState, view: first });
+    expect(run.shown).toHaveLength(1);
+  });
   /** Every shown day whose next day was posted to the worker only after it was published. */
   function postedAfter(log: string[]) {
     const late: number[] = [];
