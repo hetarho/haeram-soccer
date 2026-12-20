@@ -53,7 +53,6 @@ export async function validateI18n(root = fileURLToPath(new URL('../', import.me
         file,
         await readFile(file, 'utf8'),
         ts.ScriptTarget.Latest,
-        true,
       );
       const check = (id: string, node: ts.Node, parameters?: ts.Node, rich = false) => {
         references++;
