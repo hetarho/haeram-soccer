@@ -5,11 +5,13 @@ import type {
   TableRow,
   World,
 } from '../../../../../../packages/contracts/src/types';
+import { COUNTRIES } from '../../../../../../packages/catalogs/src/index';
 import { advanceRound, groupKey, ranked } from '../../../../../../packages/engine/src/index';
 import { careerWorld } from '../../../../../../packages/engine/src/career.testkit';
 import { fixturesFor } from '../../../../../../packages/engine/src/season';
 import { cachedWorld } from '../../../../../../tests/fixtures/cached-world';
 import { simulatedWorld } from '../../../../../../tests/fixtures/worlds';
+import { competitionRoute, selectedYear } from '../../../shared/routing/competitionNavigation';
 import {
   archivedTimeline,
   clubDivision,
@@ -44,6 +46,56 @@ const fourRounds = () =>
     for (let i = 0; i < 4; i++) advanceRound(w);
     return w;
   });
+
+describe('league selectors (→WEB-40/65/74)', () => {
+  it('round-trips every catalog league, including each regional group', () => {
+    for (const { code, groups } of COUNTRIES) {
+      groups.forEach((division, tier) => {
+        division.forEach((_, group) => {
+          const value = `${code}.${tier}.${group}`;
+          const parsed = parseLeague(value);
+          expect(parsed).toEqual({ code, tier, group });
+          expect(leagueParam(parsed)).toBe(value);
+        });
+      });
+    }
+    expect(parseLeague('ITA.02.01')).toEqual({ code: 'ITA', tier: 2, group: 1 });
+  });
+
+  it.each(['KOR.0.0', 'ENG.4.0', 'ENG.0.1', 'ITA.2.3', 'ESP.2.0', 'GER.9007199254740993.0'])(
+    'treats unsupported %s as an absent selector',
+    (value) => expect(parseLeague(value)).toBeUndefined(),
+  );
+
+  it('keeps missing, malformed and overflowing input out of the league picker', () => {
+    for (const value of [
+      null,
+      '',
+      'ita.2.1',
+      'ITA.2',
+      'ITA.2.-1',
+      'ENG.0.0.1',
+      `ITA.2.${'9'.repeat(320)}`,
+    ])
+      expect(parseLeague(value)).toBeUndefined();
+  });
+
+  it('falls back on a stale league link without losing the lens or a valid historical selection', () => {
+    const current = competitionRoute('/leagues', '?league=KOR.0.0&view=teams')!;
+    expect(current.page).toBe('league');
+    const params = new URL(current.address!, 'https://example.test').searchParams;
+    expect(params.get('view')).toBe('teams');
+    expect(params.get('league')).toBe('KOR.0.0');
+    expect(parseLeague(params.get('league'))).toBeUndefined();
+
+    const past = competitionRoute('/leagues', '?season=1950&league=ITA.2.1&view=players')!;
+    expect(past.page).toBe('leagueHistory');
+    const archive = new URL(past.address!, 'https://example.test').searchParams;
+    expect(selectedYear(archive)).toBe(1950);
+    expect(archive.get('view')).toBe('players');
+    expect(parseLeague(archive.get('league'))).toEqual({ code: 'ITA', tier: 2, group: 1 });
+  });
+});
 
 describe('league choice (WEB-65)', () => {
   it('opens on the own league and names any other in the address', () => {
