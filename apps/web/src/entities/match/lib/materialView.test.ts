@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
-import { REPORT_SLOTS } from '../../../../../../packages/engine/src/material';
+import { MATERIAL_LAYOUT, REPORT_SLOTS } from '../../../../../../packages/engine/src/material';
 import {
   dotRadius,
   missingMaterialMessageId,
@@ -126,5 +126,25 @@ describe('post-match material views', () => {
     });
     expect(wide.sentences[0]).toBe('왼쪽 측면으로 9번 진입했어요');
     expect(wide.sentences).toContain('세트피스에서 나온 슛은 없었어요');
+  });
+
+  it('keeps the first lane on ties and the source particles for each winning lane', () => {
+    const record = savedRecord();
+    const own = MATERIAL_LAYOUT.report;
+    const values = record.material!.report;
+    values[own + REPORT_SLOTS.finalThirdEntries] = 12;
+    values[own + REPORT_SLOTS.boxEntries + 2] = 5;
+    const before = structuredClone(record);
+    const view = sideReport(record, 1)!;
+    expect(view.sentences.slice(0, 3)).toEqual([
+      '왼쪽 측면으로 12번 진입했어요',
+      '파이널 서드 진입은 모두 28번이에요',
+      '박스에는 10번 들어갔고, 중앙으로 가장 많이(5번) 들어갔어요',
+    ]);
+    expect(sideReport(record, 0)!.sentences).toEqual([
+      '파이널 서드에 들어간 장면이 없었어요',
+      '세트피스에서 나온 슛은 없었어요',
+    ]);
+    expect(record).toEqual(before);
   });
 });

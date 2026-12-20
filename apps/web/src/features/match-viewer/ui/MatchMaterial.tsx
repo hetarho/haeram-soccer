@@ -136,11 +136,23 @@ function ShotMap({ record, w }: { record: MatchRecord; w: World }) {
 }
 
 function Report({ record, w }: { record: MatchRecord; w: World }) {
-  useTextLocale();
+  const locale = useTextLocale();
+  const count = locale?.formatters.number ?? String;
   const own = ownSide(record, w);
   const [side, setSide] = useState<'own' | 'opponent'>('own');
-  const view = sideReport(record, side === 'own' ? own : own === 0 ? 1 : 0);
+  const view = sideReport(
+    record,
+    side === 'own' ? own : own === 0 ? 1 : 0,
+    locale && locale.id !== locale.defaultPack.id ? { message: displayMessage, count } : undefined,
+  );
   if (!view) return <p className={s.caption}>{richMessage('copy.MatchMaterial.f7e6dbe02f')}</p>;
+  const marks = view.lanes.map((lane) => ({
+    label: displayMessage('copy.MatchMaterial.0758648940', {
+      p0: lane.label,
+      p1: count(lane.entries),
+      p2: count(lane.box),
+    }),
+  }));
   const most = Math.max(1, ...view.lanes.map((l) => l.entries));
   const length = px(PITCH.length) - px(BAND_EDGES[5]);
   return (
@@ -155,11 +167,15 @@ function Report({ record, w }: { record: MatchRecord; w: World }) {
         onChange={setSide}
       />
       <ul className={s.sentences}>
-        {localizeValue(view.sentences.map((line) => <li key={line}>{localizeValue(line)}</li>))}
+        {view.sentences.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
       </ul>
       <MaterialPitch
+        key={record.id}
+        marks={marks}
         label={displayMessage('copy.MatchMaterial.bd972e8fc6', {
-          p0: view.lanes.map((l) => `${l.label} ${l.entries}`).join(', '),
+          p0: view.lanes.map((l) => `${localizeValue(l.label)} ${count(l.entries)}`).join(', '),
         })}
         legend={<p className={s.caption}>{richMessage('copy.MatchMaterial.636103a009')}</p>}
       >
@@ -174,14 +190,10 @@ function Report({ record, w }: { record: MatchRecord; w: World }) {
           view.lanes.map((lane, i) => {
             const y0 = py(LANE_EDGES[i]!),
               y1 = py(LANE_EDGES[i + 1]!);
-            const label = sourceMessage('copy.MatchMaterial.0758648940', {
-              p0: lane.label,
-              p1: lane.entries,
-              p2: lane.box,
-            });
+            const { label } = marks[i];
             return (
-              <g key={lane.label} data-label={label}>
-                <title>{localizeValue(label)}</title>
+              <g key={lane.label} data-mark={i} data-label={label}>
+                <title>{label}</title>
                 <rect
                   className={s.bar}
                   x={px(BAND_EDGES[5])}
@@ -190,7 +202,7 @@ function Report({ record, w }: { record: MatchRecord; w: World }) {
                   height={(y1 - y0) * 0.6}
                 />
                 <text className={s.barText} x={px(BAND_EDGES[5]) - 2} y={(y0 + y1) / 2} dy="0.36em">
-                  {localizeValue(lane.entries)}({localizeValue(lane.box)})
+                  {count(lane.entries)}({count(lane.box)})
                 </text>
               </g>
             );
@@ -214,13 +226,11 @@ function Report({ record, w }: { record: MatchRecord; w: World }) {
         <tbody>
           <tr>
             <th scope="row">{richMessage('copy.MatchMaterial.56c5361e6e')}</th>
-            {localizeValue(
-              view.regains.map((t) => <td key={t.label}>{localizeValue(t.count)}</td>),
-            )}
+            {localizeValue(view.regains.map((t) => <td key={t.label}>{count(t.count)}</td>))}
           </tr>
           <tr>
             <th scope="row">{richMessage('copy.MatchMaterial.447e3db7c9')}</th>
-            {localizeValue(view.losses.map((t) => <td key={t.label}>{localizeValue(t.count)}</td>))}
+            {localizeValue(view.losses.map((t) => <td key={t.label}>{count(t.count)}</td>))}
           </tr>
         </tbody>
       </table>
