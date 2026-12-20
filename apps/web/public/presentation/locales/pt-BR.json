@@ -4468,6 +4468,8 @@
     "copy.materialView.f3db88d1c1": "para",
     "copy.materialView.56afb7f831": "adversário",
     "copy.materialView.96252d8ea3": " · Cabeceio",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} entrou {p1} vezes",
     "copy.materialView.e67b3e201d": "Foram {p0} entradas no terço final no total",
     "copy.materialView.606b44fd42": "Não houve entradas no terço final",

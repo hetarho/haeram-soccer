@@ -1,4 +1,7 @@
-import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
+import {
+  message as sourceMessage,
+  type SourceMessageId,
+} from '../../../../../../packages/contracts/src/messages';
 /**
  * View models of an own match's post-match material (→WEB-84, MATCH-25): the read helpers of
  * `material.ts` turned into shapes on the 1.9:1 pitch and sentences of the tactical report. Every
@@ -17,9 +20,11 @@ import {
   LANE_EDGES,
   LANE_KEYS,
   PITCH,
+  cellLane,
   cellName,
   cellOf,
 } from '../../../../../../packages/engine/src/match/pitch';
+import { decimal } from '../../../presentation/format';
 
 /** The drawing: 190 × 100 like the theatre's 1.9:1 canvas, with its 6.5% margin around the lines. */
 export const VIEW = { width: 190, height: 100, pad: 190 * 0.065 } as const;
@@ -52,11 +57,11 @@ const THIRDS = [
   sourceMessage('copy.materialView.11d52c4180'),
   sourceMessage('copy.materialView.8afef20069'),
 ] as const;
-const OUTCOMES: Record<ShotResult, string> = {
-  goal: sourceMessage('copy.summary.68a6cf8ed8'),
-  save: sourceMessage('copy.RecordsRoom.2a022bd612'),
-  block: sourceMessage('copy.materialView.4cda5cda28'),
-  miss: sourceMessage('copy.materialView.be09794bf9'),
+const OUTCOMES: Record<ShotResult, SourceMessageId> = {
+  goal: 'copy.summary.68a6cf8ed8',
+  save: 'copy.RecordsRoom.2a022bd612',
+  block: 'copy.materialView.4cda5cda28',
+  miss: 'copy.materialView.be09794bf9',
 };
 
 /** 로 or 으로 after a Korean word: 으로 after a final consonant other than ㄹ. */
@@ -90,16 +95,36 @@ export const dotRadius = (xg: number) =>
   DOT.min + (DOT.max - DOT.min) * Math.sqrt(Math.min(1, Math.max(0, xg)));
 
 /** Both sides' shots, each attacking right; goals first in the list are drawn last, on top. */
-export function shotDots(record: MatchRecord, w: Pick<World, 'players' | 'playerClub'>) {
+export function shotDots(
+  record: MatchRecord,
+  w: Pick<World, 'players' | 'playerClub'>,
+  t: (id: SourceMessageId, values?: Record<string, string>) => string = sourceMessage,
+  resolve: (source: string) => string = (source) => source,
+) {
   const own = ownSide(record, w);
   return shotMap(record)
     .map((shot): ShotDot => {
       const mine = shot.side === own;
-      const who =
-        (mine && nameOf(w, shot.player)) ||
-        (mine
-          ? sourceMessage('copy.EventCenter.45d9ddc729')
-          : sourceMessage('copy.materialView.56afb7f831'));
+      const cell = cellOf([shot.x, shot.y]);
+      const place = cellName(cell);
+      const lane = laneLabel(cellLane(cell));
+      // Like the glossary, split only the canonical lane prefix. Named zones stand alone.
+      // Interpolate once so a player's name is never treated as translatable source prose.
+      const facts = {
+        player:
+          (mine && nameOf(w, shot.player)) ||
+          (mine ? t('copy.EventCenter.45d9ddc729') : t('copy.materialView.56afb7f831')),
+        xg: decimal(shot.xg, 2),
+        outcome: t(OUTCOMES[shot.outcome]),
+        header: shot.header ? t('copy.materialView.96252d8ea3') : '',
+      };
+      const label = place.startsWith(`${lane} `)
+        ? t('shotMap.captionByLane', {
+            ...facts,
+            lane: resolve(lane),
+            band: resolve(place.slice(lane.length + 1)),
+          })
+        : t('shotMap.caption', { ...facts, zone: resolve(place) });
       return {
         cx: px(shot.x),
         cy: py(shot.y),
@@ -107,9 +132,7 @@ export function shotDots(record: MatchRecord, w: Pick<World, 'players' | 'player
         own: mine,
         goal: shot.outcome === 'goal',
         header: shot.header,
-        label: `${who} · ${cellName(cellOf([shot.x, shot.y]))} · xG ${shot.xg.toFixed(2)} · ${
-          OUTCOMES[shot.outcome]
-        }${shot.header ? sourceMessage('copy.materialView.96252d8ea3') : ''}`,
+        label,
       };
     })
     .sort((a, b) => Number(a.goal) - Number(b.goal) || b.r - a.r);

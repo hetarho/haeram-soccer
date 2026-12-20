@@ -4412,6 +4412,8 @@
     "copy.materialView.f3db88d1c1": "zu",
     "copy.materialView.56afb7f831": "Gegner",
     "copy.materialView.96252d8ea3": " · Kopfball",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} ist {p1}-mal eingedrungen",
     "copy.materialView.e67b3e201d": "{p0} Einläufe ins letzte Drittel insgesamt",
     "copy.materialView.606b44fd42": "Es gab keine Szenen im letzten Drittel.",

@@ -4618,6 +4618,8 @@
     "copy.materialView.f3db88d1c1": "via",
     "copy.materialView.56afb7f831": "tegenstander",
     "copy.materialView.96252d8ea3": " · Kopbal",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.materialView.f4f68247d7": "{p0} kwam {p1}x binnen",
     "copy.materialView.e67b3e201d": "Er waren in totaal {p0} binnenkomsten in het laatste derde",
     "copy.materialView.606b44fd42": "Er waren geen momenten in het laatste derde",

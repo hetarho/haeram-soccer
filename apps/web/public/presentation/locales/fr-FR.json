@@ -4747,6 +4747,8 @@
     "copy.materialView.f3db88d1c1": "à",
     "copy.materialView.56afb7f831": "Adversaire",
     "copy.materialView.96252d8ea3": " · tête",
+    "shotMap.caption": "{player} · {zone} · xG {xg} · {outcome}{header}",
+    "shotMap.captionByLane": "{player} · {lane} · {band} · xG {xg} · {outcome}{header}",
     "copy.ownerFigures.60c01a5709": "Vous pourrez décider une fois la décision en cours traitée.",
     "copy.ownerFigures.ff6cbf3618": "Cet écran est en consultation seule.",
     "copy.ownerFigures.bb36ff7e9c": "Il ne reste que le bilan que nous avons construit.",

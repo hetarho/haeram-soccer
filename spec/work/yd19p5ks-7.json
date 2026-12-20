@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T12:44:50.944Z",
+  "sourceCommit": "9a8dd5b7ea880a188347ba1bd6da269b14dba4b8",
+  "group": {
+    "id": "yd19p5ks-7",
+    "branch": "yammy/yd19p5ks/7",
+    "status": "active",
+    "createdAt": "2026-12-19T12:32:47.029Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "9a8dd5b7ea880a188347ba1bd6da269b14dba4b8",
+      "at": "2026-12-19T12:44:48.108Z",
+      "verified": false,
+      "owner": {
+        "tag": "yd19p5ks",
+        "branch": "yammy/yd19p5ks/7"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1203"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "group": "yd19p5ks-7",
+      "taskId": "T1203",
+      "tasks": [
+        "T1203"
+      ],
+      "lane": null,
+      "owner": "codex-yw07",
+      "contributors": [
+        "codex-yw07"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T12:32:47.803Z",
+      "startCommit": "573827cef975ac122932b57b7c10965d946a6ead",
+      "verifiedCommit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+      "submittedBase": "573827cef975ac122932b57b7c10965d946a6ead",
+      "submissionId": "0e31a9f7-5dc4-4445-9eeb-b3a124ddedc4",
+      "submittedAt": "2026-12-19T12:42:42.449Z",
+      "integratedCommit": "9a8dd5b7ea880a188347ba1bd6da269b14dba4b8",
+      "integratedAt": "2026-12-19T12:44:47.191Z",
+      "risk": null,
+      "review": {
+        "id": "b39a4135-dd67-4e0c-b387-0e1335d261f6",
+        "owner": "codex-yr07",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1203 제출본 ff0030e1을 확인했습니다. 실제 12개 언어 팩과 40개 구역, 슈팅 결과 4종을 조합한 1,920건이 해당 리소스와 일치했습니다. 별도 컴포넌트 확인 24건에서 선택 위치와 도형을 유지한 채 언어별 제목·선택 문구·범례·접근성 레이블이 바뀌고 선수명과 소수 두 자리 xG를 보존했습니다. 다른 경기로 바꾸면 선택이 풀립니다. 셀·전술 막대 동작은 회귀 테스트로 확인했고 시뮬레이션에는 변경이 없습니다. 제출 SHA에서 ARCH-30 검사 5개와 영향 단위 테스트 3,217건이 통과했습니다.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1203 apps/web/src/entities/match/lib/materialView.ts:60–64",
+            "message": "단일 슈팅 결과에 기존 통계용 번역을 재사용해 en-GB 선방은 “Saves”, de-DE 득점은 “Tore”로 표시됩니다. 의미는 전달되며 이번 승인에는 영향이 없습니다. 이후 번역을 다듬을 때 통계 표기는 유지하고 단일 슈팅에 맞는 표현을 검토할 수 있습니다."
+          }
+        ],
+        "commit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+        "baseCommit": "573827cef975ac122932b57b7c10965d946a6ead",
+        "submissionId": "0e31a9f7-5dc4-4445-9eeb-b3a124ddedc4",
+        "createdAt": "2026-12-19T12:42:47.227Z",
+        "finishedAt": "2026-12-19T12:44:18.493Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1203",
+          "commit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+          "at": "2026-12-19T12:42:42.414Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1203 --timeout-ms 900000",
+              "startedAt": "2026-12-19T12:40:57.036Z",
+              "finishedAt": "2026-12-19T12:42:42.190Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1203 --timeout-ms 900000",
+          "startedAt": "2026-12-19T12:40:57.036Z",
+          "finishedAt": "2026-12-19T12:42:42.190Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit materialView.test.ts MatchMaterial.test.ts",
+          "startedAt": "2026-12-19T12:44:43.273Z",
+          "finishedAt": "2026-12-19T12:44:46.667Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2093,
+      "at": "2026-12-19T12:32:47.089Z",
+      "type": "group",
+      "group": "yd19p5ks-7",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-7",
+        "branch": "yammy/yd19p5ks/7",
+        "status": "preparing",
+        "createdAt": "2026-12-19T12:32:47.029Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1203"
+        ]
+      }
+    },
+    {
+      "sequence": 2094,
+      "at": "2026-12-19T12:32:47.176Z",
+      "type": "group",
+      "group": "yd19p5ks-7",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2095,
+      "at": "2026-12-19T12:32:47.803Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+        "group": "yd19p5ks-7",
+        "taskId": "T1203",
+        "tasks": [
+          "T1203"
+        ],
+        "lane": null,
+        "owner": "codex-yw07",
+        "contributors": [
+          "codex-yw07"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T12:32:47.803Z",
+        "startCommit": "573827cef975ac122932b57b7c10965d946a6ead"
+      }
+    },
+    {
+      "sequence": 2096,
+      "at": "2026-12-19T12:32:52.784Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2097,
+      "at": "2026-12-19T12:37:53.876Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2098,
+      "at": "2026-12-19T12:40:56.831Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2099,
+      "at": "2026-12-19T12:42:42.449Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+        "submittedBase": "573827cef975ac122932b57b7c10965d946a6ead",
+        "submissionId": "0e31a9f7-5dc4-4445-9eeb-b3a124ddedc4",
+        "submittedAt": "2026-12-19T12:42:42.449Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1203",
+            "commit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+            "at": "2026-12-19T12:42:42.414Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1203 --timeout-ms 900000",
+                "startedAt": "2026-12-19T12:40:57.036Z",
+                "finishedAt": "2026-12-19T12:42:42.190Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1203 --timeout-ms 900000",
+            "startedAt": "2026-12-19T12:40:57.036Z",
+            "finishedAt": "2026-12-19T12:42:42.190Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2100,
+      "at": "2026-12-19T12:42:47.227Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "b39a4135-dd67-4e0c-b387-0e1335d261f6",
+          "owner": "codex-yr07",
+          "status": "reviewing",
+          "commit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+          "baseCommit": "573827cef975ac122932b57b7c10965d946a6ead",
+          "submissionId": "0e31a9f7-5dc4-4445-9eeb-b3a124ddedc4",
+          "createdAt": "2026-12-19T12:42:47.227Z"
+        }
+      }
+    },
+    {
+      "sequence": 2101,
+      "at": "2026-12-19T12:44:18.493Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "b39a4135-dd67-4e0c-b387-0e1335d261f6",
+          "owner": "codex-yr07",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1203 제출본 ff0030e1을 확인했습니다. 실제 12개 언어 팩과 40개 구역, 슈팅 결과 4종을 조합한 1,920건이 해당 리소스와 일치했습니다. 별도 컴포넌트 확인 24건에서 선택 위치와 도형을 유지한 채 언어별 제목·선택 문구·범례·접근성 레이블이 바뀌고 선수명과 소수 두 자리 xG를 보존했습니다. 다른 경기로 바꾸면 선택이 풀립니다. 셀·전술 막대 동작은 회귀 테스트로 확인했고 시뮬레이션에는 변경이 없습니다. 제출 SHA에서 ARCH-30 검사 5개와 영향 단위 테스트 3,217건이 통과했습니다.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1203 apps/web/src/entities/match/lib/materialView.ts:60–64",
+              "message": "단일 슈팅 결과에 기존 통계용 번역을 재사용해 en-GB 선방은 “Saves”, de-DE 득점은 “Tore”로 표시됩니다. 의미는 전달되며 이번 승인에는 영향이 없습니다. 이후 번역을 다듬을 때 통계 표기는 유지하고 단일 슈팅에 맞는 표현을 검토할 수 있습니다."
+            }
+          ],
+          "commit": "ff0030e103d399d51da75c6d28c9c8e9674db0dd",
+          "baseCommit": "573827cef975ac122932b57b7c10965d946a6ead",
+          "submissionId": "0e31a9f7-5dc4-4445-9eeb-b3a124ddedc4",
+          "createdAt": "2026-12-19T12:42:47.227Z",
+          "finishedAt": "2026-12-19T12:44:18.493Z"
+        }
+      }
+    },
+    {
+      "sequence": 2102,
+      "at": "2026-12-19T12:44:36.950Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2103,
+      "at": "2026-12-19T12:44:46.884Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit materialView.test.ts MatchMaterial.test.ts",
+            "startedAt": "2026-12-19T12:44:43.273Z",
+            "finishedAt": "2026-12-19T12:44:46.667Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2104,
+      "at": "2026-12-19T12:44:47.191Z",
+      "type": "attempt",
+      "group": "yd19p5ks-7",
+      "attemptId": "0f3332b8-fe3b-4239-a71a-9578a035261b",
+      "taskId": "T1203",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9a8dd5b7ea880a188347ba1bd6da269b14dba4b8",
+        "integratedAt": "2026-12-19T12:44:47.191Z"
+      }
+    },
+    {
+      "sequence": 2105,
+      "at": "2026-12-19T12:44:48.125Z",
+      "type": "group",
+      "group": "yd19p5ks-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "9a8dd5b7ea880a188347ba1bd6da269b14dba4b8",
+          "at": "2026-12-19T12:44:48.108Z",
+          "verified": false,
+          "owner": {
+            "tag": "yd19p5ks",
+            "branch": "yammy/yd19p5ks/7"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
