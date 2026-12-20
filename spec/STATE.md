@@ -34,6 +34,7 @@
 ## review
 | id | st |
 |---|---|
+| sale-consequence-261220 | converted@261220 |
 | league-team-points-261219 | converted@261219 |
 | owner-next-action-261214 | converted@261214 |
 | portable-example-261212 | converted@261212 |
@@ -89,6 +90,7 @@
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1214 | State a sale's squad, XI and cash consequence on an incoming bid | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
