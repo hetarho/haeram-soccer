@@ -40,6 +40,20 @@ const playedSeason = (key: string, settings?: GameSettings) =>
 const ownerSeason = () => playedSeason('takeover-season');
 
 describe('worker command protocol', () => {
+  it('advertises a watched match and returns its material in the requested archive', async () => {
+    const h = await started();
+    const played = await h.handle(
+      req('watch', h.world!.revision, { type: 'command', command: { type: 'next-match' } }),
+    );
+    expect(played.ok, played.error).toBe(true);
+    const record = played.playback!.record;
+    expect(record.material).toBeDefined();
+    expect(played.view!.world.materialMatchIds).toEqual([record.id]);
+    const read = await h.handle(req('maps', -1, { type: 'archive', year: record.year }));
+    expect(read.archive?.matches.find((m) => m.id === record.id)?.material).toEqual(
+      record.material,
+    );
+  });
   it('projects closed seasons without brackets and scorer tables and returns them in the archive', async () => {
     const h = await started();
     playOn(h, ownerSeason());
@@ -53,6 +67,7 @@ describe('worker command protocol', () => {
       req('projection', h.world!.revision, { type: 'command', command: { type: 'read-inbox' } }),
     );
     const projected = projection.view!.world.history[0];
+    expect(projection.view!.world.materialMatchIds).toEqual([]);
     expect(projected).not.toHaveProperty('brackets');
     expect(projected).not.toHaveProperty('scorers');
     expect(projected.ranks).toEqual(season.ranks);
