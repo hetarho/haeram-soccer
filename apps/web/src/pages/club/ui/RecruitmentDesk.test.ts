@@ -156,6 +156,15 @@ const detail = (): MarketDetail => ({
     cons: ['적응 전 32 · 적응 후 40'],
   },
 });
+const wageTerms: MarketDetail['bid']['terms'] = {
+  demand: '100',
+  steps: [
+    { step: 1, wage: '100', chance: 0.4, lines: [] },
+    { step: 1.25, wage: '125', chance: 0.6, lines: [] },
+    { step: 1.5, wage: '150', chance: 0.75, lines: [] },
+    { step: 2, wage: '200', chance: 0.9, lines: [] },
+  ],
+};
 let tree: ReactElement;
 const client = {
   state: { view: { world: w }, error: undefined },
@@ -624,19 +633,10 @@ describe('paged whole-world recruitment desk', () => {
     );
   });
   it('sends the wage step picked in the detail with a free agent’s signing and a loan', () => {
-    const terms: MarketDetail['bid']['terms'] = {
-      demand: '100',
-      steps: [
-        { step: 1, wage: '100', chance: 0.4, lines: [] },
-        { step: 1.25, wage: '125', chance: 0.6, lines: [] },
-        { step: 1.5, wage: '150', chance: 0.75, lines: [] },
-        { step: 2, wage: '200', chance: 0.9, lines: [] },
-      ],
-    };
     choices['world-market-viewing'] = offer.target;
     choices['market-wage-step'] = 3;
     reads.detail = detail();
-    reads.detail.bid = { ...reads.detail.bid, terms };
+    reads.detail.bid = { ...reads.detail.bid, terms: wageTerms };
     const markup = render();
     expect(markup).toContain('data-testid="detail-wage"');
     expect(markup).toContain('수락 가능성 90%');
@@ -834,14 +834,19 @@ function MountedDesk(props: Parameters<typeof RecruitmentDesk>[0]) {
 }
 
 /** Real detail hooks and task memory, controlled promises, synthetic data; no worker or progression. */
-async function mountedBid(initial = structuredClone(w)) {
+async function mountedBid(initial = structuredClone(w), start: 'bid' | 'detail' = 'bid') {
   reads.mounted = true;
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   let world = initial;
   const target = { ...offer.target, world: world.id };
   useTaskMemory.setState({
     world: world.id,
-    values: { 'world-market-bidding': { target, asking: '1000' }, 'market-step': 3 },
+    values: {
+      'market-step': 3,
+      ...(start === 'detail'
+        ? { 'world-market-viewing': target }
+        : { 'world-market-bidding': { target, asking: '1000' } }),
+    },
   });
   const requests: {
     target: typeof target;
@@ -906,7 +911,12 @@ async function mountedBid(initial = structuredClone(w)) {
           ...detail(),
           world: request.target.world,
           revision: request.revision,
-          offer: { ...offer, target: request.target, fee: asking },
+          offer: {
+            ...offer,
+            player: { ...offer.player, id: request.target.playerId },
+            target: request.target,
+            fee: asking,
+          },
           buy: { ...preview, fee: asking },
           bid: { asking, chance, counter: 0.1, lines: [], ...(terms ? { terms } : {}) },
         });
@@ -929,6 +939,62 @@ async function mountedBid(initial = structuredClone(w)) {
 }
 
 describe('verified bid quote lifecycle', () => {
+  it.each([
+    { wage: 1, chance: '수락 가능성 40%' },
+    { wage: 2, chance: '수락 가능성 90%' },
+  ])(
+    'keeps the detail wage of $wage times demand and resets the fee to asking',
+    async ({ wage, chance }) => {
+      const f = await mountedBid(w, 'detail');
+      await f.resolve(0, offer.fee, 0.73, wageTerms);
+      if (wage === 2) await f.choose(3);
+      expect(f.container.textContent).toContain(chance);
+      const bid = [...f.container.querySelectorAll('button')].find(
+        (button) => button.textContent === '이적 제안',
+      )!;
+      await act(async () => bid.click());
+      expect(f.requests[1]).toMatchObject({ target: f.target, fee: offer.fee });
+      expect(f.send()?.disabled).toBe(true);
+      await f.resolve(1, offer.fee, 0.73, wageTerms);
+      expect(f.radios()[1]?.getAttribute('aria-checked')).toBe('true');
+      const selected = f.container.querySelector(
+        '[aria-label="연봉 제안"] [aria-checked="true"] b',
+      );
+      expect.soft(selected?.textContent).toBe(`요구의 ${wage * 100}%`);
+      expect.soft(f.container.textContent).toContain(chance);
+      await act(async () => f.send()!.click());
+      expect(f.command).toHaveBeenCalledExactlyOnceWith(
+        { type: 'bid', target: f.target, fee: offer.fee, wage },
+        { background: true },
+      );
+    },
+  );
+
+  it.each(['player', 'game'])('starts a new %s at the default wage', async (change) => {
+    const f = await mountedBid();
+    await f.resolve(0, offer.fee, 0.73, wageTerms);
+    await f.choose(7);
+    expect(f.container.textContent).toContain('수락 가능성 90%');
+    const cancel = [...f.container.querySelectorAll('button')].find(
+      (button) => button.textContent === '취소',
+    )!;
+    await act(async () => cancel.click());
+    const world = change === 'game' ? 'another-world' : f.world.id;
+    const playerId = change === 'player' ? 'another-player' : f.target.playerId;
+    const target = { ...f.target, world, playerId };
+    reads.page = {
+      ...reads.page!,
+      world,
+      items: [{ ...offer, target, player: { ...offer.player, id: playerId } }],
+    };
+    await f.update({ id: world });
+    await act(async () => f.container.querySelector<HTMLElement>('[data-candidate-id]')!.click());
+    expect(f.requests[1]?.target).toEqual(target);
+    await f.resolve(1, offer.fee, 0.73, wageTerms);
+    expect(f.radios()[0]?.getAttribute('aria-checked')).toBe('true');
+    expect(f.container.textContent).toContain('수락 가능성 40%');
+  });
+
   it.each(['2000', '500'])(
     'reprices a refreshed asking of %s at the same revision and preserves 130 percent',
     async (asking) => {

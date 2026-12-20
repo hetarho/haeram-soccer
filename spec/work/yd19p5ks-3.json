@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-19T10:58:53.051Z",
+  "sourceCommit": "24863ba96b7297d74445382109d6cb928e9936dc",
+  "group": {
+    "id": "yd19p5ks-3",
+    "branch": "yammy/yd19p5ks/3",
+    "status": "active",
+    "createdAt": "2026-12-19T10:52:11.456Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "24863ba96b7297d74445382109d6cb928e9936dc",
+      "at": "2026-12-19T10:58:50.151Z",
+      "verified": false,
+      "owner": {
+        "tag": "yd19p5ks",
+        "branch": "yammy/yd19p5ks/3"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1199"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "group": "yd19p5ks-3",
+      "taskId": "T1199",
+      "tasks": [
+        "T1199"
+      ],
+      "lane": null,
+      "owner": "codex-yw03",
+      "contributors": [
+        "codex-yw03"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-19T10:52:13.861Z",
+      "startCommit": "bb285303e1068cca1c08c4c3cbcc53e3222f5597",
+      "verifiedCommit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+      "submittedBase": "bb285303e1068cca1c08c4c3cbcc53e3222f5597",
+      "submissionId": "d911fe62-3cfa-4f55-a6d0-6d0fd412b939",
+      "submittedAt": "2026-12-19T10:58:02.708Z",
+      "integratedCommit": "24863ba96b7297d74445382109d6cb928e9936dc",
+      "integratedAt": "2026-12-19T10:58:49.293Z",
+      "risk": null,
+      "review": {
+        "id": "66a670e5-3413-4063-a743-c99909b40055",
+        "owner": "codex-yr03",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1199의 구현은 같은 선수의 이적 제안을 열 때 연봉을 초기화하던 한 줄만 제거했습니다. 실제 상태와 상세 조회를 사용하는 테스트가 100%·200% 선택, 수락 확률 40%·90%, 제시 이적료 1000 및 명령의 연봉 배율 1·2를 확인합니다. 선수 또는 게임 변경 시 연봉은 기본값으로 돌아가며, 자유계약·임대와 최신 견적 및 행동 허용 검사는 유지됩니다. 제출 커밋의 ARCH-30 검사 5개와 영향 범위 테스트 95건 통과를 확인했습니다.",
+        "findings": [],
+        "commit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+        "baseCommit": "bb285303e1068cca1c08c4c3cbcc53e3222f5597",
+        "submissionId": "d911fe62-3cfa-4f55-a6d0-6d0fd412b939",
+        "createdAt": "2026-12-19T10:58:02.995Z",
+        "finishedAt": "2026-12-19T10:58:28.852Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1199",
+          "commit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+          "at": "2026-12-19T10:58:02.680Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1199 --timeout-ms 900000",
+              "startedAt": "2026-12-19T10:57:32.049Z",
+              "finishedAt": "2026-12-19T10:58:02.476Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1199 --timeout-ms 900000",
+          "startedAt": "2026-12-19T10:57:32.049Z",
+          "finishedAt": "2026-12-19T10:58:02.476Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit RecruitmentDesk.test.ts",
+          "startedAt": "2026-12-19T10:58:44.067Z",
+          "finishedAt": "2026-12-19T10:58:48.910Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2041,
+      "at": "2026-12-19T10:52:11.538Z",
+      "type": "group",
+      "group": "yd19p5ks-3",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yd19p5ks-3",
+        "branch": "yammy/yd19p5ks/3",
+        "status": "preparing",
+        "createdAt": "2026-12-19T10:52:11.456Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1199"
+        ]
+      }
+    },
+    {
+      "sequence": 2042,
+      "at": "2026-12-19T10:52:11.776Z",
+      "type": "group",
+      "group": "yd19p5ks-3",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2043,
+      "at": "2026-12-19T10:52:13.861Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+        "group": "yd19p5ks-3",
+        "taskId": "T1199",
+        "tasks": [
+          "T1199"
+        ],
+        "lane": null,
+        "owner": "codex-yw03",
+        "contributors": [
+          "codex-yw03"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-19T10:52:13.861Z",
+        "startCommit": "bb285303e1068cca1c08c4c3cbcc53e3222f5597"
+      }
+    },
+    {
+      "sequence": 2044,
+      "at": "2026-12-19T10:52:21.924Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2045,
+      "at": "2026-12-19T10:55:21.365Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2046,
+      "at": "2026-12-19T10:57:31.852Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2047,
+      "at": "2026-12-19T10:58:02.708Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+        "submittedBase": "bb285303e1068cca1c08c4c3cbcc53e3222f5597",
+        "submissionId": "d911fe62-3cfa-4f55-a6d0-6d0fd412b939",
+        "submittedAt": "2026-12-19T10:58:02.708Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1199",
+            "commit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+            "at": "2026-12-19T10:58:02.680Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1199 --timeout-ms 900000",
+                "startedAt": "2026-12-19T10:57:32.049Z",
+                "finishedAt": "2026-12-19T10:58:02.476Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1199 --timeout-ms 900000",
+            "startedAt": "2026-12-19T10:57:32.049Z",
+            "finishedAt": "2026-12-19T10:58:02.476Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2048,
+      "at": "2026-12-19T10:58:02.995Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "66a670e5-3413-4063-a743-c99909b40055",
+          "owner": "codex-yr03",
+          "status": "reviewing",
+          "commit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+          "baseCommit": "bb285303e1068cca1c08c4c3cbcc53e3222f5597",
+          "submissionId": "d911fe62-3cfa-4f55-a6d0-6d0fd412b939",
+          "createdAt": "2026-12-19T10:58:02.995Z"
+        }
+      }
+    },
+    {
+      "sequence": 2049,
+      "at": "2026-12-19T10:58:28.852Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "66a670e5-3413-4063-a743-c99909b40055",
+          "owner": "codex-yr03",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1199의 구현은 같은 선수의 이적 제안을 열 때 연봉을 초기화하던 한 줄만 제거했습니다. 실제 상태와 상세 조회를 사용하는 테스트가 100%·200% 선택, 수락 확률 40%·90%, 제시 이적료 1000 및 명령의 연봉 배율 1·2를 확인합니다. 선수 또는 게임 변경 시 연봉은 기본값으로 돌아가며, 자유계약·임대와 최신 견적 및 행동 허용 검사는 유지됩니다. 제출 커밋의 ARCH-30 검사 5개와 영향 범위 테스트 95건 통과를 확인했습니다.",
+          "findings": [],
+          "commit": "b47473e8a277dadb7f3af0013317875bbd342ec3",
+          "baseCommit": "bb285303e1068cca1c08c4c3cbcc53e3222f5597",
+          "submissionId": "d911fe62-3cfa-4f55-a6d0-6d0fd412b939",
+          "createdAt": "2026-12-19T10:58:02.995Z",
+          "finishedAt": "2026-12-19T10:58:28.852Z"
+        }
+      }
+    },
+    {
+      "sequence": 2050,
+      "at": "2026-12-19T10:58:38.017Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2051,
+      "at": "2026-12-19T10:58:49.080Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit RecruitmentDesk.test.ts",
+            "startedAt": "2026-12-19T10:58:44.067Z",
+            "finishedAt": "2026-12-19T10:58:48.910Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2052,
+      "at": "2026-12-19T10:58:49.293Z",
+      "type": "attempt",
+      "group": "yd19p5ks-3",
+      "attemptId": "00d45125-8ae6-4068-b1ea-78f4e3b4e5f9",
+      "taskId": "T1199",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "24863ba96b7297d74445382109d6cb928e9936dc",
+        "integratedAt": "2026-12-19T10:58:49.293Z"
+      }
+    },
+    {
+      "sequence": 2053,
+      "at": "2026-12-19T10:58:50.168Z",
+      "type": "group",
+      "group": "yd19p5ks-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "24863ba96b7297d74445382109d6cb928e9936dc",
+          "at": "2026-12-19T10:58:50.151Z",
+          "verified": false,
+          "owner": {
+            "tag": "yd19p5ks",
+            "branch": "yammy/yd19p5ks/3"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
