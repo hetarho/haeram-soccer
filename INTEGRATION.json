@@ -4574,8 +4574,8 @@
       "branch": "gusta-update-gu24",
       "head": "df04fa2048cb6580a7d930edc8daf2343c43517c",
       "land": "main",
-      "status": "working",
-      "at": "2026-12-21T14:22:23.019Z",
+      "status": "ready",
+      "at": "2026-12-21T14:22:28.189Z",
       "agentChecks": [],
       "verificationCommands": []
     }
