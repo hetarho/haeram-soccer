@@ -71,6 +71,7 @@ import {
   SettingRadioGroup,
   settingLock,
   settingSummary,
+  TicketGateRows,
   TicketSetting,
   useClubSettingAction,
 } from '../../../entities/office';
@@ -632,7 +633,6 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
               price: Number(price),
             }),
             success: changed(ticketLabel),
-            // The step's summary alone: the gate forecast stays on the topic page.
             preview: (office: OfficeRead, price: ControlValue) => ({
               words: [
                 price === TOP_TICKET
@@ -640,6 +640,9 @@ function cardControls(w: World, area: InvestmentArea): CardControl[] {
                   : (TICKET_LEVELS.find((option) => option.price === price)?.summary ??
                     sourceMessage('copy.ClubSettingControl.6c7b2b20c8')),
               ],
+              facts: office.ticketGates[String(price)] && (
+                <TicketGateRows gate={office.ticketGates[String(price)]} w={w} />
+              ),
             }),
           } satisfies CardControl,
         ]

@@ -61,6 +61,7 @@ export {
   salePreview,
   settingLock,
   settingSummary,
+  TicketGateRows,
   TicketSetting,
   useClubSettingAction,
 } from './ui/ClubSettingControl';

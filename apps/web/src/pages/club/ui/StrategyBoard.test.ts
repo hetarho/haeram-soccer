@@ -18,7 +18,7 @@ import french from '../../../../public/presentation/locales/fr-FR.json';
 import arabic from '../../../../public/presentation/locales/ar-SA.json';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import type { LocalePack } from '../../../presentation/contracts';
-import { compactMoney, money, setLocaleFormatters } from '../../../presentation/format';
+import { compactMoney, money, number, setLocaleFormatters } from '../../../presentation/format';
 import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
@@ -197,6 +197,29 @@ const signedAmount = (w: World, amount: bigint) => {
 };
 
 describe('a board step states its cost and effect before it applies (→WEB-116)', () => {
+  it('states the drafted ticket gate forecast as the editor formats it', async () => {
+    const w = direct('board-ticket-gate');
+    const gate = officeRead(w).ticketGates[String(TICKET_LEVELS[0]!.price)]!;
+    const { container } = await board(w);
+    const popover = await open(container, 'ticket');
+    await draftStep(popover, 0);
+    const rows = [...preview(popover)!.querySelectorAll('dl > div')].map((item) => ({
+      label: item.querySelector('dt')!.textContent,
+      value: item.querySelector('dd')!.textContent,
+    }));
+    const code = clubOf(w).country;
+    expect(rows).toEqual([
+      {
+        label: '예상 홈 관중',
+        value: `${number(gate.attendanceLow)}–${number(gate.attendanceHigh)}명`,
+      },
+      {
+        label: '예상 홈 수입',
+        value: `${compactMoney(gate.incomeLow, code, w.year)}–${compactMoney(gate.incomeHigh, code, w.year)}`,
+      },
+    ]);
+  });
+
   it("states a drafted dial step's cost change against the applied step, as the editor figures it", async () => {
     const w = direct('board-step-cost');
     const office = officeRead(w);

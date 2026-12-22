@@ -26,6 +26,7 @@ import {
 import { SALE_BARS } from '../../../../../../packages/engine/src/transfer-policy';
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
 import type { GameClient } from '../../../runtime/client';
+import type { OfficeRead } from '../../../runtime/officeRead';
 import { gameActionsBlocked, useGameState } from '../../../runtime/store';
 import { TICKET_LEVELS } from '../../../shared/routing/ticketLevels';
 import { TOP_TICKET, topTicketSummary } from '../../../../../../packages/engine/src/tickets';
@@ -535,9 +536,34 @@ export function BuildSetting({
   );
 }
 
+export function TicketGateRows({ gate, w }: { gate: OfficeRead['ticketGates'][string]; w: World }) {
+  useTextLocale();
+  if (!gate) return null;
+  const club = clubOf(w);
+  return (
+    <>
+      <div>
+        <dt>{richMessage('copy.ClubSettingControl.02739c722e')}</dt>
+        <dd>
+          {richMessage('copy.ClubSettingControl.af70cdc2c5', {
+            p0: number(gate.attendanceLow),
+            p1: number(gate.attendanceHigh),
+          })}
+        </dd>
+      </div>
+      <div>
+        <dt>{richMessage('copy.ClubSettingControl.34a401372c')}</dt>
+        <dd>
+          <Money value={gate.incomeLow} code={club.country} year={w.year} />–
+          <Money value={gate.incomeHigh} code={club.country} year={w.year} />
+        </dd>
+      </div>
+    </>
+  );
+}
+
 export function TicketSetting({ w, client }: { w: World; client: GameClient }) {
   useTextLocale();
-  const club = clubOf(w);
   const office = useOfficeRead(w);
   if (!office) return null;
   const custom = TICKET_LEVELS.some((option) => option.price === w.ticket)
@@ -574,24 +600,11 @@ export function TicketSetting({ w, client }: { w: World; client: GameClient }) {
       preview={(price) => {
         const gate = office.ticketGates[String(price)];
         return (
-          <dl className={s.facts}>
-            <div>
-              <dt>{richMessage('copy.ClubSettingControl.02739c722e')}</dt>
-              <dd>
-                {richMessage('copy.ClubSettingControl.af70cdc2c5', {
-                  p0: number(gate.attendanceLow),
-                  p1: number(gate.attendanceHigh),
-                })}
-              </dd>
-            </div>
-            <div>
-              <dt>{richMessage('copy.ClubSettingControl.34a401372c')}</dt>
-              <dd>
-                <Money value={gate.incomeLow} code={club.country} year={w.year} />–
-                <Money value={gate.incomeHigh} code={club.country} year={w.year} />
-              </dd>
-            </div>
-          </dl>
+          gate && (
+            <dl className={s.facts}>
+              <TicketGateRows gate={gate} w={w} />
+            </dl>
+          )
         );
       }}
     />
