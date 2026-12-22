@@ -7212,6 +7212,23 @@
     "tab.continueHere": "Continuer ici",
     "tab.waiting": "En attente que l'autre onglet enregistre la partie et la transmette.",
     "tab.unanswered": "L'autre onglet ne répond pas. La partie continuera ici dès sa fermeture.",
-    "tab.takenHere": "La partie a été reprise depuis un autre onglet et continue ici."
+    "tab.takenHere": "La partie a été reprise depuis un autre onglet et continue ici.",
+    "legends.title": "Match des légendes",
+    "legends.lead": "Une exhibition entre notre équipe actuelle et nos anciens joueurs. Le résultat n'est jamais enregistré.",
+    "legends.open": "Voir les deux équipes",
+    "legends.running": "Arrêtez le calendrier pour ouvrir le match des légendes.",
+    "legends.side": "Équipe des légendes",
+    "legends.side.short": "Légendes",
+    "legends.attributes": "Les anciens jouent avec le niveau qu'ils avaient en nous quittant. Leurs meilleures années ne sont pas enregistrées.",
+    "legends.career": "Saisons {seasons} · Matchs {appearances} · Buts {goals}",
+    "legends.locked": "Anciens joueurs trouvés : {found}. Les onze postes doivent être pourvus pour ouvrir le match.",
+    "legends.missing": "Postes encore vacants : {positions}",
+    "legends.lineups": "Compositions de départ des deux équipes",
+    "legends.kickoff": "Donner le coup d'envoi",
+    "legends.again": "Rejouer",
+    "legends.preparing": "Convocation des deux équipes…",
+    "legends.failed": "Le match des légendes n'a pas pu être préparé. Veuillez réessayer.",
+    "legends.tally": "Cette visite : {won}V {drawn}N {lost}D",
+    "legends.kits": "Tous nos maillots enregistrés se ressemblent : les deux équipes peuvent être difficiles à distinguer."
   }
 }

@@ -7,6 +7,7 @@ import { newsBefore, newsTotal } from '../../../../packages/engine/src/news';
 import { NEWS_LIMITS } from '../../../../packages/contracts/src/news';
 import { initializeReadModels, needsReadModels } from '../../../../packages/engine/src/read-models';
 import { worldMarketPage, worldMarketDetail } from '../../../../packages/engine/src/world-market';
+import { legendsMatch } from '../../../../packages/engine/src/legends-match';
 import { mediationPreview } from '../../../../packages/engine/src/mediation';
 import { fullStatsRead } from '../../../../packages/engine/src/npc-stats';
 import { personCareer } from './personCareer';
@@ -960,6 +961,7 @@ export class Host {
       type === 'world-market' ||
       type === 'world-market-detail' ||
       type === 'head-to-head' ||
+      type === 'legends-match' ||
       type === 'person-career' ||
       type === 'recruitment-history' ||
       type === 'mediation-preview' ||
@@ -1265,6 +1267,14 @@ export class Host {
       if (body.type === 'full-stats') {
         const read = fullStatsRead(w, { kind: body.kind, groupKey: body.groupKey });
         return { requestId: request.requestId, ok: true, ...(read ? { fullStats: read } : {}) };
+      }
+      if (body.type === 'legends-match') {
+        if (body.world !== w.id) throw new Error(sourceMessage('copy.host.f8fc259198'));
+        return {
+          requestId: request.requestId,
+          ok: true,
+          legendsMatch: legendsMatch(w, body.seed),
+        };
       }
       if (body.type === 'club-records')
         return {

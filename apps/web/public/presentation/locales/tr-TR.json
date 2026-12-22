@@ -7209,6 +7209,23 @@
     "tab.continueHere": "Burada devam et",
     "tab.waiting": "Diğer sekmenin oyunu kaydedip devretmesi bekleniyor.",
     "tab.unanswered": "Diğer sekme yanıt vermiyor. O sekme kapanınca oyun burada devam eder.",
-    "tab.takenHere": "Oyun başka bir sekmeden buraya geçti ve bu sekmede devam ediyor."
+    "tab.takenHere": "Oyun başka bir sekmeden buraya geçti ve bu sekmede devam ediyor.",
+    "legends.title": "Efsaneler maçı",
+    "legends.lead": "Bugünkü takımımızla eski oyuncularımız arasında bir gösteri maçı. Sonuç hiçbir kayda geçmez.",
+    "legends.open": "İki takımı gör",
+    "legends.running": "Efsaneler maçını açmak için takvimi durdurun.",
+    "legends.side": "Efsaneler takımı",
+    "legends.side.short": "Efsaneler",
+    "legends.attributes": "Eski oyuncular bizden ayrıldıkları andaki yetenekleriyle oynar. En iyi yılları kayıtlarda yok.",
+    "legends.career": "Sezon {seasons} · Maç {appearances} · Gol {goals}",
+    "legends.locked": "Bulunan eski oyuncu: {found}. Maçın açılması için on bir mevkinin tamamı dolmalı.",
+    "legends.missing": "Hâlâ boş mevkiler: {positions}",
+    "legends.lineups": "İki takımın ilk on birleri",
+    "legends.kickoff": "Maçı başlat",
+    "legends.again": "Yeniden oyna",
+    "legends.preparing": "İki takım çağrılıyor…",
+    "legends.failed": "Efsaneler maçı hazırlanamadı. Lütfen yeniden deneyin.",
+    "legends.tally": "Bu ziyaret: {won} galibiyet {drawn} beraberlik {lost} mağlubiyet",
+    "legends.kits": "Kayıtlı formaların hepsi birbirine benziyor; iki takımı ayırt etmek zor olabilir."
   }
 }

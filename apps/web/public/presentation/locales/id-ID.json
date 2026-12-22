@@ -7206,6 +7206,23 @@
     "tab.continueHere": "Lanjutkan di sini",
     "tab.waiting": "Menunggu tab lain menyimpan gim dan menyerahkannya.",
     "tab.unanswered": "Tab lain tidak merespons. Gim berlanjut di sini setelah tab itu ditutup.",
-    "tab.takenHere": "Gim dipindahkan dari tab lain dan berlanjut di tab ini."
+    "tab.takenHere": "Gim dipindahkan dari tab lain dan berlanjut di tab ini.",
+    "legends.title": "Laga legenda",
+    "legends.lead": "Laga ekshibisi antara tim saat ini dan mantan pemain kita. Hasilnya tidak masuk catatan mana pun.",
+    "legends.open": "Lihat kedua tim",
+    "legends.running": "Hentikan kalender untuk membuka laga legenda.",
+    "legends.side": "Tim legenda",
+    "legends.side.short": "Legenda",
+    "legends.attributes": "Mantan pemain bermain dengan kemampuan saat mereka meninggalkan kita. Masa puncak mereka tidak tercatat.",
+    "legends.career": "Musim {seasons} · Laga {appearances} · Gol {goals}",
+    "legends.locked": "Mantan pemain yang ditemukan: {found}. Kesebelas posisi harus terisi agar laga bisa dibuka.",
+    "legends.missing": "Posisi yang masih kosong: {positions}",
+    "legends.lineups": "Susunan pemain awal kedua tim",
+    "legends.kickoff": "Mulai laga",
+    "legends.again": "Main lagi",
+    "legends.preparing": "Memanggil kedua tim…",
+    "legends.failed": "Laga legenda tidak dapat disiapkan. Coba lagi.",
+    "legends.tally": "Kunjungan ini: {won}M {drawn}S {lost}K",
+    "legends.kits": "Semua seragam tersimpan mirip, jadi kedua tim mungkin sulit dibedakan."
   }
 }

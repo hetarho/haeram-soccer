@@ -7212,6 +7212,23 @@
     "tab.continueHere": "Continuar aquí",
     "tab.waiting": "Esperando a que la otra pestaña guarde la partida y la entregue.",
     "tab.unanswered": "La otra pestaña no responde. La partida continuará aquí cuando esa pestaña se cierre.",
-    "tab.takenHere": "La partida se trasladó aquí desde otra pestaña y continúa en esta."
+    "tab.takenHere": "La partida se trasladó aquí desde otra pestaña y continúa en esta.",
+    "legends.title": "Partido de leyendas",
+    "legends.lead": "Una exhibición entre nuestro equipo actual y antiguos jugadores. El resultado no queda en ningún registro.",
+    "legends.open": "Ver ambos equipos",
+    "legends.running": "Detén el calendario para abrir el partido de leyendas.",
+    "legends.side": "Equipo de leyendas",
+    "legends.side.short": "Leyendas",
+    "legends.attributes": "Los antiguos jugadores juegan con la capacidad que tenían al dejarnos. Sus mejores años no constan en los registros.",
+    "legends.career": "Temporadas {seasons} · Partidos {appearances} · Goles {goals}",
+    "legends.locked": "Antiguos jugadores encontrados: {found}. Hay que cubrir los once puestos para abrir el partido.",
+    "legends.missing": "Puestos aún vacíos: {positions}",
+    "legends.lineups": "Alineaciones iniciales de ambos equipos",
+    "legends.kickoff": "Saque inicial",
+    "legends.again": "Jugar otra vez",
+    "legends.preparing": "Convocando a ambos equipos…",
+    "legends.failed": "No se pudo preparar el partido de leyendas. Inténtalo de nuevo.",
+    "legends.tally": "En esta visita: {won}V {drawn}E {lost}D",
+    "legends.kits": "Todas las equipaciones guardadas se parecen, así que puede costar distinguir a los equipos."
   }
 }

@@ -7206,6 +7206,23 @@
     "tab.continueHere": "ここで続ける",
     "tab.waiting": "別のタブがゲームを保存して引き渡すのを待っています。",
     "tab.unanswered": "別のタブが応答しません。そのタブが閉じられると、このタブで続けます。",
-    "tab.takenHere": "別のタブからゲームを移し、このタブで続けます。"
+    "tab.takenHere": "別のタブからゲームを移し、このタブで続けます。",
+    "legends.title": "レジェンドマッチ",
+    "legends.lead": "今のチームとかつての選手たちが戦うエキシビションです。結果はどの記録にも残りません。",
+    "legends.open": "両チームを見る",
+    "legends.running": "進行を止めるとレジェンドマッチを開けます。",
+    "legends.side": "レジェンドチーム",
+    "legends.side.short": "レジェンド",
+    "legends.attributes": "かつての選手はクラブを離れた時点の能力でプレーします。全盛期の能力は記録にありません。",
+    "legends.career": "通算{seasons}シーズン {appearances}試合 {goals}ゴール",
+    "legends.locked": "見つかった元選手は{found}人です。11のポジションがすべて埋まると試合を開けます。",
+    "legends.missing": "まだ空いているポジション：{positions}",
+    "legends.lineups": "両チームの先発メンバー",
+    "legends.kickoff": "キックオフ",
+    "legends.again": "もう一度対戦",
+    "legends.preparing": "両チームを招集中…",
+    "legends.failed": "レジェンドマッチを準備できませんでした。もう一度お試しください。",
+    "legends.tally": "今回の対戦 {won}勝{drawn}分{lost}敗",
+    "legends.kits": "保存したユニフォームがどれも似ているため、両チームを見分けにくい場合があります。"
   }
 }

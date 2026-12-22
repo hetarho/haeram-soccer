@@ -7206,6 +7206,23 @@
     "tab.continueHere": "여기서 이어 하기",
     "tab.waiting": "다른 탭이 게임을 저장하고 넘겨주기를 기다리는 중이에요.",
     "tab.unanswered": "다른 탭이 응답하지 않아요. 그 탭이 닫히면 이 탭에서 이어 해요.",
-    "tab.takenHere": "다른 탭에서 게임을 옮겨 와 이 탭에서 이어서 플레이합니다."
+    "tab.takenHere": "다른 탭에서 게임을 옮겨 와 이 탭에서 이어서 플레이합니다.",
+    "legends.title": "레전드 매치",
+    "legends.lead": "오늘의 우리 팀과 옛 선수들이 맞붙는 번외 경기예요. 결과는 어떤 기록에도 남지 않아요.",
+    "legends.open": "두 팀 만나기",
+    "legends.running": "진행을 멈추면 레전드 매치를 열 수 있어요.",
+    "legends.side": "레전드 팀",
+    "legends.side.short": "레전드",
+    "legends.attributes": "옛 선수들은 우리 팀을 떠날 때의 능력으로 뛰어요. 전성기 능력은 기록에 없어요.",
+    "legends.career": "통산 {seasons}시즌 {appearances}경기 {goals}골",
+    "legends.locked": "찾은 옛 선수는 {found}명이에요. 열한 자리를 모두 채워야 경기가 열려요.",
+    "legends.missing": "아직 비어 있는 자리: {positions}",
+    "legends.lineups": "두 팀의 선발 명단",
+    "legends.kickoff": "맞대결 시작",
+    "legends.again": "다시 경기",
+    "legends.preparing": "두 팀을 부르는 중…",
+    "legends.failed": "레전드 매치를 준비하지 못했어요. 다시 시도해 주세요.",
+    "legends.tally": "이번 대결 {won}승 {drawn}무 {lost}패",
+    "legends.kits": "저장한 유니폼이 모두 비슷해 두 팀을 구분하기 어려울 수 있어요."
   }
 }

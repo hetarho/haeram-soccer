@@ -5,7 +5,7 @@ import { competitionRoute, COMPETITION_PATHS } from '../../../shared/routing/com
 import { useTaskMemory, useTaskState } from '../../../shared/routing/taskMemory';
 import { SeasonReview } from './SeasonReview';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
-import { useEffect, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
 import { readBuildTitle } from '../../../../../../packages/engine/src/build';
 import { ownSeasons } from '../../../../../../packages/engine/src/player-state';
@@ -50,6 +50,11 @@ import { useManagerHistory } from '../model/useManagerHistory';
 import a from '../../../shared/ui/styles/Analysis.module.css';
 import s from '../../../shared/ui/styles/App.module.css';
 import t from '../../../shared/ui/styles/LiveSeason.module.css';
+
+// The exhibition and its staging load when it is opened, outside the records' chunk (→ARCH-28).
+const LegendsMatch = lazy(() =>
+  import('./LegendsMatch').then((module) => ({ default: module.LegendsMatch })),
+);
 
 type Props = { state: ClientState; client: GameClient };
 type Archive = NonNullable<Reply['archive']>;
@@ -283,7 +288,12 @@ export function RecordsRoom({ state, client }: Props) {
               </>
             )
           ) : tab === 'honours' ? (
-            <Summary w={w} client={client} totalMatches={state.view!.totalMatches} />
+            <Summary
+              w={w}
+              client={client}
+              totalMatches={state.view!.totalMatches}
+              running={!!state.clockRunning || state.processing}
+            />
           ) : tab === 'trends' ? (
             <ClubTrends w={w} />
           ) : tab === 'players' ? (
@@ -321,10 +331,12 @@ function Summary({
   w,
   client,
   totalMatches,
+  running,
 }: {
   w: World;
   client: GameClient;
   totalMatches: number;
+  running: boolean;
 }) {
   useTextLocale();
   const [part, setPart] = useTaskState<SummaryPart>(w.id, 'honours-part', () =>
@@ -342,7 +354,10 @@ function Summary({
       </div>
       {localizeValue(
         part === 'trophies' ? (
-          <TrophyCabinet w={w} />
+          <>
+            <TrophyCabinet w={w} />
+            <LegendsCard key={w.id} w={w} client={client} running={running} />
+          </>
         ) : (
           <>
             <MatchRecords w={w} client={client} totalMatches={totalMatches} />
@@ -351,6 +366,29 @@ function Summary({
         ),
       )}
     </>
+  );
+}
+
+/** The way to the exhibition against our former players (LEGEND-1/5), while the calendar stands. */
+function LegendsCard({ w, client, running }: { w: World; client: GameClient; running: boolean }) {
+  useTextLocale();
+  const [open, setOpen] = useState(false);
+  return (
+    <Panel title={displayMessage('legends.title')}>
+      <div className={s.panelBody}>
+        <p className={s.muted}>{richMessage(running ? 'legends.running' : 'legends.lead')}</p>
+        <div className={s.actions}>
+          <button type="button" disabled={running} onClick={() => setOpen(true)}>
+            {richMessage('legends.open')}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <Suspense fallback={null}>
+          <LegendsMatch w={w} client={client} onClose={() => setOpen(false)} />
+        </Suspense>
+      )}
+    </Panel>
   );
 }
 

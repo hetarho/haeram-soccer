@@ -109,8 +109,8 @@ export function npcMatchContext(w: World, club: Club): number {
 }
 
 /**
- * Measurement only (the match lab, →LAB-2): generated XIs in slot order and their tactics, played
- * by two host clubs nobody owns with no manager, morale or 조직력 term — only home ground.
+ * Supplied XIs in slot order and their tactics (the match lab, →LAB-2; the exhibition against our
+ * former players, LEGEND-3): played with no manager, morale or 조직력 term — only home ground.
  */
 export interface LabFixture {
   xis: [Player[], Player[]];

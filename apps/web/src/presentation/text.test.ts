@@ -92,6 +92,25 @@ describe('source prose and display translation', () => {
     expect(record.detail).toBe('약 3주');
   });
 
+  it('reads the exhibition lines whole and leaves other prose to its own message (→LEGEND-4)', () => {
+    const pack: LocalePack = JSON.parse(
+      readFileSync(
+        new URL('../../public/presentation/locales/en-GB.json', import.meta.url),
+        'utf8',
+      ),
+    );
+    select(pack.messages);
+    expect(
+      localizeValue(message('legends.career', { seasons: 7, appearances: 90, goals: 5 })),
+    ).toBe('Seasons 7 · Apps 90 · Goals 5');
+    expect(localizeValue(message('legends.tally', { won: 2, drawn: 1, lost: 0 }))).toBe(
+      'This visit: 2W 1D 0L',
+    );
+    expect(localizeValue(message('copy.LeagueInsights.9f2c790122', { p0: 2, p1: 1, p2: 0 }))).toBe(
+      '2W 1D 0L',
+    );
+  });
+
   it('keeps saved project reports translatable after their producer retires', () => {
     const directory = new URL('../../public/presentation/locales/', import.meta.url);
     const registry = validateRegistry(

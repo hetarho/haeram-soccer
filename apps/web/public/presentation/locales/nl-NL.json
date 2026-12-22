@@ -7209,6 +7209,23 @@
     "tab.continueHere": "Hier verderspelen",
     "tab.waiting": "Wachten tot het andere tabblad het spel opslaat en overdraagt.",
     "tab.unanswered": "Het andere tabblad reageert niet. Het spel gaat hier verder zodra dat tabblad sluit.",
-    "tab.takenHere": "Het spel is overgenomen van een ander tabblad en gaat in dit tabblad verder."
+    "tab.takenHere": "Het spel is overgenomen van een ander tabblad en gaat in dit tabblad verder.",
+    "legends.title": "Legendenwedstrijd",
+    "legends.lead": "Een demonstratiewedstrijd tussen ons huidige team en oud-spelers. De uitslag wordt nergens vastgelegd.",
+    "legends.open": "Bekijk beide teams",
+    "legends.running": "Zet de kalender stil om de legendenwedstrijd te openen.",
+    "legends.side": "Legendenteam",
+    "legends.side.short": "Legendes",
+    "legends.attributes": "Oud-spelers spelen met het niveau dat ze hadden toen ze vertrokken. Hun beste jaren zijn niet vastgelegd.",
+    "legends.career": "Seizoenen {seasons} · Wedstrijden {appearances} · Doelpunten {goals}",
+    "legends.locked": "Gevonden oud-spelers: {found}. Alle elf plaatsen moeten bezet zijn voordat de wedstrijd opengaat.",
+    "legends.missing": "Nog lege plaatsen: {positions}",
+    "legends.lineups": "Basisopstellingen van beide teams",
+    "legends.kickoff": "Aftrappen",
+    "legends.again": "Opnieuw spelen",
+    "legends.preparing": "Beide teams worden opgeroepen…",
+    "legends.failed": "De legendenwedstrijd kon niet worden voorbereid. Probeer het opnieuw.",
+    "legends.tally": "Dit bezoek: {won}W {drawn}G {lost}V",
+    "legends.kits": "Alle opgeslagen tenues lijken op elkaar, dus de teams zijn mogelijk moeilijk te onderscheiden."
   }
 }

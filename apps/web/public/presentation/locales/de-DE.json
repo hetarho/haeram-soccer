@@ -7209,6 +7209,23 @@
     "tab.continueHere": "Hier weiterspielen",
     "tab.waiting": "Es wird darauf gewartet, dass der andere Tab das Spiel speichert und übergibt.",
     "tab.unanswered": "Der andere Tab antwortet nicht. Das Spiel geht hier weiter, sobald jener Tab geschlossen ist.",
-    "tab.takenHere": "Das Spiel wurde aus einem anderen Tab übernommen und geht in diesem Tab weiter."
+    "tab.takenHere": "Das Spiel wurde aus einem anderen Tab übernommen und geht in diesem Tab weiter.",
+    "legends.title": "Legendenspiel",
+    "legends.lead": "Ein Schaukampf zwischen unserem heutigen Team und ehemaligen Spielern. Das Ergebnis wird nirgends erfasst.",
+    "legends.open": "Beide Teams ansehen",
+    "legends.running": "Halte den Kalender an, um das Legendenspiel zu öffnen.",
+    "legends.side": "Legenden-Elf",
+    "legends.side.short": "Legenden",
+    "legends.attributes": "Ehemalige spielen mit den Fähigkeiten, die sie bei ihrem Abschied hatten. Ihre besten Jahre sind nicht erfasst.",
+    "legends.career": "Saisons {seasons} · Spiele {appearances} · Tore {goals}",
+    "legends.locked": "Gefundene Ehemalige: {found}. Erst wenn alle elf Plätze besetzt sind, kann das Spiel beginnen.",
+    "legends.missing": "Noch unbesetzte Positionen: {positions}",
+    "legends.lineups": "Startaufstellungen beider Teams",
+    "legends.kickoff": "Anstoß",
+    "legends.again": "Noch einmal spielen",
+    "legends.preparing": "Beide Teams werden einberufen …",
+    "legends.failed": "Das Legendenspiel konnte nicht vorbereitet werden. Bitte versuche es erneut.",
+    "legends.tally": "Dieser Besuch: {won} S {drawn} U {lost} N",
+    "legends.kits": "Alle gespeicherten Trikots ähneln sich, daher sind die Teams womöglich schwer zu unterscheiden."
   }
 }

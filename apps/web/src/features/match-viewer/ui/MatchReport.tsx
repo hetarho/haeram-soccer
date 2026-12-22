@@ -49,6 +49,13 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
   // A note names only the rules a match was played under, never the engine that settled it.
   const counters = recordCounters(record),
     grid = counters === 'all';
+  // An exhibition's guest has no team sheet to open (LEGEND-1).
+  const team = (id: string) =>
+    record.exhibition ? (
+      localizeValue(w.clubs.find((club) => club.id === id)?.name)
+    ) : (
+      <ClubLink w={w} id={id} crest={0} />
+    );
   const changes = new Map<string, string>();
   for (const incident of record.incidents ?? []) {
     if (incident.kind !== 'sub' || incident.side !== own) continue;
@@ -64,12 +71,12 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
       <p className={s.note}>
         {richMessage('copy.MatchReport.8698d0f920', {
           p0: seasonName(record.year),
-          p1: kindLabel[record.kind],
+          p1: record.exhibition ? sourceMessage('legends.title') : kindLabel[record.kind],
         })}
       </p>
       <div className={s.matchTeams}>
         <b>
-          <ClubLink w={w} id={record.home} crest={0} />
+          {team(record.home)}
           <small>
             {richMessage('copy.MatchReport.b29e705a0b', { p0: tacticLabel[record.tactics[0]] })}
           </small>
@@ -78,7 +85,7 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
           {localizeValue(number(record.score.home))}–{localizeValue(number(record.score.away))}
         </span>
         <b>
-          <ClubLink w={w} id={record.away} crest={0} />
+          {team(record.away)}
           <small>
             {richMessage('copy.MatchReport.e7c1e65933', { p0: tacticLabel[record.tactics[1]] })}
           </small>

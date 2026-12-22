@@ -88,6 +88,14 @@ export function previewRuntime(sample: Sample, notify: (message: string) => void
     clubRecords: async () => (await read({ type: 'club-records' })).clubRecords!,
     personCareer: async (person) => (await read({ type: 'person-career', person })).personCareer!,
     headToHead: async (club) => (await read({ type: 'head-to-head', club })).headToHead!,
+    legendsMatch: async (seed) =>
+      (
+        await read({
+          type: 'legends-match',
+          world: sample.view.world.id,
+          ...(seed === undefined ? {} : { seed }),
+        })
+      ).legendsMatch!,
     clubProfile: async (clubId) =>
       (await read({ type: 'club-profile', clubId, world: sample.view.world.id })).clubProfile!,
     playerProfile: async (playerId, clubId) =>

@@ -7212,6 +7212,23 @@
     "tab.continueHere": "Continua qui",
     "tab.waiting": "In attesa che l'altra scheda salvi la partita e la passi.",
     "tab.unanswered": "L'altra scheda non risponde. La partita continuerà qui quando quella scheda si chiude.",
-    "tab.takenHere": "La partita è arrivata da un'altra scheda e continua in questa."
+    "tab.takenHere": "La partita è arrivata da un'altra scheda e continua in questa.",
+    "legends.title": "Partita delle leggende",
+    "legends.lead": "Un'esibizione tra la squadra di oggi e i nostri ex giocatori. Il risultato non viene mai registrato.",
+    "legends.open": "Vedi le due squadre",
+    "legends.running": "Ferma il calendario per aprire la partita delle leggende.",
+    "legends.side": "Squadra delle leggende",
+    "legends.side.short": "Leggende",
+    "legends.attributes": "Gli ex giocatori scendono in campo con le capacità che avevano quando ci hanno lasciato. I loro anni migliori non sono registrati.",
+    "legends.career": "Stagioni {seasons} · Partite {appearances} · Gol {goals}",
+    "legends.locked": "Ex giocatori trovati: {found}. Tutti gli undici posti devono essere coperti per aprire la partita.",
+    "legends.missing": "Posti ancora vuoti: {positions}",
+    "legends.lineups": "Formazioni iniziali delle due squadre",
+    "legends.kickoff": "Calcio d'inizio",
+    "legends.again": "Gioca ancora",
+    "legends.preparing": "Convocazione delle due squadre…",
+    "legends.failed": "Impossibile preparare la partita delle leggende. Riprova.",
+    "legends.tally": "In questa visita: {won}V {drawn}N {lost}P",
+    "legends.kits": "Tutte le divise salvate si somigliano: potrebbe essere difficile distinguere le due squadre."
   }
 }

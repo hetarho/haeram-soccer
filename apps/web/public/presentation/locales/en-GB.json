@@ -7209,6 +7209,23 @@
     "tab.continueHere": "Continue here",
     "tab.waiting": "Waiting for the other tab to save the game and hand it over.",
     "tab.unanswered": "The other tab is not answering. The game continues here once that tab closes.",
-    "tab.takenHere": "The game moved here from another tab and continues in this tab."
+    "tab.takenHere": "The game moved here from another tab and continues in this tab.",
+    "legends.title": "Legends match",
+    "legends.lead": "An exhibition between today's team and our former players. The result is never recorded.",
+    "legends.open": "Meet both teams",
+    "legends.running": "Stop the calendar to open the legends match.",
+    "legends.side": "Legends XI",
+    "legends.side.short": "Legends",
+    "legends.attributes": "Former players play with the ability they had when they left us. Their peak years are not on record.",
+    "legends.career": "Seasons {seasons} · Apps {appearances} · Goals {goals}",
+    "legends.locked": "Former players found: {found}. Every one of the eleven places must be filled before the match can open.",
+    "legends.missing": "Places still empty: {positions}",
+    "legends.lineups": "Starting line-ups of both teams",
+    "legends.kickoff": "Start the match",
+    "legends.again": "Play again",
+    "legends.preparing": "Calling up both teams…",
+    "legends.failed": "The legends match could not be prepared. Please try again.",
+    "legends.tally": "This visit: {won}W {drawn}D {lost}L",
+    "legends.kits": "All our saved kits look alike, so the two teams may be hard to tell apart."
   }
 }

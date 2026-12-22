@@ -7212,6 +7212,23 @@
     "tab.continueHere": "Continuar aqui",
     "tab.waiting": "Aguardando a outra aba salvar o jogo e entregá-lo.",
     "tab.unanswered": "A outra aba não responde. O jogo continua aqui quando aquela aba fechar.",
-    "tab.takenHere": "O jogo veio de outra aba e continua nesta."
+    "tab.takenHere": "O jogo veio de outra aba e continua nesta.",
+    "legends.title": "Jogo das lendas",
+    "legends.lead": "Um amistoso entre o time atual e nossos ex-jogadores. O resultado não entra em nenhum registro.",
+    "legends.open": "Ver os dois times",
+    "legends.running": "Pare o calendário para abrir o jogo das lendas.",
+    "legends.side": "Time das lendas",
+    "legends.side.short": "Lendas",
+    "legends.attributes": "Os ex-jogadores atuam com a habilidade que tinham ao nos deixar. O auge deles não está registrado.",
+    "legends.career": "Temporadas {seasons} · Jogos {appearances} · Gols {goals}",
+    "legends.locked": "Ex-jogadores encontrados: {found}. As onze posições precisam ser preenchidas para abrir o jogo.",
+    "legends.missing": "Posições ainda vazias: {positions}",
+    "legends.lineups": "Escalações iniciais dos dois times",
+    "legends.kickoff": "Dar o pontapé inicial",
+    "legends.again": "Jogar de novo",
+    "legends.preparing": "Convocando os dois times…",
+    "legends.failed": "Não foi possível preparar o jogo das lendas. Tente novamente.",
+    "legends.tally": "Nesta visita: {won}V {drawn}E {lost}D",
+    "legends.kits": "Todos os uniformes salvos são parecidos, então pode ser difícil distinguir os times."
   }
 }

@@ -776,6 +776,30 @@ export interface MatchRecord extends Fixture {
    * tracking began, which stays unattributed.
    */
   managerTenure?: string;
+  /** An exhibition outside the calendar (LEGEND-1): never stored, exported or counted. */
+  exhibition?: true;
+}
+/** One starter of the exhibition against our former players, at the position he plays in it. */
+export interface LegendsStarter {
+  id: string;
+  name: string;
+  position: Position;
+  /** His rating at that position, with the attributes our record of him holds. */
+  ovr: number;
+  /** A former player's whole career with us. */
+  former?: { seasons: number; appearances: number; goals: number };
+}
+/** The exhibition between today's team and our former players (LEGEND-2/4): a bounded read. */
+export interface LegendsMatch {
+  /** The temporary club the former players turn out for; no career world holds it. */
+  club: Club;
+  /** Former players our records keep, and the formation's positions none of them can fill. */
+  found: number;
+  missing: Position[];
+  /** Ours, then theirs, in slot order; absent while locked. */
+  elevens?: [LegendsStarter[], LegendsStarter[]];
+  /** The match the caller's seed plays. */
+  playback?: MatchPlayback;
 }
 export type PlayerMotionState =
   'shape' | 'support' | 'run' | 'press' | 'mark' | 'recover' | 'carry' | 'keeper';

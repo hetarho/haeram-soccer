@@ -988,6 +988,21 @@ export class GameClient {
     if (!reply.headToHead) throw new Error(sourceMessage('copy.client.f7307d418d'));
     return reply.headToHead;
   }
+  /**
+   * The exhibition against our former players (LEGEND), read like head-to-head: both elevens and,
+   * with `seed`, one match between them. Its playback belongs to the caller, never to `staging`.
+   */
+  async legendsMatch(seed?: number) {
+    const world = this.careerWorld();
+    const reply = await this.read({
+      type: 'legends-match',
+      world,
+      ...(seed === undefined ? {} : { seed }),
+    });
+    if (!reply.legendsMatch) throw new Error(reply.error ?? sourceMessage('legends.failed'));
+    if (this.state.view?.world.id !== world) throw new Error(sourceMessage('copy.host.f8fc259198'));
+    return reply.legendsMatch;
+  }
   /** Our match records over every own match, read like head-to-head without the command queue. */
   async clubRecords() {
     const reply = await this.read({ type: 'club-records' });

@@ -2,7 +2,11 @@ import type { contractRenewalReads } from './contractRenewals';
 import type { Club } from '../../../../packages/contracts/src/types';
 import { newsItemSchema } from '../../../../packages/contracts/src/news';
 import type { NewsItem } from '../../../../packages/contracts/src/news';
-import type { GenerationDigest, WorldMarketPage } from '../../../../packages/contracts/src/types';
+import type {
+  GenerationDigest,
+  LegendsMatch,
+  WorldMarketPage,
+} from '../../../../packages/contracts/src/types';
 import type { worldMarketDetail } from '../../../../packages/engine/src/world-market';
 import {
   worldMarketQuerySchema,
@@ -345,6 +349,12 @@ export const requestSchema = z.object({
       loan: z.boolean().optional(),
     }),
     z.object({ type: z.literal('head-to-head'), club: ref }),
+    // The exhibition against our former players (LEGEND): both elevens, and with `seed` one match.
+    z.strictObject({
+      type: z.literal('legends-match'),
+      world: z.string().min(1).max(300),
+      seed: z.number().int().min(0).max(0xffffffff).optional(),
+    }),
     z.object({ type: z.literal('club-records') }),
     z.object({ type: z.literal('person-career'), person: ref }),
     z.object({ type: z.literal('recruitment-history') }),
@@ -569,6 +579,8 @@ export interface Reply {
   archive?: { season?: SeasonArchive; matches: MatchRecord[]; events: Event[]; managers: Event[] };
   newsPage?: { world: string; items: NewsItem[]; next?: string };
   headToHead?: HeadToHead;
+  /** The exhibition's elevens and match; never the career's `playback` (LEGEND-5). */
+  legendsMatch?: LegendsMatch;
   /** Our match records over every own match (→WEB-54); the view keeps only recent matches. */
   clubRecords?: ClubRecords;
   personCareer?: PersonCareerDetail;

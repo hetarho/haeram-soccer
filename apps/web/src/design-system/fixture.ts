@@ -13,6 +13,7 @@ const READS = new Set([
   'club-records',
   'person-career',
   'head-to-head',
+  'legends-match',
   'club-profile',
   'player-profile',
   'recruitment-history',

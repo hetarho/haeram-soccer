@@ -43,6 +43,7 @@ gusta-registered: true
 | DEBUT | 1 | 1 | - | 0 |
 | BLIND | 1 | 1 | - | 0 |
 | LIVE | 2 | 2 | - | 0 |
+| LEGEND | 1 | 1 | - | 0 |
 
 ## review
 | id | st |
@@ -118,6 +119,7 @@ gusta-registered: true
 | academy-xi-261222 | converted@261222 |
 | fixture-reveal-261222 | converted@261222 |
 | live-table-261222 | converted@261222 |
+| legends-match-261222 | converted@261222 |
 
 ## tasks
 | id | title | ssot | dep | st |
