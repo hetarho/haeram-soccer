@@ -14,7 +14,6 @@ import type { LocalePack } from '../../../presentation/contracts';
 import registry from '../../../../public/presentation/locales/index.json';
 import english from '../../../../public/presentation/locales/en-GB.json';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
-import english from '../../../../public/presentation/locales/en-GB.json';
 import {
   deadBallBeats,
   presentationMs,
