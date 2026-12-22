@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { staffAuthority } from './testing';
-import type { World } from '../../contracts/src/types';
+import type { SeasonArchive, World } from '../../contracts/src/types';
 import {
   advanceDays,
   clubOf,
@@ -11,6 +11,7 @@ import {
   sponsorOffers,
   sponsorSlots,
 } from './index';
+import { commercialValue } from './sponsors';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import {
   club,
@@ -44,6 +45,39 @@ function exclusiveAndPlain() {
 }
 
 describe('sponsor contracts by slot', () => {
+  it('uses the bottom finish factor for third of three in the domestic archived division', () => {
+    const tier = 2;
+    // Synthetic clubs and standings. Only the inputs to the commercial valuation are needed.
+    const clubs = ['GER', 'GER', 'GER', 'ITA', 'ITA', 'ITA'].map((country, index) => ({
+      id: `${country}-${index}`,
+      country,
+      tier,
+      group: 0,
+      fans: 10000,
+      reputation: 50,
+    }));
+    const season = {
+      year: 1950,
+      tier,
+      group: 0,
+      rank: 3,
+      standings: [50, 40, 30, 55, 45, 35].map((points, index) => [index, tier, 0, points, 0, 0]),
+    } as SeasonArchive;
+    const w = {
+      year: 1951,
+      playerClub: clubs[2].id,
+      clubs,
+      players: [],
+      manager: { style: 'organizer' },
+      tactic: 'balanced',
+      stadium: 0,
+      history: [],
+    } as unknown as World;
+    const neutral = commercialValue(w);
+    w.history.push(season);
+    expect(commercialValue(w) / neutral).toBeCloseTo(0.9, 10);
+  });
+
   it('opens the shirt-front slot in England in 1979, not 1975, and stadium naming at 30,000 seats', () => {
     const w = club();
     w.year = 1975;

@@ -1,6 +1,12 @@
 import { message as sourceMessage } from '../../contracts/src/messages';
 import { baseEffects } from './bases';
-import type { SponsorContract, SponsorKind, SponsorSlot, World } from '../../contracts/src/types';
+import type {
+  Club,
+  SponsorContract,
+  SponsorKind,
+  SponsorSlot,
+  World,
+} from '../../contracts/src/types';
 import { SPONSOR_SLOTS, sponsorSlotOpens, type Observation } from '../../catalogs/src/index';
 import { addEvent } from './events';
 import { clubOf, lastOwnSeason } from './player-state';
@@ -16,6 +22,7 @@ import { credit } from './transactions';
 import { isDelegated } from './responsibilities';
 import { STADIUM_STEPS } from './facilities';
 import { sponsorFactor } from './owner-traits';
+import { archivedDivisionRows } from './club-past';
 
 /**
  * Sponsor contracts by slot (→ECON-8), measured against ECON-29 (spec/ssot/ECON.md).
@@ -137,13 +144,11 @@ export function sponsorAnnual(w: World, contract: SponsorContract) {
 }
 
 /** Last season's finish in its division: ×1.1 for the champion down to ×0.9 for the bottom club. */
-function finishFactor(w: World) {
+function finishFactor(w: World, country: Club['country']) {
   // A season the world archived before the takeover keeps no finish of the club's: neutral.
   const last = lastOwnSeason(w);
   if (!last || last.year !== w.year - 1) return 1;
-  const clubs = last.standings.filter(
-    (row) => row[1] === last.tier && row[2] === last.group,
-  ).length;
+  const clubs = archivedDivisionRows(w, country, last).length;
   if (clubs < 2) return 1;
   return 1 + SPONSOR_CONFIG.finish * (1 - (2 * (last.rank - 1)) / (clubs - 1));
 }
@@ -159,7 +164,7 @@ export function commercialValue(w: World) {
   return (
     table[Math.min(c.tier, table.length - 1)] *
     (reputation.base + c.reputation * reputation.per) *
-    finishFactor(w) *
+    finishFactor(w, c.country) *
     pow(c.fans / following.reference, following.power) *
     buildEffects(w).sponsor *
     synergyEffects(w).sponsor

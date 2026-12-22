@@ -5973,6 +5973,11 @@
             "amount": null
           },
           {
+            "kind": "fan-mood",
+            "title": "최하위",
+            "amount": null
+          },
+          {
             "kind": "season",
             "title": "시즌의 마지막 페이지",
             "amount": null

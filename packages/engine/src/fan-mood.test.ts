@@ -181,6 +181,32 @@ describe('the season close and its record (→OWNER-12, OWNER-17)', () => {
     expect(last(3)).toBe(60 + FAN_MOOD.lastInLowest);
     expect(last(2)).toBe(60);
   });
+  it('takes the last-place amount for third of three in the domestic archived division', () => {
+    // Synthetic clubs in Germany's lowest tier and Italy's corresponding group.
+    const tier = 2;
+    const clubs = ['GER', 'GER', 'GER', 'ITA', 'ITA', 'ITA'].map((country, index) => ({
+      id: `${country}-${index}`,
+      country,
+      tier,
+      group: 0,
+    }));
+    const w = {
+      year: 1950,
+      round: 46,
+      currency: 'DEM',
+      playerClub: clubs[2].id,
+      clubs,
+      history: [],
+      events: [],
+    } as unknown as World;
+    withOwner(w);
+    archive(w, {
+      rank: 3,
+      standings: [50, 40, 30, 55, 45, 35].map((points, index) => [index, tier, 0, points, 0, 0]),
+    });
+    fanMoodClose(w);
+    expect(mood(w)).toBe(FAN_MOOD.start + FAN_MOOD.lastInLowest);
+  });
   it('records the owner’s season at each close, the season that ended the career too', () => {
     const w = world();
     w.owner!.dividendShare = 50;

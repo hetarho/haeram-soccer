@@ -4,13 +4,24 @@ import { message as sourceMessage } from '../../contracts/src/messages';
  * archive, which keeps every club's league row, each country's champions and cup finals and the
  * continental competitions' finals, brackets and group tables.
  */
-import type { BracketArchive, CupRun, SeasonArchive, World } from '../../contracts/src/types';
+import type { BracketArchive, Club, CupRun, SeasonArchive, World } from '../../contracts/src/types';
 import type { PreOwnerSeason } from '../../contracts/src/owner';
 import { domesticCupName } from './competition-keys';
 import { isOwnSeason } from './player-state';
 import { archiveOf, archiveYears } from './archives';
 import { compareIds } from './primitives';
 import { archivedLeaguePoints } from './league-fixtures';
+
+/** The archived standings for one country's tier and group. */
+export function archivedDivisionRows(
+  w: Pick<World, 'clubs'>,
+  code: Club['country'] | undefined,
+  { standings, tier, group }: { standings: readonly number[][]; tier: number; group: number },
+) {
+  return standings.filter(
+    (row) => row[1] === tier && row[2] === group && w.clubs[row[0]!]?.country === code,
+  );
+}
 
 /**
  * A club's place in its division of an archived season (→HIST-2): its row among the rows of its
@@ -28,17 +39,16 @@ export function archivedFinish(
   const code = w.clubs[index]?.country;
   const points = (entry: number[]) =>
     archivedLeaguePoints({ leagueDeductions }, w.clubs[entry[0]!]?.id ?? '', entry[3]!);
-  const division = standings
-    .filter((entry) => w.clubs[entry[0]!]?.country === code && entry[1] === row[1])
-    .filter((entry) => entry[2] === row[2])
-    .sort(
-      (a, b) =>
-        points(b) - points(a) ||
-        b[4]! - b[5]! - (a[4]! - a[5]!) ||
-        b[4]! - a[4]! ||
-        compareIds(w.clubs[a[0]!]?.id ?? '', w.clubs[b[0]!]?.id ?? ''),
-    );
-  return { tier: row[1]!, group: row[2]!, place: division.indexOf(row) + 1 };
+  const tier = row[1]!,
+    group = row[2]!;
+  const division = archivedDivisionRows(w, code, { standings, tier, group }).sort(
+    (a, b) =>
+      points(b) - points(a) ||
+      b[4]! - b[5]! - (a[4]! - a[5]!) ||
+      b[4]! - a[4]! ||
+      compareIds(w.clubs[a[0]!]?.id ?? '', w.clubs[b[0]!]?.id ?? ''),
+  );
+  return { tier, group, place: division.indexOf(row) + 1 };
 }
 
 /** The last round of a knockout bracket the club played a tie in. */

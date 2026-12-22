@@ -25,6 +25,7 @@ import { isLeagueMatch, lastSeasonTurnover, seasonTurnover } from './finance';
 import { DEFAULT_TICKET, TICKET_PRESETS } from './presets';
 import { transferRanking } from './transfer-records';
 import { transferWindow } from './transfer-window';
+import { archivedDivisionRows } from './club-past';
 
 /** A live owner's career: the hooks act only while he owns the club and it plays on. */
 function live(w: World) {
@@ -149,9 +150,8 @@ function closeDrivers(w: World) {
       title: sourceMessage('copy.CareerRecordBook.7e6e321ef0'),
       detail: sourceMessage('copy.fan_mood.93306a044e', { p0: season.tier + 1, p1: own.tier + 1 }),
     });
-  const lowest = country(own.country).groups.length - 1,
-    clubs = season.standings.filter((row) => row[1] === season.tier && row[2] === season.group);
-  if (season.tier === lowest && season.rank === clubs.length)
+  const lowest = country(own.country).groups.length - 1;
+  if (season.tier === lowest && season.rank === archivedDivisionRows(w, own.country, season).length)
     move(w, FAN_MOOD.lastInLowest, 'results', {
       title: sourceMessage('copy.fan_mood.b7bcb3bb83'),
       detail: sourceMessage('copy.fan_mood.aba5fd4e60', { p0: season.tier + 1 }),
