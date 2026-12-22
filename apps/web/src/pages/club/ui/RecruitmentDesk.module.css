@@ -1089,3 +1089,29 @@
   min-width: 0;
   min-height: 44px;
 }
+
+.watchlist {
+  margin: 0;
+  padding-inline-start: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.watchlist li {
+  border-block-end: 1px solid var(--line);
+  padding-block: 4px;
+}
+.watchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.watchRow > span {
+  flex: 1 1 7rem;
+  min-width: 0;
+}
+.watchRow button {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

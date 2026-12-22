@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import type {
   Player,
@@ -25,6 +25,8 @@ import {
   PlayerProfile,
   playerCallLine,
   playerStatus,
+  usePlayerWatchlist,
+  watchTarget,
   type PlayerScope,
   type PlayerTally,
 } from '../../../entities/player';
@@ -33,6 +35,8 @@ import type { GameClient } from '../../../runtime/client';
 import type { Tallies } from '../../../runtime/playerTallies';
 import type { Read } from '../../../shared/lib';
 import { openContractTalk } from '../../../shared/routing/state';
+import { useGameState, gameActionsBlocked } from '../../../runtime/store';
+import { PixelIcon } from '../../../shared/ui/PixelIcon';
 import { Dialog } from '../../../shared/ui/Dialog';
 import a from '../../../shared/ui/styles/Analysis.module.css';
 import s from '../../../shared/ui/styles/App.module.css';
@@ -79,6 +83,10 @@ export function PlayerSheet({
   // A read kept from before (another season's, or the last player's while his loads) counts only
   // when it is his.
   const found = read.status === 'ready' && read.value.player.id === id ? read.value : undefined;
+  const watchlist = usePlayerWatchlist(w.id);
+  const watchHint = useId();
+  const following = watchlist.entries.some((entry) => entry.id === id);
+  const blocked = useGameState(gameActionsBlocked) || !!w.critical;
   const settled = !!found || read.status === 'failed';
   const player = current ?? found?.player;
   const name = player?.name ?? record?.name ?? sourceMessage('team.column.player');
@@ -138,6 +146,23 @@ export function PlayerSheet({
                   club: affiliation,
                 })}
           </p>
+        ),
+      )}
+      {localizeValue(
+        !current && found && watchTarget(w, id, found) && (
+          <div className={s.playerActions}>
+            <button
+              type="button"
+              data-ui={following ? 'tertiary' : 'secondary'}
+              disabled={blocked}
+              aria-describedby={watchHint}
+              onClick={() => (following ? watchlist.remove(id) : watchlist.add(found.player))}
+            >
+              <PixelIcon name="star" size={16} />
+              {richMessage(following ? 'market.watch.remove' : 'market.watch.add')}
+            </button>
+            <small id={watchHint}>{richMessage('market.watch.scope')}</small>
+          </div>
         ),
       )}
       {localizeValue(

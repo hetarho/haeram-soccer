@@ -17,7 +17,11 @@ import { validateRegistry } from '../../../presentation/registry';
 import { setTextLocale } from '../../../presentation/text';
 import { worldMarketFixture } from '../../../../../../packages/engine/src/world-market.testkit';
 import { useClubDetail } from '../../../entities/club';
-import type { GameClient } from '../../../runtime/client';
+import { gameStore, initialClientState } from '../../../runtime/store';
+import { useTaskMemory } from '../../../shared/routing/taskMemory';
+import type { ClientState, GameClient } from '../../../runtime/client';
+import { openPlayer, usePlayerDetail } from '../../../entities/player';
+import { OpenPlayerDetail } from './OpenPlayerDetail';
 import type { Read } from '../../../shared/lib';
 import { PlayerSheet } from './PlayerSheet';
 
@@ -302,4 +306,103 @@ describe('one player sheet for every player (→WEB-59)', () => {
       expect(container.textContent).not.toContain('1930');
     },
   );
+});
+
+describe('following a player from the sheet', () => {
+  beforeEach(() => {
+    gameStore.publish({ ...initialClientState, busy: false, processing: false });
+  });
+  afterEach(async () => {
+    await act(async () => {
+      usePlayerDetail.getState().close();
+      useTaskMemory.setState({ world: undefined, values: {} });
+      gameStore.publish(initialClientState);
+    });
+  });
+  const action = (text: string) =>
+    [...container.querySelectorAll('button')].find((button) => button.textContent === text);
+  const add = () => action('관심 선수에 추가');
+  it('keeps a single identity through navigation and locale changes, without copying the club', async () => {
+    const p = player();
+    const read = ready({ player: p, kind: 'squad', club: 'foreign', lines: [] });
+    await show({ read });
+    expect(container.textContent).toContain('이번 플레이');
+    const button = add()!;
+    expect(
+      document.getElementById(button.getAttribute('aria-describedby')!)?.textContent,
+    ).toContain('이적시장');
+    await act(async () => {
+      button.click();
+      button.click();
+    });
+    expect(useTaskMemory.getState().values['owner-watchlist']).toEqual([
+      { id: p.id, name: p.name },
+    ]);
+    await act(async () => root.render(null));
+    await show({ read: ready({ player: p, kind: 'free', lines: [] }) });
+    expect(action('관심 해제')).toBeDefined();
+    await act(async () => setTextLocale(loaded(english)));
+    expect(action('Unfollow')).toBeDefined();
+    await act(async () => action('Unfollow')!.click());
+    expect(action('Add to watchlist')).toBeDefined();
+    await act(async () => action('Add to watchlist')!.click());
+    await show({ read, w: { id: 'another-world' } });
+    expect(action('Add to watchlist')).toBeDefined();
+  });
+
+  it('uses the name lookup once in the shared sheet and reads again next season', async () => {
+    const w = worldMarketFixture();
+    const profile: PlayerProfileRead = {
+      player: player(),
+      kind: 'squad',
+      club: 'foreign',
+      lines: [],
+    };
+    const playerProfile = vi.fn(async (): Promise<PlayerProfileRead> => ({
+      player: player(),
+      kind: 'free',
+      lines: [],
+    }));
+    const client = { playerProfile } as unknown as GameClient;
+    const publish = (world: World) => {
+      gameStore.publish({
+        ...initialClientState,
+        busy: false,
+        processing: false,
+        view: { world, tallies: { players: {}, leagueReds: {} } } as unknown as ClientState['view'],
+      });
+    };
+    publish(w);
+    openPlayer({
+      id: ID,
+      club: 'foreign',
+      resolved: { world: w.id, revision: w.revision, profile },
+    });
+    await act(async () => root.render(createElement(OpenPlayerDetail, { id: ID, client })));
+    expect(clubLink('foreign')).not.toBeNull();
+    expect(playerProfile).not.toHaveBeenCalled();
+    await act(async () => publish({ ...w, year: w.year + 1, revision: w.revision + 1 }));
+    expect(playerProfile).toHaveBeenCalledExactlyOnceWith(ID, 'foreign');
+    expect(header().textContent).toContain('자유계약');
+    await act(async () => usePlayerDetail.getState().close());
+    expect(usePlayerDetail.getState().resolved).toBeUndefined();
+  });
+
+  it('excludes our players, transient, inactive, missing and unresolved identities', async () => {
+    for (const read of [
+      ready({ player: player(), kind: 'own', club: 'own', lines: [] }),
+      ready({ player: player(), kind: 'representative', club: 'representative', lines: [] }),
+      ready({ player: player(), kind: 'retired', lines: [] }),
+      ready({ player: player(), kind: 'squad', club: 'missing', lines: [] }),
+      ready({ player: player({ status: 'sold' }), kind: 'free', lines: [] }),
+      ready({ player: player({ id: 'other' }), kind: 'free', lines: [] }),
+      { status: 'loading' } as const,
+      { status: 'failed', error: 'unavailable' } as const,
+    ]) {
+      await show({ read });
+      expect(add()).toBeUndefined();
+    }
+    await show({ record: player(), read: ready({ player: player(), kind: 'free', lines: [] }) });
+    expect(add()).toBeUndefined();
+  });
 });

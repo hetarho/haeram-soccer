@@ -3,7 +3,8 @@ import { displayMessage, localizeValue, useTextLocale } from '../../../presentat
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { squadRegistration } from '../../../entities/player';
 import { RecruitmentCommitments } from './MediationReview';
-import { PlayerLink } from '../../../entities/player';
+import { OwnerWatchlist } from './OwnerWatchlist';
+import { PlayerLink, usePlayerWatchlist } from '../../../entities/player';
 import { useTaskState } from '../../../shared/routing/taskMemory';
 import { Select } from '../../../shared/ui/Select';
 import { PixelIcon } from '../../../shared/ui/PixelIcon';
@@ -39,7 +40,7 @@ import { gameActionsBlocked, useGameState } from '../../../runtime/store';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
 import { useStoppedRead } from '../../../shared/lib/useStoppedRead';
-import { compactMoney } from '../../../presentation/format';
+import { compactMoney, number } from '../../../presentation/format';
 import { Money } from '../../../shared/ui/Money';
 import { OvrBadge } from '../../../entities/player';
 import { PositionBadge } from '../../../entities/player';
@@ -692,11 +693,10 @@ export function RecruitmentDesk({
     'world-market-viewing',
     undefined,
   );
-  const [panel, setPanel] = useTaskState<'filters' | 'info' | 'negotiations' | undefined>(
-    w.id,
-    'market-panel',
-    undefined,
-  );
+  const watchlist = usePlayerWatchlist(w.id);
+  const [panel, setPanel] = useTaskState<
+    'filters' | 'info' | 'negotiations' | 'watchlist' | undefined
+  >(w.id, 'market-panel', undefined);
   const [step, setStep] = useTaskState(w.id, 'market-step', 1);
   // The wage offer's step of his demand (→CLUB-53): 100%, the first, unless the owner picks more.
   const [wageStep, setWageStep] = useTaskState(w.id, 'market-wage-step', 0);
@@ -1008,6 +1008,18 @@ export function RecruitmentDesk({
           <span>{localizeValue(window.label)}</span>
         </div>
         <div className={s.tools}>
+          {!youth && (
+            <button
+              type="button"
+              data-ui="tertiary"
+              aria-haspopup="dialog"
+              aria-expanded={panel === 'watchlist'}
+              onClick={() => setPanel('watchlist')}
+            >
+              <PixelIcon name="star" size={16} />
+              {richMessage('market.watch.count', { count: number(watchlist.entries.length) })}
+            </button>
+          )}
           {localizeValue(
             selectedComparison.length > 0 && (
               <button
@@ -1315,6 +1327,19 @@ export function RecruitmentDesk({
             </button>
           </nav>
         ),
+      )}
+      {!youth && panel === 'watchlist' && (
+        <OwnerWatchlist
+          w={w}
+          client={client}
+          watchlist={watchlist}
+          blocked={blocked}
+          onClose={() => setPanel(undefined)}
+          onReview={(target) => {
+            setPanel(undefined);
+            setViewing(target);
+          }}
+        />
       )}
       {localizeValue(
         panel === 'filters' && (

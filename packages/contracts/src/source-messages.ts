@@ -4145,6 +4145,14 @@ export const sourceMessages = {
   'copy.RecordsRoom.2a022bd612': '선방',
   'copy.RecordsRoom.a5b46f2800':
     '전체 경기 기록은 보존됩니다. 과거 관전에서는 저장된 골 이벤트를 재생하며, 상세 분 단위 패스와 이동 경로는 저장하지 않습니다.',
+  'market.watch.title': '관심 선수',
+  'market.watch.count': '관심 선수 ({count})',
+  'market.watch.add': '관심 선수에 추가',
+  'market.watch.remove': '관심 해제',
+  'market.watch.scope':
+    '관심 선수는 이적시장의 선수 탭에서 확인하세요. 목록은 이번 플레이 중에만 유지돼요.',
+  'market.watch.empty': '선수 이름을 누르고 상세 화면에서 관심 선수에 추가하세요.',
+  'market.watch.unavailable': '지금은 이 선수의 영입 정보를 확인할 수 없어요.',
   'copy.RecruitmentDesk.b786dd4b77': '상세 · 제안',
   'market.source.free': '자유계약 · 이적료 없음',
   'market.source.club': '{club} · 이적료 {fee}',

@@ -1,5 +1,5 @@
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
-import { openPlayer, type PlayerScope } from '../model/detail';
+import { openPlayer, type PlayerScope, type PlayerTarget } from '../model/detail';
 import s from '../../../shared/ui/TextLink.module.css';
 
 /**
@@ -13,6 +13,7 @@ export function PlayerLink({
   club,
   scope,
   className,
+  onOpen = openPlayer,
 }: {
   id: string;
   name: string;
@@ -21,6 +22,8 @@ export function PlayerLink({
   /** The record the detail opens on; the club career unless given. */
   scope?: PlayerScope;
   className?: string;
+  /** Allow a session bookmark to check whether the record still exists before opening it. */
+  onOpen?: (target: PlayerTarget) => void;
 }) {
   useTextLocale();
   return (
@@ -31,7 +34,7 @@ export function PlayerLink({
       aria-label={displayMessage('copy.MatchMaterial.1a923aba55', { p0: name })}
       onClick={(event) => {
         event.currentTarget.focus();
-        openPlayer({ id, club, scope });
+        onOpen({ id, club, scope });
       }}
     >
       <span>{localizeValue(name)}</span>

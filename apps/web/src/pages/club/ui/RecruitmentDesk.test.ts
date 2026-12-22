@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
+  PlayerProfileRead,
   World,
   WorldMarketOffer,
   WorldMarketPage,
@@ -1432,5 +1433,206 @@ describe('retained comparison money and first-frame safety', () => {
     expect(observed).toContain(money('1000', 'ESP', 1998));
     expect(observed).not.toContain(money('1000', 'ESP', 1999));
     expect(observed).not.toContain(money('200', 'ESP', 1999));
+  });
+});
+
+/** Two different players named the same. No stored target survives a move. */
+async function openWatchlist() {
+  const f = await mountedSnapshot({
+    'world-market-viewing': undefined,
+    'owner-watchlist': [
+      { id: 'first', name: 'Same Name' },
+      { id: 'second', name: 'Same Name' },
+    ],
+  });
+  const moved = { ...f.world.clubs[1], id: 'new-club' };
+  await f.update({ clubs: [...f.world.clubs, moved] }, false);
+  const profile = vi.fn<GameClient['playerProfile']>();
+  f.client.playerProfile = profile;
+  const buttons = (title: string) =>
+    [...f.container.querySelectorAll('button')].filter((button) => button.textContent === title);
+  const trigger = buttons('관심 선수 (2)')[0];
+  expect(trigger?.getAttribute('aria-haspopup')).toBe('dialog');
+  await act(async () => trigger.click());
+  const review = (index: number) => buttons('검토하기')[index];
+  const remove = (index: number) => buttons('관심 해제')[index];
+  const name = (index: number) =>
+    f.container.querySelectorAll<HTMLButtonElement>('[aria-label="Same Name 선수 기록"]')[index];
+  return { ...f, profile, review, remove, name };
+}
+
+describe('owner watchlist', () => {
+  it('looks up only the chosen identity and opens a review with the current employer', async () => {
+    const f = await openWatchlist();
+    expect(f.profile).not.toHaveBeenCalled();
+    expect(f.details).toHaveLength(0);
+    expect(f.container.querySelectorAll('[aria-label="Same Name 선수 기록"]')).toHaveLength(2);
+    f.profile.mockResolvedValueOnce({
+      kind: 'retired',
+      player: { ...offer.player, name: 'Same Name', id: 'first' },
+      lines: [],
+    });
+    await act(async () => f.review(0).click());
+    expect(f.container.textContent).toContain('은퇴');
+    expect(f.details).toHaveLength(0);
+    f.profile.mockResolvedValue({
+      kind: 'squad',
+      player: { ...offer.player, name: 'Same Name', id: 'second' },
+      club: 'new-club',
+      lines: [],
+    });
+    await act(async () => f.review(1).click());
+    expect(f.profile.mock.calls).toEqual([['first'], ['second']]);
+    expect(f.details.map(({ target }) => target)).toEqual([
+      { kind: 'club', world: w.id, clubId: 'new-club', playerId: 'second' },
+    ]);
+    expect(f.client.command).not.toHaveBeenCalled();
+  });
+});
+
+describe('reviewing a changing watchlist', () => {
+  const free = (id: string): PlayerProfileRead => ({
+    player: { ...offer.player, id },
+    kind: 'free',
+    lines: [],
+  });
+  const delayed = (f: Awaited<ReturnType<typeof openWatchlist>>) => {
+    let resolve!: (profile: PlayerProfileRead) => void;
+    f.profile.mockReturnValueOnce(
+      new Promise((answer) => {
+        resolve = answer;
+      }),
+    );
+    return resolve;
+  };
+  it('keeps an unretained player inline after season close and opens a retained namesake', async () => {
+    const f = await openWatchlist();
+    const before = usePlayerDetail.getState().opened;
+    f.profile
+      .mockRejectedValueOnce(new Error('no retained record'))
+      .mockResolvedValueOnce(free('second'))
+      .mockResolvedValueOnce({ ...free('second'), kind: 'retired', club: 'new-club' });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await act(async () => f.name(0).click());
+      expect(usePlayerDetail.getState().opened).toBe(before);
+      expect(f.name(0).closest('li')?.querySelector('[role="status"]')?.textContent).toBe(
+        '선수 정보 없음',
+      );
+      expect(f.remove(0).disabled).toBe(false);
+    }
+    await act(async () => f.remove(0).click());
+    expect(f.profile.mock.calls).toEqual([['first'], ['first']]);
+    await act(async () => f.name(0).click());
+    expect(f.profile.mock.calls).toEqual([['first'], ['first'], ['second']]);
+    expect(usePlayerDetail.getState()).toMatchObject({
+      id: 'second',
+      club: 'new-club',
+      opened: before + 1,
+    });
+    await act(async () => usePlayerDetail.getState().close());
+    expect(f.name(0)).toBeDefined();
+    expect(f.details).toHaveLength(0);
+    expect(f.client.command).not.toHaveBeenCalled();
+  });
+
+  it('inspects only the last chosen name during automatic play while recruitment stays locked', async () => {
+    const f = await openWatchlist();
+    const before = usePlayerDetail.getState().opened;
+    reads.blocked = true;
+    await f.update({}, true);
+    const earlier = delayed(f);
+    await act(async () => f.name(0).click());
+    f.profile.mockResolvedValueOnce(free('second'));
+    await act(async () => f.name(1).click());
+    expect(usePlayerDetail.getState()).toMatchObject({ id: 'second', opened: before + 1 });
+    await act(async () => usePlayerDetail.getState().close());
+    await act(async () => earlier(free('first')));
+    expect(usePlayerDetail.getState().opened).toBe(before + 1);
+    expect(usePlayerDetail.getState().id).toBeUndefined();
+    expect(f.review(0).disabled).toBe(true);
+    expect(f.details).toHaveLength(0);
+    expect(f.client.command).not.toHaveBeenCalled();
+  });
+
+  it('supersedes an earlier review and routes a free agent to the normal offer detail', async () => {
+    const f = await openWatchlist();
+    const resolve = delayed(f);
+    await act(async () => f.review(0).click());
+    expect(f.review(0).disabled).toBe(true);
+    f.profile.mockResolvedValue(free('second'));
+    await act(async () => f.review(1).click());
+    await act(async () => resolve(free('first')));
+    expect(f.details.map(({ target }) => target)).toEqual([
+      { world: w.id, kind: 'offer', playerId: 'second' },
+    ]);
+    expect(f.client.command).not.toHaveBeenCalled();
+  });
+
+  it('retains removal when the player joined us, retired, cannot be resolved or the read failed', async () => {
+    const f = await openWatchlist();
+    f.profile
+      .mockResolvedValueOnce({ ...free('first'), kind: 'own', club: w.playerClub })
+      .mockResolvedValueOnce({ ...free('first'), kind: 'retired' })
+      .mockResolvedValueOnce(free('other'))
+      .mockRejectedValueOnce(new Error('offline'));
+    for (const reason of [
+      '재영입할 수 없어요',
+      '은퇴',
+      '영입 정보를 확인할 수 없어요',
+      '영입 정보를 확인할 수 없어요',
+    ]) {
+      await act(async () => f.review(0).click());
+      expect(f.container.textContent).toContain(reason);
+      expect(f.remove(0).disabled).toBe(false);
+      expect(f.details).toHaveLength(0);
+    }
+    await act(async () => f.remove(0).click());
+    expect(useTaskMemory.getState().values['owner-watchlist']).toEqual([
+      { id: 'second', name: 'Same Name' },
+    ]);
+    await act(async () => f.remove(0).click());
+    expect(f.container.textContent).toContain('선수 이름을 누르고');
+    expect(f.container.textContent).toContain('관심 선수 (0)');
+    expect(f.client.command).not.toHaveBeenCalled();
+  });
+
+  it('keeps the list in the senior market, independent of the two-player comparison', () => {
+    choices['world-market-comparison'] = [offer.target, { ...offer.target, playerId: 'other' }];
+    expect(render()).toContain('관심 선수 (0)');
+    expect(control('선택한 2명 비교').props.disabled).toBe(false);
+    expect(
+      renderToStaticMarkup(createElement(RecruitmentDesk, { state, client, youth: true })),
+    ).not.toContain('관심 선수');
+  });
+
+  describe.each(['review', 'name'] as const)('%s lookup', (action) => {
+    it.each(['removal', 'revision', 'world', 'play', 'player sheet'] as const)(
+      'discards a profile returned after %s',
+      async (change) => {
+        const f = await openWatchlist();
+        const resolve = delayed(f);
+        await act(async () => f[action](0).click());
+        if (change === 'removal') await act(async () => f.remove(0).click());
+        if (change === 'revision') await f.update({ revision: f.world.revision + 1 }, false);
+        if (change === 'world') await f.update({ id: 'other-world' }, false);
+        if (change === 'play') {
+          reads.blocked = true;
+          await f.update({}, true);
+          expect(f.review(1).disabled).toBe(true);
+          await act(async () => f.review(1).click());
+          expect(f.profile).toHaveBeenCalledTimes(1);
+        }
+        if (change === 'player sheet') {
+          f.profile.mockResolvedValueOnce(free('first'));
+          await act(async () => f.name(0).click());
+          expect(usePlayerDetail.getState().id).toBe('first');
+          await act(async () => usePlayerDetail.getState().close());
+        }
+        await act(async () => resolve(free('first')));
+        expect(usePlayerDetail.getState().id).toBeUndefined();
+        expect(f.details).toHaveLength(0);
+        expect(f.client.command).not.toHaveBeenCalled();
+      },
+    );
   });
 });
