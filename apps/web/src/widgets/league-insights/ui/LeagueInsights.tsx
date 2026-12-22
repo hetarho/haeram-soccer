@@ -27,6 +27,7 @@ import { ClubLink } from '../../../entities/club';
 import { clubOvr, cohesionLine, ovrTier } from '../../../entities/player';
 import s from '../../../shared/ui/styles/LeagueInsights.module.css';
 import { sortStandings } from '../lib/standingsSort';
+import { LeagueScenario } from './LeagueScenario';
 import { FixtureResultRow } from './FixtureResultRow';
 import { StandingsHeader, useStandingsSort } from './StandingsHeader';
 
@@ -638,7 +639,7 @@ export function RoundResults({
   // Any league's rounds (→WEB-65); ours reads as the rivals' results.
   const ours = sameMembers(ids, ownLeagueIds(w));
   if (!rounds.length) return null;
-  return (
+  const schedule = (
     <section
       data-surface="panel"
       className={s.panel}
@@ -690,5 +691,11 @@ export function RoundResults({
         ))}
       </ul>
     </section>
+  );
+  return (
+    <>
+      {ours && <LeagueScenario w={w} ids={ids} fixtures={fixtures} rounds={rounds} />}
+      {schedule}
+    </>
   );
 }

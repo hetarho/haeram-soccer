@@ -19,6 +19,7 @@ gusta-registered: true
 ## ssot
 | id | rev | tasked | pending | [?] |
 |---|---|---|---|---|
+| RACE | 1 | 1 | - | 0 |
 | ARCH | 57 | 57 | - | 1 |
 | WEB | 245 | 245 | - | 0 |
 | LAB | 8 | 8 | - | 0 |
@@ -100,6 +101,7 @@ gusta-registered: true
 | manager-renewal-reserve-261220 | converted@261220 |
 | live-goal-spoiler-261220 | converted@261220 |
 | record-decimals-261220 | converted@261220 |
+| league-scenarios-261221 | converted@261221 |
 
 ## tasks
 | id | title | ssot | dep | st |
@@ -143,6 +145,7 @@ gusta-registered: true
 | yh20k6q3-10 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-20T18:04:52.272Z | [history](work/yh20k6q3-10.json) |
 | yh20k6q3-11 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-20T18:29:00.315Z | [history](work/yh20k6q3-11.json) |
 | yh20k6q3-12 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-20T18:45:10.724Z | [history](work/yh20k6q3-12.json) |
+| fun6hr21-1 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-21T15:20:21.894Z | [history](work/fun6hr21-1.json) |
 
 ## next
 - gu15 (261215, gusta 0.21.0): ARCH r57 excludes automated E2E before production. T1189–T1192 keep the save and recovery protections deterministic, then remove the Chromium CI, `tests/e2e` and their wiring. Until T1190 lands, a code push still starts the five Chromium jobs.
