@@ -1,5 +1,5 @@
 import { distressSaleFee, forcedSales } from './distress';
-import { marketValueAt } from './market-prices';
+import { marketValue, marketValueAt } from './market-prices';
 /**
  * The selling club's answer to a bid (매각 판단, →CLUB-52): one model for every bid a club
  * receives, ours to a club nobody owns and another club's to us while sales are delegated. A bid at
@@ -473,7 +473,7 @@ export function saleContext(w: World, bid: SaleBid): SaleContext | undefined {
   return {
     ...common,
     asking,
-    value: marketValueAt(seller.country, w.year, seller.tier, player),
+    value: marketValue(w, player, seller.tier),
     ownSeller,
     ...npcCash(w, seller),
     sellingDown: limit !== undefined && npcWageBill(w, seller) > limit,

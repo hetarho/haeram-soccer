@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
+import { currency } from '../../catalogs/src/index';
 import type { TransferBid } from '../../contracts/src/types';
 import { message } from '../../contracts/src/messages';
 import { distressSaleFee, distressSalePlan, distressSigningReason } from './distress';
 import { npcBooksFixture } from './npc-books.testkit';
 import { marketCandidate, worldMarketFixture } from './world-market.testkit';
 import { npcDebt, npcFixedCosts } from './books';
-import { forceDistressSales, handoverSales, placeBid, playerValue } from './transfers';
+import { bidOutlook, forceDistressSales, handoverSales, placeBid, playerValue } from './transfers';
+import { marketValueAt } from './market-prices';
 import { npcOffer } from './npc-market';
 import { saleAnswer, saleContext, saleOutlook } from './sale-answer';
 import { recruitmentPreview } from './recruitment';
@@ -243,6 +245,49 @@ describe('distress market sanctions', () => {
     expect(npcOffer(w, c, p, w.clubs[0]!, '1')).toBeDefined();
     expect(npcFixedCosts(w, c)).toBeGreaterThan(0n);
   });
+  it.each([
+    ['ENG', 'ITA'],
+    ['ITA', 'ENG'],
+    ['ENG', 'ENG'],
+  ])(
+    'judges the forced sale in the bid currency (%s buys from %s)',
+    (buyerCountry, sellerCountry) => {
+      const w = worldMarketFixture();
+      const [buyer, seller] = w.clubs;
+      buyer.country = buyerCountry;
+      w.currency = currency(buyerCountry, w.year).code;
+      seller.country = sellerCountry;
+      seller.tier = 1;
+      // Receipts cover the immediate cash shortfall before the next round reassesses distress.
+      seller.books = {
+        seasons: [],
+        cash: '0',
+        debt: '100',
+        transfersReceived: '999999999999',
+        distress: { stage: 2 },
+      };
+      const player = marketCandidate(w, seller, 'CM');
+      const target = { world: w.id, kind: 'club' as const, clubId: seller.id, playerId: player.id };
+      const threshold = distressSaleFee(
+        BigInt(marketValueAt(buyerCountry, w.year, seller.tier, player)),
+      );
+      const atThreshold = threshold.toString();
+      const belowThreshold = (threshold - 1n).toString();
+      const answer = (fee: string) =>
+        saleAnswer(saleContext(w, { playerId: player.id, sellerId: seller.id, fee })!, 0.99);
+
+      expect({
+        atThreshold: answer(atThreshold),
+        belowForced: answer(belowThreshold).forced,
+        outlook: bidOutlook(w, target, atThreshold),
+      }).toMatchObject({
+        atThreshold: { kind: 'accept', forced: true, reservation: atThreshold },
+        belowForced: undefined,
+        outlook: { chance: 1, counter: 0 },
+      });
+      expect(bidOutlook(w, target, belowThreshold).chance).toBeLessThan(1);
+    },
+  );
   it.each([false, true])(
     'accepts a pending 70 percent sale while cash remains negative (delegated: %s)',
     (delegated) => {

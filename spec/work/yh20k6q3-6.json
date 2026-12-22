@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T16:28:56.002Z",
+  "sourceCommit": "b5cde4da530ed2ff7bdfc9e651b8ce63e2d20d99",
+  "group": {
+    "id": "yh20k6q3-6",
+    "branch": "yammy/yh20k6q3/6",
+    "status": "active",
+    "createdAt": "2026-12-20T16:19:47.510Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "b5cde4da530ed2ff7bdfc9e651b8ce63e2d20d99",
+      "at": "2026-12-20T16:28:48.362Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/6"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1211"
+    ],
+    "lastRun": {
+      "id": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "opus",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T16:19:48.950Z",
+      "stoppedAt": "2026-12-20T16:28:53.277Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "group": "yh20k6q3-6",
+      "taskId": "T1211",
+      "tasks": [
+        "T1211"
+      ],
+      "lane": null,
+      "owner": "5fecb3dd-2fb1-4d15-a761-43f37f536802/worker-1",
+      "contributors": [
+        "5fecb3dd-2fb1-4d15-a761-43f37f536802/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T16:19:49.167Z",
+      "startCommit": "2413495a2aca33231d36374b86a0363ae8c3b124",
+      "verifiedCommit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+      "submittedBase": "2413495a2aca33231d36374b86a0363ae8c3b124",
+      "submissionId": "4cac239f-9e12-44bc-a75c-e19064c25c50",
+      "submittedAt": "2026-12-20T16:27:04.347Z",
+      "integratedCommit": "b5cde4da530ed2ff7bdfc9e651b8ce63e2d20d99",
+      "integratedAt": "2026-12-20T16:28:47.576Z",
+      "cleanedAt": "2026-12-20T16:28:53.232Z",
+      "risk": null,
+      "dispatch": {
+        "id": "8a2b44b9-aeb8-4145-bed7-dfa392346c29",
+        "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-20T16:27:08.315Z",
+        "finishedAt": "2026-12-20T16:27:48.873Z",
+        "error": null,
+        "summary": "T1211 (commit 14a43ffc6 against base 2413495a2): approved, no findings. The fix is a single line. In the branch of `saleContext` where the owner buys from another club, the player's value is now `marketValue(w, player, seller.tier)`. That is `marketValueAt` with the owner's country, the seller's division and the current year. It is the same basis `clubTerms`/`worldMarketOffer` use to quote the asking fee, so `distressSaleFee(value)` is now compared with a fee in the same currency (sale-answer.ts:297-304 and 338-339). This resolves review F1. The branch where the owner is the seller (`playerValue`) is unchanged, and so is `npcSaleContext` (which still uses the seller's currency for bids between clubs nobody owns). The 70% share, rounding, reservations, asking multipliers and seeded draws are also unchanged. No save field changed. The only readers of `context.value` are the forced-sale check and `ownFloor`, which applies only when the owner is the seller, so nothing else is affected. The callers (`clubAnswer`, `bidOutlook`) pass asking fees in the owner's currency, so the change is consistent with them. The new parameterised test covers ENG→ITA, ITA→ENG and an ENG→ENG control. It checks a forced accept and a certain outlook exactly at `distressSaleFee(marketValueAt(owner country…))`, and that the forced flag is absent one unit below. The worker reports that both cross-currency cases failed before the fix and the control passed, with concrete figures. They also report that the portable golden contract passed unchanged (6/6) and that `vibe check --tier task` passed (2,001 unit tests, plus typecheck, lint, formatting and i18n). I could not re-run the focused tests here: vitest failed with `ERR_MODULE_NOT_FOUND`, apparently because dependencies aren't installed in this review worktree. So the test evidence comes only from the worker's report. The final `verify:batch` gate is left to the coordinator."
+      },
+      "review": {
+        "id": "4e968a84-69d6-4096-9e51-ab35627c7d4c",
+        "owner": "5fecb3dd-2fb1-4d15-a761-43f37f536802/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1211 (commit 14a43ffc6 against base 2413495a2): approved, no findings. The fix is a single line. In the branch of `saleContext` where the owner buys from another club, the player's value is now `marketValue(w, player, seller.tier)`. That is `marketValueAt` with the owner's country, the seller's division and the current year. It is the same basis `clubTerms`/`worldMarketOffer` use to quote the asking fee, so `distressSaleFee(value)` is now compared with a fee in the same currency (sale-answer.ts:297-304 and 338-339). This resolves review F1. The branch where the owner is the seller (`playerValue`) is unchanged, and so is `npcSaleContext` (which still uses the seller's currency for bids between clubs nobody owns). The 70% share, rounding, reservations, asking multipliers and seeded draws are also unchanged. No save field changed. The only readers of `context.value` are the forced-sale check and `ownFloor`, which applies only when the owner is the seller, so nothing else is affected. The callers (`clubAnswer`, `bidOutlook`) pass asking fees in the owner's currency, so the change is consistent with them. The new parameterised test covers ENG→ITA, ITA→ENG and an ENG→ENG control. It checks a forced accept and a certain outlook exactly at `distressSaleFee(marketValueAt(owner country…))`, and that the forced flag is absent one unit below. The worker reports that both cross-currency cases failed before the fix and the control passed, with concrete figures. They also report that the portable golden contract passed unchanged (6/6) and that `vibe check --tier task` passed (2,001 unit tests, plus typecheck, lint, formatting and i18n). I could not re-run the focused tests here: vitest failed with `ERR_MODULE_NOT_FOUND`, apparently because dependencies aren't installed in this review worktree. So the test evidence comes only from the worker's report. The final `verify:batch` gate is left to the coordinator.",
+        "findings": [],
+        "commit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+        "baseCommit": "2413495a2aca33231d36374b86a0363ae8c3b124",
+        "submissionId": "4cac239f-9e12-44bc-a75c-e19064c25c50",
+        "createdAt": "2026-12-20T16:27:04.793Z",
+        "finishedAt": "2026-12-20T16:27:48.839Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1211",
+          "commit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+          "at": "2026-12-20T16:27:04.318Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1211 --timeout-ms 900000",
+              "startedAt": "2026-12-20T16:25:30.822Z",
+              "finishedAt": "2026-12-20T16:27:04.090Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1211 --timeout-ms 900000",
+          "startedAt": "2026-12-20T16:25:30.822Z",
+          "finishedAt": "2026-12-20T16:27:04.090Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit --project contract packages/engine/src/distress-market.test.ts packages/engine/src/sale-answer.test.ts tests/fixtures/portable.contract.test.ts",
+          "startedAt": "2026-12-20T16:27:55.141Z",
+          "finishedAt": "2026-12-20T16:28:47.166Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2375,
+      "at": "2026-12-20T16:19:47.574Z",
+      "type": "group",
+      "group": "yh20k6q3-6",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-6",
+        "branch": "yammy/yh20k6q3/6",
+        "status": "preparing",
+        "createdAt": "2026-12-20T16:19:47.510Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1211"
+        ]
+      }
+    },
+    {
+      "sequence": 2376,
+      "at": "2026-12-20T16:19:47.674Z",
+      "type": "group",
+      "group": "yh20k6q3-6",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2377,
+      "at": "2026-12-20T16:19:48.972Z",
+      "type": "group",
+      "group": "yh20k6q3-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T16:19:48.950Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2378,
+      "at": "2026-12-20T16:19:49.167Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "6cbfed63-84fd-4378-bdde-06987e813d14",
+        "group": "yh20k6q3-6",
+        "taskId": "T1211",
+        "tasks": [
+          "T1211"
+        ],
+        "lane": null,
+        "owner": "5fecb3dd-2fb1-4d15-a761-43f37f536802/worker-1",
+        "contributors": [
+          "5fecb3dd-2fb1-4d15-a761-43f37f536802/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T16:19:49.167Z",
+        "startCommit": "2413495a2aca33231d36374b86a0363ae8c3b124"
+      }
+    },
+    {
+      "sequence": 2379,
+      "at": "2026-12-20T16:19:54.191Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2380,
+      "at": "2026-12-20T16:19:55.344Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "11bad4b7-1136-4cf0-b1c6-d8340bc725c9",
+          "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-20T16:19:55.344Z"
+        }
+      }
+    },
+    {
+      "sequence": 2381,
+      "at": "2026-12-20T16:19:55.385Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "11bad4b7-1136-4cf0-b1c6-d8340bc725c9",
+          "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-20T16:19:55.344Z"
+        }
+      }
+    },
+    {
+      "sequence": 2382,
+      "at": "2026-12-20T16:25:30.120Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2383,
+      "at": "2026-12-20T16:25:30.551Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2384,
+      "at": "2026-12-20T16:25:30.622Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2385,
+      "at": "2026-12-20T16:27:04.347Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+        "submittedBase": "2413495a2aca33231d36374b86a0363ae8c3b124",
+        "submissionId": "4cac239f-9e12-44bc-a75c-e19064c25c50",
+        "submittedAt": "2026-12-20T16:27:04.347Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1211",
+            "commit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+            "at": "2026-12-20T16:27:04.318Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1211 --timeout-ms 900000",
+                "startedAt": "2026-12-20T16:25:30.822Z",
+                "finishedAt": "2026-12-20T16:27:04.090Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1211 --timeout-ms 900000",
+            "startedAt": "2026-12-20T16:25:30.822Z",
+            "finishedAt": "2026-12-20T16:27:04.090Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2386,
+      "at": "2026-12-20T16:27:04.391Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "11bad4b7-1136-4cf0-b1c6-d8340bc725c9",
+          "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-20T16:19:55.344Z",
+          "finishedAt": "2026-12-20T16:27:04.391Z",
+          "error": null,
+          "summary": "T1211을 구현했습니다. 재정 위기 구단의 70% 강제 매각 기준을 구단주 입찰 통화로 계산합니다. 수정 전 교차 통화 두 방향의 실패를 재현했고, 수정 후 두 방향과 동일 통화 대조군이 모두 통과했습니다. ARCH-30 태스크 검사와 portable 계약 6건이 통과해 골든 파일 재생성은 필요 없었습니다. 검증 결과는 태스크 문서에 기록했고, 빌드·통합·전체 스위트는 호스트의 공동 최종 게이트에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2387,
+      "at": "2026-12-20T16:27:04.793Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "4e968a84-69d6-4096-9e51-ab35627c7d4c",
+          "owner": "5fecb3dd-2fb1-4d15-a761-43f37f536802/reviewer-1",
+          "status": "reviewing",
+          "commit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+          "baseCommit": "2413495a2aca33231d36374b86a0363ae8c3b124",
+          "submissionId": "4cac239f-9e12-44bc-a75c-e19064c25c50",
+          "createdAt": "2026-12-20T16:27:04.793Z"
+        }
+      }
+    },
+    {
+      "sequence": 2388,
+      "at": "2026-12-20T16:27:08.315Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8a2b44b9-aeb8-4145-bed7-dfa392346c29",
+          "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-20T16:27:08.315Z"
+        }
+      }
+    },
+    {
+      "sequence": 2389,
+      "at": "2026-12-20T16:27:08.360Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8a2b44b9-aeb8-4145-bed7-dfa392346c29",
+          "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-20T16:27:08.315Z"
+        }
+      }
+    },
+    {
+      "sequence": 2390,
+      "at": "2026-12-20T16:27:48.839Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "4e968a84-69d6-4096-9e51-ab35627c7d4c",
+          "owner": "5fecb3dd-2fb1-4d15-a761-43f37f536802/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1211 (commit 14a43ffc6 against base 2413495a2): approved, no findings. The fix is a single line. In the branch of `saleContext` where the owner buys from another club, the player's value is now `marketValue(w, player, seller.tier)`. That is `marketValueAt` with the owner's country, the seller's division and the current year. It is the same basis `clubTerms`/`worldMarketOffer` use to quote the asking fee, so `distressSaleFee(value)` is now compared with a fee in the same currency (sale-answer.ts:297-304 and 338-339). This resolves review F1. The branch where the owner is the seller (`playerValue`) is unchanged, and so is `npcSaleContext` (which still uses the seller's currency for bids between clubs nobody owns). The 70% share, rounding, reservations, asking multipliers and seeded draws are also unchanged. No save field changed. The only readers of `context.value` are the forced-sale check and `ownFloor`, which applies only when the owner is the seller, so nothing else is affected. The callers (`clubAnswer`, `bidOutlook`) pass asking fees in the owner's currency, so the change is consistent with them. The new parameterised test covers ENG→ITA, ITA→ENG and an ENG→ENG control. It checks a forced accept and a certain outlook exactly at `distressSaleFee(marketValueAt(owner country…))`, and that the forced flag is absent one unit below. The worker reports that both cross-currency cases failed before the fix and the control passed, with concrete figures. They also report that the portable golden contract passed unchanged (6/6) and that `vibe check --tier task` passed (2,001 unit tests, plus typecheck, lint, formatting and i18n). I could not re-run the focused tests here: vitest failed with `ERR_MODULE_NOT_FOUND`, apparently because dependencies aren't installed in this review worktree. So the test evidence comes only from the worker's report. The final `verify:batch` gate is left to the coordinator.",
+          "findings": [],
+          "commit": "14a43ffc6cb267d09170146e5e2059cd4ed53101",
+          "baseCommit": "2413495a2aca33231d36374b86a0363ae8c3b124",
+          "submissionId": "4cac239f-9e12-44bc-a75c-e19064c25c50",
+          "createdAt": "2026-12-20T16:27:04.793Z",
+          "finishedAt": "2026-12-20T16:27:48.839Z"
+        }
+      }
+    },
+    {
+      "sequence": 2391,
+      "at": "2026-12-20T16:27:48.873Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "8a2b44b9-aeb8-4145-bed7-dfa392346c29",
+          "runner": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-20T16:27:08.315Z",
+          "finishedAt": "2026-12-20T16:27:48.873Z",
+          "error": null,
+          "summary": "T1211 (commit 14a43ffc6 against base 2413495a2): approved, no findings. The fix is a single line. In the branch of `saleContext` where the owner buys from another club, the player's value is now `marketValue(w, player, seller.tier)`. That is `marketValueAt` with the owner's country, the seller's division and the current year. It is the same basis `clubTerms`/`worldMarketOffer` use to quote the asking fee, so `distressSaleFee(value)` is now compared with a fee in the same currency (sale-answer.ts:297-304 and 338-339). This resolves review F1. The branch where the owner is the seller (`playerValue`) is unchanged, and so is `npcSaleContext` (which still uses the seller's currency for bids between clubs nobody owns). The 70% share, rounding, reservations, asking multipliers and seeded draws are also unchanged. No save field changed. The only readers of `context.value` are the forced-sale check and `ownFloor`, which applies only when the owner is the seller, so nothing else is affected. The callers (`clubAnswer`, `bidOutlook`) pass asking fees in the owner's currency, so the change is consistent with them. The new parameterised test covers ENG→ITA, ITA→ENG and an ENG→ENG control. It checks a forced accept and a certain outlook exactly at `distressSaleFee(marketValueAt(owner country…))`, and that the forced flag is absent one unit below. The worker reports that both cross-currency cases failed before the fix and the control passed, with concrete figures. They also report that the portable golden contract passed unchanged (6/6) and that `vibe check --tier task` passed (2,001 unit tests, plus typecheck, lint, formatting and i18n). I could not re-run the focused tests here: vitest failed with `ERR_MODULE_NOT_FOUND`, apparently because dependencies aren't installed in this review worktree. So the test evidence comes only from the worker's report. The final `verify:batch` gate is left to the coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 2392,
+      "at": "2026-12-20T16:27:48.950Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2393,
+      "at": "2026-12-20T16:28:47.338Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit --project contract packages/engine/src/distress-market.test.ts packages/engine/src/sale-answer.test.ts tests/fixtures/portable.contract.test.ts",
+            "startedAt": "2026-12-20T16:27:55.141Z",
+            "finishedAt": "2026-12-20T16:28:47.166Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2394,
+      "at": "2026-12-20T16:28:47.576Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "b5cde4da530ed2ff7bdfc9e651b8ce63e2d20d99",
+        "integratedAt": "2026-12-20T16:28:47.576Z"
+      }
+    },
+    {
+      "sequence": 2395,
+      "at": "2026-12-20T16:28:48.384Z",
+      "type": "group",
+      "group": "yh20k6q3-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "b5cde4da530ed2ff7bdfc9e651b8ce63e2d20d99",
+          "at": "2026-12-20T16:28:48.362Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/6"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2396,
+      "at": "2026-12-20T16:28:48.564Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2397,
+      "at": "2026-12-20T16:28:53.232Z",
+      "type": "attempt",
+      "group": "yh20k6q3-6",
+      "attemptId": "6cbfed63-84fd-4378-bdde-06987e813d14",
+      "taskId": "T1211",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T16:28:53.232Z"
+      }
+    },
+    {
+      "sequence": 2398,
+      "at": "2026-12-20T16:28:53.277Z",
+      "type": "group",
+      "group": "yh20k6q3-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "5fecb3dd-2fb1-4d15-a761-43f37f536802",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T16:19:48.950Z",
+          "stoppedAt": "2026-12-20T16:28:53.277Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
