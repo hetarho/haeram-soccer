@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-21T20:19:38.307Z",
+  "sourceCommit": "d19da3c7e3b7aa8c91c65e02b291838637eafaa6",
+  "group": {
+    "id": "fun6hr21-8",
+    "branch": "yammy/Fun6hr21/8",
+    "status": "active",
+    "createdAt": "2026-12-21T20:14:26.278Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "d19da3c7e3b7aa8c91c65e02b291838637eafaa6",
+      "at": "2026-12-21T20:19:34.765Z",
+      "verified": false,
+      "owner": {
+        "tag": "Fun6hr21",
+        "branch": "yammy/Fun6hr21/8"
+      },
+      "checks": [
+        "gusta vibe check --tier batch --timeout-ms 1800000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1230"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "group": "fun6hr21-8",
+      "taskId": "T1230",
+      "tasks": [
+        "T1230"
+      ],
+      "lane": null,
+      "owner": "codex-fw08",
+      "contributors": [
+        "codex-fw08"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-21T20:14:26.630Z",
+      "startCommit": "786eb60371de24aca6e5c02f0673588b23b3177c",
+      "verifiedCommit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+      "submittedBase": "786eb60371de24aca6e5c02f0673588b23b3177c",
+      "submissionId": "dd60e96e-aa7c-4ca3-b444-cad6a323b680",
+      "submittedAt": "2026-12-21T20:18:19.267Z",
+      "integratedCommit": "d19da3c7e3b7aa8c91c65e02b291838637eafaa6",
+      "integratedAt": "2026-12-21T20:19:34.297Z",
+      "risk": null,
+      "review": {
+        "id": "da7ce87e-898c-45df-b57a-9d87965538dc",
+        "owner": "codex-fr08",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1230 scopes the indicator to the active world, fixture, own club and season, including presentation handoff. Both assistive and visible scores and report links return on completion. Earlier results, future markers, club links and on-demand archive reads stay intact. Verified the two baseline failures, 9 focused passes and all five task gates including 11 affected tests and 12 locales.",
+        "findings": [],
+        "commit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+        "baseCommit": "786eb60371de24aca6e5c02f0673588b23b3177c",
+        "submissionId": "dd60e96e-aa7c-4ca3-b444-cad6a323b680",
+        "createdAt": "2026-12-21T20:18:45.545Z",
+        "finishedAt": "2026-12-21T20:19:13.435Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1230",
+          "commit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+          "at": "2026-12-21T20:18:19.232Z",
+          "verification": [
+            {
+              "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1230 --timeout-ms 540000",
+              "startedAt": "2026-12-21T20:17:05.249Z",
+              "finishedAt": "2026-12-21T20:18:19.021Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1230 --timeout-ms 540000",
+          "startedAt": "2026-12-21T20:17:05.249Z",
+          "finishedAt": "2026-12-21T20:18:19.021Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "gusta lint && pnpm exec vitest run --project unit FixtureResultRow FixtureNotebook matchView.test",
+          "startedAt": "2026-12-21T20:19:29.851Z",
+          "finishedAt": "2026-12-21T20:19:33.896Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2657,
+      "at": "2026-12-21T20:14:26.337Z",
+      "type": "group",
+      "group": "fun6hr21-8",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fun6hr21-8",
+        "branch": "yammy/Fun6hr21/8",
+        "status": "preparing",
+        "createdAt": "2026-12-21T20:14:26.278Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1230"
+        ]
+      }
+    },
+    {
+      "sequence": 2658,
+      "at": "2026-12-21T20:14:26.423Z",
+      "type": "group",
+      "group": "fun6hr21-8",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2659,
+      "at": "2026-12-21T20:14:26.630Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+        "group": "fun6hr21-8",
+        "taskId": "T1230",
+        "tasks": [
+          "T1230"
+        ],
+        "lane": null,
+        "owner": "codex-fw08",
+        "contributors": [
+          "codex-fw08"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-21T20:14:26.630Z",
+        "startCommit": "786eb60371de24aca6e5c02f0673588b23b3177c"
+      }
+    },
+    {
+      "sequence": 2660,
+      "at": "2026-12-21T20:14:32.583Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2661,
+      "at": "2026-12-21T20:17:05.050Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2662,
+      "at": "2026-12-21T20:18:19.267Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+        "submittedBase": "786eb60371de24aca6e5c02f0673588b23b3177c",
+        "submissionId": "dd60e96e-aa7c-4ca3-b444-cad6a323b680",
+        "submittedAt": "2026-12-21T20:18:19.267Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1230",
+            "commit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+            "at": "2026-12-21T20:18:19.232Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1230 --timeout-ms 540000",
+                "startedAt": "2026-12-21T20:17:05.249Z",
+                "finishedAt": "2026-12-21T20:18:19.021Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1230 --timeout-ms 540000",
+            "startedAt": "2026-12-21T20:17:05.249Z",
+            "finishedAt": "2026-12-21T20:18:19.021Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2663,
+      "at": "2026-12-21T20:18:45.545Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "da7ce87e-898c-45df-b57a-9d87965538dc",
+          "owner": "codex-fr08",
+          "status": "reviewing",
+          "commit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+          "baseCommit": "786eb60371de24aca6e5c02f0673588b23b3177c",
+          "submissionId": "dd60e96e-aa7c-4ca3-b444-cad6a323b680",
+          "createdAt": "2026-12-21T20:18:45.545Z"
+        }
+      }
+    },
+    {
+      "sequence": 2664,
+      "at": "2026-12-21T20:19:13.436Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "da7ce87e-898c-45df-b57a-9d87965538dc",
+          "owner": "codex-fr08",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1230 scopes the indicator to the active world, fixture, own club and season, including presentation handoff. Both assistive and visible scores and report links return on completion. Earlier results, future markers, club links and on-demand archive reads stay intact. Verified the two baseline failures, 9 focused passes and all five task gates including 11 affected tests and 12 locales.",
+          "findings": [],
+          "commit": "dd456bbaae08c5982d949d7cb78d40e22147fdb5",
+          "baseCommit": "786eb60371de24aca6e5c02f0673588b23b3177c",
+          "submissionId": "dd60e96e-aa7c-4ca3-b444-cad6a323b680",
+          "createdAt": "2026-12-21T20:18:45.545Z",
+          "finishedAt": "2026-12-21T20:19:13.435Z"
+        }
+      }
+    },
+    {
+      "sequence": 2665,
+      "at": "2026-12-21T20:19:23.399Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2666,
+      "at": "2026-12-21T20:19:34.078Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "gusta lint && pnpm exec vitest run --project unit FixtureResultRow FixtureNotebook matchView.test",
+            "startedAt": "2026-12-21T20:19:29.851Z",
+            "finishedAt": "2026-12-21T20:19:33.896Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2667,
+      "at": "2026-12-21T20:19:34.297Z",
+      "type": "attempt",
+      "group": "fun6hr21-8",
+      "attemptId": "98b917e2-1ad1-4fcd-a306-5d488cd6c635",
+      "taskId": "T1230",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "d19da3c7e3b7aa8c91c65e02b291838637eafaa6",
+        "integratedAt": "2026-12-21T20:19:34.297Z"
+      }
+    },
+    {
+      "sequence": 2668,
+      "at": "2026-12-21T20:19:34.785Z",
+      "type": "group",
+      "group": "fun6hr21-8",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "d19da3c7e3b7aa8c91c65e02b291838637eafaa6",
+          "at": "2026-12-21T20:19:34.765Z",
+          "verified": false,
+          "owner": {
+            "tag": "Fun6hr21",
+            "branch": "yammy/Fun6hr21/8"
+          },
+          "checks": [
+            "gusta vibe check --tier batch --timeout-ms 1800000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
