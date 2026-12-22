@@ -35,6 +35,7 @@ import {
   type PastTab,
 } from '../../../shared/routing/state';
 import { useMatchView } from '../../../runtime/matchView';
+import { MatchStar } from '../../../widgets/event-center';
 import type { PitchControls } from '../../../features/match-viewer';
 import {
   LeagueOverview,
@@ -299,6 +300,7 @@ const MatchPane = memo(function MatchPane({
           />
         </Suspense>
       </section>
+      {playback && <MatchStar w={w} playback={playback} finished={finished} />}
       {localizeValue(
         finished && finishedWorld && completed.current === playback?.record.id && (
           <div className={s.afterMatch}>

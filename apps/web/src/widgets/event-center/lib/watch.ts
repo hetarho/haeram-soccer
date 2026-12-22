@@ -1,3 +1,4 @@
+import type { MatchPlayback } from '../../../../../../packages/contracts/src/types';
 import type { GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
 import { gameStore } from '../../../runtime/store';
@@ -8,7 +9,7 @@ import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 export async function watchNextMatch(
   client: GameClient,
   controller: ProgressionController,
-  open: () => void,
+  open: (playback: MatchPlayback) => void,
   { fromEve = false, background = false } = {},
 ) {
   const before = gameStore.getSnapshot();
@@ -37,6 +38,7 @@ export async function watchNextMatch(
     controller.endWatch();
     return;
   }
-  if (reply?.playback) open();
+  if (reply?.ok && reply.playback && gameStore.getSnapshot().view?.world.id === worldId)
+    open(reply.playback);
   else controller.endWatch();
 }

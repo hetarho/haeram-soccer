@@ -52,7 +52,7 @@ import { useStoppedRead } from '../../../shared/lib/useStoppedRead';
 import { TabList, TabPanel } from '../../../shared/ui/PageTabs';
 import s from '../../../shared/ui/styles/EventCenter.module.css';
 import { fadeOutOnRemove } from '../../../shared/ui/motion';
-import { watchNextMatch } from '../lib/watch';
+import { MatchEveActions } from './MatchStar';
 import { useUnfinishedPlayback } from '../../../runtime/matchView';
 import { MatchReportCard } from './MatchReportCard';
 import { revealOnce, useEventDialog } from '../lib/dialog';
@@ -458,28 +458,20 @@ export const EventCard = memo(function EventCard({
   const club = clubOf(w);
   const format = (value: string) => <Money value={value} code={club.country} year={w.year} />;
   if (eve) {
-    const watch = () => {
-      controller.clearMatchEve();
-      return watchNextMatch(client, controller, () => setPage('match'), { fromEve: true });
-    };
     return (
       <MatchReportCard w={w} fixture={eve} ref={cardExit}>
         <button data-ui="link" type="button" className={s.stops} onClick={openOwnerOffice}>
           {richMessage('copy.ApprovalButtons.df74662f55')}
         </button>
-        <div className={s.actions}>
-          <button
-            data-ui="primary"
-            className={s.primary}
-            disabled={acting}
-            onClick={() => void watch()}
-          >
-            {richMessage('copy.EventCenter.b451a320e0')}
-          </button>
-          <button disabled={acting} onClick={() => controller.playThrough()}>
-            {richMessage('copy.EventCenter.a19c26d18e')}
-          </button>
-        </div>
+        <MatchEveActions
+          key={eve.id}
+          w={w}
+          fixture={eve}
+          client={client}
+          controller={controller}
+          acting={acting}
+          open={() => setPage('match')}
+        />
       </MatchReportCard>
     );
   }

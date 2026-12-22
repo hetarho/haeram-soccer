@@ -3,6 +3,7 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import { squadRegistration } from './squadRegistration';
 import { registrationRoom } from '../../../../../../packages/engine/src/registration';
 import type {
+  Fixture,
   Player,
   TrainingCoach,
   TrainingFocus,
@@ -12,9 +13,10 @@ import { lineupSummary } from '../../../../../../packages/engine/src/strategy';
 import {
   activePlayers,
   clubOf,
+  formationOf,
   isInjured,
 } from '../../../../../../packages/engine/src/player-state';
-import { rating, startingSquad } from '../../../../../../packages/engine/src/world';
+import { ownStarters, rating, startingSquad } from '../../../../../../packages/engine/src/world';
 import { MORALE_LABEL, moraleOf, moraleState } from '../../../../../../packages/engine/src/morale';
 import { fixedCostRunway } from '../../../../../../packages/engine/src/investment';
 import { operatingCosts, seasonResult } from '../../../../../../packages/engine/src/finance';
@@ -189,6 +191,17 @@ export function squadAvailability(w: World) {
     suspended = active.filter((p) => banned.has(p.id)).length,
     out = active.filter((p) => isInjured(w, p) || banned.has(p.id)).length;
   return { total: active.length, available: active.length - out, injured, suspended, out };
+}
+
+/** The manager’s expected XI for this competition, with the position of each assigned slot. */
+export function expectedStarters(w: World, fixture: Fixture) {
+  const xi = ownStarters(w, fixture);
+  const slots = formationOf(w.tactic);
+  return xi.map(({ id, name, position }, index) => ({
+    id,
+    name,
+    position: xi.length === slots.length ? slots[index]!.position : position,
+  }));
 }
 
 /** Current club condition (not season statistics), each marked when it needs the owner. */
