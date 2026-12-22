@@ -1,0 +1,2263 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T08:12:43.248Z",
+  "sourceCommit": "ade54fae71e5f98c69494660edf998a4e295cd53",
+  "group": {
+    "id": "fn22k6p4-1",
+    "branch": "yammy/fn22k6p4/1",
+    "status": "active",
+    "createdAt": "2026-12-22T06:47:00.680Z",
+    "limits": {
+      "workers": 1,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "ade54fae71e5f98c69494660edf998a4e295cd53",
+      "at": "2026-12-22T08:12:36.834Z",
+      "verified": false,
+      "owner": {
+        "tag": "fn22k6p4",
+        "branch": "yammy/fn22k6p4/1"
+      },
+      "checks": [
+        "gusta vibe check --tier batch --timeout-ms 3000000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1231"
+    ],
+    "lastRun": {
+      "id": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T07:45:01.422Z",
+      "stoppedAt": "2026-12-22T08:12:39.217Z",
+      "dispatched": 3,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 20000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "group": "fn22k6p4-1",
+      "taskId": "T1231",
+      "tasks": [
+        "T1231"
+      ],
+      "lane": null,
+      "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/worker-1",
+      "contributors": [
+        "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1",
+        "d333d7dd-34cb-4dc2-b840-334751613da4/worker-1",
+        "b7928747-047a-4aab-a64f-70879dd82d9c/worker-1",
+        "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3/worker-1",
+        "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T06:47:56.866Z",
+      "startCommit": "9deecb9e7bee6449140c6c7ff77d2a0119537f6f",
+      "verifiedCommit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f",
+      "submittedBase": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+      "submissionId": "16aa69b1-ab43-47e4-bbca-eba424b1344e",
+      "submittedAt": "2026-12-22T08:03:17.211Z",
+      "integratedCommit": "ade54fae71e5f98c69494660edf998a4e295cd53",
+      "integratedAt": "2026-12-22T08:12:36.211Z",
+      "cleanedAt": "2026-12-22T08:12:39.165Z",
+      "risk": null,
+      "dispatch": {
+        "id": "50db1735-7a24-413d-a71d-7d1042350baa",
+        "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-12-22T08:03:21.420Z",
+        "finishedAt": "2026-12-22T08:12:18.114Z",
+        "error": null,
+        "summary": "T1231(커밋 7a8793ca0, 기준 1bf76367d)을 승인합니다. 남은 지적은 선택 개선(P3) 3건입니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고 짧은 득점 알림이 뜹니다. 순위표 창과 경기 후 순위 흐름도 볼 수 있습니다.\n\n직전 지적:\n- 휴대폰 알림 잘림(P2): 짧은 문구로 고쳤습니다. 한국어·영어는 360px 폭 계산에서 여유 있게 들어갑니다.\n- 승점 열 제목: 고쳤습니다.\n- LIVE-4의 판 번호·변경 기록: 아직 r1 그대로입니다. 작업 결과에 gusta-update-ssot 인계로 적혀 있습니다.\n\n확인 범위: 코드와 설정을 읽었고, 글꼴 파일의 글자 너비를 읽기 전용으로 계산했습니다. 이 커밋의 작업 단계 검사는 타입·린트·서식·번역 통과, 영향 범위 단위 검사 359개 파일 통과입니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진·실행부 코드는 바뀌지 않았습니다. 테스트와 브라우저는 직접 실행하지 않았습니다. 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다."
+      },
+      "review": {
+        "id": "c9e81ed9-3236-4cc5-b3de-ee47fb16d58a",
+        "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1231(커밋 7a8793ca0, 기준 1bf76367d)을 승인합니다. 남은 지적은 선택 개선(P3) 3건입니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고 짧은 득점 알림이 뜹니다. 순위표 창과 경기 후 순위 흐름도 볼 수 있습니다.\n\n직전 지적:\n- 휴대폰 알림 잘림(P2): 짧은 문구로 고쳤습니다. 한국어·영어는 360px 폭 계산에서 여유 있게 들어갑니다.\n- 승점 열 제목: 고쳤습니다.\n- LIVE-4의 판 번호·변경 기록: 아직 r1 그대로입니다. 작업 결과에 gusta-update-ssot 인계로 적혀 있습니다.\n\n확인 범위: 코드와 설정을 읽었고, 글꼴 파일의 글자 너비를 읽기 전용으로 계산했습니다. 이 커밋의 작업 단계 검사는 타입·린트·서식·번역 통과, 영향 범위 단위 검사 359개 파일 통과입니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진·실행부 코드는 바뀌지 않았습니다. 테스트와 브라우저는 직접 실행하지 않았습니다. 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "apps/web/src/entities/league/ui/LiveLeagueTable.module.css:14-23, locales/{es-ES,id-ID,fr-FR}.json의 liveLeague.position (T1231)",
+            "message": "일부 언어에서는 긴 제목에 밀려 득점 알림의 구단 이름이 사라질 수 있습니다. 360px 폭을 글꼴 너비로 계산한 값이며 화면에서 본 것은 아닙니다.\n- 기본 테마 id-ID: 15위에 득점 경기가 하나면 이름 자리가 약 16px입니다(3글자 이름은 약 25px). 18위에 '+1'이 붙으면 약 15px 모자랍니다. es-ES도 이때 약 3px 모자랍니다.\n- 픽셀 테마(일부 글자는 근사): es-ES·id-ID는 5위에서도, fr-FR은 18위에서 이름 자리가 없습니다. id-ID 18위는 약 35px 넘쳐, 뒤의 순위 변동까지 경기장 테두리에 잘립니다.\n- 한국어·영어는 두 테마 모두 들어갑니다. 아랍어·일본어는 글꼴에 없는 글자가 있어 판단하지 않았습니다.\n\n개선: 해당 언어의 liveLeague.position을 짧게 하거나, 좁은 폭에서 제목(`.strip strong { flex: none }`)이 순위만 보이게 하세요."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/src/entities/league/ui/LiveLeagueTable.module.css:8-9, apps/web/src/shared/ui/styles/App.module.css:1084-1088 (T1231)",
+            "message": "휴대폰(760px 이하)에서 순위 띠의 높이는 32px이 아니라 44px입니다. 앱 공통 규칙 `.layout .main :global(button) { min-height: 44px }`가 `.strip[data-ui] { min-height: 0; height: 32px }`보다 선택자 우선순위가 높기 때문입니다.\n\n44px은 WEB-17의 터치 영역 기준에는 맞습니다. 다만 작업 노트의 '약 32px'과 다르고, 360×740에서 극장 화면이 그대로 들어가는지(LIVE-1)는 관찰하지 않았습니다. 44px을 의도로 확정해 효력 없는 선언을 정리하거나, 코디네이터 게이트의 확인 항목으로 남기세요."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:97-98, 128-130; apps/web/src/features/match-viewer/ui/stagedPitch.test.ts:342 (T1231)",
+            "message": "짧은 알림의 새 분기 중 두 가지는 테스트가 없습니다. 원정 구단이 득점할 때 점수 앞뒤를 바꾸는 처리와, 같은 분에 다른 경기가 더 있을 때의 '+1' 표기입니다. 현재 검사는 홈 구단 득점 한 경기만 확인합니다. 코드를 읽어 보면 동작은 맞습니다. 기존 극장 검사에 원정 득점 사례를 하나 더하면 점수가 뒤집히는 회귀를 막을 수 있습니다."
+          }
+        ],
+        "commit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f",
+        "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+        "submissionId": "16aa69b1-ab43-47e4-bbca-eba424b1344e",
+        "createdAt": "2026-12-22T08:03:17.534Z",
+        "finishedAt": "2026-12-22T08:12:18.059Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "1a5c7a8c-5168-4607-903e-e6b0ea4dc51f",
+          "owner": "b7928747-047a-4aab-a64f-70879dd82d9c/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1231(커밋 b8470b273, 기준 b260537c4)은 승인하지 않습니다. 가능해진 것은 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 경기 뒤 순위 흐름을 보는 기능입니다. 고쳐야 할 이유는 두 가지입니다. 새 문구 틀 때문에 한국어 외 언어의 기존 해설·뉴스 번역이 깨지고, 순위표의 구단 이름을 누르면 경기 중에 최종 결과가 보입니다. 엔진 캡처, 순위 계산, 저장 제외에서는 결함을 찾지 못했습니다. 테스트와 브라우저는 실행하지 않았고, 코드와 작업자 검사 기록, 읽기 전용 재현으로 확인했습니다. 통합 테스트와 batch는 코디네이터 게이트에 남아 있고, 360px 휴대폰 배치는 관찰하지 않았습니다.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "packages/contracts/src/source-messages.ts:5 (T1231)",
+              "message": "새 `liveLeague.fixture`(`{home} {score} {away}`)는 고정 글자가 공백뿐인데, `apps/web/src/presentation/text.ts:59-61`에서 번역용 원문 패턴(가중치 2)으로 등록됩니다. 파일 위쪽에 선언돼 같은 가중치의 패턴보다 먼저 맞고, 더 낮은 패턴보다도 앞섭니다. 그래서 공백이 2개 이상인 한국어 조합 문장이 이 틀로 잘립니다. `home`·`away`는 그대로 표시하는 매개변수라 한국어가 남습니다.\n\n재현: text.ts의 매칭 규칙을 옮긴 읽기 전용 스크립트로 base와 head를 en-GB·de-DE 팩에서 비교했습니다.\n- `Harry Kane의 코너킥`: base는 \"Harry Kane's Corners\", head는 번역 없음\n- `원정 York Forge A1전`: base는 \"Away York Forge A1 match\", head는 번역 없음\n- 스로인 해설 줄도 같은 결과\n\n선수는 `이름 성`, 구단은 `도시 용어 A1` 형식이라 흔히 발생합니다. 영향은 한국어 외 11개 언어의 해설과 뉴스 같은 조합 문장입니다. 탐침에서 기존 메시지 65개의 문장을 이 틀이 가로챘습니다. `liveLeague.score`(`{home}–{away}`)도 17개를 가로채며, 이쪽은 출력 변화까지는 확인하지 않았습니다.\n\n수정: 두 조립용 틀을 원문 패턴 등록에서 빼거나, 원문과 12개 팩의 구분자를 다른 원문에 없는 문자(예: U+00A0, 현재 원문에 0건)로 바꾸세요. `text.test.ts`에 위 두 문장이 en-GB로 번역되는 회귀 사례를 추가하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/journal/ui/LiveSeason.tsx:292 (T1231)",
+              "message": "실시간 순위표 창의 구단 이름이 `ClubLink`입니다(`LiveLeagueTable.tsx:139,153-154`). 경기 도중 누르면 구단 시트가 열립니다. 시트의 `SeasonOverview`(`CareerClubDetail.tsx`)는 이미 정산된 `w.tables`·`w.fixtures`를 그대로 보여 주며, 재생이 끝났는지 확인하지 않습니다. 우리 팀을 누르면 이번 경기의 최종 점수와 순위가 나옵니다(코드로 확인, 화면 실행은 안 함). LIVE-2, acceptance 3, `review/live-table-261222`의 '종료 전 정산 표·점수를 읽는 경로 거부'에 어긋납니다.\n\n수정 방향은 둘 중 하나입니다.\n- 종료 전에는 이 창에서 이름만 표시합니다. 다만 WEB-58(모든 구단 이름은 시트를 연다)과 부딪히므로 gusta-update-ssot의 기획 판단이 필요합니다.\n- 시트가 `useUnfinishedPlayback`인 동안 정산된 라운드를 숨기게 합니다.\n\n어느 쪽이든 실제 `ClubLink` 연결을 거치는 사례로 확인하세요. 지금 컴포넌트 테스트는 글자만 돌려주는 `clubLink`를 넘겨 이 경로가 실행되지 않습니다."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/features/match-viewer/ui/stagedPitch.test.ts:326-327 (T1231)",
+              "message": "창을 닫은 직후 `click('16×')`를 누릅니다. 속도 버튼은 `setPaused(false)`를 호출하므로, `closeTable`에서 `release()`가 빠져도 이 테스트는 통과합니다. acceptance 3의 '창이 경기를 멈추고 다시 이어 준다' 중 재개가 검증되지 않았습니다. 닫은 뒤 속도 버튼 없이 시간을 진행해 경기 시각이 늘어나는지 확인하세요.\n\n또한 LIVE-3의 '우리 주변이 움직이지 않는 골은 알리지 않는다'와 '같은 분의 여러 골은 한 번에 알린다'를 확인하는 사례가 `liveTable.test.ts`와 컴포넌트 테스트 어디에도 없습니다. 순수 함수 사례 두 개를 추가하세요."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/lib/liveTable.ts:146 (T1231)",
+              "message": "90분 골로 처음 최고 순위에 오르면 `duration`이 0이 됩니다. 경기 뒤 요약이 '최고 N위를 0분 동안 유지했고'로 나옵니다. 이 경우에 쓸 문장이나 시간 계산 규칙을 따로 두세요."
+            }
+          ],
+          "commit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+          "baseCommit": "b260537c46afff353e184715f33d5b6064957457",
+          "submissionId": "1307a0c3-5b7f-4529-8169-d7fcc8652c4b",
+          "createdAt": "2026-12-22T07:06:28.459Z",
+          "finishedAt": "2026-12-22T07:16:58.942Z",
+          "invalidatedAt": "2026-12-22T07:16:59.086Z",
+          "invalidationReason": "correction assigned"
+        },
+        {
+          "id": "1bbd5fd1-e1b9-4cde-9773-550dfe84fc18",
+          "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1231(커밋 4ba9ce045, 기준 1bf76367d)은 아직 승인하지 않습니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 순위표 창을 열 수 있으며, 경기 뒤에는 순위 흐름을 볼 수 있습니다.\n\n이전 리뷰 지적 4건은 모두 해결됐습니다.\n- 번역 틀: 기존 원문에 실제 형태의 값을 넣은 표본 208,620개에서 기준 커밋과 번역 선택 차이가 0건입니다.\n- 구단 이름: 경기가 끝나기 전에는 일반 글자로 표시합니다(개정된 LIVE-4).\n- 검사: 창을 닫은 뒤 경기가 다시 흐르는지와 알림 조건 두 가지가 추가됐습니다.\n- 종료 휘슬 문구: 추가됐습니다.\n\n수정이 필요한 이유: 휴대폰 폭에서는 득점 알림의 '우리 팀 순위' 부분이 잘려 보이지 않습니다. CSS와 글꼴 크기로 계산한 결과이며 화면에서 본 것은 아닙니다.\n\n확인 범위: 테스트와 브라우저는 실행하지 않고, 코드·읽기 전용 재현·작업자 검사 기록으로 봤습니다. 제출 커밋의 작업 단계 검사(타입·린트·서식·번역, 단위 테스트 359개 파일 3,251건)는 통과 기록이 있습니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진 코드는 바뀌지 않았습니다. 전체 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:121, LiveLeagueTable.module.css:18 (T1231)",
+              "message": "휴대폰에서 득점 알림의 핵심이 잘립니다. 순위 띠는 한 줄이고 넘치면 말줄임표로 자르는데, 알림 문장은 경기 점수와 우리 팀에 미친 영향이 뒤쪽에 옵니다.\n\n재현 조건: 360px 폭에서 다른 구장 골로 알림이 뜨는 경우입니다.\n- 한국어 팩으로 만든 예: `67분 · LO3 득점. LO3 1 – 0 MA2. 우리 팀 5위 (-1).`\n- 본문 15px에서 이 문장은 약 300~330px입니다.\n- 제목 `실시간 5위 (-1)`을 빼고 남는 폭은 약 210~240px입니다. 390px 화면에서도 모자랍니다.\n- 따라서 `우리 팀 5위 (-1)`은 통째로 잘리고 점수도 일부 잘립니다.\n\n구단 약칭은 이미 3~4자라 이름을 줄여서는 해결되지 않습니다. 같은 분에 여러 골이 나거나 영어·독일어 문장이면 더 깁니다. 잘린 알림 문장을 화면에서 다시 읽을 곳은 없고, 전체 문장은 화면 낭독기에만 전달됩니다. 제목의 순위 변화는 경기 전 대비라 이 골의 영향과 다릅니다. LIVE-3의 '득점 구단, 그 경기 점수, 우리에게 미친 영향을 알린다'를 충족하지 못합니다.\n\n근거 수준: 브라우저 관찰이 아니라 CSS와 글꼴 크기로 계산한 값입니다.\n\n수정: 띠에 쓸 짧은 알림 문구를 새 메시지로 12개 언어팩에 추가하세요(예: `67′ LO3 1–0 MA2 · 5위 ▼1`). 전체 문장은 화면 낭독용 알림에 그대로 두세요. 컴포넌트 테스트에서 띠에 보이는 글자에 점수와 영향이 짧은 형식으로 담기는지 확인하세요."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:133 (T1231)",
+              "message": "순위표 창의 승점 열 제목이 발롱도르 점수용 `copy.BallonDorView.e5f25ab092`입니다. 한국어로는 '포인트', 일본어로는 'ポイント'로 보입니다. 다른 리그 순위표는 `copy.ClubTrends.e8fd75919a`('승점', '勝点')를 씁니다. 이 ID로 바꾸세요."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/ssot/LIVE.md:16 (T1231, 기획 인계)",
+              "message": "T1231 진행 중 커밋 d306fcdcc에서 LIVE-4에 구단 이름 예외가 추가됐지만, 문서는 r1 그대로이고 변경 기록(chg) 줄이 없습니다. `spec/FORMAT.md`는 정책이 바뀔 때마다 판 번호를 올리고 기록을 남기게 합니다. 작업자가 고칠 코드가 아니라 gusta-update-ssot로 인계할 사항입니다."
+            }
+          ],
+          "commit": "4ba9ce045a4fb15f5a8137d3a8392870772cd79a",
+          "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+          "submissionId": "c366c594-ca8e-48e9-8a28-fde2f85bcc5b",
+          "createdAt": "2026-12-22T07:45:01.797Z",
+          "finishedAt": "2026-12-22T07:53:42.653Z",
+          "invalidatedAt": "2026-12-22T07:53:42.803Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T1231",
+          "commit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f",
+          "at": "2026-12-22T08:03:17.166Z",
+          "verification": [
+            {
+              "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+              "startedAt": "2026-12-22T07:59:54.398Z",
+              "finishedAt": "2026-12-22T08:03:16.992Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+          "startedAt": "2026-12-22T07:59:54.398Z",
+          "finishedAt": "2026-12-22T08:03:16.992Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "gusta lint && pnpm exec vitest run --project unit liveTable match-viewer LiveSeason",
+          "startedAt": "2026-12-22T08:12:25.610Z",
+          "finishedAt": "2026-12-22T08:12:35.780Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 866,
+      "at": "2026-12-22T06:47:00.734Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fn22k6p4-1",
+        "branch": "yammy/fn22k6p4/1",
+        "status": "preparing",
+        "createdAt": "2026-12-22T06:47:00.680Z",
+        "limits": {
+          "workers": 1,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1231"
+        ]
+      }
+    },
+    {
+      "sequence": 867,
+      "at": "2026-12-22T06:47:00.822Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 868,
+      "at": "2026-12-22T06:47:11.862Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "4abd2753-2456-4568-a2c6-1764bcf8789c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T06:47:11.831Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 869,
+      "at": "2026-12-22T06:47:12.297Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "4abd2753-2456-4568-a2c6-1764bcf8789c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T06:47:11.831Z",
+          "stoppedAt": "2026-12-22T06:47:12.297Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 870,
+      "at": "2026-12-22T06:47:56.663Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "112b24b9-c5ab-475c-bc82-e433f65c75da",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T06:47:56.633Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 871,
+      "at": "2026-12-22T06:47:56.866Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+        "group": "fn22k6p4-1",
+        "taskId": "T1231",
+        "tasks": [
+          "T1231"
+        ],
+        "lane": null,
+        "owner": "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1",
+        "contributors": [
+          "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T06:47:56.866Z",
+        "startCommit": "9deecb9e7bee6449140c6c7ff77d2a0119537f6f"
+      }
+    },
+    {
+      "sequence": 872,
+      "at": "2026-12-22T06:48:02.790Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 873,
+      "at": "2026-12-22T06:48:07.797Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "2851bbf6-b3be-4de2-8469-50994f982dc7",
+          "runner": "112b24b9-c5ab-475c-bc82-e433f65c75da",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T06:48:07.797Z"
+        }
+      }
+    },
+    {
+      "sequence": 874,
+      "at": "2026-12-22T06:48:07.870Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "2851bbf6-b3be-4de2-8469-50994f982dc7",
+          "runner": "112b24b9-c5ab-475c-bc82-e433f65c75da",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T06:48:07.797Z"
+        }
+      }
+    },
+    {
+      "sequence": 875,
+      "at": "2026-12-22T06:59:48.494Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 876,
+      "at": "2026-12-22T06:59:48.607Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T1231: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+      }
+    },
+    {
+      "sequence": 877,
+      "at": "2026-12-22T06:59:48.703Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "2851bbf6-b3be-4de2-8469-50994f982dc7",
+          "runner": "112b24b9-c5ab-475c-bc82-e433f65c75da",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T06:48:07.797Z",
+          "finishedAt": "2026-12-22T06:59:48.703Z",
+          "error": "T1231: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요.",
+          "summary": "T1231의 실시간 리그 순위, 타 구장 득점 알림, 경기 중 순위표, 경기 후 순위 그래프를 구현했습니다. 린트·서식·12개 로케일 검증이 통과했고, 최초에 실패한 타입 검사와 극장 단위 테스트도 수정 후 통과했습니다. 헬퍼와 로컬 정산의 동일성 검증, 빌드, 배치는 공동 최종 게이트에 위임했습니다. 중복 클럽 라운드는 별도로 실행 검증하지 않았으며 브라우저와 E2E는 실행하지 않았습니다. 상세 결과는 T1231 태스크 문서에 기록했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 878,
+      "at": "2026-12-22T06:59:49.230Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "112b24b9-c5ab-475c-bc82-e433f65c75da",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T06:47:56.633Z",
+          "stoppedAt": "2026-12-22T06:59:49.230Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+              "role": "worker",
+              "error": "T1231: 태스크 acceptance를 실제로 확인하고 모두 [v]로 기록하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 879,
+      "at": "2026-12-22T07:00:16.710Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 880,
+      "at": "2026-12-22T07:00:19.254Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "d333d7dd-34cb-4dc2-b840-334751613da4",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:00:19.205Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 881,
+      "at": "2026-12-22T07:00:19.372Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "d333d7dd-34cb-4dc2-b840-334751613da4/worker-1",
+        "contributors": [
+          "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1",
+          "d333d7dd-34cb-4dc2-b840-334751613da4/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 882,
+      "at": "2026-12-22T07:00:19.570Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+      }
+    },
+    {
+      "sequence": 883,
+      "at": "2026-12-22T07:00:20.097Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "d333d7dd-34cb-4dc2-b840-334751613da4",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:00:19.205Z",
+          "stoppedAt": "2026-12-22T07:00:20.097Z",
+          "dispatched": 0,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+              "role": "worker",
+              "error": "미커밋·미추적 변경이 있습니다. 해당 작업을 먼저 정리하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 884,
+      "at": "2026-12-22T07:00:33.771Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 885,
+      "at": "2026-12-22T07:00:36.063Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:00:36.021Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 886,
+      "at": "2026-12-22T07:00:36.190Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "b7928747-047a-4aab-a64f-70879dd82d9c/worker-1",
+        "contributors": [
+          "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1",
+          "d333d7dd-34cb-4dc2-b840-334751613da4/worker-1",
+          "b7928747-047a-4aab-a64f-70879dd82d9c/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 887,
+      "at": "2026-12-22T07:00:42.724Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "e37ac25e-4ba3-4ffa-9663-04e1025bf83e",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T07:00:42.724Z"
+        }
+      }
+    },
+    {
+      "sequence": 888,
+      "at": "2026-12-22T07:00:42.897Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "e37ac25e-4ba3-4ffa-9663-04e1025bf83e",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T07:00:42.724Z"
+        }
+      }
+    },
+    {
+      "sequence": 889,
+      "at": "2026-12-22T07:03:06.571Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 890,
+      "at": "2026-12-22T07:03:06.935Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 891,
+      "at": "2026-12-22T07:03:07.046Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 892,
+      "at": "2026-12-22T07:06:28.163Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+        "submittedBase": "b260537c46afff353e184715f33d5b6064957457",
+        "submissionId": "1307a0c3-5b7f-4529-8169-d7fcc8652c4b",
+        "submittedAt": "2026-12-22T07:06:28.163Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1231",
+            "commit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+            "at": "2026-12-22T07:06:28.133Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+                "startedAt": "2026-12-22T07:03:07.219Z",
+                "finishedAt": "2026-12-22T07:06:27.987Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+            "startedAt": "2026-12-22T07:03:07.219Z",
+            "finishedAt": "2026-12-22T07:06:27.987Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 893,
+      "at": "2026-12-22T07:06:28.213Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "e37ac25e-4ba3-4ffa-9663-04e1025bf83e",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T07:00:42.724Z",
+          "finishedAt": "2026-12-22T07:06:28.213Z",
+          "error": null,
+          "summary": "T1231의 첫 번째 완료 기준을 검증하고 [v]로 표시했습니다. 지정된 통합 테스트 2건이 통과했습니다. 헬퍼와 로컬 계산의 월드·관전 기록이 일치했고, 중복 클럽 라운드와 관전한 컵 경기에는 `elsewhere`가 전달되지 않았습니다. 타입·린트·서식·i18n 검사도 통과했습니다. 이번 변경의 영향 범위에 실행할 단위 테스트는 없었습니다. 빌드와 전체 테스트는 공동 최종 게이트에 위임했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 894,
+      "at": "2026-12-22T07:06:28.459Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1a5c7a8c-5168-4607-903e-e6b0ea4dc51f",
+          "owner": "b7928747-047a-4aab-a64f-70879dd82d9c/reviewer-1",
+          "status": "reviewing",
+          "commit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+          "baseCommit": "b260537c46afff353e184715f33d5b6064957457",
+          "submissionId": "1307a0c3-5b7f-4529-8169-d7fcc8652c4b",
+          "createdAt": "2026-12-22T07:06:28.459Z"
+        }
+      }
+    },
+    {
+      "sequence": 895,
+      "at": "2026-12-22T07:06:32.534Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "c6343976-239b-413b-87fd-ef6ad34ae92f",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T07:06:32.534Z"
+        }
+      }
+    },
+    {
+      "sequence": 896,
+      "at": "2026-12-22T07:06:32.601Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "c6343976-239b-413b-87fd-ef6ad34ae92f",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T07:06:32.534Z"
+        }
+      }
+    },
+    {
+      "sequence": 897,
+      "at": "2026-12-22T07:16:58.942Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T1231(커밋 b8470b273, 기준 b260537c4)은 승인하지 않습니다. 가능해진 것은 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 경기 뒤 순위 흐름을 보는 기능입니다. 고쳐야 할 이유는 두 가지입니다. 새 문구 틀 때문에 한국어 외 언어의 기존 해설·뉴스 번역이 깨지고, 순위표의 구단 이름을 누르면 경기 중에 최종 결과가 보입니다. 엔진 캡처, 순위 계산, 저장 제외에서는 결함을 찾지 못했습니다. 테스트와 브라우저는 실행하지 않았고, 코드와 작업자 검사 기록, 읽기 전용 재현으로 확인했습니다. 통합 테스트와 batch는 코디네이터 게이트에 남아 있고, 360px 휴대폰 배치는 관찰하지 않았습니다.",
+        "review": {
+          "id": "1a5c7a8c-5168-4607-903e-e6b0ea4dc51f",
+          "owner": "b7928747-047a-4aab-a64f-70879dd82d9c/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1231(커밋 b8470b273, 기준 b260537c4)은 승인하지 않습니다. 가능해진 것은 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 경기 뒤 순위 흐름을 보는 기능입니다. 고쳐야 할 이유는 두 가지입니다. 새 문구 틀 때문에 한국어 외 언어의 기존 해설·뉴스 번역이 깨지고, 순위표의 구단 이름을 누르면 경기 중에 최종 결과가 보입니다. 엔진 캡처, 순위 계산, 저장 제외에서는 결함을 찾지 못했습니다. 테스트와 브라우저는 실행하지 않았고, 코드와 작업자 검사 기록, 읽기 전용 재현으로 확인했습니다. 통합 테스트와 batch는 코디네이터 게이트에 남아 있고, 360px 휴대폰 배치는 관찰하지 않았습니다.",
+          "findings": [
+            {
+              "priority": "P1",
+              "where": "packages/contracts/src/source-messages.ts:5 (T1231)",
+              "message": "새 `liveLeague.fixture`(`{home} {score} {away}`)는 고정 글자가 공백뿐인데, `apps/web/src/presentation/text.ts:59-61`에서 번역용 원문 패턴(가중치 2)으로 등록됩니다. 파일 위쪽에 선언돼 같은 가중치의 패턴보다 먼저 맞고, 더 낮은 패턴보다도 앞섭니다. 그래서 공백이 2개 이상인 한국어 조합 문장이 이 틀로 잘립니다. `home`·`away`는 그대로 표시하는 매개변수라 한국어가 남습니다.\n\n재현: text.ts의 매칭 규칙을 옮긴 읽기 전용 스크립트로 base와 head를 en-GB·de-DE 팩에서 비교했습니다.\n- `Harry Kane의 코너킥`: base는 \"Harry Kane's Corners\", head는 번역 없음\n- `원정 York Forge A1전`: base는 \"Away York Forge A1 match\", head는 번역 없음\n- 스로인 해설 줄도 같은 결과\n\n선수는 `이름 성`, 구단은 `도시 용어 A1` 형식이라 흔히 발생합니다. 영향은 한국어 외 11개 언어의 해설과 뉴스 같은 조합 문장입니다. 탐침에서 기존 메시지 65개의 문장을 이 틀이 가로챘습니다. `liveLeague.score`(`{home}–{away}`)도 17개를 가로채며, 이쪽은 출력 변화까지는 확인하지 않았습니다.\n\n수정: 두 조립용 틀을 원문 패턴 등록에서 빼거나, 원문과 12개 팩의 구분자를 다른 원문에 없는 문자(예: U+00A0, 현재 원문에 0건)로 바꾸세요. `text.test.ts`에 위 두 문장이 en-GB로 번역되는 회귀 사례를 추가하세요."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/pages/journal/ui/LiveSeason.tsx:292 (T1231)",
+              "message": "실시간 순위표 창의 구단 이름이 `ClubLink`입니다(`LiveLeagueTable.tsx:139,153-154`). 경기 도중 누르면 구단 시트가 열립니다. 시트의 `SeasonOverview`(`CareerClubDetail.tsx`)는 이미 정산된 `w.tables`·`w.fixtures`를 그대로 보여 주며, 재생이 끝났는지 확인하지 않습니다. 우리 팀을 누르면 이번 경기의 최종 점수와 순위가 나옵니다(코드로 확인, 화면 실행은 안 함). LIVE-2, acceptance 3, `review/live-table-261222`의 '종료 전 정산 표·점수를 읽는 경로 거부'에 어긋납니다.\n\n수정 방향은 둘 중 하나입니다.\n- 종료 전에는 이 창에서 이름만 표시합니다. 다만 WEB-58(모든 구단 이름은 시트를 연다)과 부딪히므로 gusta-update-ssot의 기획 판단이 필요합니다.\n- 시트가 `useUnfinishedPlayback`인 동안 정산된 라운드를 숨기게 합니다.\n\n어느 쪽이든 실제 `ClubLink` 연결을 거치는 사례로 확인하세요. 지금 컴포넌트 테스트는 글자만 돌려주는 `clubLink`를 넘겨 이 경로가 실행되지 않습니다."
+            },
+            {
+              "priority": "P2",
+              "where": "apps/web/src/features/match-viewer/ui/stagedPitch.test.ts:326-327 (T1231)",
+              "message": "창을 닫은 직후 `click('16×')`를 누릅니다. 속도 버튼은 `setPaused(false)`를 호출하므로, `closeTable`에서 `release()`가 빠져도 이 테스트는 통과합니다. acceptance 3의 '창이 경기를 멈추고 다시 이어 준다' 중 재개가 검증되지 않았습니다. 닫은 뒤 속도 버튼 없이 시간을 진행해 경기 시각이 늘어나는지 확인하세요.\n\n또한 LIVE-3의 '우리 주변이 움직이지 않는 골은 알리지 않는다'와 '같은 분의 여러 골은 한 번에 알린다'를 확인하는 사례가 `liveTable.test.ts`와 컴포넌트 테스트 어디에도 없습니다. 순수 함수 사례 두 개를 추가하세요."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/lib/liveTable.ts:146 (T1231)",
+              "message": "90분 골로 처음 최고 순위에 오르면 `duration`이 0이 됩니다. 경기 뒤 요약이 '최고 N위를 0분 동안 유지했고'로 나옵니다. 이 경우에 쓸 문장이나 시간 계산 규칙을 따로 두세요."
+            }
+          ],
+          "commit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+          "baseCommit": "b260537c46afff353e184715f33d5b6064957457",
+          "submissionId": "1307a0c3-5b7f-4529-8169-d7fcc8652c4b",
+          "createdAt": "2026-12-22T07:06:28.459Z",
+          "finishedAt": "2026-12-22T07:16:58.942Z"
+        }
+      }
+    },
+    {
+      "sequence": 898,
+      "at": "2026-12-22T07:16:59.003Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "c6343976-239b-413b-87fd-ef6ad34ae92f",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T07:06:32.534Z",
+          "finishedAt": "2026-12-22T07:16:59.003Z",
+          "error": null,
+          "summary": "T1231(커밋 b8470b273, 기준 b260537c4)은 승인하지 않습니다. 가능해진 것은 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 경기 뒤 순위 흐름을 보는 기능입니다. 고쳐야 할 이유는 두 가지입니다. 새 문구 틀 때문에 한국어 외 언어의 기존 해설·뉴스 번역이 깨지고, 순위표의 구단 이름을 누르면 경기 중에 최종 결과가 보입니다. 엔진 캡처, 순위 계산, 저장 제외에서는 결함을 찾지 못했습니다. 테스트와 브라우저는 실행하지 않았고, 코드와 작업자 검사 기록, 읽기 전용 재현으로 확인했습니다. 통합 테스트와 batch는 코디네이터 게이트에 남아 있고, 360px 휴대폰 배치는 관찰하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 899,
+      "at": "2026-12-22T07:16:59.086Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1a5c7a8c-5168-4607-903e-e6b0ea4dc51f",
+            "owner": "b7928747-047a-4aab-a64f-70879dd82d9c/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1231(커밋 b8470b273, 기준 b260537c4)은 승인하지 않습니다. 가능해진 것은 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 경기 뒤 순위 흐름을 보는 기능입니다. 고쳐야 할 이유는 두 가지입니다. 새 문구 틀 때문에 한국어 외 언어의 기존 해설·뉴스 번역이 깨지고, 순위표의 구단 이름을 누르면 경기 중에 최종 결과가 보입니다. 엔진 캡처, 순위 계산, 저장 제외에서는 결함을 찾지 못했습니다. 테스트와 브라우저는 실행하지 않았고, 코드와 작업자 검사 기록, 읽기 전용 재현으로 확인했습니다. 통합 테스트와 batch는 코디네이터 게이트에 남아 있고, 360px 휴대폰 배치는 관찰하지 않았습니다.",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "packages/contracts/src/source-messages.ts:5 (T1231)",
+                "message": "새 `liveLeague.fixture`(`{home} {score} {away}`)는 고정 글자가 공백뿐인데, `apps/web/src/presentation/text.ts:59-61`에서 번역용 원문 패턴(가중치 2)으로 등록됩니다. 파일 위쪽에 선언돼 같은 가중치의 패턴보다 먼저 맞고, 더 낮은 패턴보다도 앞섭니다. 그래서 공백이 2개 이상인 한국어 조합 문장이 이 틀로 잘립니다. `home`·`away`는 그대로 표시하는 매개변수라 한국어가 남습니다.\n\n재현: text.ts의 매칭 규칙을 옮긴 읽기 전용 스크립트로 base와 head를 en-GB·de-DE 팩에서 비교했습니다.\n- `Harry Kane의 코너킥`: base는 \"Harry Kane's Corners\", head는 번역 없음\n- `원정 York Forge A1전`: base는 \"Away York Forge A1 match\", head는 번역 없음\n- 스로인 해설 줄도 같은 결과\n\n선수는 `이름 성`, 구단은 `도시 용어 A1` 형식이라 흔히 발생합니다. 영향은 한국어 외 11개 언어의 해설과 뉴스 같은 조합 문장입니다. 탐침에서 기존 메시지 65개의 문장을 이 틀이 가로챘습니다. `liveLeague.score`(`{home}–{away}`)도 17개를 가로채며, 이쪽은 출력 변화까지는 확인하지 않았습니다.\n\n수정: 두 조립용 틀을 원문 패턴 등록에서 빼거나, 원문과 12개 팩의 구분자를 다른 원문에 없는 문자(예: U+00A0, 현재 원문에 0건)로 바꾸세요. `text.test.ts`에 위 두 문장이 en-GB로 번역되는 회귀 사례를 추가하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/journal/ui/LiveSeason.tsx:292 (T1231)",
+                "message": "실시간 순위표 창의 구단 이름이 `ClubLink`입니다(`LiveLeagueTable.tsx:139,153-154`). 경기 도중 누르면 구단 시트가 열립니다. 시트의 `SeasonOverview`(`CareerClubDetail.tsx`)는 이미 정산된 `w.tables`·`w.fixtures`를 그대로 보여 주며, 재생이 끝났는지 확인하지 않습니다. 우리 팀을 누르면 이번 경기의 최종 점수와 순위가 나옵니다(코드로 확인, 화면 실행은 안 함). LIVE-2, acceptance 3, `review/live-table-261222`의 '종료 전 정산 표·점수를 읽는 경로 거부'에 어긋납니다.\n\n수정 방향은 둘 중 하나입니다.\n- 종료 전에는 이 창에서 이름만 표시합니다. 다만 WEB-58(모든 구단 이름은 시트를 연다)과 부딪히므로 gusta-update-ssot의 기획 판단이 필요합니다.\n- 시트가 `useUnfinishedPlayback`인 동안 정산된 라운드를 숨기게 합니다.\n\n어느 쪽이든 실제 `ClubLink` 연결을 거치는 사례로 확인하세요. 지금 컴포넌트 테스트는 글자만 돌려주는 `clubLink`를 넘겨 이 경로가 실행되지 않습니다."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/features/match-viewer/ui/stagedPitch.test.ts:326-327 (T1231)",
+                "message": "창을 닫은 직후 `click('16×')`를 누릅니다. 속도 버튼은 `setPaused(false)`를 호출하므로, `closeTable`에서 `release()`가 빠져도 이 테스트는 통과합니다. acceptance 3의 '창이 경기를 멈추고 다시 이어 준다' 중 재개가 검증되지 않았습니다. 닫은 뒤 속도 버튼 없이 시간을 진행해 경기 시각이 늘어나는지 확인하세요.\n\n또한 LIVE-3의 '우리 주변이 움직이지 않는 골은 알리지 않는다'와 '같은 분의 여러 골은 한 번에 알린다'를 확인하는 사례가 `liveTable.test.ts`와 컴포넌트 테스트 어디에도 없습니다. 순수 함수 사례 두 개를 추가하세요."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/entities/league/lib/liveTable.ts:146 (T1231)",
+                "message": "90분 골로 처음 최고 순위에 오르면 `duration`이 0이 됩니다. 경기 뒤 요약이 '최고 N위를 0분 동안 유지했고'로 나옵니다. 이 경우에 쓸 문장이나 시간 계산 규칙을 따로 두세요."
+              }
+            ],
+            "commit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+            "baseCommit": "b260537c46afff353e184715f33d5b6064957457",
+            "submissionId": "1307a0c3-5b7f-4529-8169-d7fcc8652c4b",
+            "createdAt": "2026-12-22T07:06:28.459Z",
+            "finishedAt": "2026-12-22T07:16:58.942Z",
+            "invalidatedAt": "2026-12-22T07:16:59.086Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 900,
+      "at": "2026-12-22T07:16:59.369Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f5ac64e4-5fe3-423f-97ee-926e0eb78bc6",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T07:16:59.369Z"
+        }
+      }
+    },
+    {
+      "sequence": 901,
+      "at": "2026-12-22T07:16:59.442Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "f5ac64e4-5fe3-423f-97ee-926e0eb78bc6",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T07:16:59.369Z"
+        }
+      }
+    },
+    {
+      "sequence": 902,
+      "at": "2026-12-22T07:22:57.075Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 관전 중 구단 시트의 미공개 순위와 점수를 숨기기 위해 T1231의 수정 범위를 어떻게 정할까요?"
+      }
+    },
+    {
+      "sequence": 903,
+      "at": "2026-12-22T07:22:57.138Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "f5ac64e4-5fe3-423f-97ee-926e0eb78bc6",
+          "runner": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T07:16:59.369Z",
+          "finishedAt": "2026-12-22T07:22:57.138Z",
+          "error": null,
+          "summary": "기존 해설·뉴스 번역 회귀를 수정하고, 순위표를 닫은 뒤의 재생 재개와 타 구장 득점 알림의 제외·합산 조건을 검증했습니다. 종료 휘슬에 처음 최고 순위에 오른 경우의 문구도 수정했습니다. 태스크 검사와 영향 범위 단위 테스트 3,251건이 통과했습니다. 구단 시트의 최종 결과 노출은 수정 범위 결정이 필요해 완료 기준을 미체크로 남겼습니다. 빌드·통합·전체 테스트는 공동 최종 게이트에 위임했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 904,
+      "at": "2026-12-22T07:22:57.562Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:00:36.021Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T07:22:57.534Z",
+            "deadlineAt": "2026-12-22T07:37:56.806Z",
+            "attempts": [
+              {
+                "attempt": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+                "taskId": "T1231",
+                "question": "관전 중 구단 시트의 미공개 순위와 점수를 숨기기 위해 T1231의 수정 범위를 어떻게 정할까요?",
+                "requestedAt": "2026-12-22T07:22:57.075Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 905,
+      "at": "2026-12-22T07:37:57.311Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "b7928747-047a-4aab-a64f-70879dd82d9c",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:00:36.021Z",
+          "stoppedAt": "2026-12-22T07:37:57.310Z",
+          "dispatched": 3,
+          "outcome": "decision-wait",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T07:22:57.534Z",
+            "deadlineAt": "2026-12-22T07:37:56.806Z",
+            "attempts": [
+              {
+                "attempt": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+                "taskId": "T1231",
+                "question": "관전 중 구단 시트의 미공개 순위와 점수를 숨기기 위해 T1231의 수정 범위를 어떻게 정할까요?",
+                "requestedAt": "2026-12-22T07:22:57.075Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 906,
+      "at": "2026-12-22T07:38:21.617Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 907,
+      "at": "2026-12-22T07:38:23.202Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:38:23.169Z",
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 908,
+      "at": "2026-12-22T07:38:23.300Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3/worker-1",
+        "contributors": [
+          "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1",
+          "d333d7dd-34cb-4dc2-b840-334751613da4/worker-1",
+          "b7928747-047a-4aab-a64f-70879dd82d9c/worker-1",
+          "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 909,
+      "at": "2026-12-22T07:38:29.012Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "6ba7f61b-a7ec-4f0a-8cf3-1665e507b0ba",
+          "runner": "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T07:38:29.012Z"
+        }
+      }
+    },
+    {
+      "sequence": 910,
+      "at": "2026-12-22T07:38:29.124Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "6ba7f61b-a7ec-4f0a-8cf3-1665e507b0ba",
+          "runner": "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T07:38:29.012Z"
+        }
+      }
+    },
+    {
+      "sequence": 911,
+      "at": "2026-12-22T07:41:23.467Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 912,
+      "at": "2026-12-22T07:41:23.576Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T1231: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+      }
+    },
+    {
+      "sequence": 913,
+      "at": "2026-12-22T07:41:23.683Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "6ba7f61b-a7ec-4f0a-8cf3-1665e507b0ba",
+          "runner": "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T07:38:29.012Z",
+          "finishedAt": "2026-12-22T07:41:23.683Z",
+          "error": "T1231: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+          "summary": "개정된 LIVE-4에 따라 경기 종료 전 실시간 순위표의 구단 이름을 일반 텍스트로 표시했습니다. 실제 ClubLink를 넘긴 컴포넌트 테스트에서 종료 전에는 구단 시트 제어가 없고, 결과 공개 후에는 링크가 표시됨을 확인했습니다. 태스크 검사와 영향 범위 단위 테스트 285건이 통과했습니다. T1231의 모든 완료 기준을 체크했으며, 빌드·통합·전체 테스트는 공동 최종 게이트에 위임했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 914,
+      "at": "2026-12-22T07:41:24.113Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:38:23.169Z",
+          "stoppedAt": "2026-12-22T07:41:24.113Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+              "role": "worker",
+              "error": "T1231: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 915,
+      "at": "2026-12-22T07:41:46.055Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 916,
+      "at": "2026-12-22T07:41:46.300Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 917,
+      "at": "2026-12-22T07:45:00.008Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submittedBase": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+        "submissionId": "c366c594-ca8e-48e9-8a28-fde2f85bcc5b",
+        "submittedAt": "2026-12-22T07:45:00.008Z",
+        "steps": [
+          {
+            "taskId": "T1231",
+            "commit": "4ba9ce045a4fb15f5a8137d3a8392870772cd79a",
+            "at": "2026-12-22T07:44:59.970Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+                "startedAt": "2026-12-22T07:41:46.457Z",
+                "finishedAt": "2026-12-22T07:44:59.807Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+            "startedAt": "2026-12-22T07:41:46.457Z",
+            "finishedAt": "2026-12-22T07:44:59.807Z"
+          }
+        ],
+        "verifiedCommit": "4ba9ce045a4fb15f5a8137d3a8392870772cd79a"
+      }
+    },
+    {
+      "sequence": 918,
+      "at": "2026-12-22T07:45:01.452Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:45:01.422Z",
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 919,
+      "at": "2026-12-22T07:45:01.797Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1bbd5fd1-e1b9-4cde-9773-550dfe84fc18",
+          "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+          "status": "reviewing",
+          "commit": "4ba9ce045a4fb15f5a8137d3a8392870772cd79a",
+          "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+          "submissionId": "c366c594-ca8e-48e9-8a28-fde2f85bcc5b",
+          "createdAt": "2026-12-22T07:45:01.797Z"
+        }
+      }
+    },
+    {
+      "sequence": 920,
+      "at": "2026-12-22T07:45:11.017Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b07e6938-64bc-4647-ae4f-380fa1202328",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T07:45:11.017Z"
+        }
+      }
+    },
+    {
+      "sequence": 921,
+      "at": "2026-12-22T07:45:11.082Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "b07e6938-64bc-4647-ae4f-380fa1202328",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T07:45:11.017Z"
+        }
+      }
+    },
+    {
+      "sequence": 922,
+      "at": "2026-12-22T07:53:42.653Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T1231(커밋 4ba9ce045, 기준 1bf76367d)은 아직 승인하지 않습니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 순위표 창을 열 수 있으며, 경기 뒤에는 순위 흐름을 볼 수 있습니다.\n\n이전 리뷰 지적 4건은 모두 해결됐습니다.\n- 번역 틀: 기존 원문에 실제 형태의 값을 넣은 표본 208,620개에서 기준 커밋과 번역 선택 차이가 0건입니다.\n- 구단 이름: 경기가 끝나기 전에는 일반 글자로 표시합니다(개정된 LIVE-4).\n- 검사: 창을 닫은 뒤 경기가 다시 흐르는지와 알림 조건 두 가지가 추가됐습니다.\n- 종료 휘슬 문구: 추가됐습니다.\n\n수정이 필요한 이유: 휴대폰 폭에서는 득점 알림의 '우리 팀 순위' 부분이 잘려 보이지 않습니다. CSS와 글꼴 크기로 계산한 결과이며 화면에서 본 것은 아닙니다.\n\n확인 범위: 테스트와 브라우저는 실행하지 않고, 코드·읽기 전용 재현·작업자 검사 기록으로 봤습니다. 제출 커밋의 작업 단계 검사(타입·린트·서식·번역, 단위 테스트 359개 파일 3,251건)는 통과 기록이 있습니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진 코드는 바뀌지 않았습니다. 전체 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다.",
+        "review": {
+          "id": "1bbd5fd1-e1b9-4cde-9773-550dfe84fc18",
+          "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1231(커밋 4ba9ce045, 기준 1bf76367d)은 아직 승인하지 않습니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 순위표 창을 열 수 있으며, 경기 뒤에는 순위 흐름을 볼 수 있습니다.\n\n이전 리뷰 지적 4건은 모두 해결됐습니다.\n- 번역 틀: 기존 원문에 실제 형태의 값을 넣은 표본 208,620개에서 기준 커밋과 번역 선택 차이가 0건입니다.\n- 구단 이름: 경기가 끝나기 전에는 일반 글자로 표시합니다(개정된 LIVE-4).\n- 검사: 창을 닫은 뒤 경기가 다시 흐르는지와 알림 조건 두 가지가 추가됐습니다.\n- 종료 휘슬 문구: 추가됐습니다.\n\n수정이 필요한 이유: 휴대폰 폭에서는 득점 알림의 '우리 팀 순위' 부분이 잘려 보이지 않습니다. CSS와 글꼴 크기로 계산한 결과이며 화면에서 본 것은 아닙니다.\n\n확인 범위: 테스트와 브라우저는 실행하지 않고, 코드·읽기 전용 재현·작업자 검사 기록으로 봤습니다. 제출 커밋의 작업 단계 검사(타입·린트·서식·번역, 단위 테스트 359개 파일 3,251건)는 통과 기록이 있습니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진 코드는 바뀌지 않았습니다. 전체 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:121, LiveLeagueTable.module.css:18 (T1231)",
+              "message": "휴대폰에서 득점 알림의 핵심이 잘립니다. 순위 띠는 한 줄이고 넘치면 말줄임표로 자르는데, 알림 문장은 경기 점수와 우리 팀에 미친 영향이 뒤쪽에 옵니다.\n\n재현 조건: 360px 폭에서 다른 구장 골로 알림이 뜨는 경우입니다.\n- 한국어 팩으로 만든 예: `67분 · LO3 득점. LO3 1 – 0 MA2. 우리 팀 5위 (-1).`\n- 본문 15px에서 이 문장은 약 300~330px입니다.\n- 제목 `실시간 5위 (-1)`을 빼고 남는 폭은 약 210~240px입니다. 390px 화면에서도 모자랍니다.\n- 따라서 `우리 팀 5위 (-1)`은 통째로 잘리고 점수도 일부 잘립니다.\n\n구단 약칭은 이미 3~4자라 이름을 줄여서는 해결되지 않습니다. 같은 분에 여러 골이 나거나 영어·독일어 문장이면 더 깁니다. 잘린 알림 문장을 화면에서 다시 읽을 곳은 없고, 전체 문장은 화면 낭독기에만 전달됩니다. 제목의 순위 변화는 경기 전 대비라 이 골의 영향과 다릅니다. LIVE-3의 '득점 구단, 그 경기 점수, 우리에게 미친 영향을 알린다'를 충족하지 못합니다.\n\n근거 수준: 브라우저 관찰이 아니라 CSS와 글꼴 크기로 계산한 값입니다.\n\n수정: 띠에 쓸 짧은 알림 문구를 새 메시지로 12개 언어팩에 추가하세요(예: `67′ LO3 1–0 MA2 · 5위 ▼1`). 전체 문장은 화면 낭독용 알림에 그대로 두세요. 컴포넌트 테스트에서 띠에 보이는 글자에 점수와 영향이 짧은 형식으로 담기는지 확인하세요."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:133 (T1231)",
+              "message": "순위표 창의 승점 열 제목이 발롱도르 점수용 `copy.BallonDorView.e5f25ab092`입니다. 한국어로는 '포인트', 일본어로는 'ポイント'로 보입니다. 다른 리그 순위표는 `copy.ClubTrends.e8fd75919a`('승점', '勝点')를 씁니다. 이 ID로 바꾸세요."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/ssot/LIVE.md:16 (T1231, 기획 인계)",
+              "message": "T1231 진행 중 커밋 d306fcdcc에서 LIVE-4에 구단 이름 예외가 추가됐지만, 문서는 r1 그대로이고 변경 기록(chg) 줄이 없습니다. `spec/FORMAT.md`는 정책이 바뀔 때마다 판 번호를 올리고 기록을 남기게 합니다. 작업자가 고칠 코드가 아니라 gusta-update-ssot로 인계할 사항입니다."
+            }
+          ],
+          "commit": "4ba9ce045a4fb15f5a8137d3a8392870772cd79a",
+          "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+          "submissionId": "c366c594-ca8e-48e9-8a28-fde2f85bcc5b",
+          "createdAt": "2026-12-22T07:45:01.797Z",
+          "finishedAt": "2026-12-22T07:53:42.653Z"
+        }
+      }
+    },
+    {
+      "sequence": 923,
+      "at": "2026-12-22T07:53:42.711Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "b07e6938-64bc-4647-ae4f-380fa1202328",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T07:45:11.017Z",
+          "finishedAt": "2026-12-22T07:53:42.711Z",
+          "error": null,
+          "summary": "T1231(커밋 4ba9ce045, 기준 1bf76367d)은 아직 승인하지 않습니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 순위표 창을 열 수 있으며, 경기 뒤에는 순위 흐름을 볼 수 있습니다.\n\n이전 리뷰 지적 4건은 모두 해결됐습니다.\n- 번역 틀: 기존 원문에 실제 형태의 값을 넣은 표본 208,620개에서 기준 커밋과 번역 선택 차이가 0건입니다.\n- 구단 이름: 경기가 끝나기 전에는 일반 글자로 표시합니다(개정된 LIVE-4).\n- 검사: 창을 닫은 뒤 경기가 다시 흐르는지와 알림 조건 두 가지가 추가됐습니다.\n- 종료 휘슬 문구: 추가됐습니다.\n\n수정이 필요한 이유: 휴대폰 폭에서는 득점 알림의 '우리 팀 순위' 부분이 잘려 보이지 않습니다. CSS와 글꼴 크기로 계산한 결과이며 화면에서 본 것은 아닙니다.\n\n확인 범위: 테스트와 브라우저는 실행하지 않고, 코드·읽기 전용 재현·작업자 검사 기록으로 봤습니다. 제출 커밋의 작업 단계 검사(타입·린트·서식·번역, 단위 테스트 359개 파일 3,251건)는 통과 기록이 있습니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진 코드는 바뀌지 않았습니다. 전체 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다."
+        }
+      }
+    },
+    {
+      "sequence": 924,
+      "at": "2026-12-22T07:53:42.803Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/worker-1",
+        "contributors": [
+          "112b24b9-c5ab-475c-bc82-e433f65c75da/worker-1",
+          "d333d7dd-34cb-4dc2-b840-334751613da4/worker-1",
+          "b7928747-047a-4aab-a64f-70879dd82d9c/worker-1",
+          "4bcd7ff9-dfe5-4848-991c-ae3d3a8ddfe3/worker-1",
+          "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/worker-1"
+        ],
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "1a5c7a8c-5168-4607-903e-e6b0ea4dc51f",
+            "owner": "b7928747-047a-4aab-a64f-70879dd82d9c/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1231(커밋 b8470b273, 기준 b260537c4)은 승인하지 않습니다. 가능해진 것은 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 경기 뒤 순위 흐름을 보는 기능입니다. 고쳐야 할 이유는 두 가지입니다. 새 문구 틀 때문에 한국어 외 언어의 기존 해설·뉴스 번역이 깨지고, 순위표의 구단 이름을 누르면 경기 중에 최종 결과가 보입니다. 엔진 캡처, 순위 계산, 저장 제외에서는 결함을 찾지 못했습니다. 테스트와 브라우저는 실행하지 않았고, 코드와 작업자 검사 기록, 읽기 전용 재현으로 확인했습니다. 통합 테스트와 batch는 코디네이터 게이트에 남아 있고, 360px 휴대폰 배치는 관찰하지 않았습니다.",
+            "findings": [
+              {
+                "priority": "P1",
+                "where": "packages/contracts/src/source-messages.ts:5 (T1231)",
+                "message": "새 `liveLeague.fixture`(`{home} {score} {away}`)는 고정 글자가 공백뿐인데, `apps/web/src/presentation/text.ts:59-61`에서 번역용 원문 패턴(가중치 2)으로 등록됩니다. 파일 위쪽에 선언돼 같은 가중치의 패턴보다 먼저 맞고, 더 낮은 패턴보다도 앞섭니다. 그래서 공백이 2개 이상인 한국어 조합 문장이 이 틀로 잘립니다. `home`·`away`는 그대로 표시하는 매개변수라 한국어가 남습니다.\n\n재현: text.ts의 매칭 규칙을 옮긴 읽기 전용 스크립트로 base와 head를 en-GB·de-DE 팩에서 비교했습니다.\n- `Harry Kane의 코너킥`: base는 \"Harry Kane's Corners\", head는 번역 없음\n- `원정 York Forge A1전`: base는 \"Away York Forge A1 match\", head는 번역 없음\n- 스로인 해설 줄도 같은 결과\n\n선수는 `이름 성`, 구단은 `도시 용어 A1` 형식이라 흔히 발생합니다. 영향은 한국어 외 11개 언어의 해설과 뉴스 같은 조합 문장입니다. 탐침에서 기존 메시지 65개의 문장을 이 틀이 가로챘습니다. `liveLeague.score`(`{home}–{away}`)도 17개를 가로채며, 이쪽은 출력 변화까지는 확인하지 않았습니다.\n\n수정: 두 조립용 틀을 원문 패턴 등록에서 빼거나, 원문과 12개 팩의 구분자를 다른 원문에 없는 문자(예: U+00A0, 현재 원문에 0건)로 바꾸세요. `text.test.ts`에 위 두 문장이 en-GB로 번역되는 회귀 사례를 추가하세요."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/pages/journal/ui/LiveSeason.tsx:292 (T1231)",
+                "message": "실시간 순위표 창의 구단 이름이 `ClubLink`입니다(`LiveLeagueTable.tsx:139,153-154`). 경기 도중 누르면 구단 시트가 열립니다. 시트의 `SeasonOverview`(`CareerClubDetail.tsx`)는 이미 정산된 `w.tables`·`w.fixtures`를 그대로 보여 주며, 재생이 끝났는지 확인하지 않습니다. 우리 팀을 누르면 이번 경기의 최종 점수와 순위가 나옵니다(코드로 확인, 화면 실행은 안 함). LIVE-2, acceptance 3, `review/live-table-261222`의 '종료 전 정산 표·점수를 읽는 경로 거부'에 어긋납니다.\n\n수정 방향은 둘 중 하나입니다.\n- 종료 전에는 이 창에서 이름만 표시합니다. 다만 WEB-58(모든 구단 이름은 시트를 연다)과 부딪히므로 gusta-update-ssot의 기획 판단이 필요합니다.\n- 시트가 `useUnfinishedPlayback`인 동안 정산된 라운드를 숨기게 합니다.\n\n어느 쪽이든 실제 `ClubLink` 연결을 거치는 사례로 확인하세요. 지금 컴포넌트 테스트는 글자만 돌려주는 `clubLink`를 넘겨 이 경로가 실행되지 않습니다."
+              },
+              {
+                "priority": "P2",
+                "where": "apps/web/src/features/match-viewer/ui/stagedPitch.test.ts:326-327 (T1231)",
+                "message": "창을 닫은 직후 `click('16×')`를 누릅니다. 속도 버튼은 `setPaused(false)`를 호출하므로, `closeTable`에서 `release()`가 빠져도 이 테스트는 통과합니다. acceptance 3의 '창이 경기를 멈추고 다시 이어 준다' 중 재개가 검증되지 않았습니다. 닫은 뒤 속도 버튼 없이 시간을 진행해 경기 시각이 늘어나는지 확인하세요.\n\n또한 LIVE-3의 '우리 주변이 움직이지 않는 골은 알리지 않는다'와 '같은 분의 여러 골은 한 번에 알린다'를 확인하는 사례가 `liveTable.test.ts`와 컴포넌트 테스트 어디에도 없습니다. 순수 함수 사례 두 개를 추가하세요."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/entities/league/lib/liveTable.ts:146 (T1231)",
+                "message": "90분 골로 처음 최고 순위에 오르면 `duration`이 0이 됩니다. 경기 뒤 요약이 '최고 N위를 0분 동안 유지했고'로 나옵니다. 이 경우에 쓸 문장이나 시간 계산 규칙을 따로 두세요."
+              }
+            ],
+            "commit": "b8470b2731209ecc69f22f0ad8ac07c0c376d6ee",
+            "baseCommit": "b260537c46afff353e184715f33d5b6064957457",
+            "submissionId": "1307a0c3-5b7f-4529-8169-d7fcc8652c4b",
+            "createdAt": "2026-12-22T07:06:28.459Z",
+            "finishedAt": "2026-12-22T07:16:58.942Z",
+            "invalidatedAt": "2026-12-22T07:16:59.086Z",
+            "invalidationReason": "correction assigned"
+          },
+          {
+            "id": "1bbd5fd1-e1b9-4cde-9773-550dfe84fc18",
+            "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1231(커밋 4ba9ce045, 기준 1bf76367d)은 아직 승인하지 않습니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고, 순위표 창을 열 수 있으며, 경기 뒤에는 순위 흐름을 볼 수 있습니다.\n\n이전 리뷰 지적 4건은 모두 해결됐습니다.\n- 번역 틀: 기존 원문에 실제 형태의 값을 넣은 표본 208,620개에서 기준 커밋과 번역 선택 차이가 0건입니다.\n- 구단 이름: 경기가 끝나기 전에는 일반 글자로 표시합니다(개정된 LIVE-4).\n- 검사: 창을 닫은 뒤 경기가 다시 흐르는지와 알림 조건 두 가지가 추가됐습니다.\n- 종료 휘슬 문구: 추가됐습니다.\n\n수정이 필요한 이유: 휴대폰 폭에서는 득점 알림의 '우리 팀 순위' 부분이 잘려 보이지 않습니다. CSS와 글꼴 크기로 계산한 결과이며 화면에서 본 것은 아닙니다.\n\n확인 범위: 테스트와 브라우저는 실행하지 않고, 코드·읽기 전용 재현·작업자 검사 기록으로 봤습니다. 제출 커밋의 작업 단계 검사(타입·린트·서식·번역, 단위 테스트 359개 파일 3,251건)는 통과 기록이 있습니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진 코드는 바뀌지 않았습니다. 전체 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:121, LiveLeagueTable.module.css:18 (T1231)",
+                "message": "휴대폰에서 득점 알림의 핵심이 잘립니다. 순위 띠는 한 줄이고 넘치면 말줄임표로 자르는데, 알림 문장은 경기 점수와 우리 팀에 미친 영향이 뒤쪽에 옵니다.\n\n재현 조건: 360px 폭에서 다른 구장 골로 알림이 뜨는 경우입니다.\n- 한국어 팩으로 만든 예: `67분 · LO3 득점. LO3 1 – 0 MA2. 우리 팀 5위 (-1).`\n- 본문 15px에서 이 문장은 약 300~330px입니다.\n- 제목 `실시간 5위 (-1)`을 빼고 남는 폭은 약 210~240px입니다. 390px 화면에서도 모자랍니다.\n- 따라서 `우리 팀 5위 (-1)`은 통째로 잘리고 점수도 일부 잘립니다.\n\n구단 약칭은 이미 3~4자라 이름을 줄여서는 해결되지 않습니다. 같은 분에 여러 골이 나거나 영어·독일어 문장이면 더 깁니다. 잘린 알림 문장을 화면에서 다시 읽을 곳은 없고, 전체 문장은 화면 낭독기에만 전달됩니다. 제목의 순위 변화는 경기 전 대비라 이 골의 영향과 다릅니다. LIVE-3의 '득점 구단, 그 경기 점수, 우리에게 미친 영향을 알린다'를 충족하지 못합니다.\n\n근거 수준: 브라우저 관찰이 아니라 CSS와 글꼴 크기로 계산한 값입니다.\n\n수정: 띠에 쓸 짧은 알림 문구를 새 메시지로 12개 언어팩에 추가하세요(예: `67′ LO3 1–0 MA2 · 5위 ▼1`). 전체 문장은 화면 낭독용 알림에 그대로 두세요. 컴포넌트 테스트에서 띠에 보이는 글자에 점수와 영향이 짧은 형식으로 담기는지 확인하세요."
+              },
+              {
+                "priority": "P3",
+                "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:133 (T1231)",
+                "message": "순위표 창의 승점 열 제목이 발롱도르 점수용 `copy.BallonDorView.e5f25ab092`입니다. 한국어로는 '포인트', 일본어로는 'ポイント'로 보입니다. 다른 리그 순위표는 `copy.ClubTrends.e8fd75919a`('승점', '勝点')를 씁니다. 이 ID로 바꾸세요."
+              },
+              {
+                "priority": "P3",
+                "where": "spec/ssot/LIVE.md:16 (T1231, 기획 인계)",
+                "message": "T1231 진행 중 커밋 d306fcdcc에서 LIVE-4에 구단 이름 예외가 추가됐지만, 문서는 r1 그대로이고 변경 기록(chg) 줄이 없습니다. `spec/FORMAT.md`는 정책이 바뀔 때마다 판 번호를 올리고 기록을 남기게 합니다. 작업자가 고칠 코드가 아니라 gusta-update-ssot로 인계할 사항입니다."
+              }
+            ],
+            "commit": "4ba9ce045a4fb15f5a8137d3a8392870772cd79a",
+            "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+            "submissionId": "c366c594-ca8e-48e9-8a28-fde2f85bcc5b",
+            "createdAt": "2026-12-22T07:45:01.797Z",
+            "finishedAt": "2026-12-22T07:53:42.653Z",
+            "invalidatedAt": "2026-12-22T07:53:42.803Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 925,
+      "at": "2026-12-22T07:53:43.139Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "504c9b48-20d6-4e90-9cf9-35b0fcc185f4",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-22T07:53:43.139Z"
+        }
+      }
+    },
+    {
+      "sequence": 926,
+      "at": "2026-12-22T07:53:43.219Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "504c9b48-20d6-4e90-9cf9-35b0fcc185f4",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-22T07:53:43.139Z"
+        }
+      }
+    },
+    {
+      "sequence": 927,
+      "at": "2026-12-22T07:59:53.641Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 928,
+      "at": "2026-12-22T07:59:54.149Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 929,
+      "at": "2026-12-22T07:59:54.244Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 930,
+      "at": "2026-12-22T08:03:17.211Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "16aa69b1-ab43-47e4-bbca-eba424b1344e",
+        "submittedAt": "2026-12-22T08:03:17.211Z",
+        "steps": [
+          {
+            "taskId": "T1231",
+            "commit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f",
+            "at": "2026-12-22T08:03:17.166Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+                "startedAt": "2026-12-22T07:59:54.398Z",
+                "finishedAt": "2026-12-22T08:03:16.992Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1231 --timeout-ms 1800000",
+            "startedAt": "2026-12-22T07:59:54.398Z",
+            "finishedAt": "2026-12-22T08:03:16.992Z"
+          }
+        ],
+        "verifiedCommit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f"
+      }
+    },
+    {
+      "sequence": 931,
+      "at": "2026-12-22T08:03:17.278Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "504c9b48-20d6-4e90-9cf9-35b0fcc185f4",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-22T07:53:43.139Z",
+          "finishedAt": "2026-12-22T08:03:17.278Z",
+          "error": null,
+          "summary": "실시간 순위 띠에 득점 팀, 점수, 해당 골로 인한 순위 변동을 담은 짧은 알림을 12개 언어로 추가했습니다. 전체 알림은 순위표 창과 화면 낭독기에서 제공하며, 순위표 열 제목은 ‘승점’으로 수정했습니다. 태스크 검사와 영향 범위 단위 테스트 3,251건이 통과했습니다. 실제 휴대폰 배치는 관찰하지 않았으며, 빌드·통합·전체 테스트는 공동 최종 게이트에 위임했습니다. LIVE-4 판 번호와 변경 기록은 기획에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 932,
+      "at": "2026-12-22T08:03:17.534Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "c9e81ed9-3236-4cc5-b3de-ee47fb16d58a",
+          "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+          "status": "reviewing",
+          "commit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f",
+          "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+          "submissionId": "16aa69b1-ab43-47e4-bbca-eba424b1344e",
+          "createdAt": "2026-12-22T08:03:17.534Z"
+        }
+      }
+    },
+    {
+      "sequence": 933,
+      "at": "2026-12-22T08:03:21.420Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "50db1735-7a24-413d-a71d-7d1042350baa",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T08:03:21.420Z"
+        }
+      }
+    },
+    {
+      "sequence": 934,
+      "at": "2026-12-22T08:03:21.476Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "50db1735-7a24-413d-a71d-7d1042350baa",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T08:03:21.420Z"
+        }
+      }
+    },
+    {
+      "sequence": 935,
+      "at": "2026-12-22T08:12:18.059Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "c9e81ed9-3236-4cc5-b3de-ee47fb16d58a",
+          "owner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1231(커밋 7a8793ca0, 기준 1bf76367d)을 승인합니다. 남은 지적은 선택 개선(P3) 3건입니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고 짧은 득점 알림이 뜹니다. 순위표 창과 경기 후 순위 흐름도 볼 수 있습니다.\n\n직전 지적:\n- 휴대폰 알림 잘림(P2): 짧은 문구로 고쳤습니다. 한국어·영어는 360px 폭 계산에서 여유 있게 들어갑니다.\n- 승점 열 제목: 고쳤습니다.\n- LIVE-4의 판 번호·변경 기록: 아직 r1 그대로입니다. 작업 결과에 gusta-update-ssot 인계로 적혀 있습니다.\n\n확인 범위: 코드와 설정을 읽었고, 글꼴 파일의 글자 너비를 읽기 전용으로 계산했습니다. 이 커밋의 작업 단계 검사는 타입·린트·서식·번역 통과, 영향 범위 단위 검사 359개 파일 통과입니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진·실행부 코드는 바뀌지 않았습니다. 테스트와 브라우저는 직접 실행하지 않았습니다. 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.module.css:14-23, locales/{es-ES,id-ID,fr-FR}.json의 liveLeague.position (T1231)",
+              "message": "일부 언어에서는 긴 제목에 밀려 득점 알림의 구단 이름이 사라질 수 있습니다. 360px 폭을 글꼴 너비로 계산한 값이며 화면에서 본 것은 아닙니다.\n- 기본 테마 id-ID: 15위에 득점 경기가 하나면 이름 자리가 약 16px입니다(3글자 이름은 약 25px). 18위에 '+1'이 붙으면 약 15px 모자랍니다. es-ES도 이때 약 3px 모자랍니다.\n- 픽셀 테마(일부 글자는 근사): es-ES·id-ID는 5위에서도, fr-FR은 18위에서 이름 자리가 없습니다. id-ID 18위는 약 35px 넘쳐, 뒤의 순위 변동까지 경기장 테두리에 잘립니다.\n- 한국어·영어는 두 테마 모두 들어갑니다. 아랍어·일본어는 글꼴에 없는 글자가 있어 판단하지 않았습니다.\n\n개선: 해당 언어의 liveLeague.position을 짧게 하거나, 좁은 폭에서 제목(`.strip strong { flex: none }`)이 순위만 보이게 하세요."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.module.css:8-9, apps/web/src/shared/ui/styles/App.module.css:1084-1088 (T1231)",
+              "message": "휴대폰(760px 이하)에서 순위 띠의 높이는 32px이 아니라 44px입니다. 앱 공통 규칙 `.layout .main :global(button) { min-height: 44px }`가 `.strip[data-ui] { min-height: 0; height: 32px }`보다 선택자 우선순위가 높기 때문입니다.\n\n44px은 WEB-17의 터치 영역 기준에는 맞습니다. 다만 작업 노트의 '약 32px'과 다르고, 360×740에서 극장 화면이 그대로 들어가는지(LIVE-1)는 관찰하지 않았습니다. 44px을 의도로 확정해 효력 없는 선언을 정리하거나, 코디네이터 게이트의 확인 항목으로 남기세요."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/entities/league/ui/LiveLeagueTable.tsx:97-98, 128-130; apps/web/src/features/match-viewer/ui/stagedPitch.test.ts:342 (T1231)",
+              "message": "짧은 알림의 새 분기 중 두 가지는 테스트가 없습니다. 원정 구단이 득점할 때 점수 앞뒤를 바꾸는 처리와, 같은 분에 다른 경기가 더 있을 때의 '+1' 표기입니다. 현재 검사는 홈 구단 득점 한 경기만 확인합니다. 코드를 읽어 보면 동작은 맞습니다. 기존 극장 검사에 원정 득점 사례를 하나 더하면 점수가 뒤집히는 회귀를 막을 수 있습니다."
+            }
+          ],
+          "commit": "7a8793ca041df8c559bafe27adbfafc6a1c98a4f",
+          "baseCommit": "1bf76367d50e6430057a4643ecf9801f1feb19b9",
+          "submissionId": "16aa69b1-ab43-47e4-bbca-eba424b1344e",
+          "createdAt": "2026-12-22T08:03:17.534Z",
+          "finishedAt": "2026-12-22T08:12:18.059Z"
+        }
+      }
+    },
+    {
+      "sequence": 936,
+      "at": "2026-12-22T08:12:18.114Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "50db1735-7a24-413d-a71d-7d1042350baa",
+          "runner": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T08:03:21.420Z",
+          "finishedAt": "2026-12-22T08:12:18.114Z",
+          "error": null,
+          "summary": "T1231(커밋 7a8793ca0, 기준 1bf76367d)을 승인합니다. 남은 지적은 선택 개선(P3) 3건입니다.\n\n가능해진 것: 내 경기를 보는 동안 다른 구장 골에 따라 순위가 움직이고 짧은 득점 알림이 뜹니다. 순위표 창과 경기 후 순위 흐름도 볼 수 있습니다.\n\n직전 지적:\n- 휴대폰 알림 잘림(P2): 짧은 문구로 고쳤습니다. 한국어·영어는 360px 폭 계산에서 여유 있게 들어갑니다.\n- 승점 열 제목: 고쳤습니다.\n- LIVE-4의 판 번호·변경 기록: 아직 r1 그대로입니다. 작업 결과에 gusta-update-ssot 인계로 적혀 있습니다.\n\n확인 범위: 코드와 설정을 읽었고, 글꼴 파일의 글자 너비를 읽기 전용으로 계산했습니다. 이 커밋의 작업 단계 검사는 타입·린트·서식·번역 통과, 영향 범위 단위 검사 359개 파일 통과입니다. 통합 사례 2건은 이전 커밋에서 실행됐고 그 뒤 엔진·실행부 코드는 바뀌지 않았습니다. 테스트와 브라우저는 직접 실행하지 않았습니다. 묶음 검사(batch)·빌드·통합 검사는 코디네이터 게이트에 남아 있습니다."
+        }
+      }
+    },
+    {
+      "sequence": 937,
+      "at": "2026-12-22T08:12:18.225Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 938,
+      "at": "2026-12-22T08:12:35.906Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "gusta lint && pnpm exec vitest run --project unit liveTable match-viewer LiveSeason",
+            "startedAt": "2026-12-22T08:12:25.610Z",
+            "finishedAt": "2026-12-22T08:12:35.780Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 939,
+      "at": "2026-12-22T08:12:36.211Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "ade54fae71e5f98c69494660edf998a4e295cd53",
+        "integratedAt": "2026-12-22T08:12:36.211Z"
+      }
+    },
+    {
+      "sequence": 940,
+      "at": "2026-12-22T08:12:36.860Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "ade54fae71e5f98c69494660edf998a4e295cd53",
+          "at": "2026-12-22T08:12:36.834Z",
+          "verified": false,
+          "owner": {
+            "tag": "fn22k6p4",
+            "branch": "yammy/fn22k6p4/1"
+          },
+          "checks": [
+            "gusta vibe check --tier batch --timeout-ms 3000000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 941,
+      "at": "2026-12-22T08:12:37.061Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 942,
+      "at": "2026-12-22T08:12:39.165Z",
+      "type": "attempt",
+      "group": "fn22k6p4-1",
+      "attemptId": "656bab3a-a74b-4fc5-a36d-2799a2bed2e0",
+      "taskId": "T1231",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-22T08:12:39.165Z"
+      }
+    },
+    {
+      "sequence": 943,
+      "at": "2026-12-22T08:12:39.217Z",
+      "type": "group",
+      "group": "fn22k6p4-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "fe1a5626-dd06-4856-bfb8-b009d6fdafd8",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T07:45:01.422Z",
+          "stoppedAt": "2026-12-22T08:12:39.217Z",
+          "dispatched": 3,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    }
+  ]
+}

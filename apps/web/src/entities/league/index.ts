@@ -88,3 +88,4 @@ export {
 export { leagueName, LeaguePicker, useLeagueFixtures } from './ui/LeaguePicker';
 
 export { LeaguePoints, PointsDeduction } from './ui/PointsDeduction';
+export { LiveLeagueRecap, LiveLeagueTable } from './ui/LiveLeagueTable';

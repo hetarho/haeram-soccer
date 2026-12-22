@@ -1,0 +1,70 @@
+.strip[data-ui] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 32px;
+  padding: 0 0.5rem;
+  text-align: start;
+}
+
+.strip strong {
+  flex: none;
+}
+
+.call {
+  display: flex;
+  min-width: 0;
+  font-size: 0.875em;
+  white-space: pre;
+}
+
+.callClubs {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.strip[data-strong='true'] .call {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table {
+  width: 100%;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  text-align: start;
+}
+
+.table [aria-current='true'] {
+  font-weight: 800;
+}
+
+.recap {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+}
+
+.markers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}

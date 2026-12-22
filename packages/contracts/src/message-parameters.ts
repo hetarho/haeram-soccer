@@ -1,5 +1,8 @@
 /** Names and other identity parameters are always displayed verbatim. */
 export const verbatimParameters: Readonly<Record<string, readonly string[]>> = {
+  'liveLeague.fixture': ['home', 'away'],
+  'liveLeague.goal': ['clubs', 'match'],
+  'liveLeague.call': ['goals'],
   'naturalFootball.match': ['home', 'away'],
   'naturalFootball.pitch': ['home', 'away'],
   'naturalFootball.provenance': ['seed', 'sha'],

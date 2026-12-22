@@ -899,6 +899,10 @@ export interface MatchFrame {
   /** Player IDs on the pitch at the minute's end, in slot order where filled. */
   onPitch: [string[], string[]];
 }
+export interface LiveRound {
+  rows: Record<string, TableRow>;
+  matches: { home: string; away: string; goals: { minute: number; side: 0 | 1 }[] }[];
+}
 export interface MatchPlayback {
   record: MatchRecord;
   frames: MatchFrame[];
@@ -907,6 +911,8 @@ export interface MatchPlayback {
   staging?: [StagingSide, StagingSide];
   /** Transient presentation progress only; never a world/save fact. */
   staged?: { done: boolean; error?: boolean };
+  /** Pre-round standings and other grounds, delivered only to the watched playback. */
+  elsewhere?: LiveRound;
   /** A failed script keeps its settled record and is never handed to the consumer (MATCH-38). */
   problems?: string[];
   /** Whole matchday rosters: the starters in slot order, then the bench. */

@@ -1,3 +1,4 @@
+import { RESULT_POINTS } from '../../../../../../packages/contracts/src/league-points';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import type {
   Club,
@@ -22,7 +23,7 @@ export { divisionName };
 const emptyRow = emptyTable;
 
 /** League points for a win, a draw and a loss: the settled tables, last results and projections. */
-export const RESULT_POINTS = { win: 3, draw: 1, loss: 0 } as const;
+export { RESULT_POINTS };
 
 export interface LeagueRound {
   year: number;

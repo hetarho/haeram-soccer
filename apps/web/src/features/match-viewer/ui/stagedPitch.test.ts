@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react';
+import { act, createElement, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type {
@@ -7,11 +7,12 @@ import type {
   MatchPlayback,
   World,
 } from '../../../../../../packages/contracts/src/types';
-import { setTextLocale } from '../../../presentation/text';
+import { localizeText, setTextLocale } from '../../../presentation/text';
 import { createLoadedLocale } from '../../../presentation/locale';
 import { validateRegistry } from '../../../presentation/registry';
 import type { LocalePack } from '../../../presentation/contracts';
 import registry from '../../../../public/presentation/locales/index.json';
+import english from '../../../../public/presentation/locales/en-GB.json';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
 import english from '../../../../public/presentation/locales/en-GB.json';
 import {
@@ -25,6 +26,9 @@ import { momentReady } from '../lib/moments';
 import { replayGoals } from '../lib/goalReplay';
 import { shootoutKicks } from '../lib/shootout';
 import { Pitch } from './Pitch';
+import { ClubLink } from '../../../entities/club';
+import { LiveLeagueRecap, LiveLeagueTable } from '../../../entities/league';
+import { emptyTable } from '../../../../../../packages/engine/src/league-fixtures';
 
 vi.mock('../../../presentation/react', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../../presentation/react')>()),
@@ -319,6 +323,154 @@ describe('a theatre receiving staged frames', () => {
       { footage: true, goal: { seconds: 150 } },
     ]);
   });
+  it('holds the live table in its dialog and in goal clips, then reveals the recap', async () => {
+    const p = fixture();
+    const frames = [frame(0), frame(1), frame(2, true)];
+    const round = {
+      rows: { h: { ...emptyTable(), gf: 1 }, a: emptyTable(), c: emptyTable(), d: emptyTable() },
+      matches: [
+        {
+          home: 'c',
+          away: 'd',
+          goals: [
+            { minute: 2, side: 0 as const },
+            { minute: 89, side: 1 as const },
+          ],
+        },
+      ],
+    };
+    const clubs = [
+      ...world.clubs,
+      { id: 'c', short: 'Visitors', name: 'Visitors' },
+      { id: 'd', short: 'Rivals', name: 'Rivals' },
+    ] as World['clubs'];
+    const roundProps = { round, record: p.record, ownId: 'h' };
+    function Theatre({ capture }: { capture: boolean }) {
+      const [finished, setFinished] = useState(false);
+      return createElement(
+        'section',
+        null,
+        createElement(Pitch, {
+          world,
+          playback: { ...p, frames, elsewhere: capture ? round : undefined },
+          onFinish: () => setFinished(true),
+          table: (view) =>
+            createElement(LiveLeagueTable, {
+              ...view,
+              ...roundProps,
+              clubs,
+              clubLink: (id) =>
+                createElement(ClubLink, { w: { ...world, clubs }, id, short: true, crest: 0 }),
+              league: { code: 'ENG', tier: 0, group: 0 },
+            }),
+        }),
+        capture && finished && createElement(LiveLeagueRecap, roundProps),
+      );
+    }
+    const strip = () =>
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-haspopup="dialog"][data-ui="tertiary"]',
+      );
+    await act(async () => root.render(createElement(Theatre, { capture: false })));
+    expect(strip()).toBeNull();
+    await act(async () => root.render(createElement(Theatre, { capture: true })));
+    expect(strip()!.textContent).not.toContain('Visitors');
+    expect(container.textContent).not.toContain('경기 중 순위 변화');
+    await tick();
+    await act(async () => strip()!.click());
+    const dialog = () => document.querySelector('[role="dialog"][aria-modal="true"]')!;
+    expect(dialog().textContent).toContain('Visitors\u00a00\u00a0–\u00a00\u00a0Rivals');
+    expect(dialog().textContent).not.toContain('89');
+    expect([...dialog().querySelectorAll('thead th')].map((cell) => cell.textContent)).toContain(
+      '승점',
+    );
+    expect(dialog().querySelectorAll('button')).toHaveLength(1);
+    expect(dialog().querySelector('a[href], [data-ui=link]')).toBeNull();
+    const held = seconds();
+    await ticks(4);
+    expect(seconds()).toBe(held);
+    await act(async () => dialog().querySelector<HTMLButtonElement>('button')!.click());
+    await ticks(3);
+    expect(seconds()).toBeGreaterThan(held);
+    await click('16×');
+    await tick();
+    await ticks(framesAt16(frames, 0, 75));
+    expect(seconds()).toBeGreaterThan(held);
+    expect(strip()!.dataset.strong).toBe('true');
+    expect(strip()!.textContent).toContain('2′ Visitors 1–0 · 2위 (−1)');
+    expect(strip()!.textContent).not.toContain('득점.');
+    const status = container.querySelector('[role="status"]')!;
+    expect(status.textContent).toContain('Visitors');
+    const changed = vi.fn();
+    const observer = new MutationObserver(changed);
+    observer.observe(status, { childList: true, subtree: true, characterData: true });
+    await ticks(4);
+    expect(observer.takeRecords()).toEqual([]);
+    expect(changed).not.toHaveBeenCalled();
+    observer.disconnect();
+    await act(async () => strip()!.click());
+    expect(dialog().textContent).toContain('Visitors 득점.');
+    await act(async () => dialog().querySelector<HTMLButtonElement>('button')!.click());
+
+    await ticks(framesAt16(frames, 75, 150) + HOLD_FRAMES);
+    const original = strip()!.textContent;
+    await act(async () =>
+      container.querySelector<HTMLButtonElement>('[data-testid="goal-replay-open"]')!.click(),
+    );
+    await act(async () =>
+      document.querySelector<HTMLButtonElement>('[data-testid="goal-replay-option"]')!.click(),
+    );
+    expect(container.querySelector('[data-testid="goal-replay-state"]')).not.toBeNull();
+    await ticks(3);
+    expect(strip()!.textContent).toBe(original);
+    expect(container.textContent).not.toContain('89분');
+    for (const node of container.querySelectorAll('[aria-label]')) {
+      expect(node.getAttribute('aria-label')).not.toContain('89분');
+    }
+    await click('결과 보기');
+    expect(container.textContent).toContain('경기 중 순위 변화');
+    expect(container.textContent).toContain('2분 · 2위');
+    await act(async () => strip()!.click());
+    expect(dialog().querySelector('table button[data-ui=link]')).not.toBeNull();
+    expect(dialog().querySelector('li button[data-ui=link]')?.textContent).toBe('Visitors');
+  });
+  it('keeps live league score templates from matching existing source prose', () => {
+    setTextLocale(
+      createLoadedLocale(
+        validateRegistry(registry, 'locale'),
+        english as LocalePack,
+        korean as LocalePack,
+      ),
+    );
+    expect(localizeText('Harry Kane의 코너킥')).toBe("Harry Kane's Corners");
+    expect(localizeText('원정 York Forge A1전')).toBe('Away York Forge A1 match');
+  });
+
+  it('describes the best rank reached at the final whistle without a holding time', async () => {
+    const p = fixture();
+    const round = {
+      rows: { h: emptyTable(), a: { ...emptyTable(), points: 1 } },
+      matches: [],
+    };
+    const record = {
+      ...p.record,
+      highlights: p.record.highlights.map((goal) => ({ ...goal, minute: 90 })),
+    };
+    await act(async () =>
+      root.render(
+        createElement(LiveLeagueRecap, {
+          round,
+          record,
+          ownId: 'h',
+        }),
+      ),
+    );
+    expect(container.textContent).toContain(
+      '종료 휘슬과 함께 경기 중 최고 순위인 1위에 올랐습니다.',
+    );
+    expect(container.textContent).not.toContain('0분 동안');
+  });
+
   it('finishes naturally only after staging completes and the final goal hold ends', async () => {
     const p = fixture(),
       finish = vi.fn();

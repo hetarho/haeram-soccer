@@ -1,3 +1,4 @@
+import { ClubLink } from '../../../entities/club';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
@@ -70,6 +71,8 @@ import { seasonName } from '../../../presentation/format';
 import { MatchResult } from './MatchResult';
 import {
   leagueIds,
+  LiveLeagueRecap,
+  LiveLeagueTable,
   leagueParam,
   ownLeague,
   ownLeagueIds,
@@ -254,6 +257,21 @@ const MatchPane = memo(function MatchPane({
             playback={playback}
             world={w}
             onFinish={onFinish}
+            table={
+              playback?.elsewhere &&
+              ((view) => (
+                <LiveLeagueTable
+                  key={playback.record.id}
+                  round={playback.elsewhere!}
+                  record={playback.record}
+                  ownId={w.playerClub}
+                  league={ownLeague(w)}
+                  clubs={w.clubs}
+                  clubLink={(id) => <ClubLink w={w} id={id} short crest={0} />}
+                  {...view}
+                />
+              ))
+            }
             onPresentationChange={onPresentationChange}
             lead={
               <button
@@ -281,6 +299,13 @@ const MatchPane = memo(function MatchPane({
       {localizeValue(
         finished && finishedWorld && completed.current === playback?.record.id && (
           <div className={s.afterMatch}>
+            {playback?.elsewhere && (
+              <LiveLeagueRecap
+                round={playback.elsewhere}
+                record={playback.record}
+                ownId={w.playerClub}
+              />
+            )}
             <LeagueOverview w={finishedWorld} onOpenLeague={() => setPage('league')} />
             <section data-surface="panel" className={s.panel}>
               <div className={s.panelHead}>

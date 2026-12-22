@@ -1,3 +1,4 @@
+import { matchGoalHighlights } from '../../../../../../packages/contracts/src/match-goals';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import type {
   Incident,
@@ -12,9 +13,7 @@ export function isRecordedGoal(highlight: MatchRecord['highlights'][number]) {
 export function recordedGoals(record: MatchRecord) {
   let home = 0,
     away = 0;
-  return record.highlights
-    .filter(isRecordedGoal)
-    .slice()
+  return matchGoalHighlights(record)
     .sort((a, b) => a.minute - b.minute)
     .map((h) => {
       if (h.side === 0) home++;

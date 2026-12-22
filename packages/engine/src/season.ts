@@ -1,3 +1,5 @@
+import { RESULT_POINTS } from '../../contracts/src/league-points';
+import { liveRound } from './live-round';
 import { applyPendingDeductions } from './distress';
 import { hasOwnMatch, ownMatchById, ownMatchesOfSeason } from './own-matches';
 import { archiveLeagueDeductions } from './league-fixtures';
@@ -222,11 +224,14 @@ function settleTable(row: TableRow, gf: number, ga: number) {
   row.ga += ga;
   if (gf > ga) {
     row.won++;
-    row.points += 3;
+    row.points += RESULT_POINTS.win;
   } else if (gf === ga) {
     row.drawn++;
-    row.points++;
-  } else row.lost++;
+    row.points += RESULT_POINTS.draw;
+  } else {
+    row.lost++;
+    row.points += RESULT_POINTS.loss;
+  }
 }
 /**
  * Settles one played fixture's facts into the world, once: its callers settle a scheduled fixture
@@ -1031,11 +1036,13 @@ function playRound(
       if (p) phase.played.set(job.fixture, p);
     });
     const playbacks = fixtures.map((f) => phase.played.get(f) ?? playFixture(w, f, observe));
+    const ownIndex = observe ? fixtures.findIndex((f) => ownFixture(w, f)) : -1;
+    const elsewhere = ownIndex < 0 ? undefined : liveRound(w, fixtures, playbacks, ownIndex);
     fixtures.forEach((f, i) => {
       const p = playbacks[i]!;
       f.score = p.record.score;
       recordMatch(w, p, true);
-      if (ownFixture(w, f)) capture(w, p);
+      if (ownFixture(w, f)) capture(w, elsewhere ? { ...p, elsewhere } : p);
     });
   }
   // Before the takeover only the clubs nobody owns settle: no own squad, money or staff (→WORLD-13).

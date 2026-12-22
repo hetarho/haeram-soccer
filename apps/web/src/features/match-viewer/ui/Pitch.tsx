@@ -1,3 +1,4 @@
+import { OFFSET } from '../../../../../../packages/engine/src/match/clock';
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
@@ -210,6 +211,17 @@ export interface PitchControls {
   reveal: () => void;
 }
 
+export interface PitchTableView {
+  finished: boolean;
+  minute: number;
+  home: number;
+  away: number;
+  open: boolean;
+  onOpen: () => void;
+  onClose: () => void;
+  live: boolean;
+}
+
 export function Pitch({
   playback: p,
   world,
@@ -218,6 +230,7 @@ export function Pitch({
   onPlaybackStart,
   onPresentationChange,
   actions,
+  table,
   lead,
 }: {
   playback?: MatchPlayback;
@@ -230,6 +243,7 @@ export function Pitch({
   actions?: (controls: PitchControls) => ReactNode;
   /** Back navigation in the scoreboard row. */
   lead?: ReactNode;
+  table?: (view: PitchTableView) => ReactNode;
 }) {
   useTextLocale();
   const detailsId = useId();
@@ -262,6 +276,7 @@ export function Pitch({
   // The player sheet and the details sheet each hold the match still while open.
   const [inspect, setInspect] = useState(false);
   const [details, setDetails] = useState(false);
+  const [tableOpen, setTableOpen] = useState(false);
   const [commentary, setCommentary] = useState(false);
   const resume = useRef<boolean | undefined>(undefined);
   // Where the last painted frame put each player, for a tap on the pitch to find him.
@@ -481,6 +496,7 @@ export function Pitch({
     setBallSide(undefined);
     resume.current = undefined;
     setCommentary(false);
+    setTableOpen(false);
     // A new playback discards any clip of the one before it.
     replaying.current = undefined;
     setReplay(undefined);
@@ -501,11 +517,11 @@ export function Pitch({
 
   useEffect(() => {
     const hide = () => {
-      if (!summary || document.hidden) setPaused(document.hidden);
+      if (!tableOpen && (!summary || document.hidden)) setPaused(document.hidden);
     };
     document.addEventListener('visibilitychange', hide);
     return () => document.removeEventListener('visibilitychange', hide);
-  }, [summary]);
+  }, [summary, tableOpen]);
 
   useEffect(() => {
     // Build the four torso sprites (both outfield kits, both keepers) for the size the pitch is
@@ -911,6 +927,18 @@ export function Pitch({
     if (resume.current) setPaused(false);
     resume.current = undefined;
   };
+  const tableSample = replay ? samples[replay.origin.sampleIndex] : sample;
+  const tableGoal = replay ? goals[goalsShown(replay.origin.clock) - 1] : presentedScore;
+  const tableMinute =
+    onRecord && tableSample?.time ? (p?.frames[tableSample.frame]?.minute ?? 0) : 0;
+  const openTable = () => {
+    hold();
+    setTableOpen(true);
+  };
+  const closeTable = () => {
+    setTableOpen(false);
+    release();
+  };
   const openDetails = () => {
     hold();
     setDetails(true);
@@ -1275,6 +1303,18 @@ export function Pitch({
           ),
         )}
       </div>
+      {!summary &&
+        p?.elsewhere &&
+        table?.({
+          finished,
+          minute: finished ? OFFSET[2] : tableMinute,
+          home: finished ? p.record.score.home : (tableGoal?.home ?? 0),
+          away: finished ? p.record.score.away : (tableGoal?.away ?? 0),
+          open: tableOpen,
+          onOpen: openTable,
+          onClose: closeTable,
+          live: !finished && !replay && !paused,
+        })}
       {localizeValue(
         commentary && (
           <ol

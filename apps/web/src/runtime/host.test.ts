@@ -1,3 +1,5 @@
+import { advanceDays, completeRound, prepareRound } from '../../../../packages/engine/src/season';
+import { simulateRoundJob, type RoundJobResult } from '../../../../packages/engine/src/round-jobs';
 import { squadPlayer } from './clubProfile';
 import { squad } from '../../../../packages/engine/src/world';
 import { WORLD_VIEW_FIELDS, projectWorldFacts } from './worldProjection';
@@ -11,7 +13,7 @@ import type { RecordStore } from '../../../../packages/contracts/src/record-stor
 import { memoryRecordStore } from '../../../../tests/fixtures/node-sqlite';
 import { canonical } from '../../../../packages/contracts/src/index';
 import { roundTrip } from '../../../../tests/fixtures/save-roundtrip';
-import { currentDay, nextOwnFixture } from '../../../../packages/engine/src/calendar';
+import { currentDay, fixtureDay, nextOwnFixture } from '../../../../packages/engine/src/calendar';
 import {
   operate,
   simulateMatch,
@@ -1123,6 +1125,86 @@ async function throughFirstMatch(h: Host) {
   return canonical(h.world!);
 }
 describe('fixture helpers', () => {
+  it('publishes the same watched league capture with helper results or local computation', () => {
+    const source = simulatedWorld(input, { rounds: 0 });
+    const own = nextOwnFixture(source)!;
+    source.calendar = { day: fixtureDay(own) - 1 };
+    const local = structuredClone(source);
+    const helped = structuredClone(source);
+    const watched = advanceDays(local, 1)!;
+    let results: RoundJobResult[] = [];
+    expect(
+      prepareRound(helped, (copy, jobs) => {
+        results = jobs.map((job) => simulateRoundJob(copy, job));
+      }),
+    ).toBe(true);
+    expect(results.length).toBeGreaterThan(0);
+    const observed = completeRound(helped, results)!;
+    expect(canonical(helped)).toBe(canonical(local));
+    expect(canonical(observed.record)).toBe(canonical(watched.record));
+    expect(observed.elsewhere).toEqual(watched.elsewhere);
+    const capture = watched.elsewhere!;
+    expect(capture.matches.length).toBeGreaterThan(0);
+    for (const [id, row] of Object.entries(capture.rows)) expect(row).toEqual(source.tables[id]);
+    for (const match of capture.matches) {
+      const settled = local.fixtures.find(
+        (f) => f.round === own.round && f.home === match.home && f.away === match.away,
+      );
+      expect(settled?.score).toEqual({
+        home: match.goals.filter(({ side }) => side === 0).length,
+        away: match.goals.filter(({ side }) => side === 1).length,
+      });
+    }
+    expect(local.ownMatches.at(-1)).not.toHaveProperty('elsewhere');
+    const fast = structuredClone(source);
+    const playedThrough = advanceDays(fast, 1, undefined, false)!;
+    expect(playedThrough.elsewhere).toBeUndefined();
+    // Watching adds post-match material to the same record (MATCH-7).
+    const { material: _material, ...record } = watched.record;
+    void _material;
+    expect(playedThrough.record).toEqual(record);
+    for (const match of local.ownMatches) delete match.material;
+    expect(canonical(fast)).toBe(canonical(local));
+  });
+
+  it('publishes the same watched league capture only on eligible days', () => {
+    const source = simulatedWorld(input, { rounds: 0 });
+    const own = nextOwnFixture(source)!;
+    expect(own.kind).toBe('league');
+    const other = source.fixtures.find(
+      (f) => f.round === own.round && f.home !== source.playerClub && f.away !== source.playerClub,
+    )!;
+    const opponent = own.home === source.playerClub ? own.away : own.home;
+
+    const repeated = structuredClone(source);
+    repeated.calendar = { day: fixtureDay(own) - 1 };
+    repeated.fixtures = [{ ...own }, { ...other, home: opponent }];
+    const sequential = advanceDays(repeated, 1)!;
+    expect(sequential.record.id).toBe(own.id);
+    expect(sequential.script).toBeDefined();
+    expect(sequential.elsewhere).toBeUndefined();
+    expect(repeated.fixtures.every((fixture) => fixture.score)).toBe(true);
+
+    // A synthetic isolated cup fixture exercises the actual observed cup settlement.
+    const cupWorld = structuredClone(source);
+    const fixture = { ...own, id: 'synthetic-cup-tie', kind: 'cup' as const };
+    cupWorld.calendar = { day: fixtureDay(fixture) - 1 };
+    cupWorld.cups = [
+      {
+        country: fixture.country,
+        name: 'Synthetic cup',
+        clubs: [fixture.home, fixture.away],
+        rounds: [],
+        fixtures: [fixture],
+      },
+    ];
+    const cup = advanceDays(cupWorld, 1)!;
+    expect(cup.record.id).toBe(fixture.id);
+    expect(cup.script).toBeDefined();
+    expect(cup.elsewhere).toBeUndefined();
+    expect(fixture.score).toEqual(cup.record.score);
+  });
+
   it('compute our match day’s other fixtures on the helpers with the world of one engine', async () => {
     const sequential = await throughFirstMatch(new Host());
     const helpers = [helperChannel(), helperChannel()];
