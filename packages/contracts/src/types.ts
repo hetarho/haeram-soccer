@@ -402,7 +402,7 @@ export interface Player {
   until: number;
   status: 'active' | 'sold' | 'retired';
   fatigue: number;
-  /** Cumulative actual positive mean development of his attributes, in hundredths. */
+  /** Cumulative actual positive mean development of his attributes, in OVR points kept to hundredths. */
   developed?: number;
   career: Metrics;
   season: Metrics;

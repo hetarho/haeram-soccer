@@ -67,7 +67,7 @@ describe("팀's first team and academy rows (→WEB-112)", () => {
     ],
     academy: {
       players: [
-        player('y1', '한유망', 'LW', { born: 1935, potential: 81, developed: 42 }),
+        player('y1', '한유망', 'LW', { born: 1935, potential: 81, developed: 4.2 }),
         player('y2', '오기대', 'DM', { born: 1934, potential: 74 }),
       ],
     },
@@ -97,7 +97,7 @@ describe("팀's first team and academy rows (→WEB-112)", () => {
 
   it('reads prospects only from the academy, never the first team', () => {
     expect(academyRows(w).map((row) => row.id)).toEqual(['y1', 'y2']);
-    expect(academyRows(w)[0]).toMatchObject({ age: 16, potential: 81, developed: 42 });
+    expect(academyRows(w)[0]).toMatchObject({ age: 16, potential: 81, developed: 4.2 });
     expect(academyRows(world())).toEqual([]);
   });
 

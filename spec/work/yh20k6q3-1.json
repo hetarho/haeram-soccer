@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T14:18:19.104Z",
+  "sourceCommit": "01035bb37d98c359b8fbb9f049802251cb4e17c8",
+  "group": {
+    "id": "yh20k6q3-1",
+    "branch": "yammy/yh20k6q3/1",
+    "status": "active",
+    "createdAt": "2026-12-20T14:10:22.254Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "01035bb37d98c359b8fbb9f049802251cb4e17c8",
+      "at": "2026-12-20T14:18:11.594Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/1"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1208"
+    ],
+    "lastRun": {
+      "id": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T14:10:28.909Z",
+      "stoppedAt": "2026-12-20T14:18:16.423Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "group": "yh20k6q3-1",
+      "taskId": "T1208",
+      "tasks": [
+        "T1208"
+      ],
+      "lane": null,
+      "owner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/worker-1",
+      "contributors": [
+        "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T14:10:29.295Z",
+      "startCommit": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf",
+      "verifiedCommit": "bbf4b2484ad2d83194430394234365f08069838d",
+      "submittedBase": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf",
+      "submissionId": "c9a580d9-031e-47d5-a504-4bc918e88089",
+      "submittedAt": "2026-12-20T14:17:32.760Z",
+      "integratedCommit": "01035bb37d98c359b8fbb9f049802251cb4e17c8",
+      "integratedAt": "2026-12-20T14:18:10.807Z",
+      "cleanedAt": "2026-12-20T14:18:16.384Z",
+      "risk": null,
+      "dispatch": {
+        "id": "82690769-8d2e-442c-a4c0-9947f9c6cade",
+        "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "haiku",
+        "status": "finished",
+        "startedAt": "2026-12-20T14:17:37.060Z",
+        "finishedAt": "2026-12-20T14:17:59.597Z",
+        "error": null,
+        "summary": "T1208 meets its acceptance. The 팀 › 유소년 growth cell now renders the engine's OVR-points value with the shared `decimal(row.developed, 2)` and a leading plus, so 4.2 reads `+4.20` instead of `+0.04`. The engine writes points rounded to hundredths (training.ts:260), and TrainingView and Rich already show points, so the scale is now consistent. The `—` case is unchanged, and sorting, the fatigue column and the engine and saves are untouched. The teamRows fixtures use 4.2, and the `developed` comment in contracts types.ts is corrected (comment only). I reviewed the diff and the worker's evidence and ran no tests. The worker reports the ARCH-30 task checks passed (typecheck, lint, format, i18n, 429 unit tests); the final gate is deferred to the coordinator."
+      },
+      "review": {
+        "id": "5f551ee8-7723-4f55-83b5-796f56715dc4",
+        "owner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1208 meets its acceptance. The 팀 › 유소년 growth cell now renders the engine's OVR-points value with the shared `decimal(row.developed, 2)` and a leading plus, so 4.2 reads `+4.20` instead of `+0.04`. The engine writes points rounded to hundredths (training.ts:260), and TrainingView and Rich already show points, so the scale is now consistent. The `—` case is unchanged, and sorting, the fatigue column and the engine and saves are untouched. The teamRows fixtures use 4.2, and the `developed` comment in contracts types.ts is corrected (comment only). I reviewed the diff and the worker's evidence and ran no tests. The worker reports the ARCH-30 task checks passed (typecheck, lint, format, i18n, 429 unit tests); the final gate is deferred to the coordinator.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "apps/web/src/pages/club/lib/teamRows.ts:27",
+            "message": "T1208: the `developed` doc comment on the TeamRow interface still says \"in hundredths\", which now contradicts the corrected contracts comment (OVR points kept to hundredths). It is a comment-only follow-up, not a blocker."
+          }
+        ],
+        "commit": "bbf4b2484ad2d83194430394234365f08069838d",
+        "baseCommit": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf",
+        "submissionId": "c9a580d9-031e-47d5-a504-4bc918e88089",
+        "createdAt": "2026-12-20T14:17:33.181Z",
+        "finishedAt": "2026-12-20T14:17:59.556Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1208",
+          "commit": "bbf4b2484ad2d83194430394234365f08069838d",
+          "at": "2026-12-20T14:17:32.732Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1208 --timeout-ms 900000",
+              "startedAt": "2026-12-20T14:16:40.777Z",
+              "finishedAt": "2026-12-20T14:17:32.469Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1208 --timeout-ms 900000",
+          "startedAt": "2026-12-20T14:16:40.777Z",
+          "finishedAt": "2026-12-20T14:17:32.469Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/pages/club/ui/TeamDirectory.test.ts apps/web/src/pages/club/lib/teamRows.test.ts",
+          "startedAt": "2026-12-20T14:18:05.914Z",
+          "finishedAt": "2026-12-20T14:18:10.387Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2158,
+      "at": "2026-12-20T14:10:22.362Z",
+      "type": "group",
+      "group": "yh20k6q3-1",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-1",
+        "branch": "yammy/yh20k6q3/1",
+        "status": "preparing",
+        "createdAt": "2026-12-20T14:10:22.254Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1208"
+        ]
+      }
+    },
+    {
+      "sequence": 2159,
+      "at": "2026-12-20T14:10:22.525Z",
+      "type": "group",
+      "group": "yh20k6q3-1",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2160,
+      "at": "2026-12-20T14:10:28.938Z",
+      "type": "group",
+      "group": "yh20k6q3-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T14:10:28.909Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2161,
+      "at": "2026-12-20T14:10:29.295Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "6329d789-5a23-4a69-997b-459fa42d3962",
+        "group": "yh20k6q3-1",
+        "taskId": "T1208",
+        "tasks": [
+          "T1208"
+        ],
+        "lane": null,
+        "owner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/worker-1",
+        "contributors": [
+          "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T14:10:29.295Z",
+        "startCommit": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf"
+      }
+    },
+    {
+      "sequence": 2162,
+      "at": "2026-12-20T14:10:38.642Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2163,
+      "at": "2026-12-20T14:10:39.803Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "402dcb11-d7e1-45a9-9129-22a6ae4c70e7",
+          "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "starting",
+          "startedAt": "2026-12-20T14:10:39.803Z"
+        }
+      }
+    },
+    {
+      "sequence": 2164,
+      "at": "2026-12-20T14:10:39.856Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "402dcb11-d7e1-45a9-9129-22a6ae4c70e7",
+          "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "running",
+          "startedAt": "2026-12-20T14:10:39.803Z"
+        }
+      }
+    },
+    {
+      "sequence": 2165,
+      "at": "2026-12-20T14:16:39.951Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2166,
+      "at": "2026-12-20T14:16:40.513Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2167,
+      "at": "2026-12-20T14:16:40.578Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2168,
+      "at": "2026-12-20T14:17:32.760Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "bbf4b2484ad2d83194430394234365f08069838d",
+        "submittedBase": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf",
+        "submissionId": "c9a580d9-031e-47d5-a504-4bc918e88089",
+        "submittedAt": "2026-12-20T14:17:32.760Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1208",
+            "commit": "bbf4b2484ad2d83194430394234365f08069838d",
+            "at": "2026-12-20T14:17:32.732Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1208 --timeout-ms 900000",
+                "startedAt": "2026-12-20T14:16:40.777Z",
+                "finishedAt": "2026-12-20T14:17:32.469Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1208 --timeout-ms 900000",
+            "startedAt": "2026-12-20T14:16:40.777Z",
+            "finishedAt": "2026-12-20T14:17:32.469Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2169,
+      "at": "2026-12-20T14:17:32.800Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "402dcb11-d7e1-45a9-9129-22a6ae4c70e7",
+          "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "status": "finished",
+          "startedAt": "2026-12-20T14:10:39.803Z",
+          "finishedAt": "2026-12-20T14:17:32.800Z",
+          "error": null,
+          "summary": "유소년 성장값을 `decimal(value, 2)`로 표시해 `+4.20`이 되도록 수정했습니다. 미기록 성장 대시 케이스는 유지했고, fixture와 타입 주석도 OVR 포인트 단위에 맞췄습니다. Task tier 검사에서 typecheck, lint, format, i18n, 영향받은 unit 검사(49개 파일·429개 테스트)가 모두 통과했습니다. 검사 후 Markdown task result를 기록했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2170,
+      "at": "2026-12-20T14:17:33.181Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5f551ee8-7723-4f55-83b5-796f56715dc4",
+          "owner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/reviewer-1",
+          "status": "reviewing",
+          "commit": "bbf4b2484ad2d83194430394234365f08069838d",
+          "baseCommit": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf",
+          "submissionId": "c9a580d9-031e-47d5-a504-4bc918e88089",
+          "createdAt": "2026-12-20T14:17:33.181Z"
+        }
+      }
+    },
+    {
+      "sequence": 2171,
+      "at": "2026-12-20T14:17:37.060Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "82690769-8d2e-442c-a4c0-9947f9c6cade",
+          "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "starting",
+          "startedAt": "2026-12-20T14:17:37.060Z"
+        }
+      }
+    },
+    {
+      "sequence": 2172,
+      "at": "2026-12-20T14:17:37.095Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "82690769-8d2e-442c-a4c0-9947f9c6cade",
+          "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "running",
+          "startedAt": "2026-12-20T14:17:37.060Z"
+        }
+      }
+    },
+    {
+      "sequence": 2173,
+      "at": "2026-12-20T14:17:59.556Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "5f551ee8-7723-4f55-83b5-796f56715dc4",
+          "owner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1208 meets its acceptance. The 팀 › 유소년 growth cell now renders the engine's OVR-points value with the shared `decimal(row.developed, 2)` and a leading plus, so 4.2 reads `+4.20` instead of `+0.04`. The engine writes points rounded to hundredths (training.ts:260), and TrainingView and Rich already show points, so the scale is now consistent. The `—` case is unchanged, and sorting, the fatigue column and the engine and saves are untouched. The teamRows fixtures use 4.2, and the `developed` comment in contracts types.ts is corrected (comment only). I reviewed the diff and the worker's evidence and ran no tests. The worker reports the ARCH-30 task checks passed (typecheck, lint, format, i18n, 429 unit tests); the final gate is deferred to the coordinator.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "apps/web/src/pages/club/lib/teamRows.ts:27",
+              "message": "T1208: the `developed` doc comment on the TeamRow interface still says \"in hundredths\", which now contradicts the corrected contracts comment (OVR points kept to hundredths). It is a comment-only follow-up, not a blocker."
+            }
+          ],
+          "commit": "bbf4b2484ad2d83194430394234365f08069838d",
+          "baseCommit": "ea55d32bcbdd8b929c95968e3d6b40c43f4e2caf",
+          "submissionId": "c9a580d9-031e-47d5-a504-4bc918e88089",
+          "createdAt": "2026-12-20T14:17:33.181Z",
+          "finishedAt": "2026-12-20T14:17:59.556Z"
+        }
+      }
+    },
+    {
+      "sequence": 2174,
+      "at": "2026-12-20T14:17:59.597Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "82690769-8d2e-442c-a4c0-9947f9c6cade",
+          "runner": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "haiku",
+          "status": "finished",
+          "startedAt": "2026-12-20T14:17:37.060Z",
+          "finishedAt": "2026-12-20T14:17:59.597Z",
+          "error": null,
+          "summary": "T1208 meets its acceptance. The 팀 › 유소년 growth cell now renders the engine's OVR-points value with the shared `decimal(row.developed, 2)` and a leading plus, so 4.2 reads `+4.20` instead of `+0.04`. The engine writes points rounded to hundredths (training.ts:260), and TrainingView and Rich already show points, so the scale is now consistent. The `—` case is unchanged, and sorting, the fatigue column and the engine and saves are untouched. The teamRows fixtures use 4.2, and the `developed` comment in contracts types.ts is corrected (comment only). I reviewed the diff and the worker's evidence and ran no tests. The worker reports the ARCH-30 task checks passed (typecheck, lint, format, i18n, 429 unit tests); the final gate is deferred to the coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 2175,
+      "at": "2026-12-20T14:17:59.670Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2176,
+      "at": "2026-12-20T14:18:10.568Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/pages/club/ui/TeamDirectory.test.ts apps/web/src/pages/club/lib/teamRows.test.ts",
+            "startedAt": "2026-12-20T14:18:05.914Z",
+            "finishedAt": "2026-12-20T14:18:10.387Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2177,
+      "at": "2026-12-20T14:18:10.807Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "01035bb37d98c359b8fbb9f049802251cb4e17c8",
+        "integratedAt": "2026-12-20T14:18:10.807Z"
+      }
+    },
+    {
+      "sequence": 2178,
+      "at": "2026-12-20T14:18:11.611Z",
+      "type": "group",
+      "group": "yh20k6q3-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "01035bb37d98c359b8fbb9f049802251cb4e17c8",
+          "at": "2026-12-20T14:18:11.594Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/1"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2179,
+      "at": "2026-12-20T14:18:11.775Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2180,
+      "at": "2026-12-20T14:18:16.384Z",
+      "type": "attempt",
+      "group": "yh20k6q3-1",
+      "attemptId": "6329d789-5a23-4a69-997b-459fa42d3962",
+      "taskId": "T1208",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T14:18:16.384Z"
+      }
+    },
+    {
+      "sequence": 2181,
+      "at": "2026-12-20T14:18:16.423Z",
+      "type": "group",
+      "group": "yh20k6q3-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "41fc8699-969d-4b10-be3c-ffb5b4f9b3ea",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T14:10:28.909Z",
+          "stoppedAt": "2026-12-20T14:18:16.423Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}

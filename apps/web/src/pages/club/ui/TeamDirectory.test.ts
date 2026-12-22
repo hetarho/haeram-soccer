@@ -91,10 +91,7 @@ const command = vi.fn();
 const client = { command } as unknown as GameClient;
 const state = { view: { world: w } } as unknown as ClientState;
 
-function render(
-  search: string,
-  node: ReactElement = createElement(TeamDirectory, { state, client }),
-) {
+function render(search: string, node?: ReactElement, world: World = w) {
   vi.stubGlobal('location', {
     origin: 'https://game.test',
     pathname: '/team',
@@ -102,7 +99,11 @@ function render(
     hash: '',
   });
   useTaskMemory.getState().activate(w.id);
-  return renderToStaticMarkup(createElement(PresentationProvider, { controller, children: node }));
+  const directoryState = world === w ? state : ({ view: { world } } as unknown as ClientState);
+  const directory = node ?? createElement(TeamDirectory, { state: directoryState, client });
+  return renderToStaticMarkup(
+    createElement(PresentationProvider, { controller, children: directory }),
+  );
 }
 const rows = (html: string) => [...html.matchAll(/<tr data-testid="team-(?:row|post)-([^"]+)"/g)];
 afterEach(() => {
@@ -146,6 +147,20 @@ describe('팀 directory (→WEB-112/113)', () => {
     expect(html).toContain('>유소년 관리<');
     // Older saves without recorded growth show a dash, not zero.
     expect(html).toContain('>—<');
+  });
+
+  it('shows recorded academy growth in OVR points to hundredths', () => {
+    const world = {
+      ...w,
+      academy: {
+        players: [
+          player('y-growth', '한유망', 'LW', { born: 1935, potential: 81, developed: 4.2 }),
+        ],
+      },
+    } as unknown as World;
+    const html = render('?view=academy', undefined, world);
+    const row = html.match(/<tr data-testid="team-row-y-growth">[\s\S]*?<\/tr>/)?.[0];
+    expect(row).toContain('>+4.20<');
   });
 
   it('lists the manager and every post in 코치, naming vacancies as posts', () => {

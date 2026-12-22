@@ -4,7 +4,7 @@ import type { World } from '../../../../../../packages/contracts/src/types';
 import { clubOf } from '../../../../../../packages/engine/src/player-state';
 import { useLocale } from '../../../presentation/react';
 import type { ClientState, GameClient } from '../../../runtime/client';
-import { seasonName } from '../../../presentation/format';
+import { decimal, seasonName } from '../../../presentation/format';
 import { Money } from '../../../shared/ui/Money';
 import { OvrBadge } from '../../../entities/player';
 import { replaceQuery, TabList, TabPanel, useAddressTab } from '../../../shared/ui/PageTabs';
@@ -257,7 +257,7 @@ function PlayerList({ w, view }: { w: World; view: 'players' | 'academy' }) {
                     academy
                       ? row.developed === undefined
                         ? '—'
-                        : `+${(row.developed / 100).toFixed(2)}`
+                        : `+${decimal(row.developed, 2)}`
                       : row.fatigue,
                   )}
                 </td>
