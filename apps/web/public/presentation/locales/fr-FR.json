@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "fr-FR",
   "messages": {
+    "copy.Panel.recordBook": "LIVRE DES RECORDS",
+    "copy.Panel.freeAgents": "JOUEURS LIBRES",
+    "copy.Panel.poach": "DÉBAUCHAGE",
+    "copy.Panel.firstTeamManager": "ENTRAÎNEUR DE L’ÉQUIPE PREMIÈRE",
+    "copy.Panel.matchDay": "JOUR DE MATCH",
     "office.strategy.spendingGuide": "Repère d’investissement",
     "office.strategy.salesGuide": "Repère de vente",
     "office.strategy.manualSaved": "{area} · critère de décision · {request}",

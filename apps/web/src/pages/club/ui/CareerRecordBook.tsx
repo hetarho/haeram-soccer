@@ -86,7 +86,10 @@ export function CareerRecordBook({ w }: { w: World }) {
   const records = careerRecords(w),
     code = ownCountry(w);
   return (
-    <Panel title={displayMessage('copy.CareerRecordBook.9155a76e38')} note="RECORD BOOK">
+    <Panel
+      title={displayMessage('copy.CareerRecordBook.9155a76e38')}
+      note={sourceMessage('copy.Panel.recordBook')}
+    >
       <section
         className={`${s.panelBody} ${a.book}`}
         aria-label={displayMessage('copy.CareerRecordBook.9155a76e38')}

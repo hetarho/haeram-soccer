@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "en-GB",
   "messages": {
+    "copy.Panel.recordBook": "RECORD BOOK",
+    "copy.Panel.freeAgents": "FREE AGENTS",
+    "copy.Panel.poach": "POACH",
+    "copy.Panel.firstTeamManager": "FIRST TEAM MANAGER",
+    "copy.Panel.matchDay": "MATCH DAY",
     "office.strategy.spendingGuide": "Spending guide",
     "office.strategy.salesGuide": "Sales guide",
     "office.strategy.manualSaved": "{area} decision guide · {request}",

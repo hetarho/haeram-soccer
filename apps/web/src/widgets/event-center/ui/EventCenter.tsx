@@ -302,7 +302,7 @@ export const EventCenter = memo(function EventCenter({
   const label = resumeOpen
     ? sourceMessage('copy.EventCenter.a2816ca124')
     : eve
-      ? 'NEXT MATCH'
+      ? sourceMessage('copy.ClubHub.c0ee2913e3')
       : sourceMessage('copy.EventCenter.bdc87bfe71', { p0: date });
   if (inDialog && opened !== key && !resumeOpen) {
     const manualMatch = eve && settingsOf(w).mode === 'manual';
@@ -392,7 +392,9 @@ export const EventCenter = memo(function EventCenter({
     <section
       className={s.eventGroup}
       aria-label={localizeValue(
-        eve ? 'NEXT MATCH' : sourceMessage('copy.EventCenter.bdc87bfe71', { p0: date }),
+        eve
+          ? sourceMessage('copy.ClubHub.c0ee2913e3')
+          : sourceMessage('copy.EventCenter.bdc87bfe71', { p0: date }),
       )}
     >
       {localizeValue(content)}

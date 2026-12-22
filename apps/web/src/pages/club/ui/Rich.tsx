@@ -376,7 +376,11 @@ function ManagerCard({ state, client, onReplace }: Props & { onReplace: () => vo
   return (
     <Panel
       title={m.name}
-      note={m.interim ? sourceMessage('copy.Rich.af10b7f0e0') : 'FIRST TEAM MANAGER'}
+      note={
+        m.interim
+          ? sourceMessage('copy.Rich.af10b7f0e0')
+          : sourceMessage('copy.Panel.firstTeamManager')
+      }
     >
       <div className={s.panelBody} data-testid="manager-card">
         <div className={s.personHead}>
@@ -588,7 +592,10 @@ export function ManagerMarket({
           p2: m.ability,
         })}
       </p>
-      <Panel title={displayMessage('copy.Rich.ae481cf0db')} note="FREE AGENTS">
+      <Panel
+        title={displayMessage('copy.Rich.ae481cf0db')}
+        note={sourceMessage('copy.Panel.freeAgents')}
+      >
         <div className={s.panelBody}>
           <p className={s.muted}>
             {richMessage('copy.Rich.d3a5a94beb', { p0: roundsUntilRefresh(w) })}
@@ -602,7 +609,10 @@ export function ManagerMarket({
           )}
         </div>
       </Panel>
-      <Panel title={displayMessage('copy.Rich.845360ffbd')} note="POACH">
+      <Panel
+        title={displayMessage('copy.Rich.845360ffbd')}
+        note={sourceMessage('copy.Panel.poach')}
+      >
         <div className={s.panelBody}>
           <p className={s.muted}>{richMessage('copy.Rich.07644a687f', { p0: others.length })}</p>
           <div className={s.cards}>{localizeValue(others.map(card))}</div>

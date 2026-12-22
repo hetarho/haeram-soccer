@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "ar-SA",
   "messages": {
+    "copy.Panel.recordBook": "سجل الأرقام القياسية",
+    "copy.Panel.freeAgents": "لاعبون أحرار",
+    "copy.Panel.poach": "استقطاب",
+    "copy.Panel.firstTeamManager": "مدرب الفريق الأول",
+    "copy.Panel.matchDay": "يوم المباراة",
     "office.strategy.spendingGuide": "معيار الاستثمار",
     "office.strategy.salesGuide": "معيار البيع",
     "office.strategy.manualSaved": "{area} · معيار القرار · {request}",

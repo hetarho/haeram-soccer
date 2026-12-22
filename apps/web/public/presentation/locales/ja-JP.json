@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "ja-JP",
   "messages": {
+    "copy.Panel.recordBook": "記録帳",
+    "copy.Panel.freeAgents": "フリー選手",
+    "copy.Panel.poach": "引き抜き",
+    "copy.Panel.firstTeamManager": "トップチーム監督",
+    "copy.Panel.matchDay": "試合日",
     "office.strategy.spendingGuide": "投資の目安",
     "office.strategy.salesGuide": "売却の目安",
     "office.strategy.manualSaved": "{area}の直接判断の基準 · {request}",

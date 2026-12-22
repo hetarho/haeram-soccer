@@ -96,6 +96,7 @@ gusta-registered: true
 | archived-division-country-261220 | converted@261220 |
 | distress-sale-currency-261220 | converted@261220 |
 | promotion-wage-stop-261220 | converted@261220 |
+| panel-eyebrow-copy-261220 | converted@261220 |
 
 ## tasks
 | id | title | ssot | dep | st |
@@ -135,6 +136,7 @@ gusta-registered: true
 | yh20k6q3-5 | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 2026-12-20T16:02:59.425Z | [history](work/yh20k6q3-5.json) |
 | yh20k6q3-6 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-20T16:28:56.002Z | [history](work/yh20k6q3-6.json) |
 | yh20k6q3-8 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-20T17:11:57.128Z | [history](work/yh20k6q3-8.json) |
+| yh20k6q3-9 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-20T17:36:05.219Z | [history](work/yh20k6q3-9.json) |
 
 ## next
 - gu15 (261215, gusta 0.21.0): ARCH r57 excludes automated E2E before production. T1189–T1192 keep the save and recovery protections deterministic, then remove the Chromium CI, `tests/e2e` and their wiring. Until T1190 lands, a code push still starts the five Chromium jobs.

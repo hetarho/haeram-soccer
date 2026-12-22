@@ -1,5 +1,5 @@
 const visibleAttributes =
-  /^(aria-label|aria-description|aria-valuetext|alt|title|placeholder|label|description)$/;
+  /^(aria-label|aria-description|aria-valuetext|alt|title|placeholder|label|description|note)$/;
 const letters = /\p{L}/u;
 const korean = /[가-힣]/;
 

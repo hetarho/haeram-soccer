@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "nl-NL",
   "messages": {
+    "copy.Panel.recordBook": "RECORDBOEK",
+    "copy.Panel.freeAgents": "CLUBLOZE SPELERS",
+    "copy.Panel.poach": "WEGKAPEN",
+    "copy.Panel.firstTeamManager": "TRAINER VAN HET EERSTE ELFTAL",
+    "copy.Panel.matchDay": "WEDSTRIJDDAG",
     "office.strategy.spendingGuide": "Uitgavenrichtlijn",
     "office.strategy.salesGuide": "Verkooprichtlijn",
     "office.strategy.manualSaved": "{area} · beslisrichtlijn · {request}",

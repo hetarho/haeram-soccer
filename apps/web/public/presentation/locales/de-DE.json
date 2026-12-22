@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "de-DE",
   "messages": {
+    "copy.Panel.recordBook": "REKORDBUCH",
+    "copy.Panel.freeAgents": "VEREINSLOSE SPIELER",
+    "copy.Panel.poach": "ABWERBEN",
+    "copy.Panel.firstTeamManager": "TRAINER DER ERSTEN MANNSCHAFT",
+    "copy.Panel.matchDay": "SPIELTAG",
     "office.strategy.spendingGuide": "Investitionsrichtlinie",
     "office.strategy.salesGuide": "Verkaufsrichtlinie",
     "office.strategy.manualSaved": "{area} · Entscheidungsgrundlage: {request}",

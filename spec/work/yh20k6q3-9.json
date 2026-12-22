@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T17:36:05.219Z",
+  "sourceCommit": "21039cf231e32b432450112ca24eded532c621be",
+  "group": {
+    "id": "yh20k6q3-9",
+    "branch": "yammy/yh20k6q3/9",
+    "status": "active",
+    "createdAt": "2026-12-20T17:29:33.090Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "21039cf231e32b432450112ca24eded532c621be",
+      "at": "2026-12-20T17:35:57.325Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/9"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1212"
+    ],
+    "lastRun": {
+      "id": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "sonnet",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T17:29:34.513Z",
+      "stoppedAt": "2026-12-20T17:36:02.175Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 120000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "group": "yh20k6q3-9",
+      "taskId": "T1212",
+      "tasks": [
+        "T1212"
+      ],
+      "lane": null,
+      "owner": "388c02bf-eba5-4496-8646-b69a56d3d18a/worker-1",
+      "contributors": [
+        "388c02bf-eba5-4496-8646-b69a56d3d18a/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T17:29:34.733Z",
+      "startCommit": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb",
+      "verifiedCommit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+      "submittedBase": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb",
+      "submissionId": "b7148156-5d16-4b62-92d7-8f8b1dcbec8f",
+      "submittedAt": "2026-12-20T17:35:04.297Z",
+      "integratedCommit": "21039cf231e32b432450112ca24eded532c621be",
+      "integratedAt": "2026-12-20T17:35:56.441Z",
+      "cleanedAt": "2026-12-20T17:36:02.129Z",
+      "risk": null,
+      "dispatch": {
+        "id": "548e789f-a733-4ccf-9e38-fc78bde0a768",
+        "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-12-20T17:35:08.882Z",
+        "finishedAt": "2026-12-20T17:35:32.901Z",
+        "error": null,
+        "summary": "T1212 meets its acceptance. The five eyebrows (RECORD BOOK, FREE AGENTS, POACH, FIRST TEAM MANAGER, MATCH DAY) are now message IDs copy.Panel.*. They are in source-messages.ts and in all 12 locale packs. ko-KR keeps the English text, and the other packs are translated, such as de-DE SPIELTAG and ja-JP 試合日. The call sites in CareerRecordBook, Rich (3 sites) and Pitch use sourceMessage, which Panel localizes through localizeValue(note). EventCenter's two 'NEXT MATCH' literals now reference copy.ClubHub.c0ee2913e3, whose source text is 'NEXT MATCH'. The guard in i18n-rules.mjs adds `note` to the visible attributes only, with no wider change. The two new reject cases are in i18n-rules.test.ts. A grep of apps/web/src finds no literal note=\"[A-Z]\" and no conditional literal note. I ran nothing locally. The worker evidence covers the fail-before, the passing rerun after the change, and a task-tier vibe check (typecheck, lint, validate:i18n and unit tests). The full gate stays with the coordinator."
+      },
+      "review": {
+        "id": "68c643dc-2af3-4d83-b57e-d57dbff94ca1",
+        "owner": "388c02bf-eba5-4496-8646-b69a56d3d18a/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1212 meets its acceptance. The five eyebrows (RECORD BOOK, FREE AGENTS, POACH, FIRST TEAM MANAGER, MATCH DAY) are now message IDs copy.Panel.*. They are in source-messages.ts and in all 12 locale packs. ko-KR keeps the English text, and the other packs are translated, such as de-DE SPIELTAG and ja-JP 試合日. The call sites in CareerRecordBook, Rich (3 sites) and Pitch use sourceMessage, which Panel localizes through localizeValue(note). EventCenter's two 'NEXT MATCH' literals now reference copy.ClubHub.c0ee2913e3, whose source text is 'NEXT MATCH'. The guard in i18n-rules.mjs adds `note` to the visible attributes only, with no wider change. The two new reject cases are in i18n-rules.test.ts. A grep of apps/web/src finds no literal note=\"[A-Z]\" and no conditional literal note. I ran nothing locally. The worker evidence covers the fail-before, the passing rerun after the change, and a task-tier vibe check (typecheck, lint, validate:i18n and unit tests). The full gate stays with the coordinator.",
+        "findings": [],
+        "commit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+        "baseCommit": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb",
+        "submissionId": "b7148156-5d16-4b62-92d7-8f8b1dcbec8f",
+        "createdAt": "2026-12-20T17:35:04.801Z",
+        "finishedAt": "2026-12-20T17:35:32.859Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1212",
+          "commit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+          "at": "2026-12-20T17:35:04.270Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1212 --timeout-ms 900000",
+              "startedAt": "2026-12-20T17:33:23.951Z",
+              "finishedAt": "2026-12-20T17:35:04.009Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1212 --timeout-ms 900000",
+          "startedAt": "2026-12-20T17:33:23.951Z",
+          "finishedAt": "2026-12-20T17:35:04.009Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm run validate:i18n && pnpm run lint && pnpm exec vitest run --project unit scripts/i18n-rules.test.ts",
+          "startedAt": "2026-12-20T17:35:39.228Z",
+          "finishedAt": "2026-12-20T17:35:55.840Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2435,
+      "at": "2026-12-20T17:29:33.152Z",
+      "type": "group",
+      "group": "yh20k6q3-9",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-9",
+        "branch": "yammy/yh20k6q3/9",
+        "status": "preparing",
+        "createdAt": "2026-12-20T17:29:33.090Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1212"
+        ]
+      }
+    },
+    {
+      "sequence": 2436,
+      "at": "2026-12-20T17:29:33.248Z",
+      "type": "group",
+      "group": "yh20k6q3-9",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2437,
+      "at": "2026-12-20T17:29:34.537Z",
+      "type": "group",
+      "group": "yh20k6q3-9",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:29:34.513Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2438,
+      "at": "2026-12-20T17:29:34.733Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+        "group": "yh20k6q3-9",
+        "taskId": "T1212",
+        "tasks": [
+          "T1212"
+        ],
+        "lane": null,
+        "owner": "388c02bf-eba5-4496-8646-b69a56d3d18a/worker-1",
+        "contributors": [
+          "388c02bf-eba5-4496-8646-b69a56d3d18a/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T17:29:34.733Z",
+        "startCommit": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb"
+      }
+    },
+    {
+      "sequence": 2439,
+      "at": "2026-12-20T17:29:39.937Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2440,
+      "at": "2026-12-20T17:29:40.694Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "08056d4c-9cb7-42c0-b4c6-edcef694b80f",
+          "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T17:29:40.694Z"
+        }
+      }
+    },
+    {
+      "sequence": 2441,
+      "at": "2026-12-20T17:29:40.739Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "08056d4c-9cb7-42c0-b4c6-edcef694b80f",
+          "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T17:29:40.694Z"
+        }
+      }
+    },
+    {
+      "sequence": 2442,
+      "at": "2026-12-20T17:33:23.179Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2443,
+      "at": "2026-12-20T17:33:23.680Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2444,
+      "at": "2026-12-20T17:33:23.752Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2445,
+      "at": "2026-12-20T17:35:04.297Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+        "submittedBase": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb",
+        "submissionId": "b7148156-5d16-4b62-92d7-8f8b1dcbec8f",
+        "submittedAt": "2026-12-20T17:35:04.297Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1212",
+            "commit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+            "at": "2026-12-20T17:35:04.270Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1212 --timeout-ms 900000",
+                "startedAt": "2026-12-20T17:33:23.951Z",
+                "finishedAt": "2026-12-20T17:35:04.009Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1212 --timeout-ms 900000",
+            "startedAt": "2026-12-20T17:33:23.951Z",
+            "finishedAt": "2026-12-20T17:35:04.009Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2446,
+      "at": "2026-12-20T17:35:04.341Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "08056d4c-9cb7-42c0-b4c6-edcef694b80f",
+          "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T17:29:40.694Z",
+          "finishedAt": "2026-12-20T17:35:04.341Z",
+          "error": null,
+          "summary": "T1212 구현 및 결과 기록을 완료했습니다. 다섯 문구를 12개 로케일 리소스로 옮기고 note 리터럴 가드를 추가했습니다. 새 회귀 사례는 변경 전 실패와 변경 후 통과를 확인했습니다. task 검증에서 typecheck, lint, format, i18n 및 영향받는 단위 테스트 3,253개가 통과했습니다. 빌드, 통합 및 전체 스위트는 공유 최종 관문에 이관했으며 브라우저와 E2E는 실행하지 않았습니다. 변경 사항은 커밋하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2447,
+      "at": "2026-12-20T17:35:04.801Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "68c643dc-2af3-4d83-b57e-d57dbff94ca1",
+          "owner": "388c02bf-eba5-4496-8646-b69a56d3d18a/reviewer-1",
+          "status": "reviewing",
+          "commit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+          "baseCommit": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb",
+          "submissionId": "b7148156-5d16-4b62-92d7-8f8b1dcbec8f",
+          "createdAt": "2026-12-20T17:35:04.801Z"
+        }
+      }
+    },
+    {
+      "sequence": 2448,
+      "at": "2026-12-20T17:35:08.882Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "548e789f-a733-4ccf-9e38-fc78bde0a768",
+          "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-20T17:35:08.882Z"
+        }
+      }
+    },
+    {
+      "sequence": 2449,
+      "at": "2026-12-20T17:35:08.954Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "548e789f-a733-4ccf-9e38-fc78bde0a768",
+          "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-20T17:35:08.882Z"
+        }
+      }
+    },
+    {
+      "sequence": 2450,
+      "at": "2026-12-20T17:35:32.859Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "68c643dc-2af3-4d83-b57e-d57dbff94ca1",
+          "owner": "388c02bf-eba5-4496-8646-b69a56d3d18a/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1212 meets its acceptance. The five eyebrows (RECORD BOOK, FREE AGENTS, POACH, FIRST TEAM MANAGER, MATCH DAY) are now message IDs copy.Panel.*. They are in source-messages.ts and in all 12 locale packs. ko-KR keeps the English text, and the other packs are translated, such as de-DE SPIELTAG and ja-JP 試合日. The call sites in CareerRecordBook, Rich (3 sites) and Pitch use sourceMessage, which Panel localizes through localizeValue(note). EventCenter's two 'NEXT MATCH' literals now reference copy.ClubHub.c0ee2913e3, whose source text is 'NEXT MATCH'. The guard in i18n-rules.mjs adds `note` to the visible attributes only, with no wider change. The two new reject cases are in i18n-rules.test.ts. A grep of apps/web/src finds no literal note=\"[A-Z]\" and no conditional literal note. I ran nothing locally. The worker evidence covers the fail-before, the passing rerun after the change, and a task-tier vibe check (typecheck, lint, validate:i18n and unit tests). The full gate stays with the coordinator.",
+          "findings": [],
+          "commit": "40602a775e4ff7d8c73c5f99d6e8441b54201771",
+          "baseCommit": "7e8a5199cfb32a3f66801b77f3a32251a5d53ceb",
+          "submissionId": "b7148156-5d16-4b62-92d7-8f8b1dcbec8f",
+          "createdAt": "2026-12-20T17:35:04.801Z",
+          "finishedAt": "2026-12-20T17:35:32.859Z"
+        }
+      }
+    },
+    {
+      "sequence": 2451,
+      "at": "2026-12-20T17:35:32.901Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "548e789f-a733-4ccf-9e38-fc78bde0a768",
+          "runner": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-20T17:35:08.882Z",
+          "finishedAt": "2026-12-20T17:35:32.901Z",
+          "error": null,
+          "summary": "T1212 meets its acceptance. The five eyebrows (RECORD BOOK, FREE AGENTS, POACH, FIRST TEAM MANAGER, MATCH DAY) are now message IDs copy.Panel.*. They are in source-messages.ts and in all 12 locale packs. ko-KR keeps the English text, and the other packs are translated, such as de-DE SPIELTAG and ja-JP 試合日. The call sites in CareerRecordBook, Rich (3 sites) and Pitch use sourceMessage, which Panel localizes through localizeValue(note). EventCenter's two 'NEXT MATCH' literals now reference copy.ClubHub.c0ee2913e3, whose source text is 'NEXT MATCH'. The guard in i18n-rules.mjs adds `note` to the visible attributes only, with no wider change. The two new reject cases are in i18n-rules.test.ts. A grep of apps/web/src finds no literal note=\"[A-Z]\" and no conditional literal note. I ran nothing locally. The worker evidence covers the fail-before, the passing rerun after the change, and a task-tier vibe check (typecheck, lint, validate:i18n and unit tests). The full gate stays with the coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 2452,
+      "at": "2026-12-20T17:35:32.979Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2453,
+      "at": "2026-12-20T17:35:56.099Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm run validate:i18n && pnpm run lint && pnpm exec vitest run --project unit scripts/i18n-rules.test.ts",
+            "startedAt": "2026-12-20T17:35:39.228Z",
+            "finishedAt": "2026-12-20T17:35:55.840Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2454,
+      "at": "2026-12-20T17:35:56.441Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "21039cf231e32b432450112ca24eded532c621be",
+        "integratedAt": "2026-12-20T17:35:56.441Z"
+      }
+    },
+    {
+      "sequence": 2455,
+      "at": "2026-12-20T17:35:57.344Z",
+      "type": "group",
+      "group": "yh20k6q3-9",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "21039cf231e32b432450112ca24eded532c621be",
+          "at": "2026-12-20T17:35:57.325Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/9"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2456,
+      "at": "2026-12-20T17:35:57.524Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2457,
+      "at": "2026-12-20T17:36:02.129Z",
+      "type": "attempt",
+      "group": "yh20k6q3-9",
+      "attemptId": "e0b88de9-8bdd-439a-812d-02326fc5d342",
+      "taskId": "T1212",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T17:36:02.129Z"
+      }
+    },
+    {
+      "sequence": 2458,
+      "at": "2026-12-20T17:36:02.175Z",
+      "type": "group",
+      "group": "yh20k6q3-9",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "388c02bf-eba5-4496-8646-b69a56d3d18a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:29:34.513Z",
+          "stoppedAt": "2026-12-20T17:36:02.175Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    }
+  ]
+}

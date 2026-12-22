@@ -1,5 +1,10 @@
 /** Canonical source-language message resource. Edit alongside every registered locale pack. */
 export const sourceMessages = {
+  'copy.Panel.recordBook': 'RECORD BOOK',
+  'copy.Panel.freeAgents': 'FREE AGENTS',
+  'copy.Panel.poach': 'POACH',
+  'copy.Panel.firstTeamManager': 'FIRST TEAM MANAGER',
+  'copy.Panel.matchDay': 'MATCH DAY',
   'office.strategy.spendingGuide': '투자 기준',
   'office.strategy.salesGuide': '매각 기준',
   'office.strategy.manualSaved': '{area} 직접 결정 기준 · {request}',

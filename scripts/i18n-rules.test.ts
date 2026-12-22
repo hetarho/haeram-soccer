@@ -30,6 +30,8 @@ describe('resource-only copy guard', () => {
     'const View = () => <button>Save</button>;',
     'const View = () => <button aria-label="저장" />;',
     'const View = () => <button title={ready ? "Ready" : "Paused"} />;',
+    'const View = () => <Panel note="RECORD BOOK" />;',
+    "const View = () => <Panel note={x ? a : 'FIRST TEAM MANAGER'} />;",
     "const label = '\\uc800\\uc7a5';",
   ])('rejects hardcoded prose: %s', (code) => {
     expect(verify(code)).toEqual(

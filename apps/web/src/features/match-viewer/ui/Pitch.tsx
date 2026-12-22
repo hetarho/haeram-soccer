@@ -1041,7 +1041,7 @@ export function Pitch({
               ? `${replay ? `${tr('match.replay.state')} · ` : ''}${frame.label}′ · ${frame.action}${pictureEnded && !replay ? sourceMessage('copy.Pitch.000578f677') : ''}`
               : !complete
                 ? tr('match.preparing')
-                : 'MATCH DAY',
+                : sourceMessage('copy.Panel.matchDay'),
           )}
           {localizeValue(
             waiting && frame && <span role="status">{richMessage('match.preparing')}</span>,

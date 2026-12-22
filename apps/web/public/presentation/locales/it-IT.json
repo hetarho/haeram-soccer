@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "it-IT",
   "messages": {
+    "copy.Panel.recordBook": "LIBRO DEI RECORD",
+    "copy.Panel.freeAgents": "SVINCOLATI",
+    "copy.Panel.poach": "INGAGGIO",
+    "copy.Panel.firstTeamManager": "ALLENATORE DELLA PRIMA SQUADRA",
+    "copy.Panel.matchDay": "GIORNO DELLA PARTITA",
     "office.strategy.spendingGuide": "Criterio di investimento",
     "office.strategy.salesGuide": "Criterio di vendita",
     "office.strategy.manualSaved": "{area} · criterio decisionale · {request}",

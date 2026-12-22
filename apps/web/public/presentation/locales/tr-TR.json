@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "id": "tr-TR",
   "messages": {
+    "copy.Panel.recordBook": "REKORLAR KİTABI",
+    "copy.Panel.freeAgents": "SERBEST OYUNCULAR",
+    "copy.Panel.poach": "OYUNCU AYARTMA",
+    "copy.Panel.firstTeamManager": "A TAKIM TEKNİK DİREKTÖRÜ",
+    "copy.Panel.matchDay": "MAÇ GÜNÜ",
     "office.strategy.spendingGuide": "Harcama ölçütü",
     "office.strategy.salesGuide": "Satış ölçütü",
     "office.strategy.manualSaved": "{area} doğrudan karar ölçütü · {request}",
