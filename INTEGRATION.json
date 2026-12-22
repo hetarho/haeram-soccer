@@ -4585,6 +4585,22 @@
         "reason": "gusta update 0.24.3 merged to main df04fa204 without a gate (owner instruction)",
         "verified": false
       }
+    },
+    "95899d5a5294f29f915c7a1d": {
+      "id": "95899d5a5294f29f915c7a1d",
+      "owner": "5e24c55a-f79b-4439-8cb3-6738ec521145",
+      "tag": "dbef435e",
+      "kind": "start",
+      "publication": "merge",
+      "host": "ihaelam-ui-MacBookPro",
+      "device": "ihaelam-ui-MacBookPro",
+      "branch": "gusta-session-start-dbef435e-485d317a",
+      "head": "e3f12c93e7197aa82b359c97390e472f73dc5578",
+      "land": "main",
+      "status": "working",
+      "at": "2026-12-22T12:35:42.585Z",
+      "agentChecks": [],
+      "verificationCommands": []
     }
   },
   "gate": null,
