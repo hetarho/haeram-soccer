@@ -22,4 +22,4 @@ gusta-first: [1]
 
 ## chg
 - r1 261222 initial
-- r2 261222 LIVE-4✎ club names plain until the match ends (WEB-58 exception)
+- r2 261222 LIVE-4✎ club names linked to team sheets (WEB-58)→plain until the match ends (WEB-58 exception)
