@@ -62,6 +62,33 @@ describe('source prose and display translation', () => {
     }
   });
 
+  it('leaves sentences that share words with the other-worlds templates alone in every pack', () => {
+    // A stored sentence around the same words must keep its own translation (→MULTI-4).
+    const scores =
+      '모든 대회의 90분 스코어 기준이에요. 승부차기로 끝난 동점 경기는 무승부로 집계해요.';
+    const own = idFor(scores);
+    const registry = JSON.parse(
+      readFileSync(
+        new URL('../../public/presentation/locales/index.json', import.meta.url),
+        'utf8',
+      ),
+    ) as { entries: { id: string; resource: string }[] };
+    for (const { id, resource } of registry.entries.filter((entry) => entry.id !== 'ko-KR')) {
+      const pack: LocalePack = JSON.parse(
+        readFileSync(
+          new URL(`../../public/presentation/locales/${resource}`, import.meta.url),
+          'utf8',
+        ),
+      );
+      select(pack.messages);
+      expect(localizeText(scores), id).toBe(pack.messages[own]);
+      expect(localizeText('100곳 중 3곳'), id).toBe('100곳 중 3곳');
+      expect(localizeText(message('otherWorlds.real', { score: '2–0', count: 6 })), id).toBe(
+        displayMessage('otherWorlds.real', { score: '2–0', count: 6 }),
+      );
+    }
+  });
+
   it('keeps every canonical source message unchanged without reading a locale', () => {
     for (const id of Object.keys(sourceMessages) as SourceMessageId[])
       expect(message(id)).toBe(sourceMessages[id]);

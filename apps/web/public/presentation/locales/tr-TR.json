@@ -7255,6 +7255,23 @@
     "match.ending.winless.on": "{club} karşısında galibiyetsiz serimiz sürüyor: artık {count} maç.",
     "match.ending.winless.over": "{club} karşısında sonunda kazandık ve {count} maçlık galibiyetsiz seriyi bitirdik!",
     "match.ending.unbeaten.on": "{club} karşısında yenilmezlik serimiz sürüyor: artık {count} maç!",
-    "match.ending.unbeaten.over": "{club} karşısında {count} maçlık yenilmezlik serimiz sona erdi."
+    "match.ending.unbeaten.over": "{club} karşısında {count} maçlık yenilmezlik serimiz sona erdi.",
+    "otherWorlds.title": "Aynı maç, başka 100 dünyada",
+    "otherWorlds.expectedWin": "Hak edilmiş bir galibiyet. Öteki dünyalarda kaybettiğimizden çok daha sık kazandık.",
+    "otherWorlds.expectedLoss": "Beklenen bir mağlubiyet. Öteki dünyalarda kazandığımızdan çok daha sık kaybettik.",
+    "otherWorlds.evenWin": "Maç iki tarafa da gidebilirdi, bu kez bize güldü.",
+    "otherWorlds.evenDraw": "Maç iki tarafa da gidebilirdi, sonunda berabere bitti.",
+    "otherWorlds.evenLoss": "Maç iki tarafa da gidebilirdi, bu kez rakibe güldü.",
+    "otherWorlds.luckyWin": "Şans bizden yanaydı. Öteki dünyalarda kazandığımızdan çok daha sık kaybettik.",
+    "otherWorlds.luckyDraw": "Şansın yardımıyla gelen bir beraberlik. Öteki dünyalarda kazandığımızdan çok daha sık kaybettik.",
+    "otherWorlds.unluckyDraw": "Yazık olan bir beraberlik. Öteki dünyalarda kaybettiğimizden çok daha sık kazandık.",
+    "otherWorlds.unluckyLoss": "Şanssızdık. Öteki dünyalarda kaybettiğimizden çok daha sık kazandık.",
+    "otherWorlds.rareScore": "Yüz dünyada en fazla aşağı yukarı bir kez görülen bir skor ve onu bu dünyada gördünüz.",
+    "otherWorlds.regulation": "Maç 90 dakikayı aştığı için 90 dakika sonundaki skorlar karşılaştırıldı.",
+    "otherWorlds.real": "Gerçek skor {score}: 100 dünyanın {count} tanesi",
+    "otherWorlds.never": "Gerçek skor {score}: 100 dünyanın hiçbirinde yok",
+    "otherWorlds.common": "En sık görülen skor {score}: 100 dünyanın {count} tanesi",
+    "otherWorlds.note": "Her skorun 100 dünyanın kaçında çıktığını gösterir, önce bizim gollerimiz yazılır.",
+    "otherWorlds.ours": "Bizim gördüğümüz skor"
   }
 }

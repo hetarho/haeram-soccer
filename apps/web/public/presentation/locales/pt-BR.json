@@ -7258,6 +7258,23 @@
     "match.ending.winless.on": "Nosso jejum de vitórias contra o {club} continua: agora são {count} confrontos.",
     "match.ending.winless.over": "Enfim vencemos o {club} e encerramos um jejum de {count} confrontos!",
     "match.ending.unbeaten.on": "Nossa invencibilidade contra o {club} continua: agora são {count} confrontos!",
-    "match.ending.unbeaten.over": "Acabou nossa invencibilidade de {count} confrontos contra o {club}."
+    "match.ending.unbeaten.over": "Acabou nossa invencibilidade de {count} confrontos contra o {club}.",
+    "otherWorlds.title": "O mesmo jogo em outros 100 mundos",
+    "otherWorlds.expectedWin": "Uma vitória merecida. Nos outros mundos, vencemos muito mais vezes do que perdemos.",
+    "otherWorlds.expectedLoss": "Uma derrota esperada. Nos outros mundos, perdemos muito mais vezes do que vencemos.",
+    "otherWorlds.evenWin": "Podia dar qualquer um, e desta vez deu a gente.",
+    "otherWorlds.evenDraw": "Podia dar qualquer um, e no fim deu empate.",
+    "otherWorlds.evenLoss": "Podia dar qualquer um, e desta vez deu o adversário.",
+    "otherWorlds.luckyWin": "A sorte ajudou. Nos outros mundos, perdemos muito mais vezes do que vencemos.",
+    "otherWorlds.luckyDraw": "Um empate no sufoco. Nos outros mundos, perdemos muito mais vezes do que vencemos.",
+    "otherWorlds.unluckyDraw": "Um empate com gosto de pouco. Nos outros mundos, vencemos muito mais vezes do que perdemos.",
+    "otherWorlds.unluckyLoss": "Faltou sorte. Nos outros mundos, vencemos muito mais vezes do que perdemos.",
+    "otherWorlds.rareScore": "Um placar que aparece no máximo cerca de uma vez em cem mundos, e você o viu neste.",
+    "otherWorlds.regulation": "O jogo passou dos 90 minutos, então comparamos os placares ao fim dos 90.",
+    "otherWorlds.real": "Placar real {score}: {count} de 100 mundos",
+    "otherWorlds.never": "Placar real {score}: nenhum dos 100 mundos",
+    "otherWorlds.common": "Placar mais comum {score}: {count} de 100 mundos",
+    "otherWorlds.note": "Em quantos dos 100 mundos cada placar aconteceu, com os nossos gols primeiro.",
+    "otherWorlds.ours": "O placar que vimos"
   }
 }

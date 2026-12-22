@@ -7252,6 +7252,23 @@
     "match.ending.winless.on": "{club}戦の未勝利は{count}試合に伸びました。",
     "match.ending.winless.over": "{club}にようやく勝ち、{count}試合続いた未勝利を止めました！",
     "match.ending.unbeaten.on": "{club}戦の無敗を{count}試合に伸ばしました！",
-    "match.ending.unbeaten.over": "{club}戦の無敗は{count}試合で止まりました。"
+    "match.ending.unbeaten.over": "{club}戦の無敗は{count}試合で止まりました。",
+    "otherWorlds.title": "別の100の世界での同じ試合",
+    "otherWorlds.expectedWin": "勝つべくして勝った試合です。別の世界でも、負けた日より勝った日のほうがずっと多くありました。",
+    "otherWorlds.expectedLoss": "負けも予想できた試合です。別の世界でも、勝った日より負けた日のほうがずっと多くありました。",
+    "otherWorlds.evenWin": "どちらが勝ってもおかしくない試合で、今回はこちらが笑いました。",
+    "otherWorlds.evenDraw": "どちらが勝ってもおかしくない試合で、結局は引き分けでした。",
+    "otherWorlds.evenLoss": "どちらが勝ってもおかしくない試合で、今回は相手が笑いました。",
+    "otherWorlds.luckyWin": "運が味方した勝利です。別の世界では、勝った日より負けた日のほうがずっと多くありました。",
+    "otherWorlds.luckyDraw": "運よく拾った引き分けです。別の世界では、勝った日より負けた日のほうがずっと多くありました。",
+    "otherWorlds.unluckyDraw": "惜しい引き分けです。別の世界では、負けた日より勝った日のほうがずっと多くありました。",
+    "otherWorlds.unluckyLoss": "運がありませんでした。別の世界では、負けた日より勝った日のほうがずっと多くありました。",
+    "otherWorlds.rareScore": "百の世界で多くても一度ほどしか出ないスコアです。それをこの世界で見ました。",
+    "otherWorlds.regulation": "90分を超えた試合のため、90分終了時のスコアで比べました。",
+    "otherWorlds.real": "実際のスコア {score}：100の世界のうち{count}",
+    "otherWorlds.never": "実際のスコア {score}：100の世界のどこにもありませんでした",
+    "otherWorlds.common": "最も多いスコア {score}：100の世界のうち{count}",
+    "otherWorlds.note": "それぞれのスコアが100の世界のうちいくつで出たかを示します。自チームの得点が先です。",
+    "otherWorlds.ours": "私たちが見たスコア"
   }
 }

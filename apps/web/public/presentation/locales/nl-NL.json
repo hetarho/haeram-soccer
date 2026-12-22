@@ -7255,6 +7255,23 @@
     "match.ending.winless.on": "Onze reeks zonder zege tegen {club} gaat door: nu {count} duels.",
     "match.ending.winless.over": "Eindelijk winnen we van {club}, na een reeks van {count} duels zonder zege!",
     "match.ending.unbeaten.on": "Onze ongeslagen reeks tegen {club} gaat door: nu {count} duels!",
-    "match.ending.unbeaten.over": "Onze ongeslagen reeks van {count} duels tegen {club} is voorbij."
+    "match.ending.unbeaten.over": "Onze ongeslagen reeks van {count} duels tegen {club} is voorbij.",
+    "otherWorlds.title": "Dezelfde wedstrijd in 100 andere werelden",
+    "otherWorlds.expectedWin": "Een verdiende zege. In de andere werelden wonnen we veel vaker dan we verloren.",
+    "otherWorlds.expectedLoss": "Een nederlaag die te verwachten was. In de andere werelden verloren we veel vaker dan we wonnen.",
+    "otherWorlds.evenWin": "Het kon beide kanten op, en deze keer viel het onze kant op.",
+    "otherWorlds.evenDraw": "Het kon beide kanten op, en uiteindelijk werd het gelijk.",
+    "otherWorlds.evenLoss": "Het kon beide kanten op, en deze keer viel het hun kant op.",
+    "otherWorlds.luckyWin": "Het geluk was met ons. In de andere werelden verloren we veel vaker dan we wonnen.",
+    "otherWorlds.luckyDraw": "Een gelukkig gelijkspel. In de andere werelden verloren we veel vaker dan we wonnen.",
+    "otherWorlds.unluckyDraw": "Een gelijkspel waar meer in zat. In de andere werelden wonnen we veel vaker dan we verloren.",
+    "otherWorlds.unluckyLoss": "We hadden pech. In de andere werelden wonnen we veel vaker dan we verloren.",
+    "otherWorlds.rareScore": "Een uitslag die je hooguit ongeveer eens in de honderd werelden ziet, en jij zag hem in deze.",
+    "otherWorlds.regulation": "De wedstrijd duurde langer dan 90 minuten, dus we vergelijken de standen na 90 minuten.",
+    "otherWorlds.real": "Echte uitslag {score}: {count} van de 100 werelden",
+    "otherWorlds.never": "Echte uitslag {score}: geen van de 100 werelden",
+    "otherWorlds.common": "Vaakst voorgekomen uitslag {score}: {count} van de 100 werelden",
+    "otherWorlds.note": "In hoeveel van de 100 werelden elke uitslag voorkwam, onze doelpunten eerst.",
+    "otherWorlds.ours": "De uitslag die wij zagen"
   }
 }

@@ -45,6 +45,7 @@ gusta-registered: true
 | LIVE | 2 | 2 | - | 0 |
 | LEGEND | 1 | 1 | - | 0 |
 | TALE | 1 | 1 | - | 0 |
+| MULTI | 1 | 1 | - | 0 |
 
 ## review
 | id | st |
@@ -122,6 +123,7 @@ gusta-registered: true
 | live-table-261222 | converted@261222 |
 | legends-match-261222 | converted@261222 |
 | match-stories-261222 | converted@261222 |
+| hundred-worlds-261222 | converted@261222 |
 
 ## tasks
 | id | title | ssot | dep | st |

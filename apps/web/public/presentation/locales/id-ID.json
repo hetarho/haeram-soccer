@@ -7252,6 +7252,23 @@
     "match.ending.winless.on": "Rentetan tanpa menang atas {club} berlanjut: kini {count} pertemuan.",
     "match.ending.winless.over": "Akhirnya kita mengalahkan {club} dan mengakhiri {count} pertemuan tanpa menang!",
     "match.ending.unbeaten.on": "Rentetan tak terkalahkan melawan {club} berlanjut: kini {count} pertemuan!",
-    "match.ending.unbeaten.over": "Rentetan {count} pertemuan tak terkalahkan melawan {club} berakhir."
+    "match.ending.unbeaten.over": "Rentetan {count} pertemuan tak terkalahkan melawan {club} berakhir.",
+    "otherWorlds.title": "Pertandingan yang sama di 100 dunia lain",
+    "otherWorlds.expectedWin": "Kemenangan yang layak. Di dunia lain kita jauh lebih sering menang daripada kalah.",
+    "otherWorlds.expectedLoss": "Kekalahan yang bisa diduga. Di dunia lain kita jauh lebih sering kalah daripada menang.",
+    "otherWorlds.evenWin": "Pertandingan ini bisa dimenangi siapa saja, dan kali ini giliran kita.",
+    "otherWorlds.evenDraw": "Pertandingan ini bisa dimenangi siapa saja, dan akhirnya berakhir seri.",
+    "otherWorlds.evenLoss": "Pertandingan ini bisa dimenangi siapa saja, dan kali ini giliran lawan.",
+    "otherWorlds.luckyWin": "Keberuntungan memihak kita. Di dunia lain kita jauh lebih sering kalah daripada menang.",
+    "otherWorlds.luckyDraw": "Hasil seri yang beruntung. Di dunia lain kita jauh lebih sering kalah daripada menang.",
+    "otherWorlds.unluckyDraw": "Hasil seri yang disayangkan. Di dunia lain kita jauh lebih sering menang daripada kalah.",
+    "otherWorlds.unluckyLoss": "Kita kurang beruntung. Di dunia lain kita jauh lebih sering menang daripada kalah.",
+    "otherWorlds.rareScore": "Skor yang muncul paling banyak kira-kira sekali dalam seratus dunia, dan kamu melihatnya di dunia ini.",
+    "otherWorlds.regulation": "Pertandingan ini melewati 90 menit, jadi yang dibandingkan adalah skor setelah 90 menit.",
+    "otherWorlds.real": "Skor sebenarnya {score}: {count} dari 100 dunia",
+    "otherWorlds.never": "Skor sebenarnya {score}: tidak muncul di satu pun dari 100 dunia",
+    "otherWorlds.common": "Skor paling sering {score}: {count} dari 100 dunia",
+    "otherWorlds.note": "Berapa dari 100 dunia yang berakhir dengan tiap skor, gol kita ditulis lebih dulu.",
+    "otherWorlds.ours": "Skor yang kita lihat"
   }
 }

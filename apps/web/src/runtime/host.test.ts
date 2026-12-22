@@ -276,6 +276,10 @@ describe('worker command protocol', () => {
     expect(match.view?.world.ownMatches).toHaveLength(1);
     expect(match.playback?.record.id).toBe(match.view?.world.ownMatches[0].id);
     expect(match.view?.world.rankHistory).toHaveLength(2);
+    // The watched match alone carries its other worlds; the career never holds them (→MULTI-3).
+    expect(days.playback).toBeUndefined();
+    expect(match.playback!.otherWorlds!.reduce((n, s) => n + s.count, 0)).toBe(100);
+    expect(canonical([h.world, match.view])).not.toContain('otherWorlds');
   });
   it('publishes only the view parts that changed since the view the client holds (→ARCH-6)', async () => {
     const { host: h, reply: founded } = await startedHost();

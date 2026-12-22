@@ -7856,4 +7856,26 @@ export const sourceMessages = {
   'match.ending.winless.over': '{club} 상대 {count}경기 무승을 드디어 끊었어요!',
   'match.ending.unbeaten.on': '{club} 상대 무패를 {count}경기로 늘렸어요!',
   'match.ending.unbeaten.over': '{club} 상대 {count}경기 무패가 끝났어요.',
+  'otherWorlds.title': '다른 세계 100곳의 같은 경기',
+  'otherWorlds.expectedWin':
+    '이길 만한 경기를 이겼어요. 다른 세계에서도 이긴 날이 진 날보다 훨씬 많았어요.',
+  'otherWorlds.expectedLoss':
+    '질 만한 경기였어요. 다른 세계에서도 진 날이 이긴 날보다 훨씬 많았어요.',
+  'otherWorlds.evenWin': '어느 쪽이 이겨도 이상하지 않은 경기였고, 이번에는 우리가 웃었어요.',
+  'otherWorlds.evenDraw': '어느 쪽이 이겨도 이상하지 않은 경기였고, 결국 비겼어요.',
+  'otherWorlds.evenLoss': '어느 쪽이 이겨도 이상하지 않은 경기였는데, 이번에는 상대가 웃었어요.',
+  'otherWorlds.luckyWin': '운이 따른 승리예요. 다른 세계에서는 진 날이 이긴 날보다 훨씬 많았어요.',
+  'otherWorlds.luckyDraw':
+    '운 좋게 건진 무승부예요. 다른 세계에서는 진 날이 이긴 날보다 훨씬 많았어요.',
+  'otherWorlds.unluckyDraw':
+    '아쉬운 무승부예요. 다른 세계에서는 이긴 날이 진 날보다 훨씬 많았어요.',
+  'otherWorlds.unluckyLoss': '운이 없었어요. 다른 세계에서는 이긴 날이 진 날보다 훨씬 많았어요.',
+  'otherWorlds.rareScore':
+    '백 곳 중 많아야 한 곳쯤에서 나오는 점수예요. 그런 점수를 이 세계에서 봤어요.',
+  'otherWorlds.regulation': '90분을 넘긴 경기라서 90분까지의 점수로 비교했어요.',
+  'otherWorlds.real': '실제 점수 {score}: 100곳 중 {count}곳',
+  'otherWorlds.never': '실제 점수 {score}: 100곳 중 한 곳에서도 나오지 않았어요',
+  'otherWorlds.common': '가장 흔한 점수 {score}: 100곳 중 {count}곳',
+  'otherWorlds.note': '점수마다 100곳 중 몇 곳에서 나왔는지 보여 줘요. 우리 팀 골을 앞에 적었어요.',
+  'otherWorlds.ours': '우리가 본 점수',
 } as const;

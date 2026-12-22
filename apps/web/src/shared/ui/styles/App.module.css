@@ -872,8 +872,20 @@
   }
 }
 
+/* The block alone spaces its panels: their own outer margins differ by panel, theme and width. */
 .afterMatch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
   margin-top: 24px;
+}
+.afterMatch > section {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .afterMatch {
+    gap: 12px;
+  }
 }
 .playerInspector {
   margin: 0 18px 18px;

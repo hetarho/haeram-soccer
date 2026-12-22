@@ -7255,6 +7255,23 @@
     "match.ending.winless.on": "Unsere Serie ohne Sieg gegen {club} geht weiter: jetzt {count} Duelle.",
     "match.ending.winless.over": "Endlich ein Sieg gegen {club}: Die Serie von {count} Duellen ohne Sieg ist beendet!",
     "match.ending.unbeaten.on": "Unsere Serie ohne Niederlage gegen {club} geht weiter: jetzt {count} Duelle!",
-    "match.ending.unbeaten.over": "Unsere Serie von {count} Duellen ohne Niederlage gegen {club} ist gerissen."
+    "match.ending.unbeaten.over": "Unsere Serie von {count} Duellen ohne Niederlage gegen {club} ist gerissen.",
+    "otherWorlds.title": "Dasselbe Spiel in 100 anderen Welten",
+    "otherWorlds.expectedWin": "Ein verdienter Sieg. In den anderen Welten haben wir viel öfter gewonnen als verloren.",
+    "otherWorlds.expectedLoss": "Eine erwartbare Niederlage. In den anderen Welten haben wir viel öfter verloren als gewonnen.",
+    "otherWorlds.evenWin": "Das Spiel konnte in beide Richtungen kippen, und diesmal kippte es zu uns.",
+    "otherWorlds.evenDraw": "Das Spiel konnte in beide Richtungen kippen, und am Ende stand ein Remis.",
+    "otherWorlds.evenLoss": "Das Spiel konnte in beide Richtungen kippen, und diesmal kippte es zum Gegner.",
+    "otherWorlds.luckyWin": "Das Glück war auf unserer Seite. In den anderen Welten haben wir viel öfter verloren als gewonnen.",
+    "otherWorlds.luckyDraw": "Ein glückliches Remis. In den anderen Welten haben wir viel öfter verloren als gewonnen.",
+    "otherWorlds.unluckyDraw": "Ein Remis, in dem mehr steckte. In den anderen Welten haben wir viel öfter gewonnen als verloren.",
+    "otherWorlds.unluckyLoss": "Wir hatten Pech. In den anderen Welten haben wir viel öfter gewonnen als verloren.",
+    "otherWorlds.rareScore": "Ein Ergebnis, das es höchstens etwa einmal in hundert Welten gibt, und du hast es in dieser gesehen.",
+    "otherWorlds.regulation": "Das Spiel ging über 90 Minuten hinaus, verglichen wird deshalb der Stand nach 90 Minuten.",
+    "otherWorlds.real": "Echtes Ergebnis {score}: {count} von 100 Welten",
+    "otherWorlds.never": "Echtes Ergebnis {score}: in keiner von 100 Welten",
+    "otherWorlds.common": "Häufigstes Ergebnis {score}: {count} von 100 Welten",
+    "otherWorlds.note": "In wie vielen der 100 Welten jedes Ergebnis vorkam, unsere Tore zuerst.",
+    "otherWorlds.ours": "Das Ergebnis, das wir sahen"
   }
 }

@@ -84,6 +84,17 @@ describe('a transient staged playback', () => {
     s.workers[2].send({ from: 3, frames: [frame(4)] });
     expect(s.store.getState().playback).toBeUndefined();
   });
+  it("the match's other worlds stay with the playback and never reach the stage (→MULTI-3)", () => {
+    const s = setup(),
+      otherWorlds = [{ home: 1, away: 0, count: 100 }];
+    s.staging.replace({ ...playback(), otherWorlds });
+    expect(s.workers[0].request).not.toHaveProperty('otherWorlds');
+    s.workers[0].send({ from: 0, frames: [frame(1)] });
+    s.workers[0].send({ done: true });
+    expect(s.current().otherWorlds).toEqual(otherWorlds);
+    s.staging.replace(playback('next'));
+    expect(s.current()).not.toHaveProperty('otherWorlds');
+  });
   it('a worker error leaves the frames so far and reports', () => {
     const s = setup();
     s.staging.replace(playback());

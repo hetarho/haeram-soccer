@@ -48,6 +48,7 @@ import { DisciplineTable, ScorerStandings, ScorerHistory } from './ScorerPanels'
 import { StrategyPanel } from '../../../features/match-prep';
 import { StoryEndings } from '../../../entities/match';
 import { FixtureNotebook } from './LazyFixtureNotebook';
+import { OtherWorlds } from './OtherWorlds';
 /** A closed season's pages load when one is opened, outside the first-play entry (→ARCH-28). */
 const ClosedSeason = lazy(() =>
   import('./PastSeason').then((module) => ({ default: module.ClosedSeason })),
@@ -308,6 +309,7 @@ const MatchPane = memo(function MatchPane({
                 ownId={w.playerClub}
               />
             )}
+            <OtherWorlds playback={playback} playerClub={finishedWorld.playerClub} />
             <LeagueOverview w={finishedWorld} onOpenLeague={() => setPage('league')} />
             <section data-surface="panel" className={s.panel}>
               <div className={s.panelHead}>

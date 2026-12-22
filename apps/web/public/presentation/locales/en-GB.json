@@ -7255,6 +7255,23 @@
     "match.ending.winless.on": "Our winless run against {club} goes on: now {count} meetings.",
     "match.ending.winless.over": "We have beaten {club} at last, ending a winless run of {count} meetings!",
     "match.ending.unbeaten.on": "Our unbeaten run against {club} goes on: now {count} meetings!",
-    "match.ending.unbeaten.over": "Our unbeaten run of {count} meetings against {club} is over."
+    "match.ending.unbeaten.over": "Our unbeaten run of {count} meetings against {club} is over.",
+    "otherWorlds.title": "The same match in 100 other worlds",
+    "otherWorlds.expectedWin": "A win we earned. In the other worlds we won far more often than we lost.",
+    "otherWorlds.expectedLoss": "A defeat we could expect. In the other worlds we lost far more often than we won.",
+    "otherWorlds.evenWin": "It could have gone either way, and this time it went ours.",
+    "otherWorlds.evenDraw": "It could have gone either way, and it ended level.",
+    "otherWorlds.evenLoss": "It could have gone either way, and this time it went theirs.",
+    "otherWorlds.luckyWin": "Luck was with us. In the other worlds we lost far more often than we won.",
+    "otherWorlds.luckyDraw": "We got away with a draw. In the other worlds we lost far more often than we won.",
+    "otherWorlds.unluckyDraw": "A draw that could have been more. In the other worlds we won far more often than we lost.",
+    "otherWorlds.unluckyLoss": "We were unlucky. In the other worlds we won far more often than we lost.",
+    "otherWorlds.rareScore": "A score that turns up in about one world in a hundred at most, and you saw it in this one.",
+    "otherWorlds.regulation": "This match went beyond 90 minutes, so the scores compared are those after 90.",
+    "otherWorlds.real": "Real score {score}: {count} of 100 worlds",
+    "otherWorlds.never": "Real score {score}: not one of 100 worlds",
+    "otherWorlds.common": "Most common score {score}: {count} of 100 worlds",
+    "otherWorlds.note": "How many of the 100 worlds ended with each score, our goals first.",
+    "otherWorlds.ours": "The score we saw"
   }
 }

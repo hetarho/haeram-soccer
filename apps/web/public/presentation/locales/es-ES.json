@@ -7258,6 +7258,23 @@
     "match.ending.winless.on": "Seguimos sin ganar a {club}: ya van {count} enfrentamientos.",
     "match.ending.winless.over": "¡Por fin ganamos a {club} y cortamos una racha de {count} enfrentamientos sin ganar!",
     "match.ending.unbeaten.on": "Seguimos sin perder contra {club}: ¡ya van {count} enfrentamientos!",
-    "match.ending.unbeaten.over": "Se acabó nuestra racha de {count} enfrentamientos sin perder contra {club}."
+    "match.ending.unbeaten.over": "Se acabó nuestra racha de {count} enfrentamientos sin perder contra {club}.",
+    "otherWorlds.title": "El mismo partido en otros 100 mundos",
+    "otherWorlds.expectedWin": "Una victoria merecida. En los otros mundos ganamos muchas más veces de las que perdimos.",
+    "otherWorlds.expectedLoss": "Una derrota esperable. En los otros mundos perdimos muchas más veces de las que ganamos.",
+    "otherWorlds.evenWin": "Pudo ganar cualquiera y esta vez nos tocó a nosotros.",
+    "otherWorlds.evenDraw": "Pudo ganar cualquiera y al final quedó en empate.",
+    "otherWorlds.evenLoss": "Pudo ganar cualquiera y esta vez le tocó al rival.",
+    "otherWorlds.luckyWin": "La suerte estuvo de nuestro lado. En los otros mundos perdimos muchas más veces de las que ganamos.",
+    "otherWorlds.luckyDraw": "Rescatamos un empate con fortuna. En los otros mundos perdimos muchas más veces de las que ganamos.",
+    "otherWorlds.unluckyDraw": "Un empate que supo a poco. En los otros mundos ganamos muchas más veces de las que perdimos.",
+    "otherWorlds.unluckyLoss": "Tuvimos mala suerte. En los otros mundos ganamos muchas más veces de las que perdimos.",
+    "otherWorlds.rareScore": "Un marcador que sale como mucho una vez en unos cien mundos, y lo viste en este.",
+    "otherWorlds.regulation": "El partido pasó de los 90 minutos, así que se comparan los marcadores al minuto 90.",
+    "otherWorlds.real": "Marcador real {score}: {count} de 100 mundos",
+    "otherWorlds.never": "Marcador real {score}: ninguno de los 100 mundos",
+    "otherWorlds.common": "Marcador más frecuente {score}: {count} de 100 mundos",
+    "otherWorlds.note": "En cuántos de los 100 mundos se dio cada marcador, con nuestros goles primero.",
+    "otherWorlds.ours": "El marcador que vimos"
   }
 }

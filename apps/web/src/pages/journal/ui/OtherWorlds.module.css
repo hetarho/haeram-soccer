@@ -1,0 +1,106 @@
+/* Was it luck: the verdict, one bar of a hundred worlds and the common scores behind a tap. */
+.body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.body .verdict {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.bar {
+  display: flex;
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.bar > span {
+  flex: 0 0 0;
+  background: var(--tone);
+}
+.body [data-outcome='win'] {
+  --tone: var(--positive);
+}
+.body [data-outcome='draw'] {
+  --tone: var(--line-strong);
+}
+.body [data-outcome='loss'] {
+  --tone: var(--danger);
+}
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin: 0;
+  font-size: 13px;
+}
+.counts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.counts > div::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--tone);
+}
+.counts dt {
+  color: var(--text-muted);
+}
+.counts dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.common {
+  min-width: 0;
+}
+.common summary {
+  min-height: 44px;
+  padding: 11px 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.common > p {
+  padding: 0 8px;
+}
+.scores {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+.scores li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 8px;
+  border-top: 1px solid var(--line);
+}
+.scores li[data-real] {
+  background: var(--surface-grain, none) var(--surface-2);
+}
+.scores span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.scores b {
+  font-variant-numeric: tabular-nums;
+}

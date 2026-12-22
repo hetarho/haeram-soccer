@@ -46,6 +46,7 @@ import { ownMatchPlayback } from './script/playback';
 import { matchDetail } from './script/detail';
 import { resultsOnlyMatch } from './results-only';
 import { hasOwner } from './owner';
+import { otherWorlds } from './other-worlds';
 import { eraRules, type DecideRule } from './match/rules';
 export { MATCH_MOTION_CONFIG, teamMotionProfile } from './match/motion';
 export { matchdayRole, playerTendencies } from './match/tendencies';
@@ -254,7 +255,8 @@ export class UnreleasedMatchModelError extends Error {
  * is results-only (→WORLD-13); from it every fixture takes the aggregate path, the own club's with
  * transient action detail only when watched (→MATCH-38/25). A fixture takes
  * the same path observed or not (→MATCH-7); watching writes its script and material, and every record
- * keeps its lines. `decide` is a knockout tie's rule. The record passes the full record check once,
+ * keeps its lines. The watched match alone also carries how it ends in its other worlds (→MULTI-2).
+ * `decide` is a knockout tie's rule. The record passes the full record check once,
  * in `recordMatch`, before anything settles it (→MATCH-27).
  */
 export function simulateMatch(
@@ -279,9 +281,11 @@ export function simulateMatch(
   const managers = prepared.teams.map((club) =>
     club.id === w.playerClub ? w.manager : clubManager(w, club),
   );
-  return ownMatchPlayback(record, rosters, () => matchDetail(match, rosters, trace), {
+  const playback = ownMatchPlayback(record, rosters, () => matchDetail(match, rosters, trace), {
     managers,
     seed: `${w.seed}:${f.id}`,
     observe,
   });
+  const worlds = otherWorlds(f, (other) => simulateMatch(w, other, false, decide));
+  return worlds ? { ...playback, otherWorlds: worlds } : playback;
 }

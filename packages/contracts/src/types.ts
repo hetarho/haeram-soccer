@@ -927,6 +927,10 @@ export interface LiveRound {
   rows: Record<string, TableRow>;
   matches: { home: string; away: string; goals: { minute: number; side: 0 | 1 }[] }[];
 }
+/** One 90-minute score of a watched match's other worlds and how many of them ended so (→MULTI-1). */
+export interface OtherWorldScore extends Score {
+  count: number;
+}
 export interface MatchPlayback {
   record: MatchRecord;
   frames: MatchFrame[];
@@ -937,6 +941,11 @@ export interface MatchPlayback {
   staged?: { done: boolean; error?: boolean };
   /** Pre-round standings and other grounds, delivered only to the watched playback. */
   elsewhere?: LiveRound;
+  /**
+   * How a watched match ended in its hundred other worlds, the most common score first (→MULTI-1);
+   * transient like the rest of the playback, and absent when it could not be counted (→MULTI-2).
+   */
+  otherWorlds?: OtherWorldScore[];
   /** A failed script keeps its settled record and is never handed to the consumer (MATCH-38). */
   problems?: string[];
   /** Whole matchday rosters: the starters in slot order, then the bench. */

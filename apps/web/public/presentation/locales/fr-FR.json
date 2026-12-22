@@ -7258,6 +7258,23 @@
     "match.ending.winless.on": "Notre série sans victoire contre {club} continue : {count} confrontations désormais.",
     "match.ending.winless.over": "Nous battons enfin {club} et mettons fin à {count} confrontations sans victoire !",
     "match.ending.unbeaten.on": "Notre série sans défaite contre {club} continue : {count} confrontations désormais !",
-    "match.ending.unbeaten.over": "Notre série de {count} confrontations sans défaite contre {club} est terminée."
+    "match.ending.unbeaten.over": "Notre série de {count} confrontations sans défaite contre {club} est terminée.",
+    "otherWorlds.title": "Le même match dans 100 autres mondes",
+    "otherWorlds.expectedWin": "Une victoire méritée. Dans les autres mondes, nous avons gagné bien plus souvent que perdu.",
+    "otherWorlds.expectedLoss": "Une défaite prévisible. Dans les autres mondes, nous avons perdu bien plus souvent que gagné.",
+    "otherWorlds.evenWin": "Le match pouvait basculer des deux côtés, et cette fois il a basculé du nôtre.",
+    "otherWorlds.evenDraw": "Le match pouvait basculer des deux côtés, et il s’est fini sur un nul.",
+    "otherWorlds.evenLoss": "Le match pouvait basculer des deux côtés, et cette fois il a basculé du leur.",
+    "otherWorlds.luckyWin": "La chance était avec nous. Dans les autres mondes, nous avons perdu bien plus souvent que gagné.",
+    "otherWorlds.luckyDraw": "Un nul arraché avec de la chance. Dans les autres mondes, nous avons perdu bien plus souvent que gagné.",
+    "otherWorlds.unluckyDraw": "Un nul frustrant. Dans les autres mondes, nous avons gagné bien plus souvent que perdu.",
+    "otherWorlds.unluckyLoss": "Nous avons manqué de chance. Dans les autres mondes, nous avons gagné bien plus souvent que perdu.",
+    "otherWorlds.rareScore": "Un score que l’on voit tout au plus environ une fois sur cent mondes, et vous l’avez vu dans celui-ci.",
+    "otherWorlds.regulation": "Le match a dépassé les 90 minutes : les scores comparés sont ceux de la 90e.",
+    "otherWorlds.real": "Score réel {score} : {count} sur 100 mondes",
+    "otherWorlds.never": "Score réel {score} : aucun des 100 mondes",
+    "otherWorlds.common": "Score le plus fréquent {score} : {count} sur 100 mondes",
+    "otherWorlds.note": "Le nombre de mondes sur 100 pour chaque score, nos buts en premier.",
+    "otherWorlds.ours": "Le score que nous avons vu"
   }
 }

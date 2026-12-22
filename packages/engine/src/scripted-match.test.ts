@@ -1,5 +1,5 @@
 /** Host integration gate: real own fixtures and season settlement, never task-tier execution. */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { canonical } from '../../contracts/src/index';
 import type { Fixture, MatchPlayback, World } from '../../contracts/src/types';
 import { cachedWorld } from '../../../tests/fixtures/cached-world';
@@ -17,6 +17,15 @@ import { advanceToNextMatch, handTo, holdRows } from './testing';
 import { matchDetail } from './script/detail';
 import { validateScript } from './script/validate';
 import { compareRecord, countScript } from './script/count';
+
+/** The watched match's other worlds, left out for a season to compare it with (→MULTI-3). */
+const counted = vi.hoisted(() => ({ on: true }));
+vi.mock('./other-worlds', async (original) => {
+  const real = await original<typeof import('./other-worlds')>();
+  const otherWorlds: typeof real.otherWorlds = (f, settle) =>
+    counted.on ? real.otherWorlds(f, settle) : undefined;
+  return { ...real, otherWorlds };
+});
 
 const input = { seed: 'settlement-833', country: 'BEL' as const, year: 2024 };
 const world = () =>
@@ -175,6 +184,33 @@ describe('revision 11 own matches on the result path', () => {
     expect(w.ownMatches.filter((m) => m.year === year).every((m) => !m.material)).toBe(true);
     expect(w.year).toBe(year + 1);
   });
+  it('a watched season ends in the identical world with and without its other worlds (→MULTI-3)', () => {
+    const start = handTo(world(), 4);
+    start.cash = '1000000000000000000';
+    const season = (on: boolean) => {
+      const w = structuredClone(start),
+        year = w.year;
+      let watched = 0;
+      counted.on = on;
+      try {
+        while (w.round < SEASON_ROUNDS && !w.ended)
+          advanceRound(w, (_, p) => {
+            watched++;
+            expect(p.otherWorlds?.reduce((n, s) => n + s.count, 0)).toBe(on ? 100 : undefined);
+          });
+      } finally {
+        counted.on = true;
+      }
+      expect(w.round).toBe(SEASON_ROUNDS);
+      expect(watched).toBeGreaterThanOrEqual(ownFixtures(w).length);
+      closeSeason(w);
+      expect(w.year).toBe(year + 1);
+      return canonical(w);
+    };
+    const without = season(false);
+    expect(season(true)).toBe(without);
+    expect(without).not.toContain('otherWorlds');
+  }, 600_000);
   it("the owner's manager style, home build and talisman still count in preparation", () => {
     const plain = world(),
       context = structuredClone(plain);
