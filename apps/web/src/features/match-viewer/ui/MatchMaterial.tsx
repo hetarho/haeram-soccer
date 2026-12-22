@@ -15,25 +15,26 @@ import {
   shotTotals,
   sideReport,
 } from '../../../entities/match';
+import { chanceQuestions } from '../lib/chanceQuiz';
+import { ChanceQuiz } from './ChanceQuiz';
 import { TabList } from '../../../shared/ui/PageTabs';
 import { Segments } from '../../../shared/ui/Segments';
 import s from '../../../shared/ui/styles/MatchMaterial.module.css';
 import app from '../../../shared/ui/styles/App.module.css';
 
-type Tab = 'shots' | 'report';
+type Tab = 'shots' | 'report' | 'quiz';
 const TABS = [
   ['shots', sourceMessage('copy.MatchMaterial.4783334a0f')],
   ['report', sourceMessage('copy.MatchMaterial.4932b1af38')],
 ] as const;
+const QUIZ_TABS = [...TABS, ['quiz', sourceMessage('shotQuiz.tab')]] as const;
 
 /**
- * An own match's post-match material (→WEB-84, MATCH-25): shot map and
- * tactical report, each on the theatre's 1.9:1 pitch. Loaded lazily, outside the entry (→ARCH-28).
+ * An own match's post-match material (→WEB-84, MATCH-25, SHOT-1): shot map,
+ * tactical report and optional quiz on the theatre's 1.9:1 pitch. Loaded lazily, outside the entry (→ARCH-28).
  */
 export function MatchMaterial({ record, w }: { record: MatchRecord; w: World }) {
   useTextLocale();
-  const [tab, setTab] = useState<Tab>('shots');
-  const id = `material-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   if (!record.material) {
     return (
       <section className={s.material} aria-label={displayMessage('copy.stories.a3b55318c6')}>
@@ -44,9 +45,24 @@ export function MatchMaterial({ record, w }: { record: MatchRecord; w: World }) 
     );
   }
   return (
+    <MaterialTabs
+      key={JSON.stringify([w.id, record.year, record.id, record.material.shots])}
+      record={record}
+      w={w}
+    />
+  );
+}
+
+function MaterialTabs({ record, w }: { record: MatchRecord; w: World }) {
+  useTextLocale();
+  const [tab, setTab] = useState<Tab>('shots');
+  const [round, setRound] = useState(0);
+  const questions = useMemo(() => chanceQuestions(record, round), [record, round]);
+  const id = `material-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  return (
     <section className={s.material} aria-label={displayMessage('copy.stories.a3b55318c6')}>
       <TabList
-        tabs={TABS}
+        tabs={questions.length ? QUIZ_TABS : TABS}
         value={tab}
         onChange={setTab}
         label={displayMessage('copy.MatchMaterial.1d3ede7cc3')}
@@ -56,6 +72,14 @@ export function MatchMaterial({ record, w }: { record: MatchRecord; w: World }) 
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${tab}`}>
         {localizeValue(tab === 'shots' && <ShotMap record={record} w={w} />)}
         {localizeValue(tab === 'report' && <Report record={record} w={w} />)}
+        {questions.length > 0 && (
+          <ChanceQuiz
+            round={round}
+            active={tab === 'quiz'}
+            questions={questions}
+            replay={() => setRound(round + 1)}
+          />
+        )}
       </div>
     </section>
   );

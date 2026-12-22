@@ -32,6 +32,7 @@ export {
   UNRECORDED_LOOK,
 } from './lib/matchAppearance';
 export {
+  comparisonShots,
   missingMaterialMessageId,
   ownSide,
   px,

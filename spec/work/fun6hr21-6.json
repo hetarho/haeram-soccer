@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-21T19:16:56.578Z",
+  "sourceCommit": "88c87edc91b580a2a078b5fbdec8b5b242de0526",
+  "group": {
+    "id": "fun6hr21-6",
+    "branch": "yammy/Fun6hr21/6",
+    "status": "active",
+    "createdAt": "2026-12-21T19:04:15.791Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "88c87edc91b580a2a078b5fbdec8b5b242de0526",
+      "at": "2026-12-21T19:16:52.817Z",
+      "verified": false,
+      "owner": {
+        "tag": "Fun6hr21",
+        "branch": "yammy/Fun6hr21/6"
+      },
+      "checks": [
+        "gusta vibe check --tier batch --timeout-ms 3000000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1228"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "group": "fun6hr21-6",
+      "taskId": "T1228",
+      "tasks": [
+        "T1228"
+      ],
+      "lane": null,
+      "owner": "codex-fw06",
+      "contributors": [
+        "codex-fw06"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-21T19:04:16.142Z",
+      "startCommit": "1082e23317a01e3fce769773c2385395ca4e173b",
+      "verifiedCommit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+      "submittedBase": "1082e23317a01e3fce769773c2385395ca4e173b",
+      "submissionId": "15e012ab-a4b9-491e-8624-2ba4e37124ea",
+      "submittedAt": "2026-12-21T19:15:14.415Z",
+      "integratedCommit": "88c87edc91b580a2a078b5fbdec8b5b242de0526",
+      "integratedAt": "2026-12-21T19:16:52.338Z",
+      "risk": null,
+      "review": {
+        "id": "717d643e-1311-4152-865d-9506b9a4347b",
+        "owner": "codex-fr06",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Reviewed T1228 against SHOT-1 through SHOT-4. The quiz uses real attack-frame shot records and excludes malformed, equal and overlapping comparisons. Neutral markers and localized clues conceal outcomes and xG until a single pick. Tab and language changes preserve progress. Replay and match changes reset it. The ordinary map and tactical report remain available. Verified 99 focused and 3251 affected passes, all task checks and 12 packs on the pinned submission. Browser testing was outside scope.",
+        "findings": [],
+        "commit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+        "baseCommit": "1082e23317a01e3fce769773c2385395ca4e173b",
+        "submissionId": "15e012ab-a4b9-491e-8624-2ba4e37124ea",
+        "createdAt": "2026-12-21T19:15:45.750Z",
+        "finishedAt": "2026-12-21T19:16:33.065Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1228",
+          "commit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+          "at": "2026-12-21T19:15:14.379Z",
+          "verification": [
+            {
+              "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1228 --timeout-ms 1800000",
+              "startedAt": "2026-12-21T19:12:54.383Z",
+              "finishedAt": "2026-12-21T19:15:14.164Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1228 --timeout-ms 1800000",
+          "startedAt": "2026-12-21T19:12:54.383Z",
+          "finishedAt": "2026-12-21T19:15:14.164Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "gusta lint && pnpm exec vitest run --project unit MatchMaterial materialView match-viewer",
+          "startedAt": "2026-12-21T19:16:47.160Z",
+          "finishedAt": "2026-12-21T19:16:51.810Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2629,
+      "at": "2026-12-21T19:04:15.849Z",
+      "type": "group",
+      "group": "fun6hr21-6",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fun6hr21-6",
+        "branch": "yammy/Fun6hr21/6",
+        "status": "preparing",
+        "createdAt": "2026-12-21T19:04:15.791Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1228"
+        ]
+      }
+    },
+    {
+      "sequence": 2630,
+      "at": "2026-12-21T19:04:15.937Z",
+      "type": "group",
+      "group": "fun6hr21-6",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2631,
+      "at": "2026-12-21T19:04:16.142Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+        "group": "fun6hr21-6",
+        "taskId": "T1228",
+        "tasks": [
+          "T1228"
+        ],
+        "lane": null,
+        "owner": "codex-fw06",
+        "contributors": [
+          "codex-fw06"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-21T19:04:16.142Z",
+        "startCommit": "1082e23317a01e3fce769773c2385395ca4e173b"
+      }
+    },
+    {
+      "sequence": 2632,
+      "at": "2026-12-21T19:04:22.561Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2633,
+      "at": "2026-12-21T19:12:54.181Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2634,
+      "at": "2026-12-21T19:15:14.415Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+        "submittedBase": "1082e23317a01e3fce769773c2385395ca4e173b",
+        "submissionId": "15e012ab-a4b9-491e-8624-2ba4e37124ea",
+        "submittedAt": "2026-12-21T19:15:14.415Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1228",
+            "commit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+            "at": "2026-12-21T19:15:14.379Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1228 --timeout-ms 1800000",
+                "startedAt": "2026-12-21T19:12:54.383Z",
+                "finishedAt": "2026-12-21T19:15:14.164Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1228 --timeout-ms 1800000",
+            "startedAt": "2026-12-21T19:12:54.383Z",
+            "finishedAt": "2026-12-21T19:15:14.164Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2635,
+      "at": "2026-12-21T19:15:45.750Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "717d643e-1311-4152-865d-9506b9a4347b",
+          "owner": "codex-fr06",
+          "status": "reviewing",
+          "commit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+          "baseCommit": "1082e23317a01e3fce769773c2385395ca4e173b",
+          "submissionId": "15e012ab-a4b9-491e-8624-2ba4e37124ea",
+          "createdAt": "2026-12-21T19:15:45.750Z"
+        }
+      }
+    },
+    {
+      "sequence": 2636,
+      "at": "2026-12-21T19:16:33.066Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "717d643e-1311-4152-865d-9506b9a4347b",
+          "owner": "codex-fr06",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Reviewed T1228 against SHOT-1 through SHOT-4. The quiz uses real attack-frame shot records and excludes malformed, equal and overlapping comparisons. Neutral markers and localized clues conceal outcomes and xG until a single pick. Tab and language changes preserve progress. Replay and match changes reset it. The ordinary map and tactical report remain available. Verified 99 focused and 3251 affected passes, all task checks and 12 packs on the pinned submission. Browser testing was outside scope.",
+          "findings": [],
+          "commit": "9d4731b19313c002c2c0b3232cf257476b160b92",
+          "baseCommit": "1082e23317a01e3fce769773c2385395ca4e173b",
+          "submissionId": "15e012ab-a4b9-491e-8624-2ba4e37124ea",
+          "createdAt": "2026-12-21T19:15:45.750Z",
+          "finishedAt": "2026-12-21T19:16:33.065Z"
+        }
+      }
+    },
+    {
+      "sequence": 2637,
+      "at": "2026-12-21T19:16:40.288Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2638,
+      "at": "2026-12-21T19:16:52.037Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "gusta lint && pnpm exec vitest run --project unit MatchMaterial materialView match-viewer",
+            "startedAt": "2026-12-21T19:16:47.160Z",
+            "finishedAt": "2026-12-21T19:16:51.810Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2639,
+      "at": "2026-12-21T19:16:52.338Z",
+      "type": "attempt",
+      "group": "fun6hr21-6",
+      "attemptId": "dc298aea-1cdf-4e2a-9b19-9ba6cd2456b3",
+      "taskId": "T1228",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "88c87edc91b580a2a078b5fbdec8b5b242de0526",
+        "integratedAt": "2026-12-21T19:16:52.338Z"
+      }
+    },
+    {
+      "sequence": 2640,
+      "at": "2026-12-21T19:16:52.837Z",
+      "type": "group",
+      "group": "fun6hr21-6",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "88c87edc91b580a2a078b5fbdec8b5b242de0526",
+          "at": "2026-12-21T19:16:52.817Z",
+          "verified": false,
+          "owner": {
+            "tag": "Fun6hr21",
+            "branch": "yammy/Fun6hr21/6"
+          },
+          "checks": [
+            "gusta vibe check --tier batch --timeout-ms 3000000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}

@@ -271,3 +271,164 @@ describe('watched match shot map (→WEB-84/90)', () => {
     expect(note()).toBe('왼쪽 측면 · 파이널 서드 진입 0번 · 박스 진입 0번');
   });
 });
+
+describe('shot quiz (→SHOT)', () => {
+  const w = { id: 'career', year: 1961, playerClub: 'A', players: [] } as unknown as World;
+  // Synthetic watched game. The header went wide, the more difficult shot went in.
+  const miss = [1, 0, 973, 340, 73, 3, 1];
+  const goal = [0, 2, 790, 190, 8, 0, 0];
+  const match = (shots: number[], id = 'cup') =>
+    ({
+      id,
+      year: w.year,
+      home: 'H',
+      away: 'A',
+      players: [],
+      material: { shots, report: new Array<number>(MATERIAL_LAYOUT.report * 2).fill(0) },
+    }) as unknown as MatchRecord;
+  const render = (record: MatchRecord) =>
+    act(async () => root.render(createElement(MatchMaterial, { w, record })));
+  const click = (element: Element) =>
+    act(async () => {
+      element.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    });
+  const tabs = () => [...container.querySelectorAll('[role="tab"]')];
+  const answers = () => [
+    ...container.querySelectorAll<HTMLButtonElement>('[role="tabpanel"] button[aria-pressed]'),
+  ];
+  const more = () =>
+    container.querySelector<HTMLButtonElement>('[role="tabpanel"] button:not([aria-pressed])')!;
+  const panel = () => container.querySelector('[role="tabpanel"]')!;
+  const chooseLocale = async (pack: LocalePack) => {
+    const locale = createLoadedLocale(
+      validateRegistry(registry, 'locale'),
+      pack,
+      korean as LocalePack,
+    );
+    await act(async () => {
+      setLocaleFormatters(locale.formatters);
+      setTextLocale(locale);
+    });
+  };
+
+  it('offers a neutral question, then rewards the high-xG miss over the low-xG goal', async () => {
+    const record = match([...miss, ...goal]);
+    const before = structuredClone(record);
+    await render(record);
+    expect(tabs().map((tab) => tab.textContent)).toEqual(['슛 지도', '전술 해설', '슛 퀴즈']);
+    expect(tabs()[0].getAttribute('aria-selected')).toBe('true');
+    await click(tabs()[2]);
+    expect(answers()).toHaveLength(2);
+    expect(panel().querySelector('[role="group"]')!.getAttribute('aria-labelledby')).toBe(
+      panel().querySelector('h4')!.id,
+    );
+    expect(panel().querySelector('h4')!.textContent).toContain('기대 득점');
+    const header = answers().find((button) => button.textContent!.includes('헤더'))!;
+    const foot = answers().find((button) => button !== header)!;
+    expect(header.textContent).toContain('7.7m');
+    expect(foot.textContent).toContain('발 슛');
+    const markers = [...panel().querySelectorAll('g[data-mark]')];
+    expect(markers).toHaveLength(2);
+    expect(markers[0].querySelector('circle')!.getAttribute('r')).toEqual(
+      markers[1].querySelector('circle')!.getAttribute('r'),
+    );
+    const title = markers[0].querySelector('title')!;
+    await click(title);
+    expect(panel().querySelector('figcaption')!.textContent).toBe(title.textContent);
+    expect(panel().innerHTML).not.toMatch(/0\.73|0\.08|빗나감|골!|· 골(?!문)/);
+    await chooseLocale(english as LocalePack);
+    expect(title.textContent).toContain(answers()[0] === header ? 'Header' : 'Foot');
+    expect(panel().querySelector('figcaption')!.textContent).toBe(title.textContent);
+    expect(panel().innerHTML).not.toMatch(/0\.73|0\.08|Off target|Goal/);
+    await click(header);
+    expect(panel().textContent).toContain('Correct!');
+    expect(panel().textContent).toContain('Correct 1/1');
+    expect(header.textContent).toContain('xG 0.73 · Off target');
+    expect(foot.textContent).toContain('xG 0.08 · Goal');
+    expect(header.getAttribute('aria-pressed')).toBe('true');
+    await click(foot);
+    expect(header.getAttribute('aria-pressed')).toBe('true');
+    await chooseLocale(german as LocalePack);
+    expect(header.textContent).toContain('xG 0,73 · Verfehlt');
+    expect(more().textContent).toBe('Noch einmal');
+    await click(tabs()[1]);
+    expect(panel().textContent).toContain('Aus Standardsituationen gab es keine Schüsse');
+    await click(tabs()[2]);
+    expect(answers().some((button) => button.textContent!.includes('0,73'))).toBe(true);
+    await click(more());
+    expect(answers().every((button) => button.getAttribute('aria-pressed') === 'false')).toBe(true);
+    expect(panel().innerHTML).not.toContain('0,73');
+    expect(record).toEqual(before);
+  });
+
+  it('hides the game for empty, tied and overlapping shots while retaining the usual panels', async () => {
+    for (const shots of [
+      [],
+      miss,
+      [...miss, 0, 2, 790, 190, 73, 0, 0],
+      [...miss, 0, 2, 970, 340, 8, 0, 0],
+    ]) {
+      await render(match(shots));
+      expect(tabs().map((tab) => tab.textContent)).toEqual(['슛 지도', '전술 해설']);
+      expect(tabs()[0].getAttribute('aria-selected')).toBe('true');
+      expect(panel().querySelectorAll('[data-testid="shot-dot"]')).toHaveLength(
+        shots.length / MATERIAL_LAYOUT.shot,
+      );
+      await click(tabs()[1]);
+      expect(panel().querySelector('table')).toBeTruthy();
+    }
+  });
+
+  it('counts one answer, advances, keeps the tally across tabs and resets on replay or a new match', async () => {
+    const shots = [...miss, ...goal, 1, 0, 970, 350, 61, 2, 1, 0, 2, 800, 194, 15, 1, 0];
+    await chooseLocale(english as LocalePack);
+    await render(match(shots));
+    await click(tabs()[2]);
+    expect(panel().textContent).toContain('Question 1/2');
+    expect(panel().querySelector('svg')!.getAttribute('aria-label')).toContain('goal on the right');
+    const method = (name: string) =>
+      answers().find((button) => button.textContent!.includes(name))!;
+    const low = method('Foot');
+    const high = method('Header');
+    const winner = answers().indexOf(high) + 1;
+    expect(high.textContent).toContain('Centre');
+    expect(low.textContent).toContain('Left half-space');
+    await act(async () => {
+      low.click();
+      high.click();
+    });
+    expect(low.getAttribute('aria-pressed')).toBe('true');
+    expect(answers().every((button) => button.getAttribute('aria-disabled') === 'true')).toBe(true);
+    expect(panel().querySelector('[role="status"]')!.textContent).toContain(
+      `Unlucky. Shot ${winner} was the better chance.`,
+    );
+    expect(panel().textContent).toContain('Correct 0/1');
+    expect(more().textContent).toBe('Next');
+    await click(more());
+    expect(document.activeElement).toBe(answers()[0]);
+    expect(panel().textContent).toContain('Question 2/2');
+    expect(panel().textContent).toContain('Correct 0/1');
+    expect(panel().querySelector('[role="status"]')!.textContent).toBe('');
+    expect(more()).toBeNull();
+    await click(tabs()[0]);
+    expect(panel().querySelectorAll('[data-testid="shot-dot"]')).toHaveLength(4);
+    await click(tabs()[2]);
+    expect(panel().textContent).toContain('Question 2/2');
+    await click(method('Header'));
+    expect(panel().textContent).toContain('Correct 1/2');
+    expect(more().textContent).toBe('Play again');
+    await click(more());
+    expect(document.activeElement).toBe(answers()[0]);
+    expect(panel().textContent).toContain('Question 1/2');
+    expect(panel().textContent).not.toContain('Correct');
+    await click(method('Header'));
+    await render(match(shots, 'final'));
+    expect(tabs()[0].getAttribute('aria-selected')).toBe('true');
+    await click(tabs()[2]);
+    expect(panel().textContent).not.toContain('Correct');
+    expect(more()).toBeNull();
+    await render(match([], 'final'));
+    expect(tabs()).toHaveLength(2);
+    expect(tabs()[0].getAttribute('aria-selected')).toBe('true');
+  });
+});

@@ -9,6 +9,7 @@ import {
  */
 import type { MatchRecord, World } from '../../../../../../packages/contracts/src/types';
 import {
+  MATERIAL_LAYOUT,
   ownSideOf,
   shotMap,
   tacticalReport,
@@ -23,6 +24,8 @@ import {
   cellLane,
   cellName,
   cellOf,
+  goalDistance,
+  laneOf,
 } from '../../../../../../packages/engine/src/match/pitch';
 import { decimal } from '../../../presentation/format';
 
@@ -136,6 +139,39 @@ export function shotDots(
       };
     })
     .sort((a, b) => Number(a.goal) - Number(b.goal) || b.r - a.r);
+}
+
+/** Unsorted shots in the same attack frame as the map. A quiz can never infer a missing result. */
+export function comparisonShots(record: MatchRecord) {
+  const rows = record.material?.shots;
+  if (!rows) return [];
+  return shotMap(record).flatMap((shot, index) => {
+    const { side, x, y, xg, header, outcome } = shot;
+    // Decoding scales integers and converts the last flag to a boolean. Reject malformed inputs
+    // before treating a missing xG as zero or an unknown header flag as a foot shot.
+    const end = (index + 1) * MATERIAL_LAYOUT.shot;
+    const flag = rows[end - 1];
+    if (
+      !rows.slice(end - MATERIAL_LAYOUT.shot, end).every(Number.isInteger) ||
+      (side !== 0 && side !== 1) ||
+      !(x >= 0 && x <= PITCH.length && y >= 0 && y <= PITCH.width) ||
+      !(xg >= 0 && xg <= 1) ||
+      (flag !== 0 && flag !== 1) ||
+      !OUTCOMES[outcome]
+    )
+      return [];
+    return [
+      {
+        cx: px(x),
+        cy: py(y),
+        lane: laneLabel(laneOf(y)),
+        distance: goalDistance([x, y]),
+        header,
+        xg,
+        outcome: OUTCOMES[outcome],
+      },
+    ];
+  });
 }
 
 /** Shots, goals and xG of one side. */
