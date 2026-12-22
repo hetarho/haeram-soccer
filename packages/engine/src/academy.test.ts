@@ -33,7 +33,11 @@ import { holdRows, staffAuthority } from './testing';
 import { lastRound, world } from './academy.testkit';
 import { CAREER_YEAR } from './career.testkit';
 import { LINE_LIMIT } from './academy';
+import { SEASON_ROUNDS } from './calendar';
+import { marketWage } from './contracts';
 import { insolvencyStop } from './delegation';
+import { safetyRounds } from './delegation-info';
+import { operatingCosts } from './finance';
 
 /** Runs the intake as the daily club business would on 15 March. */
 function intake(w: World) {
@@ -289,10 +293,12 @@ describe('season boundary', () => {
     expect(activePlayers(w).filter((p) => lineOf(p.position) === line).length).toBeLessThan(
       LINE_LIMIT[line],
     );
-    expect(insolvencyStop(w, 0n, BigInt(ready.wage), true, 'academy')).toBeUndefined();
+    const wage = marketWage(w, ready);
+    expect(insolvencyStop(w, 0n, BigInt(wage), true, 'academy')).toBeUndefined();
     seasonAcademy(w);
     const owned = new Set(w.players.map((player) => player.id));
     expect(owned.has(ready.id)).toBe(true);
+    expect(ready.wage).toBe(wage);
     expect(
       academyPlayers(w)
         .map((player) => player.id)
@@ -315,6 +321,40 @@ describe('season boundary', () => {
     expect(academyPlayers(w).map((player) => player.id)).toContain(ready.id);
     expect(w.events.filter((event) => event.kind === 'youth-promotion')).toHaveLength(0);
     expect(w.inbox!.some((item) => item.title === '유스 디렉터가 승격 1명을 미뤘어요')).toBe(true);
+    validateWorld(w);
+  });
+
+  it('defers a ready prospect when his first wage breaches the cash reserve', () => {
+    const w = world();
+    const keeper = activePlayers(w).find((player) => player.position === 'GK')!;
+    const destination = w.clubs.find(
+      (club) => club.id !== w.playerClub && !club.representative && w.squads?.[club.id],
+    )!;
+    movePerson(w, keeper, destination.id, true);
+    const ready = prospect(w, 'GK', 18, 90);
+    const summary = academySummary(w);
+    expect(summary.delegated).toBe(true);
+    expect(summary.players[0].readiness).toBe('ready');
+    expect(activePlayers(w).filter((player) => player.position === 'GK').length).toBeLessThan(
+      LINE_LIMIT.GK,
+    );
+    const annualCosts = BigInt(operatingCosts(w).annual);
+    w.cash = (
+      (annualCosts / BigInt(SEASON_ROUNDS)) *
+      BigInt(safetyRounds(w, 'academy'))
+    ).toString();
+    expect(insolvencyStop(w, 0n, BigInt(ready.wage), true, 'academy')).toBeUndefined();
+    const stop = insolvencyStop(w, 0n, BigInt(marketWage(w, ready)), true, 'academy');
+    expect(stop).toBeDefined();
+
+    seasonAcademy(w);
+
+    expect(activePlayers(w).some((player) => player.id === ready.id)).toBe(false);
+    expect(academyPlayers(w)).toEqual([ready]);
+    expect(w.events.some((event) => event.kind === 'youth-promotion')).toBe(false);
+    const report = w.inbox!.find((item) => item.title === '유스 디렉터가 승격 1명을 미뤘어요');
+    expect(report?.kind).toBe('staff-report');
+    expect(report?.detail).toContain(stop);
     validateWorld(w);
   });
 

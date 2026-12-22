@@ -468,7 +468,7 @@ export function seasonAcademy(w: World): void {
       ? insolvencyStop(
           w,
           0n,
-          ready.reduce((all, player) => all + BigInt(player.wage), 0n),
+          ready.reduce((all, player) => all + BigInt(marketWage(w, player)), 0n),
           true,
           'academy',
         )
