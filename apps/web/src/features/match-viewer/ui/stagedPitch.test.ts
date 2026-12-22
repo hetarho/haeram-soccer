@@ -13,6 +13,7 @@ import { validateRegistry } from '../../../presentation/registry';
 import type { LocalePack } from '../../../presentation/contracts';
 import registry from '../../../../public/presentation/locales/index.json';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
+import english from '../../../../public/presentation/locales/en-GB.json';
 import {
   deadBallBeats,
   presentationMs,
@@ -22,6 +23,7 @@ import {
 import { GOAL_FEEDBACK_CONFIG, goalInstants } from '../lib/goalFeedback';
 import { momentReady } from '../lib/moments';
 import { replayGoals } from '../lib/goalReplay';
+import { shootoutKicks } from '../lib/shootout';
 import { Pitch } from './Pitch';
 
 vi.mock('../../../presentation/react', async (importOriginal) => ({
@@ -161,7 +163,7 @@ async function click(label: string) {
   expect(button, label).toBeDefined();
   await act(async () => button!.click());
 }
-async function draw(playback: MatchPlayback, finish = vi.fn()) {
+async function draw(playback: MatchPlayback, finish: (id: string) => void = vi.fn()) {
   await act(async () => root.render(createElement(Pitch, { playback, world, onFinish: finish })));
   await tick();
 }
@@ -357,5 +359,335 @@ describe('a theatre receiving staged frames', () => {
     expect(seconds()).toBe(240);
     expect(container.querySelector('[data-ui="match-meta"]')!.textContent).toContain('경기 종료');
     expect(finish).toHaveBeenCalledOnce();
+  });
+});
+
+/** The last minute of a return leg, including the engine's separate 120′ winner marker. */
+function shootout(suddenDeath = false): MatchPlayback {
+  const p = fixture();
+  const outcomes = suddenDeath
+    ? [...Array<string>(10).fill('goal'), 'wide', 'goal']
+    : ['goal', 'saved', 'goal', 'wide', 'goal', 'saved'];
+  const players = (team: string) =>
+    Array.from({ length: 6 }, (_, i) => ({ id: team + i, name: team + (i + 1) }));
+  const home = players('Red'),
+    away = players('Blue');
+  p.record = {
+    ...p.record,
+    kind: 'cup',
+    leg: 2,
+    lineCounts: [6, 6],
+    players: [...home, ...away].map(({ id }) => ({ id, metrics: [] })),
+    highlights: [
+      { minute: 120, side: 0, player: 'Scorer', action: '골' },
+      {
+        minute: 120,
+        side: suddenDeath ? 1 : 0,
+        player: '승부차기',
+        action: suddenDeath ? '승부차기 원정 승리' : '승부차기 홈 승리',
+      },
+    ],
+    shootout: suddenDeath ? { home: 5, away: 6 } : { home: 3, away: 0 },
+  };
+  // The bench order is deliberately different from the record's lines.
+  p.squads = [home.reverse(), away.reverse()] as MatchPlayback['squads'];
+  p.frames = [{ ...frame(0, true), minute: 120, label: '120', period: 4 }];
+  p.frames[0].events![0].t = 60;
+  p.staged = { done: true };
+  p.script = {
+    version: 1,
+    seed: 'pens',
+    bound: true,
+    beats: outcomes.map((outcome, index) => ({
+      kind: 'shootoutKick',
+      period: 5,
+      side: index % 2,
+      index,
+      actor: Math.floor(index / 2),
+      outcome,
+    })) as NonNullable<MatchPlayback['script']>['beats'],
+  };
+  return p;
+}
+
+const penalties = () => container.querySelector('[data-testid="shootout"]');
+const nextKick = () => container.querySelector<HTMLButtonElement>('[data-testid="next-kick"]');
+async function untilKicks(p: MatchPlayback, finish: (id: string) => void) {
+  await draw(p, finish);
+  await click('16×');
+  await tick();
+  await ticks(framesAt16(p.frames, 0, 60) + HOLD_FRAMES + 2);
+}
+describe('penalties after the last staged minute', () => {
+  it.each([false, true])('waits for each kick, sudden death %s', async (suddenDeath) => {
+    const p = shootout(suddenDeath);
+    const before = JSON.stringify(p);
+    const finish = vi.fn();
+    await untilKicks(p, finish);
+    expect(finish).not.toHaveBeenCalled();
+    expect(nextKick()?.textContent).toContain('다음 킥 보기');
+    expect(penalties()?.getAttribute('role')).toBe('status');
+    expect(penalties()?.getAttribute('aria-atomic')).toBe('true');
+    const scores = suddenDeath
+      ? ['1–0', '1–1', '2–1', '2–2', '3–2', '3–3', '4–3', '4–4', '5–4', '5–5', '5–5', '5–6']
+      : ['1–0', '1–0', '2–0', '2–0', '3–0', '3–0'];
+    const winner = suddenDeath ? 'Away' : 'Home';
+    expect(penalties()!.textContent).toContain('0–0');
+    for (const [index, score] of scores.entries()) {
+      expect(finish).not.toHaveBeenCalled();
+      expect(container.textContent).not.toContain('경기 종료');
+      expect(penalties()!.textContent).not.toContain(winner + ' 승리');
+      expect(container.textContent).not.toContain('승부차기 홈 승리');
+      expect(container.textContent).not.toContain('승부차기 원정 승리');
+      expect(penalties()!.textContent!.includes('서든 데스')).toBe(index >= 10);
+      if (!suddenDeath && index === 5) expect(penalties()!.textContent).toContain('실패하면 탈락');
+      if (suddenDeath && index === 11) expect(penalties()!.textContent).toContain('매치 포인트');
+      const kicker = (index % 2 ? 'Blue' : 'Red') + (Math.floor(index / 2) + 1);
+      expect(nextKick()!.textContent).toContain((index % 2 ? '원정' : '홈') + ' · ' + kicker);
+      expect(penalties()!.querySelectorAll('i')).toHaveLength(10);
+      expect(penalties()!.querySelectorAll('i[data-made]')).toHaveLength(
+        Math.min(index, index % 2 ? 9 : 10),
+      );
+      await act(async () => nextKick()!.click());
+      expect(penalties()!.textContent).toContain(score);
+      const outcome = p.script!.beats[index].outcome;
+      const label = outcome === 'goal' ? '골!' : outcome === 'wide' ? '빗나감' : '골키퍼 선방';
+      expect(penalties()!.textContent).toContain(kicker + ' — ' + label);
+      expect(container.querySelector('[data-testid="match-score"] strong')!.textContent).toContain(
+        '1 : 0',
+      );
+      expect(container.querySelector('[data-testid="goal-cue"]')).toBeNull();
+    }
+    expect(nextKick()).toBeNull();
+    expect(penalties()!.textContent).toContain(winner + ' 승리');
+    expect(penalties()!.textContent).toContain(suddenDeath ? '골' : '선방');
+    await ticks(4);
+    expect(finish).toHaveBeenCalledOnce();
+    expect(JSON.stringify(p)).toBe(before);
+  });
+
+  it('shows the full final goal hold first and keeps the 120′ decision out of the feed and details', async () => {
+    const p = shootout(),
+      finish = vi.fn();
+    await draw(p, finish);
+    await click('16×');
+    await tick();
+    await ticks(framesAt16(p.frames, 0, 60));
+    expect(container.querySelector('[data-testid="goal-cue"]')?.textContent).toContain('Scorer');
+    expect(penalties()).toBeNull();
+    expect(document.body.innerHTML).not.toContain('승부차기 홈 승리');
+    await ticks(HOLD_FRAMES);
+    expect(penalties()).not.toBeNull();
+    expect(container.querySelector('[data-testid="goal-cue"]')).toBeNull();
+    await click('경기 상세');
+    expect(document.body.textContent).toContain('120′ Scorer · 골');
+    expect(document.body.innerHTML).not.toContain('승부차기 홈 승리');
+    expect(document.querySelector('[aria-label="Final analysis"]')).toBeNull();
+    await click('창 닫기');
+    expect(finish).not.toHaveBeenCalled();
+    await act(async () => nextKick()!.click());
+    await click('결과 보기');
+    expect(nextKick()).toBeNull();
+    expect(penalties()!.textContent).toContain('승부차기 3–0 · Home 승리');
+    expect(penalties()!.textContent).not.toContain('Red1');
+    await click('경기 상세');
+    expect(document.querySelector('[aria-label="Final analysis"]')).not.toBeNull();
+    expect(document.body.textContent).toContain('승부차기 홈 승리');
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
+  it('resumes the same kick and speed after a clip and resets for a replacement fixture', async () => {
+    const p = shootout(),
+      finish = vi.fn();
+    await untilKicks(p, finish);
+    await act(async () => nextKick()!.click());
+    const before = penalties()!.textContent;
+    await click('골 장면 다시보기');
+    const picks = document.querySelectorAll<HTMLButtonElement>(
+      '[data-testid="goal-replay-option"]',
+    );
+    expect(picks).toHaveLength(1);
+    await act(async () => picks[0].click());
+    expect(penalties()).toBeNull();
+    expect(nextKick()).toBeNull();
+    await ticks(4);
+    await click('돌아가기');
+    await draw({ ...p }, finish);
+    await ticks(5);
+    expect(penalties()!.textContent).toBe(before);
+    expect(nextKick()!.textContent).toContain('Blue1');
+    expect(container.querySelector('[aria-checked="true"]')!.textContent).toBe('16×');
+    expect(finish).not.toHaveBeenCalled();
+
+    const other = shootout(true);
+    other.record.id = 'other';
+    await untilKicks(other, finish);
+    expect(penalties()!.textContent).toContain('0–0');
+    expect(nextKick()!.textContent).toContain('Red1');
+    await click('결과 보기');
+    await draw({ ...other }, finish);
+    expect(nextKick()).toBeNull();
+    expect(finish).toHaveBeenCalledExactlyOnceWith('other');
+  });
+
+  it('keeps the verdict available while reviewing earlier play, without restarting the kicks', async () => {
+    const p = shootout(),
+      finish = vi.fn();
+    await draw(p, finish);
+    await click('결과 보기');
+    await click('경기 상세');
+    const range = document.querySelector<HTMLInputElement>('input[type="range"]')!;
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(range, '0');
+      range.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(penalties()).toBeNull();
+    expect(document.querySelector('[aria-label="Final analysis"]')).not.toBeNull();
+    await click('창 닫기');
+    await click('16×');
+    await tick();
+    await ticks(framesAt16(p.frames, 0, 60) + HOLD_FRAMES + 2);
+    expect(penalties()!.textContent).toBe('승부차기 3–0 · Home 승리');
+    expect(nextKick()).toBeNull();
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
+  it('keeps an archive directly reviewable even when it carries a script', async () => {
+    const p = shootout();
+    await act(async () => root.render(createElement(Pitch, { playback: p, world, summary: true })));
+    await click('경기 상세');
+    expect(document.querySelector('[aria-label="Final analysis"]')).not.toBeNull();
+    expect(nextKick()).toBeNull();
+  });
+
+  it('localizes the active control without translating the name or changing the next kick', async () => {
+    const p = shootout(),
+      finish = vi.fn();
+    p.squads[0].find((player) => player.id === 'Red0')!.name = '승리';
+    await untilKicks(p, finish);
+    await act(async () =>
+      setTextLocale(
+        createLoadedLocale(
+          validateRegistry(registry, 'locale'),
+          english as LocalePack,
+          korean as LocalePack,
+        ),
+      ),
+    );
+    expect(nextKick()!.textContent).toContain('Watch next kick');
+    expect(nextKick()!.textContent).toContain('Home · 승리');
+    await act(async () => nextKick()!.click());
+    expect(penalties()!.textContent).toContain('Home · 승리 — Goal!');
+    expect(penalties()!.textContent).not.toContain('Saved');
+    expect(nextKick()!.textContent).toContain('Away · Blue1');
+    expect(finish).not.toHaveBeenCalled();
+  });
+
+  it('waits for the last staged sample and preserves a result already requested during loading', async () => {
+    const p = shootout(true),
+      finish = vi.fn();
+    await untilKicks({ ...p, staged: { done: false } }, finish);
+    expect(penalties()).toBeNull();
+    expect(finish).not.toHaveBeenCalled();
+    await click('결과 보기');
+    expect(penalties()!.textContent).toContain('승부차기 5–6 · Away 승리');
+    await draw(p, finish);
+    expect(nextKick()).toBeNull();
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
+  it('keeps explicit results available on staging failure with no frames', async () => {
+    const p = shootout(),
+      finish = vi.fn();
+    await draw({ ...p, frames: [], staged: { done: false, error: true } }, finish);
+    expect(penalties()).toBeNull();
+    expect(finish).not.toHaveBeenCalled();
+    await click('결과 보기');
+    expect(penalties()!.textContent).toBe('승부차기 3–0 · Home 승리');
+    expect(nextKick()).toBeNull();
+    expect(finish).toHaveBeenCalledOnce();
+  });
+
+  it.each(['missing', 'tally', 'failure'])(
+    'falls back to the recorded verdict for %s',
+    async (problem) => {
+      const p = shootout(),
+        finish = vi.fn();
+      if (problem === 'missing') delete p.script;
+      else if (problem === 'tally') p.script!.beats[1].outcome = 'goal';
+      else p.staged = { done: true, error: true };
+      await untilKicks(p, finish);
+      expect(penalties()!.textContent).toBe('승부차기 3–0 · Home 승리');
+      expect(nextKick()).toBeNull();
+      expect(finish).toHaveBeenCalledOnce();
+    },
+  );
+});
+
+describe('consistency of the recorded kicks', () => {
+  it('can clinch on a first kick in round four, but never on a first kick in sudden death', () => {
+    const p = shootout();
+    p.script!.beats[1].outcome = 'goal';
+    p.script!.beats.push({ ...p.script!.beats[0], actor: 3, index: 6 });
+    p.record.shootout = { home: 4, away: 1 };
+    expect(shootoutKicks(p).at(-1)).toMatchObject({
+      side: 0,
+      player: 'Red4',
+      score: p.record.shootout,
+    });
+    const sudden = shootout(true);
+    sudden.script!.beats.pop();
+    sudden.script!.beats[10].outcome = 'goal';
+    sudden.record.shootout = { home: 6, away: 5 };
+    expect(shootoutKicks(sudden)).toEqual([]);
+  });
+
+  it('keeps ordinary penalty goals outside the ten kicks and counts a fifth-round decision', () => {
+    const p = shootout(true);
+    const beats = p.script!.beats.slice(0, 10);
+    beats[9].outcome = 'saved';
+    beats.unshift({ ...beats[0], kind: 'penalty', period: 4 });
+    p.script!.beats = beats.map((beat, index) => ({ ...beat, index }));
+    p.record.shootout = { home: 5, away: 4 };
+    const kicks = shootoutKicks(p);
+    expect(kicks).toHaveLength(10);
+    expect(kicks.at(-1)).toMatchObject({
+      player: 'Blue5',
+      outcome: 'saved',
+      score: p.record.shootout,
+    });
+  });
+
+  it('announces the same stakes whether the next kick goes in or not', () => {
+    const p = shootout();
+    const saved = shootoutKicks(p);
+    p.script!.beats[5].outcome = 'goal';
+    p.script!.beats.push({ ...p.script!.beats[0], actor: 3, index: 6 });
+    p.record.shootout = { home: 4, away: 1 };
+    const scored = shootoutKicks(p);
+    expect(saved[5].stakes).toBe('mustScore');
+    expect(scored[5].stakes).toBe('mustScore');
+    expect(scored[6].stakes).toBe('matchPoint');
+  });
+
+  it('keeps the side without inventing a name when the credited player is no longer in the squad', () => {
+    const p = shootout();
+    p.squads[1] = [];
+    expect(shootoutKicks(p)[1]).toMatchObject({ side: 1, player: undefined, outcome: 'saved' });
+  });
+
+  it('rejects an invalid actor, turn, period, extra kick or incomplete decision', () => {
+    const p = shootout();
+    const beats = p.script!.beats;
+    for (const bad of [{ actor: 6 }, { side: 1 }, { period: 4 }, { outcome: 'blocked' }] as const) {
+      const invalid = [{ ...beats[0], ...bad }, ...beats.slice(1)];
+      expect(shootoutKicks({ ...p, script: { ...p.script!, beats: invalid } })).toEqual([]);
+    }
+    expect(shootoutKicks({ ...p, problems: ['shootout:orderOrOutcome'] })).toEqual([]);
+    const extra = [...beats, { ...beats[0], index: 6, outcome: 'wide' as const }];
+    expect(shootoutKicks({ ...p, script: { ...p.script!, beats: extra } })).toEqual([]);
+    expect(shootoutKicks({ ...p, script: { ...p.script!, beats: beats.slice(0, -1) } })).toEqual(
+      [],
+    );
   });
 });

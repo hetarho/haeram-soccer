@@ -1,0 +1,9 @@
+/* Keep both scores legible before allocating space to the shot totals and readiness. */
+.penalties {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.penalties > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

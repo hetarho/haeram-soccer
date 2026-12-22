@@ -17,6 +17,7 @@ import {
   sideLines,
 } from '../../../entities/match';
 import { Term } from '../../../shared/ui/Term';
+import { ShootoutVerdict } from './Shootout';
 import s from '../../../shared/ui/styles/Analysis.module.css';
 
 // The maps load when opened here or from a fixture row, as their own chunk (→ARCH-28).
@@ -29,6 +30,8 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
   useTextLocale();
   const players = new Map(w.players.map((p) => [p.id, p]));
   const own = record.home === w.playerClub ? 0 : 1;
+  const shootout = record.shootout;
+  const winner = shootout && (shootout.home > shootout.away ? record.home : record.away);
   // Every own line that played, starters and substitutes alike (→WEB-22).
   const contributions = [...sideLines(record, own)].sort(
     (a, b) =>
@@ -81,6 +84,14 @@ export function MatchReport({ record, w }: { record: MatchRecord; w: World }) {
           </small>
         </b>
       </div>
+      {shootout && (
+        <p className={s.note}>
+          <ShootoutVerdict
+            score={shootout}
+            winner={w.clubs.find((club) => club.id === winner)?.name}
+          />
+        </p>
+      )}
       {record.material && (
         <div className={s.controls}>
           <button

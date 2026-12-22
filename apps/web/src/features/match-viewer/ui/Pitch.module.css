@@ -288,6 +288,118 @@
 .stage {
   position: relative;
 }
+/* Leave a separate 44px rail below the penalty panel for the next kick and the
+   existing replay shortcut. Neither changes the pitch's intrinsic 1.9:1 box. */
+.stage .penaltyPanel {
+  position: absolute;
+  inset: 6px 10px 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--surface-grain, none) var(--surface-2);
+  border: 1px solid var(--gold-edge);
+  border-radius: var(--control-radius);
+  margin: auto;
+  width: min(430px, calc(100% - 20px));
+  height: fit-content;
+  max-height: calc(100% - 70px);
+  overflow: auto;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px;
+  color: var(--text);
+  text-align: center;
+  font: 700 13px/1.25 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.penaltyHeading {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.penaltyHeading strong {
+  color: var(--accent-text);
+}
+.penaltyScore {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  font: 700 clamp(22px, 6vw, 34px)/1.1 var(--score);
+}
+.penaltyWinner {
+  font-size: clamp(14px, 4vw, 20px);
+  overflow-wrap: anywhere;
+}
+.marks {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.marks i {
+  flex: 0 1 14px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+}
+.marks i[data-made='true'] {
+  background: var(--positive);
+  border-color: var(--positive);
+}
+.marks i[data-made='false'] {
+  border: 2px solid var(--danger);
+  display: grid;
+  align-items: center;
+}
+.marks i[data-made='false']::after {
+  content: '';
+  height: 2px;
+  transform: rotate(-45deg);
+  background: var(--danger);
+}
+.penaltyKick {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.penaltyKick span,
+.nextKick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.penaltyKick strong {
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .penaltyKick {
+    animation: goal-cue 180ms ease-out;
+  }
+}
+.stage .nextKick {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(240px, calc(50% - 12px));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+  padding: 4px 6px;
+  font: 700 13px/1.2 var(--display);
+}
+.nextKick span {
+  font-size: 12px;
+  font-weight: 400;
+}
+.stage[data-kicks] .replayControl {
+  max-width: calc(50% - 12px);
+  white-space: normal;
+}
 .replayCanvas {
   cursor: pointer;
 }

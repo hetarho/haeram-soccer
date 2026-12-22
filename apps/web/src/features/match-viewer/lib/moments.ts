@@ -5,11 +5,15 @@ import type {
   MatchRecord,
 } from '../../../../../../packages/contracts/src/types';
 
+export function isRecordedGoal(highlight: MatchRecord['highlights'][number]) {
+  return highlight.action === sourceMessage('copy.summary.68a6cf8ed8');
+}
+
 export function recordedGoals(record: MatchRecord) {
   let home = 0,
     away = 0;
   return record.highlights
-    .filter((h) => h.action === sourceMessage('copy.summary.68a6cf8ed8'))
+    .filter(isRecordedGoal)
     .slice()
     .sort((a, b) => a.minute - b.minute)
     .map((h) => {

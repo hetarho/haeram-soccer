@@ -36,6 +36,8 @@ const MatchReport = lazy(() =>
 );
 import { MatchMoments } from './MatchMoments';
 import { MatchCharts } from './MatchCharts';
+import { Shootout } from './Shootout';
+import { shootoutKicks } from '../lib/shootout';
 import { CrestMark } from '../../../entities/club';
 import { inkOn } from '../../../entities/club';
 import {
@@ -60,7 +62,7 @@ import { usePitchSkin } from '../../../entities/match';
 import { matchLook, UNRECORDED_KIT } from '../../../entities/match';
 import { createPlaybackTimeline, EMPTY_PLAYBACK_TIMELINE } from '../lib/playbackTimeline';
 import { scoreboardHalves } from '../lib/scoreboardHalves';
-import { incidentFrame, momentReady, sampleAt, sentOff } from '../lib/moments';
+import { incidentFrame, isRecordedGoal, momentReady, sampleAt, sentOff } from '../lib/moments';
 import {
   advanceGoalFeedback,
   GOAL_FEEDBACK_CONFIG,
@@ -267,6 +269,7 @@ export function Pitch({
   const placedRadius = useRef(0);
   const [reviewedId, setReviewedId] = useState<string>();
   const [revealedId, setRevealedId] = useState<string>();
+  const [shownKicks, setShownKicks] = useState(0);
   const completedId = useRef<string | undefined>(undefined);
   const [waiting, setWaiting] = useState(false);
   const [selection, setSelection] = useState('0:8');
@@ -335,7 +338,16 @@ export function Pitch({
     sampleIndex >= samples.length - 1 &&
     cue === undefined &&
     shownGoals >= goals.length;
-  const finished = replay ? replay.origin.finished : revealed || pictureEnded;
+  // The fifth period has no staged frames. Hold the last picture for the owner's
+  // reveals, even at 16×. A goal clip only borrows that picture and the play clock.
+  const kicks = useMemo(
+    () => (p && complete && !summary ? shootoutKicks(p) : []),
+    [p, complete, summary],
+  );
+  const reviewedShootout = !!p?.record.shootout && reviewedId === p.record.id;
+  const awaitingKicks = shownKicks < kicks.length && !reviewedShootout;
+  const finished = replay ? replay.origin.finished : revealed || (pictureEnded && !awaitingKicks);
+  const shootout = !replay && (pictureEnded || revealed) ? p?.record.shootout : undefined;
   // An archive offers every recorded goal; a live presentation those it has shown.
   const offered = useMemo(
     () => (p ? replayGoals(goals, p.frames, summary ? goals.length : seen) : []),
@@ -376,6 +388,7 @@ export function Pitch({
     summary || (revealed && !replay) ? undefined : (presentedScore ?? { home: 0, away: 0 });
   const home = world.clubs.find((c) => c.id === p?.record.home);
   const away = world.clubs.find((c) => c.id === p?.record.away);
+  const winner = shootout && finished ? (shootout.home > shootout.away ? home : away) : undefined;
   const selectedPlayer = p?.squads[selectedSide]?.[selectedIndex];
   const selectedId = selectedPlayer?.id;
   const selectedMotion = sample?.players?.[selectedSide]?.find((m) => m.id === selectedId);
@@ -415,12 +428,14 @@ export function Pitch({
           ),
         )
       : undefined;
+  // The aggregate winner marker is stamped 120′ even if extra time continues.
+  // Keep the actual goals at 120′ in both the latest call and the details sheet.
   // Count each side's goals separately because the record can order the sides within a minute.
   const goalsBySide = [0, 0];
-  const goalAction = sourceMessage('copy.summary.68a6cf8ed8');
   const highlights = (p?.record.highlights ?? []).filter((event) => {
     if (event.minute > (frame?.minute ?? 0)) return false;
-    if (!goalLimit || event.action !== goalAction) return true;
+    if (p?.record.shootout && !finished && !isRecordedGoal(event)) return false;
+    if (!goalLimit || !isRecordedGoal(event)) return true;
     return ++goalsBySide[event.side] <= (event.side === 0 ? goalLimit.home : goalLimit.away);
   });
   const latestHighlight = highlights.at(-1);
@@ -457,6 +472,8 @@ export function Pitch({
     setSampleIndex(0);
     setCue(undefined);
     setShownGoals(0);
+    setShownKicks(0);
+    setReviewedId(undefined);
     setRevealedId(undefined);
     completedId.current = undefined;
     possessionShown.current = '';
@@ -1046,7 +1063,7 @@ export function Pitch({
         <span className={`${s.live} ${t.liveText}`}>
           {localizeValue(
             frame
-              ? `${replay ? `${tr('match.replay.state')} · ` : ''}${frame.label}′ · ${frame.action}${pictureEnded && !replay ? sourceMessage('copy.Pitch.000578f677') : ''}`
+              ? `${replay ? `${tr('match.replay.state')} · ` : ''}${frame.label}′ · ${frame.action}${pictureEnded && finished && !replay ? sourceMessage('copy.Pitch.000578f677') : ''}`
               : !complete
                 ? tr('match.preparing')
                 : sourceMessage('copy.Panel.matchDay'),
@@ -1103,7 +1120,7 @@ export function Pitch({
           ),
         )}
       </div>
-      <div className={t.stage}>
+      <div className={t.stage} data-kicks={shootout && !finished ? true : undefined}>
         <canvas
           ref={canvas}
           aria-label={displayMessage('copy.Pitch.16255a93f6')}
@@ -1180,6 +1197,15 @@ export function Pitch({
               <PixelIcon name={ended ? 'replay' : paused ? 'play' : 'pause'} size={24} />
             </button>
           ),
+        )}
+        {shootout && (
+          <Shootout
+            kicks={kicks}
+            shown={shownKicks}
+            result={finished ? shootout : undefined}
+            winner={winner?.short || winner?.name}
+            advance={() => setShownKicks(shownKicks + 1)}
+          />
         )}
         {/* Goal-scene replay (→WEB-105): the shortcut, or the clip's label and return. */}
         {localizeValue(
@@ -1324,7 +1350,7 @@ export function Pitch({
                 ),
               )}
               {localizeValue(
-                p && (summary || finished) && (
+                p && (summary || finished || reviewedShootout) && (
                   <Suspense fallback={null}>
                     <MatchReport record={p.record} w={world} />
                   </Suspense>

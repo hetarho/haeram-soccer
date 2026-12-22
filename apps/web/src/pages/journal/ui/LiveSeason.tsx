@@ -67,6 +67,7 @@ function LeagueFullStats(props: ComponentProps<typeof LazyFullStats>) {
   );
 }
 import { seasonName } from '../../../presentation/format';
+import { MatchResult } from './MatchResult';
 import {
   leagueIds,
   leagueParam,
@@ -173,9 +174,6 @@ function MatchFeedback({ finished }: { finished: boolean }) {
   );
   const readiness = lineupSummary(startingSquad(w, clubOf(w)), w.tactic);
   const record = playback?.record;
-  const side = record?.home === w.playerClub ? 0 : 1;
-  const ownGoals = side === 0 ? record?.score.home : record?.score.away;
-  const otherGoals = side === 0 ? record?.score.away : record?.score.home;
   return (
     <div
       className={t.feedback}
@@ -185,28 +183,7 @@ function MatchFeedback({ finished }: { finished: boolean }) {
     >
       {localizeValue(
         finished && record ? (
-          <div className={t.result} data-testid="match-result-summary">
-            <strong>
-              {localizeValue(
-                ownGoals! > otherGoals!
-                  ? sourceMessage('result.win.label')
-                  : ownGoals === otherGoals
-                    ? sourceMessage('result.draw.label')
-                    : sourceMessage('result.loss.label'),
-              )}
-              {localizeValue(' ')}
-              {localizeValue(ownGoals)}–{localizeValue(otherGoals)}
-            </strong>
-            <span>
-              {richMessage('copy.LiveSeason.5ebfe89271', {
-                p0: record.metrics[side][4],
-                p1: record.metrics[1 - side][4],
-                p2: ' ',
-                p3: record.metrics[side][5],
-                p4: record.metrics[1 - side][5],
-              })}
-            </span>
-          </div>
+          <MatchResult record={record} playerClub={w.playerClub} />
         ) : (
           <div className={t.result}>
             <strong>{richMessage('copy.LiveSeason.0b25b7d6ac')}</strong>
