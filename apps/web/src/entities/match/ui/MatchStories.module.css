@@ -1,0 +1,23 @@
+.stories {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.stories li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+/* Under the host's own line on the match-eve card and in the manager's report. */
+p + .stories {
+  margin-top: 8px;
+}
+.endings {
+  margin-bottom: 12px;
+}

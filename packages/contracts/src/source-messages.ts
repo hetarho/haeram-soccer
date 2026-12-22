@@ -7814,4 +7814,46 @@ export const sourceMessages = {
   'legends.failed': '레전드 매치를 준비하지 못했어요. 다시 시도해 주세요.',
   'legends.tally': '이번 대결 {won}승 {drawn}무 {lost}패',
   'legends.kits': '저장한 유니폼이 모두 비슷해 두 팀을 구분하기 어려울 수 있어요.',
+
+  // Storylines before a watched match and how each one ended (→TALE).
+  'match.story.list': '이번 경기의 이야기',
+  'match.story.oldBoy':
+    '우리 팀 출신 {player} 선수가 {club}의 예상 선발이에요. 인수 후 우리 팀 기록은 {matches}경기 {goals}골이에요.',
+  'match.story.goalMark':
+    '예상 선발 {player} 선수는 인수 후 우리 팀 통산 {mark}골까지 한 골 남았어요.',
+  'match.story.matchMark':
+    '예상 선발 {player} 선수가 뛰면 인수 후 우리 팀 통산 {mark}번째 경기예요.',
+  'match.story.debut':
+    '예상 선발 {player} 선수는 인수 후 우리 팀에서 아직 뛰지 않았어요. 나서면 인수 후 첫 경기예요.',
+  'match.story.revenge': '이번 시즌 앞선 리그 맞대결에서 {club} 상대로 {ours}–{theirs}로 졌어요.',
+  'match.story.rival':
+    '우리는 {place}위, {club} 순위는 {rivalPlace}위예요. 승점 차는 {gap}점이에요.',
+  'match.story.winless': '{club} 상대로 최근 {count}경기 연속 이기지 못했어요.',
+  'match.story.unbeaten': '{club} 상대로 최근 {count}경기 연속 지지 않았어요.',
+  'match.ending.title': '이야기의 결말',
+  'match.ending.oldBoy.scored': '우리 팀 출신 {player} 선수가 우리를 상대로 골을 넣었어요.',
+  'match.ending.oldBoy.played': '우리 팀 출신 {player} 선수가 뛰었지만 골은 넣지 못했어요.',
+  'match.ending.oldBoy.absent': '우리 팀 출신 {player} 선수는 이 경기에 나서지 않았어요.',
+  'match.ending.goalMark.reached': '{player} 선수가 인수 후 우리 팀 통산 {mark}골을 채웠어요!',
+  'match.ending.goalMark.waiting':
+    '{player} 선수의 우리 팀 통산 {mark}번째 골은 아직 나오지 않았어요.',
+  'match.ending.matchMark.reached':
+    '{player} 선수가 인수 후 우리 팀 통산 {mark}번째 경기를 치렀어요!',
+  'match.ending.matchMark.waiting':
+    '{player} 선수의 우리 팀 통산 {mark}번째 경기는 아직 남아 있어요.',
+  'match.ending.debut.scored': '{player} 선수가 인수 후 우리 팀 첫 경기에서 골을 터뜨렸어요!',
+  'match.ending.debut.played': '{player} 선수가 인수 후 우리 팀 첫 경기를 치렀어요.',
+  'match.ending.debut.absent': '{player} 선수는 나서지 않아 인수 후 우리 팀 첫 경기를 기다려요.',
+  'match.ending.revenge.taken': '{club} 상대로 당한 리그 패배를 되갚았어요!',
+  'match.ending.revenge.missed': '{club} 상대로 당한 리그 패배를 되갚지 못했어요.',
+  'match.ending.rival.passed':
+    '{club} 구단을 제쳤어요! 이제 우리는 {place}위, 상대는 {rivalPlace}위예요.',
+  'match.ending.rival.held':
+    '{club} 구단과의 순위 다툼은 그대로예요. 우리는 {place}위, 상대는 {rivalPlace}위예요.',
+  'match.ending.rival.away':
+    '{club} 구단이 앞서 나갔어요. 우리는 {place}위, 상대는 {rivalPlace}위예요.',
+  'match.ending.winless.on': '{club} 상대 무승이 {count}경기로 늘었어요.',
+  'match.ending.winless.over': '{club} 상대 {count}경기 무승을 드디어 끊었어요!',
+  'match.ending.unbeaten.on': '{club} 상대 무패를 {count}경기로 늘렸어요!',
+  'match.ending.unbeaten.over': '{club} 상대 {count}경기 무패가 끝났어요.',
 } as const;

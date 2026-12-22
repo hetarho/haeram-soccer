@@ -46,6 +46,7 @@ import {
 } from '../../../widgets/league-insights';
 import { DisciplineTable, ScorerStandings, ScorerHistory } from './ScorerPanels';
 import { StrategyPanel } from '../../../features/match-prep';
+import { StoryEndings } from '../../../entities/match';
 import { FixtureNotebook } from './LazyFixtureNotebook';
 /** A closed season's pages load when one is opened, outside the first-play entry (→ARCH-28). */
 const ClosedSeason = lazy(() =>
@@ -297,8 +298,9 @@ const MatchPane = memo(function MatchPane({
       </section>
       {playback && <MatchStar w={w} playback={playback} finished={finished} />}
       {localizeValue(
-        finished && finishedWorld && completed.current === playback?.record.id && (
+        finished && finishedWorld && playback && completed.current === playback.record.id && (
           <div className={s.afterMatch}>
+            <StoryEndings w={finishedWorld} record={playback.record} />
             {playback?.elsewhere && (
               <LiveLeagueRecap
                 round={playback.elsewhere}

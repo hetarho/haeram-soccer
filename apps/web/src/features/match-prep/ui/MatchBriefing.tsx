@@ -13,6 +13,7 @@ import { clubOvr } from '../../../entities/player';
 import { Card } from '../../../shared/ui/Card';
 import { ClubLink } from '../../../entities/club';
 import { FormationPitch } from '../../../entities/player';
+import { MatchStories } from '../../../entities/match';
 import { ResultBadge } from '../../../shared/ui/ResultBadge';
 import type { ProjectedWorld } from '../../../runtime/protocol';
 import s from './MatchBriefing.module.css';
@@ -46,8 +47,8 @@ function Results({ w, club, fixtures }: { w: World; club: string; fixtures: Fixt
 }
 
 /**
- * The manager's report to the owner before the next match (→WEB-11): how he means to play, both
- * sides side by side (us left, them right) and our last meetings.
+ * The manager's report to the owner before the next match (→WEB-11): how he means to play, the
+ * match's storylines, both sides side by side (us left, them right) and our last meetings.
  */
 export function MatchBriefing({
   w,
@@ -132,6 +133,7 @@ export function MatchBriefing({
                   : sourceMessage('copy.MatchBriefing.f70831afc4'),
           })}
         </p>
+        <MatchStories w={w} xi={xi} />
       </Card>
       <div className={s.sides}>
         {localizeValue(

@@ -44,6 +44,7 @@ gusta-registered: true
 | BLIND | 1 | 1 | - | 0 |
 | LIVE | 2 | 2 | - | 0 |
 | LEGEND | 1 | 1 | - | 0 |
+| TALE | 1 | 1 | - | 0 |
 
 ## review
 | id | st |
@@ -120,6 +121,7 @@ gusta-registered: true
 | fixture-reveal-261222 | converted@261222 |
 | live-table-261222 | converted@261222 |
 | legends-match-261222 | converted@261222 |
+| match-stories-261222 | converted@261222 |
 
 ## tasks
 | id | title | ssot | dep | st |
@@ -172,6 +174,7 @@ gusta-registered: true
 | fun6hr21-7 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-21T19:51:56.707Z | [history](work/fun6hr21-7.json) |
 | fun6hr21-8 | 2 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-21T20:19:38.307Z | [history](work/fun6hr21-8.json) |
 | fn22k6p4-1 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-22T08:12:43.248Z | [history](work/fn22k6p4-1.json) |
+| fn22k6p4-2 | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 2026-12-22T11:57:57.770Z | [history](work/fn22k6p4-2.json) |
 
 ## next
 - gu15 (261215, gusta 0.21.0): ARCH r57 excludes automated E2E before production. T1189–T1192 keep the save and recovery protections deterministic, then remove the Chromium CI, `tests/e2e` and their wiring. Until T1190 lands, a code push still starts the five Chromium jobs.

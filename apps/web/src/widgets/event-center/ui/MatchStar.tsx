@@ -38,6 +38,7 @@ export function MatchEveActions({
   controller,
   acting,
   open,
+  told,
 }: {
   w: World;
   fixture: Fixture;
@@ -45,6 +46,8 @@ export function MatchEveActions({
   controller: ProgressionController;
   acting: boolean;
   open: () => void;
+  /** The eve's stories, read when the watch starts and kept for their endings (→TALE-4). */
+  told?: () => NonNullable<Parameters<typeof watchNextMatch>[3]>['told'];
 }) {
   useTextLocale();
   const label = useId();
@@ -67,7 +70,7 @@ export function MatchEveActions({
         lock(same && player ? { record, id: player.id, name: player.name } : undefined);
         open();
       },
-      { fromEve: true },
+      { fromEve: true, told: told?.() },
     );
   };
   return (

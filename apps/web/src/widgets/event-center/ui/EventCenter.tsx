@@ -45,6 +45,8 @@ import {
 } from '../../../shared/routing/state';
 import { Money } from '../../../shared/ui/Money';
 import { bidPlayer, bidTerms } from '../../../shared/routing/bidFacts';
+import { matchStories, MatchStories } from '../../../entities/match';
+import { expectedEleven } from '../../../entities/player';
 import { contractLine } from '../../../presentation/format';
 import { Dialog } from '../../../shared/ui/Dialog';
 import { RunningDimmer } from '../../../shared/ui/RunningDimmer';
@@ -458,8 +460,16 @@ export const EventCard = memo(function EventCard({
   const club = clubOf(w);
   const format = (value: string) => <Money value={value} code={club.country} year={w.year} />;
   if (eve) {
+    const xi = expectedEleven(w);
+    // The stories told on the eve are kept for their endings (→TALE-4).
+    const told = () => ({
+      world: w.id,
+      fixture: eve.id,
+      stories: matchStories(w, xi, gameStore.getSnapshot().view?.tallies),
+    });
     return (
       <MatchReportCard w={w} fixture={eve} ref={cardExit}>
+        <MatchStories w={w} xi={xi} />
         <button data-ui="link" type="button" className={s.stops} onClick={openOwnerOffice}>
           {richMessage('copy.ApprovalButtons.df74662f55')}
         </button>
@@ -471,6 +481,7 @@ export const EventCard = memo(function EventCard({
           controller={controller}
           acting={acting}
           open={() => setPage('match')}
+          told={told}
         />
       </MatchReportCard>
     );

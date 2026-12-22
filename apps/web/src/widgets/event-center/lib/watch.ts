@@ -1,16 +1,28 @@
 import type { MatchPlayback } from '../../../../../../packages/contracts/src/types';
 import type { GameClient } from '../../../runtime/client';
 import type { ProgressionController } from '../../../runtime/progression';
+import { useMatchView } from '../../../runtime/matchView';
 import { gameStore } from '../../../runtime/store';
 import { daysUntilNextMatch } from '../../../../../../packages/engine/src/calendar';
 import { careerEnded } from '../../../../../../packages/contracts/src/owner';
 
-/** A new observed fixture is admitted only from the match-eve dialog (→WEB-50). */
+/**
+ * A new observed fixture is admitted only from the match-eve dialog (→WEB-50); the stories `told`
+ * there are kept for their endings (→TALE-4).
+ */
 export async function watchNextMatch(
   client: GameClient,
   controller: ProgressionController,
   open: (playback: MatchPlayback) => void,
-  { fromEve = false, background = false } = {},
+  {
+    fromEve = false,
+    background = false,
+    told,
+  }: {
+    fromEve?: boolean;
+    background?: boolean;
+    told?: ReturnType<typeof useMatchView.getState>['told'];
+  } = {},
 ) {
   const before = gameStore.getSnapshot();
   const worldId = before.view?.world.id;
@@ -38,7 +50,8 @@ export async function watchNextMatch(
     controller.endWatch();
     return;
   }
-  if (reply?.ok && reply.playback && gameStore.getSnapshot().view?.world.id === worldId)
+  if (reply?.ok && reply.playback && gameStore.getSnapshot().view?.world.id === worldId) {
+    useMatchView.setState({ told });
     open(reply.playback);
-  else controller.endWatch();
+  } else controller.endWatch();
 }

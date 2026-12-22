@@ -3,6 +3,7 @@ import type { World } from '../../../../../../packages/contracts/src/types';
 import type { GameClient } from '../../../runtime/client';
 import type { View } from '../../../runtime/protocol';
 import type { ProgressionController } from '../../../runtime/progression';
+import { useMatchView } from '../../../runtime/matchView';
 import { gameStore, initialClientState } from '../../../runtime/store';
 import { watchNextMatch } from './watch';
 const world = (day = 6) =>
@@ -57,6 +58,13 @@ describe('match-eve observation entry', () => {
     expect(p.beginWatch).toHaveBeenCalledWith(true);
     expect(p.command).toHaveBeenCalledWith({ type: 'next-match' }, { background: false });
     expect(p.open).toHaveBeenCalledOnce();
+  });
+  it('keeps the stories told for an admitted watch and replaces them with the next (→TALE-5)', async () => {
+    const told = { world: 'career', fixture: 'match', stories: [] };
+    await watchNextMatch(ports().client, ports().controller, vi.fn(), { fromEve: true, told });
+    expect(useMatchView.getState().told).toBe(told);
+    await watchNextMatch(ports().client, ports().controller, vi.fn(), { fromEve: true });
+    expect(useMatchView.getState().told).toBeUndefined();
   });
   it('keeps a failed watch stopped for the client recovery UI', async () => {
     const p = ports();

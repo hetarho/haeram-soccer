@@ -1,4 +1,4 @@
-/** Match entity, framework-free entry: the `lib/` helpers read outside the slice (pitch, figure and kit painting, the presentation clock and archive playback, material views and advanced match statistics), loadable outside the Vite build since it reaches no component or stylesheet. */
+/** Match entity, framework-free entry: the `lib/` helpers read outside the slice (pitch, figure and kit painting, the presentation clock and archive playback, material views, advanced match statistics and storylines), loadable outside the Vite build since it reaches no component or stylesheet. */
 export { hundredths, matchComparison, PD, recordCounters, share, sideLines } from './lib/advanced';
 export {
   createFigureActionWindows,
@@ -74,3 +74,4 @@ export {
   WATCH_SPEEDS,
 } from './lib/presentationClock';
 export { archivePlayback } from './lib/replay';
+export { matchStories } from './lib/stories';

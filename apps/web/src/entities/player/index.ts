@@ -37,6 +37,7 @@ export {
   callLine,
   cashState,
   clubSituation,
+  expectedEleven,
   expectedStarters,
   placeAcademy,
   playerCallLine,

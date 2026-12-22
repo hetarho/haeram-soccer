@@ -18,6 +18,7 @@ import {
 } from '../../../../../../packages/engine/src/player-state';
 import { ownStarters, rating, startingSquad } from '../../../../../../packages/engine/src/world';
 import { MORALE_LABEL, moraleOf, moraleState } from '../../../../../../packages/engine/src/morale';
+import { nextOwnFixture } from '../../../../../../packages/engine/src/calendar';
 import { fixedCostRunway } from '../../../../../../packages/engine/src/investment';
 import { operatingCosts, seasonResult } from '../../../../../../packages/engine/src/finance';
 import { CASH_WARNING_ROUNDS } from '../../../../../../packages/engine/src/owner-config';
@@ -42,6 +43,9 @@ export interface TeamStateItem {
   /** The state needs the owner's attention (→WEB-44); strength is a comparison and never does. */
   attention?: boolean;
 }
+
+/** The eleven our manager is expected to field in the next own fixture (→CLUB-6). */
+export const expectedEleven = (w: World) => startingSquad(w, clubOf(w), nextOwnFixture(w));
 
 /** Weeks of fixed costs as football finance pages say it: weeks when short, months otherwise. */
 export function runwayText(rounds: number) {

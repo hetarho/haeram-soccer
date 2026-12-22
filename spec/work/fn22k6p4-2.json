@@ -1,0 +1,1423 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-22T11:57:57.770Z",
+  "sourceCommit": "d64b429ffc17d7d0f35ab4acffb6a41a92041a22",
+  "group": {
+    "id": "fn22k6p4-2",
+    "branch": "yammy/fn22k6p4/2",
+    "status": "active",
+    "createdAt": "2026-12-22T09:07:52.991Z",
+    "limits": {
+      "workers": 1,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "d64b429ffc17d7d0f35ab4acffb6a41a92041a22",
+      "at": "2026-12-22T11:57:45.564Z",
+      "verified": false,
+      "owner": {
+        "tag": "fn22k6p4",
+        "branch": "yammy/fn22k6p4/2"
+      },
+      "checks": [
+        "gusta vibe check --tier batch --timeout-ms 3000000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1232"
+    ],
+    "lastRun": {
+      "id": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-22T09:41:38.939Z",
+      "stoppedAt": "2026-12-22T10:14:43.940Z",
+      "dispatched": 3,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 20000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "group": "fn22k6p4-2",
+      "taskId": "T1232",
+      "tasks": [
+        "T1232"
+      ],
+      "lane": null,
+      "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/worker-1",
+      "contributors": [
+        "74011135-d719-4a69-8262-3f9c3b015881/worker-1",
+        "201f4a82-a688-495f-aaad-54b12bedf69a/worker-1",
+        "a4847136-73c1-4fcc-988e-66e5769ae86f/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-22T09:07:54.965Z",
+      "startCommit": "a8d56005c4df632c2c04192200571c349cb3f5db",
+      "verifiedCommit": "3cf463afbd659d09a07d41da07315e2397a00643",
+      "submittedBase": "b55e48f690e020325b6a3498df1826bc43080934",
+      "submissionId": "10498407-4ae3-40bf-bb86-67c92f0954ab",
+      "submittedAt": "2026-12-22T10:10:49.137Z",
+      "integratedCommit": "495bbb4778f3f973a2e0d6803338aa41a663a2b9",
+      "integratedAt": "2026-12-22T10:14:38.150Z",
+      "cleanedAt": "2026-12-22T10:14:43.816Z",
+      "risk": null,
+      "dispatch": {
+        "id": "fbca6578-2627-483f-990a-d45918630142",
+        "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-12-22T10:11:05.062Z",
+        "finishedAt": "2026-12-22T10:13:15.219Z",
+        "error": null,
+        "summary": "T1232 (커밋 3cf463afb, 기준 b55e48f69)를 승인합니다. 경기 전날 보고와 상대 분석에서 이번 경기의 이야기를 최대 3개 볼 수 있고, 직접 본 경기가 끝나면 각 이야기의 결말이 나옵니다. 지난 리뷰의 P2(데뷔 문구가 인수 전 기록까지 아는 것처럼 말함)는 고쳐졌습니다. 데뷔 이야기 1개와 결말 3개가 12개 언어 모두에서 '인수 후' 범위로 바뀌었습니다. 15139b1b5 이후 바뀐 것은 이 문구와 태스크 결과 기록뿐입니다. 결과에는 integration 실행 명령도 적혔습니다. P1·P2는 없고 선택 사항(P3) 2건이 남습니다.\n\n테스트는 다시 돌리지 않았습니다. 작업자 증거는 다음과 같습니다. 수정 후 typecheck·lint·format·i18n을 통과했습니다. 영향받은 unit은 3273건 통과, 2건 시간 초과였고, 해당 두 파일을 다시 돌려 40건 통과했습니다. integration, batch, build는 최종 게이트에 남아 있고, 실제 화면은 아무도 확인하지 않았습니다."
+      },
+      "review": {
+        "id": "73b3c395-e5db-4ca3-ae98-fa009b3e0865",
+        "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1232 (커밋 3cf463afb, 기준 b55e48f69)를 승인합니다. 경기 전날 보고와 상대 분석에서 이번 경기의 이야기를 최대 3개 볼 수 있고, 직접 본 경기가 끝나면 각 이야기의 결말이 나옵니다. 지난 리뷰의 P2(데뷔 문구가 인수 전 기록까지 아는 것처럼 말함)는 고쳐졌습니다. 데뷔 이야기 1개와 결말 3개가 12개 언어 모두에서 '인수 후' 범위로 바뀌었습니다. 15139b1b5 이후 바뀐 것은 이 문구와 태스크 결과 기록뿐입니다. 결과에는 integration 실행 명령도 적혔습니다. P1·P2는 없고 선택 사항(P3) 2건이 남습니다.\n\n테스트는 다시 돌리지 않았습니다. 작업자 증거는 다음과 같습니다. 수정 후 typecheck·lint·format·i18n을 통과했습니다. 영향받은 unit은 3273건 통과, 2건 시간 초과였고, 해당 두 파일을 다시 돌려 40건 통과했습니다. integration, batch, build는 최종 게이트에 남아 있고, 실제 화면은 아무도 확인하지 않았습니다.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "T1232 · apps/web/src/widgets/event-center/ui/EventCenter.tsx:471-472, apps/web/src/shared/ui/styles/EventCenter.module.css:7-8",
+            "message": "전날 카드는 높이가 min(60dvh, 420px)이고 넘치면 스크롤됩니다. 이야기는 두 버튼 위에 쌓입니다. CSS와 문장 길이로 추정하면, 360x740에서 독일어처럼 긴 언어로 긴 이야기 3개가 함께 나올 때 버튼이 스크롤 아래로 밀릴 수 있습니다. 태스크 impl notes는 두 버튼이 계속 보여야 한다고 했고(WEB-17), 작업자도 limits에 화면 미확인으로 적었습니다. 코디네이터가 긴 언어로 한 번 확인하고, 가려지면 버튼을 스크롤 영역 밖에 고정하는 것을 권합니다."
+          },
+          {
+            "priority": "P3",
+            "where": "T1232 · packages/contracts/src/source-messages.ts 'match.ending.goalMark.waiting'·'match.ending.matchMark.waiting' 및 12개 locale",
+            "message": "달성 문구(reached)와 이야기 문구는 '인수 후'를 밝히지만, 미달성 문구 두 개는 '우리 팀 통산 {mark}번째'라고만 말합니다. 집계는 인수 후 경기만 세므로, 다음에 문구를 손볼 때 같은 범위를 붙이면 일관됩니다."
+          }
+        ],
+        "commit": "3cf463afbd659d09a07d41da07315e2397a00643",
+        "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+        "submissionId": "10498407-4ae3-40bf-bb86-67c92f0954ab",
+        "createdAt": "2026-12-22T10:10:50.592Z",
+        "finishedAt": "2026-12-22T10:13:14.976Z"
+      },
+      "reviewHistory": [
+        {
+          "id": "5c395946-ea75-420e-87df-be9005df3189",
+          "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1232 (커밋 15139b1b5, 기준 b55e48f69): 승인하지 않습니다. 이야기 선택과 결말 계산, 화면 연결, 12개 언어 메시지는 TALE-1~5와 대체로 맞습니다. 고칠 것은 1건(P2)입니다. 데뷔 문구가 인수 전 기록까지 아는 것처럼 '우리 팀에서 뛴 적이 없다'고 말해서, 사실이 아닐 수 있습니다. 나머지 3건은 선택 사항(P3)입니다. 테스트는 다시 돌리지 않고 작업자 증거(unit 360개 파일 3277건 통과, typecheck·lint·format·i18n 통과)와 테스트 코드를 읽어 확인했습니다. integration, build, 실제 화면은 확인하지 않았습니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T1232 · apps/web/src/entities/match/lib/stories.ts:165-176, packages/contracts/src/source-messages.ts 'match.story.debut'·'match.ending.debut.*' 및 12개 locale",
+              "message": "재현: 인수 전에 우리 팀에서 뛰고 떠난 선수를 구단주가 인수 뒤 다시 영입합니다. 이 선수는 joined가 인수 연도 이후이고 집계된 경기가 없어서, 예상 선발이면 '아직 우리 팀에서 뛴 적이 없어요. 나서면 데뷔전이에요'가 나옵니다. 끝나면 '데뷔전을 치렀어요'도 나옵니다. 화면 데이터에는 인수 전 이력이 없으므로 이는 기록된 사실이 아니라 추측입니다(TALE-1·TALE-3). 작업자 limits에도 적혀 있습니다. 다른 이야기 문구는 '인수 후'를 밝히지만 데뷔 문구에는 없습니다. 수정: 데뷔 이야기와 결말 문구를 '인수 후 우리 팀에서는' 범위로 한정해 12개 언어에 반영하세요. 선정 조건은 그대로 두어도 됩니다. 인수 전까지 포함한 '진짜 데뷔'를 원한다면 TALE-2 기획 결정이 필요합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · apps/web/src/widgets/event-center/ui/EventCenter.tsx:471-472, apps/web/src/shared/ui/styles/EventCenter.module.css:7-8",
+              "message": "화면은 보지 않았고 CSS와 문장 길이로 추정한 것입니다. 전날 카드는 높이가 min(60dvh, 420px)이고 넘치면 스크롤되는데, 이야기 3줄이 버튼 두 개 위에 들어갔습니다. 360x740에서 de-DE·id-ID처럼 긴 언어로 oldBoy·milestone·debut가 함께 나오면 약 10줄이 되어 버튼 아래쪽이 가려질 수 있고, 높이가 낮은 화면은 더 심합니다. 태스크 impl notes는 두 버튼이 계속 보여야 한다고 적었습니다(WEB-17). 코디네이터가 긴 언어로 한 번 확인하거나, 버튼을 스크롤 영역 밖에 고정하는 것을 권합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · TALE-2 'run', apps/web/src/runtime/host.ts:204 (latestOwnMatches 30)",
+              "message": "화면의 ownMatches는 최근 30경기뿐이라, 한 상대와 3번 이상 만난 기록이 그 안에 있는 경우가 리그 일정에서는 거의 없습니다. 그래서 run 이야기는 실제 게임에서 거의 나오지 않을 것입니다. 테스트는 3경기를 직접 넣어 확인합니다. 구현은 'retained recent own matches' 문구를 따랐으므로 결함은 아닙니다. 의도한 빈도가 아니라면 TALE-2 기획에서 조회 범위를 정해야 합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · spec/tasks/T1232.match-stories.md result.limits",
+              "message": "acceptance 4는 영향받는 integration 테스트를 코디네이터에게 보고하라고 했는데, 결과에는 '146개'라는 수만 있고 실행 명령이나 목록이 없습니다. 최종 게이트에서 돌릴 명령(기준 커밋을 넣은 `vitest run --project integration --changed`)을 적어 두면 인계가 분명해집니다."
+            }
+          ],
+          "commit": "15139b1b58f84ebaa6801a25711b406d89e684a6",
+          "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+          "submissionId": "ec7520df-1fb4-4c06-b94a-cea55a6f9109",
+          "createdAt": "2026-12-22T09:41:39.444Z",
+          "finishedAt": "2026-12-22T09:46:01.249Z",
+          "invalidatedAt": "2026-12-22T09:46:01.508Z",
+          "invalidationReason": "correction assigned"
+        }
+      ],
+      "steps": [
+        {
+          "taskId": "T1232",
+          "commit": "3cf463afbd659d09a07d41da07315e2397a00643",
+          "at": "2026-12-22T10:10:48.991Z",
+          "verification": [
+            {
+              "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1232 --timeout-ms 1800000",
+              "startedAt": "2026-12-22T09:58:36.838Z",
+              "finishedAt": "2026-12-22T10:10:48.228Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1232 --timeout-ms 1800000",
+          "startedAt": "2026-12-22T09:58:36.838Z",
+          "finishedAt": "2026-12-22T10:10:48.228Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "gusta lint && pnpm exec vitest run --project unit matchStories match-prep event-center LiveSeason",
+          "startedAt": "2026-12-22T10:13:42.284Z",
+          "finishedAt": "2026-12-22T10:14:36.252Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 944,
+      "at": "2026-12-22T09:07:53.052Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fn22k6p4-2",
+        "branch": "yammy/fn22k6p4/2",
+        "status": "preparing",
+        "createdAt": "2026-12-22T09:07:52.991Z",
+        "limits": {
+          "workers": 1,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1232"
+        ]
+      }
+    },
+    {
+      "sequence": 945,
+      "at": "2026-12-22T09:07:53.156Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 946,
+      "at": "2026-12-22T09:07:54.698Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "74011135-d719-4a69-8262-3f9c3b015881",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:07:54.658Z",
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 947,
+      "at": "2026-12-22T09:07:54.965Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+        "group": "fn22k6p4-2",
+        "taskId": "T1232",
+        "tasks": [
+          "T1232"
+        ],
+        "lane": null,
+        "owner": "74011135-d719-4a69-8262-3f9c3b015881/worker-1",
+        "contributors": [
+          "74011135-d719-4a69-8262-3f9c3b015881/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-22T09:07:54.965Z",
+        "startCommit": "a8d56005c4df632c2c04192200571c349cb3f5db"
+      }
+    },
+    {
+      "sequence": 948,
+      "at": "2026-12-22T09:08:01.733Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 949,
+      "at": "2026-12-22T09:08:08.431Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "43250b7c-5785-44c8-819c-bc15290e9411",
+          "runner": "74011135-d719-4a69-8262-3f9c3b015881",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:08:08.431Z"
+        }
+      }
+    },
+    {
+      "sequence": 950,
+      "at": "2026-12-22T09:08:08.510Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "43250b7c-5785-44c8-819c-bc15290e9411",
+          "runner": "74011135-d719-4a69-8262-3f9c3b015881",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T09:08:08.431Z"
+        }
+      }
+    },
+    {
+      "sequence": 951,
+      "at": "2026-12-22T09:08:38.035Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: 자책골 사례에 대한 완료 기준을 현재 확정 경기 기록 계약에 맞게 어떻게 조정할까요?"
+      }
+    },
+    {
+      "sequence": 952,
+      "at": "2026-12-22T09:08:38.133Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "43250b7c-5785-44c8-819c-bc15290e9411",
+          "runner": "74011135-d719-4a69-8262-3f9c3b015881",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:08:08.431Z",
+          "finishedAt": "2026-12-22T09:08:38.132Z",
+          "error": null,
+          "summary": "T1232의 완료 기준은 확정된 경기 기록에서 자책골이 선수의 마일스톤에 반영되지 않는 사례를 요구합니다. 그러나 MATCH-27은 자책골 기록을 금지하고 MatchRecord에도 자책골 귀속 필드가 없습니다. 작업 결과에 충돌과 조사 내용을 기록했습니다. 코드는 변경하지 않았으며 검사는 실행하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 953,
+      "at": "2026-12-22T09:08:38.612Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "74011135-d719-4a69-8262-3f9c3b015881",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:07:54.658Z",
+          "autopilot": true,
+          "decisionWaitMs": 20000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T09:08:38.578Z",
+            "deadlineAt": "2026-12-22T09:08:57.767Z",
+            "attempts": [
+              {
+                "attempt": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+                "taskId": "T1232",
+                "question": "자책골 사례에 대한 완료 기준을 현재 확정 경기 기록 계약에 맞게 어떻게 조정할까요?",
+                "requestedAt": "2026-12-22T09:08:38.035Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 954,
+      "at": "2026-12-22T09:08:58.300Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "74011135-d719-4a69-8262-3f9c3b015881",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:07:54.658Z",
+          "stoppedAt": "2026-12-22T09:08:58.300Z",
+          "dispatched": 1,
+          "outcome": "decision-wait",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 20000,
+          "decisionWait": {
+            "startedAt": "2026-12-22T09:08:38.578Z",
+            "deadlineAt": "2026-12-22T09:08:57.767Z",
+            "attempts": [
+              {
+                "attempt": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+                "taskId": "T1232",
+                "question": "자책골 사례에 대한 완료 기준을 현재 확정 경기 기록 계약에 맞게 어떻게 조정할까요?",
+                "requestedAt": "2026-12-22T09:08:38.035Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 955,
+      "at": "2026-12-22T09:09:16.296Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 956,
+      "at": "2026-12-22T09:09:17.647Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "201f4a82-a688-495f-aaad-54b12bedf69a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:09:17.612Z",
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 957,
+      "at": "2026-12-22T09:09:17.737Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "201f4a82-a688-495f-aaad-54b12bedf69a/worker-1",
+        "contributors": [
+          "74011135-d719-4a69-8262-3f9c3b015881/worker-1",
+          "201f4a82-a688-495f-aaad-54b12bedf69a/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 958,
+      "at": "2026-12-22T09:09:22.338Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d10b6c84-9ddf-4f91-8643-76c844e9b57c",
+          "runner": "201f4a82-a688-495f-aaad-54b12bedf69a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:09:22.338Z"
+        }
+      }
+    },
+    {
+      "sequence": 959,
+      "at": "2026-12-22T09:09:22.415Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d10b6c84-9ddf-4f91-8643-76c844e9b57c",
+          "runner": "201f4a82-a688-495f-aaad-54b12bedf69a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T09:09:22.338Z"
+        }
+      }
+    },
+    {
+      "sequence": 960,
+      "at": "2026-12-22T09:09:41.349Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "조정자가 자책골 기준 충돌을 해결했지만, 스토리 선택과 종료 판정, 화면 표시, 번역 및 테스트는 구현하지 못했습니다. 태스크 결과에 미완료 상태를 기록했습니다. 코드 변경과 검증 실행은 없으며, task-tier 검사와 통합 검사 및 빌드는 미실행입니다."
+      }
+    },
+    {
+      "sequence": 961,
+      "at": "2026-12-22T09:09:41.417Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "d10b6c84-9ddf-4f91-8643-76c844e9b57c",
+          "runner": "201f4a82-a688-495f-aaad-54b12bedf69a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:09:22.338Z",
+          "finishedAt": "2026-12-22T09:09:41.417Z",
+          "error": "조정자가 자책골 기준 충돌을 해결했지만, 스토리 선택과 종료 판정, 화면 표시, 번역 및 테스트는 구현하지 못했습니다. 태스크 결과에 미완료 상태를 기록했습니다. 코드 변경과 검증 실행은 없으며, task-tier 검사와 통합 검사 및 빌드는 미실행입니다.",
+          "summary": "조정자가 자책골 기준 충돌을 해결했지만, 스토리 선택과 종료 판정, 화면 표시, 번역 및 테스트는 구현하지 못했습니다. 태스크 결과에 미완료 상태를 기록했습니다. 코드 변경과 검증 실행은 없으며, task-tier 검사와 통합 검사 및 빌드는 미실행입니다."
+        }
+      }
+    },
+    {
+      "sequence": 962,
+      "at": "2026-12-22T09:09:41.853Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "201f4a82-a688-495f-aaad-54b12bedf69a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:09:17.612Z",
+          "stoppedAt": "2026-12-22T09:09:41.853Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+              "role": "worker",
+              "error": "조정자가 자책골 기준 충돌을 해결했지만, 스토리 선택과 종료 판정, 화면 표시, 번역 및 테스트는 구현하지 못했습니다. 태스크 결과에 미완료 상태를 기록했습니다. 코드 변경과 검증 실행은 없으며, task-tier 검사와 통합 검사 및 빌드는 미실행입니다."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 963,
+      "at": "2026-12-22T09:36:15.196Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 964,
+      "at": "2026-12-22T09:36:15.501Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 965,
+      "at": "2026-12-22T09:41:37.026Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "15139b1b58f84ebaa6801a25711b406d89e684a6",
+        "submittedBase": "b55e48f690e020325b6a3498df1826bc43080934",
+        "submissionId": "ec7520df-1fb4-4c06-b94a-cea55a6f9109",
+        "submittedAt": "2026-12-22T09:41:37.026Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1232",
+            "commit": "15139b1b58f84ebaa6801a25711b406d89e684a6",
+            "at": "2026-12-22T09:41:36.969Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1232 --timeout-ms 1800000",
+                "startedAt": "2026-12-22T09:36:15.770Z",
+                "finishedAt": "2026-12-22T09:41:36.779Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1232 --timeout-ms 1800000",
+            "startedAt": "2026-12-22T09:36:15.770Z",
+            "finishedAt": "2026-12-22T09:41:36.779Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 966,
+      "at": "2026-12-22T09:41:38.998Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:41:38.939Z",
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 967,
+      "at": "2026-12-22T09:41:39.444Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "5c395946-ea75-420e-87df-be9005df3189",
+          "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+          "status": "reviewing",
+          "commit": "15139b1b58f84ebaa6801a25711b406d89e684a6",
+          "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+          "submissionId": "ec7520df-1fb4-4c06-b94a-cea55a6f9109",
+          "createdAt": "2026-12-22T09:41:39.444Z"
+        }
+      }
+    },
+    {
+      "sequence": 968,
+      "at": "2026-12-22T09:41:48.117Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "a2e4e43c-62b7-408b-a460-70f3743a622a",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:41:48.117Z"
+        }
+      }
+    },
+    {
+      "sequence": 969,
+      "at": "2026-12-22T09:41:48.175Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "a2e4e43c-62b7-408b-a460-70f3743a622a",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T09:41:48.117Z"
+        }
+      }
+    },
+    {
+      "sequence": 970,
+      "at": "2026-12-22T09:46:01.249Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "reviewing",
+      "status": "changes_requested",
+      "changes": {
+        "status": "changes_requested",
+        "reason": "T1232 (커밋 15139b1b5, 기준 b55e48f69): 승인하지 않습니다. 이야기 선택과 결말 계산, 화면 연결, 12개 언어 메시지는 TALE-1~5와 대체로 맞습니다. 고칠 것은 1건(P2)입니다. 데뷔 문구가 인수 전 기록까지 아는 것처럼 '우리 팀에서 뛴 적이 없다'고 말해서, 사실이 아닐 수 있습니다. 나머지 3건은 선택 사항(P3)입니다. 테스트는 다시 돌리지 않고 작업자 증거(unit 360개 파일 3277건 통과, typecheck·lint·format·i18n 통과)와 테스트 코드를 읽어 확인했습니다. integration, build, 실제 화면은 확인하지 않았습니다.",
+        "review": {
+          "id": "5c395946-ea75-420e-87df-be9005df3189",
+          "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+          "status": "changes_requested",
+          "verdict": "changes_requested",
+          "summary": "T1232 (커밋 15139b1b5, 기준 b55e48f69): 승인하지 않습니다. 이야기 선택과 결말 계산, 화면 연결, 12개 언어 메시지는 TALE-1~5와 대체로 맞습니다. 고칠 것은 1건(P2)입니다. 데뷔 문구가 인수 전 기록까지 아는 것처럼 '우리 팀에서 뛴 적이 없다'고 말해서, 사실이 아닐 수 있습니다. 나머지 3건은 선택 사항(P3)입니다. 테스트는 다시 돌리지 않고 작업자 증거(unit 360개 파일 3277건 통과, typecheck·lint·format·i18n 통과)와 테스트 코드를 읽어 확인했습니다. integration, build, 실제 화면은 확인하지 않았습니다.",
+          "findings": [
+            {
+              "priority": "P2",
+              "where": "T1232 · apps/web/src/entities/match/lib/stories.ts:165-176, packages/contracts/src/source-messages.ts 'match.story.debut'·'match.ending.debut.*' 및 12개 locale",
+              "message": "재현: 인수 전에 우리 팀에서 뛰고 떠난 선수를 구단주가 인수 뒤 다시 영입합니다. 이 선수는 joined가 인수 연도 이후이고 집계된 경기가 없어서, 예상 선발이면 '아직 우리 팀에서 뛴 적이 없어요. 나서면 데뷔전이에요'가 나옵니다. 끝나면 '데뷔전을 치렀어요'도 나옵니다. 화면 데이터에는 인수 전 이력이 없으므로 이는 기록된 사실이 아니라 추측입니다(TALE-1·TALE-3). 작업자 limits에도 적혀 있습니다. 다른 이야기 문구는 '인수 후'를 밝히지만 데뷔 문구에는 없습니다. 수정: 데뷔 이야기와 결말 문구를 '인수 후 우리 팀에서는' 범위로 한정해 12개 언어에 반영하세요. 선정 조건은 그대로 두어도 됩니다. 인수 전까지 포함한 '진짜 데뷔'를 원한다면 TALE-2 기획 결정이 필요합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · apps/web/src/widgets/event-center/ui/EventCenter.tsx:471-472, apps/web/src/shared/ui/styles/EventCenter.module.css:7-8",
+              "message": "화면은 보지 않았고 CSS와 문장 길이로 추정한 것입니다. 전날 카드는 높이가 min(60dvh, 420px)이고 넘치면 스크롤되는데, 이야기 3줄이 버튼 두 개 위에 들어갔습니다. 360x740에서 de-DE·id-ID처럼 긴 언어로 oldBoy·milestone·debut가 함께 나오면 약 10줄이 되어 버튼 아래쪽이 가려질 수 있고, 높이가 낮은 화면은 더 심합니다. 태스크 impl notes는 두 버튼이 계속 보여야 한다고 적었습니다(WEB-17). 코디네이터가 긴 언어로 한 번 확인하거나, 버튼을 스크롤 영역 밖에 고정하는 것을 권합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · TALE-2 'run', apps/web/src/runtime/host.ts:204 (latestOwnMatches 30)",
+              "message": "화면의 ownMatches는 최근 30경기뿐이라, 한 상대와 3번 이상 만난 기록이 그 안에 있는 경우가 리그 일정에서는 거의 없습니다. 그래서 run 이야기는 실제 게임에서 거의 나오지 않을 것입니다. 테스트는 3경기를 직접 넣어 확인합니다. 구현은 'retained recent own matches' 문구를 따랐으므로 결함은 아닙니다. 의도한 빈도가 아니라면 TALE-2 기획에서 조회 범위를 정해야 합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · spec/tasks/T1232.match-stories.md result.limits",
+              "message": "acceptance 4는 영향받는 integration 테스트를 코디네이터에게 보고하라고 했는데, 결과에는 '146개'라는 수만 있고 실행 명령이나 목록이 없습니다. 최종 게이트에서 돌릴 명령(기준 커밋을 넣은 `vitest run --project integration --changed`)을 적어 두면 인계가 분명해집니다."
+            }
+          ],
+          "commit": "15139b1b58f84ebaa6801a25711b406d89e684a6",
+          "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+          "submissionId": "ec7520df-1fb4-4c06-b94a-cea55a6f9109",
+          "createdAt": "2026-12-22T09:41:39.444Z",
+          "finishedAt": "2026-12-22T09:46:01.249Z"
+        }
+      }
+    },
+    {
+      "sequence": 971,
+      "at": "2026-12-22T09:46:01.366Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "changes_requested",
+      "status": "changes_requested",
+      "changes": {
+        "dispatch": {
+          "id": "a2e4e43c-62b7-408b-a460-70f3743a622a",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:41:48.117Z",
+          "finishedAt": "2026-12-22T09:46:01.366Z",
+          "error": null,
+          "summary": "T1232 (커밋 15139b1b5, 기준 b55e48f69): 승인하지 않습니다. 이야기 선택과 결말 계산, 화면 연결, 12개 언어 메시지는 TALE-1~5와 대체로 맞습니다. 고칠 것은 1건(P2)입니다. 데뷔 문구가 인수 전 기록까지 아는 것처럼 '우리 팀에서 뛴 적이 없다'고 말해서, 사실이 아닐 수 있습니다. 나머지 3건은 선택 사항(P3)입니다. 테스트는 다시 돌리지 않고 작업자 증거(unit 360개 파일 3277건 통과, typecheck·lint·format·i18n 통과)와 테스트 코드를 읽어 확인했습니다. integration, build, 실제 화면은 확인하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 972,
+      "at": "2026-12-22T09:46:01.508Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "changes_requested",
+      "status": "doing",
+      "changes": {
+        "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/worker-1",
+        "contributors": [
+          "74011135-d719-4a69-8262-3f9c3b015881/worker-1",
+          "201f4a82-a688-495f-aaad-54b12bedf69a/worker-1",
+          "a4847136-73c1-4fcc-988e-66e5769ae86f/worker-1"
+        ],
+        "status": "doing",
+        "verifiedCommit": null,
+        "review": null,
+        "reviewHistory": [
+          {
+            "id": "5c395946-ea75-420e-87df-be9005df3189",
+            "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+            "status": "changes_requested",
+            "verdict": "changes_requested",
+            "summary": "T1232 (커밋 15139b1b5, 기준 b55e48f69): 승인하지 않습니다. 이야기 선택과 결말 계산, 화면 연결, 12개 언어 메시지는 TALE-1~5와 대체로 맞습니다. 고칠 것은 1건(P2)입니다. 데뷔 문구가 인수 전 기록까지 아는 것처럼 '우리 팀에서 뛴 적이 없다'고 말해서, 사실이 아닐 수 있습니다. 나머지 3건은 선택 사항(P3)입니다. 테스트는 다시 돌리지 않고 작업자 증거(unit 360개 파일 3277건 통과, typecheck·lint·format·i18n 통과)와 테스트 코드를 읽어 확인했습니다. integration, build, 실제 화면은 확인하지 않았습니다.",
+            "findings": [
+              {
+                "priority": "P2",
+                "where": "T1232 · apps/web/src/entities/match/lib/stories.ts:165-176, packages/contracts/src/source-messages.ts 'match.story.debut'·'match.ending.debut.*' 및 12개 locale",
+                "message": "재현: 인수 전에 우리 팀에서 뛰고 떠난 선수를 구단주가 인수 뒤 다시 영입합니다. 이 선수는 joined가 인수 연도 이후이고 집계된 경기가 없어서, 예상 선발이면 '아직 우리 팀에서 뛴 적이 없어요. 나서면 데뷔전이에요'가 나옵니다. 끝나면 '데뷔전을 치렀어요'도 나옵니다. 화면 데이터에는 인수 전 이력이 없으므로 이는 기록된 사실이 아니라 추측입니다(TALE-1·TALE-3). 작업자 limits에도 적혀 있습니다. 다른 이야기 문구는 '인수 후'를 밝히지만 데뷔 문구에는 없습니다. 수정: 데뷔 이야기와 결말 문구를 '인수 후 우리 팀에서는' 범위로 한정해 12개 언어에 반영하세요. 선정 조건은 그대로 두어도 됩니다. 인수 전까지 포함한 '진짜 데뷔'를 원한다면 TALE-2 기획 결정이 필요합니다."
+              },
+              {
+                "priority": "P3",
+                "where": "T1232 · apps/web/src/widgets/event-center/ui/EventCenter.tsx:471-472, apps/web/src/shared/ui/styles/EventCenter.module.css:7-8",
+                "message": "화면은 보지 않았고 CSS와 문장 길이로 추정한 것입니다. 전날 카드는 높이가 min(60dvh, 420px)이고 넘치면 스크롤되는데, 이야기 3줄이 버튼 두 개 위에 들어갔습니다. 360x740에서 de-DE·id-ID처럼 긴 언어로 oldBoy·milestone·debut가 함께 나오면 약 10줄이 되어 버튼 아래쪽이 가려질 수 있고, 높이가 낮은 화면은 더 심합니다. 태스크 impl notes는 두 버튼이 계속 보여야 한다고 적었습니다(WEB-17). 코디네이터가 긴 언어로 한 번 확인하거나, 버튼을 스크롤 영역 밖에 고정하는 것을 권합니다."
+              },
+              {
+                "priority": "P3",
+                "where": "T1232 · TALE-2 'run', apps/web/src/runtime/host.ts:204 (latestOwnMatches 30)",
+                "message": "화면의 ownMatches는 최근 30경기뿐이라, 한 상대와 3번 이상 만난 기록이 그 안에 있는 경우가 리그 일정에서는 거의 없습니다. 그래서 run 이야기는 실제 게임에서 거의 나오지 않을 것입니다. 테스트는 3경기를 직접 넣어 확인합니다. 구현은 'retained recent own matches' 문구를 따랐으므로 결함은 아닙니다. 의도한 빈도가 아니라면 TALE-2 기획에서 조회 범위를 정해야 합니다."
+              },
+              {
+                "priority": "P3",
+                "where": "T1232 · spec/tasks/T1232.match-stories.md result.limits",
+                "message": "acceptance 4는 영향받는 integration 테스트를 코디네이터에게 보고하라고 했는데, 결과에는 '146개'라는 수만 있고 실행 명령이나 목록이 없습니다. 최종 게이트에서 돌릴 명령(기준 커밋을 넣은 `vitest run --project integration --changed`)을 적어 두면 인계가 분명해집니다."
+              }
+            ],
+            "commit": "15139b1b58f84ebaa6801a25711b406d89e684a6",
+            "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+            "submissionId": "ec7520df-1fb4-4c06-b94a-cea55a6f9109",
+            "createdAt": "2026-12-22T09:41:39.444Z",
+            "finishedAt": "2026-12-22T09:46:01.249Z",
+            "invalidatedAt": "2026-12-22T09:46:01.508Z",
+            "invalidationReason": "correction assigned"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 973,
+      "at": "2026-12-22T09:46:02.197Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5c8ed3a1-98ac-40fb-8c74-007fd6ccb287",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-22T09:46:02.197Z"
+        }
+      }
+    },
+    {
+      "sequence": 974,
+      "at": "2026-12-22T09:46:02.316Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5c8ed3a1-98ac-40fb-8c74-007fd6ccb287",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-22T09:46:02.197Z"
+        }
+      }
+    },
+    {
+      "sequence": 975,
+      "at": "2026-12-22T09:58:33.794Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 976,
+      "at": "2026-12-22T09:58:35.606Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 977,
+      "at": "2026-12-22T09:58:36.018Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 978,
+      "at": "2026-12-22T10:10:49.137Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "submissionId": "10498407-4ae3-40bf-bb86-67c92f0954ab",
+        "submittedAt": "2026-12-22T10:10:49.137Z",
+        "steps": [
+          {
+            "taskId": "T1232",
+            "commit": "3cf463afbd659d09a07d41da07315e2397a00643",
+            "at": "2026-12-22T10:10:48.991Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1232 --timeout-ms 1800000",
+                "startedAt": "2026-12-22T09:58:36.838Z",
+                "finishedAt": "2026-12-22T10:10:48.228Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1232 --timeout-ms 1800000",
+            "startedAt": "2026-12-22T09:58:36.838Z",
+            "finishedAt": "2026-12-22T10:10:48.228Z"
+          }
+        ],
+        "verifiedCommit": "3cf463afbd659d09a07d41da07315e2397a00643"
+      }
+    },
+    {
+      "sequence": 979,
+      "at": "2026-12-22T10:10:49.408Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "5c8ed3a1-98ac-40fb-8c74-007fd6ccb287",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-22T09:46:02.197Z",
+          "finishedAt": "2026-12-22T10:10:49.408Z",
+          "error": null,
+          "summary": "데뷔 이야기와 세 가지 결말을 12개 언어 모두에서 인수 이후 우리 팀의 첫 경기로 명확히 수정했습니다. 태스크 검사에서 타입 검사·린트·서식·국제화 검증은 통과했습니다. 단위 테스트 두 건은 최초 실행에서 시간 초과됐지만, 해당 두 파일을 재실행해 40건 모두 통과했습니다. 통합 테스트와 빌드, 작은 화면의 버튼 가시성 확인은 결과에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 980,
+      "at": "2026-12-22T10:10:50.592Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "73b3c395-e5db-4ca3-ae98-fa009b3e0865",
+          "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+          "status": "reviewing",
+          "commit": "3cf463afbd659d09a07d41da07315e2397a00643",
+          "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+          "submissionId": "10498407-4ae3-40bf-bb86-67c92f0954ab",
+          "createdAt": "2026-12-22T10:10:50.592Z"
+        }
+      }
+    },
+    {
+      "sequence": 981,
+      "at": "2026-12-22T10:11:05.062Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "fbca6578-2627-483f-990a-d45918630142",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-22T10:11:05.062Z"
+        }
+      }
+    },
+    {
+      "sequence": 982,
+      "at": "2026-12-22T10:11:05.294Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "fbca6578-2627-483f-990a-d45918630142",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-22T10:11:05.062Z"
+        }
+      }
+    },
+    {
+      "sequence": 983,
+      "at": "2026-12-22T10:13:14.976Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "73b3c395-e5db-4ca3-ae98-fa009b3e0865",
+          "owner": "a4847136-73c1-4fcc-988e-66e5769ae86f/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1232 (커밋 3cf463afb, 기준 b55e48f69)를 승인합니다. 경기 전날 보고와 상대 분석에서 이번 경기의 이야기를 최대 3개 볼 수 있고, 직접 본 경기가 끝나면 각 이야기의 결말이 나옵니다. 지난 리뷰의 P2(데뷔 문구가 인수 전 기록까지 아는 것처럼 말함)는 고쳐졌습니다. 데뷔 이야기 1개와 결말 3개가 12개 언어 모두에서 '인수 후' 범위로 바뀌었습니다. 15139b1b5 이후 바뀐 것은 이 문구와 태스크 결과 기록뿐입니다. 결과에는 integration 실행 명령도 적혔습니다. P1·P2는 없고 선택 사항(P3) 2건이 남습니다.\n\n테스트는 다시 돌리지 않았습니다. 작업자 증거는 다음과 같습니다. 수정 후 typecheck·lint·format·i18n을 통과했습니다. 영향받은 unit은 3273건 통과, 2건 시간 초과였고, 해당 두 파일을 다시 돌려 40건 통과했습니다. integration, batch, build는 최종 게이트에 남아 있고, 실제 화면은 아무도 확인하지 않았습니다.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "T1232 · apps/web/src/widgets/event-center/ui/EventCenter.tsx:471-472, apps/web/src/shared/ui/styles/EventCenter.module.css:7-8",
+              "message": "전날 카드는 높이가 min(60dvh, 420px)이고 넘치면 스크롤됩니다. 이야기는 두 버튼 위에 쌓입니다. CSS와 문장 길이로 추정하면, 360x740에서 독일어처럼 긴 언어로 긴 이야기 3개가 함께 나올 때 버튼이 스크롤 아래로 밀릴 수 있습니다. 태스크 impl notes는 두 버튼이 계속 보여야 한다고 했고(WEB-17), 작업자도 limits에 화면 미확인으로 적었습니다. 코디네이터가 긴 언어로 한 번 확인하고, 가려지면 버튼을 스크롤 영역 밖에 고정하는 것을 권합니다."
+            },
+            {
+              "priority": "P3",
+              "where": "T1232 · packages/contracts/src/source-messages.ts 'match.ending.goalMark.waiting'·'match.ending.matchMark.waiting' 및 12개 locale",
+              "message": "달성 문구(reached)와 이야기 문구는 '인수 후'를 밝히지만, 미달성 문구 두 개는 '우리 팀 통산 {mark}번째'라고만 말합니다. 집계는 인수 후 경기만 세므로, 다음에 문구를 손볼 때 같은 범위를 붙이면 일관됩니다."
+            }
+          ],
+          "commit": "3cf463afbd659d09a07d41da07315e2397a00643",
+          "baseCommit": "b55e48f690e020325b6a3498df1826bc43080934",
+          "submissionId": "10498407-4ae3-40bf-bb86-67c92f0954ab",
+          "createdAt": "2026-12-22T10:10:50.592Z",
+          "finishedAt": "2026-12-22T10:13:14.976Z"
+        }
+      }
+    },
+    {
+      "sequence": 984,
+      "at": "2026-12-22T10:13:15.219Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "fbca6578-2627-483f-990a-d45918630142",
+          "runner": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-22T10:11:05.062Z",
+          "finishedAt": "2026-12-22T10:13:15.219Z",
+          "error": null,
+          "summary": "T1232 (커밋 3cf463afb, 기준 b55e48f69)를 승인합니다. 경기 전날 보고와 상대 분석에서 이번 경기의 이야기를 최대 3개 볼 수 있고, 직접 본 경기가 끝나면 각 이야기의 결말이 나옵니다. 지난 리뷰의 P2(데뷔 문구가 인수 전 기록까지 아는 것처럼 말함)는 고쳐졌습니다. 데뷔 이야기 1개와 결말 3개가 12개 언어 모두에서 '인수 후' 범위로 바뀌었습니다. 15139b1b5 이후 바뀐 것은 이 문구와 태스크 결과 기록뿐입니다. 결과에는 integration 실행 명령도 적혔습니다. P1·P2는 없고 선택 사항(P3) 2건이 남습니다.\n\n테스트는 다시 돌리지 않았습니다. 작업자 증거는 다음과 같습니다. 수정 후 typecheck·lint·format·i18n을 통과했습니다. 영향받은 unit은 3273건 통과, 2건 시간 초과였고, 해당 두 파일을 다시 돌려 40건 통과했습니다. integration, batch, build는 최종 게이트에 남아 있고, 실제 화면은 아무도 확인하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 985,
+      "at": "2026-12-22T10:13:15.819Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 986,
+      "at": "2026-12-22T10:14:36.922Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "gusta lint && pnpm exec vitest run --project unit matchStories match-prep event-center LiveSeason",
+            "startedAt": "2026-12-22T10:13:42.284Z",
+            "finishedAt": "2026-12-22T10:14:36.252Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 987,
+      "at": "2026-12-22T10:14:38.150Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "495bbb4778f3f973a2e0d6803338aa41a663a2b9",
+        "integratedAt": "2026-12-22T10:14:38.150Z"
+      }
+    },
+    {
+      "sequence": 988,
+      "at": "2026-12-22T10:14:39.925Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 989,
+      "at": "2026-12-22T10:14:43.816Z",
+      "type": "attempt",
+      "group": "fn22k6p4-2",
+      "attemptId": "8e5d1f2a-a3b1-4bc3-852a-d8d8972b58a8",
+      "taskId": "T1232",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-22T10:14:43.816Z"
+      }
+    },
+    {
+      "sequence": 990,
+      "at": "2026-12-22T10:14:43.940Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "a4847136-73c1-4fcc-988e-66e5769ae86f",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-22T09:41:38.939Z",
+          "stoppedAt": "2026-12-22T10:14:43.940Z",
+          "dispatched": 3,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 20000
+        }
+      }
+    },
+    {
+      "sequence": 991,
+      "at": "2026-12-22T11:57:45.622Z",
+      "type": "group",
+      "group": "fn22k6p4-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "d64b429ffc17d7d0f35ab4acffb6a41a92041a22",
+          "at": "2026-12-22T11:57:45.564Z",
+          "verified": false,
+          "owner": {
+            "tag": "fn22k6p4",
+            "branch": "yammy/fn22k6p4/2"
+          },
+          "checks": [
+            "gusta vibe check --tier batch --timeout-ms 3000000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
