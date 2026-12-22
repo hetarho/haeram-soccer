@@ -1,12 +1,28 @@
-import { createElement } from 'react';
+// @vitest-environment happy-dom
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../../../../../packages/contracts/src/types';
-import { makePlayer } from '../../../../../../packages/engine/src/world';
-import { promoteYouth } from '../../../../../../packages/engine/src/academy';
+import { ATTRIBUTES } from '../../../../../../packages/contracts/src/player';
+import { makePlayer, ownStarters } from '../../../../../../packages/engine/src/world';
+import { currentDay } from '../../../../../../packages/engine/src/calendar';
+import { registration } from '../../../../../../packages/engine/src/registration';
+import { lineupSummary } from '../../../../../../packages/engine/src/strategy';
+import { promoteYouth, promotionLineup } from '../../../../../../packages/engine/src/academy';
 import type { GameClient } from '../../../runtime/client';
 import type { Reply, View } from '../../../runtime/protocol';
-import { initialClientState } from '../../../runtime/store';
+import registryData from '../../../../public/presentation/locales/index.json';
+import korean from '../../../../public/presentation/locales/ko-KR.json';
+import arabic from '../../../../public/presentation/locales/ar-SA.json';
+import type { LocalePack } from '../../../presentation/contracts';
+import { createLoadedLocale } from '../../../presentation/locale';
+import { validateRegistry } from '../../../presentation/registry';
+import { setTextLocale } from '../../../presentation/text';
+import { setLocaleFormatters } from '../../../presentation/format';
+import { usePlayerDetail } from '../../../entities/player';
+import { gameStore, initialClientState } from '../../../runtime/store';
+import { AcademyPanel } from './AcademyPanel';
 import { PlaceActivities } from './PlaceActivities';
 import { Money } from '../../../shared/ui/Money';
 import {
@@ -149,6 +165,7 @@ describe('place activity units', () => {
       placeActivities(world).academy.players.find((one) => one.player.id === 'young')!
         .promotionUnavailable,
     ).toBeUndefined();
+    expect(promotionLineup(world, 'young')).toBeDefined();
   });
 
   it('keeps only relevant real records, newest first and bounded', () => {
@@ -272,5 +289,216 @@ describe('place command guard units', () => {
     expect(await scoped.command(command)).toBeUndefined();
     expect(failed).toHaveBeenLastCalledWith('actual failure');
     expect(await scoped.command(command)).toMatchObject({ ok: true });
+  });
+});
+
+/** A strong DM takes another midfielder's slot, but the player leaving the XI is a defender. */
+function promotionFixture(skill = 95) {
+  const f = fixture();
+  const { world } = f;
+  const positions = [
+    'GK',
+    'LB',
+    'CB',
+    'CB',
+    'RB',
+    'CM',
+    'CM',
+    'AM',
+    'LW',
+    'RW',
+    'ST',
+    'DM',
+    'LM',
+    'ST',
+  ] as const;
+  world.players = positions.map((position, i) =>
+    makePlayer('ENG', world.seed, 's' + i, world.year, 40, position, 25),
+  );
+  const prospect = makePlayer('ENG', world.seed, 'ready', world.year, 40, 'DM', 18);
+  for (const attribute of ATTRIBUTES) prospect.attrs[attribute] = skill;
+  prospect.adaptation = 0;
+  prospect.fatigue = 95;
+  world.academy!.players[1] = prospect;
+  return { ...f, prospect };
+}
+
+describe('the manager’s projected XI (→DEBUT)', () => {
+  it.each([
+    { skill: 95, injured: false, starts: true },
+    { skill: 1, injured: false, starts: false },
+    { skill: 95, injured: true, starts: false },
+  ])(
+    'matches a detached promotion at skill $skill, injured=$injured',
+    ({ skill, injured, starts }) => {
+      const { world, prospect } = promotionFixture(skill);
+      if (injured)
+        prospect.injury = { year: world.year, day: currentDay(world) + 7, label: 'knee' };
+      const original = structuredClone(world);
+      const preview = promotionLineup(world, prospect.id)!;
+      expect(world).toEqual(original);
+
+      const before = ownStarters(original);
+      const promoted = structuredClone(original);
+      promoteYouth(promoted, prospect.id);
+      const after = ownStarters(promoted);
+      expect(preview.starters).toEqual(after.map((p) => p.id));
+      expect(preview.beforeStrength).toBe(lineupSummary(before, original.tactic).strength);
+      expect(preview.afterStrength).toBe(lineupSummary(after, promoted.tactic).strength);
+      expect(preview.starters.includes(prospect.id)).toBe(starts);
+      if (starts) {
+        const former = before[preview.starters.indexOf(prospect.id)];
+        expect(preview.starters).toContain(former.id);
+        expect(preview.displaced).toEqual([{ id: 's4', name: original.players[4].name }]);
+      } else {
+        expect(preview.displaced).toEqual([]);
+      }
+      expect(promotionLineup(promoted, prospect.id)).toBeUndefined();
+    },
+  );
+
+  it('omits missing, underage and unregistrable players with no change to the source', () => {
+    const { world } = promotionFixture();
+    function unavailable(id: string) {
+      const original = structuredClone(world);
+      expect(promotionLineup(world, id)).toBeUndefined();
+      expect(world).toEqual(original);
+      expect(() => promoteYouth(original, id)).toThrow();
+    }
+    unavailable('missing');
+    unavailable('young');
+    world.players = Array.from({ length: registration(world).ceiling }, (_, i) => ({
+      ...world.players[0],
+      id: 'veteran-' + i,
+    }));
+    unavailable('ready');
+  });
+});
+
+describe('academy promotion preview (→DEBUT)', () => {
+  let root: Root | undefined;
+  afterEach(async () => {
+    await act(async () => root?.unmount());
+    root = undefined;
+    document.body.replaceChildren();
+    gameStore.setState(initialClientState, true);
+    usePlayerDetail.setState(usePlayerDetail.getInitialState(), true);
+    setTextLocale();
+    setLocaleFormatters();
+    vi.unstubAllGlobals();
+  });
+
+  function mount(state: ReturnType<typeof fixture>['state']) {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    const container = document.createElement('div');
+    document.body.append(container);
+    gameStore.setState(state, true);
+    root = createRoot(container);
+    return container;
+  }
+
+  const selector = '[data-testid="academy-promotion-preview"]';
+
+  it('opens from the list and links the actual departing starter without submitting', async () => {
+    const { state, world, client, command, prospect } = promotionFixture();
+    const before = structuredClone(world);
+    const container = mount(state);
+    await act(async () => root!.render(createElement(PlaceActivities, { state, client })));
+    expect(document.querySelector(selector)).toBeNull();
+    const review = [...container.querySelectorAll('button')].find(
+      (button) => button.textContent === prospect.name + ' 승격·방출 검토',
+    )!;
+    await act(async () => review.click());
+    const preview = document.querySelector(selector);
+    expect(preview?.textContent).toContain('승격 시 선발 진입 예상');
+    expect(preview?.textContent).toContain('선발 전력 36 → 42');
+    expect(preview?.textContent).toContain(
+      '현재 선수단 기준의 예상으로, 실제 출전은 보장되지 않아요.',
+    );
+    const displaced = world.players.find((p) => p.id === 's4')!;
+    const link = preview!.querySelector('button')!;
+    expect(link.textContent).toBe(displaced.name);
+    expect(link.getAttribute('aria-label')).toBe(displaced.name + ' 선수 기록');
+    await act(async () => link.click());
+    expect(usePlayerDetail.getState().id).toBe(displaced.id);
+    expect(command).not.toHaveBeenCalled();
+    expect(world).toEqual(before);
+    const promote = document.querySelector<HTMLButtonElement>(
+      '[aria-label="' + prospect.name + ' 1군 승격"]',
+    )!;
+    await act(async () => promote.click());
+    expect(command).toHaveBeenCalledTimes(1);
+    expect(command).toHaveBeenCalledWith({ type: 'promote-youth', id: 'ready' }, undefined);
+  });
+
+  it('shows an unchanged XI, preserves release and hides stale or ineligible reviews', async () => {
+    const { state, world, client, command, prospect } = promotionFixture(1);
+    const container = mount(state);
+    const draw = (selected: string) =>
+      act(async () => root!.render(createElement(AcademyPanel, { w: world, client, selected })));
+    const preview = () => container.querySelector(selector);
+    const promote = () => container.querySelector<HTMLButtonElement>('[data-ui="primary"]')!;
+    await draw(prospect.id);
+    expect(preview()?.textContent).toContain('승격 시 선발 제외 예상');
+    expect(preview()?.textContent).toContain('선발 전력 36 → 36');
+    expect(preview()?.querySelector('button')).toBeNull();
+    expect(promote().disabled).toBe(false);
+    await act(async () => gameStore.setState({ processing: true }));
+    expect(preview()).toBeNull();
+    expect(promote().disabled).toBe(true);
+    for (const change of [{ revision: 1 }, { id: 'other' }]) {
+      await act(async () =>
+        gameStore.setState({
+          ...state,
+          view: { world: { ...world, ...change } } as View,
+        }),
+      );
+      expect(preview()).toBeNull();
+    }
+    await act(async () => gameStore.setState(state, true));
+    expect(preview()).not.toBeNull();
+    await draw('missing');
+    expect(preview()).toBeNull();
+    await draw('young');
+    expect(preview()).toBeNull();
+    expect(promote().disabled).toBe(true);
+    expect(promote().title).toContain('17세');
+    expect(command).not.toHaveBeenCalled();
+    const release = container.querySelector<HTMLButtonElement>(
+      '[aria-label="' + world.academy!.players[0].name + ' 방출"]',
+    )!;
+    await act(async () => release.click());
+    expect(command).toHaveBeenCalledExactlyOnceWith({ type: 'release-youth', id: 'young' });
+  });
+
+  it('reformats both ratings and the player link when the review language changes', async () => {
+    const { state, world, client, prospect } = promotionFixture();
+    const container = mount(state);
+    await act(async () =>
+      root!.render(createElement(AcademyPanel, { w: world, client, selected: prospect.id })),
+    );
+    const locale = createLoadedLocale(
+      validateRegistry(registryData, 'locale'),
+      arabic as LocalePack,
+      korean as LocalePack,
+    );
+    await act(async () => {
+      setLocaleFormatters(locale.formatters);
+      setTextLocale(locale);
+    });
+    const preview = container.querySelector(selector)!;
+    expect(preview.textContent).toContain(locale.t('academy.preview.starter'));
+    expect(preview.textContent).toContain(
+      locale.t('academy.preview.strength', {
+        before: locale.formatters.number(36),
+        after: locale.formatters.number(42),
+      }),
+    );
+    expect(preview.textContent).toContain(locale.t('academy.preview.today'));
+    const player = world.players[4].name;
+    expect(preview.textContent).toContain(locale.t('academy.preview.displaced', { player }));
+    expect(preview.querySelector('button')!.getAttribute('aria-label')).toBe(
+      locale.t('copy.MatchMaterial.1a923aba55', { p0: player }),
+    );
   });
 });

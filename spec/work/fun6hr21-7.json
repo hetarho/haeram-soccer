@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-21T19:51:56.707Z",
+  "sourceCommit": "ede972376975cb6ada8e578613ee276ec714d8eb",
+  "group": {
+    "id": "fun6hr21-7",
+    "branch": "yammy/Fun6hr21/7",
+    "status": "active",
+    "createdAt": "2026-12-21T19:39:29.142Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "ede972376975cb6ada8e578613ee276ec714d8eb",
+      "at": "2026-12-21T19:51:53.032Z",
+      "verified": false,
+      "owner": {
+        "tag": "Fun6hr21",
+        "branch": "yammy/Fun6hr21/7"
+      },
+      "checks": [
+        "gusta vibe check --tier batch --timeout-ms 3000000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1229"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "group": "fun6hr21-7",
+      "taskId": "T1229",
+      "tasks": [
+        "T1229"
+      ],
+      "lane": null,
+      "owner": "codex-fw07",
+      "contributors": [
+        "codex-fw07"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-21T19:39:29.538Z",
+      "startCommit": "56c0c84197925cd24ce3eb168e87df574453f0f3",
+      "verifiedCommit": "54445007e133d5379065615ecd9a2c06fbda9879",
+      "submittedBase": "56c0c84197925cd24ce3eb168e87df574453f0f3",
+      "submissionId": "2e941f27-63ae-4375-a8bd-34c8836f9f3a",
+      "submittedAt": "2026-12-21T19:50:22.627Z",
+      "integratedCommit": "ede972376975cb6ada8e578613ee276ec714d8eb",
+      "integratedAt": "2026-12-21T19:51:52.529Z",
+      "risk": null,
+      "review": {
+        "id": "242984b5-ff5d-4659-aff4-2dcb0ea54b73",
+        "owner": "codex-fr07",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1229 projects only the selected eligible prospect. The existing manager logic on a copied graduate matches actual promotion for both ordered starting elevens and ratings, including a positional reshuffle and an injured prospect. Age and registration checks, terms, choices and simulation behavior stay intact. Confirmed both before/after examples, 25 focused and 3,251 affected tests, all five task checks and 12 locales. Integration and batch remain with the coordinator. No browser checks.",
+        "findings": [],
+        "commit": "54445007e133d5379065615ecd9a2c06fbda9879",
+        "baseCommit": "56c0c84197925cd24ce3eb168e87df574453f0f3",
+        "submissionId": "2e941f27-63ae-4375-a8bd-34c8836f9f3a",
+        "createdAt": "2026-12-21T19:50:51.215Z",
+        "finishedAt": "2026-12-21T19:51:30.381Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1229",
+          "commit": "54445007e133d5379065615ecd9a2c06fbda9879",
+          "at": "2026-12-21T19:50:22.590Z",
+          "verification": [
+            {
+              "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1229 --timeout-ms 1800000",
+              "startedAt": "2026-12-21T19:47:33.538Z",
+              "finishedAt": "2026-12-21T19:50:22.374Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1229 --timeout-ms 1800000",
+          "startedAt": "2026-12-21T19:47:33.538Z",
+          "finishedAt": "2026-12-21T19:50:22.374Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "gusta lint && pnpm exec vitest run --project unit AcademyPanel academy PlaceActivities",
+          "startedAt": "2026-12-21T19:51:47.926Z",
+          "finishedAt": "2026-12-21T19:51:52.028Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2643,
+      "at": "2026-12-21T19:39:29.202Z",
+      "type": "group",
+      "group": "fun6hr21-7",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fun6hr21-7",
+        "branch": "yammy/Fun6hr21/7",
+        "status": "preparing",
+        "createdAt": "2026-12-21T19:39:29.142Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1229"
+        ]
+      }
+    },
+    {
+      "sequence": 2644,
+      "at": "2026-12-21T19:39:29.292Z",
+      "type": "group",
+      "group": "fun6hr21-7",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2645,
+      "at": "2026-12-21T19:39:29.538Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+        "group": "fun6hr21-7",
+        "taskId": "T1229",
+        "tasks": [
+          "T1229"
+        ],
+        "lane": null,
+        "owner": "codex-fw07",
+        "contributors": [
+          "codex-fw07"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-21T19:39:29.538Z",
+        "startCommit": "56c0c84197925cd24ce3eb168e87df574453f0f3"
+      }
+    },
+    {
+      "sequence": 2646,
+      "at": "2026-12-21T19:39:35.733Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2647,
+      "at": "2026-12-21T19:47:33.330Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2648,
+      "at": "2026-12-21T19:50:22.627Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "54445007e133d5379065615ecd9a2c06fbda9879",
+        "submittedBase": "56c0c84197925cd24ce3eb168e87df574453f0f3",
+        "submissionId": "2e941f27-63ae-4375-a8bd-34c8836f9f3a",
+        "submittedAt": "2026-12-21T19:50:22.627Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1229",
+            "commit": "54445007e133d5379065615ecd9a2c06fbda9879",
+            "at": "2026-12-21T19:50:22.590Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1229 --timeout-ms 1800000",
+                "startedAt": "2026-12-21T19:47:33.538Z",
+                "finishedAt": "2026-12-21T19:50:22.374Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1229 --timeout-ms 1800000",
+            "startedAt": "2026-12-21T19:47:33.538Z",
+            "finishedAt": "2026-12-21T19:50:22.374Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2649,
+      "at": "2026-12-21T19:50:51.215Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "242984b5-ff5d-4659-aff4-2dcb0ea54b73",
+          "owner": "codex-fr07",
+          "status": "reviewing",
+          "commit": "54445007e133d5379065615ecd9a2c06fbda9879",
+          "baseCommit": "56c0c84197925cd24ce3eb168e87df574453f0f3",
+          "submissionId": "2e941f27-63ae-4375-a8bd-34c8836f9f3a",
+          "createdAt": "2026-12-21T19:50:51.215Z"
+        }
+      }
+    },
+    {
+      "sequence": 2650,
+      "at": "2026-12-21T19:51:30.381Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "242984b5-ff5d-4659-aff4-2dcb0ea54b73",
+          "owner": "codex-fr07",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1229 projects only the selected eligible prospect. The existing manager logic on a copied graduate matches actual promotion for both ordered starting elevens and ratings, including a positional reshuffle and an injured prospect. Age and registration checks, terms, choices and simulation behavior stay intact. Confirmed both before/after examples, 25 focused and 3,251 affected tests, all five task checks and 12 locales. Integration and batch remain with the coordinator. No browser checks.",
+          "findings": [],
+          "commit": "54445007e133d5379065615ecd9a2c06fbda9879",
+          "baseCommit": "56c0c84197925cd24ce3eb168e87df574453f0f3",
+          "submissionId": "2e941f27-63ae-4375-a8bd-34c8836f9f3a",
+          "createdAt": "2026-12-21T19:50:51.215Z",
+          "finishedAt": "2026-12-21T19:51:30.381Z"
+        }
+      }
+    },
+    {
+      "sequence": 2651,
+      "at": "2026-12-21T19:51:41.116Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2652,
+      "at": "2026-12-21T19:51:52.225Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "gusta lint && pnpm exec vitest run --project unit AcademyPanel academy PlaceActivities",
+            "startedAt": "2026-12-21T19:51:47.926Z",
+            "finishedAt": "2026-12-21T19:51:52.028Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2653,
+      "at": "2026-12-21T19:51:52.529Z",
+      "type": "attempt",
+      "group": "fun6hr21-7",
+      "attemptId": "19827968-ffca-4fcd-9f5d-5ab9bb8d59b0",
+      "taskId": "T1229",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "ede972376975cb6ada8e578613ee276ec714d8eb",
+        "integratedAt": "2026-12-21T19:51:52.529Z"
+      }
+    },
+    {
+      "sequence": 2654,
+      "at": "2026-12-21T19:51:53.055Z",
+      "type": "group",
+      "group": "fun6hr21-7",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "ede972376975cb6ada8e578613ee276ec714d8eb",
+          "at": "2026-12-21T19:51:53.032Z",
+          "verified": false,
+          "owner": {
+            "tag": "Fun6hr21",
+            "branch": "yammy/Fun6hr21/7"
+          },
+          "checks": [
+            "gusta vibe check --tier batch --timeout-ms 3000000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}

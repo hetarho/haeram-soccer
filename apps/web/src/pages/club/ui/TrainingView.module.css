@@ -295,6 +295,29 @@
 }
 
 /* 유소년 */
+.preview {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--card-radius);
+  background: var(--cool-soft);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.previewHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--cool);
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.preview small {
+  color: var(--text-muted);
+  font-size: 13px;
+}
 .intake {
   margin: 8px 0 0;
   font-size: 13px;

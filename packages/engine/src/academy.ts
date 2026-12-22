@@ -7,7 +7,7 @@ import { LINES } from '../../contracts/src/player';
 import { currentDay, seasonDayOf } from './calendar';
 import { activePlayers, clubOf, lineOfPlayer, overall } from './player-state';
 import { addEvent } from './events';
-import { joinClub, makePlayer, ownStarters } from './world';
+import { joinClub, makePlayer, ownStarters, ratingOf, startersWithArrival } from './world';
 import { clamp, compareIds, integer, random } from './primitives';
 import { marketWage, signingClauses } from './contracts';
 import { staffEffects, staffMember } from './staff';
@@ -361,23 +361,52 @@ function takeProspect(w: World, id: string) {
   return player;
 }
 
+function promotionUnavailable(w: World, prospect: Player) {
+  if (w.year - prospect.born < promotionAge(w))
+    return sourceMessage('copy.teamState.56c3e9d63b', { p0: promotionAge(w) });
+  return registrationRoom(w, { ...prospect, graduate: true, joined: w.year });
+}
+
+function activateGraduate(w: World, player: Player) {
+  player.status = 'active';
+  player.fatigue = 0;
+  player.graduate = true;
+  joinClub(player, 'academy', w.year);
+}
+
+/** Today's automatic selection for one eligible prospect only (→DEBUT). */
+export function promotionLineup(w: World, id: string) {
+  const prospect = academyPlayers(w).find((one) => one.id === id);
+  if (!prospect || promotionUnavailable(w, prospect)) return;
+  const graduate = { ...prospect };
+  activateGraduate(w, graduate);
+  const club = clubOf(w);
+  const before = ownStarters(w);
+  const after = startersWithArrival(w, graduate);
+  const starters = after.map((player) => player.id);
+  return {
+    starters,
+    beforeStrength: ratingOf(w, club, before),
+    afterStrength: ratingOf(w, club, after),
+    // A starter can move to another slot when the manager reshuffles the team.
+    displaced: before
+      .filter((player) => !starters.includes(player.id))
+      .map(({ id, name }) => ({ id, name })),
+  };
+}
+
 export function promoteYouth(w: World, id: string): void {
   const prospect = academyPlayers(w).find((one) => one.id === id);
   if (!prospect) throw new Error(sourceMessage('copy.academy.f9f1a326fd'));
-  if (w.year - prospect.born < promotionAge(w))
-    throw new Error(sourceMessage('copy.teamState.56c3e9d63b', { p0: promotionAge(w) }));
-  const room = registrationRoom(w, { ...prospect, graduate: true, joined: w.year });
-  if (room) throw new Error(room);
+  const reason = promotionUnavailable(w, prospect);
+  if (reason) throw new Error(reason);
   const player = takeProspect(w, id);
   // A first professional contract for three seasons, at his market wage (→CLUB-25), with its own
   // clauses (→CLUB-29).
   player.wage = marketWage(w, player);
   player.until = w.year + 3;
   player.clauses = signingClauses(w, player);
-  player.status = 'active';
-  player.fatigue = 0;
-  player.graduate = true;
-  joinClub(player, 'academy', w.year);
+  activateGraduate(w, player);
   w.players.push(player);
   if (isDelegated(w, 'academy')) warnCashFloor(w);
   movePerson(w, player, w.playerClub, true);

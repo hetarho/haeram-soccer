@@ -1,5 +1,6 @@
 import { message as sourceMessage } from '../../../../../../packages/contracts/src/messages';
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
+import { number } from '../../../presentation/format';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { Money } from '../../../shared/ui/Money';
 import { callLine, placeAcademy, playerCallLine } from '../../../entities/player';
@@ -10,6 +11,7 @@ import { PlayerLink } from '../../../entities/player';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import {
   academySummary,
+  promotionLineup,
   ACADEMY_LEAVE_AGE,
   YOUTH_FOCUS_INFO,
 } from '../../../../../../packages/engine/src/academy';
@@ -22,6 +24,7 @@ import {
 } from '../../../../../../packages/engine/src/calendar';
 import type { GameClient } from '../../../runtime/client';
 import { gameActionsBlocked, useGameState } from '../../../runtime/store';
+import { activityUnavailable } from '../lib/placeActivityChoices';
 import { DecisionOwner } from './DecisionOwner';
 import { DirectionFacts } from './DirectionFacts';
 import { rowInForce } from '../../../shared/routing/areas';
@@ -32,6 +35,39 @@ import s from './TrainingView.module.css';
 
 function useActing() {
   return useGameState(gameActionsBlocked);
+}
+
+function PromotionPreview({ w, id }: { w: World; id: string }) {
+  useTextLocale();
+  const unavailable = useGameState((state) => !!activityUnavailable(state, w));
+  if (unavailable) return null;
+  const preview = promotionLineup(w, id);
+  if (!preview) return null;
+  return (
+    <div data-surface="inset" className={s.preview} data-testid="academy-promotion-preview">
+      <div className={s.previewHead}>
+        <strong>
+          {preview.starters.includes(id)
+            ? richMessage('academy.preview.starter')
+            : richMessage('academy.preview.outside')}
+        </strong>
+        <span>
+          {richMessage('academy.preview.strength', {
+            before: <bdi>{number(preview.beforeStrength)}</bdi>,
+            after: <bdi>{number(preview.afterStrength)}</bdi>,
+          })}
+        </span>
+      </div>
+      {preview.displaced.map((player) => (
+        <span key={player.id}>
+          {richMessage('academy.preview.displaced', {
+            player: <PlayerLink id={player.id} name={player.name} />,
+          })}
+        </span>
+      ))}
+      <small>{richMessage('academy.preview.today')}</small>
+    </div>
+  );
 }
 
 function Meter({ value }: { value: number }) {
@@ -148,6 +184,7 @@ export function AcademyPanel({
                     })}
                   </small>
                 </header>
+                {selected && <PromotionPreview w={w} id={selected} />}
                 {localizeValue(
                   group.players.length > 0 && (
                     <ul className={s.prospects}>
