@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T18:29:00.315Z",
+  "sourceCommit": "3916a879efbeaa73bd09cb5c28adc7b9e0ad351a",
+  "group": {
+    "id": "yh20k6q3-11",
+    "branch": "yammy/yh20k6q3/11",
+    "status": "active",
+    "createdAt": "2026-12-20T18:22:00.918Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "3916a879efbeaa73bd09cb5c28adc7b9e0ad351a",
+      "at": "2026-12-20T18:28:52.131Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/11"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1221"
+    ],
+    "lastRun": {
+      "id": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "opus",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T18:22:02.350Z",
+      "stoppedAt": "2026-12-20T18:28:57.247Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 120000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "group": "yh20k6q3-11",
+      "taskId": "T1221",
+      "tasks": [
+        "T1221"
+      ],
+      "lane": null,
+      "owner": "f33b916d-9422-4077-8d72-1ccd46acacfb/worker-1",
+      "contributors": [
+        "f33b916d-9422-4077-8d72-1ccd46acacfb/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T18:22:02.597Z",
+      "startCommit": "669a70094d2f0deab770f1e614f19bdd38a9f74c",
+      "verifiedCommit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+      "submittedBase": "669a70094d2f0deab770f1e614f19bdd38a9f74c",
+      "submissionId": "24b0f717-6563-4467-a38f-766cadf60d79",
+      "submittedAt": "2026-12-20T18:27:12.567Z",
+      "integratedCommit": "3916a879efbeaa73bd09cb5c28adc7b9e0ad351a",
+      "integratedAt": "2026-12-20T18:28:51.288Z",
+      "cleanedAt": "2026-12-20T18:28:57.203Z",
+      "risk": null,
+      "dispatch": {
+        "id": "981a37c5-e1cd-463b-84b1-ac0efec1cc1f",
+        "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-20T18:27:16.249Z",
+        "finishedAt": "2026-12-20T18:28:34.674Z",
+        "error": null,
+        "summary": "T1221 (commit 9d3954e8a against base 669a70094) is approved. In live observation, the xG chart's goal markers and scorer tooltips, the details highlights list and the latest-highlight fallback line now show a goal only after the scoreboard has presented it. The new `goalLimit` comes from `presentedScore`, which is `goals[shownGoals-1]`. MatchCharts and the Pitch highlight filter both count goals per side, so two goals in the same minute stay separate even though the engine sorts highlights by minute and then by side. Non-goal highlights keep the minute filter as before. Several paths still behave as before: `summary` (the archived playback in RecordsRoom) and an explicit result reveal outside a clip both set `goalLimit` to undefined. Seeks and WEB-105 goal clips update `shownGoals` through `goalsShown(seekGoalFeedback/replayClock)`, so the limit moves with the scoreboard. A finished picture has `shownGoals` equal to `goals.length`. Penalty shoot-out highlights use a different action, so they are never limited. The goal action ID matches `recordedGoals` and the engine. There is no engine, record or copy change; the only Korean literals are in the test. The new staged-pitch case checks seconds 120–149 at 0 : 0, the goal at 150 at 1 : 0, and a second goal in the same minute at 165. It checks all three places a scorer could appear. The worker reports the case failing on the task-start sources (six assertions) and passing after the fix. The worker also reports the named unit and integration run (16 tests) and `vibe check --tier task` (typecheck, lint, format, i18n and affected units) passing. I could not rerun the unit file here because this review worktree has no `node_modules`, so the test result rests on the worker's report. `verify:batch` is left for the coordinator's final gate."
+      },
+      "review": {
+        "id": "f234d73f-1cca-4420-bca0-a5660acddc50",
+        "owner": "f33b916d-9422-4077-8d72-1ccd46acacfb/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1221 (commit 9d3954e8a against base 669a70094) is approved. In live observation, the xG chart's goal markers and scorer tooltips, the details highlights list and the latest-highlight fallback line now show a goal only after the scoreboard has presented it. The new `goalLimit` comes from `presentedScore`, which is `goals[shownGoals-1]`. MatchCharts and the Pitch highlight filter both count goals per side, so two goals in the same minute stay separate even though the engine sorts highlights by minute and then by side. Non-goal highlights keep the minute filter as before. Several paths still behave as before: `summary` (the archived playback in RecordsRoom) and an explicit result reveal outside a clip both set `goalLimit` to undefined. Seeks and WEB-105 goal clips update `shownGoals` through `goalsShown(seekGoalFeedback/replayClock)`, so the limit moves with the scoreboard. A finished picture has `shownGoals` equal to `goals.length`. Penalty shoot-out highlights use a different action, so they are never limited. The goal action ID matches `recordedGoals` and the engine. There is no engine, record or copy change; the only Korean literals are in the test. The new staged-pitch case checks seconds 120–149 at 0 : 0, the goal at 150 at 1 : 0, and a second goal in the same minute at 165. It checks all three places a scorer could appear. The worker reports the case failing on the task-start sources (six assertions) and passing after the fix. The worker also reports the named unit and integration run (16 tests) and `vibe check --tier task` (typecheck, lint, format, i18n and affected units) passing. I could not rerun the unit file here because this review worktree has no `node_modules`, so the test result rests on the worker's report. `verify:batch` is left for the coordinator's final gate.",
+        "findings": [],
+        "commit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+        "baseCommit": "669a70094d2f0deab770f1e614f19bdd38a9f74c",
+        "submissionId": "24b0f717-6563-4467-a38f-766cadf60d79",
+        "createdAt": "2026-12-20T18:27:13.006Z",
+        "finishedAt": "2026-12-20T18:28:34.637Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1221",
+          "commit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+          "at": "2026-12-20T18:27:12.538Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1221 --timeout-ms 900000",
+              "startedAt": "2026-12-20T18:26:39.639Z",
+              "finishedAt": "2026-12-20T18:27:12.283Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1221 --timeout-ms 900000",
+          "startedAt": "2026-12-20T18:26:39.639Z",
+          "finishedAt": "2026-12-20T18:27:12.283Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit --project integration apps/web/src/features/match-viewer/ui/stagedPitch.test.ts apps/web/src/features/match-viewer/ui/matchCharts.test.ts",
+          "startedAt": "2026-12-20T18:28:41.064Z",
+          "finishedAt": "2026-12-20T18:28:50.832Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2500,
+      "at": "2026-12-20T18:22:00.978Z",
+      "type": "group",
+      "group": "yh20k6q3-11",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-11",
+        "branch": "yammy/yh20k6q3/11",
+        "status": "preparing",
+        "createdAt": "2026-12-20T18:22:00.918Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1221"
+        ]
+      }
+    },
+    {
+      "sequence": 2501,
+      "at": "2026-12-20T18:22:01.083Z",
+      "type": "group",
+      "group": "yh20k6q3-11",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2502,
+      "at": "2026-12-20T18:22:02.373Z",
+      "type": "group",
+      "group": "yh20k6q3-11",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T18:22:02.350Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2503,
+      "at": "2026-12-20T18:22:02.597Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+        "group": "yh20k6q3-11",
+        "taskId": "T1221",
+        "tasks": [
+          "T1221"
+        ],
+        "lane": null,
+        "owner": "f33b916d-9422-4077-8d72-1ccd46acacfb/worker-1",
+        "contributors": [
+          "f33b916d-9422-4077-8d72-1ccd46acacfb/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T18:22:02.597Z",
+        "startCommit": "669a70094d2f0deab770f1e614f19bdd38a9f74c"
+      }
+    },
+    {
+      "sequence": 2504,
+      "at": "2026-12-20T18:22:07.948Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2505,
+      "at": "2026-12-20T18:22:08.733Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "336d8cef-df26-4904-ba3e-086df266c397",
+          "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-20T18:22:08.733Z"
+        }
+      }
+    },
+    {
+      "sequence": 2506,
+      "at": "2026-12-20T18:22:08.779Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "336d8cef-df26-4904-ba3e-086df266c397",
+          "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-20T18:22:08.733Z"
+        }
+      }
+    },
+    {
+      "sequence": 2507,
+      "at": "2026-12-20T18:26:38.918Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2508,
+      "at": "2026-12-20T18:26:39.362Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2509,
+      "at": "2026-12-20T18:26:39.434Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2510,
+      "at": "2026-12-20T18:27:12.567Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+        "submittedBase": "669a70094d2f0deab770f1e614f19bdd38a9f74c",
+        "submissionId": "24b0f717-6563-4467-a38f-766cadf60d79",
+        "submittedAt": "2026-12-20T18:27:12.567Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1221",
+            "commit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+            "at": "2026-12-20T18:27:12.538Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1221 --timeout-ms 900000",
+                "startedAt": "2026-12-20T18:26:39.639Z",
+                "finishedAt": "2026-12-20T18:27:12.283Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1221 --timeout-ms 900000",
+            "startedAt": "2026-12-20T18:26:39.639Z",
+            "finishedAt": "2026-12-20T18:27:12.283Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2511,
+      "at": "2026-12-20T18:27:12.608Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "336d8cef-df26-4904-ba3e-086df266c397",
+          "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-20T18:22:08.733Z",
+          "finishedAt": "2026-12-20T18:27:12.608Z",
+          "error": null,
+          "summary": "T1221을 구현했습니다. 실시간 xG 차트의 득점 마커와 툴팁, 하이라이트 목록, 최신 득점 줄은 스코어보드가 득점을 표시한 뒤에 공개됩니다. 같은 분에 나온 두 골도 각각의 득점 시점에 표시됩니다. 수정 전 조기 노출을 재현했고, 수정 후 지정 테스트 16개와 태스크 검사 5종이 모두 통과했습니다. 빌드와 전체 테스트는 호스트의 공동 최종 검증으로 넘겼습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2512,
+      "at": "2026-12-20T18:27:13.006Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "f234d73f-1cca-4420-bca0-a5660acddc50",
+          "owner": "f33b916d-9422-4077-8d72-1ccd46acacfb/reviewer-1",
+          "status": "reviewing",
+          "commit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+          "baseCommit": "669a70094d2f0deab770f1e614f19bdd38a9f74c",
+          "submissionId": "24b0f717-6563-4467-a38f-766cadf60d79",
+          "createdAt": "2026-12-20T18:27:13.006Z"
+        }
+      }
+    },
+    {
+      "sequence": 2513,
+      "at": "2026-12-20T18:27:16.249Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "981a37c5-e1cd-463b-84b1-ac0efec1cc1f",
+          "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-20T18:27:16.249Z"
+        }
+      }
+    },
+    {
+      "sequence": 2514,
+      "at": "2026-12-20T18:27:16.300Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "981a37c5-e1cd-463b-84b1-ac0efec1cc1f",
+          "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-20T18:27:16.249Z"
+        }
+      }
+    },
+    {
+      "sequence": 2515,
+      "at": "2026-12-20T18:28:34.637Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "f234d73f-1cca-4420-bca0-a5660acddc50",
+          "owner": "f33b916d-9422-4077-8d72-1ccd46acacfb/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1221 (commit 9d3954e8a against base 669a70094) is approved. In live observation, the xG chart's goal markers and scorer tooltips, the details highlights list and the latest-highlight fallback line now show a goal only after the scoreboard has presented it. The new `goalLimit` comes from `presentedScore`, which is `goals[shownGoals-1]`. MatchCharts and the Pitch highlight filter both count goals per side, so two goals in the same minute stay separate even though the engine sorts highlights by minute and then by side. Non-goal highlights keep the minute filter as before. Several paths still behave as before: `summary` (the archived playback in RecordsRoom) and an explicit result reveal outside a clip both set `goalLimit` to undefined. Seeks and WEB-105 goal clips update `shownGoals` through `goalsShown(seekGoalFeedback/replayClock)`, so the limit moves with the scoreboard. A finished picture has `shownGoals` equal to `goals.length`. Penalty shoot-out highlights use a different action, so they are never limited. The goal action ID matches `recordedGoals` and the engine. There is no engine, record or copy change; the only Korean literals are in the test. The new staged-pitch case checks seconds 120–149 at 0 : 0, the goal at 150 at 1 : 0, and a second goal in the same minute at 165. It checks all three places a scorer could appear. The worker reports the case failing on the task-start sources (six assertions) and passing after the fix. The worker also reports the named unit and integration run (16 tests) and `vibe check --tier task` (typecheck, lint, format, i18n and affected units) passing. I could not rerun the unit file here because this review worktree has no `node_modules`, so the test result rests on the worker's report. `verify:batch` is left for the coordinator's final gate.",
+          "findings": [],
+          "commit": "9d3954e8aa90e0a3df4a3fe7b04266b42e589029",
+          "baseCommit": "669a70094d2f0deab770f1e614f19bdd38a9f74c",
+          "submissionId": "24b0f717-6563-4467-a38f-766cadf60d79",
+          "createdAt": "2026-12-20T18:27:13.006Z",
+          "finishedAt": "2026-12-20T18:28:34.637Z"
+        }
+      }
+    },
+    {
+      "sequence": 2516,
+      "at": "2026-12-20T18:28:34.674Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "981a37c5-e1cd-463b-84b1-ac0efec1cc1f",
+          "runner": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-20T18:27:16.249Z",
+          "finishedAt": "2026-12-20T18:28:34.674Z",
+          "error": null,
+          "summary": "T1221 (commit 9d3954e8a against base 669a70094) is approved. In live observation, the xG chart's goal markers and scorer tooltips, the details highlights list and the latest-highlight fallback line now show a goal only after the scoreboard has presented it. The new `goalLimit` comes from `presentedScore`, which is `goals[shownGoals-1]`. MatchCharts and the Pitch highlight filter both count goals per side, so two goals in the same minute stay separate even though the engine sorts highlights by minute and then by side. Non-goal highlights keep the minute filter as before. Several paths still behave as before: `summary` (the archived playback in RecordsRoom) and an explicit result reveal outside a clip both set `goalLimit` to undefined. Seeks and WEB-105 goal clips update `shownGoals` through `goalsShown(seekGoalFeedback/replayClock)`, so the limit moves with the scoreboard. A finished picture has `shownGoals` equal to `goals.length`. Penalty shoot-out highlights use a different action, so they are never limited. The goal action ID matches `recordedGoals` and the engine. There is no engine, record or copy change; the only Korean literals are in the test. The new staged-pitch case checks seconds 120–149 at 0 : 0, the goal at 150 at 1 : 0, and a second goal in the same minute at 165. It checks all three places a scorer could appear. The worker reports the case failing on the task-start sources (six assertions) and passing after the fix. The worker also reports the named unit and integration run (16 tests) and `vibe check --tier task` (typecheck, lint, format, i18n and affected units) passing. I could not rerun the unit file here because this review worktree has no `node_modules`, so the test result rests on the worker's report. `verify:batch` is left for the coordinator's final gate."
+        }
+      }
+    },
+    {
+      "sequence": 2517,
+      "at": "2026-12-20T18:28:34.754Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2518,
+      "at": "2026-12-20T18:28:51.049Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit --project integration apps/web/src/features/match-viewer/ui/stagedPitch.test.ts apps/web/src/features/match-viewer/ui/matchCharts.test.ts",
+            "startedAt": "2026-12-20T18:28:41.064Z",
+            "finishedAt": "2026-12-20T18:28:50.832Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2519,
+      "at": "2026-12-20T18:28:51.288Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "3916a879efbeaa73bd09cb5c28adc7b9e0ad351a",
+        "integratedAt": "2026-12-20T18:28:51.288Z"
+      }
+    },
+    {
+      "sequence": 2520,
+      "at": "2026-12-20T18:28:52.150Z",
+      "type": "group",
+      "group": "yh20k6q3-11",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "3916a879efbeaa73bd09cb5c28adc7b9e0ad351a",
+          "at": "2026-12-20T18:28:52.131Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/11"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2521,
+      "at": "2026-12-20T18:28:52.330Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2522,
+      "at": "2026-12-20T18:28:57.203Z",
+      "type": "attempt",
+      "group": "yh20k6q3-11",
+      "attemptId": "3d0f7e6e-ed19-424f-9cb4-335d56b1bd16",
+      "taskId": "T1221",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T18:28:57.203Z"
+      }
+    },
+    {
+      "sequence": 2523,
+      "at": "2026-12-20T18:28:57.247Z",
+      "type": "group",
+      "group": "yh20k6q3-11",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "f33b916d-9422-4077-8d72-1ccd46acacfb",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T18:22:02.350Z",
+          "stoppedAt": "2026-12-20T18:28:57.247Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    }
+  ]
+}

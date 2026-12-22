@@ -243,6 +243,62 @@ describe('a theatre receiving staged frames', () => {
     expect(momentReady([frame(0), frame(1), frame(2)], 'halfTime', false)).toBe(true);
     expect(momentReady([frame(0), frame(1), frame(2)], 'fullTime', false)).toBe(false);
   });
+  it('reveals each live scorer with the scoreboard, even within the same minute', async () => {
+    const p = fixture();
+    p.record.score = { home: 1, away: 1 };
+    p.record.highlights.unshift({ minute: 3, side: 0, player: 'Defender', action: '경고' });
+    p.record.highlights.push({ minute: 3, side: 1, player: 'Second', action: '골' });
+    const third = frame(2, true);
+    // Keep the scoring instants but omit their calls so the latest-highlight fallback is visible.
+    const goal = { ...third.events![0]!, text: '' };
+    third.events = [goal, { ...goal, t: 45, side: 1, actor: 'second' }];
+    third.score = p.record.score;
+    const frames = [frame(0), frame(1), third].map((f): MatchFrame => ({ ...f, xg: [0.3, 0.3] }));
+    const score = () => container.querySelector('[data-testid="match-score"] strong')?.textContent;
+    const latest = () =>
+      container.querySelector('[data-testid="match-latest-event"] p')?.textContent;
+    const markers = () =>
+      [...container.querySelectorAll('[data-ui="match-chart"] svg circle[r="5"]')].map(
+        (marker) => marker.querySelector('title')?.textContent,
+      );
+    const highlights = async () => {
+      await click('경기 상세');
+      const dialog = document.querySelector('[role="dialog"]')!;
+      const rows = [...dialog.querySelectorAll('ol li')].map((row) => row.textContent);
+      await act(async () =>
+        dialog.querySelector<HTMLButtonElement>('button[aria-label="창 닫기"]')!.click(),
+      );
+      return rows;
+    };
+
+    await draw({ ...p, frames });
+    await click('xG');
+    await click('16×');
+    await tick();
+    await ticks(framesAt16(frames, 0, 130));
+    expect(seconds()).toBeGreaterThanOrEqual(120);
+    expect(seconds()).toBeLessThan(150);
+    expect(score()).toContain('0 : 0');
+    expect.soft(markers()).toEqual([]);
+    expect.soft(latest()).toContain('Defender');
+    expect.soft(await highlights()).toEqual(['3′ Defender · 경고']);
+
+    await tick();
+    await ticks(framesAt16(frames, seconds(), 150));
+    expect(seconds()).toBe(150);
+    expect(score()).toContain('1 : 0');
+    expect.soft(markers()).toEqual(['3′ Scorer 골']);
+    expect.soft(latest()).toContain('Scorer');
+    expect.soft(await highlights()).toEqual(['3′ Defender · 경고', '3′ Scorer · 골']);
+
+    await tick();
+    await ticks(HOLD_FRAMES + framesAt16(frames, 150, 165));
+    expect(seconds()).toBe(165);
+    expect(score()).toContain('1 : 1');
+    expect(markers()).toEqual(['3′ Scorer 골', '3′ Second 골']);
+    expect(latest()).toContain('Second');
+    expect(await highlights()).toEqual(['3′ Defender · 경고', '3′ Scorer · 골', '3′ Second · 골']);
+  });
   it('a goal clip is offered only for a goal already staged and shown', async () => {
     const p = fixture();
     await draw({ ...p, frames: [frame(0)] });

@@ -2,7 +2,7 @@ import { message as sourceMessage } from '../../../../../../packages/contracts/s
 import { displayMessage, localizeValue, useTextLocale } from '../../../presentation/text';
 import { richMessage } from '../../../presentation/LocalizedMessage';
 import { useMemo, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import type { MatchPlayback } from '../../../../../../packages/contracts/src/types';
+import type { MatchPlayback, Score } from '../../../../../../packages/contracts/src/types';
 import { colourDistance, contrast, type Crest } from '../../../entities/club';
 import { KIT_ROLE_LABELS } from '../../../entities/match';
 import { KitSwatch } from '../../../entities/match';
@@ -112,6 +112,7 @@ export function MatchCharts({
   groundColor = SURFACE,
   playback,
   shown: presented,
+  goalLimit,
   look,
   names,
   details,
@@ -121,6 +122,8 @@ export function MatchCharts({
   playback: MatchPlayback;
   /** Frames presented so far, added minutes included. */
   shown: number;
+  /** The scoreboard's presented goals per side when the live result is still being revealed. */
+  goalLimit?: Score;
   /** What both sides wore, from the record (KIT-12). */
   look: MatchLook;
   groundColor?: string;
@@ -158,6 +161,10 @@ export function MatchCharts({
   const labelAt = (m: number) => frames[m - 1]?.label ?? String(m);
   // Each goal sits on the first frame whose score includes it.
   const goals = recordedGoals(playback.record)
+    .filter(
+      (goal) =>
+        !goalLimit || (goal.side === 0 ? goal.home <= goalLimit.home : goal.away <= goalLimit.away),
+    )
     .map((goal) => ({ ...goal, at: goalFrame(frames, goal) + 1 }))
     .filter((goal) => goal.at > 0 && goal.at <= shown);
   const active = focus !== undefined && focus <= shown ? focus : undefined;

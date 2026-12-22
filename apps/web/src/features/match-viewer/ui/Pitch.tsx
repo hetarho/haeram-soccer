@@ -372,6 +372,8 @@ export function Pitch({
   const heldGoal = onRecord && cue !== undefined ? goals[cue] : undefined;
   const presentedScore =
     revealed && !replay ? p?.record.score : onRecord ? goals[shownGoals - 1] : undefined;
+  const goalLimit =
+    summary || (revealed && !replay) ? undefined : (presentedScore ?? { home: 0, away: 0 });
   const home = world.clubs.find((c) => c.id === p?.record.home);
   const away = world.clubs.find((c) => c.id === p?.record.away);
   const selectedPlayer = p?.squads[selectedSide]?.[selectedIndex];
@@ -413,9 +415,15 @@ export function Pitch({
           ),
         )
       : undefined;
-  const latestGoal = p?.record.highlights
-    .filter((event) => event.minute <= (frame?.minute ?? 0))
-    .at(-1);
+  // Count each side's goals separately because the record can order the sides within a minute.
+  const goalsBySide = [0, 0];
+  const goalAction = sourceMessage('copy.summary.68a6cf8ed8');
+  const highlights = (p?.record.highlights ?? []).filter((event) => {
+    if (event.minute > (frame?.minute ?? 0)) return false;
+    if (!goalLimit || event.action !== goalAction) return true;
+    return ++goalsBySide[event.side] <= (event.side === 0 ? goalLimit.home : goalLimit.away);
+  });
+  const latestHighlight = highlights.at(-1);
   // The latest call worth making, narrated by the engine (→MATCH-24), with its own minute.
   const call = p
     ? commentaryLog(p.frames, sample?.frame ?? 0, sample?.within ?? 1, 1)[0]
@@ -1219,8 +1227,8 @@ export function Pitch({
           {localizeValue(
             call
               ? call.text
-              : latestGoal
-                ? `${latestGoal.minute}′ ${latestGoal.player} · ${latestGoal.action}`
+              : latestHighlight
+                ? `${latestHighlight.minute}′ ${latestHighlight.player} · ${latestHighlight.action}`
                 : sourceMessage('copy.Pitch.f845d001b4'),
           )}
         </p>
@@ -1270,6 +1278,7 @@ export function Pitch({
           <MatchCharts
             playback={p}
             shown={(sample?.frame ?? 0) + 1}
+            goalLimit={goalLimit}
             look={look}
             groundColor={skin.chartGround}
             names={[home?.short || 'HOME', away?.short || 'AWAY']}
@@ -1400,14 +1409,12 @@ export function Pitch({
                     </div>
                     <ol className={s.highlights}>
                       {localizeValue(
-                        p?.record.highlights
-                          .filter((h) => h.minute <= frame.minute)
-                          .map((h, i) => (
-                            <li key={i}>
-                              <b>{localizeValue(h.minute)}′</b> {localizeValue(h.player)} ·{' '}
-                              {localizeValue(h.action)}
-                            </li>
-                          )),
+                        highlights.map((h, i) => (
+                          <li key={i}>
+                            <b>{localizeValue(h.minute)}′</b> {localizeValue(h.player)} ·{' '}
+                            {localizeValue(h.action)}
+                          </li>
+                        )),
                       )}
                     </ol>
                   </>
