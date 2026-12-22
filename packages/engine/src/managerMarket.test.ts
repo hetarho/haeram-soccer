@@ -33,6 +33,8 @@ import { cachedWorld } from '../../../tests/fixtures/cached-world';
 import { simulatedWorld } from '../../../tests/fixtures/worlds';
 import { careerWorld, type CareerInput } from './career.testkit';
 import { holdTemperament } from './delegation.testkit';
+import { affordable } from './staff';
+import { managerRenewal } from './ops-staff';
 
 const founding = (seed: string): CareerInput => ({ country: 'ENG', seed });
 /** The club on the released model: the manager market, not the match model, is the subject. */
@@ -230,6 +232,38 @@ function delegated(seed: string, manager = 'standard', school = 'any') {
 }
 
 describe('선호 학파 and 감독 기조 (STAFF-18)', () => {
+  it('uses the manager request for the delegated renewal reserve', () => {
+    const base = delegated('april-manager-reserve');
+    base.manager = {
+      ...base.manager,
+      style: 'organizer',
+      ability: 70,
+      born: base.year - 50,
+      until: base.year + 1,
+    };
+    withAgents(base, []);
+    holdTemperament(base, 'director', 'bold');
+    base.calendar = { day: renewalDay(base.year) };
+    const terms = managerRenewal(base, 2)!;
+    const fee = BigInt(terms.fee),
+      wage = BigInt(terms.wage) - BigInt(base.manager.wage);
+    base.cash = (fee + 1n).toString();
+
+    for (const [manager, staff, expected] of [
+      [5, 3, true],
+      [3, 5, false],
+      [5, 5, true],
+      [3, 3, false],
+    ] as const) {
+      const w = structuredClone(base);
+      w.delegationRequests = { manager, staff };
+      expect(affordable(w, fee, wage, undefined, 'manager')).toBe(expected);
+      expect(affordable(w, fee, wage)).toBe(staff === 5);
+      dailyStaff(w);
+      expect(w.manager.until === w.year + 3).toBe(expected);
+    }
+  });
+
   it("choose the candidates the staff appoint, in the option's order, within the plain cash stop (→ECON-41)", () => {
     const w = delegated('criteria-filter');
     withAgents(w, [

@@ -1,0 +1,1132 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T18:04:52.272Z",
+  "sourceCommit": "ed199cb73f62abcff1cd46eabccd765a41465d26",
+  "group": {
+    "id": "yh20k6q3-10",
+    "branch": "yammy/yh20k6q3/10",
+    "status": "active",
+    "createdAt": "2026-12-20T17:53:04.814Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "ed199cb73f62abcff1cd46eabccd765a41465d26",
+      "at": "2026-12-20T18:04:44.152Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/10"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1219"
+    ],
+    "lastRun": {
+      "id": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "opus",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T18:00:29.822Z",
+      "stoppedAt": "2026-12-20T18:04:49.477Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 120000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "group": "yh20k6q3-10",
+      "taskId": "T1219",
+      "tasks": [
+        "T1219"
+      ],
+      "lane": null,
+      "owner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85/worker-1",
+      "contributors": [
+        "5506bf3a-29b6-48b1-bf31-acab234557b9/worker-1",
+        "75afa743-4ea9-49a9-982d-13e51d3bf92a/worker-1",
+        "b02998f4-63d1-4f38-b4d6-7d229cba1a85/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T17:53:06.443Z",
+      "startCommit": "262afec3308782674ee4cdb365bf6215b58d02c0",
+      "verifiedCommit": "c9533578ace750f099ca449886d2a43016a9c29e",
+      "submittedBase": "c19f545685d8d8d47c152a5f78f201acef30387e",
+      "submissionId": "0f7ba73f-2fa5-4938-8ab8-0521520e4b38",
+      "submittedAt": "2026-12-20T18:02:47.878Z",
+      "integratedCommit": "ed199cb73f62abcff1cd46eabccd765a41465d26",
+      "integratedAt": "2026-12-20T18:04:43.356Z",
+      "cleanedAt": "2026-12-20T18:04:49.434Z",
+      "risk": null,
+      "dispatch": {
+        "id": "8aecbaec-f854-430e-9bfa-68b8955e91eb",
+        "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-20T18:02:52.134Z",
+        "finishedAt": "2026-12-20T18:03:43.465Z",
+        "error": null,
+        "summary": "T1219 (c9533578a vs c19f5456): delegatedManagerRenewal now calls affordable(..., undefined, 'manager'), the same reserve key that affordableManager uses for delegated hires (managerMarket.ts:390). This matches ECON-41's 'for that decision' reserve. No other affordable caller, renewal term, timing or report changed. The new integration case uses a 공격형 (bold) director with an empty market and cash at fee+1, which is between the waived and 4-round thresholds. It checks all four manager/staff request combinations, (5,3), (3,5), (5,5) and (3,3), against both the direct affordable result and the real dailyStaff renewal. That covers the differing case and the equal case, where the old and new rules agree. The result records the failure before the fix (managerMarket.test.ts:263, expected false to be true), the pass after it, a passing task-tier vibe check (205 files, 1998 tests), the managerMarket integration run passing (12 tests), and the portable contract test passing with the fixture unchanged. Only acceptance marks and the result section were edited. No defects found."
+      },
+      "review": {
+        "id": "1ab371a9-dbf5-49de-ab3d-6b5182b105c9",
+        "owner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1219 (c9533578a vs c19f5456): delegatedManagerRenewal now calls affordable(..., undefined, 'manager'), the same reserve key that affordableManager uses for delegated hires (managerMarket.ts:390). This matches ECON-41's 'for that decision' reserve. No other affordable caller, renewal term, timing or report changed. The new integration case uses a 공격형 (bold) director with an empty market and cash at fee+1, which is between the waived and 4-round thresholds. It checks all four manager/staff request combinations, (5,3), (3,5), (5,5) and (3,3), against both the direct affordable result and the real dailyStaff renewal. That covers the differing case and the equal case, where the old and new rules agree. The result records the failure before the fix (managerMarket.test.ts:263, expected false to be true), the pass after it, a passing task-tier vibe check (205 files, 1998 tests), the managerMarket integration run passing (12 tests), and the portable contract test passing with the fixture unchanged. Only acceptance marks and the result section were edited. No defects found.",
+        "findings": [],
+        "commit": "c9533578ace750f099ca449886d2a43016a9c29e",
+        "baseCommit": "c19f545685d8d8d47c152a5f78f201acef30387e",
+        "submissionId": "0f7ba73f-2fa5-4938-8ab8-0521520e4b38",
+        "createdAt": "2026-12-20T18:02:48.323Z",
+        "finishedAt": "2026-12-20T18:03:43.430Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1219",
+          "commit": "c9533578ace750f099ca449886d2a43016a9c29e",
+          "at": "2026-12-20T18:02:47.849Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1219 --timeout-ms 900000",
+              "startedAt": "2026-12-20T18:01:14.925Z",
+              "finishedAt": "2026-12-20T18:02:47.578Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1219 --timeout-ms 900000",
+          "startedAt": "2026-12-20T18:01:14.925Z",
+          "finishedAt": "2026-12-20T18:02:47.578Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit --project integration --project contract packages/engine/src/managerMarket.test.ts packages/engine/src/delegation.test.ts tests/fixtures/portable.contract.test.ts",
+          "startedAt": "2026-12-20T18:03:49.877Z",
+          "finishedAt": "2026-12-20T18:04:42.932Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2459,
+      "at": "2026-12-20T17:53:04.876Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-10",
+        "branch": "yammy/yh20k6q3/10",
+        "status": "preparing",
+        "createdAt": "2026-12-20T17:53:04.814Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1219"
+        ]
+      }
+    },
+    {
+      "sequence": 2460,
+      "at": "2026-12-20T17:53:04.966Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2461,
+      "at": "2026-12-20T17:53:06.252Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "5506bf3a-29b6-48b1-bf31-acab234557b9",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:53:06.225Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2462,
+      "at": "2026-12-20T17:53:06.443Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+        "group": "yh20k6q3-10",
+        "taskId": "T1219",
+        "tasks": [
+          "T1219"
+        ],
+        "lane": null,
+        "owner": "5506bf3a-29b6-48b1-bf31-acab234557b9/worker-1",
+        "contributors": [
+          "5506bf3a-29b6-48b1-bf31-acab234557b9/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T17:53:06.443Z",
+        "startCommit": "262afec3308782674ee4cdb365bf6215b58d02c0"
+      }
+    },
+    {
+      "sequence": 2463,
+      "at": "2026-12-20T17:53:11.780Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2464,
+      "at": "2026-12-20T17:53:12.483Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "2c50794d-590c-4087-b1e5-afec7d1b223f",
+          "runner": "5506bf3a-29b6-48b1-bf31-acab234557b9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T17:53:12.483Z"
+        }
+      }
+    },
+    {
+      "sequence": 2465,
+      "at": "2026-12-20T17:53:12.529Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "2c50794d-590c-4087-b1e5-afec7d1b223f",
+          "runner": "5506bf3a-29b6-48b1-bf31-acab234557b9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T17:53:12.483Z"
+        }
+      }
+    },
+    {
+      "sequence": 2466,
+      "at": "2026-12-20T17:56:04.528Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "Implemented the manager-responsibility reserve rule and added an integration case. The task-tier checks passed, as did the portable contract test with fixtures unchanged. The host directive defers integration tests to the shared final gate, so the new case and its required fail-before/pass-after observation remain unverified; the corresponding acceptance items remain unchecked. Deferred commands and evidence are recorded in the task result."
+      }
+    },
+    {
+      "sequence": 2467,
+      "at": "2026-12-20T17:56:04.580Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "2c50794d-590c-4087-b1e5-afec7d1b223f",
+          "runner": "5506bf3a-29b6-48b1-bf31-acab234557b9",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T17:53:12.483Z",
+          "finishedAt": "2026-12-20T17:56:04.580Z",
+          "error": "Implemented the manager-responsibility reserve rule and added an integration case. The task-tier checks passed, as did the portable contract test with fixtures unchanged. The host directive defers integration tests to the shared final gate, so the new case and its required fail-before/pass-after observation remain unverified; the corresponding acceptance items remain unchecked. Deferred commands and evidence are recorded in the task result.",
+          "summary": "Implemented the manager-responsibility reserve rule and added an integration case. The task-tier checks passed, as did the portable contract test with fixtures unchanged. The host directive defers integration tests to the shared final gate, so the new case and its required fail-before/pass-after observation remain unverified; the corresponding acceptance items remain unchecked. Deferred commands and evidence are recorded in the task result."
+        }
+      }
+    },
+    {
+      "sequence": 2468,
+      "at": "2026-12-20T17:56:05.195Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "5506bf3a-29b6-48b1-bf31-acab234557b9",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:53:06.225Z",
+          "stoppedAt": "2026-12-20T17:56:05.195Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+              "role": "worker",
+              "error": "Implemented the manager-responsibility reserve rule and added an integration case. The task-tier checks passed, as did the portable contract test with fixtures unchanged. The host directive defers integration tests to the shared final gate, so the new case and its required fail-before/pass-after observation remain unverified; the corresponding acceptance items remain unchecked. Deferred commands and evidence are recorded in the task result."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2469,
+      "at": "2026-12-20T17:57:41.024Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2470,
+      "at": "2026-12-20T17:57:48.122Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "75afa743-4ea9-49a9-982d-13e51d3bf92a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:57:48.096Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2471,
+      "at": "2026-12-20T17:57:48.182Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "75afa743-4ea9-49a9-982d-13e51d3bf92a/worker-1",
+        "contributors": [
+          "5506bf3a-29b6-48b1-bf31-acab234557b9/worker-1",
+          "75afa743-4ea9-49a9-982d-13e51d3bf92a/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 2472,
+      "at": "2026-12-20T17:57:48.779Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5844b69d-4ab9-4ffd-80e6-f808df13c059",
+          "runner": "75afa743-4ea9-49a9-982d-13e51d3bf92a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T17:57:48.779Z"
+        }
+      }
+    },
+    {
+      "sequence": 2473,
+      "at": "2026-12-20T17:57:48.826Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "5844b69d-4ab9-4ffd-80e6-f808df13c059",
+          "runner": "75afa743-4ea9-49a9-982d-13e51d3bf92a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T17:57:48.779Z"
+        }
+      }
+    },
+    {
+      "sequence": 2474,
+      "at": "2026-12-20T17:58:00.644Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "decision: How should the task-stage integration requirement be reconciled with the instruction to defer integration to the shared final gate?"
+      }
+    },
+    {
+      "sequence": 2475,
+      "at": "2026-12-20T17:58:00.679Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "5844b69d-4ab9-4ffd-80e6-f808df13c059",
+          "runner": "75afa743-4ea9-49a9-982d-13e51d3bf92a",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T17:57:48.779Z",
+          "finishedAt": "2026-12-20T17:58:00.679Z",
+          "error": null,
+          "summary": "The implementation and integration case remain in the WIP commit. The task result records the coordinator’s reported fail-before/pass-after observation, the previously passed task and contract checks, and the checks still deferred. The first three acceptance items remain unchecked because the session instruction defers integration to the shared final gate while the coordinator note requests it at task stage."
+        }
+      }
+    },
+    {
+      "sequence": 2476,
+      "at": "2026-12-20T17:58:01.137Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "75afa743-4ea9-49a9-982d-13e51d3bf92a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:57:48.096Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000,
+          "decisionWait": {
+            "startedAt": "2026-12-20T17:58:01.117Z",
+            "deadlineAt": "2026-12-20T18:00:00.436Z",
+            "attempts": [
+              {
+                "attempt": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+                "taskId": "T1219",
+                "question": "How should the task-stage integration requirement be reconciled with the instruction to defer integration to the shared final gate?",
+                "requestedAt": "2026-12-20T17:58:00.644Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 2477,
+      "at": "2026-12-20T18:00:00.973Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "75afa743-4ea9-49a9-982d-13e51d3bf92a",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T17:57:48.096Z",
+          "stoppedAt": "2026-12-20T18:00:00.973Z",
+          "dispatched": 1,
+          "outcome": "decision-wait",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 120000,
+          "decisionWait": {
+            "startedAt": "2026-12-20T17:58:01.117Z",
+            "deadlineAt": "2026-12-20T18:00:00.436Z",
+            "attempts": [
+              {
+                "attempt": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+                "taskId": "T1219",
+                "question": "How should the task-stage integration requirement be reconciled with the instruction to defer integration to the shared final gate?",
+                "requestedAt": "2026-12-20T17:58:00.644Z"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sequence": 2478,
+      "at": "2026-12-20T18:00:24.913Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2479,
+      "at": "2026-12-20T18:00:29.846Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T18:00:29.822Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2480,
+      "at": "2026-12-20T18:00:29.923Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85/worker-1",
+        "contributors": [
+          "5506bf3a-29b6-48b1-bf31-acab234557b9/worker-1",
+          "75afa743-4ea9-49a9-982d-13e51d3bf92a/worker-1",
+          "b02998f4-63d1-4f38-b4d6-7d229cba1a85/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 2481,
+      "at": "2026-12-20T18:00:30.509Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d41820df-491b-4c58-ba2c-98a217c9adcb",
+          "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T18:00:30.509Z"
+        }
+      }
+    },
+    {
+      "sequence": 2482,
+      "at": "2026-12-20T18:00:30.555Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "d41820df-491b-4c58-ba2c-98a217c9adcb",
+          "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T18:00:30.509Z"
+        }
+      }
+    },
+    {
+      "sequence": 2483,
+      "at": "2026-12-20T18:01:14.228Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2484,
+      "at": "2026-12-20T18:01:14.660Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2485,
+      "at": "2026-12-20T18:01:14.728Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2486,
+      "at": "2026-12-20T18:02:47.878Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "c9533578ace750f099ca449886d2a43016a9c29e",
+        "submittedBase": "c19f545685d8d8d47c152a5f78f201acef30387e",
+        "submissionId": "0f7ba73f-2fa5-4938-8ab8-0521520e4b38",
+        "submittedAt": "2026-12-20T18:02:47.878Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1219",
+            "commit": "c9533578ace750f099ca449886d2a43016a9c29e",
+            "at": "2026-12-20T18:02:47.849Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1219 --timeout-ms 900000",
+                "startedAt": "2026-12-20T18:01:14.925Z",
+                "finishedAt": "2026-12-20T18:02:47.578Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1219 --timeout-ms 900000",
+            "startedAt": "2026-12-20T18:01:14.925Z",
+            "finishedAt": "2026-12-20T18:02:47.578Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2487,
+      "at": "2026-12-20T18:02:47.922Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "d41820df-491b-4c58-ba2c-98a217c9adcb",
+          "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T18:00:30.509Z",
+          "finishedAt": "2026-12-20T18:02:47.922Z",
+          "error": null,
+          "summary": "Implemented the manager renewal reserve correction and updated the task acceptance and result. The focused case failed against the original implementation and passed with the fix; the full named integration file passed all 12 tests. Previously completed task-tier checks and the portable contract test also passed. Build and full-suite verification remain deferred to the shared final gate."
+        }
+      }
+    },
+    {
+      "sequence": 2488,
+      "at": "2026-12-20T18:02:48.323Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1ab371a9-dbf5-49de-ab3d-6b5182b105c9",
+          "owner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85/reviewer-1",
+          "status": "reviewing",
+          "commit": "c9533578ace750f099ca449886d2a43016a9c29e",
+          "baseCommit": "c19f545685d8d8d47c152a5f78f201acef30387e",
+          "submissionId": "0f7ba73f-2fa5-4938-8ab8-0521520e4b38",
+          "createdAt": "2026-12-20T18:02:48.323Z"
+        }
+      }
+    },
+    {
+      "sequence": 2489,
+      "at": "2026-12-20T18:02:52.134Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8aecbaec-f854-430e-9bfa-68b8955e91eb",
+          "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-20T18:02:52.134Z"
+        }
+      }
+    },
+    {
+      "sequence": 2490,
+      "at": "2026-12-20T18:02:52.176Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "8aecbaec-f854-430e-9bfa-68b8955e91eb",
+          "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-20T18:02:52.134Z"
+        }
+      }
+    },
+    {
+      "sequence": 2491,
+      "at": "2026-12-20T18:03:43.430Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "1ab371a9-dbf5-49de-ab3d-6b5182b105c9",
+          "owner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1219 (c9533578a vs c19f5456): delegatedManagerRenewal now calls affordable(..., undefined, 'manager'), the same reserve key that affordableManager uses for delegated hires (managerMarket.ts:390). This matches ECON-41's 'for that decision' reserve. No other affordable caller, renewal term, timing or report changed. The new integration case uses a 공격형 (bold) director with an empty market and cash at fee+1, which is between the waived and 4-round thresholds. It checks all four manager/staff request combinations, (5,3), (3,5), (5,5) and (3,3), against both the direct affordable result and the real dailyStaff renewal. That covers the differing case and the equal case, where the old and new rules agree. The result records the failure before the fix (managerMarket.test.ts:263, expected false to be true), the pass after it, a passing task-tier vibe check (205 files, 1998 tests), the managerMarket integration run passing (12 tests), and the portable contract test passing with the fixture unchanged. Only acceptance marks and the result section were edited. No defects found.",
+          "findings": [],
+          "commit": "c9533578ace750f099ca449886d2a43016a9c29e",
+          "baseCommit": "c19f545685d8d8d47c152a5f78f201acef30387e",
+          "submissionId": "0f7ba73f-2fa5-4938-8ab8-0521520e4b38",
+          "createdAt": "2026-12-20T18:02:48.323Z",
+          "finishedAt": "2026-12-20T18:03:43.430Z"
+        }
+      }
+    },
+    {
+      "sequence": 2492,
+      "at": "2026-12-20T18:03:43.465Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "8aecbaec-f854-430e-9bfa-68b8955e91eb",
+          "runner": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-20T18:02:52.134Z",
+          "finishedAt": "2026-12-20T18:03:43.465Z",
+          "error": null,
+          "summary": "T1219 (c9533578a vs c19f5456): delegatedManagerRenewal now calls affordable(..., undefined, 'manager'), the same reserve key that affordableManager uses for delegated hires (managerMarket.ts:390). This matches ECON-41's 'for that decision' reserve. No other affordable caller, renewal term, timing or report changed. The new integration case uses a 공격형 (bold) director with an empty market and cash at fee+1, which is between the waived and 4-round thresholds. It checks all four manager/staff request combinations, (5,3), (3,5), (5,5) and (3,3), against both the direct affordable result and the real dailyStaff renewal. That covers the differing case and the equal case, where the old and new rules agree. The result records the failure before the fix (managerMarket.test.ts:263, expected false to be true), the pass after it, a passing task-tier vibe check (205 files, 1998 tests), the managerMarket integration run passing (12 tests), and the portable contract test passing with the fixture unchanged. Only acceptance marks and the result section were edited. No defects found."
+        }
+      }
+    },
+    {
+      "sequence": 2493,
+      "at": "2026-12-20T18:03:43.544Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2494,
+      "at": "2026-12-20T18:04:43.113Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit --project integration --project contract packages/engine/src/managerMarket.test.ts packages/engine/src/delegation.test.ts tests/fixtures/portable.contract.test.ts",
+            "startedAt": "2026-12-20T18:03:49.877Z",
+            "finishedAt": "2026-12-20T18:04:42.932Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2495,
+      "at": "2026-12-20T18:04:43.356Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "ed199cb73f62abcff1cd46eabccd765a41465d26",
+        "integratedAt": "2026-12-20T18:04:43.356Z"
+      }
+    },
+    {
+      "sequence": 2496,
+      "at": "2026-12-20T18:04:44.171Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "ed199cb73f62abcff1cd46eabccd765a41465d26",
+          "at": "2026-12-20T18:04:44.152Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/10"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2497,
+      "at": "2026-12-20T18:04:44.352Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2498,
+      "at": "2026-12-20T18:04:49.434Z",
+      "type": "attempt",
+      "group": "yh20k6q3-10",
+      "attemptId": "07c6a4a2-ec60-4ff9-88ee-3dc572a84735",
+      "taskId": "T1219",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T18:04:49.434Z"
+      }
+    },
+    {
+      "sequence": 2499,
+      "at": "2026-12-20T18:04:49.477Z",
+      "type": "group",
+      "group": "yh20k6q3-10",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "b02998f4-63d1-4f38-b4d6-7d229cba1a85",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T18:00:29.822Z",
+          "stoppedAt": "2026-12-20T18:04:49.477Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    }
+  ]
+}

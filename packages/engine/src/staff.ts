@@ -1014,7 +1014,8 @@ function delegatedManagerRenewal(w: World, school: string, limit: number) {
     });
     return true;
   }
-  if (!affordable(w, BigInt(kept.fee), BigInt(kept.wage) - BigInt(m.wage))) return false;
+  if (!affordable(w, BigInt(kept.fee), BigInt(kept.wage) - BigInt(m.wage), undefined, 'manager'))
+    return false;
   renewManager(w, term, true);
   pushInbox(w, {
     kind: 'staff-report',
