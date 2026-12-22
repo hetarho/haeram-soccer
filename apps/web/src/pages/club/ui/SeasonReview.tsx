@@ -6,7 +6,7 @@ import { ClubCrest } from '../../../entities/club';
 import type { World } from '../../../../../../packages/contracts/src/types';
 import { clubOf, ownSeasons } from '../../../../../../packages/engine/src/player-state';
 import { leaguePoints } from '../../../../../../packages/engine/src/league-fixtures';
-import { number, seasonName, signed } from '../../../presentation/format';
+import { decimal, number, seasonName, signed } from '../../../presentation/format';
 import { Money } from '../../../shared/ui/Money';
 import { divisionName, LeaguePoints } from '../../../entities/league';
 import type { SeasonFiles } from '../../../entities/league';
@@ -15,8 +15,8 @@ import s from '../../../shared/ui/styles/SeasonReview.module.css';
 import { Term } from '../../../shared/ui/Term';
 import { PlayerLink } from '../../../entities/player';
 
-const one = (value: number) => value.toFixed(1);
-const two = (value?: number) => (value === undefined ? '—' : value.toFixed(2));
+const one = (value: number) => decimal(value, 1);
+const two = (value?: number) => (value === undefined ? '—' : decimal(value, 2));
 
 /** Cumulative points against expected points by league matchday (two series, one axis). */
 function PointsChart({ stats }: { stats: SeasonStats }) {
@@ -162,7 +162,7 @@ function Leaders({
                   </b>
                   <em>
                     {localizeValue(
-                      digits === undefined ? number(leader.value) : leader.value.toFixed(digits),
+                      digits === undefined ? number(leader.value) : decimal(leader.value, digits),
                     )}
                     {localizeValue(unit)}
                   </em>
@@ -281,7 +281,7 @@ export function SeasonReview({
           </b>
           <small>
             {richMessage('copy.SeasonReview.9cf0edf807', {
-              p0: season.played ? (leaguePoints(season) / season.played).toFixed(2) : '0',
+              p0: season.played ? decimal(leaguePoints(season) / season.played, 2) : '0',
             })}
           </small>
         </li>

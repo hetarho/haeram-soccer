@@ -32,6 +32,7 @@ function useCareerApps() {
   const tallies = useGameState((state) => state.view?.tallies.players);
   return { tallies, count: (id: string) => (tallies ? ofScope(tallies[id]?.apps, 'career') : '—') };
 }
+const decimalOrDash = (value?: number) => (value === undefined ? '—' : decimal(value, 2));
 const ownCountry = (w: World) => w.clubs.find((c) => c.id === w.playerClub)!.country;
 
 function SeasonContext({ code, record }: { code: string; record: SeasonArchive }) {
@@ -137,7 +138,7 @@ export function CareerRecordBook({ w }: { w: World }) {
                 <h4>{richMessage('copy.CareerRecordBook.29c5e5d94a')}</h4>
                 <b>
                   {richMessage('copy.CareerRecordBook.21274a8423', {
-                    p0: (records.attack.gf / records.attack.played).toFixed(2),
+                    p0: decimal(records.attack.gf / records.attack.played, 2),
                   })}
                 </b>
                 <p className={a.note}>
@@ -402,7 +403,7 @@ function LeaderTable({ w, board }: { w: World; board: LeaderBoard }) {
                       </td>
                       {localizeValue(
                         !apps && (
-                          <td>{localizeValue(per90(p.career, board.index)?.toFixed(2) ?? '—')}</td>
+                          <td>{localizeValue(decimalOrDash(per90(p.career, board.index)))}</td>
                         ),
                       )}
                     </tr>

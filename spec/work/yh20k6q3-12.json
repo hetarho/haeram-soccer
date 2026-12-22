@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T18:45:10.724Z",
+  "sourceCommit": "62559d79af2288389c215829a8aaa8a9efd8abb5",
+  "group": {
+    "id": "yh20k6q3-12",
+    "branch": "yammy/yh20k6q3/12",
+    "status": "active",
+    "createdAt": "2026-12-20T18:41:16.929Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "62559d79af2288389c215829a8aaa8a9efd8abb5",
+      "at": "2026-12-20T18:45:02.530Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/12"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1213"
+    ],
+    "lastRun": {
+      "id": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "opus",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T18:41:18.357Z",
+      "stoppedAt": "2026-12-20T18:45:07.656Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 120000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "group": "yh20k6q3-12",
+      "taskId": "T1213",
+      "tasks": [
+        "T1213"
+      ],
+      "lane": null,
+      "owner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075/worker-1",
+      "contributors": [
+        "db6d9f52-31a2-4bab-92f0-25ba53e3e075/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T18:41:18.604Z",
+      "startCommit": "42aaf38e244e615439c45c56b4696d93d3356fc1",
+      "verifiedCommit": "4804651f7a95116eb09939281d10777457de2f5a",
+      "submittedBase": "42aaf38e244e615439c45c56b4696d93d3356fc1",
+      "submissionId": "972ff904-c800-423b-a8ee-9f4026faea56",
+      "submittedAt": "2026-12-20T18:44:05.140Z",
+      "integratedCommit": "62559d79af2288389c215829a8aaa8a9efd8abb5",
+      "integratedAt": "2026-12-20T18:45:01.694Z",
+      "cleanedAt": "2026-12-20T18:45:07.613Z",
+      "risk": null,
+      "dispatch": {
+        "id": "9b2fc44e-bbb6-4584-ad6b-35225fb5f1cf",
+        "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-20T18:44:09.257Z",
+        "finishedAt": "2026-12-20T18:44:49.682Z",
+        "error": null,
+        "summary": "Approved: T1213 (commit 4804651f7, compared with base 42aaf38e2) meets all four acceptance points.\n\n1. **No `toFixed` left on screen:** Every display `toFixed` in CareerRecordBook.tsx and SeasonReview.tsx now goes through the shared `decimal(value, digits)`. This covers goals per game, per-90 figures (via `decimalOrDash`), the `one`/`two` helpers, leader values and points per game. Each keeps the same precision, and missing values still read '—'.\n2. **ko-KR and en-GB unchanged:** `decimal` rounds the same way as `toFixed` and only changes the separator and digits. It falls back to `toFixed` when no locale formatters are set.\n3. **No message, parameter name, layout or calculation changes.**\n4. **New test:** RecordDecimals.test.ts follows the ClubTrends locale setup. It mounts both screens with a synthetic season of 29 goals in 20 games and checks ko-KR/en-GB `1.45`, de-DE `1,45` and ar-SA `١٫٤٥`.\n\n**Interactions checked:**\n- The xpts aria-label nests a `sourceMessage` whose parameter is now a locale-formatted string. `displayMessage`/`localizeText` still match it, because pattern parameters are free text.\n- `localizeValue` leaves the formatted numbers alone because they contain no Korean.\n\n**Evidence (from the worker; I did not re-run anything):** The worker reports the new test failing on the original code in de-DE (`1.45 Tore / Spiel`, `1.45 pro Spiel`) and passing 2/2 after the change. They also report `vibe check --tier task` passing (typecheck, lint, format, i18n, 52 affected unit tests). The build, integration tests and full suite are left to the coordinator's final gate (`verify:batch`)."
+      },
+      "review": {
+        "id": "0a4d2cf4-4f85-4157-9ce2-4fa0fa706b64",
+        "owner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "Approved: T1213 (commit 4804651f7, compared with base 42aaf38e2) meets all four acceptance points.\n\n1. **No `toFixed` left on screen:** Every display `toFixed` in CareerRecordBook.tsx and SeasonReview.tsx now goes through the shared `decimal(value, digits)`. This covers goals per game, per-90 figures (via `decimalOrDash`), the `one`/`two` helpers, leader values and points per game. Each keeps the same precision, and missing values still read '—'.\n2. **ko-KR and en-GB unchanged:** `decimal` rounds the same way as `toFixed` and only changes the separator and digits. It falls back to `toFixed` when no locale formatters are set.\n3. **No message, parameter name, layout or calculation changes.**\n4. **New test:** RecordDecimals.test.ts follows the ClubTrends locale setup. It mounts both screens with a synthetic season of 29 goals in 20 games and checks ko-KR/en-GB `1.45`, de-DE `1,45` and ar-SA `١٫٤٥`.\n\n**Interactions checked:**\n- The xpts aria-label nests a `sourceMessage` whose parameter is now a locale-formatted string. `displayMessage`/`localizeText` still match it, because pattern parameters are free text.\n- `localizeValue` leaves the formatted numbers alone because they contain no Korean.\n\n**Evidence (from the worker; I did not re-run anything):** The worker reports the new test failing on the original code in de-DE (`1.45 Tore / Spiel`, `1.45 pro Spiel`) and passing 2/2 after the change. They also report `vibe check --tier task` passing (typecheck, lint, format, i18n, 52 affected unit tests). The build, integration tests and full suite are left to the coordinator's final gate (`verify:batch`).",
+        "findings": [],
+        "commit": "4804651f7a95116eb09939281d10777457de2f5a",
+        "baseCommit": "42aaf38e244e615439c45c56b4696d93d3356fc1",
+        "submissionId": "972ff904-c800-423b-a8ee-9f4026faea56",
+        "createdAt": "2026-12-20T18:44:05.598Z",
+        "finishedAt": "2026-12-20T18:44:49.645Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1213",
+          "commit": "4804651f7a95116eb09939281d10777457de2f5a",
+          "at": "2026-12-20T18:44:05.110Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1213 --timeout-ms 900000",
+              "startedAt": "2026-12-20T18:43:33.352Z",
+              "finishedAt": "2026-12-20T18:44:04.882Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1213 --timeout-ms 900000",
+          "startedAt": "2026-12-20T18:43:33.352Z",
+          "finishedAt": "2026-12-20T18:44:04.882Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/pages/club/ui/RecordDecimals.test.ts apps/web/src/pages/club/ui/ClubTrends.test.ts",
+          "startedAt": "2026-12-20T18:44:56.346Z",
+          "finishedAt": "2026-12-20T18:45:01.259Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2524,
+      "at": "2026-12-20T18:41:16.992Z",
+      "type": "group",
+      "group": "yh20k6q3-12",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-12",
+        "branch": "yammy/yh20k6q3/12",
+        "status": "preparing",
+        "createdAt": "2026-12-20T18:41:16.929Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1213"
+        ]
+      }
+    },
+    {
+      "sequence": 2525,
+      "at": "2026-12-20T18:41:17.093Z",
+      "type": "group",
+      "group": "yh20k6q3-12",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2526,
+      "at": "2026-12-20T18:41:18.381Z",
+      "type": "group",
+      "group": "yh20k6q3-12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T18:41:18.357Z",
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    },
+    {
+      "sequence": 2527,
+      "at": "2026-12-20T18:41:18.604Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+        "group": "yh20k6q3-12",
+        "taskId": "T1213",
+        "tasks": [
+          "T1213"
+        ],
+        "lane": null,
+        "owner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075/worker-1",
+        "contributors": [
+          "db6d9f52-31a2-4bab-92f0-25ba53e3e075/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T18:41:18.604Z",
+        "startCommit": "42aaf38e244e615439c45c56b4696d93d3356fc1"
+      }
+    },
+    {
+      "sequence": 2528,
+      "at": "2026-12-20T18:41:24.038Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2529,
+      "at": "2026-12-20T18:41:24.892Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "220f4e54-9d1e-43a3-af13-3a0e36c6f025",
+          "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T18:41:24.892Z"
+        }
+      }
+    },
+    {
+      "sequence": 2530,
+      "at": "2026-12-20T18:41:24.935Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "220f4e54-9d1e-43a3-af13-3a0e36c6f025",
+          "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T18:41:24.892Z"
+        }
+      }
+    },
+    {
+      "sequence": 2531,
+      "at": "2026-12-20T18:43:32.646Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2532,
+      "at": "2026-12-20T18:43:33.084Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2533,
+      "at": "2026-12-20T18:43:33.152Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2534,
+      "at": "2026-12-20T18:44:05.140Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "4804651f7a95116eb09939281d10777457de2f5a",
+        "submittedBase": "42aaf38e244e615439c45c56b4696d93d3356fc1",
+        "submissionId": "972ff904-c800-423b-a8ee-9f4026faea56",
+        "submittedAt": "2026-12-20T18:44:05.140Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1213",
+            "commit": "4804651f7a95116eb09939281d10777457de2f5a",
+            "at": "2026-12-20T18:44:05.110Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1213 --timeout-ms 900000",
+                "startedAt": "2026-12-20T18:43:33.352Z",
+                "finishedAt": "2026-12-20T18:44:04.882Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1213 --timeout-ms 900000",
+            "startedAt": "2026-12-20T18:43:33.352Z",
+            "finishedAt": "2026-12-20T18:44:04.882Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2535,
+      "at": "2026-12-20T18:44:05.184Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "220f4e54-9d1e-43a3-af13-3a0e36c6f025",
+          "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T18:41:24.892Z",
+          "finishedAt": "2026-12-20T18:44:05.184Z",
+          "error": null,
+          "summary": "T1213을 구현하고 태스크 결과를 기록했습니다. 변경 전 독일어 소수 표시 실패와 변경 후 테스트 2건 통과를 확인했습니다. task 검증의 typecheck, lint, format, i18n 및 영향 단위 테스트 52건이 통과했습니다. 빌드·통합 테스트·전체 스위트는 공동 최종 관문에 이관했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2536,
+      "at": "2026-12-20T18:44:05.598Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "0a4d2cf4-4f85-4157-9ce2-4fa0fa706b64",
+          "owner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075/reviewer-1",
+          "status": "reviewing",
+          "commit": "4804651f7a95116eb09939281d10777457de2f5a",
+          "baseCommit": "42aaf38e244e615439c45c56b4696d93d3356fc1",
+          "submissionId": "972ff904-c800-423b-a8ee-9f4026faea56",
+          "createdAt": "2026-12-20T18:44:05.598Z"
+        }
+      }
+    },
+    {
+      "sequence": 2537,
+      "at": "2026-12-20T18:44:09.257Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9b2fc44e-bbb6-4584-ad6b-35225fb5f1cf",
+          "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-20T18:44:09.257Z"
+        }
+      }
+    },
+    {
+      "sequence": 2538,
+      "at": "2026-12-20T18:44:09.298Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "9b2fc44e-bbb6-4584-ad6b-35225fb5f1cf",
+          "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-20T18:44:09.257Z"
+        }
+      }
+    },
+    {
+      "sequence": 2539,
+      "at": "2026-12-20T18:44:49.645Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "0a4d2cf4-4f85-4157-9ce2-4fa0fa706b64",
+          "owner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "Approved: T1213 (commit 4804651f7, compared with base 42aaf38e2) meets all four acceptance points.\n\n1. **No `toFixed` left on screen:** Every display `toFixed` in CareerRecordBook.tsx and SeasonReview.tsx now goes through the shared `decimal(value, digits)`. This covers goals per game, per-90 figures (via `decimalOrDash`), the `one`/`two` helpers, leader values and points per game. Each keeps the same precision, and missing values still read '—'.\n2. **ko-KR and en-GB unchanged:** `decimal` rounds the same way as `toFixed` and only changes the separator and digits. It falls back to `toFixed` when no locale formatters are set.\n3. **No message, parameter name, layout or calculation changes.**\n4. **New test:** RecordDecimals.test.ts follows the ClubTrends locale setup. It mounts both screens with a synthetic season of 29 goals in 20 games and checks ko-KR/en-GB `1.45`, de-DE `1,45` and ar-SA `١٫٤٥`.\n\n**Interactions checked:**\n- The xpts aria-label nests a `sourceMessage` whose parameter is now a locale-formatted string. `displayMessage`/`localizeText` still match it, because pattern parameters are free text.\n- `localizeValue` leaves the formatted numbers alone because they contain no Korean.\n\n**Evidence (from the worker; I did not re-run anything):** The worker reports the new test failing on the original code in de-DE (`1.45 Tore / Spiel`, `1.45 pro Spiel`) and passing 2/2 after the change. They also report `vibe check --tier task` passing (typecheck, lint, format, i18n, 52 affected unit tests). The build, integration tests and full suite are left to the coordinator's final gate (`verify:batch`).",
+          "findings": [],
+          "commit": "4804651f7a95116eb09939281d10777457de2f5a",
+          "baseCommit": "42aaf38e244e615439c45c56b4696d93d3356fc1",
+          "submissionId": "972ff904-c800-423b-a8ee-9f4026faea56",
+          "createdAt": "2026-12-20T18:44:05.598Z",
+          "finishedAt": "2026-12-20T18:44:49.645Z"
+        }
+      }
+    },
+    {
+      "sequence": 2540,
+      "at": "2026-12-20T18:44:49.682Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "9b2fc44e-bbb6-4584-ad6b-35225fb5f1cf",
+          "runner": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-20T18:44:09.257Z",
+          "finishedAt": "2026-12-20T18:44:49.682Z",
+          "error": null,
+          "summary": "Approved: T1213 (commit 4804651f7, compared with base 42aaf38e2) meets all four acceptance points.\n\n1. **No `toFixed` left on screen:** Every display `toFixed` in CareerRecordBook.tsx and SeasonReview.tsx now goes through the shared `decimal(value, digits)`. This covers goals per game, per-90 figures (via `decimalOrDash`), the `one`/`two` helpers, leader values and points per game. Each keeps the same precision, and missing values still read '—'.\n2. **ko-KR and en-GB unchanged:** `decimal` rounds the same way as `toFixed` and only changes the separator and digits. It falls back to `toFixed` when no locale formatters are set.\n3. **No message, parameter name, layout or calculation changes.**\n4. **New test:** RecordDecimals.test.ts follows the ClubTrends locale setup. It mounts both screens with a synthetic season of 29 goals in 20 games and checks ko-KR/en-GB `1.45`, de-DE `1,45` and ar-SA `١٫٤٥`.\n\n**Interactions checked:**\n- The xpts aria-label nests a `sourceMessage` whose parameter is now a locale-formatted string. `displayMessage`/`localizeText` still match it, because pattern parameters are free text.\n- `localizeValue` leaves the formatted numbers alone because they contain no Korean.\n\n**Evidence (from the worker; I did not re-run anything):** The worker reports the new test failing on the original code in de-DE (`1.45 Tore / Spiel`, `1.45 pro Spiel`) and passing 2/2 after the change. They also report `vibe check --tier task` passing (typecheck, lint, format, i18n, 52 affected unit tests). The build, integration tests and full suite are left to the coordinator's final gate (`verify:batch`)."
+        }
+      }
+    },
+    {
+      "sequence": 2541,
+      "at": "2026-12-20T18:44:49.761Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2542,
+      "at": "2026-12-20T18:45:01.443Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/pages/club/ui/RecordDecimals.test.ts apps/web/src/pages/club/ui/ClubTrends.test.ts",
+            "startedAt": "2026-12-20T18:44:56.346Z",
+            "finishedAt": "2026-12-20T18:45:01.259Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2543,
+      "at": "2026-12-20T18:45:01.694Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "62559d79af2288389c215829a8aaa8a9efd8abb5",
+        "integratedAt": "2026-12-20T18:45:01.694Z"
+      }
+    },
+    {
+      "sequence": 2544,
+      "at": "2026-12-20T18:45:02.560Z",
+      "type": "group",
+      "group": "yh20k6q3-12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "62559d79af2288389c215829a8aaa8a9efd8abb5",
+          "at": "2026-12-20T18:45:02.530Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/12"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2545,
+      "at": "2026-12-20T18:45:02.770Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2546,
+      "at": "2026-12-20T18:45:07.613Z",
+      "type": "attempt",
+      "group": "yh20k6q3-12",
+      "attemptId": "3a40a4ef-bfea-4c9d-b99f-a4316784cc24",
+      "taskId": "T1213",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T18:45:07.613Z"
+      }
+    },
+    {
+      "sequence": 2547,
+      "at": "2026-12-20T18:45:07.656Z",
+      "type": "group",
+      "group": "yh20k6q3-12",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "db6d9f52-31a2-4bab-92f0-25ba53e3e075",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T18:41:18.357Z",
+          "stoppedAt": "2026-12-20T18:45:07.656Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 120000
+        }
+      }
+    }
+  ]
+}
