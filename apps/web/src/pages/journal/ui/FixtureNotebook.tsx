@@ -15,6 +15,7 @@ import { MatchMaterial, MatchReport } from '../../../features/match-viewer';
 import { FixtureResultRow } from '../../../widgets/league-insights';
 import l from '../../../shared/ui/styles/LeagueInsights.module.css';
 import s from '../../../shared/ui/styles/Analysis.module.css';
+import { ThreeMatchChallenge } from './ThreeMatchChallenge';
 
 export function FixtureNotebook({ w, client }: { w: ProjectedWorld; client: GameClient }) {
   useTextLocale();
@@ -55,7 +56,8 @@ export function FixtureNotebook({ w, client }: { w: ProjectedWorld; client: Game
         .filter((match) => match.year === w.year && match.material)
         .map((match) => match.id),
   );
-  const fixtures = ownSeasonFixtures(w).filter(
+  const season = ownSeasonFixtures(w);
+  const fixtures = season.filter(
     (f) =>
       (scope === 'all' || (scope === 'completed' ? !!f.score : !f.score)) &&
       (kind === 'all' || f.kind === kind) &&
@@ -71,6 +73,7 @@ export function FixtureNotebook({ w, client }: { w: ProjectedWorld; client: Game
         className={l.panel}
         aria-label={displayMessage('copy.FixtureNotebook.dd5ad63c8d')}
       >
+        <ThreeMatchChallenge w={w} season={season} />
         <div className={l.fixtureFilters}>
           <label>
             {richMessage('copy.FixtureNotebook.e3dae42678', {

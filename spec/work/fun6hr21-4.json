@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-21T18:01:59.466Z",
+  "sourceCommit": "1d732738603294829f9dacf4e495c68b8261f957",
+  "group": {
+    "id": "fun6hr21-4",
+    "branch": "yammy/Fun6hr21/4",
+    "status": "active",
+    "createdAt": "2026-12-21T17:46:52.258Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "1d732738603294829f9dacf4e495c68b8261f957",
+      "at": "2026-12-21T18:01:55.156Z",
+      "verified": false,
+      "owner": {
+        "tag": "Fun6hr21",
+        "branch": "yammy/Fun6hr21/4"
+      },
+      "checks": [
+        "gusta vibe check --tier batch --timeout-ms 3000000"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1226"
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "group": "fun6hr21-4",
+      "taskId": "T1226",
+      "tasks": [
+        "T1226"
+      ],
+      "lane": null,
+      "owner": "codex-fw04",
+      "contributors": [
+        "codex-fw04"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-21T17:46:52.610Z",
+      "startCommit": "8e5d5a65de2ebc076d738c01ecb335989a21a131",
+      "verifiedCommit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+      "submittedBase": "8e5d5a65de2ebc076d738c01ecb335989a21a131",
+      "submissionId": "a5e964a3-3e87-42e2-843d-213407e44df7",
+      "submittedAt": "2026-12-21T18:00:03.743Z",
+      "integratedCommit": "1d732738603294829f9dacf4e495c68b8261f957",
+      "integratedAt": "2026-12-21T18:01:54.681Z",
+      "risk": null,
+      "review": {
+        "id": "2c6b1ae3-3e60-49fa-8e09-094e5b266324",
+        "owner": "codex-fr04",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1226 meets CHASE-1 to CHASE-4. The next three matches are selected from the unfiltered own calendar. Stable identities, opposing sides, venue, score consistency and home/away points are checked. Automatic or processing state blocks a new challenge and an unresolved playback hides the tally and the next invitation. The 81 target/result paths, voluntary restart, invalidation, world and season scope and live locale switch have direct coverage. Confirmed 19 focused tests and all five task checks on 5dc67ced1f4877cb79f0ac40a648fdf1766dc630, including 3,259 affected tests and 12 locale packs. Existing fixture cards remain outside the challenge and unchanged.",
+        "findings": [],
+        "commit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+        "baseCommit": "8e5d5a65de2ebc076d738c01ecb335989a21a131",
+        "submissionId": "a5e964a3-3e87-42e2-843d-213407e44df7",
+        "createdAt": "2026-12-21T18:00:36.905Z",
+        "finishedAt": "2026-12-21T18:01:34.781Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1226",
+          "commit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+          "at": "2026-12-21T18:00:03.699Z",
+          "verification": [
+            {
+              "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1226 --timeout-ms 1800000",
+              "startedAt": "2026-12-21T17:57:42.776Z",
+              "finishedAt": "2026-12-21T18:00:03.486Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1226 --timeout-ms 1800000",
+          "startedAt": "2026-12-21T17:57:42.776Z",
+          "finishedAt": "2026-12-21T18:00:03.486Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "gusta lint && pnpm exec vitest run --project unit FixtureNotebook threeMatch",
+          "startedAt": "2026-12-21T18:01:49.341Z",
+          "finishedAt": "2026-12-21T18:01:54.069Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2601,
+      "at": "2026-12-21T17:46:52.317Z",
+      "type": "group",
+      "group": "fun6hr21-4",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "fun6hr21-4",
+        "branch": "yammy/Fun6hr21/4",
+        "status": "preparing",
+        "createdAt": "2026-12-21T17:46:52.258Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1226"
+        ]
+      }
+    },
+    {
+      "sequence": 2602,
+      "at": "2026-12-21T17:46:52.403Z",
+      "type": "group",
+      "group": "fun6hr21-4",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2603,
+      "at": "2026-12-21T17:46:52.610Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+        "group": "fun6hr21-4",
+        "taskId": "T1226",
+        "tasks": [
+          "T1226"
+        ],
+        "lane": null,
+        "owner": "codex-fw04",
+        "contributors": [
+          "codex-fw04"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-21T17:46:52.610Z",
+        "startCommit": "8e5d5a65de2ebc076d738c01ecb335989a21a131"
+      }
+    },
+    {
+      "sequence": 2604,
+      "at": "2026-12-21T17:46:59.631Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2605,
+      "at": "2026-12-21T17:57:42.571Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2606,
+      "at": "2026-12-21T18:00:03.743Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "reason": null,
+        "verifiedCommit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+        "submittedBase": "8e5d5a65de2ebc076d738c01ecb335989a21a131",
+        "submissionId": "a5e964a3-3e87-42e2-843d-213407e44df7",
+        "submittedAt": "2026-12-21T18:00:03.743Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1226",
+            "commit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+            "at": "2026-12-21T18:00:03.699Z",
+            "verification": [
+              {
+                "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1226 --timeout-ms 1800000",
+                "startedAt": "2026-12-21T17:57:42.776Z",
+                "finishedAt": "2026-12-21T18:00:03.486Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1226 --timeout-ms 1800000",
+            "startedAt": "2026-12-21T17:57:42.776Z",
+            "finishedAt": "2026-12-21T18:00:03.486Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2607,
+      "at": "2026-12-21T18:00:36.905Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "2c6b1ae3-3e60-49fa-8e09-094e5b266324",
+          "owner": "codex-fr04",
+          "status": "reviewing",
+          "commit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+          "baseCommit": "8e5d5a65de2ebc076d738c01ecb335989a21a131",
+          "submissionId": "a5e964a3-3e87-42e2-843d-213407e44df7",
+          "createdAt": "2026-12-21T18:00:36.905Z"
+        }
+      }
+    },
+    {
+      "sequence": 2608,
+      "at": "2026-12-21T18:01:34.781Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "2c6b1ae3-3e60-49fa-8e09-094e5b266324",
+          "owner": "codex-fr04",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1226 meets CHASE-1 to CHASE-4. The next three matches are selected from the unfiltered own calendar. Stable identities, opposing sides, venue, score consistency and home/away points are checked. Automatic or processing state blocks a new challenge and an unresolved playback hides the tally and the next invitation. The 81 target/result paths, voluntary restart, invalidation, world and season scope and live locale switch have direct coverage. Confirmed 19 focused tests and all five task checks on 5dc67ced1f4877cb79f0ac40a648fdf1766dc630, including 3,259 affected tests and 12 locale packs. Existing fixture cards remain outside the challenge and unchanged.",
+          "findings": [],
+          "commit": "5dc67ced1f4877cb79f0ac40a648fdf1766dc630",
+          "baseCommit": "8e5d5a65de2ebc076d738c01ecb335989a21a131",
+          "submissionId": "a5e964a3-3e87-42e2-843d-213407e44df7",
+          "createdAt": "2026-12-21T18:00:36.905Z",
+          "finishedAt": "2026-12-21T18:01:34.781Z"
+        }
+      }
+    },
+    {
+      "sequence": 2609,
+      "at": "2026-12-21T18:01:41.735Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2610,
+      "at": "2026-12-21T18:01:54.378Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "gusta lint && pnpm exec vitest run --project unit FixtureNotebook threeMatch",
+            "startedAt": "2026-12-21T18:01:49.341Z",
+            "finishedAt": "2026-12-21T18:01:54.069Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2611,
+      "at": "2026-12-21T18:01:54.681Z",
+      "type": "attempt",
+      "group": "fun6hr21-4",
+      "attemptId": "1901a59d-14f8-44ec-b512-f4c48bd9fca7",
+      "taskId": "T1226",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "1d732738603294829f9dacf4e495c68b8261f957",
+        "integratedAt": "2026-12-21T18:01:54.681Z"
+      }
+    },
+    {
+      "sequence": 2612,
+      "at": "2026-12-21T18:01:55.175Z",
+      "type": "group",
+      "group": "fun6hr21-4",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "1d732738603294829f9dacf4e495c68b8261f957",
+          "at": "2026-12-21T18:01:55.156Z",
+          "verified": false,
+          "owner": {
+            "tag": "Fun6hr21",
+            "branch": "yammy/Fun6hr21/4"
+          },
+          "checks": [
+            "gusta vibe check --tier batch --timeout-ms 3000000"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    }
+  ]
+}
