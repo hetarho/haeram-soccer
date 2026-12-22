@@ -4,6 +4,8 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { FacilityPart, World } from '../../../../../../packages/contracts/src/types';
 import { FACILITY_PARTS, partTop } from '../../../../../../packages/engine/src/facilities';
+import { clubOf } from '../../../../../../packages/engine/src/player-state';
+import { compactMoney } from '../../../presentation/format';
 import { careerWorld } from '../../../../../../packages/engine/src/career.testkit';
 import registryData from '../../../../public/presentation/locales/index.json';
 import korean from '../../../../public/presentation/locales/ko-KR.json';
@@ -91,6 +93,7 @@ describe('facility works on the strategy board (→WEB-116, ECON-32/43)', () => 
       expect(editor.querySelectorAll('input[type="checkbox"]')).toHaveLength(1);
       const start = editor.querySelector<HTMLButtonElement>('button[data-ui="primary"]')!;
       expect(start.disabled).toBe(false);
+      expect(editor.querySelectorAll('[data-money]')).toHaveLength(0);
       // The start opens its quote; nothing is sent until the quote is confirmed.
       await act(async () => start.click());
       expect(command).not.toHaveBeenCalled();
@@ -121,6 +124,36 @@ describe('facility works on the strategy board (→WEB-116, ECON-32/43)', () => 
       command.mockClear();
     }
   });
+
+  it.each([undefined, 'awaiting-funds'] as const)(
+    'shows the unaffordable training work cost and balance with continuation %s',
+    async (continuation) => {
+      const w = careerWorld({ seed: 'facility-shortfall' });
+      w.trainingGround = 0;
+      w.cash = '0';
+      w.facilityAutoUpgrade = continuation ? { training: continuation } : {};
+      stopped(w);
+      const office = officeRead(w);
+      const preview = office.facilities.training;
+      const client = { command: vi.fn() } as unknown as GameClient;
+      const container = mount();
+      await act(async () =>
+        root!.render(createElement(FacilityUpgrade, { w, part: 'training', office, client })),
+      );
+      const control = container.querySelector<HTMLElement>('[data-control="facility:training"]')!;
+      expect(control.querySelector<HTMLButtonElement>('button[data-ui="primary"]')!.disabled).toBe(
+        true,
+      );
+      const amounts = [...control.querySelectorAll('[data-money]')].map(
+        (element) => element.textContent,
+      );
+      expect(amounts).toEqual([
+        compactMoney(preview.next!.cost, clubOf(w).country, w.year),
+        compactMoney(w.cash, clubOf(w).country, w.year),
+        compactMoney(preview.cashAfter, clubOf(w).country, w.year),
+      ]);
+    },
+  );
 
   it('opens an effect factor of a facility on the board group that builds it', async () => {
     const w = careerWorld({ seed: 'facility-board-factor' });

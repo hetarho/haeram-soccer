@@ -38,6 +38,44 @@ function Amount({ w, value }: { w: World; value: string | bigint }) {
   return <Money value={value} code={clubOf(w).country} year={w.year} plain />;
 }
 
+function WorkFinances({
+  w,
+  cost,
+  cashBefore,
+  cashAfter,
+}: {
+  w: World;
+  cost: string;
+  cashBefore: string;
+  cashAfter: string;
+}) {
+  useTextLocale();
+  return (
+    <dl className={s.upgradeFinances}>
+      <div>
+        <dt>{richMessage('copy.InvestmentView.8195d755b6')}</dt>
+        <dd>
+          <b>
+            <Amount w={w} value={cost} />
+          </b>
+        </dd>
+      </div>
+      <div>
+        <dt>{richMessage('copy.InvestmentView.5f3f7a7be9')}</dt>
+        <dd className={s.balanceChange}>
+          <span className={s.previousMoney}>
+            <Amount w={w} value={cashBefore} />
+          </span>
+          <span aria-hidden="true">→</span>
+          <b>
+            <Amount w={w} value={cashAfter} />
+          </b>
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
 function facilityEffect(part: FacilityPart, level: number) {
   if (part === 'stadium')
     return sourceMessage('copy.ClubOperations.e718a2e7a8', {
@@ -340,7 +378,15 @@ export function FacilityUpgrade({
                 </button>
                 {localizeValue(
                   !preview.affordable && (
-                    <p className={s.note}>{richMessage('copy.InvestmentView.59cd37be3b')}</p>
+                    <>
+                      <p className={s.note}>{richMessage('copy.InvestmentView.59cd37be3b')}</p>
+                      <WorkFinances
+                        w={w}
+                        cost={next.cost}
+                        cashBefore={w.cash}
+                        cashAfter={preview.cashAfter}
+                      />
+                    </>
                   ),
                 )}
               </div>
@@ -396,28 +442,12 @@ export function FacilityUpgrade({
               if (!action.busy) setQuote(undefined);
             }}
             summary={
-              <dl className={s.upgradeFinances}>
-                <div>
-                  <dt>{richMessage('copy.InvestmentView.8195d755b6')}</dt>
-                  <dd>
-                    <b>
-                      <Amount w={w} value={quote.cost} />
-                    </b>
-                  </dd>
-                </div>
-                <div>
-                  <dt>{richMessage('copy.InvestmentView.5f3f7a7be9')}</dt>
-                  <dd className={s.balanceChange}>
-                    <span className={s.previousMoney}>
-                      <Amount w={w} value={quote.cashBefore} />
-                    </span>
-                    <span aria-hidden="true">→</span>
-                    <b>
-                      <Amount w={w} value={quote.cashAfter} />
-                    </b>
-                  </dd>
-                </div>
-              </dl>
+              <WorkFinances
+                w={w}
+                cost={quote.cost}
+                cashBefore={quote.cashBefore}
+                cashAfter={quote.cashAfter}
+              />
             }
             actions={
               <div className={s.dialogActions}>

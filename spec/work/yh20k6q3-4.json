@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T15:27:19.955Z",
+  "sourceCommit": "bed7bcaf1766eae447f8f1b0cddc5c94734e91d0",
+  "group": {
+    "id": "yh20k6q3-4",
+    "branch": "yammy/yh20k6q3/4",
+    "status": "active",
+    "createdAt": "2026-12-20T15:23:38.187Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "bed7bcaf1766eae447f8f1b0cddc5c94734e91d0",
+      "at": "2026-12-20T15:27:12.373Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/4"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1210"
+    ],
+    "lastRun": {
+      "id": "30f3953e-450d-41ee-8c33-24adc4adf787",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "sonnet",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T15:23:39.602Z",
+      "stoppedAt": "2026-12-20T15:27:17.248Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "group": "yh20k6q3-4",
+      "taskId": "T1210",
+      "tasks": [
+        "T1210"
+      ],
+      "lane": null,
+      "owner": "30f3953e-450d-41ee-8c33-24adc4adf787/worker-1",
+      "contributors": [
+        "30f3953e-450d-41ee-8c33-24adc4adf787/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T15:23:39.817Z",
+      "startCommit": "3166521163d24951df81d26a3acca1cb1546d05d",
+      "verifiedCommit": "7d3fb30981603a27882894a448e8d198f70122a1",
+      "submittedBase": "3166521163d24951df81d26a3acca1cb1546d05d",
+      "submissionId": "0d7b00c1-1049-40a7-b342-5acd7d14842a",
+      "submittedAt": "2026-12-20T15:26:35.886Z",
+      "integratedCommit": "bed7bcaf1766eae447f8f1b0cddc5c94734e91d0",
+      "integratedAt": "2026-12-20T15:27:11.571Z",
+      "cleanedAt": "2026-12-20T15:27:17.204Z",
+      "risk": null,
+      "dispatch": {
+        "id": "bef4d154-e8b6-471e-acb8-6cd1a097b067",
+        "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "sonnet",
+        "status": "finished",
+        "startedAt": "2026-12-20T15:26:39.283Z",
+        "finishedAt": "2026-12-20T15:26:58.881Z",
+        "error": null,
+        "summary": "T1210 meets its acceptance criteria. I only read the diff and the surrounding code; I ran no tests. When the next facility work is unaffordable, the board now shows the work cost and the club cash before → after, which comes out negative. The rows reuse the quote dialog's copy IDs through a new shared `WorkFinances` component, so no message was added. The dialog now renders through the same component, with the same rows and the same props: `quote.cost`, `quote.cashBefore` and `quote.cashAfter`. Because the rows depend only on `!preview.affordable`, an affordable work shows nothing extra, and the button's disabled condition, the quote → confirm flow and the commands are unchanged. The two new test cases (no continuation and `awaiting-funds`) check that the button is disabled and that the three amounts equal `compactMoney` of `next.cost`, `w.cash` and `preview.cashAfter`. A new assertion in the existing affordable test checks that no `[data-money]` appears. The worker reports that both new cases failed on the unmodified start source and passed after the change, and that the task-tier `vibe check` passed. I did not re-run either; the final gate stays with the coordinator."
+      },
+      "review": {
+        "id": "858c747f-2159-4505-b3e6-8b39dfe9782f",
+        "owner": "30f3953e-450d-41ee-8c33-24adc4adf787/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1210 meets its acceptance criteria. I only read the diff and the surrounding code; I ran no tests. When the next facility work is unaffordable, the board now shows the work cost and the club cash before → after, which comes out negative. The rows reuse the quote dialog's copy IDs through a new shared `WorkFinances` component, so no message was added. The dialog now renders through the same component, with the same rows and the same props: `quote.cost`, `quote.cashBefore` and `quote.cashAfter`. Because the rows depend only on `!preview.affordable`, an affordable work shows nothing extra, and the button's disabled condition, the quote → confirm flow and the commands are unchanged. The two new test cases (no continuation and `awaiting-funds`) check that the button is disabled and that the three amounts equal `compactMoney` of `next.cost`, `w.cash` and `preview.cashAfter`. A new assertion in the existing affordable test checks that no `[data-money]` appears. The worker reports that both new cases failed on the unmodified start source and passed after the change, and that the task-tier `vibe check` passed. I did not re-run either; the final gate stays with the coordinator.",
+        "findings": [],
+        "commit": "7d3fb30981603a27882894a448e8d198f70122a1",
+        "baseCommit": "3166521163d24951df81d26a3acca1cb1546d05d",
+        "submissionId": "0d7b00c1-1049-40a7-b342-5acd7d14842a",
+        "createdAt": "2026-12-20T15:26:36.313Z",
+        "finishedAt": "2026-12-20T15:26:58.848Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1210",
+          "commit": "7d3fb30981603a27882894a448e8d198f70122a1",
+          "at": "2026-12-20T15:26:35.856Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1210 --timeout-ms 900000",
+              "startedAt": "2026-12-20T15:25:54.768Z",
+              "finishedAt": "2026-12-20T15:26:35.635Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1210 --timeout-ms 900000",
+          "startedAt": "2026-12-20T15:25:54.768Z",
+          "finishedAt": "2026-12-20T15:26:35.635Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/pages/club/ui/FacilityWork.test.ts",
+          "startedAt": "2026-12-20T15:27:05.191Z",
+          "finishedAt": "2026-12-20T15:27:11.162Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2276,
+      "at": "2026-12-20T15:23:38.250Z",
+      "type": "group",
+      "group": "yh20k6q3-4",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-4",
+        "branch": "yammy/yh20k6q3/4",
+        "status": "preparing",
+        "createdAt": "2026-12-20T15:23:38.187Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1210"
+        ]
+      }
+    },
+    {
+      "sequence": 2277,
+      "at": "2026-12-20T15:23:38.339Z",
+      "type": "group",
+      "group": "yh20k6q3-4",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2278,
+      "at": "2026-12-20T15:23:39.626Z",
+      "type": "group",
+      "group": "yh20k6q3-4",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T15:23:39.602Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2279,
+      "at": "2026-12-20T15:23:39.817Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+        "group": "yh20k6q3-4",
+        "taskId": "T1210",
+        "tasks": [
+          "T1210"
+        ],
+        "lane": null,
+        "owner": "30f3953e-450d-41ee-8c33-24adc4adf787/worker-1",
+        "contributors": [
+          "30f3953e-450d-41ee-8c33-24adc4adf787/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T15:23:39.817Z",
+        "startCommit": "3166521163d24951df81d26a3acca1cb1546d05d"
+      }
+    },
+    {
+      "sequence": 2280,
+      "at": "2026-12-20T15:23:44.796Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2281,
+      "at": "2026-12-20T15:23:45.732Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b0b1d21-c3f1-4d1b-8301-040e558b1102",
+          "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T15:23:45.732Z"
+        }
+      }
+    },
+    {
+      "sequence": 2282,
+      "at": "2026-12-20T15:23:45.775Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "7b0b1d21-c3f1-4d1b-8301-040e558b1102",
+          "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T15:23:45.732Z"
+        }
+      }
+    },
+    {
+      "sequence": 2283,
+      "at": "2026-12-20T15:25:54.049Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2284,
+      "at": "2026-12-20T15:25:54.496Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2285,
+      "at": "2026-12-20T15:25:54.570Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2286,
+      "at": "2026-12-20T15:26:35.886Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "7d3fb30981603a27882894a448e8d198f70122a1",
+        "submittedBase": "3166521163d24951df81d26a3acca1cb1546d05d",
+        "submissionId": "0d7b00c1-1049-40a7-b342-5acd7d14842a",
+        "submittedAt": "2026-12-20T15:26:35.886Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1210",
+            "commit": "7d3fb30981603a27882894a448e8d198f70122a1",
+            "at": "2026-12-20T15:26:35.856Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1210 --timeout-ms 900000",
+                "startedAt": "2026-12-20T15:25:54.768Z",
+                "finishedAt": "2026-12-20T15:26:35.635Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1210 --timeout-ms 900000",
+            "startedAt": "2026-12-20T15:25:54.768Z",
+            "finishedAt": "2026-12-20T15:26:35.635Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2287,
+      "at": "2026-12-20T15:26:35.926Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "7b0b1d21-c3f1-4d1b-8301-040e558b1102",
+          "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T15:23:45.732Z",
+          "finishedAt": "2026-12-20T15:26:35.925Z",
+          "error": null,
+          "summary": "자금이 부족한 시설 공사에 비용과 공사 후 잔고를 표시하고, 견적 대화상자와 같은 금액 행을 공유하도록 변경했습니다. 자동 연속 공사의 자금 대기 상태도 확인했습니다. 작업 단계 검사는 모두 통과했으며 영향받은 단위 테스트 87개가 통과했습니다. 빌드·통합·전체 검사는 공동 최종 관문에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2288,
+      "at": "2026-12-20T15:26:36.313Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "858c747f-2159-4505-b3e6-8b39dfe9782f",
+          "owner": "30f3953e-450d-41ee-8c33-24adc4adf787/reviewer-1",
+          "status": "reviewing",
+          "commit": "7d3fb30981603a27882894a448e8d198f70122a1",
+          "baseCommit": "3166521163d24951df81d26a3acca1cb1546d05d",
+          "submissionId": "0d7b00c1-1049-40a7-b342-5acd7d14842a",
+          "createdAt": "2026-12-20T15:26:36.313Z"
+        }
+      }
+    },
+    {
+      "sequence": 2289,
+      "at": "2026-12-20T15:26:39.283Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "bef4d154-e8b6-471e-acb8-6cd1a097b067",
+          "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "starting",
+          "startedAt": "2026-12-20T15:26:39.283Z"
+        }
+      }
+    },
+    {
+      "sequence": 2290,
+      "at": "2026-12-20T15:26:39.320Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "bef4d154-e8b6-471e-acb8-6cd1a097b067",
+          "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "running",
+          "startedAt": "2026-12-20T15:26:39.283Z"
+        }
+      }
+    },
+    {
+      "sequence": 2291,
+      "at": "2026-12-20T15:26:58.848Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "858c747f-2159-4505-b3e6-8b39dfe9782f",
+          "owner": "30f3953e-450d-41ee-8c33-24adc4adf787/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1210 meets its acceptance criteria. I only read the diff and the surrounding code; I ran no tests. When the next facility work is unaffordable, the board now shows the work cost and the club cash before → after, which comes out negative. The rows reuse the quote dialog's copy IDs through a new shared `WorkFinances` component, so no message was added. The dialog now renders through the same component, with the same rows and the same props: `quote.cost`, `quote.cashBefore` and `quote.cashAfter`. Because the rows depend only on `!preview.affordable`, an affordable work shows nothing extra, and the button's disabled condition, the quote → confirm flow and the commands are unchanged. The two new test cases (no continuation and `awaiting-funds`) check that the button is disabled and that the three amounts equal `compactMoney` of `next.cost`, `w.cash` and `preview.cashAfter`. A new assertion in the existing affordable test checks that no `[data-money]` appears. The worker reports that both new cases failed on the unmodified start source and passed after the change, and that the task-tier `vibe check` passed. I did not re-run either; the final gate stays with the coordinator.",
+          "findings": [],
+          "commit": "7d3fb30981603a27882894a448e8d198f70122a1",
+          "baseCommit": "3166521163d24951df81d26a3acca1cb1546d05d",
+          "submissionId": "0d7b00c1-1049-40a7-b342-5acd7d14842a",
+          "createdAt": "2026-12-20T15:26:36.313Z",
+          "finishedAt": "2026-12-20T15:26:58.848Z"
+        }
+      }
+    },
+    {
+      "sequence": 2292,
+      "at": "2026-12-20T15:26:58.881Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "bef4d154-e8b6-471e-acb8-6cd1a097b067",
+          "runner": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "sonnet",
+          "status": "finished",
+          "startedAt": "2026-12-20T15:26:39.283Z",
+          "finishedAt": "2026-12-20T15:26:58.881Z",
+          "error": null,
+          "summary": "T1210 meets its acceptance criteria. I only read the diff and the surrounding code; I ran no tests. When the next facility work is unaffordable, the board now shows the work cost and the club cash before → after, which comes out negative. The rows reuse the quote dialog's copy IDs through a new shared `WorkFinances` component, so no message was added. The dialog now renders through the same component, with the same rows and the same props: `quote.cost`, `quote.cashBefore` and `quote.cashAfter`. Because the rows depend only on `!preview.affordable`, an affordable work shows nothing extra, and the button's disabled condition, the quote → confirm flow and the commands are unchanged. The two new test cases (no continuation and `awaiting-funds`) check that the button is disabled and that the three amounts equal `compactMoney` of `next.cost`, `w.cash` and `preview.cashAfter`. A new assertion in the existing affordable test checks that no `[data-money]` appears. The worker reports that both new cases failed on the unmodified start source and passed after the change, and that the task-tier `vibe check` passed. I did not re-run either; the final gate stays with the coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 2293,
+      "at": "2026-12-20T15:26:58.951Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2294,
+      "at": "2026-12-20T15:27:11.341Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project unit apps/web/src/pages/club/ui/FacilityWork.test.ts",
+            "startedAt": "2026-12-20T15:27:05.191Z",
+            "finishedAt": "2026-12-20T15:27:11.162Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2295,
+      "at": "2026-12-20T15:27:11.571Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "bed7bcaf1766eae447f8f1b0cddc5c94734e91d0",
+        "integratedAt": "2026-12-20T15:27:11.571Z"
+      }
+    },
+    {
+      "sequence": 2296,
+      "at": "2026-12-20T15:27:12.391Z",
+      "type": "group",
+      "group": "yh20k6q3-4",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "bed7bcaf1766eae447f8f1b0cddc5c94734e91d0",
+          "at": "2026-12-20T15:27:12.373Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/4"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2297,
+      "at": "2026-12-20T15:27:12.557Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2298,
+      "at": "2026-12-20T15:27:17.204Z",
+      "type": "attempt",
+      "group": "yh20k6q3-4",
+      "attemptId": "e201cac3-ac89-4b29-bd9a-baf00de07920",
+      "taskId": "T1210",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T15:27:17.204Z"
+      }
+    },
+    {
+      "sequence": 2299,
+      "at": "2026-12-20T15:27:17.248Z",
+      "type": "group",
+      "group": "yh20k6q3-4",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "30f3953e-450d-41ee-8c33-24adc4adf787",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "sonnet",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T15:23:39.602Z",
+          "stoppedAt": "2026-12-20T15:27:17.248Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
