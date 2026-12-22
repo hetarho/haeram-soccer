@@ -13,6 +13,7 @@ import {
   quote,
   clubOf,
   DOMESTIC_CUP_ROUNDS,
+  EUROPE_CALENDAR,
   legsOf,
 } from './index';
 import { simulatedWorld, withCandidateModel } from '../../../tests/fixtures/worlds';
@@ -38,16 +39,19 @@ describe('historical evolution', () => {
       [36, 6],
     ]);
   });
-  it('gives each league-phase club unique opponents and balanced home/away counts', () => {
+  it.each([6, 8])('gives each league-phase club one match per matchday with %i games', (count) => {
     const ids = Array.from({ length: 36 }, (_, i) => String(i));
-    for (const count of [6, 8]) {
-      const pairs = leaguePhasePairs(ids, count);
-      for (const id of ids) {
-        const games = pairs.filter((p) => p[0] === id || p[1] === id);
-        expect(games).toHaveLength(count);
-        expect(new Set(games.map((p) => (p[0] === id ? p[1] : p[0]))).size).toBe(count);
-        expect(games.filter((p) => p[0] === id)).toHaveLength(count / 2);
-      }
+    const matchdays = Array.from({ length: count }, (_, i) => i + 1);
+    const pairs = leaguePhasePairs(ids, count);
+    for (const id of ids) {
+      const games = pairs.filter((p) => p[0] === id || p[1] === id);
+      expect(games).toHaveLength(count);
+      expect(new Set(games.map((p) => (p[0] === id ? p[1] : p[0]))).size).toBe(count);
+      expect(games.filter((p) => p[0] === id)).toHaveLength(count / 2);
+      expect(
+        games.map((p) => p[2]).sort((a, b) => a - b),
+        `club ${id}`,
+      ).toEqual(matchdays);
     }
   });
   it('settles unique memberships, 36-team standings, playoffs and historical winners', () => {
@@ -57,6 +61,15 @@ describe('historical evolution', () => {
     prepareSeason(w);
     const ids = w.europe.flatMap((t) => t.clubs);
     expect(new Set(ids).size).toBe(ids.length);
+    for (const t of w.europe) {
+      for (const id of t.clubs) {
+        const rounds = t.fixtures
+          .filter((f) => f.home === id || f.away === id)
+          .map((f) => f.round)
+          .sort((a, b) => a - b);
+        expect(rounds, `${t.key} club ${id}`).toEqual(EUROPE_CALENDAR.phase[t.games]);
+      }
+    }
     w.round = 46;
     w.calendar = { day: 322 };
     // This fixture skips domestic play; keep its empty scorer snapshot on the same round.

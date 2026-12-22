@@ -121,10 +121,25 @@ export function leaguePhasePairs(ids: string[], games: number) {
   if (ids.length !== 36 || ![6, 8].includes(games))
     throw new Error(sourceMessage('copy.europe.d95a9e16c5'));
   const result: [string, string, number][] = [];
-  // Balanced circulant graph: each opponent unique, exactly games/2 at home and away.
-  for (let shift = 1; shift <= games / 2; shift++)
-    for (let i = 0; i < ids.length; i++)
-      result.push([ids[i], ids[(i + shift) % ids.length], shift * 2 - (i % 2)]);
+  // These shifts visit distinct opponents and each forms even cycles on 36 clubs.
+  const shifts = [1, 2, 3, 5];
+  for (const [index, shift] of shifts.slice(0, games / 2).entries()) {
+    const offset = index * ids.length;
+    const secondMatchday = (index + 1) * 2;
+    const firstMatchday = secondMatchday - 1;
+    for (let start = 0; start < ids.length; start++) {
+      if (result[offset + start]) continue;
+      let home = start;
+      let matchday = secondMatchday - (start % 2);
+      // Alternate along the cycle, giving each club one home and one away match over two days.
+      do {
+        const away = (home + shift) % ids.length;
+        result[offset + home] = [ids[home], ids[away], matchday];
+        home = away;
+        matchday = matchday === firstMatchday ? secondMatchday : firstMatchday;
+      } while (home !== start);
+    }
+  }
   return result;
 }
 function groupPairs(ids: string[], size: number, double: boolean) {

@@ -1,0 +1,1476 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-20T15:06:40.479Z",
+  "sourceCommit": "20f7c6a0faf8d5600f28fc8fb6878dba44da1e4b",
+  "group": {
+    "id": "yh20k6q3-3",
+    "branch": "yammy/yh20k6q3/3",
+    "status": "active",
+    "createdAt": "2026-12-20T14:49:55.621Z",
+    "limits": {
+      "workers": 2,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "20f7c6a0faf8d5600f28fc8fb6878dba44da1e4b",
+      "at": "2026-12-20T15:06:33.135Z",
+      "verified": false,
+      "owner": {
+        "tag": "yh20k6q3",
+        "branch": "yammy/yh20k6q3/3"
+      },
+      "checks": [
+        "pnpm run verify:batch"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1216",
+      "T1220"
+    ],
+    "lastRun": {
+      "id": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "claude",
+          "model": "opus",
+          "version": "2.1.316 (Claude Code)"
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-20T15:00:45.869Z",
+      "stoppedAt": "2026-12-20T15:06:37.745Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 2,
+    "completed": 2,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "group": "yh20k6q3-3",
+      "taskId": "T1216",
+      "tasks": [
+        "T1216"
+      ],
+      "lane": null,
+      "owner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/worker-1",
+      "contributors": [
+        "12615066-dc10-460f-9df4-5fbd951c8c67/worker-1",
+        "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T14:49:57.247Z",
+      "startCommit": "d2d8f2ac59867b2943c2a3aa6135104ebb753fde",
+      "verifiedCommit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+      "submittedBase": "2128ca0ddea5f6a644ca2e2af3084e294b0eaa0b",
+      "submissionId": "2ecc4341-f7db-47b3-b979-288be704b121",
+      "submittedAt": "2026-12-20T14:58:15.559Z",
+      "integratedCommit": "cd2ab4d496318a71ef5a672184afb83c2cb0cff3",
+      "integratedAt": "2026-12-20T15:00:02.264Z",
+      "cleanedAt": "2026-12-20T15:00:08.582Z",
+      "risk": null,
+      "dispatch": {
+        "id": "0dd93c50-1a76-408c-a3d1-8c6628e6f05b",
+        "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-20T14:58:19.637Z",
+        "finishedAt": "2026-12-20T14:59:41.509Z",
+        "error": null,
+        "summary": "I approved T1216 (commit 998e62e8b, compared with 2128ca0dd); the coordinator needs to act on one note before the batch gate. The new `leaguePhasePairs` uses shifts 1, 2, 3 and 5. On 36 clubs these give distinct opponents (±1, ±2, ±3, ±5) and only even cycles (lengths 36, 18, 12 and 36). Dates alternate along each cycle and each edge runs i→i+s. So every club gets one match on each matchday 1..games and hosts exactly games/2. Opponents for 6 games are the same as before; for 8 games the fourth pair now uses shift 5 instead of 4. Pair order is still index×36+home, so the fixture ID format `${year}:${key}:phase:${i}` holds. `schedulePhase`, group phases, knockouts, pre-2024 eras and stored fixtures are unchanged. The `it.each` unit test meets the per-matchday acceptance, and the 2024 `prepareSeason` check that each club's rounds equal `EUROPE_CALENDAR.phase[games]` meets the schedule-level acceptance. The worker's record shows the fail-before result (club 0 got [1,2,4,4,5,6]), the pass after the fix, the task-tier vibe check and the europe integration run. The worker also said the pinned portable contract facts will change and did not overwrite them, which matches acceptance 4."
+      },
+      "review": {
+        "id": "1f0f2562-ad30-4951-9d71-915119ef0c18",
+        "owner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "I approved T1216 (commit 998e62e8b, compared with 2128ca0dd); the coordinator needs to act on one note before the batch gate. The new `leaguePhasePairs` uses shifts 1, 2, 3 and 5. On 36 clubs these give distinct opponents (±1, ±2, ±3, ±5) and only even cycles (lengths 36, 18, 12 and 36). Dates alternate along each cycle and each edge runs i→i+s. So every club gets one match on each matchday 1..games and hosts exactly games/2. Opponents for 6 games are the same as before; for 8 games the fourth pair now uses shift 5 instead of 4. Pair order is still index×36+home, so the fixture ID format `${year}:${key}:phase:${i}` holds. `schedulePhase`, group phases, knockouts, pre-2024 eras and stored fixtures are unchanged. The `it.each` unit test meets the per-matchday acceptance, and the 2024 `prepareSeason` check that each club's rounds equal `EUROPE_CALENDAR.phase[games]` meets the schedule-level acceptance. The worker's record shows the fail-before result (club 0 got [1,2,4,4,5,6]), the pass after the fix, the task-tier vibe check and the europe integration run. The worker also said the pinned portable contract facts will change and did not overwrite them, which matches acceptance 4.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "tests/fixtures/portable-v1.json (modern-european-season) / T1216 result limits",
+            "message": "Handoff for the coordinator, not a defect in this commit. `portable.contract.test.ts` compares the whole canonical expected facts, and they still pin the old 2025 UCL league-phase rounds and opponents (e.g. `2025:ucl:phase:38` on round 14, `2025:ucl:phase:108` ENG:0:0:4 v ENG:0:0:7). The new schedule changes these, so the contract tier of `pnpm run verify:batch` (this group's gate) will fail. The T1216 result says a separate task will regenerate the expectations, but no such task exists on the yh20k6q3-3 board (taskScope is only T1216). Before running the group gate, the coordinator should plan a narrowly scoped task to regenerate the fixture, like the earlier T734 regeneration. It should change only the Europe league-phase fixture facts and their downstream results. Then run `pnpm exec vitest run --project contract tests/fixtures/portable.contract.test.ts`."
+          }
+        ],
+        "commit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+        "baseCommit": "2128ca0ddea5f6a644ca2e2af3084e294b0eaa0b",
+        "submissionId": "2ecc4341-f7db-47b3-b979-288be704b121",
+        "createdAt": "2026-12-20T14:58:15.987Z",
+        "finishedAt": "2026-12-20T14:59:41.478Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1216",
+          "commit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+          "at": "2026-12-20T14:58:15.531Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+              "startedAt": "2026-12-20T14:56:43.269Z",
+              "finishedAt": "2026-12-20T14:58:15.265Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+          "startedAt": "2026-12-20T14:56:43.269Z",
+          "finishedAt": "2026-12-20T14:58:15.265Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project integration packages/engine/src/europe.test.ts",
+          "startedAt": "2026-12-20T14:59:47.882Z",
+          "finishedAt": "2026-12-20T15:00:01.834Z"
+        }
+      ]
+    },
+    {
+      "id": "38ffb195-8b02-4946-8805-961097999112",
+      "group": "yh20k6q3-3",
+      "taskId": "T1220",
+      "tasks": [
+        "T1220"
+      ],
+      "lane": null,
+      "owner": "83b82167-9ce9-41c4-b943-9e9a449c6b58/worker-1",
+      "contributors": [
+        "83b82167-9ce9-41c4-b943-9e9a449c6b58/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-20T15:00:46.079Z",
+      "startCommit": "2e5df49784c78d9e747cb974274ead585ae2ce3c",
+      "verifiedCommit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+      "submittedBase": "2e5df49784c78d9e747cb974274ead585ae2ce3c",
+      "submissionId": "693f1aff-4507-4dfc-bb63-c48a00bd8ae9",
+      "submittedAt": "2026-12-20T15:04:49.441Z",
+      "integratedCommit": "20f7c6a0faf8d5600f28fc8fb6878dba44da1e4b",
+      "integratedAt": "2026-12-20T15:06:32.328Z",
+      "cleanedAt": "2026-12-20T15:06:37.704Z",
+      "risk": null,
+      "dispatch": {
+        "id": "04d2dc6b-38f9-413c-b26c-c7e4626d3481",
+        "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": "opus",
+        "status": "finished",
+        "startedAt": "2026-12-20T15:04:52.764Z",
+        "finishedAt": "2026-12-20T15:05:32.995Z",
+        "error": null,
+        "summary": "T1220 (fc7ecd1 vs 2e5df49) meets its acceptance. The commit changes only tests/fixtures/portable-v1.json and the T1220 task file. I parsed both versions of the fixture: definitions[2] (`modern-european-season`) is the only one that changed, and only its `expected` object (cash, club, players, matches, history, events, euro). The name, input, year, cupQualification and commands are identical, and the other five definitions are equal both as data and line by line. Every diff hunk falls between line 6589 and the next definition at line 17002. The base 2e5df49 contains the T1216 integration (cd2ab4d), and no source files changed. The two facts the T1216 worker flagged now match the corrected schedule: `2025:ucl:phase:38` moved from round 14 to 12, and the away club in `2025:ucl:phase:108` changed from ENG:0:0:7 to ESP:0:0:3. The result section lists the changed families (fixtures, results, table, cash, fans, careers, events, European history) with one example each and ties them to the schedule. I could not re-run the contract test because this review worktree has no node_modules, so I relied on the worker's reported pass (6 tests) and their vibe check task-tier pass. The verify command and the batch gate are left to the coordinator."
+      },
+      "review": {
+        "id": "454a6239-a11d-409e-9bd3-c5fbb3113bef",
+        "owner": "83b82167-9ce9-41c4-b943-9e9a449c6b58/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1220 (fc7ecd1 vs 2e5df49) meets its acceptance. The commit changes only tests/fixtures/portable-v1.json and the T1220 task file. I parsed both versions of the fixture: definitions[2] (`modern-european-season`) is the only one that changed, and only its `expected` object (cash, club, players, matches, history, events, euro). The name, input, year, cupQualification and commands are identical, and the other five definitions are equal both as data and line by line. Every diff hunk falls between line 6589 and the next definition at line 17002. The base 2e5df49 contains the T1216 integration (cd2ab4d), and no source files changed. The two facts the T1216 worker flagged now match the corrected schedule: `2025:ucl:phase:38` moved from round 14 to 12, and the away club in `2025:ucl:phase:108` changed from ENG:0:0:7 to ESP:0:0:3. The result section lists the changed families (fixtures, results, table, cash, fans, careers, events, European history) with one example each and ties them to the schedule. I could not re-run the contract test because this review worktree has no node_modules, so I relied on the worker's reported pass (6 tests) and their vibe check task-tier pass. The verify command and the batch gate are left to the coordinator.",
+        "findings": [],
+        "commit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+        "baseCommit": "2e5df49784c78d9e747cb974274ead585ae2ce3c",
+        "submissionId": "693f1aff-4507-4dfc-bb63-c48a00bd8ae9",
+        "createdAt": "2026-12-20T15:04:49.866Z",
+        "finishedAt": "2026-12-20T15:05:32.960Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1220",
+          "commit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+          "at": "2026-12-20T15:04:49.407Z",
+          "verification": [
+            {
+              "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+              "startedAt": "2026-12-20T15:04:20.356Z",
+              "finishedAt": "2026-12-20T15:04:49.181Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+          "startedAt": "2026-12-20T15:04:20.356Z",
+          "finishedAt": "2026-12-20T15:04:49.181Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "npx @haeram/gusta lint && pnpm exec vitest run --project contract tests/fixtures/portable.contract.test.ts",
+          "startedAt": "2026-12-20T15:05:38.988Z",
+          "finishedAt": "2026-12-20T15:06:31.898Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 2220,
+      "at": "2026-12-20T14:49:55.688Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "yh20k6q3-3",
+        "branch": "yammy/yh20k6q3/3",
+        "status": "preparing",
+        "createdAt": "2026-12-20T14:49:55.621Z",
+        "limits": {
+          "workers": 2,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1216"
+        ]
+      }
+    },
+    {
+      "sequence": 2221,
+      "at": "2026-12-20T14:49:55.780Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 2222,
+      "at": "2026-12-20T14:49:57.043Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "12615066-dc10-460f-9df4-5fbd951c8c67",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T14:49:57.021Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2223,
+      "at": "2026-12-20T14:49:57.247Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+        "group": "yh20k6q3-3",
+        "taskId": "T1216",
+        "tasks": [
+          "T1216"
+        ],
+        "lane": null,
+        "owner": "12615066-dc10-460f-9df4-5fbd951c8c67/worker-1",
+        "contributors": [
+          "12615066-dc10-460f-9df4-5fbd951c8c67/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T14:49:57.247Z",
+        "startCommit": "d2d8f2ac59867b2943c2a3aa6135104ebb753fde"
+      }
+    },
+    {
+      "sequence": 2224,
+      "at": "2026-12-20T14:50:02.172Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2225,
+      "at": "2026-12-20T14:50:03.248Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "df6131de-93a0-47d3-94ab-a4eb2af38bfa",
+          "runner": "12615066-dc10-460f-9df4-5fbd951c8c67",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-20T14:50:03.248Z"
+        }
+      }
+    },
+    {
+      "sequence": 2226,
+      "at": "2026-12-20T14:50:03.290Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "df6131de-93a0-47d3-94ab-a4eb2af38bfa",
+          "runner": "12615066-dc10-460f-9df4-5fbd951c8c67",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-20T14:50:03.248Z"
+        }
+      }
+    },
+    {
+      "sequence": 2227,
+      "at": "2026-12-20T14:54:47.671Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2228,
+      "at": "2026-12-20T14:54:47.786Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "committing",
+      "status": "blocked",
+      "changes": {
+        "status": "blocked",
+        "reason": "T1216: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+      }
+    },
+    {
+      "sequence": 2229,
+      "at": "2026-12-20T14:54:47.853Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "blocked",
+      "status": "blocked",
+      "changes": {
+        "dispatch": {
+          "id": "df6131de-93a0-47d3-94ab-a4eb2af38bfa",
+          "runner": "12615066-dc10-460f-9df4-5fbd951c8c67",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-20T14:50:03.248Z",
+          "finishedAt": "2026-12-20T14:54:47.853Z",
+          "error": "T1216: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요.",
+          "summary": "T1216을 구현했습니다. 새로 편성되는 2024년 이후 유럽 리그 페이즈에서 각 구단은 매치데이마다 한 경기씩 치릅니다. 상대는 중복되지 않고 홈·원정 경기 수는 같습니다. 6경기와 8경기 회귀 케이스 모두 수정 전 실패와 수정 후 통과를 확인했습니다. `vibe check --tier task`의 5개 검사와 영향 범위 단위 테스트 1,998개가 통과했습니다. 2024년 일정 통합 검사는 호스트의 최종 검수에 인계했습니다. 최종 검수 전에 담당 범위 밖의 `modern-european-season` 기준 데이터를 검토하고 갱신해야 합니다."
+        }
+      }
+    },
+    {
+      "sequence": 2230,
+      "at": "2026-12-20T14:54:48.355Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "12615066-dc10-460f-9df4-5fbd951c8c67",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T14:49:57.021Z",
+          "stoppedAt": "2026-12-20T14:54:48.355Z",
+          "dispatched": 1,
+          "outcome": "needs-attention",
+          "failures": [
+            {
+              "attempt": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+              "role": "worker",
+              "error": "T1216: 태스크 계약(acceptance)이 상위 브랜치와 다릅니다. 워커는 acceptance 체크([v])·result만 바꿉니다. 기획 변경이면 작업을 동기화하세요."
+            }
+          ],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2231,
+      "at": "2026-12-20T14:55:43.661Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "blocked",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2232,
+      "at": "2026-12-20T14:55:44.965Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T14:55:44.943Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2233,
+      "at": "2026-12-20T14:55:45.023Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "owner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/worker-1",
+        "contributors": [
+          "12615066-dc10-460f-9df4-5fbd951c8c67/worker-1",
+          "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/worker-1"
+        ]
+      }
+    },
+    {
+      "sequence": 2234,
+      "at": "2026-12-20T14:55:45.634Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "fde9713f-7465-488d-9729-e8e604ac0de0",
+          "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "starting",
+          "startedAt": "2026-12-20T14:55:45.634Z"
+        }
+      }
+    },
+    {
+      "sequence": 2235,
+      "at": "2026-12-20T14:55:45.678Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "fde9713f-7465-488d-9729-e8e604ac0de0",
+          "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "running",
+          "startedAt": "2026-12-20T14:55:45.634Z"
+        }
+      }
+    },
+    {
+      "sequence": 2236,
+      "at": "2026-12-20T14:56:42.571Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2237,
+      "at": "2026-12-20T14:56:43.009Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2238,
+      "at": "2026-12-20T14:56:43.076Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2239,
+      "at": "2026-12-20T14:58:15.560Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+        "submittedBase": "2128ca0ddea5f6a644ca2e2af3084e294b0eaa0b",
+        "submissionId": "2ecc4341-f7db-47b3-b979-288be704b121",
+        "submittedAt": "2026-12-20T14:58:15.559Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1216",
+            "commit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+            "at": "2026-12-20T14:58:15.531Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+                "startedAt": "2026-12-20T14:56:43.269Z",
+                "finishedAt": "2026-12-20T14:58:15.265Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+            "startedAt": "2026-12-20T14:56:43.269Z",
+            "finishedAt": "2026-12-20T14:58:15.265Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2240,
+      "at": "2026-12-20T14:58:15.597Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "fde9713f-7465-488d-9729-e8e604ac0de0",
+          "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.2-sol",
+          "status": "finished",
+          "startedAt": "2026-12-20T14:55:45.634Z",
+          "finishedAt": "2026-12-20T14:58:15.597Z",
+          "error": null,
+          "summary": "T1216의 완료 기준 문구를 원문대로 복원했습니다. `europe.test.ts` 통합 테스트 10개가 모두 통과했으며, 여기에는 2024년 리그 페이즈의 라운드 중복 검사도 포함됩니다. 기존 태스크 검증 결과를 재사용했습니다. `modern-european-season` 계약 기준 데이터의 불일치는 별도 갱신 작업으로 인계했고, 계약 테스트와 전체 검수는 호스트에 남겼습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2241,
+      "at": "2026-12-20T14:58:15.987Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "1f0f2562-ad30-4951-9d71-915119ef0c18",
+          "owner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/reviewer-1",
+          "status": "reviewing",
+          "commit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+          "baseCommit": "2128ca0ddea5f6a644ca2e2af3084e294b0eaa0b",
+          "submissionId": "2ecc4341-f7db-47b3-b979-288be704b121",
+          "createdAt": "2026-12-20T14:58:15.987Z"
+        }
+      }
+    },
+    {
+      "sequence": 2242,
+      "at": "2026-12-20T14:58:19.637Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0dd93c50-1a76-408c-a3d1-8c6628e6f05b",
+          "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-20T14:58:19.637Z"
+        }
+      }
+    },
+    {
+      "sequence": 2243,
+      "at": "2026-12-20T14:58:19.682Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "0dd93c50-1a76-408c-a3d1-8c6628e6f05b",
+          "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-20T14:58:19.637Z"
+        }
+      }
+    },
+    {
+      "sequence": 2244,
+      "at": "2026-12-20T14:59:41.478Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "1f0f2562-ad30-4951-9d71-915119ef0c18",
+          "owner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "I approved T1216 (commit 998e62e8b, compared with 2128ca0dd); the coordinator needs to act on one note before the batch gate. The new `leaguePhasePairs` uses shifts 1, 2, 3 and 5. On 36 clubs these give distinct opponents (±1, ±2, ±3, ±5) and only even cycles (lengths 36, 18, 12 and 36). Dates alternate along each cycle and each edge runs i→i+s. So every club gets one match on each matchday 1..games and hosts exactly games/2. Opponents for 6 games are the same as before; for 8 games the fourth pair now uses shift 5 instead of 4. Pair order is still index×36+home, so the fixture ID format `${year}:${key}:phase:${i}` holds. `schedulePhase`, group phases, knockouts, pre-2024 eras and stored fixtures are unchanged. The `it.each` unit test meets the per-matchday acceptance, and the 2024 `prepareSeason` check that each club's rounds equal `EUROPE_CALENDAR.phase[games]` meets the schedule-level acceptance. The worker's record shows the fail-before result (club 0 got [1,2,4,4,5,6]), the pass after the fix, the task-tier vibe check and the europe integration run. The worker also said the pinned portable contract facts will change and did not overwrite them, which matches acceptance 4.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "tests/fixtures/portable-v1.json (modern-european-season) / T1216 result limits",
+              "message": "Handoff for the coordinator, not a defect in this commit. `portable.contract.test.ts` compares the whole canonical expected facts, and they still pin the old 2025 UCL league-phase rounds and opponents (e.g. `2025:ucl:phase:38` on round 14, `2025:ucl:phase:108` ENG:0:0:4 v ENG:0:0:7). The new schedule changes these, so the contract tier of `pnpm run verify:batch` (this group's gate) will fail. The T1216 result says a separate task will regenerate the expectations, but no such task exists on the yh20k6q3-3 board (taskScope is only T1216). Before running the group gate, the coordinator should plan a narrowly scoped task to regenerate the fixture, like the earlier T734 regeneration. It should change only the Europe league-phase fixture facts and their downstream results. Then run `pnpm exec vitest run --project contract tests/fixtures/portable.contract.test.ts`."
+            }
+          ],
+          "commit": "998e62e8bf667bcd17e74a4bd72ebd5971d889aa",
+          "baseCommit": "2128ca0ddea5f6a644ca2e2af3084e294b0eaa0b",
+          "submissionId": "2ecc4341-f7db-47b3-b979-288be704b121",
+          "createdAt": "2026-12-20T14:58:15.987Z",
+          "finishedAt": "2026-12-20T14:59:41.478Z"
+        }
+      }
+    },
+    {
+      "sequence": 2245,
+      "at": "2026-12-20T14:59:41.509Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "0dd93c50-1a76-408c-a3d1-8c6628e6f05b",
+          "runner": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-20T14:58:19.637Z",
+          "finishedAt": "2026-12-20T14:59:41.509Z",
+          "error": null,
+          "summary": "I approved T1216 (commit 998e62e8b, compared with 2128ca0dd); the coordinator needs to act on one note before the batch gate. The new `leaguePhasePairs` uses shifts 1, 2, 3 and 5. On 36 clubs these give distinct opponents (±1, ±2, ±3, ±5) and only even cycles (lengths 36, 18, 12 and 36). Dates alternate along each cycle and each edge runs i→i+s. So every club gets one match on each matchday 1..games and hosts exactly games/2. Opponents for 6 games are the same as before; for 8 games the fourth pair now uses shift 5 instead of 4. Pair order is still index×36+home, so the fixture ID format `${year}:${key}:phase:${i}` holds. `schedulePhase`, group phases, knockouts, pre-2024 eras and stored fixtures are unchanged. The `it.each` unit test meets the per-matchday acceptance, and the 2024 `prepareSeason` check that each club's rounds equal `EUROPE_CALENDAR.phase[games]` meets the schedule-level acceptance. The worker's record shows the fail-before result (club 0 got [1,2,4,4,5,6]), the pass after the fix, the task-tier vibe check and the europe integration run. The worker also said the pinned portable contract facts will change and did not overwrite them, which matches acceptance 4."
+        }
+      }
+    },
+    {
+      "sequence": 2246,
+      "at": "2026-12-20T14:59:41.580Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2247,
+      "at": "2026-12-20T15:00:02.020Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project integration packages/engine/src/europe.test.ts",
+            "startedAt": "2026-12-20T14:59:47.882Z",
+            "finishedAt": "2026-12-20T15:00:01.834Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2248,
+      "at": "2026-12-20T15:00:02.264Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cd2ab4d496318a71ef5a672184afb83c2cb0cff3",
+        "integratedAt": "2026-12-20T15:00:02.264Z"
+      }
+    },
+    {
+      "sequence": 2249,
+      "at": "2026-12-20T15:00:03.112Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "cd2ab4d496318a71ef5a672184afb83c2cb0cff3",
+          "at": "2026-12-20T15:00:03.095Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/3"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 2250,
+      "at": "2026-12-20T15:00:03.286Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2251,
+      "at": "2026-12-20T15:00:08.582Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "3f30bce3-93c6-4b99-acd0-04a4bdefc49b",
+      "taskId": "T1216",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T15:00:08.582Z"
+      }
+    },
+    {
+      "sequence": 2252,
+      "at": "2026-12-20T15:00:08.626Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "67db5dee-5a1d-4fe8-998c-660a5ce6ca6d",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T14:55:44.943Z",
+          "stoppedAt": "2026-12-20T15:00:08.626Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2253,
+      "at": "2026-12-20T15:00:41.234Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "taskScope": [
+          "T1216",
+          "T1220"
+        ]
+      }
+    },
+    {
+      "sequence": 2254,
+      "at": "2026-12-20T15:00:45.891Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T15:00:45.869Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 2255,
+      "at": "2026-12-20T15:00:46.079Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "38ffb195-8b02-4946-8805-961097999112",
+        "group": "yh20k6q3-3",
+        "taskId": "T1220",
+        "tasks": [
+          "T1220"
+        ],
+        "lane": null,
+        "owner": "83b82167-9ce9-41c4-b943-9e9a449c6b58/worker-1",
+        "contributors": [
+          "83b82167-9ce9-41c4-b943-9e9a449c6b58/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-20T15:00:46.079Z",
+        "startCommit": "2e5df49784c78d9e747cb974274ead585ae2ce3c"
+      }
+    },
+    {
+      "sequence": 2256,
+      "at": "2026-12-20T15:00:50.938Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 2257,
+      "at": "2026-12-20T15:00:51.737Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "399ba7af-9c76-48f8-97e7-ddae14033fb5",
+          "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "starting",
+          "startedAt": "2026-12-20T15:00:51.737Z"
+        }
+      }
+    },
+    {
+      "sequence": 2258,
+      "at": "2026-12-20T15:00:51.776Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "399ba7af-9c76-48f8-97e7-ddae14033fb5",
+          "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "running",
+          "startedAt": "2026-12-20T15:00:51.737Z"
+        }
+      }
+    },
+    {
+      "sequence": 2259,
+      "at": "2026-12-20T15:04:19.656Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 2260,
+      "at": "2026-12-20T15:04:20.095Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 2261,
+      "at": "2026-12-20T15:04:20.157Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 2262,
+      "at": "2026-12-20T15:04:49.441Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+        "submittedBase": "2e5df49784c78d9e747cb974274ead585ae2ce3c",
+        "submissionId": "693f1aff-4507-4dfc-bb63-c48a00bd8ae9",
+        "submittedAt": "2026-12-20T15:04:49.441Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1220",
+            "commit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+            "at": "2026-12-20T15:04:49.407Z",
+            "verification": [
+              {
+                "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+                "startedAt": "2026-12-20T15:04:20.356Z",
+                "finishedAt": "2026-12-20T15:04:49.181Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "npx @haeram/gusta vibe check --tier task --diff-base \"$GUSTA_DIFF_BASE\" --task T1216 --timeout-ms 900000",
+            "startedAt": "2026-12-20T15:04:20.356Z",
+            "finishedAt": "2026-12-20T15:04:49.181Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2263,
+      "at": "2026-12-20T15:04:49.482Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "399ba7af-9c76-48f8-97e7-ddae14033fb5",
+          "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "role": "worker",
+          "slot": 1,
+          "provider": "codex",
+          "model": "gpt-6.1-terra",
+          "status": "finished",
+          "startedAt": "2026-12-20T15:00:51.737Z",
+          "finishedAt": "2026-12-20T15:04:49.482Z",
+          "error": null,
+          "summary": "T1220의 골든을 T1216 통합본에서 재생성했습니다. modern-european-season의 expected만 변경됐으며 다른 정의는 바이트 단위로 동일합니다. 계약 테스트 6개와 작업 단계 검증이 통과했습니다. 통합·전체 스위트와 빌드는 공유 최종 관문에 인계했습니다."
+        }
+      }
+    },
+    {
+      "sequence": 2264,
+      "at": "2026-12-20T15:04:49.866Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "454a6239-a11d-409e-9bd3-c5fbb3113bef",
+          "owner": "83b82167-9ce9-41c4-b943-9e9a449c6b58/reviewer-1",
+          "status": "reviewing",
+          "commit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+          "baseCommit": "2e5df49784c78d9e747cb974274ead585ae2ce3c",
+          "submissionId": "693f1aff-4507-4dfc-bb63-c48a00bd8ae9",
+          "createdAt": "2026-12-20T15:04:49.866Z"
+        }
+      }
+    },
+    {
+      "sequence": 2265,
+      "at": "2026-12-20T15:04:52.764Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "04d2dc6b-38f9-413c-b26c-c7e4626d3481",
+          "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "starting",
+          "startedAt": "2026-12-20T15:04:52.764Z"
+        }
+      }
+    },
+    {
+      "sequence": 2266,
+      "at": "2026-12-20T15:04:52.868Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "04d2dc6b-38f9-413c-b26c-c7e4626d3481",
+          "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "running",
+          "startedAt": "2026-12-20T15:04:52.764Z"
+        }
+      }
+    },
+    {
+      "sequence": 2267,
+      "at": "2026-12-20T15:05:32.960Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "454a6239-a11d-409e-9bd3-c5fbb3113bef",
+          "owner": "83b82167-9ce9-41c4-b943-9e9a449c6b58/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1220 (fc7ecd1 vs 2e5df49) meets its acceptance. The commit changes only tests/fixtures/portable-v1.json and the T1220 task file. I parsed both versions of the fixture: definitions[2] (`modern-european-season`) is the only one that changed, and only its `expected` object (cash, club, players, matches, history, events, euro). The name, input, year, cupQualification and commands are identical, and the other five definitions are equal both as data and line by line. Every diff hunk falls between line 6589 and the next definition at line 17002. The base 2e5df49 contains the T1216 integration (cd2ab4d), and no source files changed. The two facts the T1216 worker flagged now match the corrected schedule: `2025:ucl:phase:38` moved from round 14 to 12, and the away club in `2025:ucl:phase:108` changed from ENG:0:0:7 to ESP:0:0:3. The result section lists the changed families (fixtures, results, table, cash, fans, careers, events, European history) with one example each and ties them to the schedule. I could not re-run the contract test because this review worktree has no node_modules, so I relied on the worker's reported pass (6 tests) and their vibe check task-tier pass. The verify command and the batch gate are left to the coordinator.",
+          "findings": [],
+          "commit": "fc7ecd11968dc4cc7bd61cac466c772fa2836505",
+          "baseCommit": "2e5df49784c78d9e747cb974274ead585ae2ce3c",
+          "submissionId": "693f1aff-4507-4dfc-bb63-c48a00bd8ae9",
+          "createdAt": "2026-12-20T15:04:49.866Z",
+          "finishedAt": "2026-12-20T15:05:32.960Z"
+        }
+      }
+    },
+    {
+      "sequence": 2268,
+      "at": "2026-12-20T15:05:32.995Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "04d2dc6b-38f9-413c-b26c-c7e4626d3481",
+          "runner": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": "opus",
+          "status": "finished",
+          "startedAt": "2026-12-20T15:04:52.764Z",
+          "finishedAt": "2026-12-20T15:05:32.995Z",
+          "error": null,
+          "summary": "T1220 (fc7ecd1 vs 2e5df49) meets its acceptance. The commit changes only tests/fixtures/portable-v1.json and the T1220 task file. I parsed both versions of the fixture: definitions[2] (`modern-european-season`) is the only one that changed, and only its `expected` object (cash, club, players, matches, history, events, euro). The name, input, year, cupQualification and commands are identical, and the other five definitions are equal both as data and line by line. Every diff hunk falls between line 6589 and the next definition at line 17002. The base 2e5df49 contains the T1216 integration (cd2ab4d), and no source files changed. The two facts the T1216 worker flagged now match the corrected schedule: `2025:ucl:phase:38` moved from round 14 to 12, and the away club in `2025:ucl:phase:108` changed from ENG:0:0:7 to ESP:0:0:3. The result section lists the changed families (fixtures, results, table, cash, fans, careers, events, European history) with one example each and ties them to the schedule. I could not re-run the contract test because this review worktree has no node_modules, so I relied on the worker's reported pass (6 tests) and their vibe check task-tier pass. The verify command and the batch gate are left to the coordinator."
+        }
+      }
+    },
+    {
+      "sequence": 2269,
+      "at": "2026-12-20T15:05:33.070Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 2270,
+      "at": "2026-12-20T15:06:32.078Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "npx @haeram/gusta lint && pnpm exec vitest run --project contract tests/fixtures/portable.contract.test.ts",
+            "startedAt": "2026-12-20T15:05:38.988Z",
+            "finishedAt": "2026-12-20T15:06:31.898Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 2271,
+      "at": "2026-12-20T15:06:32.328Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "20f7c6a0faf8d5600f28fc8fb6878dba44da1e4b",
+        "integratedAt": "2026-12-20T15:06:32.328Z"
+      }
+    },
+    {
+      "sequence": 2272,
+      "at": "2026-12-20T15:06:33.153Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "20f7c6a0faf8d5600f28fc8fb6878dba44da1e4b",
+          "at": "2026-12-20T15:06:33.135Z",
+          "verified": false,
+          "owner": {
+            "tag": "yh20k6q3",
+            "branch": "yammy/yh20k6q3/3"
+          },
+          "checks": [
+            "pnpm run verify:batch"
+          ],
+          "agentChecks": []
+        }
+      }
+    },
+    {
+      "sequence": 2273,
+      "at": "2026-12-20T15:06:33.318Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 2274,
+      "at": "2026-12-20T15:06:37.704Z",
+      "type": "attempt",
+      "group": "yh20k6q3-3",
+      "attemptId": "38ffb195-8b02-4946-8805-961097999112",
+      "taskId": "T1220",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-20T15:06:37.704Z"
+      }
+    },
+    {
+      "sequence": 2275,
+      "at": "2026-12-20T15:06:37.745Z",
+      "type": "group",
+      "group": "yh20k6q3-3",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "83b82167-9ce9-41c4-b943-9e9a449c6b58",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "claude",
+              "model": "opus",
+              "version": "2.1.316 (Claude Code)"
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-20T15:00:45.869Z",
+          "stoppedAt": "2026-12-20T15:06:37.745Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    }
+  ]
+}
