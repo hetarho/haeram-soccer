@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-23T09:25:35.062Z",
-  "sourceCommit": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+  "snapshotAt": "2026-12-23T09:25:42.469Z",
+  "sourceCommit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
   "group": {
     "id": "perf122b-2",
     "branch": "yammy/perf122b/2",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+      "at": "2026-12-23T09:25:38.454Z",
+      "verified": false,
+      "owner": {
+        "tag": "perf122b",
+        "branch": "yammy/perf122b/2"
+      },
+      "checks": [
+        "pnpm run typecheck"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T1238"
     ],
-    "runner": {
+    "lastRun": {
       "id": "3d119424-e680-462a-89bb-1c8908be86e0",
       "adapter": "builtin",
       "providers": {
@@ -40,6 +59,10 @@
         }
       ],
       "startedAt": "2026-12-23T09:20:33.720Z",
+      "stoppedAt": "2026-12-23T09:25:39.930Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -75,6 +98,9 @@
       "submittedBase": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
       "submissionId": "cf78d022-b3a1-4b69-85f0-6aeb9886a44e",
       "submittedAt": "2026-12-23T09:24:44.660Z",
+      "integratedCommit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+      "integratedAt": "2026-12-23T09:25:38.236Z",
+      "cleanedAt": "2026-12-23T09:25:39.926Z",
       "risk": null,
       "dispatch": {
         "id": "5d0f9e8d-cf53-4685-bf46-f70940086cd2",
@@ -127,6 +153,13 @@
           "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
           "startedAt": "2026-12-23T09:24:01.502Z",
           "finishedAt": "2026-12-23T09:24:44.540Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit scripts/perf",
+          "startedAt": "2026-12-23T09:25:37.027Z",
+          "finishedAt": "2026-12-23T09:25:38.059Z"
         }
       ]
     }
@@ -524,6 +557,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 44,
+      "at": "2026-12-23T09:25:38.155Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit scripts/perf",
+            "startedAt": "2026-12-23T09:25:37.027Z",
+            "finishedAt": "2026-12-23T09:25:38.059Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 45,
+      "at": "2026-12-23T09:25:38.236Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+        "integratedAt": "2026-12-23T09:25:38.236Z"
+      }
+    },
+    {
+      "sequence": 46,
+      "at": "2026-12-23T09:25:38.455Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+          "at": "2026-12-23T09:25:38.454Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/2"
+          },
+          "checks": [
+            "pnpm run typecheck"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 47,
+      "at": "2026-12-23T09:25:38.502Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 48,
+      "at": "2026-12-23T09:25:39.926Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-23T09:25:39.926Z"
+      }
+    },
+    {
+      "sequence": 49,
+      "at": "2026-12-23T09:25:39.931Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-23T09:20:33.720Z",
+          "stoppedAt": "2026-12-23T09:25:39.930Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
