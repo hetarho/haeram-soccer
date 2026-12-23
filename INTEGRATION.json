@@ -4633,7 +4633,7 @@
       "host": "srv2298706",
       "pid": 2787014
     },
-    "phase": "preparing",
+    "phase": "checking",
     "land": "main",
     "base": "e3f12c93e7197aa82b359c97390e472f73dc5578",
     "cohort": [
@@ -4764,10 +4764,17 @@
     ],
     "at": "2026-12-23T22:49:42.800Z",
     "deadline": "2026-12-23T23:49:37.771Z",
-    "candidate": null,
+    "candidate": "0a17be00d4ff2a69eaf140748e06be344f246161",
     "checks": [],
     "agentChecks": [],
-    "rounds": []
+    "rounds": [],
+    "path": "/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc",
+    "branch": "integration/f49109f3-e954-4dcc-94dd-9cc6fecd04bc",
+    "version": {
+      "skipped": "manual",
+      "from": "0.8.55",
+      "to": "0.8.56"
+    }
   },
   "history": [
     {
