@@ -50,6 +50,7 @@ gusta-registered: true
 ## review
 | id | st |
 |---|---|
+| entry-size-261223 | converted@261223 |
 | academy-growth-scale-261220 | converted@261220 |
 | league-team-points-261219 | converted@261219 |
 | owner-next-action-261214 | converted@261214 |
@@ -128,6 +129,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
+| T1237 | Load a smaller first entry | ARCH-4 ARCH-28 ARCH-32 | - | todo@261223 |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
