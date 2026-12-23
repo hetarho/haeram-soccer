@@ -129,7 +129,7 @@ gusta-registered: true
 ## tasks
 | id | title | ssot | dep | st |
 |---|---|---|---|---|
-| T1237 | Load a smaller first entry | ARCH-4 ARCH-28 ARCH-32 | - | todo@261223 |
+| T1237 | Load a smaller first entry | ARCH | - | todo |
 
 ## work
 | id | workers | total | done | remaining | running | review | blocked | updated | history |
