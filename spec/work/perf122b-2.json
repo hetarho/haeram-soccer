@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-23T09:26:17.616Z",
+  "sourceCommit": "4431724cf9457e84d25f2ef043eeda4c12b4486f",
+  "group": {
+    "id": "perf122b-2",
+    "branch": "yammy/perf122b/2",
+    "status": "active",
+    "createdAt": "2026-12-23T09:20:33.224Z",
+    "limits": {
+      "workers": 1,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "4431724cf9457e84d25f2ef043eeda4c12b4486f",
+      "at": "2026-12-23T09:26:15.050Z",
+      "verified": false,
+      "owner": {
+        "tag": "perf122b",
+        "branch": "yammy/perf122b/2"
+      },
+      "checks": [
+        "pnpm run typecheck"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1238"
+    ],
+    "lastRun": {
+      "id": "3d119424-e680-462a-89bb-1c8908be86e0",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-23T09:20:33.720Z",
+      "stoppedAt": "2026-12-23T09:25:39.930Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "group": "perf122b-2",
+      "taskId": "T1238",
+      "tasks": [
+        "T1238"
+      ],
+      "lane": null,
+      "owner": "3d119424-e680-462a-89bb-1c8908be86e0/worker-1",
+      "contributors": [
+        "3d119424-e680-462a-89bb-1c8908be86e0/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-23T09:20:33.773Z",
+      "startCommit": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+      "verifiedCommit": "f3028bf14107fec43205cec0f516434cc6f59069",
+      "submittedBase": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+      "submissionId": "cf78d022-b3a1-4b69-85f0-6aeb9886a44e",
+      "submittedAt": "2026-12-23T09:24:44.660Z",
+      "integratedCommit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+      "integratedAt": "2026-12-23T09:25:38.236Z",
+      "cleanedAt": "2026-12-23T09:25:39.926Z",
+      "risk": null,
+      "dispatch": {
+        "id": "5d0f9e8d-cf53-4685-bf46-f70940086cd2",
+        "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": null,
+        "status": "finished",
+        "startedAt": "2026-12-23T09:24:47.192Z",
+        "finishedAt": "2026-12-23T09:25:31.952Z",
+        "error": null,
+        "summary": "T1238 approved at f3028bf14 (base 54a3c4574). The profile's self and inclusive tables now give each function the time its samples stood for, instead of an equal share per sample, so a burst of closely spaced samples no longer puts a cheap function on top.\n\n- **Aggregation:** `scripts/perf/profile-times.ts` is a pure module that weights each sample by the gap to the next sample in time order, and the last one by the gap to `endTime`. This matches the `Profiler.Profile` `timeDeltas` definition. Negative deltas, a last sample stamped after the end, and a samples/deltas length mismatch are each handled explicitly.\n- **AC1:** I could not run vitest (the review worktree has no installed dependencies). Instead I loaded the module directly in Node 24.24.0 with the test's synthetic profiles and got the asserted values: self a 850 / b 350, inclusive a 1200 / b 1000, total 1200, 5 non-idle samples, with the recursive `a` counted once per stack and the 700 µs idle interval excluded.\n- **AC2:** Accepted on the worker's recorded run, which I did not repeat. Self times sum to 4,562,386 µs against a 4561 ms run timer; `recentClubResults` is 27th at 35.7 ms, recorded beside the 16.8 ms measured directly.\n- **AC3:** The diff leaves options, workloads, the child process, the header line and the row format untouched. The only printed change is the `--lines` title, which the impl notes asked to label as sample counts. The task-tier pass is the worker's report; the final gate stays with the coordinator host.\n\nNo SSOT conflict with ARCH-34: this is a diagnostic tool, not a speed-up claim."
+      },
+      "review": {
+        "id": "d69f1df7-693c-4f95-a3f7-9f1eb97df363",
+        "owner": "3d119424-e680-462a-89bb-1c8908be86e0/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1238 approved at f3028bf14 (base 54a3c4574). The profile's self and inclusive tables now give each function the time its samples stood for, instead of an equal share per sample, so a burst of closely spaced samples no longer puts a cheap function on top.\n\n- **Aggregation:** `scripts/perf/profile-times.ts` is a pure module that weights each sample by the gap to the next sample in time order, and the last one by the gap to `endTime`. This matches the `Profiler.Profile` `timeDeltas` definition. Negative deltas, a last sample stamped after the end, and a samples/deltas length mismatch are each handled explicitly.\n- **AC1:** I could not run vitest (the review worktree has no installed dependencies). Instead I loaded the module directly in Node 24.24.0 with the test's synthetic profiles and got the asserted values: self a 850 / b 350, inclusive a 1200 / b 1000, total 1200, 5 non-idle samples, with the recursive `a` counted once per stack and the 700 µs idle interval excluded.\n- **AC2:** Accepted on the worker's recorded run, which I did not repeat. Self times sum to 4,562,386 µs against a 4561 ms run timer; `recentClubResults` is 27th at 35.7 ms, recorded beside the 16.8 ms measured directly.\n- **AC3:** The diff leaves options, workloads, the child process, the header line and the row format untouched. The only printed change is the `--lines` title, which the impl notes asked to label as sample counts. The task-tier pass is the worker's report; the final gate stays with the coordinator host.\n\nNo SSOT conflict with ARCH-34: this is a diagnostic tool, not a speed-up claim.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "spec/tasks/T1238.time-weighted-profile.md (result/limits)",
+            "message": "T1238: the profiled 35.7 ms for `recentClubResults` is about twice the 16.8 ms measured directly and the ~19 ms from the originating review's weighting of another run. The worker discloses the gap as uninvestigated. It does not affect acceptance (the function no longer leads), but treat small per-function figures from a single profile as approximate. No change required."
+          }
+        ],
+        "commit": "f3028bf14107fec43205cec0f516434cc6f59069",
+        "baseCommit": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+        "submissionId": "cf78d022-b3a1-4b69-85f0-6aeb9886a44e",
+        "createdAt": "2026-12-23T09:24:44.713Z",
+        "finishedAt": "2026-12-23T09:25:31.949Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1238",
+          "commit": "f3028bf14107fec43205cec0f516434cc6f59069",
+          "at": "2026-12-23T09:24:44.655Z",
+          "verification": [
+            {
+              "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+              "startedAt": "2026-12-23T09:24:01.502Z",
+              "finishedAt": "2026-12-23T09:24:44.540Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+          "startedAt": "2026-12-23T09:24:01.502Z",
+          "finishedAt": "2026-12-23T09:24:44.540Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm exec vitest run --project unit scripts/perf",
+          "startedAt": "2026-12-23T09:25:37.027Z",
+          "finishedAt": "2026-12-23T09:25:38.059Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 26,
+      "at": "2026-12-23T09:20:33.241Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "perf122b-2",
+        "branch": "yammy/perf122b/2",
+        "status": "preparing",
+        "createdAt": "2026-12-23T09:20:33.224Z",
+        "limits": {
+          "workers": 1,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1238"
+        ]
+      }
+    },
+    {
+      "sequence": 27,
+      "at": "2026-12-23T09:20:33.262Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 28,
+      "at": "2026-12-23T09:20:33.727Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-23T09:20:33.720Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 29,
+      "at": "2026-12-23T09:20:33.773Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+        "group": "perf122b-2",
+        "taskId": "T1238",
+        "tasks": [
+          "T1238"
+        ],
+        "lane": null,
+        "owner": "3d119424-e680-462a-89bb-1c8908be86e0/worker-1",
+        "contributors": [
+          "3d119424-e680-462a-89bb-1c8908be86e0/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-23T09:20:33.773Z",
+        "startCommit": "54a3c45746cb05577b743e26103ce7ec0cafd4fd"
+      }
+    },
+    {
+      "sequence": 30,
+      "at": "2026-12-23T09:20:38.063Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 31,
+      "at": "2026-12-23T09:20:38.571Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "1493f1fc-227f-4987-af55-47eb8eff85b4",
+          "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "starting",
+          "startedAt": "2026-12-23T09:20:38.571Z"
+        }
+      }
+    },
+    {
+      "sequence": 32,
+      "at": "2026-12-23T09:20:38.586Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "1493f1fc-227f-4987-af55-47eb8eff85b4",
+          "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "running",
+          "startedAt": "2026-12-23T09:20:38.571Z"
+        }
+      }
+    },
+    {
+      "sequence": 33,
+      "at": "2026-12-23T09:24:01.180Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 34,
+      "at": "2026-12-23T09:24:01.404Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 35,
+      "at": "2026-12-23T09:24:01.417Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 36,
+      "at": "2026-12-23T09:24:44.660Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "f3028bf14107fec43205cec0f516434cc6f59069",
+        "submittedBase": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+        "submissionId": "cf78d022-b3a1-4b69-85f0-6aeb9886a44e",
+        "submittedAt": "2026-12-23T09:24:44.660Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1238",
+            "commit": "f3028bf14107fec43205cec0f516434cc6f59069",
+            "at": "2026-12-23T09:24:44.655Z",
+            "verification": [
+              {
+                "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+                "startedAt": "2026-12-23T09:24:01.502Z",
+                "finishedAt": "2026-12-23T09:24:44.540Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+            "startedAt": "2026-12-23T09:24:01.502Z",
+            "finishedAt": "2026-12-23T09:24:44.540Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 37,
+      "at": "2026-12-23T09:24:44.663Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "1493f1fc-227f-4987-af55-47eb8eff85b4",
+          "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "finished",
+          "startedAt": "2026-12-23T09:20:38.571Z",
+          "finishedAt": "2026-12-23T09:24:44.663Z",
+          "error": null,
+          "summary": "T1238 구현 완료: 프로필의 self·inclusive 표가 이제 샘플 수가 아니라 각 샘플이 차지한 실제 시간으로 집계됩니다. 커밋은 하지 않았습니다(호스트 담당).\n\n- **변경**: 순수 모듈 `scripts/perf/profile-times.ts`와 테스트 `profile-times.test.ts`를 추가했고, `profile.mjs`가 이 모듈로 표를 냅니다. 각 샘플은 시간순으로 다음 샘플까지, 마지막 샘플은 `endTime`까지의 시간을 받습니다. 음수 간격은 타임스탬프 정렬로 처리하고, `endTime` 뒤에 찍힌 마지막 샘플은 0입니다.\n- **형식 확인**: `@types/node`의 `Profiler.Profile` 정의(`timeDeltas`는 인접 샘플 간격, 첫 값은 `startTime` 기준)로 확인했습니다.\n- **검증**: `vibe check --tier task`를 한 번 실행해 typecheck, lint, format, i18n, 영향 단위 테스트(3개)가 모두 통과했습니다.\n- **day 워크로드 1회 실측** (2코어 Linux, Node 24.24.0, seed perf-261027, load1 0.39): 60 reps, 4561 ms, 4884 샘플, digest 4d49aa65646f7225. self 합계는 4,562,386 µs로 비유휴 프로필 시간과 정확히 일치합니다.\n- **`recentClubResults`**: self 35.7 ms로 27위입니다(이전에는 샘플 수 기준 509 ms로 1위). 직접 계측값 16.8 ms의 약 두 배인데, 이 차이의 원인은 조사하지 않았습니다. 상위는 `wasm-function[0]` 325 ms, `pow` 212 ms, `attributeSide` 181 ms입니다.\n- **출력 변화**: `--lines` 표의 제목만 바뀌어 ticks가 시간이 아닌 샘플 수임을 밝힙니다. 옵션, 워크로드, 헤더와 행 배치는 그대로입니다.\n- **한계**: day digest는 기준 실행과 비교하지 않았습니다(`workloads.ts`는 수정하지 않음). `pnpm run verify:batch`는 최종 관문으로 넘겼고 실행하지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 38,
+      "at": "2026-12-23T09:24:44.713Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "d69f1df7-693c-4f95-a3f7-9f1eb97df363",
+          "owner": "3d119424-e680-462a-89bb-1c8908be86e0/reviewer-1",
+          "status": "reviewing",
+          "commit": "f3028bf14107fec43205cec0f516434cc6f59069",
+          "baseCommit": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+          "submissionId": "cf78d022-b3a1-4b69-85f0-6aeb9886a44e",
+          "createdAt": "2026-12-23T09:24:44.713Z"
+        }
+      }
+    },
+    {
+      "sequence": 39,
+      "at": "2026-12-23T09:24:47.192Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5d0f9e8d-cf53-4685-bf46-f70940086cd2",
+          "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "starting",
+          "startedAt": "2026-12-23T09:24:47.192Z"
+        }
+      }
+    },
+    {
+      "sequence": 40,
+      "at": "2026-12-23T09:24:47.209Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "5d0f9e8d-cf53-4685-bf46-f70940086cd2",
+          "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "running",
+          "startedAt": "2026-12-23T09:24:47.192Z"
+        }
+      }
+    },
+    {
+      "sequence": 41,
+      "at": "2026-12-23T09:25:31.949Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "d69f1df7-693c-4f95-a3f7-9f1eb97df363",
+          "owner": "3d119424-e680-462a-89bb-1c8908be86e0/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1238 approved at f3028bf14 (base 54a3c4574). The profile's self and inclusive tables now give each function the time its samples stood for, instead of an equal share per sample, so a burst of closely spaced samples no longer puts a cheap function on top.\n\n- **Aggregation:** `scripts/perf/profile-times.ts` is a pure module that weights each sample by the gap to the next sample in time order, and the last one by the gap to `endTime`. This matches the `Profiler.Profile` `timeDeltas` definition. Negative deltas, a last sample stamped after the end, and a samples/deltas length mismatch are each handled explicitly.\n- **AC1:** I could not run vitest (the review worktree has no installed dependencies). Instead I loaded the module directly in Node 24.24.0 with the test's synthetic profiles and got the asserted values: self a 850 / b 350, inclusive a 1200 / b 1000, total 1200, 5 non-idle samples, with the recursive `a` counted once per stack and the 700 µs idle interval excluded.\n- **AC2:** Accepted on the worker's recorded run, which I did not repeat. Self times sum to 4,562,386 µs against a 4561 ms run timer; `recentClubResults` is 27th at 35.7 ms, recorded beside the 16.8 ms measured directly.\n- **AC3:** The diff leaves options, workloads, the child process, the header line and the row format untouched. The only printed change is the `--lines` title, which the impl notes asked to label as sample counts. The task-tier pass is the worker's report; the final gate stays with the coordinator host.\n\nNo SSOT conflict with ARCH-34: this is a diagnostic tool, not a speed-up claim.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "spec/tasks/T1238.time-weighted-profile.md (result/limits)",
+              "message": "T1238: the profiled 35.7 ms for `recentClubResults` is about twice the 16.8 ms measured directly and the ~19 ms from the originating review's weighting of another run. The worker discloses the gap as uninvestigated. It does not affect acceptance (the function no longer leads), but treat small per-function figures from a single profile as approximate. No change required."
+            }
+          ],
+          "commit": "f3028bf14107fec43205cec0f516434cc6f59069",
+          "baseCommit": "54a3c45746cb05577b743e26103ce7ec0cafd4fd",
+          "submissionId": "cf78d022-b3a1-4b69-85f0-6aeb9886a44e",
+          "createdAt": "2026-12-23T09:24:44.713Z",
+          "finishedAt": "2026-12-23T09:25:31.949Z"
+        }
+      }
+    },
+    {
+      "sequence": 42,
+      "at": "2026-12-23T09:25:31.952Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "5d0f9e8d-cf53-4685-bf46-f70940086cd2",
+          "runner": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "finished",
+          "startedAt": "2026-12-23T09:24:47.192Z",
+          "finishedAt": "2026-12-23T09:25:31.952Z",
+          "error": null,
+          "summary": "T1238 approved at f3028bf14 (base 54a3c4574). The profile's self and inclusive tables now give each function the time its samples stood for, instead of an equal share per sample, so a burst of closely spaced samples no longer puts a cheap function on top.\n\n- **Aggregation:** `scripts/perf/profile-times.ts` is a pure module that weights each sample by the gap to the next sample in time order, and the last one by the gap to `endTime`. This matches the `Profiler.Profile` `timeDeltas` definition. Negative deltas, a last sample stamped after the end, and a samples/deltas length mismatch are each handled explicitly.\n- **AC1:** I could not run vitest (the review worktree has no installed dependencies). Instead I loaded the module directly in Node 24.24.0 with the test's synthetic profiles and got the asserted values: self a 850 / b 350, inclusive a 1200 / b 1000, total 1200, 5 non-idle samples, with the recursive `a` counted once per stack and the 700 µs idle interval excluded.\n- **AC2:** Accepted on the worker's recorded run, which I did not repeat. Self times sum to 4,562,386 µs against a 4561 ms run timer; `recentClubResults` is 27th at 35.7 ms, recorded beside the 16.8 ms measured directly.\n- **AC3:** The diff leaves options, workloads, the child process, the header line and the row format untouched. The only printed change is the `--lines` title, which the impl notes asked to label as sample counts. The task-tier pass is the worker's report; the final gate stays with the coordinator host.\n\nNo SSOT conflict with ARCH-34: this is a diagnostic tool, not a speed-up claim."
+        }
+      }
+    },
+    {
+      "sequence": 43,
+      "at": "2026-12-23T09:25:31.966Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 44,
+      "at": "2026-12-23T09:25:38.155Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm exec vitest run --project unit scripts/perf",
+            "startedAt": "2026-12-23T09:25:37.027Z",
+            "finishedAt": "2026-12-23T09:25:38.059Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 45,
+      "at": "2026-12-23T09:25:38.236Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+        "integratedAt": "2026-12-23T09:25:38.236Z"
+      }
+    },
+    {
+      "sequence": 46,
+      "at": "2026-12-23T09:25:38.455Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "cbb8adc0df66a3210934a9ce832d0781d4f48e00",
+          "at": "2026-12-23T09:25:38.454Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/2"
+          },
+          "checks": [
+            "pnpm run typecheck"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 47,
+      "at": "2026-12-23T09:25:38.502Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 48,
+      "at": "2026-12-23T09:25:39.926Z",
+      "type": "attempt",
+      "group": "perf122b-2",
+      "attemptId": "472c2765-fdcc-41b0-ba3f-31a051559b51",
+      "taskId": "T1238",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-23T09:25:39.926Z"
+      }
+    },
+    {
+      "sequence": 49,
+      "at": "2026-12-23T09:25:39.931Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "3d119424-e680-462a-89bb-1c8908be86e0",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-23T09:20:33.720Z",
+          "stoppedAt": "2026-12-23T09:25:39.930Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 50,
+      "at": "2026-12-23T09:26:15.051Z",
+      "type": "group",
+      "group": "perf122b-2",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "4431724cf9457e84d25f2ef043eeda4c12b4486f",
+          "at": "2026-12-23T09:26:15.050Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/2"
+          },
+          "checks": [
+            "pnpm run typecheck"
+          ],
+          "agentChecks": []
+        }
+      }
+    }
+  ]
+}
