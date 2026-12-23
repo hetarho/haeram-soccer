@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-23T09:18:50.548Z",
-  "sourceCommit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+  "snapshotAt": "2026-12-23T09:20:04.949Z",
+  "sourceCommit": "fba11e8f117b53754e414c3a22cf32aba6528023",
   "group": {
     "id": "perf122b-1",
     "branch": "yammy/perf122b/1",
@@ -13,8 +13,8 @@
       "maxPending": 8
     },
     "ready": {
-      "commit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
-      "at": "2026-12-23T09:18:46.607Z",
+      "commit": "fba11e8f117b53754e414c3a22cf32aba6528023",
+      "at": "2026-12-23T09:20:02.325Z",
       "verified": false,
       "owner": {
         "tag": "perf122b",
@@ -717,6 +717,29 @@
           "failures": [],
           "autopilot": true,
           "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 25,
+      "at": "2026-12-23T09:20:02.326Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "fba11e8f117b53754e414c3a22cf32aba6528023",
+          "at": "2026-12-23T09:20:02.325Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/1"
+          },
+          "checks": [
+            "pnpm run build"
+          ],
+          "agentChecks": []
         }
       }
     }
