@@ -13,3 +13,5 @@
 
 - Owner approval 261223: the performance scope only, three candidates, at most ten assignments and three hours in total. Game rules, screens and save formats do not change.
 - Attribution by module is estimated from source-map content sizes within each chunk; the entry total is measured.
+- Outcome 261223, T1237, reviewed at 139e689bb by a separate session: the coordinator rebuilt both sides with Node 24.24.0 and Vite 8.3.3. Declared entry JavaScript and CSS fell from 566,933 to 396,446 gzip-9 bytes (30.1%). The compared engine worker bundle is byte-identical. 232 presentation and app unit tests pass.
+- Still open: the entry is 140,446 bytes over ARCH-28's budget. No browser run and no `verify:batch` was made. The page now receives its source text with the default pack, a loading contract that ARCH-32 does not state yet; record it when the owner selects this candidate.
