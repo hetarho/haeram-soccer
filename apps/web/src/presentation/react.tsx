@@ -91,6 +91,19 @@ export function usePresentationSettings() {
   return settings;
 }
 
+const pendingStyle = { padding: 24, fontFamily: 'sans-serif' };
+/** The line a page shows until its first screen can render. */
+export function PresentationPending() {
+  useTextLocale();
+  return (
+    <main aria-busy style={pendingStyle}>
+      <p role="status" data-testid="presentation-pending">
+        {localizeValue(sourceMessage('copy.react.415b7dd8e6'))}
+      </p>
+    </main>
+  );
+}
+
 /** After first success, resource changes never unmount the game or its drafts/playback. */
 export function PresentationBoundary({ children }: { children: ReactNode }) {
   useTextLocale();
@@ -98,7 +111,7 @@ export function PresentationBoundary({ children }: { children: ReactNode }) {
   const controller = usePresentationController();
   if (snapshot.locale && snapshot.theme) return children;
   return (
-    <main aria-busy={snapshot.pending} style={{ padding: 24, fontFamily: 'sans-serif' }}>
+    <main aria-busy={snapshot.pending} style={pendingStyle}>
       <p
         role={snapshot.error ? 'alert' : 'status'}
         data-testid={snapshot.error ? 'presentation-initial-error' : 'presentation-pending'}

@@ -29,7 +29,21 @@ export function useTextLocale() {
 export const displayLocale = () => selected?.id;
 export const currentTextLocale = () => selected;
 
-const exact = new Map<string, string>();
+/**
+ * The source text that arrives with the default pack. The production browser build compiles in only
+ * `BOOTSTRAP_MESSAGE_IDS` (→vite.config.ts), so the default pack, which `validate:i18n` keeps equal
+ * to the source resource, supplies the rest before any screen module is evaluated. Text that is
+ * compiled in is never replaced: workers, tests and development keep the canonical resource.
+ */
+export function installSourceMessages(messages: LoadedLocale['defaultPack']['messages']) {
+  const table: Record<string, string> = sourceMessages;
+  for (const [id, text] of Object.entries(messages))
+    if (typeof text === 'string' && !Object.hasOwn(table, id)) {
+      table[id] = text;
+      index = undefined;
+    }
+}
+
 interface Pattern {
   id: string;
   regex: RegExp;
@@ -37,38 +51,49 @@ interface Pattern {
   weight: number;
   anchor: string;
 }
-const patterns: Pattern[] = [];
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-for (const [id, source] of Object.entries(sourceMessages)) {
-  const names: string[] = [];
-  let previous = 0;
-  let regex = '^';
-  const literals: string[] = [];
-  for (const match of source.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) {
-    const literal = source.slice(previous, match.index);
-    literals.push(literal);
-    regex += escape(literal) + '([\\s\\S]*?)';
-    names.push(match[1]);
-    previous = match.index + match[0].length;
-  }
-  if (!names.length) exact.set(source, id);
-  else {
-    const last = source.slice(previous);
-    literals.push(last);
-    regex += escape(last) + '$';
-    const anchor = literals.toSorted((a, b) => b.length - a.length)[0];
-    // Source-only identity templates have no text to translate.
-    if (anchor)
-      patterns.push({
-        id,
-        regex: new RegExp(regex),
-        names,
-        weight: literals.join('').length,
-        anchor,
-      });
-  }
+interface SourceIndex {
+  exact: Map<string, string>;
+  patterns: Pattern[];
 }
-patterns.sort((a, b) => b.weight - a.weight);
+let index: SourceIndex | undefined;
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Source prose back to its ID; built when a translated locale first needs it. */
+function sourceIndex(): SourceIndex {
+  if (index) return index;
+  const exact = new Map<string, string>();
+  const patterns: Pattern[] = [];
+  for (const [id, source] of Object.entries(sourceMessages)) {
+    const names: string[] = [];
+    let previous = 0;
+    let regex = '^';
+    const literals: string[] = [];
+    for (const match of source.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) {
+      const literal = source.slice(previous, match.index);
+      literals.push(literal);
+      regex += escape(literal) + '([\\s\\S]*?)';
+      names.push(match[1]);
+      previous = match.index + match[0].length;
+    }
+    if (!names.length) exact.set(source, id);
+    else {
+      const last = source.slice(previous);
+      literals.push(last);
+      regex += escape(last) + '$';
+      const anchor = literals.toSorted((a, b) => b.length - a.length)[0];
+      // Source-only identity templates have no text to translate.
+      if (anchor)
+        patterns.push({
+          id,
+          regex: new RegExp(regex),
+          names,
+          weight: literals.join('').length,
+          anchor,
+        });
+    }
+  }
+  patterns.sort((a, b) => b.weight - a.weight);
+  return (index = { exact, patterns });
+}
 
 /**
  * Fractional parameters the engine writes into generated prose in source digits ("0.25"): saved
@@ -96,6 +121,7 @@ function localDecimal(locale: LoadedLocale, value: string) {
 /** Resolve source labels and historical/generated prose without rewriting saved strings. */
 export function localizeText(source: string, depth = 0): string {
   if (!selected || selected.id === selected.defaultPack.id || depth > 8) return source;
+  const { exact, patterns } = sourceIndex();
   const id = exact.get(source);
   if (id) return selected.t(id);
   const trimmed = source.trim();
