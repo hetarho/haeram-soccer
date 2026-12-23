@@ -4,18 +4,25 @@ import { richMessage } from './LocalizedMessage';
  * document bindings and the provider/boundary the screens render inside, so the game and the match
  * lab (→LAB-9) draw the same theme the browser chose.
  */
-import type { ReactNode } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import type { Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { PresentationBoundary, PresentationProvider } from './react';
-import { setLocaleFormatters } from './format';
-import { displayMessage, localizeValue, setTextLocale } from './text';
+import { PresentationBoundary, PresentationPending, PresentationProvider } from './react';
+import { setLocaleFormatters } from './localeFormatters';
+import { displayMessage, installSourceMessages, setTextLocale } from './text';
 import { createBrowserThemeTransition } from '../adapters/themeTransition';
 import '../adapters/themeTransition.css';
 import './imageUi.css';
 import './theme.css';
 
-export async function startPresentation(root: Root, children: ReactNode) {
+/**
+ * `screen` is imported only once the first locale is applied: its modules read source messages
+ * while they are evaluated, and the browser build receives those with the default pack.
+ */
+export async function startPresentation(
+  root: Root,
+  screen: () => Promise<{ default: ComponentType }>,
+) {
   // Validation and installation stay outside the initial application chunk.
   const [
     { createPresentationController },
@@ -34,6 +41,7 @@ export async function startPresentation(root: Root, children: ReactNode) {
     prepareTheme: prepareThemeResources,
     transitionTheme: createBrowserThemeTransition(document, flushSync),
     applyLocale(locale) {
+      installSourceMessages(locale.defaultPack.messages);
       setLocaleFormatters(locale.formatters);
       setTextLocale(locale);
       const page = location.pathname;
@@ -66,9 +74,14 @@ export async function startPresentation(root: Root, children: ReactNode) {
         ?.setAttribute('content', theme.token('bg'));
     }
   });
+  const Screen = lazy(screen);
   root.render(
     <PresentationProvider controller={controller}>
-      <PresentationBoundary>{localizeValue(children)}</PresentationBoundary>
+      <PresentationBoundary>
+        <Suspense fallback={<PresentationPending />}>
+          <Screen />
+        </Suspense>
+      </PresentationBoundary>
     </PresentationProvider>,
   );
   void controller.initialize();

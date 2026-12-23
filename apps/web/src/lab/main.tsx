@@ -5,12 +5,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { presentationFailed, startPresentation } from '../presentation/startPresentation';
-import { LabPage } from './LabPage';
 
 const root = createRoot(document.getElementById('root')!);
-void startPresentation(
-  root,
-  <StrictMode>
-    <LabPage />
-  </StrictMode>,
-).catch(() => presentationFailed(root));
+void startPresentation(root, async () => {
+  const { LabPage } = await import('./LabPage');
+  return {
+    default: () => (
+      <StrictMode>
+        <LabPage />
+      </StrictMode>
+    ),
+  };
+}).catch(() => presentationFailed(root));

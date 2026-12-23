@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "snapshotAt": "2026-12-23T09:20:04.949Z",
+  "sourceCommit": "fba11e8f117b53754e414c3a22cf32aba6528023",
+  "group": {
+    "id": "perf122b-1",
+    "branch": "yammy/perf122b/1",
+    "status": "active",
+    "createdAt": "2026-12-23T08:55:52.435Z",
+    "limits": {
+      "workers": 1,
+      "reviewers": 1,
+      "maxPending": 8
+    },
+    "ready": {
+      "commit": "fba11e8f117b53754e414c3a22cf32aba6528023",
+      "at": "2026-12-23T09:20:02.325Z",
+      "verified": false,
+      "owner": {
+        "tag": "perf122b",
+        "branch": "yammy/perf122b/1"
+      },
+      "checks": [
+        "pnpm run build"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
+    "push": null,
+    "review": "all",
+    "taskScope": [
+      "T1237"
+    ],
+    "lastRun": {
+      "id": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+      "adapter": "builtin",
+      "providers": {
+        "worker": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        },
+        "reviewer": {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      },
+      "workers": [
+        {
+          "provider": "route",
+          "model": null,
+          "version": null
+        }
+      ],
+      "startedAt": "2026-12-23T08:56:02.603Z",
+      "stoppedAt": "2026-12-23T09:18:48.052Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
+      "autopilot": true,
+      "decisionWaitMs": 900000
+    }
+  },
+  "summary": {
+    "total": 1,
+    "completed": 1,
+    "remaining": 0,
+    "running": 0,
+    "review": 0,
+    "blocked": 0,
+    "unassigned": 0
+  },
+  "tasks": [],
+  "attempts": [
+    {
+      "id": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "group": "perf122b-1",
+      "taskId": "T1237",
+      "tasks": [
+        "T1237"
+      ],
+      "lane": null,
+      "owner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577/worker-1",
+      "contributors": [
+        "fbf504e7-4c49-4ec1-a559-ce19fafcd577/worker-1"
+      ],
+      "status": "integrated",
+      "reason": null,
+      "createdAt": "2026-12-23T08:56:02.649Z",
+      "startCommit": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+      "verifiedCommit": "139e689bbe621c14a0a829f799116b566bcd1649",
+      "submittedBase": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+      "submissionId": "0fabae25-822e-4416-8ae4-7cb761dd671f",
+      "submittedAt": "2026-12-23T09:15:24.094Z",
+      "integratedCommit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+      "integratedAt": "2026-12-23T09:18:46.370Z",
+      "cleanedAt": "2026-12-23T09:18:48.048Z",
+      "risk": null,
+      "dispatch": {
+        "id": "944a2fa0-9be4-4b5a-8ee3-0c8410a71b6e",
+        "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+        "role": "reviewer",
+        "slot": 1,
+        "provider": "claude",
+        "model": null,
+        "status": "finished",
+        "startedAt": "2026-12-23T09:15:26.891Z",
+        "finishedAt": "2026-12-23T09:17:54.467Z",
+        "error": null,
+        "summary": "T1237 at 139e689bb is approved on a read of the diff against ba402497; nothing was built or run here (the review worktree has no node_modules), so the byte totals and the build-only behaviour rest on the worker's recorded evidence and the coordinator's batch gate.\n\nWhat becomes possible: production pages no longer ship the source message table twice. The page bundle compiles in only the three pending/retry messages, fills the rest from the default locale pack it already fetched, and imports each screen only after that.\n\nChecked by reading the code:\n- **Ordering:** the controller's commit calls `applyLocale` (which installs the source text) before it publishes the snapshot, and `PresentationBoundary` only renders the lazy screen after that. Screen modules therefore cannot be evaluated before the text is installed, on first load, after a retry, or for a non-default locale (the default pack is always loaded as baseline).\n- **Pre-pack text:** the failed-first-load line and its retry use only `BOOTSTRAP_MESSAGE_IDS`, and none of the allowlisted bootstrap modules call `message(...)` with any other ID.\n- **Source equality:** `validate:i18n` requires `baseline.messages[id] === text` for every source ID, so installed prose is identical to the canonical resource.\n- **Reverse index:** `localizeText` now builds its index lazily and `installSourceMessages` invalidates it; the new unit test covers this.\n- **Workers:** the config sets no `worker.plugins`, so the engine and staging workers keep the full canonical table.\n- **AC1:** recorded as 566,584 → 396,418 gzip-9 bytes (−166.2 KiB), with the 256,000-byte ARCH-28 budget plainly reported as not met. The `first-play.mjs` selector matches every `src`/`href` JS and CSS file, so the newly declared modulepreload chunks are counted rather than hidden.\n- **AC2:** always-requested extras are 194,058 → 194,050, and declared plus extras fall by 170,174, so the saving is not a rename or an immediate unconditional request.\n- **AC3:** the task tier is recorded as passed once (typecheck, lint, format, i18n, 851 affected unit tests). The built-page comparison under happy-dom is uncommitted worker evidence only.\n\nFor the batch gate to confirm: the production build passes its new guard, worker bundles are unchanged, and stylesheet order in the built index.html matches the base."
+      },
+      "review": {
+        "id": "cbe9e772-3ecc-4c41-91d2-7128c035afef",
+        "owner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577/reviewer-1",
+        "status": "approved",
+        "verdict": "approved",
+        "summary": "T1237 at 139e689bb is approved on a read of the diff against ba402497; nothing was built or run here (the review worktree has no node_modules), so the byte totals and the build-only behaviour rest on the worker's recorded evidence and the coordinator's batch gate.\n\nWhat becomes possible: production pages no longer ship the source message table twice. The page bundle compiles in only the three pending/retry messages, fills the rest from the default locale pack it already fetched, and imports each screen only after that.\n\nChecked by reading the code:\n- **Ordering:** the controller's commit calls `applyLocale` (which installs the source text) before it publishes the snapshot, and `PresentationBoundary` only renders the lazy screen after that. Screen modules therefore cannot be evaluated before the text is installed, on first load, after a retry, or for a non-default locale (the default pack is always loaded as baseline).\n- **Pre-pack text:** the failed-first-load line and its retry use only `BOOTSTRAP_MESSAGE_IDS`, and none of the allowlisted bootstrap modules call `message(...)` with any other ID.\n- **Source equality:** `validate:i18n` requires `baseline.messages[id] === text` for every source ID, so installed prose is identical to the canonical resource.\n- **Reverse index:** `localizeText` now builds its index lazily and `installSourceMessages` invalidates it; the new unit test covers this.\n- **Workers:** the config sets no `worker.plugins`, so the engine and staging workers keep the full canonical table.\n- **AC1:** recorded as 566,584 → 396,418 gzip-9 bytes (−166.2 KiB), with the 256,000-byte ARCH-28 budget plainly reported as not met. The `first-play.mjs` selector matches every `src`/`href` JS and CSS file, so the newly declared modulepreload chunks are counted rather than hidden.\n- **AC2:** always-requested extras are 194,058 → 194,050, and declared plus extras fall by 170,174, so the saving is not a rename or an immediate unconditional request.\n- **AC3:** the task tier is recorded as passed once (typecheck, lint, format, i18n, 851 affected unit tests). The built-page comparison under happy-dom is uncommitted worker evidence only.\n\nFor the batch gate to confirm: the production build passes its new guard, worker bundles are unchanged, and stylesheet order in the built index.html matches the base.",
+        "findings": [
+          {
+            "priority": "P3",
+            "where": "apps/web/vite.config.ts:31-140 (T1237)",
+            "message": "The build-only plugin logic (`beforeScreens`, the `BEFORE_SCREEN` allowlist regex, the modulepreload/stylesheet declarations and the `load` replacement) is inline, unexported and has no unit test. Development and tests keep the full table, so the reduced-table path runs only in `vite build`, which no task-tier check executes. The guard fails closed, so this does not block; consider extracting the pure chunk walk into a testable module. The coordinator's batch gate should confirm that the build passes the guard, that the worker bundles are byte-identical to the base, and that the stylesheet order in the built index.html matches the base."
+          },
+          {
+            "priority": "P3",
+            "where": "spec/ssot/ARCH.md ARCH-32 (T1237)",
+            "message": "The new loading contract is not written in ARCH-32: production pages receive source prose from the default locale pack, only `BOOTSTRAP_MESSAGE_IDS` may be read before it is installed, and the constants page now depends on the registry and default pack. The task's impl notes allowed the approach and the worker's limits disclose the gap. Hand off to gusta-update-ssot so later work does not break the invariant unknowingly."
+          },
+          {
+            "priority": "P3",
+            "where": "packages/contracts/src/messages.ts:13-16, apps/web/src/presentation/text.ts:38 (T1237)",
+            "message": "In production the main-thread `message()` now depends on the fetched default pack being complete. If a deploy race serves a pack older than the JS, a missing ID yields `undefined` or a TypeError from `sourceMessages[id].replace`, where the base still had the compiled-in prose. The `cache: 'no-cache'` fetch and the `validate:i18n` equality check make this unlikely. If cheap, a defensive fallback such as returning `[id]` on the page side would avoid a crash; this needs no change to worker behaviour."
+          },
+          {
+            "priority": "P3",
+            "where": "apps/web/src/presentation/bootstrapMessages.test.ts:19-30 (T1237)",
+            "message": "The first test scans five source files with a regex and exempts IDs starting with `page.`. It follows the implementation's text rather than its behaviour, and it would miss an ID passed through a variable or read in another allowlisted module such as `text.ts` or `LocalizedMessage.tsx`. No such read exists today, so this is not blocking."
+          }
+        ],
+        "commit": "139e689bbe621c14a0a829f799116b566bcd1649",
+        "baseCommit": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+        "submissionId": "0fabae25-822e-4416-8ae4-7cb761dd671f",
+        "createdAt": "2026-12-23T09:15:24.146Z",
+        "finishedAt": "2026-12-23T09:17:54.465Z"
+      },
+      "steps": [
+        {
+          "taskId": "T1237",
+          "commit": "139e689bbe621c14a0a829f799116b566bcd1649",
+          "at": "2026-12-23T09:15:24.089Z",
+          "verification": [
+            {
+              "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+              "startedAt": "2026-12-23T09:12:46.460Z",
+              "finishedAt": "2026-12-23T09:15:23.969Z"
+            }
+          ]
+        }
+      ],
+      "verification": [
+        {
+          "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+          "startedAt": "2026-12-23T09:12:46.460Z",
+          "finishedAt": "2026-12-23T09:15:23.969Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck",
+          "startedAt": "2026-12-23T09:17:59.337Z",
+          "finishedAt": "2026-12-23T09:18:46.147Z"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "sequence": 1,
+      "at": "2026-12-23T08:55:52.452Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "perf122b-1",
+        "branch": "yammy/perf122b/1",
+        "status": "preparing",
+        "createdAt": "2026-12-23T08:55:52.435Z",
+        "limits": {
+          "workers": 1,
+          "reviewers": 1,
+          "maxPending": 8
+        },
+        "push": null,
+        "review": "all",
+        "taskScope": [
+          "T1237"
+        ]
+      }
+    },
+    {
+      "sequence": 2,
+      "at": "2026-12-23T08:55:52.471Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "preparing",
+      "status": "active",
+      "changes": {
+        "status": "active"
+      }
+    },
+    {
+      "sequence": 3,
+      "at": "2026-12-23T08:56:02.605Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": {
+          "id": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-23T08:56:02.603Z",
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 4,
+      "at": "2026-12-23T08:56:02.649Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": null,
+      "status": "preparing",
+      "changes": {
+        "id": "a22be199-1397-42d3-b408-4310b25b13f0",
+        "group": "perf122b-1",
+        "taskId": "T1237",
+        "tasks": [
+          "T1237"
+        ],
+        "lane": null,
+        "owner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577/worker-1",
+        "contributors": [
+          "fbf504e7-4c49-4ec1-a559-ce19fafcd577/worker-1"
+        ],
+        "status": "preparing",
+        "createdAt": "2026-12-23T08:56:02.649Z",
+        "startCommit": "ba402497be4b608c5a6cfa50f0ba23235904259b"
+      }
+    },
+    {
+      "sequence": 5,
+      "at": "2026-12-23T08:56:06.854Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "preparing",
+      "status": "doing",
+      "changes": {
+        "status": "doing"
+      }
+    },
+    {
+      "sequence": 6,
+      "at": "2026-12-23T08:56:07.269Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "99035420-6c23-4315-ad5a-371c46ad197a",
+          "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "starting",
+          "startedAt": "2026-12-23T08:56:07.269Z"
+        }
+      }
+    },
+    {
+      "sequence": 7,
+      "at": "2026-12-23T08:56:07.284Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "doing",
+      "status": "doing",
+      "changes": {
+        "dispatch": {
+          "id": "99035420-6c23-4315-ad5a-371c46ad197a",
+          "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "running",
+          "startedAt": "2026-12-23T08:56:07.269Z"
+        }
+      }
+    },
+    {
+      "sequence": 8,
+      "at": "2026-12-23T09:12:46.132Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "doing",
+      "status": "committing",
+      "changes": {
+        "status": "committing"
+      }
+    },
+    {
+      "sequence": 9,
+      "at": "2026-12-23T09:12:46.359Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "committing",
+      "status": "doing",
+      "changes": {
+        "status": "doing",
+        "reason": null
+      }
+    },
+    {
+      "sequence": 10,
+      "at": "2026-12-23T09:12:46.373Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "doing",
+      "status": "verifying",
+      "changes": {
+        "status": "verifying"
+      }
+    },
+    {
+      "sequence": 11,
+      "at": "2026-12-23T09:15:24.094Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "verifying",
+      "status": "ready",
+      "changes": {
+        "status": "ready",
+        "verifiedCommit": "139e689bbe621c14a0a829f799116b566bcd1649",
+        "submittedBase": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+        "submissionId": "0fabae25-822e-4416-8ae4-7cb761dd671f",
+        "submittedAt": "2026-12-23T09:15:24.094Z",
+        "risk": null,
+        "steps": [
+          {
+            "taskId": "T1237",
+            "commit": "139e689bbe621c14a0a829f799116b566bcd1649",
+            "at": "2026-12-23T09:15:24.089Z",
+            "verification": [
+              {
+                "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+                "startedAt": "2026-12-23T09:12:46.460Z",
+                "finishedAt": "2026-12-23T09:15:23.969Z"
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
+            "startedAt": "2026-12-23T09:12:46.460Z",
+            "finishedAt": "2026-12-23T09:15:23.969Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 12,
+      "at": "2026-12-23T09:15:24.096Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "ready",
+      "status": "ready",
+      "changes": {
+        "dispatch": {
+          "id": "99035420-6c23-4315-ad5a-371c46ad197a",
+          "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "role": "worker",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "finished",
+          "startedAt": "2026-12-23T08:56:07.269Z",
+          "finishedAt": "2026-12-23T09:15:24.096Z",
+          "error": null,
+          "summary": "T1237 구현 완료, 커밋은 하지 않았습니다. 첫 화면 전에 index.html이 선언하는 JS+CSS가 566,584 → 396,418 gzip-9 바이트로 줄었습니다(−170,166바이트, 166.2 KiB). 100 KiB 감축 기준은 충족했지만 ARCH-28의 256,000바이트 예산은 충족하지 못했습니다(140,418바이트 초과).\n\n- **무엇을 바꿨나**: 프로덕션 브라우저 번들에서 원문 메시지 테이블(기준 171,983바이트)을 뺐습니다. 빌드 플러그인이 대기·실패·재시도 문구 3개만 넣고, 나머지는 이미 내려받던 기본 로케일 팩으로 채운 뒤에 화면 모듈을 불러옵니다. 엔진·워커 번들은 기준과 바이트 단위로 같습니다.\n- **기준 2 (선언 외 항상 요청)**: 프레젠테이션 청크 4개, 레지스트리 2개, 기본 로케일 팩(176,577), 기본 테마 팩(7,031)을 더하면 기준 194,058, 후보 194,050입니다. 선언분과의 합은 760,642 → 590,468(−170,174)입니다.\n- **가장 큰 선언 파일(후보)**: clock 73,767 · Game 68,807 · react-dom 65,645 · stopping 55,501 · zod/스키마 26,946.\n- **검증**: `vibe check --tier task`를 한 번 돌려 통과했습니다(typecheck, lint, format:check, validate:i18n, 영향 유닛 100파일 851테스트). 새 로딩 로직용 `presentation/bootstrapMessages.test.ts`를 추가했습니다.\n- **추가 확인(계획 밖)**: 빌드된 번들을 Node + happy-dom으로 돌려 봤습니다(브라우저 아님). ko-KR, en-GB, ar-SA, ja-JP에서 첫 화면 텍스트·제목·요청이 기준과 같았고, 기본 팩 실패 시 실패 문구와 재시도가 나왔으며, lab과 constants 페이지도 렌더됐습니다. 스타일시트 선언 순서도 기준과 같습니다.\n\n한계:\n- 예산까지 남은 약 140 KB는 react-dom, zod와 계약 스키마, 첫 화면이 가져오는 엔진·카탈로그 코드, 앱 코드입니다. 이 부분(leaf import, 스키마/타입 분리)은 시도하지 않았습니다.\n- 브라우저 실행, 통합·배치 스위트는 돌리지 않았습니다. `pnpm run verify:batch`와 first-play 측정은 최종 관문 몫입니다.\n- 원문 테이블 치환은 프로덕션 빌드에만 적용되고 개발·테스트는 그대로입니다. 허용 목록 밖 모듈이 팩 설치 전에 평가되면 빌드가 실패합니다.\n- constants 페이지는 이제 렌더 전에 로케일 레지스트리와 기본 팩을 가져옵니다.\n- 이 로딩 계약은 ARCH-32에 아직 적혀 있지 않습니다. gusta-update-ssot로 올리길 제안합니다.\n- `scripts/first-play.mjs`(touches 밖)의 기준값은 손대지 않았습니다."
+        }
+      }
+    },
+    {
+      "sequence": 13,
+      "at": "2026-12-23T09:15:24.146Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "ready",
+      "status": "reviewing",
+      "changes": {
+        "status": "reviewing",
+        "review": {
+          "id": "cbe9e772-3ecc-4c41-91d2-7128c035afef",
+          "owner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577/reviewer-1",
+          "status": "reviewing",
+          "commit": "139e689bbe621c14a0a829f799116b566bcd1649",
+          "baseCommit": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+          "submissionId": "0fabae25-822e-4416-8ae4-7cb761dd671f",
+          "createdAt": "2026-12-23T09:15:24.146Z"
+        }
+      }
+    },
+    {
+      "sequence": 14,
+      "at": "2026-12-23T09:15:26.891Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "944a2fa0-9be4-4b5a-8ee3-0c8410a71b6e",
+          "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "starting",
+          "startedAt": "2026-12-23T09:15:26.891Z"
+        }
+      }
+    },
+    {
+      "sequence": 15,
+      "at": "2026-12-23T09:15:26.895Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "reviewing",
+      "status": "reviewing",
+      "changes": {
+        "dispatch": {
+          "id": "944a2fa0-9be4-4b5a-8ee3-0c8410a71b6e",
+          "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "running",
+          "startedAt": "2026-12-23T09:15:26.891Z"
+        }
+      }
+    },
+    {
+      "sequence": 16,
+      "at": "2026-12-23T09:17:54.465Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "reviewing",
+      "status": "approved",
+      "changes": {
+        "status": "approved",
+        "review": {
+          "id": "cbe9e772-3ecc-4c41-91d2-7128c035afef",
+          "owner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577/reviewer-1",
+          "status": "approved",
+          "verdict": "approved",
+          "summary": "T1237 at 139e689bb is approved on a read of the diff against ba402497; nothing was built or run here (the review worktree has no node_modules), so the byte totals and the build-only behaviour rest on the worker's recorded evidence and the coordinator's batch gate.\n\nWhat becomes possible: production pages no longer ship the source message table twice. The page bundle compiles in only the three pending/retry messages, fills the rest from the default locale pack it already fetched, and imports each screen only after that.\n\nChecked by reading the code:\n- **Ordering:** the controller's commit calls `applyLocale` (which installs the source text) before it publishes the snapshot, and `PresentationBoundary` only renders the lazy screen after that. Screen modules therefore cannot be evaluated before the text is installed, on first load, after a retry, or for a non-default locale (the default pack is always loaded as baseline).\n- **Pre-pack text:** the failed-first-load line and its retry use only `BOOTSTRAP_MESSAGE_IDS`, and none of the allowlisted bootstrap modules call `message(...)` with any other ID.\n- **Source equality:** `validate:i18n` requires `baseline.messages[id] === text` for every source ID, so installed prose is identical to the canonical resource.\n- **Reverse index:** `localizeText` now builds its index lazily and `installSourceMessages` invalidates it; the new unit test covers this.\n- **Workers:** the config sets no `worker.plugins`, so the engine and staging workers keep the full canonical table.\n- **AC1:** recorded as 566,584 → 396,418 gzip-9 bytes (−166.2 KiB), with the 256,000-byte ARCH-28 budget plainly reported as not met. The `first-play.mjs` selector matches every `src`/`href` JS and CSS file, so the newly declared modulepreload chunks are counted rather than hidden.\n- **AC2:** always-requested extras are 194,058 → 194,050, and declared plus extras fall by 170,174, so the saving is not a rename or an immediate unconditional request.\n- **AC3:** the task tier is recorded as passed once (typecheck, lint, format, i18n, 851 affected unit tests). The built-page comparison under happy-dom is uncommitted worker evidence only.\n\nFor the batch gate to confirm: the production build passes its new guard, worker bundles are unchanged, and stylesheet order in the built index.html matches the base.",
+          "findings": [
+            {
+              "priority": "P3",
+              "where": "apps/web/vite.config.ts:31-140 (T1237)",
+              "message": "The build-only plugin logic (`beforeScreens`, the `BEFORE_SCREEN` allowlist regex, the modulepreload/stylesheet declarations and the `load` replacement) is inline, unexported and has no unit test. Development and tests keep the full table, so the reduced-table path runs only in `vite build`, which no task-tier check executes. The guard fails closed, so this does not block; consider extracting the pure chunk walk into a testable module. The coordinator's batch gate should confirm that the build passes the guard, that the worker bundles are byte-identical to the base, and that the stylesheet order in the built index.html matches the base."
+            },
+            {
+              "priority": "P3",
+              "where": "spec/ssot/ARCH.md ARCH-32 (T1237)",
+              "message": "The new loading contract is not written in ARCH-32: production pages receive source prose from the default locale pack, only `BOOTSTRAP_MESSAGE_IDS` may be read before it is installed, and the constants page now depends on the registry and default pack. The task's impl notes allowed the approach and the worker's limits disclose the gap. Hand off to gusta-update-ssot so later work does not break the invariant unknowingly."
+            },
+            {
+              "priority": "P3",
+              "where": "packages/contracts/src/messages.ts:13-16, apps/web/src/presentation/text.ts:38 (T1237)",
+              "message": "In production the main-thread `message()` now depends on the fetched default pack being complete. If a deploy race serves a pack older than the JS, a missing ID yields `undefined` or a TypeError from `sourceMessages[id].replace`, where the base still had the compiled-in prose. The `cache: 'no-cache'` fetch and the `validate:i18n` equality check make this unlikely. If cheap, a defensive fallback such as returning `[id]` on the page side would avoid a crash; this needs no change to worker behaviour."
+            },
+            {
+              "priority": "P3",
+              "where": "apps/web/src/presentation/bootstrapMessages.test.ts:19-30 (T1237)",
+              "message": "The first test scans five source files with a regex and exempts IDs starting with `page.`. It follows the implementation's text rather than its behaviour, and it would miss an ID passed through a variable or read in another allowlisted module such as `text.ts` or `LocalizedMessage.tsx`. No such read exists today, so this is not blocking."
+            }
+          ],
+          "commit": "139e689bbe621c14a0a829f799116b566bcd1649",
+          "baseCommit": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+          "submissionId": "0fabae25-822e-4416-8ae4-7cb761dd671f",
+          "createdAt": "2026-12-23T09:15:24.146Z",
+          "finishedAt": "2026-12-23T09:17:54.465Z"
+        }
+      }
+    },
+    {
+      "sequence": 17,
+      "at": "2026-12-23T09:17:54.467Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "approved",
+      "status": "approved",
+      "changes": {
+        "dispatch": {
+          "id": "944a2fa0-9be4-4b5a-8ee3-0c8410a71b6e",
+          "runner": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "role": "reviewer",
+          "slot": 1,
+          "provider": "claude",
+          "model": null,
+          "status": "finished",
+          "startedAt": "2026-12-23T09:15:26.891Z",
+          "finishedAt": "2026-12-23T09:17:54.467Z",
+          "error": null,
+          "summary": "T1237 at 139e689bb is approved on a read of the diff against ba402497; nothing was built or run here (the review worktree has no node_modules), so the byte totals and the build-only behaviour rest on the worker's recorded evidence and the coordinator's batch gate.\n\nWhat becomes possible: production pages no longer ship the source message table twice. The page bundle compiles in only the three pending/retry messages, fills the rest from the default locale pack it already fetched, and imports each screen only after that.\n\nChecked by reading the code:\n- **Ordering:** the controller's commit calls `applyLocale` (which installs the source text) before it publishes the snapshot, and `PresentationBoundary` only renders the lazy screen after that. Screen modules therefore cannot be evaluated before the text is installed, on first load, after a retry, or for a non-default locale (the default pack is always loaded as baseline).\n- **Pre-pack text:** the failed-first-load line and its retry use only `BOOTSTRAP_MESSAGE_IDS`, and none of the allowlisted bootstrap modules call `message(...)` with any other ID.\n- **Source equality:** `validate:i18n` requires `baseline.messages[id] === text` for every source ID, so installed prose is identical to the canonical resource.\n- **Reverse index:** `localizeText` now builds its index lazily and `installSourceMessages` invalidates it; the new unit test covers this.\n- **Workers:** the config sets no `worker.plugins`, so the engine and staging workers keep the full canonical table.\n- **AC1:** recorded as 566,584 → 396,418 gzip-9 bytes (−166.2 KiB), with the 256,000-byte ARCH-28 budget plainly reported as not met. The `first-play.mjs` selector matches every `src`/`href` JS and CSS file, so the newly declared modulepreload chunks are counted rather than hidden.\n- **AC2:** always-requested extras are 194,058 → 194,050, and declared plus extras fall by 170,174, so the saving is not a rename or an immediate unconditional request.\n- **AC3:** the task tier is recorded as passed once (typecheck, lint, format, i18n, 851 affected unit tests). The built-page comparison under happy-dom is uncommitted worker evidence only.\n\nFor the batch gate to confirm: the production build passes its new guard, worker bundles are unchanged, and stylesheet order in the built index.html matches the base."
+        }
+      }
+    },
+    {
+      "sequence": 18,
+      "at": "2026-12-23T09:17:54.480Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "approved",
+      "status": "integrating",
+      "changes": {
+        "status": "integrating"
+      }
+    },
+    {
+      "sequence": 19,
+      "at": "2026-12-23T09:18:46.277Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck",
+            "startedAt": "2026-12-23T09:17:59.337Z",
+            "finishedAt": "2026-12-23T09:18:46.147Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 20,
+      "at": "2026-12-23T09:18:46.370Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+        "integratedAt": "2026-12-23T09:18:46.370Z"
+      }
+    },
+    {
+      "sequence": 21,
+      "at": "2026-12-23T09:18:46.608Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+          "at": "2026-12-23T09:18:46.607Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/1"
+          },
+          "checks": [
+            "pnpm run build"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 22,
+      "at": "2026-12-23T09:18:46.659Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 23,
+      "at": "2026-12-23T09:18:48.048Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-23T09:18:48.048Z"
+      }
+    },
+    {
+      "sequence": 24,
+      "at": "2026-12-23T09:18:48.052Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-23T08:56:02.603Z",
+          "stoppedAt": "2026-12-23T09:18:48.052Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
+      }
+    },
+    {
+      "sequence": 25,
+      "at": "2026-12-23T09:20:02.326Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "fba11e8f117b53754e414c3a22cf32aba6528023",
+          "at": "2026-12-23T09:20:02.325Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/1"
+          },
+          "checks": [
+            "pnpm run build"
+          ],
+          "agentChecks": []
+        }
+      }
+    }
+  ]
+}
