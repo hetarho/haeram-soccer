@@ -13,3 +13,4 @@
 
 - Owner approval 261223: the performance scope only, three candidates, at most ten assignments and three hours in total.
 - Measured on a two-core Linux host with Node 24.24.0, seed perf-261027, load below 1.
+- Outcome 261223, T1238, reviewed at f3028bf14 by a separate session: the coordinator's own run after the change puts `recentClubResults` at 22 ms (509 ms before), near the 16.8 ms measured directly, with the same workload digest 4d49aa65646f7225. Seven tests under scripts/perf pass. `verify:batch` was not run.
