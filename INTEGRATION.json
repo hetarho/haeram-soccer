@@ -4633,7 +4633,7 @@
       "host": "srv2298706",
       "pid": 2787014
     },
-    "phase": "checking",
+    "phase": "failed",
     "land": "main",
     "base": "e3f12c93e7197aa82b359c97390e472f73dc5578",
     "cohort": [
@@ -4765,16 +4765,219 @@
     "at": "2026-12-23T22:49:42.800Z",
     "deadline": "2026-12-23T23:49:37.771Z",
     "candidate": "0a17be00d4ff2a69eaf140748e06be344f246161",
-    "checks": [],
+    "checks": [
+      {
+        "command": "verification-plan:scripts/verification-plan.json",
+        "schemaVersion": 1,
+        "ok": false,
+        "exitCode": 1,
+        "cached": false,
+        "timedOut": true,
+        "cancelled": false,
+        "stale": false,
+        "ms": 3586227,
+        "scope": {
+          "TIER": "batch",
+          "DIFF_BASE": "e3f12c93e7197aa82b359c97390e472f73dc5578",
+          "TASK": "",
+          "TASKS": ""
+        },
+        "stage": "alpha",
+        "commit": "0a17be00d4ff2a69eaf140748e06be344f246161",
+        "tree": "99d07b5b47888b6a15edc4a0e97e158821f4596d",
+        "log": "/srv/gusta/haeram-soccer/.git/gusta/v1/logs/check-601ea2d0-c7bf-415e-abe9-8457519af369.log",
+        "tail": [
+          "T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"}}",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+          "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelled\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-12-23T23:49:38.676Z\",\"elapsedMs\":3508583,\"commandExitCode\":null,\"signal\":\"SIGTERM\",\"emptyTiers\":[\"unit\",\"integration\",\"contract\"],\"afterExitCode\":1}",
+          "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/report.json\"}"
+        ],
+        "failedTests": [],
+        "plan": {
+          "source": "scripts/verification-plan.json",
+          "checks": [
+            "verify-batch"
+          ]
+        },
+        "checks": [
+          {
+            "id": "verify-batch",
+            "command": "pnpm run verify:batch",
+            "inputs": [
+              "*.json",
+              "*.mjs",
+              "*.toml",
+              "*.ts",
+              "*.yaml",
+              ".github",
+              ".gitignore",
+              ".node-version",
+              ".prettierignore",
+              "apps",
+              "artifacts",
+              "packages",
+              "patches",
+              "scripts",
+              "tests"
+            ],
+            "inputFingerprint": "404a871799182abfdf685aecbccbe1eafa8594864a96e1853f93b11d960e9d92",
+            "executionFingerprint": "f7ad3494d5705fecf47eec019bb71ac130fbd3fd5295db7a3643aab361f475c5",
+            "ok": false,
+            "status": "failed",
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": true,
+            "cancelled": false,
+            "stale": false,
+            "ms": 3586122,
+            "log": "/srv/gusta/haeram-soccer/.git/gusta/v1/logs/check-601ea2d0-c7bf-415e-abe9-8457519af369.log",
+            "failedTests": [],
+            "tail": [
+              "T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelled\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-12-23T23:49:38.676Z\",\"elapsedMs\":3508583,\"commandExitCode\":null,\"signal\":\"SIGTERM\",\"emptyTiers\":[\"unit\",\"integration\",\"contract\"],\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/report.json\"}"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": true,
+              "escalated": true
+            }
+          }
+        ],
+        "failedCheckIds": [
+          "verify-batch"
+        ],
+        "cleanup": {
+          "scope": "process-group",
+          "signalled": true,
+          "escalated": true
+        }
+      },
+      {
+        "ok": false,
+        "status": "not-run",
+        "timedOut": true,
+        "reason": "integration-deadline",
+        "command": "pnpm run build"
+      }
+    ],
     "agentChecks": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "candidate": "0a17be00d4ff2a69eaf140748e06be344f246161",
+        "checks": [
+          {
+            "command": "verification-plan:scripts/verification-plan.json",
+            "schemaVersion": 1,
+            "ok": false,
+            "exitCode": 1,
+            "cached": false,
+            "timedOut": true,
+            "cancelled": false,
+            "stale": false,
+            "ms": 3586227,
+            "scope": {
+              "TIER": "batch",
+              "DIFF_BASE": "e3f12c93e7197aa82b359c97390e472f73dc5578",
+              "TASK": "",
+              "TASKS": ""
+            },
+            "stage": "alpha",
+            "commit": "0a17be00d4ff2a69eaf140748e06be344f246161",
+            "tree": "99d07b5b47888b6a15edc4a0e97e158821f4596d",
+            "log": "/srv/gusta/haeram-soccer/.git/gusta/v1/logs/check-601ea2d0-c7bf-415e-abe9-8457519af369.log",
+            "tail": [
+              "T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+              "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelled\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-12-23T23:49:38.676Z\",\"elapsedMs\":3508583,\"commandExitCode\":null,\"signal\":\"SIGTERM\",\"emptyTiers\":[\"unit\",\"integration\",\"contract\"],\"afterExitCode\":1}",
+              "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/report.json\"}"
+            ],
+            "failedTests": [],
+            "plan": {
+              "source": "scripts/verification-plan.json",
+              "checks": [
+                "verify-batch"
+              ]
+            },
+            "checks": [
+              {
+                "id": "verify-batch",
+                "command": "pnpm run verify:batch",
+                "inputs": [
+                  "*.json",
+                  "*.mjs",
+                  "*.toml",
+                  "*.ts",
+                  "*.yaml",
+                  ".github",
+                  ".gitignore",
+                  ".node-version",
+                  ".prettierignore",
+                  "apps",
+                  "artifacts",
+                  "packages",
+                  "patches",
+                  "scripts",
+                  "tests"
+                ],
+                "inputFingerprint": "404a871799182abfdf685aecbccbe1eafa8594864a96e1853f93b11d960e9d92",
+                "executionFingerprint": "f7ad3494d5705fecf47eec019bb71ac130fbd3fd5295db7a3643aab361f475c5",
+                "ok": false,
+                "status": "failed",
+                "exitCode": 1,
+                "cached": false,
+                "timedOut": true,
+                "cancelled": false,
+                "stale": false,
+                "ms": 3586122,
+                "log": "/srv/gusta/haeram-soccer/.git/gusta/v1/logs/check-601ea2d0-c7bf-415e-abe9-8457519af369.log",
+                "failedTests": [],
+                "tail": [
+                  "T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"}}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelling\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]}}",
+                  "{\"event\":\"verification-stage\",\"stage\":\"test:unit+integration+contract\",\"status\":\"cancelled\",\"command\":\"pnpm exec vitest run --project unit --project integration --project contract --reporter=default --reporter=json --outputFile=.tmp/verification/vitest-results.json\",\"argv\":[\"pnpm\",\"exec\",\"vitest\",\"run\",\"--project\",\"unit\",\"--project\",\"integration\",\"--project\",\"contract\",\"--reporter=default\",\"--reporter=json\",\"--outputFile=.tmp/verification/vitest-results.json\"],\"pid\":2787894,\"started\":\"2026-12-23T22:51:10.095Z\",\"exitCode\":null,\"stdoutPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stdout.log\",\"stderrPath\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/test_unit_integration_contract.stderr.log\",\"cancelRequested\":{\"at\":\"2026-12-23T23:49:38.133Z\",\"signal\":\"SIGTERM\"},\"cancellationCleanup\":{\"descendants\":[],\"escalated\":[]},\"finished\":\"2026-12-23T23:49:38.676Z\",\"elapsedMs\":3508583,\"commandExitCode\":null,\"signal\":\"SIGTERM\",\"emptyTiers\":[\"unit\",\"integration\",\"contract\"],\"afterExitCode\":1}",
+                  "{\"event\":\"verification-finished\",\"status\":\"cancelled\",\"passed\":false,\"exitCode\":143,\"report\":\"/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc/.tmp/verification/2026-12-23T22-49-52-971Z-2787567/report.json\"}"
+                ],
+                "cleanup": {
+                  "scope": "process-group",
+                  "signalled": true,
+                  "escalated": true
+                }
+              }
+            ],
+            "failedCheckIds": [
+              "verify-batch"
+            ],
+            "cleanup": {
+              "scope": "process-group",
+              "signalled": true,
+              "escalated": true
+            }
+          },
+          {
+            "ok": false,
+            "status": "not-run",
+            "timedOut": true,
+            "reason": "integration-deadline",
+            "command": "pnpm run build"
+          }
+        ],
+        "at": "2026-12-23T23:49:39.118Z"
+      }
+    ],
     "path": "/srv/gusta/.gusta-worktrees/haeram-soccer-28018653/integration-f49109f3-e954-4dcc-94dd-9cc6fecd04bc",
     "branch": "integration/f49109f3-e954-4dcc-94dd-9cc6fecd04bc",
     "version": {
       "skipped": "manual",
       "from": "0.8.55",
       "to": "0.8.56"
-    }
+    },
+    "ciCommands": []
   },
   "history": [
     {
