@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotAt": "2026-12-23T09:17:57.371Z",
-  "sourceCommit": "ba402497be4b608c5a6cfa50f0ba23235904259b",
+  "snapshotAt": "2026-12-23T09:18:50.548Z",
+  "sourceCommit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
   "group": {
     "id": "perf122b-1",
     "branch": "yammy/perf122b/1",
@@ -12,12 +12,31 @@
       "reviewers": 1,
       "maxPending": 8
     },
+    "ready": {
+      "commit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+      "at": "2026-12-23T09:18:46.607Z",
+      "verified": false,
+      "owner": {
+        "tag": "perf122b",
+        "branch": "yammy/perf122b/1"
+      },
+      "checks": [
+        "pnpm run build"
+      ],
+      "agentChecks": []
+    },
+    "integration": {
+      "reason": "owning-session-working",
+      "candidate": null,
+      "verified": false,
+      "scope": null
+    },
     "push": null,
     "review": "all",
     "taskScope": [
       "T1237"
     ],
-    "runner": {
+    "lastRun": {
       "id": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
       "adapter": "builtin",
       "providers": {
@@ -40,6 +59,10 @@
         }
       ],
       "startedAt": "2026-12-23T08:56:02.603Z",
+      "stoppedAt": "2026-12-23T09:18:48.052Z",
+      "dispatched": 2,
+      "outcome": "completed",
+      "failures": [],
       "autopilot": true,
       "decisionWaitMs": 900000
     }
@@ -75,6 +98,9 @@
       "submittedBase": "ba402497be4b608c5a6cfa50f0ba23235904259b",
       "submissionId": "0fabae25-822e-4416-8ae4-7cb761dd671f",
       "submittedAt": "2026-12-23T09:15:24.094Z",
+      "integratedCommit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+      "integratedAt": "2026-12-23T09:18:46.370Z",
+      "cleanedAt": "2026-12-23T09:18:48.048Z",
       "risk": null,
       "dispatch": {
         "id": "944a2fa0-9be4-4b5a-8ee3-0c8410a71b6e",
@@ -142,6 +168,13 @@
           "command": "node /opt/gusta-hyper/gusta/bin/gusta.mjs vibe check --tier task",
           "startedAt": "2026-12-23T09:12:46.460Z",
           "finishedAt": "2026-12-23T09:15:23.969Z"
+        }
+      ],
+      "integrationVerification": [
+        {
+          "command": "pnpm run typecheck",
+          "startedAt": "2026-12-23T09:17:59.337Z",
+          "finishedAt": "2026-12-23T09:18:46.147Z"
         }
       ]
     }
@@ -554,6 +587,137 @@
       "status": "integrating",
       "changes": {
         "status": "integrating"
+      }
+    },
+    {
+      "sequence": 19,
+      "at": "2026-12-23T09:18:46.277Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "integrating",
+      "status": "integrating",
+      "changes": {
+        "integrationVerification": [
+          {
+            "command": "pnpm run typecheck",
+            "startedAt": "2026-12-23T09:17:59.337Z",
+            "finishedAt": "2026-12-23T09:18:46.147Z"
+          }
+        ]
+      }
+    },
+    {
+      "sequence": 20,
+      "at": "2026-12-23T09:18:46.370Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "integrating",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "integratedCommit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+        "integratedAt": "2026-12-23T09:18:46.370Z"
+      }
+    },
+    {
+      "sequence": 21,
+      "at": "2026-12-23T09:18:46.608Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "ready": {
+          "commit": "9968383c4fcb7cbf7bd5f24a041f3b0e08787603",
+          "at": "2026-12-23T09:18:46.607Z",
+          "verified": false,
+          "owner": {
+            "tag": "perf122b",
+            "branch": "yammy/perf122b/1"
+          },
+          "checks": [
+            "pnpm run build"
+          ],
+          "agentChecks": []
+        },
+        "integration": {
+          "reason": "owning-session-working",
+          "candidate": null,
+          "verified": false,
+          "scope": null
+        }
+      }
+    },
+    {
+      "sequence": 22,
+      "at": "2026-12-23T09:18:46.659Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "integrated",
+      "status": "cleaning",
+      "changes": {
+        "status": "cleaning"
+      }
+    },
+    {
+      "sequence": 23,
+      "at": "2026-12-23T09:18:48.048Z",
+      "type": "attempt",
+      "group": "perf122b-1",
+      "attemptId": "a22be199-1397-42d3-b408-4310b25b13f0",
+      "taskId": "T1237",
+      "previousStatus": "cleaning",
+      "status": "integrated",
+      "changes": {
+        "status": "integrated",
+        "cleanedAt": "2026-12-23T09:18:48.048Z"
+      }
+    },
+    {
+      "sequence": 24,
+      "at": "2026-12-23T09:18:48.052Z",
+      "type": "group",
+      "group": "perf122b-1",
+      "previousStatus": "active",
+      "status": "active",
+      "changes": {
+        "runner": null,
+        "lastRun": {
+          "id": "fbf504e7-4c49-4ec1-a559-ce19fafcd577",
+          "adapter": "builtin",
+          "providers": {
+            "worker": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            },
+            "reviewer": {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          },
+          "workers": [
+            {
+              "provider": "route",
+              "model": null,
+              "version": null
+            }
+          ],
+          "startedAt": "2026-12-23T08:56:02.603Z",
+          "stoppedAt": "2026-12-23T09:18:48.052Z",
+          "dispatched": 2,
+          "outcome": "completed",
+          "failures": [],
+          "autopilot": true,
+          "decisionWaitMs": 900000
+        }
       }
     }
   ]
