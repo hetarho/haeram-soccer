@@ -9,18 +9,21 @@
  * (for `history`, that many seasons from 1930, so a later decade can be profiled alone), `--warm`
  * reps, then `--reps` measured reps, all unprofiled and untimed but the last. The child starts the
  * V8 profiler through `node:inspector/promises` just before the measured reps and stops it after
- * them, so every table covers those reps alone. Printed: the top self and inclusive functions, and
- * with `--lines`, each function of that name's hottest bundle lines with their text. The profile and bundle paths are printed
- * so a profile can be reread.
+ * them, so every table covers those reps alone. Printed: the top self and inclusive functions by
+ * the time their samples stood for (`profile-times.ts`: V8 samples are unevenly spaced), and with
+ * `--lines`, each function of that name's hottest bundle lines with their text, by sample count
+ * (V8's `positionTicks` hold counts only). The profile and bundle paths are printed so a profile can
+ * be reread.
  *
  * `--workload view` profiles a day as the Host plays it (`workloads.ts`): its reps are awaited.
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
-import { basename, join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir, loadavg } from 'node:os';
 import { bundleWorkloads } from './bundle.mjs';
+import { keyOf, profileTimes } from './profile-times.ts';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const arg = (name, fallback) => {
@@ -96,39 +99,14 @@ if (r.status !== 0) throw new Error(`profiled run failed:\n${r.stderr}`);
 const run = JSON.parse(r.stdout.trim().split('\n').at(-1));
 const prof = JSON.parse(readFileSync(file, 'utf8'));
 
-const parent = new Map();
-for (const n of prof.nodes) for (const c of n.children ?? []) parent.set(c, n);
-const byId = new Map(prof.nodes.map((n) => [n.id, n]));
-const keyOf = (n) => {
-  const f = n.callFrame;
-  const fn = f.functionName || '(anonymous)';
-  return f.url ? `${fn} ${basename(f.url)}:${f.lineNumber + 1}` : fn;
-};
-
-// The profile holds the measured reps alone.
-const self = new Map(),
-  inclusive = new Map();
-let counted = 0;
-prof.samples.forEach((id) => {
-  const node = byId.get(id);
-  if (node.callFrame.functionName === '(idle)') return;
-  counted++;
-  const key = keyOf(node);
-  self.set(key, (self.get(key) ?? 0) + 1);
-  const seen = new Set();
-  for (let n = node; n && n.callFrame.functionName !== '(root)'; n = parent.get(n.id)) {
-    const k = keyOf(n);
-    if (seen.has(k)) continue;
-    seen.add(k);
-    inclusive.set(k, (inclusive.get(k) ?? 0) + 1);
-  }
-});
-const msPerSample = run.ms / Math.max(counted, 1);
+// The profile holds the measured reps alone. Each function gets the time its samples stood for
+// (`profile-times.ts`), not a share of the run by sample count.
+const { self, inclusive, total: nonIdle, samples: counted } = profileTimes(prof);
 const pct = (x, of) => `${((100 * x) / of).toFixed(1).padStart(5)}%`;
 const table = (title, m) => {
   console.log(`\n${title}`);
   for (const [k, v] of [...m].sort((a, b) => b[1] - a[1]).slice(0, top))
-    console.log(`${pct(v, counted)} ${(v * msPerSample).toFixed(0).padStart(6)} ms  ${k}`);
+    console.log(`${pct(v, Math.max(nonIdle, 1))} ${(v / 1000).toFixed(0).padStart(6)} ms  ${k}`);
 };
 
 console.log(
@@ -150,7 +128,7 @@ if (lines) {
   if (!ticks.size) console.log(`\nno function named ${lines} in the profile`);
   for (const [k, at] of ticks) {
     const total = [...at.values()].reduce((a, b) => a + b, 0);
-    console.log(`\nlines of ${k} (${total} ticks, measured reps only)`);
+    console.log(`\nlines of ${k} (${total} ticks: sample counts, not time; measured reps only)`);
     for (const [line, n] of [...at].sort((a, b) => b[1] - a[1]).slice(0, top))
       console.log(
         `${pct(n, total)} ${String(line).padStart(6)}  ${text[line - 1]?.trim().slice(0, 140)}`,
