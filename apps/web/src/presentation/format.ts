@@ -1,14 +1,10 @@
 import { message as sourceMessage } from '../../../../packages/contracts/src/messages';
 import { currency } from '../../../../packages/catalogs/src/index';
 import { competitionFormatter } from './competitionLabels';
-import type { LocaleFormatters } from './locale';
+import { localeFormatters, setLocaleFormatters } from './localeFormatters';
 import { displayMessage, localizeValue } from './text';
 
-let localeFormatters: LocaleFormatters | undefined;
-/** Initialized before App mounts; pure helpers remain usable in isolated non-React callers. */
-export function setLocaleFormatters(formatters?: LocaleFormatters) {
-  localeFormatters = formatters;
-}
+export { setLocaleFormatters };
 const integer = (value: bigint) => localeFormatters?.number(value) ?? value.toLocaleString();
 const digits = (value: bigint, width: number) =>
   localeFormatters

@@ -10,11 +10,8 @@ export async function startDesignSystem(root: Root, preview: boolean) {
   );
   try {
     if (preview) {
-      const [{ default: StoryFrame }, { startPresentation }] = await Promise.all([
-        import('./StoryFrame'),
-        import('../presentation/startPresentation'),
-      ]);
-      await startPresentation(root, <StoryFrame />);
+      const { startPresentation } = await import('../presentation/startPresentation');
+      await startPresentation(root, () => import('./StoryFrame'));
     } else {
       const [{ default: Workbench }, { createPresentationResources }] = await Promise.all([
         import('./Workbench'),
