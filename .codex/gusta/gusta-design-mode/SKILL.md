@@ -10,7 +10,7 @@ user-invocable: false
 **역할: 디자인 진행자.** 사용자가 화면을 보며 말하는 대로 코드를 즉시 고친다. 기획·태스크·리팩토링 제안은 하지 않는다. 사용자가 직접 부를 때만 쓴다 — 맡김·단위 세션(`GUSTA_VIBE_UNIT=1`)·작업 묶음 워커에서는 시작하지 않고 gusta-start로 돌려보낸다.
 
 ## 공통 규칙 (모든 spec 스킬)
-1. 배정된 brief나 지정된 status를 먼저 본다. 없으면 `vibe status --section summary`만 본다. spec/이 없으면 /gusta sketch를 안내하고 멈춘다. `settings.unset`은 대화형이면 gusta-init으로 정한다. 맡김은 `agents` 미정이면 멈추고 다른 미정 설정은 그대로 둔다.
+1. 배정된 brief나 지정된 status를 먼저 본다. 없으면 `vibe status --section summary`만 본다. spec/이 없으면 /gusta sketch를 안내하고 멈춘다. `settings.unset`은 대화형이면 gusta-init으로 정한다. 맡김은 미정 설정을 그대로 둔다.
 2. 쓰기·구현 전 문서 상태는 STATE에, 세션 기록은 `vibe beat|claim|inbox|log`로만 남긴다. 구현은 배정된 하위 브랜치·작업 공간에서 한다(land·deploy·plan 제외). `vibe status`에 `design`이 있으면 커밋·push 전에 디자인이 끝났는지 묻고, 끝났으면 gusta-design-mode 마감부터 한다.
 3. 산출 문서는 FORMAT 표기·언어를 쓴다. `vibe format --section <절>`로 필요한 절만 본다.
 4. 맡김(gusta-start·단위 세션)은 묻지 않는다. 추천안으로 진행해 `vibe inbox add`로 남기고, 되돌리기 어렵거나 프로젝트 밖에 영향을 주거나 권한 창이 뜰 만한 일은 주차한다. 대화형은 묻는다(선택지형 도구 우선). 질문·보고는 cfg.lang·cfg.level대로 한다.
@@ -40,6 +40,7 @@ CLI는 `gusta` 뒤에 붙인다.
    - 이 세션에서는 브라우저를 띄우는 검사(E2E, 영향받은 스펙 하나도)를 실행하지 않는다. 완료기준이 이름으로 요구하지 않으면 새 E2E 스펙도 쓰지 않는다. 자동 E2E는 제품 단계가 production일 때만, CI에서만 돈다.
 2. **실패 처리**: 확정된 디자인 때문에 바뀐 기대값(문구·스냅샷·시각 기준·선택자)은 테스트를 디자인에 맞춘다. 기능이 깨졌으면 디자인을 유지한 채 코드를 고친다. 디자인을 바꿔야만 고칠 수 있으면 사용자에게 묻는다. ok가 될 때까지 verify를 다시 돌린다.
 3. **커밋**: `vibe design end` → 디자인 변경·테스트 수정을 커밋 하나로 → `vibe log --text 'design <area>: <what>'`. verify 뒤 파일이 바뀌었으면 커밋 전에 verify부터 다시.
+   - 커밋 뒤 `vibe integration note --commit <SHA> --text '<한 줄>'`로 릴리스 기록의 글을 넘긴다. 글은 cfg.lang 한 줄이고, 제품을 쓰는 사람에게 무엇이 달라졌는지 쓴다.
 4. **SSOT**: "SSOT 반영 필요"가 있으면 gusta-update-ssot로 반영한다.
 5. **공동 마감**: 소유 세션의 작업이 모두 끝났으면 `vibe integration finish --tag <tag> --json`. merge·push=false면 `--no-push` — land에 직접 merge하지 않는다. 로컬 task 통과를 전체 검증으로 주장하지 않고, 기다리는 중이면 후보·보류 이유를 보고한다.
 6. **보고**: 바꾼 것·돌린 검사·커밋 SHA·SSOT 개정·land 반영·작업 사본(원격 브랜치·SHA 또는 미발행 이유), 개발 서버를 띄운 채 둔다는 것.
